@@ -345,6 +345,30 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 		});
 	}
 
+// packages/media-utils/build-module/utils/get-upload-error-code.mjs
+/**
+	* REST error codes the server uses when a multisite network's storage limit
+	* rejects a file: not enough space left, or the quota already used up.
+	*/
+	const STORAGE_LIMIT_REST_CODES = ["rest_upload_limited_space", "rest_upload_user_quota_exceeded"];
+	/**
+	* Error code for a file the site's storage limit rejected.
+	*
+	* Matches `ErrorCode.STORAGE_LIMIT_REACHED` in `@wordpress/upload-media`,
+	* which reads it to tell this failure apart from any other.
+	*/
+	const STORAGE_LIMIT_REACHED = "STORAGE_LIMIT_REACHED";
+	/**
+	* Picks the upload error code for a failed upload request.
+	*
+	* @param error The value the upload request rejected with.
+	* @return `STORAGE_LIMIT_REACHED` for a storage limit rejection, `GENERAL` otherwise.
+	*/
+	function getUploadErrorCode(error) {
+		const { code } = error ?? {};
+		return typeof code === "string" && STORAGE_LIMIT_REST_CODES.includes(code) ? STORAGE_LIMIT_REACHED : "GENERAL";
+	}
+
 // packages/media-utils/build-module/utils/sideload-media.mjs
 	const noop$3 = () => {};
 	/**
@@ -367,7 +391,7 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 			onSuccess?.(subSizeData);
 		} catch (error) {
 			onError(new UploadError({
-				code: "GENERAL",
+				code: getUploadErrorCode(error),
 				message: getUploadErrorMessage(error, file.name),
 				file,
 				cause: error instanceof Error ? error : void 0

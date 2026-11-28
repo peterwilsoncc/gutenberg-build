@@ -118405,6 +118405,7 @@ ${Array.from({ length: 3 }, (_, index) => `.collaborators-overlay-block-label-it
 
 // packages/editor/build-module/components/upload-progress-snackbar/index.mjs
 	const NOTICE_ID = "upload-progress";
+	const WARNING_NOTICE_ID = "upload-warning";
 	const COMPLETION_DISPLAY_MS = 3e3;
 	const MAX_FILENAME_LENGTH = 40;
 	/**
@@ -118448,12 +118449,13 @@ ${Array.from({ length: 3 }, (_, index) => `.collaborators-overlay-block-label-it
 	* @return {null} This component renders nothing — it only manages a notice.
 	*/
 	function UploadProgressSnackbar() {
-		const { items, csmFailureCount } = (0, _wordpress_data.useSelect)((select) => {
+		const { items, csmFailureCount, warnings } = (0, _wordpress_data.useSelect)((select) => {
 			const { getItems } = select(_wordpress_upload_media.store);
-			const { getFailureCount } = unlock$5(select(_wordpress_upload_media.store));
+			const { getFailureCount, getWarnings } = unlock$5(select(_wordpress_upload_media.store));
 			return {
 				items: getItems(),
-				csmFailureCount: getFailureCount()
+				csmFailureCount: getFailureCount(),
+				warnings: getWarnings()
 			};
 		}, []);
 		const tracker = useTracker();
@@ -118471,8 +118473,33 @@ ${Array.from({ length: 3 }, (_, index) => `.collaborators-overlay-block-label-it
 			return () => {
 				if (completionTimeoutRef.current) clearTimeout(completionTimeoutRef.current);
 				removeNotice(NOTICE_ID);
+				removeNotice(WARNING_NOTICE_ID);
 			};
 		}, [removeNotice]);
+		const handledWarningsRef = (0, _wordpress_element.useRef)(warnings.length);
+		(0, _wordpress_element.useEffect)(() => {
+			const added = warnings.slice(handledWarningsRef.current);
+			if (added.length === 0) return;
+			const count = new Set(added.map(({ id }) => id)).size;
+			let message = added[0].message;
+			if (count > 1) message = added.every(({ code }) => code === _wordpress_upload_media.ErrorCode.STORAGE_LIMIT_REACHED) ? (0, _wordpress_i18n.sprintf)(
+				/** translators: %d: number of images */
+				(0, _wordpress_i18n._n)("%d image was uploaded, but some of the image sizes could not be saved because this site is out of storage space.", "%d images were uploaded, but some of the image sizes could not be saved because this site is out of storage space.", count),
+				count
+			) : (0, _wordpress_i18n.sprintf)(
+				/** translators: %d: number of images */
+				(0, _wordpress_i18n._n)("%d image was uploaded, but some of the image sizes could not be saved.", "%d images were uploaded, but some of the image sizes could not be saved.", count),
+				count
+			);
+			createNotice("warning", message, {
+				id: WARNING_NOTICE_ID,
+				type: "snackbar",
+				explicitDismiss: true,
+				onDismiss: () => {
+					handledWarningsRef.current = warnings.length;
+				}
+			});
+		}, [warnings, createNotice]);
 		(0, _wordpress_element.useEffect)(() => {
 			const isUploading = remaining > 0;
 			const failures = csmFailureCount + getFailureCount();
