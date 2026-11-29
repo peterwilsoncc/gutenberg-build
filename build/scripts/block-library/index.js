@@ -38361,11 +38361,11 @@ Icon: ButtonIcon });
 	* Return an object with the query args needed to fetch the default page of
 	* comments.
 	*
-	* @param {Object} props        Hook props.
-	* @param {number} props.postId ID of the post that contains the comments.
-	*                              discussion settings.
+	* @param props        Hook props.
+	* @param props.postId ID of the post that contains the comments.
+	*                     discussion settings.
 	*
-	* @return {Object} Query args to retrieve the comments.
+	* @return Query args to retrieve the comments.
 	*/
 	const useCommentQueryArgs = ({ postId }) => {
 		const queryArgs = {
@@ -38406,13 +38406,13 @@ Icon: ButtonIcon });
 	* index is by using the `X-WP-Total` header, which forces to make an
 	* additional request.
 	*
-	* @param {Object} props             Hook props.
-	* @param {string} props.defaultPage Page shown by default (newest/oldest).
-	* @param {number} props.postId      ID of the post that contains the comments.
-	* @param {number} props.perPage     The number of comments included per page.
-	* @param {Object} props.queryArgs   Other query args.
+	* @param props             Hook props.
+	* @param props.defaultPage Page shown by default (newest/oldest).
+	* @param props.postId      ID of the post that contains the comments.
+	* @param props.perPage     The number of comments included per page.
+	* @param props.queryArgs   Other query args.
 	*
-	* @return {number} Index of the default comments page.
+	* @return Index of the default comments page.
 	*/
 	const useDefaultPageIndex = ({ defaultPage, postId, perPage, queryArgs }) => {
 		const isNewest = defaultPage === "newest";
@@ -38430,10 +38430,8 @@ Icon: ButtonIcon });
 	* Generate a tree structure of comment IDs from a list of comment entities. The
 	* children of each comment are obtained from `_embedded`.
 	*
-	* @typedef {{ commentId: number, children: CommentNode }} CommentNode
-	*
-	* @param {Object[]} topLevelComments List of comment entities.
-	* @return {{ commentTree: CommentNode[]}} Tree of comment IDs.
+	* @param topLevelComments List of comment entities.
+	* @return Tree of comment IDs.
 	*/
 	const useCommentTree = (topLevelComments) => {
 		return (0, _wordpress_element.useMemo)(() => topLevelComments?.map(({ id, _embedded }) => {
@@ -38453,14 +38451,13 @@ Icon: ButtonIcon });
 	* case of the placeholders. This is to ensure that the comment does not
 	* conflict with the actual (real) comments.
 	*
-	* @param {Object}  settings                       Discussion Settings.
-	* @param {number}  [settings.perPage]             - Comments per page setting or block attribute.
-	* @param {boolean} [settings.pageComments]        - Enable break comments into pages setting.
-	* @param {boolean} [settings.threadComments]      - Enable threaded (nested) comments setting.
-	* @param {number}  [settings.threadCommentsDepth] - Level deep of threaded comments.
+	* @param settings                     Discussion Settings.
+	* @param settings.perPage             - Comments per page setting or block attribute.
+	* @param settings.pageComments        - Enable break comments into pages setting.
+	* @param settings.threadComments      - Enable threaded (nested) comments setting.
+	* @param settings.threadCommentsDepth - Level deep of threaded comments.
 	*
-	* @typedef {{id: null, children: EmptyComment[]}} EmptyComment
-	* @return {EmptyComment[]}                 		Inner blocks of the Comment Template
+	* @return Inner blocks of the Comment Template
 	*/
 	const getCommentsPlaceholder = ({ perPage, pageComments, threadComments, threadCommentsDepth }) => {
 		const commentsDepth = !threadComments ? 1 : Math.min(threadCommentsDepth, 3);
@@ -38491,14 +38488,14 @@ Icon: ButtonIcon });
 	/**
 	* Component which renders the inner blocks of the Comment Template.
 	*
-	* @param {Object} props                      Component props.
-	* @param {Array}  [props.comment]            - A comment object.
-	* @param {Array}  [props.activeCommentId]    - The ID of the comment that is currently active.
-	* @param {Array}  [props.setActiveCommentId] - The setter for activeCommentId.
-	* @param {Array}  [props.firstCommentId]     - ID of the first comment in the array.
-	* @param {Array}  [props.blocks]             - Array of blocks returned from
-	*                                            getBlocks() in parent .
-	* @return {Element}                 		Inner blocks of the Comment Template
+	* @param props                    Component props.
+	* @param props.comment            - A comment object.
+	* @param props.activeCommentId    - The ID of the comment that is currently active.
+	* @param props.setActiveCommentId - The setter for activeCommentId.
+	* @param props.firstCommentId     - ID of the first comment in the array.
+	* @param props.blocks             - Array of blocks returned from
+	*                                 getBlocks() in parent .
+	* @return Inner blocks of the Comment Template
 	*/
 	function CommentTemplateInnerBlocks({ comment, activeCommentId, setActiveCommentId, firstCommentId, blocks }) {
 		const { children, ...innerBlocksProps } = (0, _wordpress_block_editor.useInnerBlocksProps)({});
@@ -38541,15 +38538,15 @@ Icon: ButtonIcon });
 	/**
 	* Component that renders a list of (nested) comments. It is called recursively.
 	*
-	* @param {Object} props                      Component props.
-	* @param {Array}  [props.comments]           - Array of comment objects.
-	* @param {Array}  [props.blockProps]         - Props from parent's `useBlockProps()`.
-	* @param {Array}  [props.activeCommentId]    - The ID of the comment that is currently active.
-	* @param {Array}  [props.setActiveCommentId] - The setter for activeCommentId.
-	* @param {Array}  [props.blocks]             - Array of blocks returned from getBlocks() in parent.
-	* @param {Object} [props.firstCommentId]     - The ID of the first comment in the array of
-	*                                            comment objects.
-	* @return {Element}                 		List of comments.
+	* @param props                    Component props.
+	* @param props.comments           - Array of comment objects.
+	* @param props.blockProps         - Props from parent's `useBlockProps()`.
+	* @param props.activeCommentId    - The ID of the comment that is currently active.
+	* @param props.setActiveCommentId - The setter for activeCommentId.
+	* @param props.blocks             - Array of blocks returned from getBlocks() in parent.
+	* @param props.firstCommentId     - The ID of the first comment in the array of
+	*                                 comment objects.
+	* @return List of comments.
 	*/
 	const CommentsList = ({ comments, blockProps, activeCommentId, setActiveCommentId, blocks, firstCommentId }) => /* @__PURE__ */ (0, react_jsx_runtime.jsx)("ol", {
 		...blockProps,
