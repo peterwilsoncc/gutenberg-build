@@ -79020,7 +79020,7 @@ Icon: ButtonIcon });
 	};
 	function QueryPaginationNumbersEdit({ attributes, setAttributes }) {
 		const { midSize } = attributes;
-		const paginationNumbers = previewPaginationNumbers(parseInt(midSize, 10));
+		const paginationNumbers = previewPaginationNumbers(parseInt(String(midSize), 10));
 		const dropdownMenuProps = useToolsPanelDropdownMenuProps();
 		return /* @__PURE__ */ (0, react_jsx_runtime.jsxs)(react_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_block_editor.InspectorControls, { children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.__experimentalToolsPanel, {
 			label: (0, _wordpress_i18n.__)("Settings"),
@@ -79036,7 +79036,7 @@ Icon: ButtonIcon });
 					help: (0, _wordpress_i18n.__)("Specify how many links can appear before and after the current page number. Links to the first, current and last page are always visible."),
 					value: midSize,
 					onChange: (value) => {
-						setAttributes({ midSize: parseInt(value, 10) });
+						setAttributes({ midSize: parseInt(String(value), 10) });
 					},
 					min: 0,
 					max: 5,
