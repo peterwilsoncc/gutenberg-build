@@ -90873,6 +90873,9 @@ Icon: ButtonIcon });
 		});
 	}
 	const MemoizedTermTemplateBlockPreview = (0, _wordpress_element.memo)(TermTemplateBlockPreview);
+	/**
+	* The Term Template block's edit component.
+	*/
 	function TermTemplateEdit({ clientId, attributes: { layout }, setAttributes, context: { termQuery: { taxonomy, order, orderBy, hideEmpty, showNested = false, perPage, include } = {} }, __unstableLayoutClassNames }) {
 		const { type: layoutType, columnCount = 3 } = layout || {};
 		const [activeBlockContextId, setActiveBlockContextId] = (0, _wordpress_element.useState)();
