@@ -4969,7 +4969,7 @@ Icon: ButtonIcon });
 		const toggleKeyboardShortcutsModal = () => setIsKeyboardShortcutsModalVisible(!isKeyboardShortcutsModalActive);
 		(0, _wordpress_keyboard_shortcuts.useShortcut)("core/customize-widgets/keyboard-shortcuts", toggleKeyboardShortcutsModal);
 		const { toggle } = (0, _wordpress_data.useDispatch)(_wordpress_preferences.store);
-		return /* @__PURE__ */ (0, react_jsx_runtime.jsxs)(react_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.ToolbarDropdownMenu, {
+		return /* @__PURE__ */ (0, react_jsx_runtime.jsxs)(react_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.DropdownMenu, {
 			icon: more_vertical_default,
 			label: (0, _wordpress_i18n.__)("Options"),
 			popoverProps: {
@@ -5048,9 +5048,9 @@ Icon: ButtonIcon });
 				setUndoRedo([sidebar.hasUndo(), sidebar.hasRedo()]);
 			});
 		}, [sidebar]);
-		return /* @__PURE__ */ (0, react_jsx_runtime.jsxs)(react_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, react_jsx_runtime.jsx)("div", {
+		return /* @__PURE__ */ (0, react_jsx_runtime.jsxs)(react_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, react_jsx_runtime.jsxs)("div", {
 			className: clsx("customize-widgets-header", { "is-fixed-toolbar-active": isFixedToolbarActive }),
-			children: /* @__PURE__ */ (0, react_jsx_runtime.jsxs)(_wordpress_block_editor.NavigableToolbar, {
+			children: [/* @__PURE__ */ (0, react_jsx_runtime.jsxs)(_wordpress_block_editor.NavigableToolbar, {
 				className: "customize-widgets-header-toolbar",
 				"aria-label": (0, _wordpress_i18n.__)("Document tools"),
 				children: [
@@ -5091,10 +5091,9 @@ Icon: ButtonIcon });
 							setIsInserterOpened((isOpen) => !isOpen);
 						},
 						size: "compact"
-					}),
-					/* @__PURE__ */ (0, react_jsx_runtime.jsx)(MoreMenu, {})
+					})
 				]
-			})
+			}), /* @__PURE__ */ (0, react_jsx_runtime.jsx)(MoreMenu, {})]
 		}), (0, _wordpress_element.createPortal)(/* @__PURE__ */ (0, react_jsx_runtime.jsx)(Inserter, { setIsOpened: setIsInserterOpened }), inserter.contentContainer[0])] });
 	}
 
