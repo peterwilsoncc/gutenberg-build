@@ -56558,14 +56558,10 @@ Icon: ButtonIcon });
 // packages/block-library/build-module/latest-comments/edit.mjs
 /**
 	* Minimum number of comments a user can show using this block.
-	*
-	* @type {number}
 	*/
 	const MIN_COMMENTS = 1;
 	/**
 	* Maximum number of comments a user can show using this block.
-	*
-	* @type {number}
 	*/
 	const MAX_COMMENTS = 100;
 	const DISPLAY_CONTENT_ITEMS = [
