@@ -79303,7 +79303,7 @@ Icon: ButtonIcon });
 /**
 	* Hook to fetch the singular label for the current post type.
 	*
-	* @param {string} contextPostType Context provided post type.
+	* @param contextPostType Context provided post type.
 	*/
 	function usePostTypeLabel(contextPostType) {
 		const currentPostType = (0, _wordpress_data.useSelect)((select) => {
@@ -79566,7 +79566,7 @@ Icon: ButtonIcon });
 		},
 		migrate: migrate_font_family_default,
 		isEligible({ style }) {
-			return style?.typography?.fontFamily;
+			return !!style?.typography?.fontFamily;
 		}
 	}];
 
