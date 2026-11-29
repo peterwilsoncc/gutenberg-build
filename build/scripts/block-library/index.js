@@ -82869,7 +82869,7 @@ Icon: ButtonIcon });
 		const dropdownMenuProps = useToolsPanelDropdownMenuProps();
 		const blockEditingMode = (0, _wordpress_block_editor.useBlockEditingMode)();
 		const TagName = level === 0 ? "p" : `h${level}`;
-		const blockProps = (0, _wordpress_block_editor.useBlockProps)({ className: !canUserEdit && !title && "wp-block-site-title__placeholder" });
+		const blockProps = (0, _wordpress_block_editor.useBlockProps)({ className: !canUserEdit && !title ? "wp-block-site-title__placeholder" : void 0 });
 		const siteTitleContent = canUserEdit ? /* @__PURE__ */ (0, react_jsx_runtime.jsx)(TagName, {
 			...blockProps,
 			children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_block_editor.RichText, {
@@ -83062,7 +83062,7 @@ Icon: ButtonIcon });
 		},
 		migrate: migrate_font_family_default,
 		isEligible({ style }) {
-			return style?.typography?.fontFamily;
+			return !!style?.typography?.fontFamily;
 		}
 	}];
 
@@ -83070,7 +83070,8 @@ Icon: ButtonIcon });
 	const transforms$6 = { to: [{
 		type: "block",
 		blocks: ["core/site-logo"],
-		transform: ({ isLink, linkTarget }) => {
+		transform: (attributes) => {
+			const { isLink, linkTarget } = attributes;
 			return (0, _wordpress_blocks.createBlock)("core/site-logo", {
 				isLink,
 				linkTarget
