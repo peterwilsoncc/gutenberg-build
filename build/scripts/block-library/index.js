@@ -82607,7 +82607,7 @@ Icon: ButtonIcon });
 		}), []);
 		const [tagline, setTagline] = (0, _wordpress_core_data.useEntityProp)("root", canUserEdit ? "site" : "__unstableBase", "description", void 0);
 		const TagName = level === 0 ? "p" : `h${level}`;
-		const blockProps = (0, _wordpress_block_editor.useBlockProps)({ className: !canUserEdit && !tagline && "wp-block-site-tagline__placeholder" });
+		const blockProps = (0, _wordpress_block_editor.useBlockProps)({ className: !canUserEdit && !tagline ? "wp-block-site-tagline__placeholder" : void 0 });
 		const siteTaglineContent = canUserEdit ? /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_block_editor.RichText, {
 			allowedFormats: [],
 			onChange: setTagline,
@@ -82738,7 +82738,7 @@ Icon: ButtonIcon });
 		},
 		migrate: migrate_font_family_default,
 		isEligible({ style }) {
-			return style?.typography?.fontFamily;
+			return !!style?.typography?.fontFamily;
 		}
 	}];
 
