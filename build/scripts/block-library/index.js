@@ -89617,8 +89617,8 @@ Icon: ButtonIcon });
 	* This hook prioritizes context-provided termId and taxonomy, but falls back to
 	* template-based detection when no context is available.
 	*
-	* @param {string|number} termId   The term ID from context
-	* @param {string}        taxonomy The taxonomy name from context
+	* @param termId   The term ID from context
+	* @param taxonomy The taxonomy name from context
 	*/
 	function useTermCount(termId, taxonomy) {
 		const [count] = (0, _wordpress_core_data.useEntityProp)("taxonomy", taxonomy, "count", termId);
