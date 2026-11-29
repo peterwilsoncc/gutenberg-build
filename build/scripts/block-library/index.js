@@ -4655,7 +4655,7 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 		/**
 		* Update all child Accordion Heading blocks with a new heading level
 		* based on the accordion group setting.
-		* @param {number} newHeadingLevel The new heading level to set
+		* @param newHeadingLevel The new heading level to set
 		*/
 		const updateHeadingLevel = (newHeadingLevel) => {
 			const innerBlockClientIds = getBlockOrder(clientId);
