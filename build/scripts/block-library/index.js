@@ -39185,7 +39185,7 @@ Icon: ButtonIcon });
 		let commentsCount;
 		if (isSiteEditor) {
 			const nestedCommentsNumber = threadComments ? Math.min(threadCommentsDepth, 3) - 1 : 0;
-			const commentsNumber = parseInt(nestedCommentsNumber) + parseInt(pageComments ? commentsPerPage : 3);
+			const commentsNumber = parseInt(String(nestedCommentsNumber)) + parseInt(String(pageComments ? commentsPerPage : 3));
 			commentsCount = Math.min(commentsNumber, 3);
 		} else commentsCount = totalItems ?? (hasResolved ? 0 : void 0);
 		const blockControls = /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_block_editor.BlockControls, {
@@ -39239,14 +39239,14 @@ Icon: ButtonIcon });
 				else placeholder = (0, _wordpress_i18n.sprintf)(
 					/** translators: 1: Number of comments, 2: Post title. */
 					(0, _wordpress_i18n._n)("%1$s response to \"%2$s\"", "%1$s responses to \"%2$s\"", commentsCount),
-					commentsCount,
+					String(commentsCount),
 					postTitle
 				);
 			} else if (commentsCount === 1) placeholder = (0, _wordpress_i18n.__)("One response");
 			else placeholder = (0, _wordpress_i18n.sprintf)(
 				/** translators: %s: Number of comments. */
 				(0, _wordpress_i18n._n)("%s response", "%s responses", commentsCount),
-				commentsCount
+				String(commentsCount)
 			);
 		} else if (showPostTitle) {
 			if (commentsCount === 1)
@@ -39394,7 +39394,7 @@ Icon: ButtonIcon });
 			const { singleCommentLabel, multipleCommentsLabel, ...newAttributes } = oldAttributes;
 			return migrate_text_align_default(newAttributes);
 		},
-		isEligible: ({ multipleCommentsLabel, singleCommentLabel }) => multipleCommentsLabel || singleCommentLabel,
+		isEligible: ({ multipleCommentsLabel, singleCommentLabel }) => !!(multipleCommentsLabel || singleCommentLabel),
 		save: () => null
 	}];
 
