@@ -79695,6 +79695,7 @@ Icon: ButtonIcon });
 			switch (displayType) {
 				case "total-results": return resultsFound;
 				case "range-display": return displayingResults;
+				default: return;
 			}
 		};
 		const buttonPositionControls = [{
