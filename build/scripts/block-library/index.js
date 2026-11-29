@@ -5067,7 +5067,7 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 			children: /* @__PURE__ */ (0, react_jsx_runtime.jsxs)("button", {
 				className: "wp-block-accordion-heading__toggle",
 				style: spacingProps.style,
-				tabIndex: "-1",
+				tabIndex: -1,
 				children: [
 					showIcon && iconPosition === "left" && /* @__PURE__ */ (0, react_jsx_runtime.jsx)("span", {
 						className: "wp-block-accordion-heading__toggle-icon",
