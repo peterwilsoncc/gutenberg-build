@@ -1589,7 +1589,7 @@ _wordpress_server_side_render = __toESM(_wordpress_server_side_render, 1);
 
 // packages/global-styles-engine/build-module/utils/get-global-styles-changes.mjs
 	const globalStylesChangesCache = /* @__PURE__ */ new Map();
-	const EMPTY_ARRAY$18 = [];
+	const EMPTY_ARRAY$19 = [];
 	const translationMap = {
 		caption: (0, _wordpress_i18n.__)("Caption"),
 		link: (0, _wordpress_i18n.__)("Link"),
@@ -1764,7 +1764,7 @@ _wordpress_server_side_render = __toESM(_wordpress_server_side_render, 1);
 				}
 			});
 		}
-		return EMPTY_ARRAY$18;
+		return EMPTY_ARRAY$19;
 	}
 
 // packages/global-styles-engine/build-module/core/selectors.mjs
@@ -6866,9 +6866,9 @@ _wordpress_server_side_render = __toESM(_wordpress_server_side_render, 1);
 	}
 
 // packages/editor/build-module/dataviews/store/private-selectors.mjs
-	const EMPTY_ARRAY$17 = [];
+	const EMPTY_ARRAY$18 = [];
 	function getEntityFields$1(state, kind, name) {
-		return state.fields[kind]?.[name] ?? EMPTY_ARRAY$17;
+		return state.fields[kind]?.[name] ?? EMPTY_ARRAY$18;
 	}
 	function isEntityReady$1(state, kind, name) {
 		return state.isReady[kind]?.[name];
@@ -9899,7 +9899,7 @@ _wordpress_server_side_render = __toESM(_wordpress_server_side_render, 1);
 
 // node_modules/.store/@base-ui/utils@0.5.0--7My7Lubseca8je9LSEweA/node_modules/@base-ui/utils/empty.mjs
 	function NOOP() {}
-	const EMPTY_ARRAY$16 = Object.freeze([]);
+	const EMPTY_ARRAY$17 = Object.freeze([]);
 	const EMPTY_OBJECT$1 = Object.freeze({});
 
 // node_modules/.store/@base-ui/react@1.9.0-uHNeM94OdjIeOtpyYGvL0A/node_modules/@base-ui/react/internals/getStateAttributesProps.mjs
@@ -10234,7 +10234,7 @@ _wordpress_server_side_render = __toESM(_wordpress_server_side_render, 1);
 	* A React.useEffect equivalent that runs once, when the component is mounted.
 	*/
 	function useOnMount(fn) {
-		react.useEffect(fn, EMPTY_ARRAY$16);
+		react.useEffect(fn, EMPTY_ARRAY$17);
 	}
 
 // node_modules/.store/@base-ui/utils@0.5.0--7My7Lubseca8je9LSEweA/node_modules/@base-ui/utils/useAnimationFrame.mjs
@@ -16702,7 +16702,7 @@ _wordpress_server_side_render = __toESM(_wordpress_server_side_render, 1);
 			function isItemAvailable(index) {
 				const element = getElement(index);
 				if (element && !isElementVisible$2(element) || element?.matches(":disabled")) return false;
-				return disabledIndices == null || !isListIndexDisabled(EMPTY_ARRAY$16, index, disabledIndices);
+				return disabledIndices == null || !isListIndexDisabled(EMPTY_ARRAY$17, index, disabledIndices);
 			}
 			function getMatchingIndex(list, string, startIndex = 0) {
 				if (list.length === 0) return -1;
@@ -19052,7 +19052,7 @@ _wordpress_server_side_render = __toESM(_wordpress_server_side_render, 1);
 		else autoHighlightMode = autoHighlight ? "input-change" : false;
 		const [selectedValue, setSelectedValueUnwrapped] = useControlled({
 			controlled: selectedValueProp,
-			default: multiple ? defaultSelectedValue ?? EMPTY_ARRAY$16 : defaultSelectedValue,
+			default: multiple ? defaultSelectedValue ?? EMPTY_ARRAY$17 : defaultSelectedValue,
 			name: "Combobox",
 			state: "selectedValue"
 		});
@@ -19088,10 +19088,10 @@ _wordpress_server_side_render = __toESM(_wordpress_server_side_render, 1);
 		const shouldBypassFiltering = single && !queryChangedAfterOpen && query !== "" && selectedLabelString.length === query.length && collatorFilter.contains(selectedLabelString, query);
 		const filterQuery = shouldBypassFiltering ? "" : filterQueryProp ?? query;
 		const shouldIgnoreExternalFiltering = hasItems && hasFilteredItemsProp && shouldBypassFiltering && (!collection || collection.hasValue(selectedValue, isItemEqualToValue));
-		const flatItems = react.useMemo(() => items ? flattenLeafItems(items) : EMPTY_ARRAY$16, [items]);
+		const flatItems = react.useMemo(() => items ? flattenLeafItems(items) : EMPTY_ARRAY$17, [items]);
 		const filteredItems = react.useMemo(() => {
 			if (filteredItemsProp && !shouldIgnoreExternalFiltering) return filteredItemsProp;
-			if (!items) return EMPTY_ARRAY$16;
+			if (!items) return EMPTY_ARRAY$17;
 			if (isGrouped) {
 				const groupedItems = items;
 				const resultingGroups = [];
@@ -19646,7 +19646,7 @@ _wordpress_server_side_render = __toESM(_wordpress_server_side_render, 1);
 			resetOnPointerLeave: !keepHighlight,
 			orientation: grid ? "horizontal" : void 0,
 			rtl: direction === "rtl",
-			disabledIndices: EMPTY_ARRAY$16,
+			disabledIndices: EMPTY_ARRAY$17,
 			grid: grid ? gridNavigation : void 0,
 			onNavigate(nextActiveIndex, event) {
 				if (!event && !open && !(inline && nextActiveIndex === null) || transitionStatus === "ending") return;
@@ -24525,7 +24525,7 @@ _wordpress_server_side_render = __toESM(_wordpress_server_side_render, 1);
 			orientation,
 			triggerOrientation: virtualFocus ? "vertical" : orientation,
 			rtl: direction === "rtl",
-			disabledIndices: EMPTY_ARRAY$16,
+			disabledIndices: EMPTY_ARRAY$17,
 			onNavigate(nextActiveIndex, event) {
 				store.setActiveIndex(nextActiveIndex, getHighlightReason(event), event?.nativeEvent);
 			},
@@ -24743,7 +24743,7 @@ _wordpress_server_side_render = __toESM(_wordpress_server_side_render, 1);
 
 // node_modules/.store/@base-ui/react@1.9.0-uHNeM94OdjIeOtpyYGvL0A/node_modules/@base-ui/react/internals/composite/item/CompositeItem.mjs
 	function CompositeItem$1(componentProps) {
-		const { render, className, style, state = EMPTY_OBJECT$1, props = EMPTY_ARRAY$16, refs = EMPTY_ARRAY$16, metadata, stateAttributesMapping, tag = "div", ...elementProps } = componentProps;
+		const { render, className, style, state = EMPTY_OBJECT$1, props = EMPTY_ARRAY$17, refs = EMPTY_ARRAY$17, metadata, stateAttributesMapping, tag = "div", ...elementProps } = componentProps;
 		const { compositeProps, compositeRef } = useCompositeItem$1({ metadata });
 		return useRenderElement(tag, componentProps, {
 			state,
@@ -25841,7 +25841,7 @@ _wordpress_server_side_render = __toESM(_wordpress_server_side_render, 1);
 
 // node_modules/.store/@base-ui/react@1.9.0-uHNeM94OdjIeOtpyYGvL0A/node_modules/@base-ui/react/internals/composite/root/useCompositeRoot.mjs
 	function useCompositeRoot(params) {
-		const { loopFocus = true, orientation = "both", grid, onLoop, direction, highlightedIndex: externalHighlightedIndex, onHighlightedIndexChange: externalSetHighlightedIndex, rootRef: externalRef, enableHomeAndEndKeys = false, stopEventPropagation, disabledIndices, modifierKeys = EMPTY_ARRAY$16 } = params;
+		const { loopFocus = true, orientation = "both", grid, onLoop, direction, highlightedIndex: externalHighlightedIndex, onHighlightedIndexChange: externalSetHighlightedIndex, rootRef: externalRef, enableHomeAndEndKeys = false, stopEventPropagation, disabledIndices, modifierKeys = EMPTY_ARRAY$17 } = params;
 		const [internalHighlightedIndex, internalSetHighlightedIndex] = react.useState(0);
 		const isGrid = grid != null;
 		const rootRef = react.useRef(null);
@@ -25999,7 +25999,7 @@ _wordpress_server_side_render = __toESM(_wordpress_server_side_render, 1);
 
 // node_modules/.store/@base-ui/react@1.9.0-uHNeM94OdjIeOtpyYGvL0A/node_modules/@base-ui/react/internals/composite/root/CompositeRoot.mjs
 	function CompositeRoot(componentProps) {
-		const { render, className, style, refs = EMPTY_ARRAY$16, props = EMPTY_ARRAY$16, state = EMPTY_OBJECT$1, stateAttributesMapping, highlightedIndex: highlightedIndexProp, onHighlightedIndexChange: onHighlightedIndexChangeProp, orientation, grid, loopFocus, onLoop, enableHomeAndEndKeys, onMapChange: onMapChangeProp, stopEventPropagation = true, rootRef, disabledIndices, modifierKeys, highlightItemOnHover = false, tag = "div", ...elementProps } = componentProps;
+		const { render, className, style, refs = EMPTY_ARRAY$17, props = EMPTY_ARRAY$17, state = EMPTY_OBJECT$1, stateAttributesMapping, highlightedIndex: highlightedIndexProp, onHighlightedIndexChange: onHighlightedIndexChangeProp, orientation, grid, loopFocus, onLoop, enableHomeAndEndKeys, onMapChange: onMapChangeProp, stopEventPropagation = true, rootRef, disabledIndices, modifierKeys, highlightItemOnHover = false, tag = "div", ...elementProps } = componentProps;
 		const direction = useDirection();
 		const { props: defaultProps, highlightedIndex, onHighlightedIndexChange, elementsRef, onMapChange: onMapChangeUnwrapped, relayKeyboardEvent } = useCompositeRoot({
 			grid,
@@ -26729,7 +26729,7 @@ _wordpress_server_side_render = __toESM(_wordpress_server_side_render, 1);
 		const name = fieldName ?? nameProp;
 		const [value, setValueUnwrapped] = useControlled({
 			controlled: valueProp,
-			default: multiple ? defaultValue ?? EMPTY_ARRAY$16 : defaultValue,
+			default: multiple ? defaultValue ?? EMPTY_ARRAY$17 : defaultValue,
 			name: "Select",
 			state: "value"
 		});
@@ -26929,7 +26929,7 @@ _wordpress_server_side_render = __toESM(_wordpress_server_side_render, 1);
 			listRef,
 			activeIndex,
 			selectedIndex,
-			disabledIndices: EMPTY_ARRAY$16,
+			disabledIndices: EMPTY_ARRAY$17,
 			onNavigate(nextActiveIndex) {
 				if (nextActiveIndex === null && !open) return;
 				store.set("activeIndex", nextActiveIndex);
@@ -28832,7 +28832,7 @@ _wordpress_server_side_render = __toESM(_wordpress_server_side_render, 1);
 				orientation,
 				onHighlightedIndexChange: setHighlightedTabIndex,
 				onMapChange: setTabMap,
-				disabledIndices: EMPTY_ARRAY$16
+				disabledIndices: EMPTY_ARRAY$17
 			})
 		});
 	});
@@ -55135,7 +55135,7 @@ Icon: ButtonIcon });
 			blockName
 		])];
 	}
-	const EMPTY_ARRAY$15 = [];
+	const EMPTY_ARRAY$16 = [];
 	/**
 	* Checks whether a style variation is empty.
 	* @param root0
@@ -55153,7 +55153,7 @@ Icon: ButtonIcon });
 	*/
 	function useCurrentMergeThemeStyleVariationsWithUserConfig(properties = []) {
 		const { variationsFromTheme } = (0, _wordpress_data.useSelect)((select) => {
-			return { variationsFromTheme: select(_wordpress_core_data.store).__experimentalGetCurrentThemeGlobalStylesVariations?.() || EMPTY_ARRAY$15 };
+			return { variationsFromTheme: select(_wordpress_core_data.store).__experimentalGetCurrentThemeGlobalStylesVariations?.() || EMPTY_ARRAY$16 };
 		}, []);
 		const { user: userVariation } = (0, _wordpress_element.useContext)(GlobalStylesContext);
 		return (0, _wordpress_element.useMemo)(() => {
@@ -68202,7 +68202,7 @@ Icon: ButtonIcon });
 	}
 
 // packages/global-styles-ui/build-module/presets/use-presets.mjs
-	const EMPTY_ARRAY$14 = [];
+	const EMPTY_ARRAY$15 = [];
 	/**
 	* Read + mutate the preset array stored at `${settingsPath}.${origin}`.
 	*
@@ -68215,8 +68215,8 @@ Icon: ButtonIcon });
 	*/
 	function usePresets(settingsPath, origin) {
 		const path = `${settingsPath}.${origin}`;
-		const [presets = EMPTY_ARRAY$14, setPresets] = useSetting(path);
-		const [basePresets = EMPTY_ARRAY$14] = useSetting(path, void 0, "base");
+		const [presets = EMPTY_ARRAY$15, setPresets] = useSetting(path);
+		const [basePresets = EMPTY_ARRAY$15] = useSetting(path, void 0, "base");
 		return {
 			presets,
 			basePresets,
@@ -69167,7 +69167,7 @@ Icon: ButtonIcon });
 		per_page: 100,
 		page: 1
 	};
-	const EMPTY_ARRAY$13 = [];
+	const EMPTY_ARRAY$14 = [];
 	function useGlobalStylesRevisions({ query } = {}) {
 		const { user: userConfig } = (0, _wordpress_element.useContext)(GlobalStylesContext);
 		const _query = (0, _wordpress_element.useMemo)(() => ({
@@ -69181,9 +69181,9 @@ Icon: ButtonIcon });
 			const _isDirty = dirtyEntityRecords.length > 0;
 			const globalStylesId = __experimentalGetCurrentGlobalStylesId();
 			const _revisionsCount = (globalStylesId ? getEntityRecord("root", "globalStyles", globalStylesId) : void 0)?._links?.["version-history"]?.[0]?.count ?? 0;
-			const globalStylesRevisions = globalStylesId ? getRevisions("root", "globalStyles", globalStylesId, _query) || EMPTY_ARRAY$13 : EMPTY_ARRAY$13;
+			const globalStylesRevisions = globalStylesId ? getRevisions("root", "globalStyles", globalStylesId, _query) || EMPTY_ARRAY$14 : EMPTY_ARRAY$14;
 			return {
-				authors: getUsers(SITE_EDITOR_AUTHORS_QUERY) || EMPTY_ARRAY$13,
+				authors: getUsers(SITE_EDITOR_AUTHORS_QUERY) || EMPTY_ARRAY$14,
 				currentUser: _currentUser,
 				isDirty: _isDirty,
 				revisions: globalStylesRevisions,
@@ -69198,7 +69198,7 @@ Icon: ButtonIcon });
 		}, [_query]);
 		return (0, _wordpress_element.useMemo)(() => {
 			if (!authors.length || isLoadingGlobalStylesRevisions) return {
-				revisions: EMPTY_ARRAY$13,
+				revisions: EMPTY_ARRAY$14,
 				hasUnsavedChanges: isDirty,
 				isLoading: true,
 				revisionsCount
@@ -69606,7 +69606,7 @@ Icon: ButtonIcon });
 			children: label
 		});
 	}
-	const EMPTY_ARRAY$12 = [];
+	const EMPTY_ARRAY$13 = [];
 	function ActionButton({ action, selectedItems, actionInProgress, onAction, isMenuItem }) {
 		const selectedEligibleItems = (0, _wordpress_element.useMemo)(() => selectedItems.filter((item) => !action.isEligible || action.isEligible(item)), [action, selectedItems]);
 		const onClick = () => {
@@ -69638,7 +69638,7 @@ Icon: ButtonIcon });
 			focusableWhenDisabled: false,
 			onClick: () => {
 				onClearSelection?.();
-				onChangeSelection(EMPTY_ARRAY$12);
+				onChangeSelection(EMPTY_ARRAY$13);
 			}
 		});
 		const renderActions = (isMenuItem = false) => actionsToShow.map((action) => /* @__PURE__ */ (0, react_jsx_runtime.jsx)(ActionButton, {
@@ -69747,7 +69747,7 @@ Icon: ButtonIcon });
 		})] });
 	}
 	function BulkActionToolbar({ selectionCheckboxRef, onActionInProgressChange, onClearSelection } = {}) {
-		const { data, selection, actions = EMPTY_ARRAY$12, onChangeSelection, getItemId, view } = (0, _wordpress_element.useContext)(DataViewsContext);
+		const { data, selection, actions = EMPTY_ARRAY$13, onChangeSelection, getItemId, view } = (0, _wordpress_element.useContext)(DataViewsContext);
 		return /* @__PURE__ */ (0, react_jsx_runtime.jsx)(BulkActionsContent, {
 			selectionCheckboxRef,
 			onActionInProgressChange,
@@ -71939,7 +71939,7 @@ Icon: ButtonIcon });
 	var dataviews_pagination_default = (0, _wordpress_element.memo)(DataViewsPagination);
 
 // packages/dataviews/build-module/components/dataviews-picker-footer/index.mjs
-	const EMPTY_ARRAY$11 = [];
+	const EMPTY_ARRAY$12 = [];
 	function useIsMultiselectPicker(actions) {
 		return (0, _wordpress_element.useMemo)(() => {
 			return !!actions?.length && actions?.every((action) => action.supportsBulk);
@@ -72000,7 +72000,7 @@ Icon: ButtonIcon });
 		});
 	}
 	function PickerBulkSelectionInfo() {
-		const { data, selection, onChangeSelection, getItemId, actions = EMPTY_ARRAY$11, paginationInfo, view } = (0, _wordpress_element.useContext)(DataViewsContext);
+		const { data, selection, onChangeSelection, getItemId, actions = EMPTY_ARRAY$12, paginationInfo, view } = (0, _wordpress_element.useContext)(DataViewsContext);
 		const isMultiselect = useIsMultiselectPicker(actions);
 		const selectedItems = (0, _wordpress_element.useMemo)(() => data.filter((item) => selection.includes(getItemId(item))), [
 			selection,
@@ -72028,7 +72028,7 @@ Icon: ButtonIcon });
 		});
 	}
 	function PickerActions({ className }) {
-		const { data, selection, getItemId, actions = EMPTY_ARRAY$11 } = (0, _wordpress_element.useContext)(DataViewsContext);
+		const { data, selection, getItemId, actions = EMPTY_ARRAY$12 } = (0, _wordpress_element.useContext)(DataViewsContext);
 		const selectedItems = (0, _wordpress_element.useMemo)(() => data.filter((item) => selection.includes(getItemId(item))), [
 			selection,
 			getItemId,
@@ -72054,7 +72054,7 @@ Icon: ButtonIcon });
 		});
 	}
 	function DataViewsPickerFooter({ children, className }) {
-		const { actions = EMPTY_ARRAY$11, paginationInfo, view } = (0, _wordpress_element.useContext)(DataViewsContext);
+		const { actions = EMPTY_ARRAY$12, paginationInfo, view } = (0, _wordpress_element.useContext)(DataViewsContext);
 		const hasPagination = !view.infiniteScrollEnabled && !!paginationInfo.totalItems && paginationInfo.totalPages > 1;
 		if ((children === void 0 || children === null) && !actions.length && !hasPagination) return null;
 		return /* @__PURE__ */ (0, react_jsx_runtime.jsx)(Stack, {
@@ -79590,18 +79590,18 @@ If there's a particular need for this, please submit a feature request at https:
 	}));
 
 // packages/dataviews/build-module/components/dataviews-filters/utils.mjs
-	const EMPTY_ARRAY$10 = [];
+	const EMPTY_ARRAY$11 = [];
 	const getCurrentValue = (filterDefinition, currentFilter) => {
 		if (filterDefinition.singleSelection) return currentFilter?.value;
 		if (Array.isArray(currentFilter?.value)) return currentFilter.value;
 		if (!Array.isArray(currentFilter?.value) && !!currentFilter?.value) return [currentFilter.value];
-		return EMPTY_ARRAY$10;
+		return EMPTY_ARRAY$11;
 	};
 
 // packages/dataviews/build-module/hooks/use-elements.mjs
-	const EMPTY_ARRAY$9 = [];
+	const EMPTY_ARRAY$10 = [];
 	function useElements({ elements, getElements }) {
-		const staticElements = Array.isArray(elements) && elements.length > 0 ? elements : EMPTY_ARRAY$9;
+		const staticElements = Array.isArray(elements) && elements.length > 0 ? elements : EMPTY_ARRAY$10;
 		const [records, setRecords] = (0, _wordpress_element.useState)(staticElements);
 		const [isLoading, setIsLoading] = (0, _wordpress_element.useState)(false);
 		(0, _wordpress_element.useEffect)(() => {
@@ -84242,7 +84242,7 @@ If there's a particular need for this, please submit a feature request at https:
 	const isItemClickable = () => false;
 	const dataViewsPickerLayouts = VIEW_LAYOUTS.filter((viewLayout) => viewLayout.isPicker);
 	const defaultGetItemId = (item) => item.id;
-	const EMPTY_ARRAY$8 = [];
+	const EMPTY_ARRAY$9 = [];
 	const DEFAULT_PICKER_LAYOUTS = {
 		pickerGrid: true,
 		pickerTable: true
@@ -84275,7 +84275,7 @@ If there's a particular need for this, please submit a feature request at https:
 			/* @__PURE__ */ (0, react_jsx_runtime.jsx)(DataViewsPickerFooter, {})
 		] });
 	}
-	function DataViewsPicker({ view, onChangeView, fields, search = true, searchLabel = void 0, actions = EMPTY_ARRAY$8, data, getItemId = defaultGetItemId, isLoading = false, paginationInfo, defaultLayouts: defaultLayoutsProperty = DEFAULT_PICKER_LAYOUTS, selection, onChangeSelection, children, config = { perPageSizes: [
+	function DataViewsPicker({ view, onChangeView, fields, search = true, searchLabel = void 0, actions = EMPTY_ARRAY$9, data, getItemId = defaultGetItemId, isLoading = false, paginationInfo, defaultLayouts: defaultLayoutsProperty = DEFAULT_PICKER_LAYOUTS, selection, onChangeSelection, children, config = { perPageSizes: [
 		10,
 		20,
 		50,
@@ -85849,7 +85849,7 @@ If there's a particular need for this, please submit a feature request at https:
 	function normalizeSearchInput(input = "") {
 		return (0, import_remove_accents.default)(input.trim().toLowerCase());
 	}
-	const EMPTY_ARRAY$7 = [];
+	const EMPTY_ARRAY$8 = [];
 	/**
 	* Applies the filtering, sorting and pagination to the raw data based on the view configuration.
 	*
@@ -85861,7 +85861,7 @@ If there's a particular need for this, please submit a feature request at https:
 	*/
 	function filterSortAndPaginate(data, view, fields) {
 		if (!data) return {
-			data: EMPTY_ARRAY$7,
+			data: EMPTY_ARRAY$8,
 			paginationInfo: {
 				totalItems: 0,
 				totalPages: 0
@@ -86090,7 +86090,7 @@ If there's a particular need for this, please submit a feature request at https:
 
 // packages/global-styles-ui/build-module/screen-revisions/index.mjs
 	const PAGE_SIZE$1 = 10;
-	const EMPTY_ARRAY$6 = [];
+	const EMPTY_ARRAY$7 = [];
 	const DEFAULT_VIEW = {
 		type: "pickerActivity",
 		titleField: "date",
@@ -86135,7 +86135,7 @@ If there's a particular need for this, please submit a feature request at https:
 			closeRevisions();
 		}, [setUserConfig, closeRevisions]);
 		const currentlySelectedRevisionId = currentlySelectedRevision?.id;
-		const selection = (0, _wordpress_element.useMemo)(() => currentlySelectedRevisionId !== void 0 ? [String(currentlySelectedRevisionId)] : EMPTY_ARRAY$6, [currentlySelectedRevisionId]);
+		const selection = (0, _wordpress_element.useMemo)(() => currentlySelectedRevisionId !== void 0 ? [String(currentlySelectedRevisionId)] : EMPTY_ARRAY$7, [currentlySelectedRevisionId]);
 		const onChangeSelection = (0, _wordpress_element.useCallback)((newSelection) => {
 			if (!newSelection.length) return;
 			goTo(`/revisions/${newSelection[newSelection.length - 1]}`);
@@ -92083,7 +92083,7 @@ If there's a particular need for this, please submit a feature request at https:
 	}
 
 // packages/editor/build-module/components/post-author/index.mjs
-	const EMPTY_ARRAY$5 = [];
+	const EMPTY_ARRAY$6 = [];
 	const SEARCH_DEBOUNCE_MS = 300;
 	const isSameAuthor = (authorA, authorB) => authorA.value === authorB.value;
 	/**
@@ -92098,7 +92098,7 @@ If there's a particular need for this, please submit a feature request at https:
 		const { editPost } = (0, _wordpress_data.useDispatch)(store);
 		const { items, value, isLoading } = useAuthorsQuery(search);
 		const isSearching = isLoading || inputValue !== search;
-		const authors = isSearching ? EMPTY_ARRAY$5 : items;
+		const authors = isSearching ? EMPTY_ARRAY$6 : items;
 		function onInputValueChange(nextInputValue) {
 			setInputValue(nextInputValue);
 			if (!nextInputValue) {
@@ -93973,7 +93973,7 @@ If there's a particular need for this, please submit a feature request at https:
 	*
 	* @type {Array<any>}
 	*/
-	const EMPTY_ARRAY$4 = [];
+	const EMPTY_ARRAY$5 = [];
 	const DEFAULT_QUERY$1 = {
 		per_page: 100,
 		_fields: "id,name",
@@ -94015,9 +94015,9 @@ If there's a particular need for this, please submit a feature request at https:
 	* @return {React.ReactNode} The rendered flat term selector component.
 	*/
 	function FlatTermSelector({ slug }) {
-		const [values, setValues] = (0, _wordpress_element.useState)(EMPTY_ARRAY$4);
+		const [values, setValues] = (0, _wordpress_element.useState)(EMPTY_ARRAY$5);
 		const [inputValue, setInputValue] = (0, _wordpress_element.useState)("");
-		const [suggestions, setSuggestions] = (0, _wordpress_element.useState)(EMPTY_ARRAY$4);
+		const [suggestions, setSuggestions] = (0, _wordpress_element.useState)(EMPTY_ARRAY$5);
 		const [isSearching, setIsSearching] = (0, _wordpress_element.useState)(false);
 		const lastSearchRef = (0, _wordpress_element.useRef)("");
 		const pendingTermsRef = (0, _wordpress_element.useRef)(/* @__PURE__ */ new Set());
@@ -94030,7 +94030,7 @@ If there's a particular need for this, please submit a feature request at https:
 			const { getEntityRecords, getEntityRecord, hasFinishedResolution } = select(_wordpress_core_data.store);
 			const post = getCurrentPost();
 			const _taxonomy = getEntityRecord("root", "taxonomy", slug);
-			const _termIds = _taxonomy ? getEditedPostAttribute(_taxonomy.rest_base) : EMPTY_ARRAY$4;
+			const _termIds = _taxonomy ? getEditedPostAttribute(_taxonomy.rest_base) : EMPTY_ARRAY$5;
 			const canCreate = !!_taxonomy && !!post._links?.["wp:action-create-" + _taxonomy.rest_base];
 			const canAssign = !!_taxonomy && !!post._links?.["wp:action-assign-" + _taxonomy.rest_base];
 			if (!canAssign) return { hasAssignAction: canAssign };
@@ -94044,7 +94044,7 @@ If there's a particular need for this, please submit a feature request at https:
 				hasAssignAction: canAssign,
 				taxonomy: _taxonomy,
 				termIds: _termIds,
-				terms: _termIds?.length ? getEntityRecords("taxonomy", slug, query) : EMPTY_ARRAY$4,
+				terms: _termIds?.length ? getEntityRecords("taxonomy", slug, query) : EMPTY_ARRAY$5,
 				hasResolvedTerms: hasFinishedResolution("getEntityRecords", [
 					"taxonomy",
 					slug,
@@ -94097,7 +94097,7 @@ If there's a particular need for this, please submit a feature request at https:
 		}
 		function assignTerm(termId) {
 			const assignedTermIds = registry.select(store).getEditedPostAttribute(taxonomy.rest_base);
-			if (!assignedTermIds?.includes(termId)) onUpdateTerms([...assignedTermIds ?? EMPTY_ARRAY$4, termId]);
+			if (!assignedTermIds?.includes(termId)) onUpdateTerms([...assignedTermIds ?? EMPTY_ARRAY$5, termId]);
 		}
 		async function createTerm(name) {
 			const pendingTerm = {
@@ -94167,7 +94167,7 @@ If there's a particular need for this, please submit a feature request at https:
 		function onInputValueChange(nextInputValue) {
 			setInputValue(nextInputValue);
 			lastSearchRef.current = nextInputValue;
-			setSuggestions(EMPTY_ARRAY$4);
+			setSuggestions(EMPTY_ARRAY$5);
 			if (!nextInputValue) {
 				debouncedSearch.cancel();
 				setIsSearching(false);
@@ -94322,7 +94322,7 @@ If there's a particular need for this, please submit a feature request at https:
 		[RECEIVE_INTERMEDIATE_RESULTS]: true
 	};
 	const MIN_TERMS_COUNT_FOR_FILTER = 8;
-	const EMPTY_ARRAY$3 = [];
+	const EMPTY_ARRAY$4 = [];
 	const SPEAK_DEBOUNCE_MS = 500;
 	function getResultCount(termsTree) {
 		let count = 0;
@@ -94433,13 +94433,13 @@ If there's a particular need for this, please submit a feature request at https:
 			return {
 				hasCreateAction: _taxonomy ? !!post._links?.["wp:action-create-" + _taxonomy.rest_base] : false,
 				hasAssignAction: _taxonomy ? !!post._links?.["wp:action-assign-" + _taxonomy.rest_base] : false,
-				terms: _taxonomy ? getEditedPostAttribute(_taxonomy.rest_base) : EMPTY_ARRAY$3,
+				terms: _taxonomy ? getEditedPostAttribute(_taxonomy.rest_base) : EMPTY_ARRAY$4,
 				loading: isResolving("getEntityRecords", [
 					"taxonomy",
 					slug,
 					DEFAULT_QUERY
 				]),
-				availableTerms: getEntityRecords("taxonomy", slug, DEFAULT_QUERY) || EMPTY_ARRAY$3,
+				availableTerms: getEntityRecords("taxonomy", slug, DEFAULT_QUERY) || EMPTY_ARRAY$4,
 				taxonomy: _taxonomy
 			};
 		}, [slug]);
@@ -108127,6 +108127,43 @@ If there's a particular need for this, please submit a feature request at https:
 	(0, _wordpress_hooks.addFilter)("blocks.switchToBlockType.transformedBlock", "core/notes/addTransforms", addTransforms);
 	(0, _wordpress_hooks.addFilter)("blocks.registerBlockType", "core/notes/addMergeCallback", addMergeCallback);
 
+// packages/editor/build-module/hooks/note-sync.mjs
+/**
+	* Declares the note IDs of a block as a list of unique items.
+	*
+	* During real-time collaboration, this keeps the notes of every collaborator
+	* when several of them add or remove notes on the same block at the same
+	* time. Without it, one collaborator's list of note IDs replaces the other's.
+	*
+	* The declaration lives here, with the other note hooks, because the block
+	* editor adds the `metadata` attribute without knowing about notes.
+	*
+	* @param settings Block type settings.
+	* @return Filtered block type settings.
+	*/
+	function addNoteIdSchema(settings) {
+		const metadata = settings.attributes.metadata;
+		return {
+			...settings,
+			attributes: {
+				...settings.attributes,
+				metadata: {
+					type: "object",
+					...metadata,
+					properties: {
+						...metadata?.properties,
+						noteId: {
+							type: "array",
+							items: { type: "number" },
+							uniqueItems: true
+						}
+					}
+				}
+			}
+		};
+	}
+	(0, _wordpress_hooks.addFilter)("blocks.registerBlockType", "core/notes/addNoteIdSchema", addNoteIdSchema);
+
 // packages/editor/build-module/bindings/pattern-overrides.mjs
 	const CONTENT = "content";
 	/**
@@ -113729,7 +113766,7 @@ ${Array.from({ length: 3 }, (_, index) => `.collaborators-overlay-block-label-it
 
 // packages/editor/build-module/components/post-revisions-timeline/index.mjs
 	const PAGE_SIZE = 10;
-	const EMPTY_ARRAY$2 = [];
+	const EMPTY_ARRAY$3 = [];
 	const defaultLayouts = { pickerActivity: true };
 	const baseView = {
 		type: "pickerActivity",
@@ -113811,7 +113848,7 @@ ${Array.from({ length: 3 }, (_, index) => `.collaborators-overlay-block-label-it
 				enableHiding: false
 			}
 		], [revisionKey, currentRevisionId]);
-		const { data: shownRevisions, paginationInfo } = (0, _wordpress_element.useMemo)(() => filterSortAndPaginate(revisions || EMPTY_ARRAY$2, view, fields), [
+		const { data: shownRevisions, paginationInfo } = (0, _wordpress_element.useMemo)(() => filterSortAndPaginate(revisions || EMPTY_ARRAY$3, view, fields), [
 			revisions,
 			view,
 			fields
@@ -113831,7 +113868,7 @@ ${Array.from({ length: 3 }, (_, index) => `.collaborators-overlay-block-label-it
 			revisionKey,
 			view.perPage
 		]);
-		const selection = (0, _wordpress_element.useMemo)(() => currentRevisionId ? [String(currentRevisionId)] : EMPTY_ARRAY$2, [currentRevisionId]);
+		const selection = (0, _wordpress_element.useMemo)(() => currentRevisionId ? [String(currentRevisionId)] : EMPTY_ARRAY$3, [currentRevisionId]);
 		const onChangeSelection = (0, _wordpress_element.useCallback)((newSelection) => {
 			if (newSelection.length === 0) return;
 			const selectedId = newSelection[newSelection.length - 1];
@@ -114596,9 +114633,9 @@ ${Array.from({ length: 3 }, (_, index) => `.collaborators-overlay-block-label-it
 	};
 
 // packages/editor/build-module/components/collab-sidebar/rich-text-control/utils.mjs
-	const EMPTY_ARRAY$1 = [];
+	const EMPTY_ARRAY$2 = [];
 	function getAllowedFormats({ allowedFormats, disableFormats }) {
-		if (disableFormats) return EMPTY_ARRAY$1;
+		if (disableFormats) return EMPTY_ARRAY$2;
 		return allowedFormats;
 	}
 
@@ -115700,6 +115737,7 @@ ${Array.from({ length: 3 }, (_, index) => `.collaborators-overlay-block-label-it
 
 // packages/editor/build-module/components/collab-sidebar/hooks.mjs
 	const { cleanEmptyObject } = unlock$5(_wordpress_block_editor.privateApis);
+	const EMPTY_ARRAY$1 = [];
 	/**
 	* Unsent note drafts, keyed by block client ID for new notes and note ID for replies.
 	*/
@@ -115716,6 +115754,12 @@ ${Array.from({ length: 3 }, (_, index) => `.collaborators-overlay-block-label-it
 			const { getClientIdsWithDescendants } = select(_wordpress_block_editor.store);
 			return { clientIds: getClientIdsWithDescendants() };
 		}, []);
+		const hasThreads = !!threads?.length;
+		const noteIdsByBlock = (0, _wordpress_data.useSelect)((select) => {
+			if (!hasThreads) return EMPTY_ARRAY$1;
+			const { getClientIdsWithDescendants, getBlockAttributes: selectBlockAttributes } = select(_wordpress_block_editor.store);
+			return getClientIdsWithDescendants().map((clientId) => selectBlockAttributes(clientId)?.metadata?.noteId);
+		}, [hasThreads]);
 		const { notes, unresolvedNotes } = (0, _wordpress_element.useMemo)(() => {
 			if (!threads || threads.length === 0) return {
 				notes: [],
@@ -115723,9 +115767,8 @@ ${Array.from({ length: 3 }, (_, index) => `.collaborators-overlay-block-label-it
 			};
 			const blocksWithNotes = {};
 			const clientIdsByNoteId = /* @__PURE__ */ new Map();
-			for (const clientId of clientIds) {
-				const metadata = getBlockAttributes(clientId)?.metadata;
-				const noteIds = getNoteIdsFromMetadata(metadata);
+			for (const [index, clientId] of clientIds.entries()) {
+				const noteIds = getNoteIdsFromMetadata({ noteId: noteIdsByBlock[index] });
 				if (noteIds.length === 0) continue;
 				blocksWithNotes[clientId] = noteIds;
 				for (const noteId of noteIds) {
@@ -115780,6 +115823,7 @@ ${Array.from({ length: 3 }, (_, index) => `.collaborators-overlay-block-label-it
 			};
 		}, [
 			clientIds,
+			noteIdsByBlock,
 			threads,
 			getBlockAttributes
 		]);
