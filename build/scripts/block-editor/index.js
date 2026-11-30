@@ -65260,23 +65260,25 @@ Icon: ButtonIcon });
 	* Puts the caret back when iOS moves it out of a field right after focus
 	* moved there from the wrapper, as the editing host. Moving focus soon after
 	* a tap makes WebKit reset its text gestures, and UIKit then repeats the tap
-	* at the top left corner of the page, moving the caret there. Focus stays in
-	* the field, so only that repeat leaves the caret outside it.
+	* at the top left corner of the page, moving the caret there or clearing the
+	* selection. Focus stays in the field, so only that repeat leaves the field
+	* without the caret.
 	*/
 	function useRestoreTapCaret() {
 		return (0, _wordpress_compose.useRefEffect)((node) => {
 			const { ownerDocument } = node;
 			const selection = ownerDocument.defaultView.getSelection();
 			let caret;
+			let field;
 			function onFocusIn(event) {
-				caret = event.relatedTarget === node && selection.rangeCount && event.target.contains(selection.anchorNode) ? selection.getRangeAt(0).cloneRange() : void 0;
+				field = event.target;
+				caret = event.relatedTarget === node && field.contentEditable === "true" && selection.rangeCount && field.contains(selection.anchorNode) ? selection.getRangeAt(0).cloneRange() : void 0;
 			}
 			function forget() {
 				caret = void 0;
 			}
 			function onSelectionChange() {
-				const { activeElement } = ownerDocument;
-				if (caret && selection.anchorNode && !activeElement?.contains(selection.anchorNode)) {
+				if (caret && ownerDocument.activeElement === field && !field.contains(selection.anchorNode)) {
 					selection.removeAllRanges();
 					selection.addRange(caret);
 					caret = void 0;
