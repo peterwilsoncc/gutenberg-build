@@ -30839,7 +30839,7 @@ Icon: ButtonIcon });
 // packages/block-library/build-module/avatar/hooks.mjs
 	function getAvatarSizes(sizes) {
 		const minSize = sizes ? sizes[0] : 24;
-		const maxSize = sizes ? sizes[sizes.length - 1] : 96;
+		const maxSize = sizes ? Number(sizes[sizes.length - 1]) : 96;
 		return {
 			minSize,
 			maxSize: Math.floor(maxSize * 2.5)
@@ -30938,7 +30938,7 @@ Icon: ButtonIcon });
 	* Discussion settings where the default avatar is chosen. Only users who can
 	* manage the site's settings get it, since nobody else can act on it.
 	*
-	* @return {React.ReactNode|null} Help text, or `null` when the user can't manage settings.
+	* @return Help text, or `null` when the user can't manage settings.
 	*/
 	function useAvatarHelpText() {
 		if (!(0, _wordpress_data.useSelect)((select) => select(_wordpress_core_data.store).canUser("update", {
@@ -30953,13 +30953,13 @@ Icon: ButtonIcon });
 	/**
 	* Renders the inspector controls for the `core/avatar` block.
 	*
-	* @param {Object}   props               React props.
-	* @param {Function} props.setAttributes Callback for updating block attributes.
-	* @param {Object}   props.avatar        Avatar data returned by `useCommentAvatar` or `useUserAvatar`, with the `minSize` and `maxSize` bounds of the size control.
-	* @param {Object}   props.attributes    Block attributes: `size`, `isLink`, `linkTarget` and `userId`.
-	* @param {boolean}  props.selectUser    Whether to render the user selection control.
+	* @param props               React props.
+	* @param props.setAttributes Callback for updating block attributes.
+	* @param props.avatar        Avatar data returned by `useCommentAvatar` or `useUserAvatar`, with the `minSize` and `maxSize` bounds of the size control.
+	* @param props.attributes    Block attributes: `size`, `isLink`, `linkTarget` and `userId`.
+	* @param props.selectUser    Whether to render the user selection control.
 	*
-	* @return {React.JSX.Element} React element.
+	* @return React element.
 	*/
 	const AvatarInspectorControls = ({ setAttributes, avatar, attributes, selectUser }) => {
 		const dropdownMenuProps = useToolsPanelDropdownMenuProps();
@@ -31036,11 +31036,11 @@ Icon: ButtonIcon });
 	* profile. The link is inert in the editor: it points at a fragment and its
 	* click handler prevents navigation.
 	*
-	* @param {Object}          props          React props.
-	* @param {React.ReactNode} props.children Avatar image to wrap.
-	* @param {boolean}         props.isLink   Whether to wrap the children in a link.
+	* @param props          React props.
+	* @param props.children Avatar image to wrap.
+	* @param props.isLink   Whether to wrap the children in a link.
 	*
-	* @return {React.ReactNode} The children, wrapped in a link when `isLink` is true.
+	* @return The children, wrapped in a link when `isLink` is true.
 	*/
 	const AvatarLinkWrapper = ({ children, isLink }) => isLink ? /* @__PURE__ */ (0, react_jsx_runtime.jsx)("a", {
 		href: "#avatar-pseudo-link",
@@ -31052,14 +31052,14 @@ Icon: ButtonIcon });
 	* Renders the avatar image inside a `ResizableBox` so its size can be adjusted
 	* by dragging. Resizing keeps the aspect ratio and updates the `size` attribute.
 	*
-	* @param {Object}   props               React props.
-	* @param {Function} props.setAttributes Callback for updating block attributes.
-	* @param {Object}   props.attributes    Block attributes: `size` and `isLink`, plus the border and shadow support values applied to the image.
-	* @param {Object}   props.avatar        Avatar data returned by `useCommentAvatar` or `useUserAvatar`, with the image `src` and `alt` and the `minSize` and `maxSize` resize bounds.
-	* @param {Object}   props.blockProps    Props returned by `useBlockProps`, applied to the wrapper element.
-	* @param {boolean}  props.isSelected    Whether the block is selected. Resize handles are only shown when it is.
+	* @param props               React props.
+	* @param props.setAttributes Callback for updating block attributes.
+	* @param props.attributes    Block attributes: `size` and `isLink`, plus the border and shadow support values applied to the image.
+	* @param props.avatar        Avatar data returned by `useCommentAvatar` or `useUserAvatar`, with the image `src` and `alt` and the `minSize` and `maxSize` resize bounds.
+	* @param props.blockProps    Props returned by `useBlockProps`, applied to the wrapper element.
+	* @param props.isSelected    Whether the block is selected. Resize handles are only shown when it is.
 	*
-	* @return {React.JSX.Element} React element.
+	* @return React element.
 	*/
 	const ResizableAvatar = ({ setAttributes, attributes, avatar, blockProps, isSelected }) => {
 		const borderProps = (0, _wordpress_block_editor.__experimentalUseBorderProps)(attributes);
@@ -31076,7 +31076,7 @@ Icon: ButtonIcon });
 					},
 					showHandle: isSelected,
 					onResizeStop: (event, direction, elt, delta) => {
-						setAttributes({ size: parseInt(attributes.size + (delta.height || delta.width), 10) });
+						setAttributes({ size: parseInt(String(attributes.size + (delta.height || delta.width)), 10) });
 					},
 					lockAspectRatio: true,
 					enable: {
@@ -31105,13 +31105,13 @@ Icon: ButtonIcon });
 	* `commentId` context. The user selection control is not offered here because
 	* the author is determined by the comment.
 	*
-	* @param {Object}   props               React props.
-	* @param {Object}   props.attributes    Block attributes.
-	* @param {Object}   props.context       Inherited context, from which the comment ID is read.
-	* @param {Function} props.setAttributes Callback for updating block attributes.
-	* @param {boolean}  props.isSelected    Whether the block is selected.
+	* @param props               React props.
+	* @param props.attributes    Block attributes.
+	* @param props.context       Inherited context, from which the comment ID is read.
+	* @param props.setAttributes Callback for updating block attributes.
+	* @param props.isSelected    Whether the block is selected.
 	*
-	* @return {React.JSX.Element} React element.
+	* @return React element.
 	*/
 	const CommentEdit = ({ attributes, context, setAttributes, isSelected }) => {
 		const { commentId } = context;
@@ -31135,13 +31135,13 @@ Icon: ButtonIcon });
 	* attribute when set, and otherwise from the author of the post identified by
 	* the `postType` and `postId` context.
 	*
-	* @param {Object}   props               React props.
-	* @param {Object}   props.attributes    Block attributes, from which the `userId` is read.
-	* @param {Object}   props.context       Inherited context, from which the post type and post ID are read.
-	* @param {Function} props.setAttributes Callback for updating block attributes.
-	* @param {boolean}  props.isSelected    Whether the block is selected.
+	* @param props               React props.
+	* @param props.attributes    Block attributes, from which the `userId` is read.
+	* @param props.context       Inherited context, from which the post type and post ID are read.
+	* @param props.setAttributes Callback for updating block attributes.
+	* @param props.isSelected    Whether the block is selected.
 	*
-	* @return {React.JSX.Element} React element.
+	* @return React element.
 	*/
 	const UserEdit = ({ attributes, context, setAttributes, isSelected }) => {
 		const { postId, postType } = context;
@@ -31169,16 +31169,16 @@ Icon: ButtonIcon });
 	* either `CommentEdit` or `UserEdit`, depending on whether the block is used
 	* inside a comment.
 	*
-	* @param {Object}      props                     React props.
-	* @param {Object}      props.attributes          Block attributes.
-	* @param {Object}      props.context             Inherited context.
-	* @param {number|null} [props.context.commentId] The comment ID when the block is used inside a comment. `null` in the Site Editor, where no comment is resolved but the comment variant is still rendered.
-	* @param {string}      [props.context.postType]  The post type of the current post.
-	* @param {number}      [props.context.postId]    The ID of the current post.
-	* @param {Function}    props.setAttributes       Callback for updating block attributes.
-	* @param {boolean}     props.isSelected          Whether the block is selected.
+	* @param props                   React props.
+	* @param props.attributes        Block attributes.
+	* @param props.context           Inherited context.
+	* @param props.context.commentId The comment ID when the block is used inside a comment. `null` in the Site Editor, where no comment is resolved but the comment variant is still rendered.
+	* @param props.context.postType  The post type of the current post.
+	* @param props.context.postId    The ID of the current post.
+	* @param props.setAttributes     Callback for updating block attributes.
+	* @param props.isSelected        Whether the block is selected.
 	*
-	* @return {React.JSX.Element} React element.
+	* @return React element.
 	*/
 	function Edit$14(props) {
 		if (props?.context?.commentId || props?.context?.commentId === null) return /* @__PURE__ */ (0, react_jsx_runtime.jsx)(CommentEdit, { ...props });
@@ -70882,9 +70882,9 @@ Icon: ButtonIcon });
 	/**
 	* Generate Author-related blocks based on block attributes.
 	*
-	* @param {Object} attributes Block's attributes.
-	* @param {Object} blockTypes Block types.
-	* @return {Object} Generated block.
+	* @param attributes Block's attributes.
+	* @param blockTypes Block types.
+	* @return Generated block.
 	*/
 	function recreateWithRecommendedBlocks(attributes, blockTypes) {
 		const { avatarSize, byline, showAvatar, showBio, isLink, linkTarget, textAlign, style, ...restAttributes } = attributes;
@@ -71155,7 +71155,7 @@ Icon: ButtonIcon });
 					className: "wp-block-post-author__avatar",
 					children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)("img", {
 						width: avatarSize,
-						src: authorDetails?.avatar_urls?.[avatarSize] || defaultAvatar,
+						src: (authorDetails?.avatar_urls)?.[avatarSize] || defaultAvatar,
 						alt: authorDetails?.name || (0, _wordpress_i18n.__)("Default Avatar")
 					})
 				}), /* @__PURE__ */ (0, react_jsx_runtime.jsxs)("div", {
@@ -71401,7 +71401,7 @@ Icon: ButtonIcon });
 				}
 			}
 		},
-		migrate: migrate_text_align_default,
+		migrate: (attributes) => migrate_text_align_default(attributes),
 		isEligible(attributes) {
 			return !!attributes.textAlign || !!attributes.className?.match(/\bhas-text-align-(left|center|right)\b/);
 		},
@@ -71412,7 +71412,10 @@ Icon: ButtonIcon });
 	const transforms$16 = { from: [{
 		type: "block",
 		blocks: ["core/post-author"],
-		transform: ({ textAlign }) => (0, _wordpress_blocks.createBlock)("core/post-author-name", { style: { typography: { textAlign } } })
+		transform: (attributes) => {
+			const { textAlign } = attributes;
+			return (0, _wordpress_blocks.createBlock)("core/post-author-name", { style: { typography: { textAlign } } });
+		}
 	}] };
 
 // packages/block-library/build-module/post-author-name/index.mjs
