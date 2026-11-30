@@ -35734,8 +35734,8 @@ Icon: ButtonIcon });
 /**
 	* Escapes ampersands, shortcodes, and links.
 	*
-	* @param {string} content The content of a code block.
-	* @return {string} The given content with some characters escaped.
+	* @param content The content of a code block.
+	* @return The given content with some characters escaped.
 	*/
 	function escape(content) {
 		return (0, _wordpress_compose.pipe)(escapeOpeningSquareBrackets, escapeProtocolInIsolatedUrls)(content || "");
@@ -35748,8 +35748,8 @@ Icon: ButtonIcon });
 	* This function replicates the escaping of HTML tags, where a tag like
 	* <strong> becomes &lt;strong>.
 	*
-	* @param {string} content The content of a code block.
-	* @return {string} The given content with its opening shortcode characters
+	* @param content The content of a code block.
+	* @return The given content with its opening shortcode characters
 	*                  converted into their HTML entity counterpart
 	*                  (i.e. [ => &#91;)
 	*/
@@ -35766,8 +35766,8 @@ Icon: ButtonIcon });
 	*
 	* See https://github.com/WordPress/wordpress-develop/blob/5.1.1/src/wp-includes/class-wp-embed.php#L403
 	*
-	* @param {string} content The content of a code block.
-	* @return {string} The given content with its ampersands converted into
+	* @param content The content of a code block.
+	* @return The given content with its ampersands converted into
 	*                  their HTML entity counterpart (i.e. & => &amp;)
 	*/
 	function escapeProtocolInIsolatedUrls(content) {
@@ -91333,7 +91333,7 @@ Icon: ButtonIcon });
 				return migrate_text_align_default(migrate_font_family_default(attributes));
 			},
 			isEligible({ style, textAlign }) {
-				return style?.typography?.fontFamily || !!textAlign;
+				return !!style?.typography?.fontFamily || !!textAlign;
 			}
 		},
 		{
