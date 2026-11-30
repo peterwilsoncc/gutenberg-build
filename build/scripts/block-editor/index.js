@@ -64814,6 +64814,7 @@ Icon: ButtonIcon });
 					else selectBlock(getMultiSelectedBlocksEndClientId(), -1);
 					return;
 				}
+				if (!isNavigationCandidate(target, keyCode, hasModifier)) return;
 				if (shiftKey && getSelectedBlockClientId() && !getSelectionStart().attributeKey) {
 					const selectedClientId = getSelectedBlockClientId();
 					const nextClientId = isReverse ? getPreviousBlockClientId(selectedClientId) : getNextBlockClientId(selectedClientId);
@@ -64823,7 +64824,6 @@ Icon: ButtonIcon });
 					}
 					return;
 				}
-				if (!isNavigationCandidate(target, keyCode, hasModifier)) return;
 				if (!isVertical) verticalRect = null;
 				else if (!verticalRect) verticalRect = (0, _wordpress_dom.computeCaretRect)(defaultView);
 				const isReverseDir = (0, _wordpress_dom.isRTL)(target) ? !isReverse : isReverse;
