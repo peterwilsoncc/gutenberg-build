@@ -8032,6 +8032,7 @@ var import_es6 = /* @__PURE__ */ __toESM(require_es6(), 1);
 // packages/block-editor/build-module/store/private-selectors.mjs
 	var private_selectors_exports = /* @__PURE__ */ __exportAll$1({
 		DEFAULT_BLOCK_STYLE_STATE: () => DEFAULT_BLOCK_STYLE_STATE$1,
+		canEditBlocksVisibility: () => canEditBlocksVisibility,
 		canHostEditableRoot: () => canHostEditableRoot,
 		getAllPatterns: () => getAllPatterns,
 		getBlockRemovalRules: () => getBlockRemovalRules,
@@ -8090,6 +8091,19 @@ var import_es6 = /* @__PURE__ */ __toESM(require_es6(), 1);
 	}, 1);
 	const { isContentBlock: isContentBlock$2, editableRootKey: editableRootKey$1 } = unlock$2(_wordpress_blocks.privateApis);
 	const { getViewportBreakpoints: getViewportBreakpoints$3 } = unlock$2(privateApis$32);
+	/**
+	* Checks that every block permits visibility edits.
+	*
+	* @param state     Editor state.
+	* @param clientIds Blocks whose visibility would change.
+	* @return Whether all blocks support visibility and permit default-mode edits.
+	*/
+	function canEditBlocksVisibility(state, clientIds) {
+		return clientIds.length > 0 && clientIds.every((id) => {
+			const block = getBlock(state, id);
+			return !!block && getBlockEditingMode(state, id) === "default" && canEditBlock(state, id) && (0, _wordpress_blocks.hasBlockSupport)(block.name, "visibility", true);
+		});
+	}
 	function isViewportAvailable(state, viewport) {
 		if (viewport === BLOCK_VISIBILITY_VIEWPORTS.desktop.key) return true;
 		return getViewportBreakpoints$3(getSettings$7(state)?.__experimentalFeatures?.viewport)[viewport] !== void 0;
@@ -96394,7 +96408,6 @@ If there's a particular need for this, please submit a feature request at https:
 		[BLOCK_VISIBILITY_VIEWPORTS.tablet.key]: false,
 		[BLOCK_VISIBILITY_VIEWPORTS.desktop.key]: false
 	};
-	const EMPTY_BLOCKS = [];
 	/**
 	* Modal component for configuring block visibility across viewports.
 	*
@@ -96408,9 +96421,17 @@ If there's a particular need for this, please submit a feature request at https:
 	* @return The modal component.
 	*/
 	function BlockVisibilityModal({ clientIds, onClose }) {
+		const registry = (0, _wordpress_data.useRegistry)();
 		const { createSuccessNotice } = (0, _wordpress_data.useDispatch)(_wordpress_notices.store);
 		const { updateBlockAttributes } = (0, _wordpress_data.useDispatch)(store);
-		const blocks = (0, _wordpress_data.useSelect)((select) => select(store).getBlocksByClientId(clientIds) ?? EMPTY_BLOCKS, [clientIds]);
+		const { selectedBlocks, canEditVisibility } = (0, _wordpress_data.useSelect)((select) => {
+			const blockEditor = unlock$2(select(store));
+			return {
+				selectedBlocks: blockEditor.getBlocksByClientId(clientIds),
+				canEditVisibility: blockEditor.canEditBlocksVisibility(clientIds)
+			};
+		}, [clientIds]);
+		const blocks = (0, _wordpress_element.useMemo)(() => selectedBlocks.filter((block) => !!block), [selectedBlocks]);
 		const listViewShortcut = (0, _wordpress_data.useSelect)((select) => {
 			return select(_wordpress_keyboard_shortcuts.store).getShortcutRepresentation("core/editor/toggle-list-view");
 		}, []);
@@ -96473,6 +96494,7 @@ If there's a particular need for this, please submit a feature request at https:
 		}, [hideEverywhere, viewportChecked]);
 		const handleSubmit = (0, _wordpress_element.useCallback)((event) => {
 			event.preventDefault();
+			if (!unlock$2(registry.select(store)).canEditBlocksVisibility(clientIds)) return;
 			const newVisibility = hideEverywhere ? false : { viewport: viewportEntries.reduce((acc, [, { key }]) => {
 				if (viewportChecked[key]) acc[key] = false;
 				return acc;
@@ -96489,6 +96511,7 @@ If there's a particular need for this, please submit a feature request at https:
 			onClose();
 		}, [
 			blocks,
+			registry,
 			clientIds,
 			createSuccessNotice,
 			hideEverywhere,
@@ -96574,7 +96597,7 @@ If there's a particular need for this, please submit a feature request at https:
 					}) }), /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.FlexItem, { children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.Button, {
 						variant: "primary",
 						type: "submit",
-						disabled: !isDirty,
+						disabled: !isDirty || !canEditVisibility,
 						accessibleWhenDisabled: true,
 						__next40pxDefaultSize: true,
 						children: (0, _wordpress_i18n.__)("Apply")
@@ -96587,10 +96610,10 @@ If there's a particular need for this, please submit a feature request at https:
 // packages/block-editor/build-module/components/block-visibility/viewport-toolbar.mjs
 	function BlockVisibilityViewportToolbar({ clientIds }) {
 		const [blockVisibility] = useSettings("blockVisibility.allowEditing");
-		const { canToggleBlockVisibility, areBlocksHiddenAnywhere } = (0, _wordpress_data.useSelect)((select) => {
-			const { getBlocksByClientId, getBlockName, isBlockHiddenAnywhere } = unlock$2(select(store));
+		const { canEditVisibility, areBlocksHiddenAnywhere } = (0, _wordpress_data.useSelect)((select) => {
+			const { canEditBlocksVisibility, isBlockHiddenAnywhere } = unlock$2(select(store));
 			return {
-				canToggleBlockVisibility: getBlocksByClientId(clientIds).every(({ clientId }) => (0, _wordpress_blocks.hasBlockSupport)(getBlockName(clientId), "visibility", true)),
+				canEditVisibility: canEditBlocksVisibility(clientIds),
 				areBlocksHiddenAnywhere: clientIds?.every((clientId) => isBlockHiddenAnywhere(clientId))
 			};
 		}, [clientIds]);
@@ -96603,7 +96626,7 @@ If there's a particular need for this, please submit a feature request at https:
 		return /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.ToolbarGroup, {
 			className: "block-editor-block-visibility-toolbar",
 			children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.ToolbarButton, {
-				disabled: !canToggleBlockVisibility,
+				disabled: !canEditVisibility,
 				icon: areBlocksHiddenAnywhere ? unseen_default : seen_default,
 				label: areBlocksHiddenAnywhere ? (0, _wordpress_i18n.__)("Hidden") : (0, _wordpress_i18n.__)("Visible"),
 				onClick: () => showViewportModal(clientIds),
@@ -96615,15 +96638,16 @@ If there's a particular need for this, please submit a feature request at https:
 // packages/block-editor/build-module/components/block-visibility/viewport-menu-item.mjs
 	function BlockVisibilityViewportMenuItem({ clientIds }) {
 		const [blockVisibility] = useSettings("blockVisibility.allowEditing");
-		const { areBlocksHiddenAnywhere, shortcut } = (0, _wordpress_data.useSelect)((select) => {
-			const { isBlockHiddenAnywhere } = unlock$2(select(store));
+		const { areBlocksHiddenAnywhere, shortcut, canEditVisibility } = (0, _wordpress_data.useSelect)((select) => {
+			const { isBlockHiddenAnywhere, canEditBlocksVisibility } = unlock$2(select(store));
 			return {
+				canEditVisibility: canEditBlocksVisibility(clientIds),
 				areBlocksHiddenAnywhere: clientIds?.every((clientId) => isBlockHiddenAnywhere(clientId)),
 				shortcut: select(_wordpress_keyboard_shortcuts.store).getShortcutRepresentation("core/block-editor/toggle-block-visibility")
 			};
 		}, [clientIds]);
 		const dispatch = (0, _wordpress_data.useDispatch)(store);
-		if (blockVisibility === false) return null;
+		if (blockVisibility === false || !canEditVisibility) return null;
 		const { showViewportModal } = unlock$2(dispatch);
 		return /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.MenuItem, {
 			onClick: () => showViewportModal(clientIds),
@@ -96695,13 +96719,13 @@ If there's a particular need for this, please submit a feature request at https:
 	const { Fill: Fill$2, Slot: Slot$1 } = (0, _wordpress_components.createSlotFill)("BlockSettingsMenuControls");
 	const BlockSettingsMenuControlsSlot = ({ fillProps, clientIds = null }) => {
 		const { selectedBlocks, selectedClientIds, isContentOnly, canToggleSelectedBlocksVisibility, canEdit } = (0, _wordpress_data.useSelect)((select) => {
-			const { getBlocksByClientId, getBlockNamesByClientId, getSelectedBlockClientIds, getBlockEditingMode, canEditBlock } = select(store);
+			const { getBlockNamesByClientId, getSelectedBlockClientIds, getBlockEditingMode, canEditBlock, canEditBlocksVisibility } = unlock$2(select(store));
 			const ids = clientIds !== null ? clientIds : getSelectedBlockClientIds();
 			return {
 				selectedBlocks: getBlockNamesByClientId(ids),
 				selectedClientIds: ids,
 				isContentOnly: getBlockEditingMode(ids[0]) === "contentOnly",
-				canToggleSelectedBlocksVisibility: getBlocksByClientId(ids).every((block) => (0, _wordpress_blocks.hasBlockSupport)(block.name, "visibility", true)),
+				canToggleSelectedBlocksVisibility: canEditBlocksVisibility(ids),
 				canEdit: canEditBlock(ids[0])
 			};
 		}, [clientIds]);
@@ -98331,7 +98355,7 @@ If there's a particular need for this, please submit a feature request at https:
 	function BlockTools({ children, __unstableContentRef, ...props }) {
 		const { clientId, hasFixedToolbar, isTyping, isZoomOutMode, isDragging, viewportModalClientIds, blockVisibilitySetting } = (0, _wordpress_data.useSelect)(selector, []);
 		const isMatch = (0, _wordpress_keyboard_shortcuts.__unstableUseShortcutEventMatch)();
-		const { getBlocksByClientId, getSelectedBlockClientIds, getBlockIndex, getBlockRootClientId, getBlockEditingMode, getBlockName, isGroupable, getEditedContentOnlySection, canEditBlock } = unlock$2((0, _wordpress_data.useSelect)(store));
+		const { getBlocksByClientId, getSelectedBlockClientIds, getBlockIndex, getBlockRootClientId, getBlockEditingMode, getBlockName, isGroupable, getEditedContentOnlySection, canEditBlock, canEditBlocksVisibility } = unlock$2((0, _wordpress_data.useSelect)(store));
 		const { getGroupingBlockName } = (0, _wordpress_data.useSelect)(_wordpress_blocks.store);
 		const { showEmptyBlockSideInserter, showBlockToolbarPopover } = useShowBlockTools();
 		const pasteStyles = usePasteStyles();
@@ -98423,8 +98447,7 @@ If there's a particular need for this, please submit a feature request at https:
 				const clientIds = getSelectedBlockClientIds();
 				if (clientIds.length) {
 					event.preventDefault();
-					if (!getBlocksByClientId(clientIds).every((block) => (0, _wordpress_blocks.hasBlockSupport)(block.name, "visibility", true))) return;
-					if (clientIds.some((id) => getBlockEditingMode(id) !== "default" || !canEditBlock(id))) return;
+					if (!canEditBlocksVisibility(clientIds)) return;
 					showViewportModal(clientIds);
 				}
 			}
@@ -98688,8 +98711,7 @@ If there's a particular need for this, please submit a feature request at https:
 				blockVisibilitySetting: getSettings().__experimentalFeatures?.blockVisibility?.allowEditing
 			};
 		}, []);
-		const { canInsertBlockType, getBlockRootClientId, getBlocksByClientId, canRemoveBlocks, isBlockHiddenAnywhere } = unlock$2((0, _wordpress_data.useSelect)(store));
-		const { getBlockEditingMode } = (0, _wordpress_data.useSelect)(store);
+		const { canInsertBlockType, getBlockRootClientId, getBlocksByClientId, canRemoveBlocks, isBlockHiddenAnywhere, canEditBlocksVisibility } = unlock$2((0, _wordpress_data.useSelect)(store));
 		const { getDefaultBlockName, getGroupingBlockName } = (0, _wordpress_data.useSelect)(_wordpress_blocks.store);
 		const blocks = getBlocksByClientId(clientIds);
 		const blockEditorDispatch = (0, _wordpress_data.useDispatch)(store);
@@ -98760,9 +98782,7 @@ If there's a particular need for this, please submit a feature request at https:
 			callback: () => removeBlocks(clientIds, true),
 			icon: trash_default
 		});
-		const supportsVisibility = blocks.every((block) => !!block && (0, _wordpress_blocks.hasBlockSupport)(block.name, "visibility", true));
-		const allBlocksDefaultMode = clientIds.every((id) => getBlockEditingMode(id) === "default");
-		if (supportsVisibility && allBlocksDefaultMode && blockVisibilitySetting !== false) {
+		if (canEditBlocksVisibility(clientIds) && blockVisibilitySetting !== false) {
 			const hasHiddenBlock = clientIds.some((id) => isBlockHiddenAnywhere(id));
 			commands.push({
 				name: "toggle-visibility",
@@ -99500,7 +99520,7 @@ If there's a particular need for this, please submit a feature request at https:
 		const isLastSelectedBlock = isSelected && selectedClientIds[selectedClientIds.length - 1] === clientId;
 		const { toggleBlockHighlight, duplicateBlocks, multiSelect, replaceBlocks, removeBlocks, insertAfterBlock, insertBeforeBlock, showViewportModal, stopEditingContentOnlySection } = unlock$2((0, _wordpress_data.useDispatch)(store));
 		const debouncedToggleBlockHighlight = (0, _wordpress_compose.useDebounce)(toggleBlockHighlight, 50);
-		const { canInsertBlockType, getSelectedBlockClientIds, getPreviousBlockClientId, getBlockRootClientId, getBlockOrder, getBlockParents, getBlockEditingMode, getBlocksByClientId, canEditBlock, canMoveBlock, canRemoveBlocks, isGroupable } = (0, _wordpress_data.useSelect)(store);
+		const { canInsertBlockType, getSelectedBlockClientIds, getPreviousBlockClientId, getBlockRootClientId, getBlockOrder, getBlockParents, getBlockEditingMode, getBlocksByClientId, canEditBlock, canMoveBlock, canRemoveBlocks, isGroupable, canEditBlocksVisibility } = unlock$2((0, _wordpress_data.useSelect)(store));
 		const { getGroupingBlockName } = (0, _wordpress_data.useSelect)(_wordpress_blocks.store);
 		const pasteStyles = usePasteStyles();
 		const { blockName, blockVisibility, blockEditingMode, allowRightClickOverrides, editedSection, viewportSettings, blockVisibilitySetting, positionLabel, isSynced, isLocked } = (0, _wordpress_data.useSelect)((select) => {
@@ -99622,8 +99642,7 @@ If there's a particular need for this, please submit a feature request at https:
 				if (blockVisibilitySetting === false) return;
 				event.preventDefault();
 				const { blocksToUpdate } = getBlocksToUpdate();
-				if (!getBlocksByClientId(blocksToUpdate).every((_block) => (0, _wordpress_blocks.hasBlockSupport)(_block.name, "visibility", true))) return;
-				if (blocksToUpdate.some((id) => getBlockEditingMode(id) !== "default")) return;
+				if (!canEditBlocksVisibility(blocksToUpdate)) return;
 				showViewportModal(blocksToUpdate);
 			} else if (isMatch("core/block-editor/rename", event)) {
 				const { blocksToUpdate } = getBlocksToUpdate();
