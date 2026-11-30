@@ -32443,7 +32443,7 @@ Icon: ButtonIcon });
 	const { lock: lock$1, unlock: unlock$1 } = (0, _wordpress_private_apis.__dangerousOptInToUnstableAPIsOnlyForCoreModules)("I acknowledge private features are not for use in themes or plugins and doing so will break in the next version of WordPress.", "@wordpress/block-library");
 
 // packages/block-library/build-module/utils/migrate-font-family.mjs
-	const { cleanEmptyObject: cleanEmptyObject$6 } = unlock$1(_wordpress_block_editor.privateApis);
+	const { cleanEmptyObject: cleanEmptyObject$7 } = unlock$1(_wordpress_block_editor.privateApis);
 	/**
 	* Migrates the current style.typography.fontFamily attribute,
 	* whose value was "var:preset|font-family|helvetica-arial",
@@ -32457,7 +32457,7 @@ Icon: ButtonIcon });
 		const { fontFamily, ...typography } = attributes.style.typography;
 		return {
 			...attributes,
-			style: cleanEmptyObject$6({
+			style: cleanEmptyObject$7({
 				...attributes.style,
 				typography
 			}),
@@ -41619,7 +41619,7 @@ Icon: ButtonIcon });
 	}
 
 // packages/block-library/build-module/cover/edit/block-controls.mjs
-	const { cleanEmptyObject: cleanEmptyObject$5 } = unlock$1(_wordpress_block_editor.privateApis);
+	const { cleanEmptyObject: cleanEmptyObject$6 } = unlock$1(_wordpress_block_editor.privateApis);
 	const FULL_HEIGHT = "100vh";
 	function CoverBlockControls({ attributes, setAttributes, onSelectMedia, currentSettings, toggleUseFeaturedImage, onClearMedia, onSelectEmbedUrl, onEditMedia, editMediaButtonRef, showEditMediaButton, isEditMediaDisabled, blockEditingMode }) {
 		const { contentPosition, id, useFeaturedImage, style, backgroundType, allowedVideoProviders } = attributes;
@@ -41632,7 +41632,7 @@ Icon: ButtonIcon });
 		const [isEmbedUrlInputOpen, setIsEmbedUrlInputOpen] = (0, _wordpress_element.useState)(false);
 		const isMinFullHeight = minHeight === FULL_HEIGHT && !style?.dimensions?.aspectRatio;
 		const isContentOnlyMode = blockEditingMode === "contentOnly";
-		const setMinHeight = (nextMinHeight) => setAttributes({ style: cleanEmptyObject$5({
+		const setMinHeight = (nextMinHeight) => setAttributes({ style: cleanEmptyObject$6({
 			...style,
 			dimensions: {
 				...style?.dimensions,
@@ -42771,7 +42771,7 @@ Icon: ButtonIcon });
 	}
 
 // packages/block-library/build-module/cover/edit/index.mjs
-	const { openMediaEditorModalKey: openMediaEditorModalKey$2, cleanEmptyObject: cleanEmptyObject$4 } = unlock$1(_wordpress_block_editor.privateApis);
+	const { openMediaEditorModalKey: openMediaEditorModalKey$2, cleanEmptyObject: cleanEmptyObject$5 } = unlock$1(_wordpress_block_editor.privateApis);
 	function getInnerBlocksTemplate(attributes) {
 		return [["core/paragraph", {
 			style: { typography: { textAlign: "center" } },
@@ -43130,7 +43130,7 @@ Icon: ButtonIcon });
 		const setMinHeight = (pixelHeight) => {
 			const { unit, pixelsPerUnit } = resizeUnitRef.current;
 			const value = pixelHeight === void 0 ? void 0 : Number((pixelHeight / pixelsPerUnit).toFixed(2));
-			setAttributes({ style: cleanEmptyObject$4({
+			setAttributes({ style: cleanEmptyObject$5({
 				...style,
 				dimensions: {
 					...style?.dimensions,
@@ -43507,7 +43507,7 @@ Icon: ButtonIcon });
 	}
 
 // packages/block-library/build-module/cover/transforms.mjs
-	const { cleanEmptyObject: cleanEmptyObject$3 } = unlock$1(_wordpress_block_editor.privateApis);
+	const { cleanEmptyObject: cleanEmptyObject$4 } = unlock$1(_wordpress_block_editor.privateApis);
 	const transforms$33 = {
 		from: [
 			{
@@ -43562,7 +43562,7 @@ Icon: ButtonIcon });
 						...attributes,
 						backgroundColor: void 0,
 						gradient: void 0,
-						style: cleanEmptyObject$3({
+						style: cleanEmptyObject$4({
 							...attributes?.style,
 							color: style?.color ? {
 								...style?.color,
@@ -43619,7 +43619,7 @@ Icon: ButtonIcon });
 					const transformedColorAttributes = {
 						backgroundColor: attributes?.overlayColor,
 						gradient: attributes?.gradient,
-						style: cleanEmptyObject$3({
+						style: cleanEmptyObject$4({
 							...attributes?.style,
 							color: attributes?.customOverlayColor || attributes?.customGradient || attributes?.style?.color ? {
 								background: attributes?.customOverlayColor,
@@ -43629,12 +43629,12 @@ Icon: ButtonIcon });
 						})
 					};
 					if (innerBlocks?.length === 1 && innerBlocks[0]?.name === "core/group") {
-						const groupAttributes = cleanEmptyObject$3(innerBlocks[0].attributes || {});
+						const groupAttributes = cleanEmptyObject$4(innerBlocks[0].attributes || {});
 						if (groupAttributes?.backgroundColor || groupAttributes?.gradient || groupAttributes?.style?.color?.background || groupAttributes?.style?.color?.gradient) return (0, _wordpress_blocks.createBlock)("core/group", groupAttributes, innerBlocks[0]?.innerBlocks);
 						return (0, _wordpress_blocks.createBlock)("core/group", {
 							...transformedColorAttributes,
 							...groupAttributes,
-							style: cleanEmptyObject$3({
+							style: cleanEmptyObject$4({
 								...groupAttributes?.style,
 								color: transformedColorAttributes?.style?.color || groupAttributes?.style?.color ? {
 									...transformedColorAttributes?.style?.color,
@@ -48882,7 +48882,7 @@ Icon: ButtonIcon });
 		if (isDefaultBlockStyleState(selectedState)) return [];
 		return [selectedState.viewport, selectedState.pseudoState].filter((state) => !!state && state !== DEFAULT_STATE_VALUE);
 	}
-	function getStyleForState$1(style, selectedState) {
+	function getStyleForState$2(style, selectedState) {
 		const path = getStyleStatePath(selectedState);
 		if (!path.length) return style;
 		return getValueFromObjectPath$1(style, path);
@@ -48999,7 +48999,7 @@ Icon: ButtonIcon });
 	}
 	function getStateSlice(layerObject, selectedState) {
 		if (!layerObject) return null;
-		const slice = getStyleForState$1(layerObject, selectedState);
+		const slice = getStyleForState$2(layerObject, selectedState);
 		return slice && typeof slice === "object" && !Array.isArray(slice) ? slice : null;
 	}
 	/**
@@ -49137,8 +49137,8 @@ Icon: ButtonIcon });
 	const { lock, unlock } = (0, _wordpress_private_apis.__dangerousOptInToUnstableAPIsOnlyForCoreModules)("I acknowledge private features are not for use in themes or plugins and doing so will break in the next version of WordPress.", "@wordpress/global-styles-engine");
 
 // packages/global-styles-engine/build-module/private-apis.mjs
-	const privateApis$39 = {};
-	lock(privateApis$39, {
+	const privateApis$40 = {};
+	lock(privateApis$40, {
 		getResponsiveMediaQueries: getResponsiveMediaQueries$2,
 		getViewportBreakpoints,
 		getViewportBreakpointValueInPixels,
@@ -49255,7 +49255,7 @@ Icon: ButtonIcon });
 	}
 
 // packages/block-library/build-module/gallery/gallery-styles.mjs
-	const { getResponsiveMediaQueries: getResponsiveMediaQueries$1 } = unlock$1(privateApis$39);
+	const { getResponsiveMediaQueries: getResponsiveMediaQueries$1 } = unlock$1(privateApis$40);
 	const { globalStylesDataKey } = unlock$1(_wordpress_block_editor.privateApis);
 	const GALLERY_BLOCK_NAME = "core/gallery";
 	const FALLBACK_VALUE = `var( --wp--style--gallery-gap-default, var( --gallery-block--gutter-size, var( --wp--style--block-gap, 0.5em ) ) )`;
@@ -54626,7 +54626,7 @@ Icon: ButtonIcon });
 	];
 
 // packages/block-library/build-module/utils/style-state.mjs
-	const { cleanEmptyObject: cleanEmptyObject$2 } = unlock$1(_wordpress_block_editor.privateApis);
+	const { cleanEmptyObject: cleanEmptyObject$3 } = unlock$1(_wordpress_block_editor.privateApis);
 	function getStateStyle(style, selectedState) {
 		return (0, _wordpress_block_editor.getStyleForState)(style, selectedState) || {};
 	}
@@ -54651,9 +54651,9 @@ Icon: ButtonIcon });
 	}
 	function setStateDimensions(style, selectedState, nextDimensions) {
 		const stateStyle = getStateStyle(style, selectedState);
-		return (0, _wordpress_block_editor.setStyleForState)(style, selectedState, cleanEmptyObject$2({
+		return (0, _wordpress_block_editor.setStyleForState)(style, selectedState, cleanEmptyObject$3({
 			...stateStyle,
-			dimensions: cleanEmptyObject$2({
+			dimensions: cleanEmptyObject$3({
 				...stateStyle?.dimensions,
 				...nextDimensions
 			})
@@ -54666,9 +54666,9 @@ Icon: ButtonIcon });
 	}
 	function resetDimensions(style, keys) {
 		const dimensionsReset = Object.fromEntries(keys.map((key) => [key, void 0]));
-		return cleanEmptyObject$2({
+		return cleanEmptyObject$3({
 			...style,
-			dimensions: cleanEmptyObject$2({
+			dimensions: cleanEmptyObject$3({
 				...style?.dimensions,
 				...dimensionsReset
 			})
@@ -63978,7 +63978,7 @@ Icon: ButtonIcon });
 	}
 
 // packages/block-library/build-module/navigation/edit/use-layout-custom-properties.mjs
-	const { getResponsiveMediaQueries } = unlock$1(privateApis$39);
+	const { getResponsiveMediaQueries } = unlock$1(privateApis$40);
 	const JUSTIFICATION_VALUES = {
 		left: "flex-start",
 		center: "center",
@@ -70878,7 +70878,7 @@ Icon: ButtonIcon });
 	};
 
 // packages/block-library/build-module/post-author/utils.mjs
-	const { cleanEmptyObject: cleanEmptyObject$1 } = unlock$1(_wordpress_block_editor.privateApis);
+	const { cleanEmptyObject: cleanEmptyObject$2 } = unlock$1(_wordpress_block_editor.privateApis);
 	/**
 	* Generate Author-related blocks based on block attributes.
 	*
@@ -70894,7 +70894,7 @@ Icon: ButtonIcon });
 		const shouldInsertPostAuthorBiographyBlock = showBio && blockTypes.some((blockType) => blockType.name === "core/post-author-biography");
 		return (0, _wordpress_blocks.createBlock)("core/group", {
 			...restAttributes,
-			style: cleanEmptyObject$1({
+			style: cleanEmptyObject$2({
 				...style,
 				spacing: {
 					...style?.spacing,
@@ -70912,7 +70912,7 @@ Icon: ButtonIcon });
 			}
 		}, [shouldInsertAvatarBlock && (0, _wordpress_blocks.createBlock)("core/avatar", {
 			size: avatarSize,
-			style: cleanEmptyObject$1({
+			style: cleanEmptyObject$2({
 				border: { radius: "0px" },
 				color: { duotone: style?.color?.duotone }
 			})
@@ -78049,7 +78049,7 @@ Icon: ButtonIcon });
 	];
 
 // packages/block-library/build-module/query/deprecated.mjs
-	const { cleanEmptyObject } = unlock$1(_wordpress_block_editor.privateApis);
+	const { cleanEmptyObject: cleanEmptyObject$1 } = unlock$1(_wordpress_block_editor.privateApis);
 	const migrateToTaxQuery = (attributes) => {
 		const { query } = attributes;
 		const { categoryIds, tagIds, taxQuery, ...newQuery } = query;
@@ -78066,7 +78066,7 @@ Icon: ButtonIcon });
 	const migrateColors = (attributes, innerBlocks) => {
 		const { style, backgroundColor, gradient, textColor, ...newAttributes } = attributes;
 		if (!(backgroundColor || gradient || textColor || style?.color || style?.elements?.link)) return [attributes, innerBlocks];
-		if (style) newAttributes.style = cleanEmptyObject({
+		if (style) newAttributes.style = cleanEmptyObject$1({
 			...style,
 			color: void 0,
 			elements: {
@@ -78076,7 +78076,7 @@ Icon: ButtonIcon });
 		});
 		if (hasSingleInnerGroupBlock(innerBlocks)) {
 			const groupBlock = innerBlocks[0];
-			const newStyles = style?.color || style?.elements?.link || groupBlock.attributes.style ? cleanEmptyObject({
+			const newStyles = style?.color || style?.elements?.link || groupBlock.attributes.style ? cleanEmptyObject$1({
 				...groupBlock.attributes.style,
 				color: style?.color,
 				elements: style?.elements?.link ? { link: style?.elements?.link } : void 0
@@ -78093,7 +78093,7 @@ Icon: ButtonIcon });
 			backgroundColor,
 			gradient,
 			textColor,
-			style: cleanEmptyObject({
+			style: cleanEmptyObject$1({
 				color: style?.color,
 				elements: style?.elements?.link ? { link: style?.elements?.link } : void 0
 			})
@@ -84240,6 +84240,94 @@ Icon: ButtonIcon });
 		}
 	}];
 
+// packages/block-library/build-module/social-links/responsive-styles.mjs
+	const { cleanEmptyObject } = unlock$1(_wordpress_block_editor.privateApis);
+	const SIZE_TO_FONT_SIZE = {
+		"has-small-icon-size": "var(--wp--social-icons--size--small, 16px)",
+		"has-normal-icon-size": "var(--wp--social-icons--size--normal, 24px)",
+		"has-large-icon-size": "var(--wp--social-icons--size--large, 36px)",
+		"has-huge-icon-size": "var(--wp--social-icons--size--huge, 48px)"
+	};
+	const FONT_SIZE_TO_SIZE = {
+		"var(--wp--social-icons--size--small, 16px)": "has-small-icon-size",
+		"var(--wp--social-icons--size--normal, 24px)": "has-normal-icon-size",
+		"var(--wp--social-icons--size--large, 36px)": "has-large-icon-size",
+		"var(--wp--social-icons--size--huge, 48px)": "has-huge-icon-size",
+		"var(--wp--social-icons--size--small)": "has-small-icon-size",
+		"var(--wp--social-icons--size--normal)": "has-normal-icon-size",
+		"var(--wp--social-icons--size--large)": "has-large-icon-size",
+		"var(--wp--social-icons--size--huge)": "has-huge-icon-size",
+		"16px": "has-small-icon-size",
+		"24px": "has-normal-icon-size",
+		"36px": "has-large-icon-size",
+		"48px": "has-huge-icon-size"
+	};
+	/**
+	* Returns the active icon size value for the block.
+	*
+	* In a responsive viewport state, this reads the state's font size style and
+	* maps it back to a size option class name. In the default state, this reads
+	* the `size` block attribute.
+	*
+	* @param options                      Options.
+	* @param options.attributes           Social Links block attributes.
+	* @param options.isViewportStyleState Whether a viewport state is currently selected.
+	* @param options.viewport             Currently selected viewport state.
+	* @return Active icon size value, or null for default.
+	*/
+	function getActiveIconSize(options) {
+		const { attributes, isViewportStyleState, viewport } = options;
+		if (isViewportStyleState && viewport) {
+			const fontSize = (0, _wordpress_block_editor.getStyleForState)(attributes?.style, { viewport })?.typography?.fontSize;
+			return typeof fontSize === "string" && FONT_SIZE_TO_SIZE[fontSize] || null;
+		}
+		return attributes?.size || null;
+	}
+	/**
+	* Returns whether a viewport state has an icon size override set.
+	*
+	* @param options            Options.
+	* @param options.attributes Social Links block attributes.
+	* @param options.viewport   Selected viewport state.
+	* @return Whether an icon size override is set for the viewport.
+	*/
+	function hasViewportIconSize(options) {
+		const { attributes, viewport } = options;
+		if (!viewport) return false;
+		return !!(0, _wordpress_block_editor.getStyleForState)(attributes?.style, { viewport })?.typography?.fontSize;
+	}
+	/**
+	* Returns updated block attributes after changing the icon size.
+	*
+	* In a viewport state, this updates the viewport's `typography.fontSize` style.
+	* In the default state, this updates the block's `size` attribute.
+	*
+	* @param options                      Options.
+	* @param options.attributes           Current Social Links block attributes.
+	* @param options.isViewportStyleState Whether a viewport state is currently selected.
+	* @param options.viewport             Currently selected viewport state.
+	* @param options.newSize              Selected icon size option value.
+	* @return Attributes to set on the block.
+	*/
+	function getUpdatedIconSizeAttributes(options) {
+		const { attributes, isViewportStyleState, viewport, newSize } = options;
+		const normalizedSize = newSize || void 0;
+		if (!isViewportStyleState || !viewport) return { size: normalizedSize };
+		const currentStyle = attributes?.style;
+		const stateStyle = (0, _wordpress_block_editor.getStyleForState)(currentStyle, { viewport }) || {};
+		const fontSize = normalizedSize ? SIZE_TO_FONT_SIZE[normalizedSize] : void 0;
+		const stateTypography = typeof stateStyle.typography === "object" && stateStyle.typography ? stateStyle.typography : {};
+		const nextTypography = cleanEmptyObject({
+			...stateTypography,
+			fontSize
+		});
+		const nextStateStyle = cleanEmptyObject({
+			...stateStyle,
+			typography: nextTypography
+		});
+		return { style: (0, _wordpress_block_editor.setStyleForState)(currentStyle, { viewport }, nextStateStyle) };
+	}
+
 // packages/block-library/build-module/social-links/edit.mjs
 	const sizeItems = [
 		{
@@ -84266,14 +84354,25 @@ Icon: ButtonIcon });
 	function SocialLinksEdit(props) {
 		const { clientId, attributes, iconBackgroundColor, iconColor, isSelected, setAttributes, setIconBackgroundColor, setIconColor } = props;
 		const { iconBackgroundColorValue, iconColorValue, openInNewTab, showLabels, size } = attributes;
-		const { hasSocialIcons, hasSelectedChild, hasSelectedStyleState } = (0, _wordpress_data.useSelect)((select) => {
-			const { getBlockCount, hasSelectedInnerBlock, hasSelectedBlockStyleState } = select(_wordpress_block_editor.store);
+		const { hasSocialIcons, hasSelectedChild, selectedStyleState, hasSelectedStyleState } = (0, _wordpress_data.useSelect)((select) => {
+			const { getBlockCount, hasSelectedInnerBlock, getSelectedBlockStyleState, hasSelectedBlockStyleState } = select(_wordpress_block_editor.store);
 			return {
 				hasSocialIcons: getBlockCount(clientId) > 0,
 				hasSelectedChild: hasSelectedInnerBlock(clientId),
+				selectedStyleState: getSelectedBlockStyleState(clientId),
 				hasSelectedStyleState: hasSelectedBlockStyleState(clientId)
 			};
 		}, [clientId]);
+		const isViewportStyleState = selectedStyleState?.viewport && selectedStyleState.viewport !== "default";
+		const activeSize = getActiveIconSize({
+			attributes,
+			isViewportStyleState,
+			viewport: selectedStyleState?.viewport
+		});
+		const hasActiveIconSize = isViewportStyleState ? hasViewportIconSize({
+			attributes,
+			viewport: selectedStyleState?.viewport
+		}) : !!size;
 		const hasAnySelected = isSelected || hasSelectedChild;
 		const logosOnly = attributes.className?.includes("is-style-logos-only");
 		const dropdownMenuProps = useToolsPanelDropdownMenuProps();
@@ -84344,30 +84443,49 @@ Icon: ButtonIcon });
 		const colorGradientSettings = (0, _wordpress_block_editor.__experimentalUseMultipleOriginColorsAndGradients)();
 		const showColorControls = colorGradientSettings.hasColorsOrGradients && !hasSelectedStyleState;
 		return /* @__PURE__ */ (0, react_jsx_runtime.jsxs)(react_jsx_runtime.Fragment, { children: [
-			/* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_block_editor.InspectorControls, { children: /* @__PURE__ */ (0, react_jsx_runtime.jsxs)(_wordpress_components.__experimentalToolsPanel, {
-				label: (0, _wordpress_i18n.__)("Settings"),
-				resetAll: () => {
-					setAttributes({
-						openInNewTab: false,
-						showLabels: false,
-						size: void 0
-					});
-				},
-				dropdownMenuProps,
-				children: [
-					/* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.__experimentalToolsPanelItem, {
+			/* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_block_editor.InspectorControls, {
+				group: isViewportStyleState ? "style-state" : "default",
+				children: /* @__PURE__ */ (0, react_jsx_runtime.jsxs)(_wordpress_components.__experimentalToolsPanel, {
+					label: (0, _wordpress_i18n.__)("Settings"),
+					resetAll: () => {
+						if (isViewportStyleState) {
+							setAttributes(getUpdatedIconSizeAttributes({
+								attributes,
+								isViewportStyleState: true,
+								viewport: selectedStyleState?.viewport,
+								newSize: null
+							}));
+							return;
+						}
+						setAttributes({
+							openInNewTab: false,
+							showLabels: false,
+							size: void 0
+						});
+					},
+					dropdownMenuProps,
+					children: [/* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.__experimentalToolsPanelItem, {
 						isShownByDefault: true,
-						hasValue: () => !!size,
+						hasValue: () => hasActiveIconSize,
 						label: (0, _wordpress_i18n.__)("Icon size"),
-						onDeselect: () => setAttributes({ size: void 0 }),
+						onDeselect: () => setAttributes(getUpdatedIconSizeAttributes({
+							attributes,
+							isViewportStyleState,
+							viewport: selectedStyleState?.viewport,
+							newSize: null
+						})),
 						children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(SelectControl, {
 							label: (0, _wordpress_i18n.__)("Icon size"),
-							onValueChange: (item) => item && setAttributes({ size: item.value ?? void 0 }),
-							value: sizeItems.find((item) => item.value === (size || null)) ?? sizeItems[0],
+							onValueChange: (item) => item && setAttributes(getUpdatedIconSizeAttributes({
+								attributes,
+								isViewportStyleState,
+								viewport: selectedStyleState?.viewport,
+								newSize: item.value
+							})),
+							value: sizeItems.find((item) => item.value === (activeSize || null)) ?? sizeItems[0],
 							items: sizeItems
 						})
-					}),
-					/* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.__experimentalToolsPanelItem, {
+					}), !isViewportStyleState && /* @__PURE__ */ (0, react_jsx_runtime.jsxs)(react_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.__experimentalToolsPanelItem, {
 						isShownByDefault: true,
 						label: (0, _wordpress_i18n.__)("Show text"),
 						hasValue: () => !!showLabels,
@@ -84377,8 +84495,7 @@ Icon: ButtonIcon });
 							checked: showLabels,
 							onChange: () => setAttributes({ showLabels: !showLabels })
 						})
-					}),
-					/* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.__experimentalToolsPanelItem, {
+					}), /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.__experimentalToolsPanelItem, {
 						isShownByDefault: true,
 						label: (0, _wordpress_i18n.__)("Open links in new tab"),
 						hasValue: () => !!openInNewTab,
@@ -84388,9 +84505,9 @@ Icon: ButtonIcon });
 							checked: openInNewTab,
 							onChange: () => setAttributes({ openInNewTab: !openInNewTab })
 						})
-					})
-				]
-			}) }),
+					})] })]
+				})
+			}),
 			showColorControls && /* @__PURE__ */ (0, react_jsx_runtime.jsxs)(_wordpress_block_editor.InspectorControls, {
 				group: "color",
 				children: [colorSettings.map(({ onChange, label, value, resetAllFilter }) => /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_block_editor.__experimentalColorGradientSettingsDropdown, {
