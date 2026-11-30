@@ -37033,8 +37033,8 @@ Icon: ButtonIcon });
 				}), /* @__PURE__ */ (0, react_jsx_runtime.jsx)("textarea", {
 					id: `comment-${instanceId}`,
 					name: "comment",
-					cols: "45",
-					rows: "8",
+					cols: 45,
+					rows: 8,
 					readOnly: true
 				})] }), /* @__PURE__ */ (0, react_jsx_runtime.jsx)("p", {
 					className: "form-submit wp-block-button",
@@ -71735,7 +71735,8 @@ Icon: ButtonIcon });
 	const transforms$15 = { to: [{
 		type: "block",
 		blocks: ["core/post-comments-link"],
-		transform: ({ style }) => {
+		transform: (attributes) => {
+			const { style } = attributes;
 			const textAlign = style?.typography?.textAlign;
 			return (0, _wordpress_blocks.createBlock)("core/post-comments-link", { ...textAlign && { style: { typography: { textAlign } } } });
 		}
@@ -72028,7 +72029,7 @@ Icon: ButtonIcon });
 		const post = (0, _wordpress_data.useSelect)((select) => select(_wordpress_core_data.store).getEditedEntityRecord("postType", postType, postId), [postType, postId]);
 		let commentsText;
 		if (commentsCount !== null) {
-			const commentsNumber = parseInt(commentsCount);
+			const commentsNumber = parseInt(String(commentsCount));
 			if (commentsNumber === 0) commentsText = (0, _wordpress_i18n.__)("No comments");
 			else commentsText = (0, _wordpress_i18n.sprintf)(
 				/** translators: %s: Number of comments */
@@ -72054,7 +72055,8 @@ Icon: ButtonIcon });
 	const transforms$14 = { to: [{
 		type: "block",
 		blocks: ["core/post-comments-count"],
-		transform: ({ style }) => {
+		transform: (attributes) => {
+			const { style } = attributes;
 			const textAlign = style?.typography?.textAlign;
 			return (0, _wordpress_blocks.createBlock)("core/post-comments-count", { ...textAlign && { style: { typography: { textAlign } } } });
 		}
