@@ -76748,6 +76748,11 @@ The screen with id ${screen.id} will not be added.`);
 	const MIN_GAIN = .2;
 	const MAX_GAIN = 2;
 	const MAX_SETTLES = 10;
+	function getMaxGain(matrix, direction) {
+		const scale = getAxisScale(matrix);
+		const [x, y] = getHandleVector(direction);
+		return MAX_GAIN / Math.min(1, x ? scale.x : Infinity, y ? scale.y : Infinity);
+	}
 	/**
 	* Keeps the dragged handle under the pointer when the box or an ancestor is
 	* rotated or scaled.
@@ -76775,6 +76780,7 @@ The screen with id ${screen.id} will not be added.`);
 				matrix,
 				handleElement: event.currentTarget,
 				gain: 1,
+				maxGain: getMaxGain(matrix, direction),
 				settles: 0,
 				isSettling: false
 			};
@@ -76822,7 +76828,7 @@ The screen with id ${screen.id} will not be added.`);
 					y: handle.y - drag.last.handle.y
 				});
 				if (gain !== void 0 && gain < MIN_GAIN) drag.cannotFollow = true;
-				else if (gain !== void 0 && gain <= MAX_GAIN) drag.gain = gain;
+				else if (gain !== void 0 && gain <= drag.maxGain) drag.gain = gain;
 			}
 			drag.last = {
 				size,
