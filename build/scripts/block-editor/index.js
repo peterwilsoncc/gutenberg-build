@@ -72303,15 +72303,16 @@ var wp;
       const { ownerDocument: ownerDocument2 } = node;
       const selection2 = ownerDocument2.defaultView.getSelection();
       let caret;
+      let field;
       function onFocusIn(event) {
-        caret = event.relatedTarget === node && selection2.rangeCount && event.target.contains(selection2.anchorNode) ? selection2.getRangeAt(0).cloneRange() : void 0;
+        field = event.target;
+        caret = event.relatedTarget === node && field.contentEditable === "true" && selection2.rangeCount && field.contains(selection2.anchorNode) ? selection2.getRangeAt(0).cloneRange() : void 0;
       }
       function forget() {
         caret = void 0;
       }
       function onSelectionChange() {
-        const { activeElement: activeElement2 } = ownerDocument2;
-        if (caret && selection2.anchorNode && !activeElement2?.contains(selection2.anchorNode)) {
+        if (caret && ownerDocument2.activeElement === field && !field.contains(selection2.anchorNode)) {
           selection2.removeAllRanges();
           selection2.addRange(caret);
           caret = void 0;
