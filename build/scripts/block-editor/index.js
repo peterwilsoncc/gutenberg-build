@@ -65384,7 +65384,10 @@ Icon: ButtonIcon });
 					}
 				} else if (hasMultiSelection()) {
 					if (clickedClientId && __unstableIsFullySelected() && canMoveBlocks(getSelectedBlockClientIds()) && (isBlockMultiSelected(clickedClientId) || isAncestorMultiSelected(clickedClientId))) clickCollapseClientId = clickedClientId;
-					else selectBlock(clickedClientId);
+					else {
+						node.ownerDocument.defaultView.getSelection().removeAllRanges();
+						selectBlock(clickedClientId);
+					}
 				}
 			}
 			function onClick(event) {
@@ -108974,7 +108977,6 @@ If there's a particular need for this, please submit a feature request at https:
 			selectionEnd,
 			onSelectionChange,
 			placeholder: bindingsPlaceholder || placeholder,
-			__unstableIsSelected: isSelected,
 			__unstableDisableFormats: disableFormats,
 			preserveWhiteSpace,
 			__unstableDependencies: [tagName],

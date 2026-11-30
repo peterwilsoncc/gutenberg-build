@@ -2749,7 +2749,8 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 		const { activeElement } = element.ownerDocument;
 		return activeElement === element || activeElement?.contentEditable === "true" && activeElement.contains(element);
 	}
-	function useRichTextBase({ value = "", selectionStart, selectionEnd, placeholder, onSelectionChange, preserveWhiteSpace, onChange, __unstableDisableFormats: disableFormats, __unstableIsSelected: isSelected, __unstableDependencies = [], __unstableAfterParse, __unstableBeforeSerialize, __unstableAddInvisibleFormats }) {
+	function useRichTextBase({ value = "", selectionStart, selectionEnd, placeholder, onSelectionChange, preserveWhiteSpace, onChange, __unstableDisableFormats: disableFormats, __unstableDependencies = [], __unstableAfterParse, __unstableBeforeSerialize, __unstableAddInvisibleFormats }) {
+		const isSelected = selectionStart !== void 0 && selectionEnd !== void 0;
 		const registry = (0, _wordpress_data.useRegistry)();
 		const [, forceRender] = (0, _wordpress_element.useReducer)(() => ({}), void 0);
 		const ref = (0, _wordpress_element.useRef)(void 0);

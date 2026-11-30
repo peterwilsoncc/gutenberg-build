@@ -114718,7 +114718,6 @@ ${Array.from({ length: 3 }, (_, index) => `.collaborators-overlay-block-label-it
 				start,
 				end
 			}),
-			__unstableIsSelected: isSelected,
 			preserveWhiteSpace: !!preserveWhiteSpace,
 			placeholder,
 			__unstableDisableFormats: disableFormats,
