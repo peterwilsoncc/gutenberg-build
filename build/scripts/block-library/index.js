@@ -72302,12 +72302,12 @@ Icon: ButtonIcon });
 	/**
 	* Render inspector controls for the PostContent block.
 	*
-	* @param {Object}   props                 Component props.
-	* @param {string}   props.tagName         The HTML tag name.
-	* @param {Function} props.onSelectTagName onChange function for the SelectControl.
-	* @param {string}   props.clientId        The client ID of the current block.
+	* @param props                 Component props.
+	* @param props.tagName         The HTML tag name.
+	* @param props.onSelectTagName onChange function for the SelectControl.
+	* @param props.clientId        The client ID of the current block.
 	*
-	* @return {React.JSX.Element}                The control group.
+	* @return The control group.
 	*/
 	function PostContentEditControls({ tagName, onSelectTagName, clientId }) {
 		return /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_block_editor.InspectorControls, {
@@ -74338,8 +74338,8 @@ Icon: ButtonIcon });
 				if (query.exclude) query.exclude = [...query.exclude, postId];
 				else query.exclude = [postId];
 			}
-			if (["exclude", "only"].includes(sticky)) query.sticky = sticky === "only";
-			if (["", "ignore"].includes(sticky)) {
+			if (sticky && ["exclude", "only"].includes(sticky)) query.sticky = sticky === "only";
+			if (sticky !== void 0 && ["", "ignore"].includes(sticky)) {
 				delete query.sticky;
 				query.ignore_sticky = sticky === "ignore";
 			}
@@ -75304,7 +75304,7 @@ Icon: ButtonIcon });
 				}
 			}
 		},
-		migrate: migrate_text_align_default,
+		migrate: (attributes) => migrate_text_align_default(attributes),
 		isEligible(attributes) {
 			return !!attributes.textAlign || !!attributes.className?.match(/\bhas-text-align-(left|center|right)\b/);
 		},
@@ -75350,9 +75350,9 @@ Icon: ButtonIcon });
 		save() {
 			return null;
 		},
-		migrate: migrate_font_family_default,
-		isEligible({ style }) {
-			return style?.typography?.fontFamily;
+		migrate: (attributes) => migrate_font_family_default(attributes),
+		isEligible(attributes) {
+			return !!attributes.style?.typography?.fontFamily;
 		}
 	}];
 
