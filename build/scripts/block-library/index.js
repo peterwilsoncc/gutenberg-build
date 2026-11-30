@@ -60631,7 +60631,6 @@ Icon: ButtonIcon });
 	}, 1);
 	const { name: name$137 } = block_default$68;
 	const settings$68 = {
-		name: name$137,
 		__experimentalLabel(attributes, { context }) {
 			if (context === "accessibility") {
 				const { originalName } = attributes;
@@ -66403,8 +66402,6 @@ Icon: ButtonIcon });
 	* Naming is hard.
 	*
 	* @see useParsePatternDependencies
-	*
-	* @type {WeakMap<Object, Function>}
 	*/
 	const cachedParsers = /* @__PURE__ */ new WeakMap();
 	/**
@@ -66420,7 +66417,7 @@ Icon: ButtonIcon });
 	*
 	* @see parsePatternDependencies
 	*
-	* @return {Function} A function to parse block patterns.
+	* @return A function to parse block patterns.
 	*/
 	function useParsePatternDependencies() {
 		const registry = (0, _wordpress_data.useRegistry)();
@@ -66438,10 +66435,10 @@ Icon: ButtonIcon });
 	*
 	* EXPORTED FOR TESTING PURPOSES ONLY.
 	*
-	* @param {Map<string, Set<string>>} deps           Map of pattern dependencies.
-	* @param {Object}                   pattern        Pattern.
-	* @param {string}                   pattern.name   Pattern name.
-	* @param {Array}                    pattern.blocks Pattern's block list.
+	* @param  deps           Map of pattern dependencies.
+	* @param  pattern        Pattern.
+	* @param  pattern.name   Pattern name.
+	* @param  pattern.blocks Pattern's block list.
 	*
 	* @throws {Error} If a circular dependency is detected.
 	*/
@@ -66459,9 +66456,9 @@ Icon: ButtonIcon });
 	*
 	* EXPORTED FOR TESTING PURPOSES ONLY.
 	*
-	* @param {Map<string, Set<string>>} deps Map of pattern dependencies.
-	* @param {string}                   a    Slug for pattern A.
-	* @param {string}                   b    Slug for pattern B.
+	* @param  deps Map of pattern dependencies.
+	* @param  a    Slug for pattern A.
+	* @param  b    Slug for pattern B.
 	*
 	* @throws {Error} If a circular dependency is detected.
 	*/
@@ -66475,11 +66472,11 @@ Icon: ButtonIcon });
 	* This will be determined by running a depth-first search on the current state
 	* of the graph represented by `patternDependencies`.
 	*
-	* @param {Map<string, Set<string>>} deps           Map of pattern dependencies.
-	* @param {string}                   slug           Pattern slug.
-	* @param {Set<string>}              [visitedNodes] Set to track visited nodes in the graph.
-	* @param {Set<string>}              [currentPath]  Set to track and backtrack graph paths.
-	* @return {boolean} Whether any cycle was found.
+	* @param deps           Map of pattern dependencies.
+	* @param slug           Pattern slug.
+	* @param [visitedNodes] Set to track visited nodes in the graph.
+	* @param [currentPath]  Set to track and backtrack graph paths.
+	* @return Whether any cycle was found.
 	*/
 	function hasCycle(deps, slug, visitedNodes = /* @__PURE__ */ new Set(), currentPath = /* @__PURE__ */ new Set()) {
 		visitedNodes.add(slug);
@@ -80461,7 +80458,7 @@ Icon: ButtonIcon });
 		"right"
 	];
 	const useInferredLayout = (blocks, parentLayout) => {
-		const initialInferredAlignmentRef = (0, _wordpress_element.useRef)();
+		const initialInferredAlignmentRef = (0, _wordpress_element.useRef)(void 0);
 		return (0, _wordpress_element.useMemo)(() => {
 			if (!blocks?.length) return {};
 			let alignment = initialInferredAlignmentRef.current;
@@ -80534,7 +80531,7 @@ Icon: ButtonIcon });
 				isResolving: !viewRecord && !select(_wordpress_core_data.store).hasFinishedResolution("getEntityRecord", args)
 			};
 		}, [ref]);
-		const patternContent = record?.content?.raw ?? record?.content;
+		const patternContent = typeof record?.content === "object" ? record.content?.raw : record?.content;
 		const blocks = (0, _wordpress_element.useMemo)(() => {
 			if (record?.blocks) return record.blocks;
 			return typeof patternContent === "string" && patternContent ? (0, _wordpress_blocks.parse)(patternContent) : EMPTY_ARRAY$4;
@@ -80616,7 +80613,7 @@ Icon: ButtonIcon });
 			renaming: false
 		},
 		isEligible({ content }) {
-			return !!content && Object.keys(content).every((contentKey) => content[contentKey].values && isObject(content[contentKey].values));
+			return !!content && Object.keys(content).every((contentKey) => !!content[contentKey].values && isObject(content[contentKey].values));
 		},
 		migrate(attributes) {
 			const { content, ...retainedAttributes } = attributes;
