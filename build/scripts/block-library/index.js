@@ -5232,7 +5232,7 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 	};
 
 // packages/block-library/build-module/accordion-heading/deprecated.mjs
-	var deprecated_default$40 = [
+	var deprecated_default$39 = [
 		{
 			attributes: {
 				openByDefault: {
@@ -5550,7 +5550,7 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 		icon: accordion_heading_default,
 		edit: Edit$16,
 		save: save$49,
-		deprecated: deprecated_default$40
+		deprecated: deprecated_default$39
 	};
 	const init$113 = () => initBlock({
 		name: name$227,
@@ -31205,7 +31205,7 @@ Icon: ButtonIcon });
 	});
 
 // packages/block-library/build-module/audio/deprecated.mjs
-	var deprecated_default$39 = [{
+	var deprecated_default$38 = [{
 		attributes: {
 			src: {
 				type: "string",
@@ -32131,7 +32131,7 @@ Icon: ButtonIcon });
 			viewportWidth: 350
 		},
 		transforms: transforms$38,
-		deprecated: deprecated_default$39,
+		deprecated: deprecated_default$38,
 		edit: AudioEdit,
 		save: save$47
 	};
@@ -32566,7 +32566,7 @@ Icon: ButtonIcon });
 			selector: "a"
 		}
 	};
-	const deprecated$20 = [
+	const deprecated$21 = [
 		{
 			attributes: {
 				tagName: {
@@ -34655,7 +34655,7 @@ Icon: ButtonIcon });
 		} },
 		edit: ButtonEdit,
 		save: save$46,
-		deprecated: deprecated$20,
+		deprecated: deprecated$21,
 		merge: (a, { text = "" }) => ({
 			...a,
 			text: (a.text || "") + text
@@ -34688,7 +34688,7 @@ Icon: ButtonIcon });
 		} });
 		return updatedAttributes;
 	};
-	const deprecated$18 = [{
+	const deprecated$19 = [{
 		attributes: {
 			contentJustification: { type: "string" },
 			orientation: {
@@ -34929,7 +34929,7 @@ Icon: ButtonIcon });
 				attributes: { text: (0, _wordpress_i18n.__)("Contact us") }
 			}]
 		},
-		deprecated: deprecated$18,
+		deprecated: deprecated$19,
 		transforms: transforms$37,
 		template: [["core/button"]],
 		templateInsertUpdatesSelection: true,
@@ -35862,7 +35862,7 @@ Icon: ButtonIcon });
 	});
 
 // packages/block-library/build-module/column/deprecated.mjs
-	const deprecated$17 = [{
+	const deprecated$18 = [{
 		attributes: {
 			verticalAlignment: { type: "string" },
 			width: {
@@ -36119,7 +36119,7 @@ Icon: ButtonIcon });
 		icon: column_default,
 		edit: ColumnEdit,
 		save: save$42,
-		deprecated: deprecated$17
+		deprecated: deprecated$18
 	};
 	const init$101 = () => initBlock({
 		name: name$202,
@@ -36159,7 +36159,7 @@ Icon: ButtonIcon });
 			isStackedOnMobile: true
 		};
 	};
-	var deprecated_default$38 = [
+	var deprecated_default$37 = [
 		{
 			attributes: {
 				verticalAlignment: { type: "string" },
@@ -36868,7 +36868,7 @@ Icon: ButtonIcon });
 				}]
 			}]
 		},
-		deprecated: deprecated_default$38,
+		deprecated: deprecated_default$37,
 		edit: ColumnsEdit,
 		save: save$41,
 		transforms: transforms$34
@@ -36955,7 +36955,7 @@ Icon: ButtonIcon });
 	};
 
 // packages/block-library/build-module/comments/deprecated.mjs
-	var deprecated_default$37 = [{
+	var deprecated_default$36 = [{
 		attributes: { tagName: {
 			type: "string",
 			default: "div"
@@ -37320,7 +37320,7 @@ Icon: ButtonIcon });
 		template: TEMPLATE$4,
 		edit: CommentsEdit,
 		save: save$40,
-		deprecated: deprecated_default$37
+		deprecated: deprecated_default$36
 	};
 	const init$99 = () => initBlock({
 		name: name$198,
@@ -37593,7 +37593,7 @@ Icon: ButtonIcon });
 	*
 	* See block-deprecation.md
 	*/
-	var deprecated_default$36 = [{
+	var deprecated_default$35 = [{
 		attributes: {
 			isLink: {
 				type: "boolean",
@@ -37688,7 +37688,7 @@ Icon: ButtonIcon });
 	const settings$97 = {
 		icon: comment_author_name_default,
 		edit: Edit$12,
-		deprecated: deprecated_default$36,
+		deprecated: deprecated_default$35,
 		example: {}
 	};
 	const init$97 = () => initBlock({
@@ -37771,7 +37771,7 @@ Icon: ButtonIcon });
 	}
 
 // packages/block-library/build-module/comment-content/deprecated.mjs
-	var deprecated_default$35 = [{
+	var deprecated_default$34 = [{
 		attributes: { textAlign: { type: "string" } },
 		usesContext: ["commentId"],
 		supports: {
@@ -37819,7 +37819,7 @@ Icon: ButtonIcon });
 	const settings$96 = {
 		icon: comment_content_default,
 		edit: Edit$11,
-		deprecated: deprecated_default$35,
+		deprecated: deprecated_default$34,
 		example: {}
 	};
 	const init$96 = () => initBlock({
@@ -37957,7 +37957,7 @@ Icon: ButtonIcon });
 	*
 	* See block-deprecation.md
 	*/
-	var deprecated_default$34 = [{
+	var deprecated_default$33 = [{
 		attributes: {
 			format: { type: "string" },
 			isLink: {
@@ -38001,7 +38001,7 @@ Icon: ButtonIcon });
 	const settings$95 = {
 		icon: post_date_default,
 		edit: Edit$10,
-		deprecated: deprecated_default$34,
+		deprecated: deprecated_default$33,
 		example: {}
 	};
 	const init$95 = () => initBlock({
@@ -38105,7 +38105,7 @@ Icon: ButtonIcon });
 	}
 
 // packages/block-library/build-module/comment-edit-link/deprecated.mjs
-	var deprecated_default$33 = [{
+	var deprecated_default$32 = [{
 		attributes: {
 			linkTarget: {
 				type: "string",
@@ -38164,7 +38164,7 @@ Icon: ButtonIcon });
 	const settings$94 = {
 		icon: comment_edit_link_default,
 		edit: Edit$9,
-		deprecated: deprecated_default$33,
+		deprecated: deprecated_default$32,
 		example: {}
 	};
 	const init$94 = () => initBlock({
@@ -38246,7 +38246,7 @@ Icon: ButtonIcon });
 	}
 
 // packages/block-library/build-module/comment-reply-link/deprecated.mjs
-	var deprecated_default$32 = [{
+	var deprecated_default$31 = [{
 		attributes: { textAlign: { type: "string" } },
 		usesContext: ["commentId"],
 		supports: {
@@ -38298,7 +38298,7 @@ Icon: ButtonIcon });
 	const settings$93 = {
 		edit: Edit$8,
 		icon: comment_reply_link_default,
-		deprecated: deprecated_default$32,
+		deprecated: deprecated_default$31,
 		example: {}
 	};
 	const init$93 = () => initBlock({
@@ -39265,7 +39265,7 @@ Icon: ButtonIcon });
 	}
 
 // packages/block-library/build-module/comments-title/deprecated.mjs
-	var deprecated_default$31 = [{
+	var deprecated_default$30 = [{
 		attributes: {
 			textAlign: { type: "string" },
 			showPostTitle: {
@@ -39406,7 +39406,7 @@ Icon: ButtonIcon });
 	const settings$87 = {
 		icon: title_default,
 		edit: Edit$7,
-		deprecated: deprecated_default$31,
+		deprecated: deprecated_default$30,
 		example: {}
 	};
 	const init$87 = () => initBlock({
@@ -39686,7 +39686,7 @@ Icon: ButtonIcon });
 		dimensions: { aspectRatio: true },
 		interactivity: { clientNavigation: true }
 	};
-	var deprecated_default$30 = [
+	var deprecated_default$29 = [
 		{
 			attributes: {
 				url: { type: "string" },
@@ -43693,7 +43693,7 @@ Icon: ButtonIcon });
 		transforms: transforms$33,
 		save: save$38,
 		edit: edit_default$2,
-		deprecated: deprecated_default$30,
+		deprecated: deprecated_default$29,
 		variations: variations$15
 	};
 	const init$86 = () => initBlock({
@@ -44929,7 +44929,7 @@ Icon: ButtonIcon });
 
 // packages/block-library/build-module/embed/deprecated.mjs
 	const { attributes: blockAttributes$4 } = block_default$109;
-	const deprecated$16 = [{
+	const deprecated$17 = [{
 		attributes: blockAttributes$4,
 		save({ attributes }) {
 			const { url, caption, type, providerNameSlug } = attributes;
@@ -44982,7 +44982,7 @@ Icon: ButtonIcon });
 		save: save$36,
 		transforms: transforms$32,
 		variations: variations$14,
-		deprecated: deprecated$16
+		deprecated: deprecated$17
 	};
 	const init$84 = () => initBlock({
 		name: name$169,
@@ -44991,7 +44991,7 @@ Icon: ButtonIcon });
 	});
 
 // packages/block-library/build-module/file/deprecated.mjs
-	const deprecated$15 = [
+	const deprecated$16 = [
 		{
 			attributes: {
 				id: { type: "number" },
@@ -45949,7 +45949,7 @@ Icon: ButtonIcon });
 			fileName: (0, _wordpress_i18n._x)("Armstrong_Small_Step", "Name of the file")
 		} },
 		transforms: transforms$31,
-		deprecated: deprecated$15,
+		deprecated: deprecated$16,
 		edit: FileEdit,
 		save: save$35,
 		variations: variations$13
@@ -46053,7 +46053,7 @@ Icon: ButtonIcon });
 			...getHrefAndDestination$1(image, linkTo)
 		});
 	}
-	var deprecated_default$29 = [
+	var deprecated_default$28 = [
 		{
 			attributes: {
 				images: {
@@ -51020,7 +51020,7 @@ Icon: ButtonIcon });
 		variations: variations$12,
 		edit: GalleryEdit,
 		save: saveWithInnerBlocks$1,
-		deprecated: deprecated_default$29
+		deprecated: deprecated_default$28
 	};
 	const init$82 = () => initBlock({
 		name: name$165,
@@ -51044,7 +51044,7 @@ Icon: ButtonIcon });
 			style
 		};
 	};
-	const deprecated$14 = [
+	const deprecated$15 = [
 		{
 			attributes: {
 				tagName: {
@@ -51803,7 +51803,7 @@ Icon: ButtonIcon });
 		transforms: transforms$29,
 		edit: GroupEdit,
 		save: save$34,
-		deprecated: deprecated$14,
+		deprecated: deprecated$15,
 		variations: variations$11
 	};
 	const init$81 = () => initBlock({
@@ -51925,7 +51925,7 @@ Icon: ButtonIcon });
 			});
 		}
 	};
-	const deprecated$13 = [
+	const deprecated$14 = [
 		{
 			supports: {
 				align: ["wide", "full"],
@@ -52521,7 +52521,7 @@ Icon: ButtonIcon });
 			);
 		},
 		transforms: transforms$28,
-		deprecated: deprecated$13,
+		deprecated: deprecated$14,
 		merge(attributes, attributesToMerge) {
 			return { content: (attributes.content || "") + (attributesToMerge.content || "") };
 		},
@@ -53692,7 +53692,7 @@ Icon: ButtonIcon });
 	});
 
 // packages/block-library/build-module/image/deprecated.mjs
-	var deprecated_default$28 = [
+	var deprecated_default$27 = [
 		{
 			attributes: {
 				blob: {
@@ -56456,7 +56456,7 @@ Icon: ButtonIcon });
 		transforms: transforms$26,
 		edit: ImageEdit,
 		save: save$30,
-		deprecated: deprecated_default$28
+		deprecated: deprecated_default$27
 	};
 	const init$76 = () => initBlock({
 		name: name$153,
@@ -56669,7 +56669,7 @@ Icon: ButtonIcon });
 	}
 
 // packages/block-library/build-module/latest-comments/deprecated.mjs
-	var deprecated_default$27 = [{
+	var deprecated_default$26 = [{
 		attributes: {
 			commentsToShow: {
 				type: "number",
@@ -56742,7 +56742,7 @@ Icon: ButtonIcon });
 		icon: comment_default,
 		example: {},
 		edit: LatestComments,
-		deprecated: deprecated_default$27
+		deprecated: deprecated_default$26
 	};
 	const init$75 = () => initBlock({
 		name: name$151,
@@ -56960,11 +56960,11 @@ Icon: ButtonIcon });
 			...attributesWithoutLegacyLayout,
 			layout: {
 				type: postLayout === "grid" ? "grid" : "default",
-				...postLayout === "grid" && columns && { columnCount: columns }
+				...postLayout === "grid" && columns ? { columnCount: columns } : {}
 			}
 		};
 	};
-	var deprecated_default$26 = [{
+	const deprecated$12 = [{
 		attributes: {
 			...block_default$74.attributes,
 			...legacyLayoutAttributes,
@@ -56972,7 +56972,7 @@ Icon: ButtonIcon });
 		},
 		supports: currentSupports,
 		migrate: (oldAttributes) => migratePostLayout(migrateCategories(oldAttributes)),
-		isEligible: ({ postLayout }) => postLayout,
+		isEligible: ({ postLayout }) => !!postLayout,
 		save: () => null
 	}, {
 		attributes: {
@@ -56984,7 +56984,7 @@ Icon: ButtonIcon });
 			html: false
 		},
 		migrate: migrateCategories,
-		isEligible: ({ categories }) => categories && "string" === typeof categories,
+		isEligible: ({ categories }) => !!categories && "string" === typeof categories,
 		save: () => null
 	}];
 
@@ -57025,7 +57025,7 @@ Icon: ButtonIcon });
 		}
 	];
 	function getFeaturedImageDetails(post, size) {
-		const image = post._embedded?.["wp:featuredmedia"]?.["0"];
+		const image = post._embedded?.["wp:featuredmedia"]?.[0];
 		return {
 			url: image?.media_details?.sizes?.[size]?.source_url ?? image?.source_url,
 			alt: image?.alt_text
@@ -57035,13 +57035,14 @@ Icon: ButtonIcon });
 		return post._embedded?.author?.[0];
 	}
 	function Controls$2({ attributes, setAttributes }) {
-		const { postsToShow, order, orderBy, categories, selectedAuthor, displayFeaturedImage, displayPostContentRadio, displayPostContent, displayPostDate, displayAuthor, excerptLength, featuredImageAlign, featuredImageSizeSlug, featuredImageSizeWidth, featuredImageSizeHeight, addLinkToFeaturedImage } = attributes;
+		const { postsToShow = 5, order, orderBy, categories, selectedAuthor, displayFeaturedImage, displayPostContentRadio, displayPostContent, displayPostDate, displayAuthor, excerptLength = 55, featuredImageAlign, featuredImageSizeSlug = "thumbnail", featuredImageSizeWidth, featuredImageSizeHeight, addLinkToFeaturedImage } = attributes;
 		const { imageSizes, defaultImageWidth, defaultImageHeight, categoriesList, authorList } = (0, _wordpress_data.useSelect)((select) => {
 			const { getEntityRecords, getUsers } = select(_wordpress_core_data.store);
 			const settings = select(_wordpress_block_editor.store).getSettings();
+			const imageDimensions = settings.imageDimensions;
 			return {
-				defaultImageWidth: settings.imageDimensions?.[featuredImageSizeSlug]?.width ?? 0,
-				defaultImageHeight: settings.imageDimensions?.[featuredImageSizeSlug]?.height ?? 0,
+				defaultImageWidth: imageDimensions?.[featuredImageSizeSlug]?.width ?? 0,
+				defaultImageHeight: imageDimensions?.[featuredImageSizeSlug]?.height ?? 0,
 				imageSizes: settings.imageSizes,
 				categoriesList: getEntityRecords("taxonomy", "category", CATEGORIES_LIST_QUERY),
 				authorList: getUsers(USERS_LIST_QUERY)
@@ -57061,7 +57062,7 @@ Icon: ButtonIcon });
 			const allCategories = tokens.map((token) => {
 				return typeof token === "string" ? categorySuggestions[token] : token;
 			});
-			if (allCategories.includes(null)) return false;
+			if (allCategories.includes(null)) return;
 			setAttributes({ categories: allCategories });
 		};
 		return /* @__PURE__ */ (0, react_jsx_runtime.jsxs)(react_jsx_runtime.Fragment, { children: [
@@ -57208,7 +57209,7 @@ Icon: ButtonIcon });
 							className: "editor-latest-posts-image-alignment-control",
 							label: (0, _wordpress_i18n.__)("Image alignment"),
 							value: featuredImageAlign || "none",
-							onChange: (value) => setAttributes({ featuredImageAlign: value !== "none" ? value : void 0 }),
+							onChange: (value) => setAttributes({ featuredImageAlign: value !== "none" ? String(value) : void 0 }),
 							children: imageAlignmentOptions.map(({ value, icon, label }) => {
 								return /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.__experimentalToggleGroupControlOptionIcon, {
 									value,
@@ -57272,7 +57273,7 @@ Icon: ButtonIcon });
 	}
 	function LatestPostsEdit({ attributes, setAttributes, __unstableLayoutClassNames }) {
 		const instanceId = (0, _wordpress_compose.useInstanceId)(LatestPostsEdit);
-		const { postsToShow, order, orderBy, categories, selectedAuthor, displayFeaturedImage, displayPostContentRadio, displayPostContent, displayPostDate, displayAuthor, layout, postLayout, columns, excerptLength, featuredImageAlign, featuredImageSizeSlug, featuredImageSizeWidth, featuredImageSizeHeight, addLinkToFeaturedImage } = attributes;
+		const { postsToShow = 5, order, orderBy, categories, selectedAuthor, displayFeaturedImage, displayPostContentRadio, displayPostContent, displayPostDate, displayAuthor, layout, postLayout, columns, excerptLength = 55, featuredImageAlign, featuredImageSizeSlug = "thumbnail", featuredImageSizeWidth, featuredImageSizeHeight, addLinkToFeaturedImage } = attributes;
 		const { type: savedLayoutType, minimumColumnWidth } = layout || {};
 		const layoutType = savedLayoutType || (postLayout === "grid" ? "grid" : "default");
 		const columnCount = layout?.columnCount ?? (!savedLayoutType ? columns : void 0) ?? 3;
@@ -57370,8 +57371,8 @@ Icon: ButtonIcon });
 						src: imageSourceUrl,
 						alt: featuredImageAlt,
 						style: {
-							maxWidth: featuredImageSizeWidth,
-							maxHeight: featuredImageSizeHeight
+							maxWidth: featuredImageSizeWidth ?? void 0,
+							maxHeight: featuredImageSizeHeight ?? void 0
 						}
 					});
 					const postExcerpt = excerptLength < excerpt.trim().split(" ").length && post.excerpt.raw === "" ? /* @__PURE__ */ (0, react_jsx_runtime.jsxs)(react_jsx_runtime.Fragment, { children: [excerpt.trim().split(" ", excerptLength).join(" "), (0, _wordpress_element.createInterpolateElement)((0, _wordpress_i18n.sprintf)(
@@ -57441,7 +57442,7 @@ Icon: ButtonIcon });
 		icon: post_list_default,
 		example: {},
 		edit: LatestPostsEdit,
-		deprecated: deprecated_default$26
+		deprecated: deprecated$12
 	};
 	const init$74 = () => initBlock({
 		name: name$149,
@@ -72979,7 +72980,7 @@ Icon: ButtonIcon });
 // packages/block-library/build-module/post-excerpt/edit.mjs
 	const ELLIPSIS = "…";
 	function PostExcerptEditor(props) {
-		const { attributes: { moreText, showMoreOnNewLine, excerptLength }, setAttributes, isSelected, context: { postId, postType, queryId } } = props;
+		const { attributes: { moreText, showMoreOnNewLine, excerptLength = 55 }, setAttributes, isSelected, context: { postId, postType, queryId } } = props;
 		useDeprecatedTextAlign(props);
 		const isDescendentOfQueryLoop = Number.isFinite(queryId);
 		const userCanEdit = useCanEditEntity("postType", postType, postId);
@@ -73096,8 +73097,8 @@ Icon: ButtonIcon });
 					onChange: (value) => {
 						setAttributes({ excerptLength: value });
 					},
-					min: "10",
-					max: "100"
+					min: 10,
+					max: 100
 				})
 			})]
 		}) }), /* @__PURE__ */ (0, react_jsx_runtime.jsxs)("div", {
@@ -73453,9 +73454,9 @@ Icon: ButtonIcon });
 /**
 	* Generates the opacity/dim class based on given number.
 	*
-	* @param {number} ratio Dim/opacity number.
+	* @param ratio Dim/opacity number.
 	*
-	* @return {string} Generated class.
+	* @return Generated class.
 	*/
 	function dimRatioToClass(ratio) {
 		return ratio === void 0 ? null : "has-background-dim-" + 10 * Math.round(ratio / 10);
@@ -73476,10 +73477,10 @@ Icon: ButtonIcon });
 		return /* @__PURE__ */ (0, react_jsx_runtime.jsx)("span", {
 			"aria-hidden": "true",
 			className: clsx("wp-block-post-featured-image__overlay", dimRatioToClass(dimRatio), {
-				[overlayColor.class]: overlayColor.class,
+				...overlayColor.class ? { [overlayColor.class]: overlayColor.class } : {},
 				"has-background-dim": dimRatio !== void 0,
 				"has-background-gradient": gradientValue,
-				[gradientClass]: gradientClass
+				...gradientClass ? { [gradientClass]: gradientClass } : {}
 			}, borderProps.className),
 			style: overlayStyles
 		});
@@ -73517,7 +73518,7 @@ Icon: ButtonIcon });
 		const featuredImage = (0, _wordpress_element.useMemo)(() => {
 			if (storedFeaturedImage) return storedFeaturedImage;
 			if (!useFirstImageFromPost) return;
-			const imageOpener = /<!--\s+wp:(?:core\/)?image\s+(?<attrs>{(?:(?:[^}]+|}+(?=})|(?!}\s+\/?-->).)*)?}\s+)?-->/.exec(postContent);
+			const imageOpener = /<!--\s+wp:(?:core\/)?image\s+(?<attrs>{(?:(?:[^}]+|}+(?=})|(?!}\s+\/?-->).)*)?}\s+)?-->/.exec(postContent || "");
 			return imageOpener?.groups?.attrs && JSON.parse(imageOpener.groups.attrs)?.id;
 		}, [
 			storedFeaturedImage,
@@ -73528,8 +73529,8 @@ Icon: ButtonIcon });
 			const { getEntityRecord, getPostType, getEditedEntityRecord } = select(_wordpress_core_data.store);
 			const { getSelectedBlockStyleState, hasSelectedBlockStyleState } = select(_wordpress_block_editor.store);
 			return {
-				media: featuredImage && getEntityRecord("postType", "attachment", featuredImage, { context: "view" }),
-				postType: postTypeSlug && getPostType(postTypeSlug),
+				media: featuredImage ? getEntityRecord("postType", "attachment", featuredImage, { context: "view" }) : void 0,
+				postType: postTypeSlug ? getPostType(postTypeSlug) : null,
 				postPermalink: getEditedEntityRecord("postType", postTypeSlug, postId)?.link,
 				selectedStyleState: getSelectedBlockStyleState(clientId),
 				hasSelectedStyleState: hasSelectedBlockStyleState(clientId)
@@ -73540,20 +73541,25 @@ Icon: ButtonIcon });
 			postTypeSlug,
 			postId
 		]);
-		const mediaUrl = media?.media_details?.sizes?.[sizeSlug]?.source_url || media?.source_url;
+		const mediaUrl = (sizeSlug ? media?.media_details?.sizes?.[sizeSlug]?.source_url : void 0) || media?.source_url;
 		const blockProps = (0, _wordpress_block_editor.useBlockProps)({ className: clsx({ "is-transient": temporaryURL }) });
-		const borderProps = (0, _wordpress_block_editor.__experimentalUseBorderProps)(attributes);
-		const shadowProps = (0, _wordpress_block_editor.__experimentalGetShadowClassesAndStyles)(attributes);
+		const styleAttributes = attributes;
+		const borderProps = (0, _wordpress_block_editor.__experimentalUseBorderProps)(styleAttributes);
+		const shadowProps = (0, _wordpress_block_editor.__experimentalGetShadowClassesAndStyles)(styleAttributes);
 		const blockEditingMode = (0, _wordpress_block_editor.useBlockEditingMode)();
 		const aspectRatioStyle = aspectRatio === "auto" ? void 0 : aspectRatio;
+		const defaultHeight = hasDimensionValue(width) ? "auto" : void 0;
+		const defaultWidth = aspectRatio ? "100%" : void 0;
+		const dimensionHeight = hasDimensionValue(height) ? height : defaultHeight;
+		const dimensionWidth = hasDimensionValue(width) ? width : defaultWidth;
 		const placeholder = (content) => {
 			return /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.Placeholder, {
 				className: clsx("block-editor-media-placeholder", borderProps.className),
 				withIllustration: true,
 				style: {
 					aspectRatio: aspectRatioStyle,
-					height: hasDimensionValue(height) ? height : hasDimensionValue(width) && "auto",
-					width: hasDimensionValue(width) ? width : !!aspectRatio && "100%",
+					height: dimensionHeight,
+					width: dimensionWidth,
 					...borderProps.style,
 					...shadowProps.style
 				},
@@ -73573,11 +73579,11 @@ Icon: ButtonIcon });
 			});
 			setFeaturedImage(0);
 		};
-		if (mediaUrl && temporaryURL) setTemporaryURL();
+		if (mediaUrl && temporaryURL) setTemporaryURL(void 0);
 		const { createErrorNotice } = (0, _wordpress_data.useDispatch)(_wordpress_notices.store);
 		const onUploadError = (message) => {
 			createErrorNotice(message, { type: "snackbar" });
-			setTemporaryURL();
+			setTemporaryURL(void 0);
 		};
 		const dropdownMenuProps = useToolsPanelDropdownMenuProps();
 		const controls = blockEditingMode === "default" && /* @__PURE__ */ (0, react_jsx_runtime.jsxs)(react_jsx_runtime.Fragment, { children: [
@@ -73704,9 +73710,9 @@ Icon: ButtonIcon });
 			...borderProps.style,
 			...shadowProps.style,
 			aspectRatio: aspectRatioStyle,
-			height: hasDimensionValue(height) ? height : hasDimensionValue(width) && "auto",
-			width: hasDimensionValue(width) ? width : !!aspectRatio && "100%",
-			objectFit: !!(height || aspectRatio) && scale
+			height: dimensionHeight,
+			width: dimensionWidth,
+			objectFit: height || aspectRatio ? scale : void 0
 		};
 		/**
 		* When the post featured image block is placed in a context where:
