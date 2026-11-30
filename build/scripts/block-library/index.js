@@ -72569,8 +72569,8 @@ Icon: ButtonIcon });
 	/**
 	* Checks whether a value can be parsed as a valid date.
 	*
-	* @param {Date|string|undefined} datetime The value to check.
-	* @return {boolean} Whether the value is a valid date.
+	* @param datetime The value to check.
+	* @return Whether the value is a valid date.
 	*/
 	function isValidDatetime(datetime) {
 		return !!datetime && !Number.isNaN(new Date(datetime).getTime());
@@ -72709,7 +72709,8 @@ Icon: ButtonIcon });
 			save() {
 				return null;
 			},
-			migrate({ metadata: { bindings: { datetime: { source, args: { key, ...otherArgs } }, ...otherBindings }, ...otherMetadata }, ...otherAttributes }) {
+			migrate({ metadata, ...otherAttributes }) {
+				const { bindings: { datetime: { source, args: { key, ...otherArgs } = {} } = {}, ...otherBindings } = {}, ...otherMetadata } = metadata ?? {};
 				return migrate_text_align_default({
 					metadata: {
 						bindings: {
@@ -72840,7 +72841,7 @@ Icon: ButtonIcon });
 				return migrate_text_align_default(migrate_font_family_default(attributes));
 			},
 			isEligible({ style }) {
-				return style?.typography?.fontFamily;
+				return !!style?.typography?.fontFamily;
 			}
 		}
 	];
@@ -73906,7 +73907,7 @@ Icon: ButtonIcon });
 
 // packages/block-library/build-module/post-navigation-link/edit.mjs
 	function PostNavigationLinkEdit({ context: { postType }, attributes, setAttributes }) {
-		const { type, label, showTitle, linkLabel, arrow, taxonomy } = attributes;
+		const { type, label, showTitle, linkLabel, arrow = "none", taxonomy } = attributes;
 		const isNext = type === "next";
 		let placeholder = isNext ? (0, _wordpress_i18n.__)("Next") : (0, _wordpress_i18n.__)("Previous");
 		const displayArrow = {
@@ -73922,11 +73923,12 @@ Icon: ButtonIcon });
 			"Previous: "
 		);
 		const ariaLabel = isNext ? (0, _wordpress_i18n.__)("Next post") : (0, _wordpress_i18n.__)("Previous post");
-		const backgroundProps = (0, _wordpress_block_editor.useBackgroundProps)(attributes);
-		const borderProps = (0, _wordpress_block_editor.__experimentalUseBorderProps)(attributes);
-		const dimensionsProps = (0, _wordpress_block_editor.__experimentalGetDimensionsClassesAndStyles)(attributes);
-		const shadowProps = (0, _wordpress_block_editor.__experimentalGetShadowClassesAndStyles)(attributes);
-		const spacingProps = (0, _wordpress_block_editor.__experimentalGetSpacingClassesAndStyles)(attributes);
+		const styleAttributes = attributes;
+		const backgroundProps = (0, _wordpress_block_editor.useBackgroundProps)(styleAttributes);
+		const borderProps = (0, _wordpress_block_editor.__experimentalUseBorderProps)(styleAttributes);
+		const dimensionsProps = (0, _wordpress_block_editor.__experimentalGetDimensionsClassesAndStyles)(styleAttributes);
+		const shadowProps = (0, _wordpress_block_editor.__experimentalGetShadowClassesAndStyles)(styleAttributes);
+		const spacingProps = (0, _wordpress_block_editor.__experimentalGetSpacingClassesAndStyles)(styleAttributes);
 		const blockProps = (0, _wordpress_block_editor.useBlockProps)({
 			className: clsx(backgroundProps.className, borderProps.className),
 			style: {
@@ -73969,7 +73971,7 @@ Icon: ButtonIcon });
 					/* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.__experimentalToolsPanelItem, {
 						label: (0, _wordpress_i18n.__)("Display the title as a link"),
 						isShownByDefault: true,
-						hasValue: () => showTitle,
+						hasValue: () => !!showTitle,
 						onDeselect: () => setAttributes({ showTitle: false }),
 						children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.ToggleControl, {
 							label: (0, _wordpress_i18n.__)("Display the title as a link"),
@@ -74563,7 +74565,7 @@ Icon: ButtonIcon });
 			];
 			const terms = getEntityRecords(...taxonomyArgs);
 			return {
-				postTerms: terms,
+				postTerms: terms ?? EMPTY_ARRAY$7,
 				isLoading: isResolving("getEntityRecords", taxonomyArgs),
 				hasPostTerms: !!terms?.length
 			};
@@ -74854,20 +74856,21 @@ Icon: ButtonIcon });
 			*/
 			const wordCountType = (0, _wordpress_i18n._x)("words", "Word count type. Do not translate!");
 			const totalWords = (0, _wordpress_wordcount.count)(content || "", wordCountType);
+			const readingSpeed = averageReadingSpeed ?? 189;
 			if (displayMode === "time") {
 				if (displayAsRange) {
-					let maxMinutes = Math.max(1, Math.round(totalWords / averageReadingSpeed * 1.2));
-					const minMinutes = Math.max(1, Math.round(totalWords / averageReadingSpeed * .8));
+					let maxMinutes = Math.max(1, Math.round(totalWords / readingSpeed * 1.2));
+					const minMinutes = Math.max(1, Math.round(totalWords / readingSpeed * .8));
 					if (minMinutes === maxMinutes) maxMinutes = maxMinutes + 1;
 					/** translators: %1$s: minimum minutes, %2$s: maximum minutes to read the post. */
 					const rangeLabel = (0, _wordpress_i18n._x)("%1$s–%2$s minutes", "Range of minutes to read");
-					return (0, _wordpress_i18n.sprintf)(rangeLabel, minMinutes, maxMinutes);
+					return (0, _wordpress_i18n.sprintf)(rangeLabel, String(minMinutes), String(maxMinutes));
 				}
-				const minutesToRead = Math.max(1, Math.round(totalWords / averageReadingSpeed));
+				const minutesToRead = Math.max(1, Math.round(totalWords / readingSpeed));
 				return (0, _wordpress_i18n.sprintf)(
 					/** translators: %s: the number of minutes to read the post. */
 					(0, _wordpress_i18n._n)("%s minute", "%s minutes", minutesToRead),
-					minutesToRead
+					String(minutesToRead)
 				);
 			}
 			if (displayMode === "words") return wordCountType === "words" ? (0, _wordpress_i18n.sprintf)(
