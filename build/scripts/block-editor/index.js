@@ -4099,11 +4099,12 @@ var import_es6 = /* @__PURE__ */ __toESM(require_es6(), 1);
 				const startClientId = state?.selectionStart?.clientId;
 				const endClientId = state?.selectionEnd?.clientId;
 				if (!startClientId && !endClientId) return state;
-				if (!action.blocks.some((block) => block.clientId === startClientId)) return {
+				const resetClientIds = getFlattenedClientIds(action.blocks);
+				if (!startClientId || !resetClientIds[startClientId]) return {
 					selectionStart: {},
 					selectionEnd: {}
 				};
-				if (!action.blocks.some((block) => block.clientId === endClientId)) return {
+				if (!endClientId || !resetClientIds[endClientId]) return {
 					...state,
 					selectionEnd: state.selectionStart
 				};
