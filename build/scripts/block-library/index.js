@@ -31541,12 +31541,11 @@ Icon: ButtonIcon });
 
 // packages/block-library/build-module/embed/util.mjs
 	const { name: DEFAULT_EMBED_BLOCK$1 } = block_default$109;
-	/** @typedef {import('@wordpress/blocks').WPBlockVariation} WPBlockVariation */
 	/**
 	* Returns the embed block's information by matching the provided service provider
 	*
-	* @param {string} provider The embed block's provider
-	* @return {WPBlockVariation|undefined} The embed block's information
+	* @param provider The embed block's provider
+	* @return The embed block's information
 	*/
 	const getEmbedInfoByProvider = (provider) => {
 		if (!provider) return;
@@ -31555,25 +31554,25 @@ Icon: ButtonIcon });
 	/**
 	* Returns true if any of the regular expressions match the URL.
 	*
-	* @param {string} url      The URL to test.
-	* @param {Array}  patterns The list of regular expressions to test against.
-	* @return {boolean} True if any of the regular expressions match the URL.
+	* @param url      The URL to test.
+	* @param patterns The list of regular expressions to test against.
+	* @return True if any of the regular expressions match the URL.
 	*/
 	const matchesPatterns = (url, patterns = []) => patterns.some((pattern) => url.match(pattern));
 	/**
 	* Finds the block variation that should be used for the URL,
 	* based on the provided URL and the variation's patterns.
 	*
-	* @param {string} url The URL to test.
-	* @return {WPBlockVariation} The block variation that should be used for this URL
+	* @param url The URL to test.
+	* @return The block variation that should be used for this URL
 	*/
 	const findMoreSuitableBlock = (url) => (0, _wordpress_blocks.getBlockVariations)(DEFAULT_EMBED_BLOCK$1)?.find(({ patterns }) => matchesPatterns(url, patterns));
 	/**
 	* Rewrites `x.com` URLs to `twitter.com` as a workaround while the
 	* WordPress oEmbed registry lacks an X provider. See: https://core.trac.wordpress.org/ticket/59142.
 	*
-	* @param {string} url The URL to rewrite.
-	* @return {string} The (possibly) rewritten URL.
+	* @param url The URL to rewrite.
+	* @return The (possibly) rewritten URL.
 	*/
 	function rewriteXToTwitter(url) {
 		if (!url || (0, _wordpress_url.getAuthority)(url) !== "x.com") return url;
@@ -31601,9 +31600,9 @@ Icon: ButtonIcon });
 	* versions, so we require that these are generated separately.
 	* See `getAttributesFromPreview` in the generated embed edit component.
 	*
-	* @param {Object} props                   The block's props.
-	* @param {Object} [attributesFromPreview] Attributes generated from the block's most up to date preview.
-	* @return {Object|undefined} A more suitable embed block if one exists.
+	* @param props                   The block's props.
+	* @param [attributesFromPreview] Attributes generated from the block's most up to date preview.
+	* @return A more suitable embed block if one exists.
 	*/
 	const createUpgradedEmbedBlock = (props, attributesFromPreview = {}) => {
 		const { preview, attributes = {} } = props;
@@ -31627,8 +31626,8 @@ Icon: ButtonIcon });
 	/**
 	* Determine if the block already has an aspect ratio class applied.
 	*
-	* @param {string} existingClassNames Existing block classes.
-	* @return {boolean} True or false if the classnames contain an aspect ratio class.
+	* @param existingClassNames Existing block classes.
+	* @return True or false if the classnames contain an aspect ratio class.
 	*/
 	const hasAspectRatioClass = (existingClassNames) => {
 		if (!existingClassNames) return false;
@@ -31638,8 +31637,8 @@ Icon: ButtonIcon });
 	* Removes all previously set aspect ratio related classes and return the rest
 	* existing class names.
 	*
-	* @param {string} existingClassNames Any existing class names.
-	* @return {string} The class names without any aspect ratio related class.
+	* @param existingClassNames Any existing class names.
+	* @return The class names without any aspect ratio related class.
 	*/
 	const removeAspectRatioClasses = (existingClassNames) => {
 		if (!existingClassNames) return existingClassNames;
@@ -31656,8 +31655,8 @@ Icon: ButtonIcon });
 	* Some embed providers (like Flickr) include their own responsive wrapper
 	* with padding-bottom or padding-top percentages for aspect ratio.
 	*
-	* @param {string} html The embed HTML to check.
-	* @return {boolean} True if the HTML already has responsive styling.
+	* @param html The embed HTML to check.
+	* @return True if the HTML already has responsive styling.
 	*/
 	function hasInlineResponsivePadding(html) {
 		return /padding-(top|bottom)\s*:\s*[\d.]+%/i.test(html);
@@ -31665,10 +31664,10 @@ Icon: ButtonIcon });
 	/**
 	* Returns class names with any relevant responsive aspect ratio names.
 	*
-	* @param {string}  html               The preview HTML that possibly contains an iframe with width and height set.
-	* @param {string}  existingClassNames Any existing class names.
-	* @param {boolean} allowResponsive    If the responsive class names should be added, or removed.
-	* @return {string} Deduped class names.
+	* @param html               The preview HTML that possibly contains an iframe with width and height set.
+	* @param existingClassNames Any existing class names.
+	* @param allowResponsive    If the responsive class names should be added, or removed.
+	* @return Deduped class names.
 	*/
 	function getClassNames(html, existingClassNames, allowResponsive = true) {
 		if (!allowResponsive) return removeAspectRatioClasses(existingClassNames);
@@ -31677,11 +31676,11 @@ Icon: ButtonIcon });
 		previewDocument.body.innerHTML = html;
 		const iframe = previewDocument.body.querySelector("iframe");
 		if (iframe && iframe.height && iframe.width) {
-			const aspectRatio = (iframe.width / iframe.height).toFixed(2);
+			const aspectRatio = (Number(iframe.width) / Number(iframe.height)).toFixed(2);
 			for (let ratioIndex = 0; ratioIndex < ASPECT_RATIOS.length; ratioIndex++) {
 				const potentialRatio = ASPECT_RATIOS[ratioIndex];
 				if (aspectRatio >= potentialRatio.ratio) {
-					if (aspectRatio - potentialRatio.ratio > .1) return removeAspectRatioClasses(existingClassNames);
+					if (Number(aspectRatio) - Number(potentialRatio.ratio) > .1) return removeAspectRatioClasses(existingClassNames);
 					return clsx(removeAspectRatioClasses(existingClassNames), potentialRatio.className, "wp-has-aspect-ratio");
 				}
 			}
@@ -31692,8 +31691,8 @@ Icon: ButtonIcon });
 	* Fallback behaviour for unembeddable URLs.
 	* Creates a paragraph block containing a link to the URL, and calls `onReplace`.
 	*
-	* @param {string}   url       The URL that could not be embedded.
-	* @param {Function} onReplace Function to call with the created fallback block.
+	* @param url       The URL that could not be embedded.
+	* @param onReplace Function to call with the created fallback block.
 	*/
 	function fallback(url, onReplace) {
 		onReplace((0, _wordpress_blocks.createBlock)("core/paragraph", { content: (0, _wordpress_element.renderToString)(/* @__PURE__ */ (0, react_jsx_runtime.jsx)("a", {
@@ -31704,12 +31703,12 @@ Icon: ButtonIcon });
 	/***
 	* Gets block attributes based on the preview and responsive state.
 	*
-	* @param {Object} preview The preview data.
-	* @param {string} title The block's title, e.g. Twitter.
-	* @param {Object} currentClassNames The block's current class names.
-	* @param {boolean} isResponsive Boolean indicating if the block supports responsive content.
-	* @param {boolean} allowResponsive Apply responsive classes to fixed size content.
-	* @return {Object} Attributes and values.
+	* @param preview The preview data.
+	* @param title The block's title, e.g. Twitter.
+	* @param currentClassNames The block's current class names.
+	* @param isResponsive Boolean indicating if the block supports responsive content.
+	* @param allowResponsive Apply responsive classes to fixed size content.
+	* @return Attributes and values.
 	*/
 	const getAttributesFromPreview = memize((preview, title, currentClassNames, isResponsive, allowResponsive = true) => {
 		if (!preview) return {};
@@ -31729,11 +31728,11 @@ Icon: ButtonIcon });
 	/**
 	* Returns the attributes derived from the preview, merged with the current attributes.
 	*
-	* @param {Object}  currentAttributes The current attributes of the block.
-	* @param {Object}  preview           The preview data.
-	* @param {string}  title             The block's title, e.g. Twitter.
-	* @param {boolean} isResponsive      Boolean indicating if the block supports responsive content.
-	* @return {Object} Merged attributes.
+	* @param currentAttributes The current attributes of the block.
+	* @param preview           The preview data.
+	* @param title             The block's title, e.g. Twitter.
+	* @param isResponsive      Boolean indicating if the block supports responsive content.
+	* @return Merged attributes.
 	*/
 	const getMergedAttributesWithPreview = (currentAttributes, preview, title, isResponsive) => {
 		const { allowResponsive, className } = currentAttributes;
@@ -44207,7 +44206,6 @@ Icon: ButtonIcon });
 	}
 
 // packages/block-library/build-module/embed/wp-embed-preview.mjs
-/** @typedef {React.SyntheticEvent} SyntheticEvent */
 	const attributeMap = {
 		class: "className",
 		frameborder: "frameBorder",
@@ -44215,7 +44213,7 @@ Icon: ButtonIcon });
 		marginwidth: "marginWidth"
 	};
 	function WpEmbedPreview({ html }) {
-		const ref = (0, _wordpress_element.useRef)();
+		const ref = (0, _wordpress_element.useRef)(void 0);
 		const props = (0, _wordpress_element.useMemo)(() => {
 			const iframe = new window.DOMParser().parseFromString(html, "text/html").querySelector("iframe");
 			const iframeProps = {};
@@ -44242,11 +44240,15 @@ Icon: ButtonIcon });
 			* WordPress core embed-template on resize:
 			* https://github.com/WordPress/WordPress/blob/HEAD/wp-includes/js/wp-embed-template.js#L187
 			*
-			* @param {MessageEvent} event Message event.
+			* @param event              Message event.
+			* @param event.data         Message data.
+			* @param event.data.secret  Secret identifying the embed.
+			* @param event.data.message Message type.
+			* @param event.data.value   New height of the embed.
 			*/
 			function resizeWPembeds({ data: { secret, message, value } = {} }) {
 				if (message !== "height" || secret !== props["data-secret"]) return;
-				ref.current.height = value;
+				ref.current.height = String(value);
 			}
 			defaultView.addEventListener("message", resizeWPembeds);
 			return () => {
@@ -44348,7 +44350,7 @@ Icon: ButtonIcon });
 		/**
 		* Returns the attributes derived from the preview, merged with the current attributes.
 		*
-		* @return {Object} Merged attributes.
+		* @return Merged attributes.
 		*/
 		const getMergedAttributes = () => getMergedAttributesWithPreview(attributes, preview, title, responsive);
 		function toggleResponsive(newAllowResponsive) {
@@ -44535,7 +44537,6 @@ Icon: ButtonIcon });
 	};
 
 // packages/block-library/build-module/embed/variations.mjs
-/** @typedef {import('@wordpress/blocks').WPBlockVariation} WPBlockVariation */
 	function getTitle(providerName) {
 		return (0, _wordpress_i18n.sprintf)(
 			/** translators: %s: provider name */
@@ -44545,8 +44546,6 @@ Icon: ButtonIcon });
 	}
 	/**
 	* The embed provider services.
-	*
-	* @type {WPBlockVariation[]}
 	*/
 	const variations$14 = [
 		{
