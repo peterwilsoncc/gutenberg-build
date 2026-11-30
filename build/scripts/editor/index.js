@@ -103051,10 +103051,11 @@ If there's a particular need for this, please submit a feature request at https:
 	const ATTACHMENT_EMBED_QUERY = { _embed: "author,wp:attached-to" };
 	const PLACEMENT_CONTROL_IDLE_MS = 300;
 	/**
-	* Identifier for the details panel, and the panel the sidebar opens on before
-	* the user picks another. The sidebar tracks which panel is open rather than
-	* whether one is, so a further panel is a new id here and a new entry in the
-	* tab list — not a change to the state's shape.
+	* The Details panel's id. Every media type has this panel, so the sidebar
+	* shows it when the requested panel doesn't exist.
+	*
+	* The sidebar stores the open panel's id, so adding a panel only needs a new
+	* id and a new tab.
 	*/
 	const DETAILS_PANEL = "details";
 	/** Identifier for the crop panel. Images only; other media has nothing to crop. */
@@ -103311,7 +103312,7 @@ If there's a particular need for this, please submit a feature request at https:
 			})]
 		});
 	}
-	function MediaEditorContent({ fields = [], form, id, aspectRatioPresets, onClose, onSaved, onEditOriginal, renderFrame, noticesClassName = "media-editor__snackbar", noticesPortalElement, shouldCloseOnEsc = false }) {
+	function MediaEditorContent({ fields = [], form, id, aspectRatioPresets, onClose, onSaved, onEditOriginal, renderFrame, noticesClassName = "media-editor__snackbar", noticesPortalElement, shouldCloseOnEsc = false, defaultPanel = DETAILS_PANEL }) {
 		const session = useMediaEditor();
 		const isWide = (0, _wordpress_compose.useViewportMatch)("small");
 		const sidebarTransition = {
@@ -103403,7 +103404,7 @@ If there's a particular need for this, please submit a feature request at https:
 		const hasChanges = session.hasOutputEdits || hasEdits || isSourceReplaced;
 		const mediaType = getMediaTypeFromMimeType(media?.mime_type).type;
 		const isImage = !!media && mediaType === "image";
-		const currentTab = chosenTab ?? (isWide && isImage ? CROP_PANEL : DETAILS_PANEL);
+		const currentTab = chosenTab ?? (isWide ? defaultPanel : DETAILS_PANEL);
 		let activePanel = chosenPanel;
 		if (activePanel === void 0) activePanel = isWide ? currentTab : null;
 		const selectPanel = (0, _wordpress_element.useCallback)((panel) => {
@@ -103473,7 +103474,7 @@ If there's a particular need for this, please submit a feature request at https:
 			aspectRatioPresets,
 			disabled: isSaving
 		}) : null;
-		const tabs = [...isImage ? [{
+		const cropTab = {
 			id: CROP_PANEL,
 			title: (0, _wordpress_i18n.__)("Crop"),
 			render: () => /* @__PURE__ */ (0, react_jsx_runtime.jsx)(MediaEditorCropPanel, {
@@ -103482,11 +103483,15 @@ If there's a particular need for this, please submit a feature request at https:
 				aspectRatioOptions,
 				disabled: isSaving
 			})
-		}] : [], {
+		};
+		const detailsTab = {
 			id: DETAILS_PANEL,
 			title: (0, _wordpress_i18n.__)("Details"),
 			render: () => /* @__PURE__ */ (0, react_jsx_runtime.jsx)(MediaForm, {})
-		}];
+		};
+		const availableTabs = [...isImage ? [cropTab] : [], detailsTab];
+		const defaultTab = availableTabs.find((tab) => tab.id === defaultPanel);
+		const tabs = defaultTab ? [defaultTab, ...availableTabs.filter((tab) => tab !== defaultTab)] : availableTabs;
 		const ruler = isImage ? /* @__PURE__ */ (0, react_jsx_runtime.jsx)(MediaEditorFineRotation, {
 			onPlacementControlInteraction: signalPlacementControlInteraction,
 			disabled: isSaving
@@ -103644,6 +103649,7 @@ If there's a particular need for this, please submit a feature request at https:
 			shouldCloseOnEsc: true,
 			noticesClassName: "media-editor-modal__snackbar",
 			noticesPortalElement: portalElement,
+			defaultPanel: "crop",
 			onClose: handleClose,
 			onSaved: ({ id: savedId, url, previous }) => {
 				if (savedId && onUpdate) onUpdate({
