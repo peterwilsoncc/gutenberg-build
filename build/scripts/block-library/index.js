@@ -32078,7 +32078,7 @@ Icon: ButtonIcon });
 	}
 
 // packages/block-library/build-module/audio/transforms.mjs
-	const transforms$38 = { from: [{
+	const transforms$39 = { from: [{
 		type: "files",
 		isMatch(files) {
 			return files.length === 1 && files[0].type.indexOf("audio/") === 0;
@@ -32132,7 +32132,7 @@ Icon: ButtonIcon });
 			attributes: { src: "https://upload.wikimedia.org/wikipedia/commons/d/dd/Armstrong_Small_Step.ogg" },
 			viewportWidth: 350
 		},
-		transforms: transforms$38,
+		transforms: transforms$39,
 		deprecated: deprecated_default$37,
 		edit: AudioEdit,
 		save: save$47
@@ -34780,7 +34780,7 @@ Icon: ButtonIcon });
 	}
 
 // packages/block-library/build-module/buttons/transforms.mjs
-	const transforms$37 = { from: [{
+	const transforms$38 = { from: [{
 		type: "block",
 		isMultiBlock: true,
 		blocks: ["core/button"],
@@ -34932,7 +34932,7 @@ Icon: ButtonIcon });
 			}]
 		},
 		deprecated: deprecated$20,
-		transforms: transforms$37,
+		transforms: transforms$38,
 		template: [["core/button"]],
 		templateInsertUpdatesSelection: true,
 		edit: ButtonsEdit,
@@ -35065,7 +35065,7 @@ Icon: ButtonIcon });
 	}
 
 // packages/block-library/build-module/calendar/transforms.mjs
-	const transforms$36 = {
+	const transforms$37 = {
 		from: [{
 			type: "block",
 			blocks: ["core/archives"],
@@ -35090,7 +35090,7 @@ Icon: ButtonIcon });
 		icon: calendar_default,
 		example: {},
 		edit: CalendarEdit,
-		transforms: transforms$36
+		transforms: transforms$37
 	};
 	const init$105 = () => initBlock({
 		name: name$210,
@@ -35786,7 +35786,7 @@ Icon: ButtonIcon });
 	}
 
 // packages/block-library/build-module/code/transforms.mjs
-	const transforms$35 = {
+	const transforms$36 = {
 		from: [
 			{
 				type: "input",
@@ -35853,7 +35853,7 @@ Icon: ButtonIcon });
 		merge(attributes, attributesToMerge) {
 			return { content: attributes.content + "\n\n" + attributesToMerge.content };
 		},
-		transforms: transforms$35,
+		transforms: transforms$36,
 		edit: CodeEdit,
 		save: save$43
 	};
@@ -36665,7 +36665,7 @@ Icon: ButtonIcon });
 			}, columnInnerBlocks);
 		});
 	};
-	const transforms$34 = {
+	const transforms$35 = {
 		from: [
 			{
 				type: "block",
@@ -36857,7 +36857,7 @@ Icon: ButtonIcon });
 		deprecated: deprecated$18,
 		edit: ColumnsEdit,
 		save: save$41,
-		transforms: transforms$34
+		transforms: transforms$35
 	};
 	const init$100 = () => initBlock({
 		name: name$200,
@@ -43494,7 +43494,7 @@ Icon: ButtonIcon });
 
 // packages/block-library/build-module/cover/transforms.mjs
 	const { cleanEmptyObject: cleanEmptyObject$4 } = unlock$1(_wordpress_block_editor.privateApis);
-	const transforms$33 = {
+	const transforms$34 = {
 		from: [
 			{
 				type: "block",
@@ -43676,7 +43676,7 @@ Icon: ButtonIcon });
 				}
 			}]
 		},
-		transforms: transforms$33,
+		transforms: transforms$34,
 		save: save$38,
 		edit: edit_default$2,
 		deprecated: deprecated_default$29,
@@ -43865,11 +43865,11 @@ Icon: ButtonIcon });
 	}
 
 // packages/block-library/build-module/details/transforms.mjs
-	var transforms_default = { from: [{
+	const transforms$33 = { from: [{
 		type: "block",
 		isMultiBlock: true,
 		blocks: ["*"],
-		isMatch({}, blocks) {
+		isMatch(_attributes, blocks) {
 			return !(blocks.length === 1 && blocks[0].name === "core/details");
 		},
 		__experimentalConvert(blocks) {
@@ -43901,7 +43901,7 @@ Icon: ButtonIcon });
 		},
 		__experimentalLabel(attributes, { context }) {
 			const { summary } = attributes;
-			const customName = attributes?.metadata?.name;
+			const customName = (attributes?.metadata)?.name;
 			const hasSummary = summary?.trim().length > 0;
 			if (context === "list-view" && (customName || hasSummary)) return customName || summary;
 			if (context === "breadcrumb" && customName) return customName;
@@ -43913,7 +43913,7 @@ Icon: ButtonIcon });
 		},
 		save: save$37,
 		edit: DetailsEdit,
-		transforms: transforms_default
+		transforms: transforms$33
 	};
 	const init$85 = () => initBlock({
 		name: name$170,
