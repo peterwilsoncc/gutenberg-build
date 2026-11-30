@@ -23490,7 +23490,7 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 // packages/core-data/build-module/hooks/utils.mjs
 /**
 	* Normalizes a resolution status from the store into the resolution info
-	* shared by the entity record hooks and `useQuerySelect`.
+	* shared by the core-data hooks.
 	*
 	* @param resolutionStatus Status returned by the `getResolutionState` selector.
 	* @return Resolution info object.
@@ -23773,180 +23773,12 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 		};
 	}
 
-// node_modules/.store/memize@2.1.1-roXbtpG2bis3Lggp7SQpAA/node_modules/memize/dist/index.js
-/**
-	* Memize options object.
-	*
-	* @typedef MemizeOptions
-	*
-	* @property {number} [maxSize] Maximum size of the cache.
-	*/
-	/**
-	* Internal cache entry.
-	*
-	* @typedef MemizeCacheNode
-	*
-	* @property {?MemizeCacheNode|undefined} [prev] Previous node.
-	* @property {?MemizeCacheNode|undefined} [next] Next node.
-	* @property {Array<*>}                   args   Function arguments for cache
-	*                                               entry.
-	* @property {*}                          val    Function result.
-	*/
-	/**
-	* Properties of the enhanced function for controlling cache.
-	*
-	* @typedef MemizeMemoizedFunction
-	*
-	* @property {()=>void} clear Clear the cache.
-	*/
-	/**
-	* Accepts a function to be memoized, and returns a new memoized function, with
-	* optional options.
-	*
-	* @template {(...args: any[]) => any} F
-	*
-	* @param {F}             fn        Function to memoize.
-	* @param {MemizeOptions} [options] Options object.
-	*
-	* @return {((...args: Parameters<F>) => ReturnType<F>) & MemizeMemoizedFunction} Memoized function.
-	*/
-	function memize(fn, options) {
-		var size = 0;
-		/** @type {?MemizeCacheNode|undefined} */
-		var head;
-		/** @type {?MemizeCacheNode|undefined} */
-		var tail;
-		options = options || {};
-		function memoized() {
-			var node = head, len = arguments.length, args, i;
-			searchCache: while (node) {
-				if (node.args.length !== arguments.length) {
-					node = node.next;
-					continue;
-				}
-				for (i = 0; i < len; i++) if (node.args[i] !== arguments[i]) {
-					node = node.next;
-					continue searchCache;
-				}
-				if (node !== head) {
-					if (node === tail) tail = node.prev;
-					/** @type {MemizeCacheNode} */ node.prev.next = node.next;
-					if (node.next) node.next.prev = node.prev;
-					node.next = head;
-					node.prev = null;
-					/** @type {MemizeCacheNode} */ head.prev = node;
-					head = node;
-				}
-				return node.val;
-			}
-			args = new Array(len);
-			for (i = 0; i < len; i++) args[i] = arguments[i];
-			node = {
-				args,
-				val: fn.apply(null, args)
-			};
-			if (head) {
-				head.prev = node;
-				node.next = head;
-			} else tail = node;
-			if (size === options.maxSize) {
-				tail = tail.prev;
-				/** @type {MemizeCacheNode} */ tail.next = null;
-			} else size++;
-			head = node;
-			return node.val;
-		}
-		memoized.clear = function() {
-			head = null;
-			tail = null;
-			size = 0;
-		};
-		return memoized;
-	}
-
-// packages/core-data/build-module/hooks/use-query-select.mjs
-	const META_SELECTORS = [
-		"getIsResolving",
-		"hasStartedResolution",
-		"hasFinishedResolution",
-		"isResolving",
-		"getCachedResolvers"
-	];
-	/**
-	* Like useSelect, but the selectors return objects containing
-	* both the original data AND the resolution info.
-	*
-	* @since 6.1.0 Introduced in WordPress core.
-	* @private
-	*
-	* @param {Function} mapQuerySelect see useSelect
-	* @param {Array}    deps           see useSelect
-	*
-	* @example
-	* ```js
-	* import { useQuerySelect } from '@wordpress/data';
-	* import { store as coreDataStore } from '@wordpress/core-data';
-	*
-	* function PageTitleDisplay( { id } ) {
-	*   const { data: page, isResolving } = useQuerySelect( ( query ) => {
-	*     return query( coreDataStore ).getEntityRecord( 'postType', 'page', id )
-	*   }, [ id ] );
-	*
-	*   if ( isResolving ) {
-	*     return 'Loading...';
-	*   }
-	*
-	*   return page.title;
-	* }
-	*
-	* // Rendered in the application:
-	* // <PageTitleDisplay id={ 10 } />
-	* ```
-	*
-	* In the above example, when `PageTitleDisplay` is rendered into an
-	* application, the page and the resolution details will be retrieved from
-	* the store state using the `mapSelect` callback on `useQuerySelect`.
-	*
-	* If the id prop changes then any page in the state for that id is
-	* retrieved. If the id prop doesn't change and other props are passed in
-	* that do change, the title will not change because the dependency is just
-	* the id.
-	* @see useSelect
-	*
-	* @return {QuerySelectResponse} Queried data.
-	*/
-	function useQuerySelect(mapQuerySelect, deps) {
-		return (0, _wordpress_data.useSelect)((select, registry) => {
-			const resolve = (store) => enrichSelectors(select(store));
-			return mapQuerySelect(resolve, registry);
-		}, deps);
-	}
-	/**
-	* Transform simple selectors into ones that return an object with the
-	* original return value AND the resolution info.
-	*
-	* @param {Object} selectors Selectors to enrich
-	* @return {EnrichedSelectors} Enriched selectors
-	*/
-	const enrichSelectors = memize(((selectors) => {
-		const resolvers = {};
-		for (const selectorName in selectors) {
-			if (META_SELECTORS.includes(selectorName)) continue;
-			Object.defineProperty(resolvers, selectorName, { get: () => (...args) => {
-				const data = selectors[selectorName](...args);
-				const resolutionStatus = selectors.getResolutionState(selectorName, args)?.status;
-				return {
-					data,
-					...getResolutionStatus(resolutionStatus)
-				};
-			} });
-		}
-		return resolvers;
-	}));
-
 // packages/core-data/build-module/hooks/use-resource-permissions.mjs
 /**
 	* Resolves resource permissions.
+	*
+	* Note: New code should call the `canUser` selector with `useSelect` instead,
+	* checking only the actions it needs.
 	*
 	* @since 6.1.0 Introduced in WordPress core.
 	*
@@ -23960,11 +23792,7 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 	* import { useResourcePermissions } from '@wordpress/core-data';
 	*
 	* function PagesList() {
-	*   const { canCreate, isResolving } = useResourcePermissions( { kind: 'postType', name: 'page' } );
-	*
-	*   if ( isResolving ) {
-	*     return 'Loading ...';
-	*   }
+	*   const { canCreate } = useResourcePermissions( { kind: 'postType', name: 'page' } );
 	*
 	*   return (
 	*     <div>
@@ -23983,16 +23811,11 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 	* import { useResourcePermissions } from '@wordpress/core-data';
 	*
 	* function Page({ pageId }) {
-	*   const {
-	*     canCreate,
-	*     canUpdate,
-	*     canDelete,
-	*     isResolving
-	*   } = useResourcePermissions( { kind: 'postType', name: 'page', id: pageId } );
-	*
-	*   if ( isResolving ) {
-	*     return 'Loading ...';
-	*   }
+	*   const { canCreate, canUpdate, canDelete } = useResourcePermissions( {
+	*     kind: 'postType',
+	*     name: 'page',
+	*     id: pageId,
+	*   } );
 	*
 	*   return (
 	*     <div>
@@ -24009,26 +23832,30 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 	* ```
 	*
 	* In the above example, when `PagesList` is rendered into an
-	* application, the appropriate permissions and the resolution details will be retrieved from
+	* application, the appropriate permissions will be retrieved from
 	* the store state using `canUser()`, or resolved if missing.
 	*
-	* @return Resource permissions and resolution details.
+	* @return Resource permissions.
 	* @template IdType
 	*/
 	function useResourcePermissions(resource, id) {
 		const isEntity = typeof resource === "object";
 		const resourceAsString = isEntity ? JSON.stringify(resource) : resource;
 		if (isEntity && typeof id !== "undefined") (0, _wordpress_warning.default)(`When 'resource' is an entity object, passing 'id' as a separate argument isn't supported.`);
-		return useQuerySelect((resolve) => {
+		return (0, _wordpress_data.useSelect)((select) => {
 			const hasId = isEntity ? !!resource.id : !!id;
-			const { canUser } = resolve(store);
+			const { canUser, getResolutionState } = select(store);
+			const check = (...args) => ({
+				data: canUser(...args),
+				...getResolutionStatus(getResolutionState("canUser", args)?.status)
+			});
 			const collectionResource = isEntity ? {
 				kind: resource.kind,
 				name: resource.name
 			} : resource;
-			const create = canUser("create", collectionResource);
+			const create = check("create", collectionResource);
 			if (!hasId) {
-				const read = canUser("read", collectionResource);
+				const read = check("read", collectionResource);
 				const isResolving = create.isResolving || read.isResolving;
 				const hasResolved = create.hasResolved && read.hasResolved;
 				let status = Status.Idle;
@@ -24042,9 +23869,10 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 					canRead: read.hasResolved && read.data
 				};
 			}
-			const read = canUser("read", resource, id);
-			const update = canUser("update", resource, id);
-			const _delete = canUser("delete", resource, id);
+			const recordId = id;
+			const read = check("read", resource, recordId);
+			const update = check("update", resource, recordId);
+			const _delete = check("delete", resource, recordId);
 			const isResolving = read.isResolving || create.isResolving || update.isResolving || _delete.isResolving;
 			const hasResolved = read.hasResolved && create.hasResolved && update.hasResolved && _delete.hasResolved;
 			let status = Status.Idle;
@@ -24697,6 +24525,97 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 	function clsx() {
 		for (var e, t, f = 0, n = "", o = arguments.length; f < o; f++) (e = arguments[f]) && (t = r(e)) && (n && (n += " "), n += t);
 		return n;
+	}
+
+// node_modules/.store/memize@2.1.1-roXbtpG2bis3Lggp7SQpAA/node_modules/memize/dist/index.js
+/**
+	* Memize options object.
+	*
+	* @typedef MemizeOptions
+	*
+	* @property {number} [maxSize] Maximum size of the cache.
+	*/
+	/**
+	* Internal cache entry.
+	*
+	* @typedef MemizeCacheNode
+	*
+	* @property {?MemizeCacheNode|undefined} [prev] Previous node.
+	* @property {?MemizeCacheNode|undefined} [next] Next node.
+	* @property {Array<*>}                   args   Function arguments for cache
+	*                                               entry.
+	* @property {*}                          val    Function result.
+	*/
+	/**
+	* Properties of the enhanced function for controlling cache.
+	*
+	* @typedef MemizeMemoizedFunction
+	*
+	* @property {()=>void} clear Clear the cache.
+	*/
+	/**
+	* Accepts a function to be memoized, and returns a new memoized function, with
+	* optional options.
+	*
+	* @template {(...args: any[]) => any} F
+	*
+	* @param {F}             fn        Function to memoize.
+	* @param {MemizeOptions} [options] Options object.
+	*
+	* @return {((...args: Parameters<F>) => ReturnType<F>) & MemizeMemoizedFunction} Memoized function.
+	*/
+	function memize(fn, options) {
+		var size = 0;
+		/** @type {?MemizeCacheNode|undefined} */
+		var head;
+		/** @type {?MemizeCacheNode|undefined} */
+		var tail;
+		options = options || {};
+		function memoized() {
+			var node = head, len = arguments.length, args, i;
+			searchCache: while (node) {
+				if (node.args.length !== arguments.length) {
+					node = node.next;
+					continue;
+				}
+				for (i = 0; i < len; i++) if (node.args[i] !== arguments[i]) {
+					node = node.next;
+					continue searchCache;
+				}
+				if (node !== head) {
+					if (node === tail) tail = node.prev;
+					/** @type {MemizeCacheNode} */ node.prev.next = node.next;
+					if (node.next) node.next.prev = node.prev;
+					node.next = head;
+					node.prev = null;
+					/** @type {MemizeCacheNode} */ head.prev = node;
+					head = node;
+				}
+				return node.val;
+			}
+			args = new Array(len);
+			for (i = 0; i < len; i++) args[i] = arguments[i];
+			node = {
+				args,
+				val: fn.apply(null, args)
+			};
+			if (head) {
+				head.prev = node;
+				node.next = head;
+			} else tail = node;
+			if (size === options.maxSize) {
+				tail = tail.prev;
+				/** @type {MemizeCacheNode} */ tail.next = null;
+			} else size++;
+			head = node;
+			return node.val;
+		}
+		memoized.clear = function() {
+			head = null;
+			tail = null;
+			size = 0;
+		};
+		return memoized;
 	}
 
 // packages/global-styles-engine/build-module/utils/get-global-styles-changes.mjs
