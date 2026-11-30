@@ -5232,7 +5232,7 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 	};
 
 // packages/block-library/build-module/accordion-heading/deprecated.mjs
-	var deprecated_default$39 = [
+	var deprecated_default$38 = [
 		{
 			attributes: {
 				openByDefault: {
@@ -5550,7 +5550,7 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 		icon: accordion_heading_default,
 		edit: Edit$16,
 		save: save$49,
-		deprecated: deprecated_default$39
+		deprecated: deprecated_default$38
 	};
 	const init$113 = () => initBlock({
 		name: name$227,
@@ -31205,7 +31205,7 @@ Icon: ButtonIcon });
 	});
 
 // packages/block-library/build-module/audio/deprecated.mjs
-	var deprecated_default$38 = [{
+	var deprecated_default$37 = [{
 		attributes: {
 			src: {
 				type: "string",
@@ -32133,7 +32133,7 @@ Icon: ButtonIcon });
 			viewportWidth: 350
 		},
 		transforms: transforms$38,
-		deprecated: deprecated_default$38,
+		deprecated: deprecated_default$37,
 		edit: AudioEdit,
 		save: save$47
 	};
@@ -32568,7 +32568,7 @@ Icon: ButtonIcon });
 			selector: "a"
 		}
 	};
-	const deprecated$21 = [
+	const deprecated$22 = [
 		{
 			attributes: {
 				tagName: {
@@ -34657,7 +34657,7 @@ Icon: ButtonIcon });
 		} },
 		edit: ButtonEdit,
 		save: save$46,
-		deprecated: deprecated$21,
+		deprecated: deprecated$22,
 		merge: (a, { text = "" }) => ({
 			...a,
 			text: (a.text || "") + text
@@ -34690,7 +34690,7 @@ Icon: ButtonIcon });
 		} });
 		return updatedAttributes;
 	};
-	const deprecated$19 = [{
+	const deprecated$20 = [{
 		attributes: {
 			contentJustification: { type: "string" },
 			orientation: {
@@ -34931,7 +34931,7 @@ Icon: ButtonIcon });
 				attributes: { text: (0, _wordpress_i18n.__)("Contact us") }
 			}]
 		},
-		deprecated: deprecated$19,
+		deprecated: deprecated$20,
 		transforms: transforms$37,
 		template: [["core/button"]],
 		templateInsertUpdatesSelection: true,
@@ -35864,7 +35864,7 @@ Icon: ButtonIcon });
 	});
 
 // packages/block-library/build-module/column/deprecated.mjs
-	const deprecated$18 = [{
+	const deprecated$19 = [{
 		attributes: {
 			verticalAlignment: { type: "string" },
 			width: {
@@ -35932,18 +35932,12 @@ Icon: ButtonIcon });
 	/**
 	* Renders the `core/column` block in the editor.
 	*
-	* @param {Object}         props                                Component props.
-	* @param {Object}         props.attributes                     Block attributes.
-	* @param {string}         [props.attributes.verticalAlignment] Vertical alignment of the column, one of `top`, `center`, `bottom` or `stretch`. Setting it resets the alignment on the parent Columns block.
-	* @param {string|number}  [props.attributes.width]             Column width, used as its `flex-basis`. A number is treated as a percentage, for content saved before the attribute became a CSS length.
-	* @param {string|boolean} [props.attributes.templateLock]      Template lock applied to the inner blocks, one of `all`, `insert`, `contentOnly` or `false`.
-	* @param {string[]}       [props.attributes.allowedBlocks]     Names of the blocks allowed as inner blocks, added by the `allowedBlocks` block support.
-	* @param {Function}       props.setAttributes                  Callback for updating block attributes.
-	* @param {string}         props.clientId                       Client ID of the block.
+	* @param props Component props.
 	*
-	* @return {React.JSX.Element} React element.
+	* @return React element.
 	*/
-	function ColumnEdit({ attributes: { verticalAlignment, width, templateLock, allowedBlocks }, setAttributes, clientId }) {
+	function ColumnEdit(props) {
+		const { attributes: { verticalAlignment, width, templateLock, allowedBlocks }, setAttributes, clientId } = props;
 		const classes = clsx("block-core-columns", { [`is-vertically-aligned-${verticalAlignment}`]: verticalAlignment });
 		const { columnsIds, hasChildBlocks, rootClientId } = (0, _wordpress_data.useSelect)((select) => {
 			const { getBlockOrder, getBlockRootClientId } = select(_wordpress_block_editor.store);
@@ -36093,7 +36087,7 @@ Icon: ButtonIcon });
 		const { verticalAlignment, width } = attributes;
 		const wrapperClasses = clsx({ [`is-vertically-aligned-${verticalAlignment}`]: verticalAlignment });
 		let style;
-		if (width && /\d/.test(width)) {
+		if (width && /\d/.test(String(width))) {
 			let flexBasis = Number.isFinite(width) ? width + "%" : width;
 			if (!Number.isFinite(width) && width?.endsWith("%")) {
 				const multiplier = 0xe8d4a51000;
@@ -36121,7 +36115,7 @@ Icon: ButtonIcon });
 		icon: column_default,
 		edit: ColumnEdit,
 		save: save$42,
-		deprecated: deprecated$18
+		deprecated: deprecated$19
 	};
 	const init$101 = () => initBlock({
 		name: name$202,
@@ -36135,15 +36129,16 @@ Icon: ButtonIcon });
 	* column index to which the migrated inner block should be assigned. Returns
 	* undefined if the inner block was not assigned to a column.
 	*
-	* @param {string} originalContent Deprecated Columns inner block HTML.
+	* @param originalContent Deprecated Columns inner block HTML.
 	*
-	* @return {number | undefined} Column to which inner block is to be assigned.
+	* @return Column to which inner block is to be assigned.
 	*/
 	function getDeprecatedLayoutColumn(originalContent) {
-		let { doc } = getDeprecatedLayoutColumn;
+		const fn = getDeprecatedLayoutColumn;
+		let { doc } = fn;
 		if (!doc) {
 			doc = document.implementation.createHTMLDocument("");
-			getDeprecatedLayoutColumn.doc = doc;
+			fn.doc = doc;
 		}
 		let columnMatch;
 		doc.body.innerHTML = originalContent;
@@ -36161,7 +36156,7 @@ Icon: ButtonIcon });
 			isStackedOnMobile: true
 		};
 	};
-	var deprecated_default$37 = [
+	const deprecated$18 = [
 		{
 			attributes: {
 				verticalAlignment: { type: "string" },
@@ -36231,11 +36226,10 @@ Icon: ButtonIcon });
 			} },
 			migrate(attributes, innerBlocks) {
 				const { columns, ...restAttributes } = attributes;
-				attributes = {
+				return [{
 					...restAttributes,
 					isStackedOnMobile: true
-				};
-				return [attributes, innerBlocks];
+				}, innerBlocks];
 			},
 			save({ attributes }) {
 				const { verticalAlignment, columns } = attributes;
@@ -36293,7 +36287,7 @@ Icon: ButtonIcon });
 		* based on whatever alignment is passed in. This allows change to parent
 		* to override anything set on a individual column basis.
 		*
-		* @param {string} newVerticalAlignment The vertical alignment setting.
+		* @param newVerticalAlignment The vertical alignment setting.
 		*/
 		function updateAlignment(newVerticalAlignment) {
 			const innerBlockClientIds = getBlockOrder(clientId);
@@ -36327,13 +36321,13 @@ Icon: ButtonIcon });
 		return /* @__PURE__ */ (0, react_jsx_runtime.jsx)("div", {
 			...blockProps,
 			children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_block_editor.__experimentalBlockVariationPicker, {
-				icon: blockType?.icon?.src,
+				icon: (blockType?.icon)?.src,
 				label: blockType?.title,
 				variations,
 				instructions: (0, _wordpress_i18n.__)("Divide into columns. Select a layout:"),
 				onSelect: (nextVariation) => {
-					if (nextVariation.attributes) setAttributes(nextVariation.attributes);
-					if (nextVariation.innerBlocks) replaceInnerBlocks(clientId, (0, _wordpress_blocks.createBlocksFromInnerBlocksTemplate)(nextVariation.innerBlocks), true);
+					if (nextVariation?.attributes) setAttributes(nextVariation.attributes);
+					if (nextVariation?.innerBlocks) replaceInnerBlocks(clientId, (0, _wordpress_blocks.createBlocksFromInnerBlocksTemplate)(nextVariation.innerBlocks), true);
 				}
 			})
 		});
@@ -36345,16 +36339,9 @@ Icon: ButtonIcon });
 	* renders the columns container. Every prop is forwarded to whichever of the two
 	* is rendered.
 	*
-	* @param {Object}         props                                Component props.
-	* @param {string}         props.clientId                       Client ID of the block.
-	* @param {string}         props.name                           Block name, used to look up the variations offered by the picker.
-	* @param {Object}         props.attributes                     Block attributes.
-	* @param {string}         [props.attributes.verticalAlignment] Vertical alignment applied to the block and to every child Column block.
-	* @param {boolean}        [props.attributes.isStackedOnMobile] Whether the columns stack on small viewports. Defaults to `true`.
-	* @param {string|boolean} [props.attributes.templateLock]      Template lock applied to the inner blocks, one of `all`, `insert`, `contentOnly` or `false`.
-	* @param {Function}       props.setAttributes                  Callback for updating block attributes.
+	* @param props Component props.
 	*
-	* @return {React.JSX.Element} React element.
+	* @return React element.
 	*/
 	const ColumnsEdit = (props) => {
 		const { clientId } = props;
@@ -36479,11 +36466,8 @@ Icon: ButtonIcon });
 	}
 
 // packages/block-library/build-module/columns/variations.mjs
-/** @typedef {import('@wordpress/blocks').WPBlockVariation} WPBlockVariation */
-	/**
+/**
 	* Template option choices for predefined columns layouts.
-	*
-	* @type {WPBlockVariation[]}
 	*/
 	const variations$16 = [
 		{
@@ -36815,7 +36799,7 @@ Icon: ButtonIcon });
 				}, getGridInnerBlocks(innerBlocks));
 			}
 		}],
-		ungroup: (attributes, innerBlocks) => innerBlocks.flatMap((innerBlock) => innerBlock.innerBlocks)
+		ungroup: (_attributes, innerBlocks) => innerBlocks.flatMap((innerBlock) => innerBlock.innerBlocks)
 	};
 
 // packages/block-library/build-module/columns/index.mjs
@@ -36870,7 +36854,7 @@ Icon: ButtonIcon });
 				}]
 			}]
 		},
-		deprecated: deprecated_default$37,
+		deprecated: deprecated$18,
 		edit: ColumnsEdit,
 		save: save$41,
 		transforms: transforms$34
@@ -60751,7 +60735,7 @@ Icon: ButtonIcon });
 		icon: more_default,
 		example: {},
 		__experimentalLabel(attributes, { context }) {
-			const customName = attributes?.metadata?.name;
+			const customName = (attributes?.metadata)?.name;
 			if ((context === "list-view" || context === "breadcrumb") && customName) return customName;
 			if (context === "accessibility") return attributes.customText;
 		},
