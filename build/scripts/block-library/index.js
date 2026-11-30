@@ -51101,10 +51101,10 @@ Icon: ButtonIcon });
 				},
 				layout: true
 			},
-			save({ attributes: { tagName: Tag } }) {
-				return /* @__PURE__ */ (0, react_jsx_runtime.jsx)(Tag, { ..._wordpress_block_editor.useInnerBlocksProps.save(_wordpress_block_editor.useBlockProps.save()) });
+			save({ attributes: { tagName } }) {
+				return /* @__PURE__ */ (0, react_jsx_runtime.jsx)(tagName, { ..._wordpress_block_editor.useInnerBlocksProps.save(_wordpress_block_editor.useBlockProps.save()) });
 			},
-			isEligible: ({ layout }) => layout?.inherit || layout?.contentSize && layout?.type !== "constrained",
+			isEligible: ({ layout }) => !!(layout?.inherit || layout?.contentSize && layout?.type !== "constrained"),
 			migrate: (attributes) => {
 				const { layout = null } = attributes;
 				if (layout?.inherit || layout?.contentSize) return {
@@ -51248,9 +51248,9 @@ Icon: ButtonIcon });
 /**
 	* Returns a custom variation icon.
 	*
-	* @param {string} name The block variation name.
+	* @param name The block variation name.
 	*
-	* @return {React.JSX.Element} The SVG element.
+	* @return The SVG element.
 	*/
 	const getGroupPlaceholderIcons = (name = "group") => {
 		return {
@@ -51287,12 +51287,12 @@ Icon: ButtonIcon });
 	/**
 	* A custom hook to tell the Group block whether to show the variation placeholder.
 	*
-	* @param {Object}  props                  Arguments to pass to hook.
-	* @param {Object}  [props.attributes]     The block's attributes.
-	* @param {string}  [props.usedLayoutType] The block's current layout type.
-	* @param {boolean} [props.hasInnerBlocks] Whether the block has inner blocks.
+	* @param props                  Arguments to pass to hook.
+	* @param [props.attributes]     The block's attributes.
+	* @param [props.usedLayoutType] The block's current layout type.
+	* @param [props.hasInnerBlocks] Whether the block has inner blocks.
 	*
-	* @return {[boolean, Function]} A state value and setter function.
+	* @return A state value and setter function.
 	*/
 	function useShouldShowPlaceHolder({ attributes = {
 		style: void 0,
@@ -51308,11 +51308,11 @@ Icon: ButtonIcon });
 	/**
 	* Display group variations if none is selected.
 	*
-	* @param {Object}   props          Component props.
-	* @param {string}   props.name     The block's name.
-	* @param {Function} props.onSelect Function to set block's attributes.
+	* @param props          Component props.
+	* @param props.name     The block's name.
+	* @param props.onSelect Function to set block's attributes.
 	*
-	* @return {React.JSX.Element}                The placeholder.
+	* @return The placeholder.
 	*/
 	function GroupPlaceHolder({ name, onSelect }) {
 		const variations = (0, _wordpress_data.useSelect)((select) => select(_wordpress_blocks.store).getBlockVariations(name, "block"), [name]);
@@ -51347,12 +51347,12 @@ Icon: ButtonIcon });
 	/**
 	* Render inspector controls for the Group block.
 	*
-	* @param {Object}   props                 Component props.
-	* @param {string}   props.tagName         The HTML tag name.
-	* @param {Function} props.onSelectTagName onChange function for the SelectControl.
-	* @param {string}   props.clientId        The client ID of the current block.
+	* @param props                 Component props.
+	* @param props.tagName         The HTML tag name.
+	* @param props.onSelectTagName onChange function for the SelectControl.
+	* @param props.clientId        The client ID of the current block.
 	*
-	* @return {React.JSX.Element}                The control group.
+	* @return The control group.
 	*/
 	function GroupEditControls({ tagName, onSelectTagName, clientId }) {
 		return /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_block_editor.InspectorControls, {
@@ -51428,6 +51428,7 @@ Icon: ButtonIcon });
 			selectBlock(clientId, -1);
 			setShowPlaceholder(false);
 		};
+		const TagNameComponent = TagName;
 		return /* @__PURE__ */ (0, react_jsx_runtime.jsxs)(react_jsx_runtime.Fragment, { children: [
 			/* @__PURE__ */ (0, react_jsx_runtime.jsx)(GroupEditControls, {
 				tagName: TagName,
@@ -51438,8 +51439,8 @@ Icon: ButtonIcon });
 				name,
 				onSelect: selectVariation
 			})] }),
-			layoutSupportEnabled && !showPlaceholder && /* @__PURE__ */ (0, react_jsx_runtime.jsx)(TagName, { ...innerBlocksProps }),
-			!layoutSupportEnabled && !showPlaceholder && /* @__PURE__ */ (0, react_jsx_runtime.jsx)(TagName, {
+			layoutSupportEnabled && !showPlaceholder && /* @__PURE__ */ (0, react_jsx_runtime.jsx)(TagNameComponent, { ...innerBlocksProps }),
+			!layoutSupportEnabled && !showPlaceholder && /* @__PURE__ */ (0, react_jsx_runtime.jsx)(TagNameComponent, {
 				...blockProps,
 				children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)("div", { ...innerBlocksProps })
 			})
