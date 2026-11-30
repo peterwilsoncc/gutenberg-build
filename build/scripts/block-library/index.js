@@ -52816,8 +52816,8 @@ Icon: ButtonIcon });
 	* JavaScript from <script data-wp-block-html="js"> tags.
 	* Everything else is treated as HTML.
 	*
-	* @param {string} content - The combined content string
-	* @return {Object} Object with html, css, and js properties
+	* @param content - The combined content string
+	* @return Object with html, css, and js properties
 	*/
 	function parseContent(content = "") {
 		if (!content || !content.trim()) return {
@@ -52845,11 +52845,11 @@ Icon: ButtonIcon });
 	* Creates marked <style> and <script> tags for CSS and JS sections,
 	* then appends the HTML content.
 	*
-	* @param {Object} sections      Object with html, css, and js properties
-	* @param {string} sections.html HTML content
-	* @param {string} sections.css  CSS content
-	* @param {string} sections.js   JavaScript content
-	* @return {string} Combined content string
+	* @param sections      Object with html, css, and js properties
+	* @param sections.html HTML content
+	* @param sections.css  CSS content
+	* @param sections.js   JavaScript content
+	* @return Combined content string
 	*/
 	function serializeContent({ html = "", css = "", js = "" }) {
 		const parts = [];
@@ -80038,8 +80038,8 @@ Icon: ButtonIcon });
 	* (like when using CPT templates). For this reason, this hook is necessary
 	* to avoid breaking templates using the old quote block format.
 	*
-	* @param {Object} attributes Block attributes.
-	* @param {string} clientId   Block client ID.
+	* @param attributes Block attributes.
+	* @param clientId   Block client ID.
 	*/
 	const useMigrateOnLoad = (attributes, clientId) => {
 		const registry = (0, _wordpress_data.useRegistry)();
@@ -80266,7 +80266,7 @@ Icon: ButtonIcon });
 				type: "block",
 				isMultiBlock: true,
 				blocks: ["*"],
-				isMatch: ({}, blocks) => {
+				isMatch: (_attributes, blocks) => {
 					if (blocks.length === 1) return [
 						"core/paragraph",
 						"core/heading",
@@ -80282,7 +80282,7 @@ Icon: ButtonIcon });
 			{
 				type: "block",
 				blocks: ["core/pullquote"],
-				isMatch: ({}, block) => {
+				isMatch: (_attributes, block) => {
 					return block.innerBlocks.every(({ name }) => name === "core/paragraph");
 				},
 				transform: ({ align, citation, anchor, fontSize, style }, innerBlocks) => {
@@ -80300,13 +80300,13 @@ Icon: ButtonIcon });
 			{
 				type: "block",
 				blocks: ["core/verse"],
-				isMatch: ({}, block) => {
+				isMatch: (_attributes, block) => {
 					return block.innerBlocks.every((innerBlock) => {
 						if (innerBlock.name === "core/paragraph") return true;
 						return (0, _wordpress_blocks.switchToBlockType)(innerBlock, "core/paragraph") !== null;
 					});
 				},
-				transform: ({}, innerBlocks) => {
+				transform: (_attributes, innerBlocks) => {
 					const content = innerBlocks.flatMap((innerBlock) => {
 						if (innerBlock.name === "core/paragraph") return innerBlock;
 						return (0, _wordpress_blocks.switchToBlockType)(innerBlock, "core/paragraph") || [];
