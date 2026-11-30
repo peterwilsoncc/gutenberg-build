@@ -92458,7 +92458,7 @@ Icon: ButtonIcon });
 			children: footnotes.map(({ id, content }) => /* @__PURE__ */ (0, react_jsx_runtime.jsxs)("li", {
 				onMouseDown: (event) => {
 					if (event.target === event.currentTarget) {
-						event.target.firstElementChild.focus();
+						event.currentTarget.firstElementChild.focus();
 						event.preventDefault();
 					}
 				},
@@ -92469,7 +92469,7 @@ Icon: ButtonIcon });
 						value: content,
 						identifier: id,
 						onFocus: (event) => {
-							if (!event.target.textContent.trim()) event.target.scrollIntoView();
+							if (!event.currentTarget.textContent.trim()) event.currentTarget.scrollIntoView();
 						},
 						onChange: (nextFootnote) => {
 							updateMeta({
@@ -92612,10 +92612,10 @@ Icon: ButtonIcon });
 	* Finds the first footnotes block in the post content, searching breadth
 	* first. Inner blocks of synced patterns are not searched.
 	*
-	* @param {Function} getBlocks             The block editor's `getBlocks` selector.
-	* @param {string}   [postContentClientId] Client ID of the post content block, if
-	*                                         there is one.
-	* @return {?Object} The footnotes block, or `null` if there is none.
+	* @param getBlocks           The block editor's `getBlocks` selector.
+	* @param postContentClientId Client ID of the post content block, if
+	*                            there is one.
+	* @return The footnotes block, or `null` if there is none.
 	*/
 	function findFootnotesBlock(getBlocks, postContentClientId) {
 		const queue = [...getBlocks(postContentClientId)];
