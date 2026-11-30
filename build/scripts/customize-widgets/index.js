@@ -4409,7 +4409,7 @@ Icon: ButtonIcon });
 		}],
 		["blue", {
 			primary: "#437aa8",
-			background: "#3876a8"
+			background: "#24567e"
 		}],
 		["ectoplasm", {
 			primary: "#646c3e",
@@ -4417,7 +4417,7 @@ Icon: ButtonIcon });
 		}],
 		["sunrise", {
 			primary: "#ad631e",
-			background: "#cc4541"
+			background: "#933330"
 		}],
 		["light", {
 			primary: "#007cba",
