@@ -31509,31 +31509,31 @@ Icon: ButtonIcon });
 // packages/block-library/build-module/embed/constants.mjs
 	const ASPECT_RATIOS = [
 		{
-			ratio: "2.33",
+			ratio: 2.33,
 			className: "wp-embed-aspect-21-9"
 		},
 		{
-			ratio: "2.00",
+			ratio: 2,
 			className: "wp-embed-aspect-18-9"
 		},
 		{
-			ratio: "1.78",
+			ratio: 1.78,
 			className: "wp-embed-aspect-16-9"
 		},
 		{
-			ratio: "1.33",
+			ratio: 1.33,
 			className: "wp-embed-aspect-4-3"
 		},
 		{
-			ratio: "1.00",
+			ratio: 1,
 			className: "wp-embed-aspect-1-1"
 		},
 		{
-			ratio: "0.56",
+			ratio: .56,
 			className: "wp-embed-aspect-9-16"
 		},
 		{
-			ratio: "0.50",
+			ratio: .5,
 			className: "wp-embed-aspect-1-2"
 		}
 	];
@@ -31566,7 +31566,10 @@ Icon: ButtonIcon });
 	* @param url The URL to test.
 	* @return The block variation that should be used for this URL
 	*/
-	const findMoreSuitableBlock = (url) => (0, _wordpress_blocks.getBlockVariations)(DEFAULT_EMBED_BLOCK$1)?.find(({ patterns }) => matchesPatterns(url, patterns));
+	const findMoreSuitableBlock = (url) => {
+		if (!url) return;
+		return (0, _wordpress_blocks.getBlockVariations)(DEFAULT_EMBED_BLOCK$1)?.find(({ patterns }) => matchesPatterns(url, patterns));
+	};
 	/**
 	* Rewrites `x.com` URLs to `twitter.com` as a workaround while the
 	* WordPress oEmbed registry lacks an X provider. See: https://core.trac.wordpress.org/ticket/59142.
@@ -31676,11 +31679,11 @@ Icon: ButtonIcon });
 		previewDocument.body.innerHTML = html;
 		const iframe = previewDocument.body.querySelector("iframe");
 		if (iframe && iframe.height && iframe.width) {
-			const aspectRatio = (Number(iframe.width) / Number(iframe.height)).toFixed(2);
+			const aspectRatio = Number((Number(iframe.width) / Number(iframe.height)).toFixed(2));
 			for (let ratioIndex = 0; ratioIndex < ASPECT_RATIOS.length; ratioIndex++) {
 				const potentialRatio = ASPECT_RATIOS[ratioIndex];
 				if (aspectRatio >= potentialRatio.ratio) {
-					if (Number(aspectRatio) - Number(potentialRatio.ratio) > .1) return removeAspectRatioClasses(existingClassNames);
+					if (aspectRatio - potentialRatio.ratio > .1) return removeAspectRatioClasses(existingClassNames);
 					return clsx(removeAspectRatioClasses(existingClassNames), potentialRatio.className, "wp-has-aspect-ratio");
 				}
 			}
@@ -44240,13 +44243,11 @@ Icon: ButtonIcon });
 			* WordPress core embed-template on resize:
 			* https://github.com/WordPress/WordPress/blob/HEAD/wp-includes/js/wp-embed-template.js#L187
 			*
-			* @param event              Message event.
-			* @param event.data         Message data.
-			* @param event.data.secret  Secret identifying the embed.
-			* @param event.data.message Message type.
-			* @param event.data.value   New height of the embed.
+			* @param event      Message event.
+			* @param event.data Message data, which any window can post.
 			*/
-			function resizeWPembeds({ data: { secret, message, value } = {} }) {
+			function resizeWPembeds({ data }) {
+				const { secret, message, value } = data ?? {};
 				if (message !== "height" || secret !== props["data-secret"]) return;
 				ref.current.height = String(value);
 			}
@@ -44319,7 +44320,7 @@ Icon: ButtonIcon });
 
 // packages/block-library/build-module/embed/edit.mjs
 	const EmbedEdit = (props) => {
-		const { attributes: { providerNameSlug, previewable, responsive, url: attributesUrl }, attributes, isSelected, onReplace, setAttributes, insertBlocksAfter, onFocus } = props;
+		const { attributes: { providerNameSlug, previewable, responsive, url: attributesUrl }, attributes, isSelected, onReplace, setAttributes, insertBlocksAfter } = props;
 		const defaultEmbedInfo = {
 			title: (0, _wordpress_i18n._x)("Embed", "block title"),
 			icon: embedContentIcon
@@ -44404,7 +44405,6 @@ Icon: ButtonIcon });
 			children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(EmbedPlaceholder, {
 				icon,
 				label,
-				onFocus,
 				onSubmit: (event) => {
 					if (event) event.preventDefault();
 					const rewrittenURL = rewriteXToTwitter(url);
@@ -44426,7 +44426,7 @@ Icon: ButtonIcon });
 				}
 			})
 		});
-		const { caption, type, allowResponsive, className: classFromPreview } = getMergedAttributes();
+		const { type, allowResponsive, className: classFromPreview } = getMergedAttributes();
 		const className = clsx(classFromPreview, props.className);
 		return /* @__PURE__ */ (0, react_jsx_runtime.jsxs)(react_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, react_jsx_runtime.jsx)(EmbedControls, {
 			showEditButton: preview && !cannotEmbed,
@@ -44448,14 +44448,9 @@ Icon: ButtonIcon });
 				className,
 				url,
 				type,
-				caption,
-				onCaptionChange: (value) => setAttributes({ caption: value }),
 				isSelected,
 				icon,
-				label,
-				insertBlocksAfter,
-				attributes,
-				setAttributes
+				label
 			}), /* @__PURE__ */ (0, react_jsx_runtime.jsx)(Caption, {
 				attributes,
 				setAttributes,
