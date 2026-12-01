@@ -90442,21 +90442,25 @@ Icon: ButtonIcon });
 /**
 	* Retrieve publicly-queryable taxonomies.
 	*
-	* @return Array of public taxonomy objects.
+	* @return Array of public taxonomy objects, or `undefined` while they load.
 	*/
 	function usePublicTaxonomies() {
-		const taxonomies = (0, _wordpress_data.useSelect)((select) => select(_wordpress_core_data.store).getTaxonomies({ per_page: -1 }), []);
-		return (0, _wordpress_element.useMemo)(() => {
-			return taxonomies?.filter(({ visibility }) => visibility?.publicly_queryable) || [];
-		}, [taxonomies]);
+		const taxonomies = (0, _wordpress_data.useSelect)((select) => {
+			const { getTaxonomies, hasFinishedResolution } = select(_wordpress_core_data.store);
+			const query = { per_page: -1 };
+			const records = getTaxonomies(query);
+			return hasFinishedResolution("getTaxonomies", [query]) ? records ?? [] : void 0;
+		}, []);
+		return (0, _wordpress_element.useMemo)(() => taxonomies?.filter(({ visibility }) => visibility?.publicly_queryable), [taxonomies]);
 	}
 
 // packages/block-library/build-module/terms-query/edit/inspector-controls/taxonomy-control.mjs
 	function TaxonomyControl({ value, onChange, ...props }) {
-		const taxonomyOptions = usePublicTaxonomies().map((taxonomy) => ({
+		const taxonomies = usePublicTaxonomies();
+		const taxonomyOptions = addUnavailableItem(taxonomies?.map((taxonomy) => ({
 			label: taxonomy.name,
 			value: taxonomy.slug
-		}));
+		})), value);
 		return /* @__PURE__ */ (0, react_jsx_runtime.jsx)(SelectControl, {
 			items: taxonomyOptions,
 			value: taxonomyOptions.find((item) => item.value === value) ?? null,
@@ -90687,7 +90691,7 @@ Icon: ButtonIcon });
 		const { termQuery, tagName: TagName } = attributes;
 		const { taxonomy, orderBy, order, hideEmpty, inherit, showNested, perPage, include } = termQuery;
 		const dropdownMenuProps = useToolsPanelDropdownMenuProps();
-		const isTaxonomyHierarchical = usePublicTaxonomies().find((_taxonomy) => _taxonomy.slug === taxonomy)?.hierarchical;
+		const isTaxonomyHierarchical = usePublicTaxonomies()?.find((_taxonomy) => _taxonomy.slug === taxonomy)?.hierarchical;
 		const inheritQuery = !!inherit;
 		const displayInheritControl = [
 			"taxonomy",
