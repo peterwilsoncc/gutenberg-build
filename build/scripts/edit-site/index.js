@@ -44165,7 +44165,6 @@ Icon: ButtonIcon });
 		else if (name === "templates") postType = TEMPLATE_POST_TYPE;
 		else if (name === "template-item") postType = TEMPLATE_POST_TYPE;
 		else if (name === "page-item" || name === "pages") postType = "page";
-		else if (name === "post-item" || name === "posts") postType = "post";
 		return postType;
 	}
 	function useResolveEditedEntity() {
@@ -44300,9 +44299,7 @@ Icon: ButtonIcon });
 			"pattern-item",
 			"template-part-item",
 			"page-item",
-			"template-item",
-			"static-template-item",
-			"post-item"
+			"template-item"
 		].includes(name)) return getListPathForPostType(postType);
 		return (0, _wordpress_url.addQueryArgs)(path, {
 			canvas: void 0,
