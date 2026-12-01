@@ -71623,6 +71623,9 @@ var wp;
           }
           return;
         }
+        if (!isNavigationCandidate(target, keyCode, hasModifier)) {
+          return;
+        }
         if (shiftKey && getSelectedBlockClientId2() && !getSelectionStart2().attributeKey) {
           const selectedClientId = getSelectedBlockClientId2();
           const nextClientId = isReverse ? getPreviousBlockClientId2(selectedClientId) : getNextBlockClientId2(selectedClientId);
@@ -71630,9 +71633,6 @@ var wp;
             multiSelect2(selectedClientId, nextClientId);
             event.preventDefault();
           }
-          return;
-        }
-        if (!isNavigationCandidate(target, keyCode, hasModifier)) {
           return;
         }
         if (!isVertical) {
