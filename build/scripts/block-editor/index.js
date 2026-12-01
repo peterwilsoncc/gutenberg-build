@@ -65685,7 +65685,10 @@ Icon: ButtonIcon });
 	function addActiveFormats(value, activeFormats) {
 		if (activeFormats?.length) {
 			let index = value.formats.length;
-			while (index--) value.formats[index] = [...activeFormats, ...value.formats[index] || []];
+			while (index--) {
+				const formats = value.formats[index] || [];
+				value.formats[index] = [...activeFormats.map((active) => formats.find(({ type }) => type === active.type) || active), ...formats.filter(({ type }) => !activeFormats.some((active) => active.type === type))];
+			}
 		}
 	}
 	/**
