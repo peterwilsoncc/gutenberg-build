@@ -46790,7 +46790,7 @@ Icon: ButtonIcon });
 	* Returns the site's default link destination for newly added images, from the
 	* `image_default_link_type` option.
 	*
-	* @return {string} Block link destination.
+	* @return Block link destination.
 	*/
 	function getDefaultLinkDestination() {
 		switch (window.wp?.media?.view?.settings?.defaultProps?.link) {
@@ -46807,8 +46807,8 @@ Icon: ButtonIcon });
 	*
 	* @see https://drafts.csswg.org/css-sizing-4/#aspect-ratio
 	*
-	* @param {string} value CSS aspect-ratio property value.
-	* @return {number} Numerical aspect ratio or NaN if invalid.
+	* @param value CSS aspect-ratio property value.
+	* @return Numerical aspect ratio or NaN if invalid.
 	*/
 	function evalAspectRatio(value) {
 		const [width, height = 1] = value.split("/").map(Number);
@@ -46830,11 +46830,11 @@ Icon: ButtonIcon });
 	/**
 	* Helper to get the link target settings to be stored.
 	*
-	* @param {boolean} value          The new link target value.
-	* @param {Object}  attributes     Block attributes.
-	* @param {Object}  attributes.rel Image block's rel attribute.
+	* @param value          The new link target value.
+	* @param attributes     Block attributes.
+	* @param attributes.rel Image block's rel attribute.
 	*
-	* @return {Object} Updated link target settings.
+	* @return Updated link target settings.
 	*/
 	function getUpdatedLinkTargetSettings(value, { rel }) {
 		const linkTarget = value ? "_blank" : void 0;
@@ -46849,8 +46849,8 @@ Icon: ButtonIcon });
 	/**
 	* Determines new Image block attributes size selection.
 	*
-	* @param {Object} image Media file object for gallery image.
-	* @param {string} size  Selected size slug to apply.
+	* @param image Media file object for gallery image.
+	* @param size  Selected size slug to apply.
 	*/
 	function getImageSizeAttributes(image, size) {
 		const url = image?.media_details?.sizes?.[size]?.source_url;
@@ -46865,8 +46865,8 @@ Icon: ButtonIcon });
 	/**
 	* Checks if the file has a valid file type.
 	*
-	* @param {File} file - The file to check.
-	* @return {boolean} - Returns true if the file has a valid file type, otherwise false.
+	* @param file - The file to check.
+	* @return - Returns true if the file has a valid file type, otherwise false.
 	*/
 	function isValidFileType(file) {
 		return ALLOWED_MEDIA_TYPES$7.some((mediaType) => file.type.indexOf(mediaType) === 0);
@@ -59068,7 +59068,7 @@ Icon: ButtonIcon });
 		} : {};
 	};
 	const DEFAULT_MEDIA_WIDTH$1 = 50;
-	const noop$2 = () => {};
+	const noop$2 = () => void 0;
 	const migrateCustomColors = (attributes) => {
 		if (!attributes.customBackgroundColor) return attributes;
 		const style = { color: { background: attributes.customBackgroundColor } };
@@ -59388,7 +59388,7 @@ Icon: ButtonIcon });
 				});
 			},
 			migrate: migrateDefaultAlign,
-			isEligible(attributes, innerBlocks, { block }) {
+			isEligible(attributes, _innerBlocks, { block }) {
 				const { attributes: finalizedAttributes } = block;
 				return attributes.align === void 0 && !!finalizedAttributes.className?.includes("alignwide");
 			}
@@ -59779,10 +59779,10 @@ Icon: ButtonIcon });
 			const onResizeStart = () => {
 				toggleSelection(false);
 			};
-			const onResize = (event, direction, elt) => {
+			const onResize = (_event, _direction, elt) => {
 				onWidthChange(parseInt(elt.style.width));
 			};
-			const onResizeStop = (event, direction, elt) => {
+			const onResizeStop = (_event, _direction, elt) => {
 				toggleSelection(true);
 				commitWidthChange(parseInt(elt.style.width));
 			};
@@ -59939,7 +59939,7 @@ Icon: ButtonIcon });
 				useFeaturedImage: !useFeaturedImage
 			});
 		};
-		const refMedia = (0, _wordpress_element.useRef)();
+		const refMedia = (0, _wordpress_element.useRef)(null);
 		const imperativeFocalPointPreview = (value) => {
 			const { style } = refMedia.current;
 			const { x, y } = value;
@@ -60332,7 +60332,7 @@ Icon: ButtonIcon });
 
 // packages/block-library/build-module/media-text/save.mjs
 	const DEFAULT_MEDIA_WIDTH = 50;
-	const noop = () => {};
+	const noop = () => void 0;
 	function save$26({ attributes }) {
 		const { isStackedOnMobile, mediaAlt, mediaPosition, mediaType, mediaUrl, mediaWidth, mediaId, verticalAlignment, imageFill, focalPoint, linkClass, href, linkTarget, rel } = attributes;
 		const mediaSizeSlug = attributes.mediaSizeSlug || "full";
@@ -82119,7 +82119,7 @@ Icon: ButtonIcon });
 		const isLargeViewport = (0, _wordpress_compose.useViewportMatch)("medium");
 		const isResizable = !["wide", "full"].includes(align) && isLargeViewport;
 		const [{ naturalWidth, naturalHeight }, setNaturalSize] = (0, _wordpress_element.useState)({});
-		const cropButtonRef = (0, _wordpress_element.useRef)();
+		const cropButtonRef = (0, _wordpress_element.useRef)(null);
 		const { toggleSelection, __unstableMarkNextChangeAsNotPersistent } = (0, _wordpress_data.useDispatch)(_wordpress_block_editor.store);
 		const dropdownMenuProps = useToolsPanelDropdownMenuProps();
 		const isContentOnlyMode = (0, _wordpress_block_editor.useBlockEditingMode)() === "contentOnly";
@@ -82157,9 +82157,10 @@ Icon: ButtonIcon });
 			src: logoUrl,
 			alt,
 			onLoad: (event) => {
+				const target = event.target;
 				setNaturalSize({
-					naturalWidth: event.target.naturalWidth,
-					naturalHeight: event.target.naturalHeight
+					naturalWidth: target.naturalWidth,
+					naturalHeight: target.naturalHeight
 				});
 			}
 		}), (0, _wordpress_blob.isBlobURL)(logoUrl) && /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.Spinner, {})] });
@@ -82297,7 +82298,7 @@ Icon: ButtonIcon });
 					left: showLeftHandle
 				},
 				onResizeStart,
-				onResizeStop: (event, direction, elt, delta) => {
+				onResizeStop: (_event, _direction, _elt, delta) => {
 					onResizeStop();
 					setAttributes({
 						width: parseInt(currentWidth + delta.width, 10),
@@ -82373,7 +82374,7 @@ Icon: ButtonIcon });
 		const { createErrorNotice } = (0, _wordpress_data.useDispatch)(_wordpress_notices.store);
 		const onUploadError = (message) => {
 			createErrorNotice(message, { type: "snackbar" });
-			setTemporaryURL();
+			setTemporaryURL(void 0);
 		};
 		const onFilesDrop = (filesList) => {
 			getSettings().mediaUpload({
@@ -82408,7 +82409,7 @@ Icon: ButtonIcon });
 		let logoImage;
 		const isLoading = siteLogoId === void 0 || isRequestingMediaItem;
 		if (isLoading) logoImage = /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.Spinner, {});
-		if (logoUrl && temporaryURL) setTemporaryURL();
+		if (logoUrl && temporaryURL) setTemporaryURL(void 0);
 		if (!!logoUrl || !!temporaryURL) logoImage = /* @__PURE__ */ (0, react_jsx_runtime.jsxs)(react_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, react_jsx_runtime.jsx)(SiteLogo, {
 			alt,
 			attributes,
