@@ -45976,8 +45976,8 @@ Icon: ButtonIcon });
 	*
 	* Used in deprecations: v1-6, for versions of the gallery block that didn't use inner blocks.
 	*
-	* @param {Object} attributes Block attributes.
-	* @return {number}           Default number of columns for the gallery.
+	* @param attributes Block attributes.
+	* @return           Default number of columns for the gallery.
 	*/
 	function defaultColumnsNumberV1(attributes) {
 		return Math.min(3, attributes?.images?.length);
@@ -45988,9 +45988,9 @@ Icon: ButtonIcon });
 	*
 	* Used in deprecations: v1-6.
 	*
-	* @param {Object} image       Gallery image.
-	* @param {string} destination Gallery's selected link destination.
-	* @return {Object}            New attributes to assign to image block.
+	* @param image       Gallery image.
+	* @param destination Gallery's selected link destination.
+	* @return            New attributes to assign to image block.
 	*/
 	function getHrefAndDestination$1(image, destination) {
 		switch (destination) {
@@ -46036,10 +46036,10 @@ Icon: ButtonIcon });
 	*
 	* Used to migrate Galleries to nested Image InnerBlocks.
 	*
-	* @param {Object} image    Image properties.
-	* @param {string} sizeSlug Gallery sizeSlug attribute.
-	* @param {string} linkTo   Gallery linkTo attribute.
-	* @return {Object}         Image block.
+	* @param image    Image properties.
+	* @param sizeSlug Gallery sizeSlug attribute.
+	* @param linkTo   Gallery linkTo attribute.
+	* @return         Image block.
 	*/
 	function getImageBlock(image, sizeSlug, linkTo) {
 		return (0, _wordpress_blocks.createBlock)("core/image", {
@@ -46881,13 +46881,14 @@ Icon: ButtonIcon });
 	* Determines new href and linkDestination values for an Image block from the
 	* supplied Gallery link destination, or falls back to the Image blocks link.
 	*
-	* @param {Object} image              Gallery image.
-	* @param {string} galleryDestination Gallery's selected link destination.
-	* @param {Object} imageDestination   Image block link destination attribute.
-	* @param {Object} attributes         Block attributes.
-	* @param {Object} lightboxSetting    Lightbox setting.
+	* @param image                   Gallery image.
+	* @param galleryDestination      Gallery's selected link destination.
+	* @param imageDestination        Image block link destination attribute.
+	* @param attributes              Block attributes.
+	* @param lightboxSetting         Lightbox setting.
+	* @param lightboxSetting.enabled Whether lightbox is enabled.
 	*
-	* @return {Object}            New attributes to assign to image block.
+	* @return New attributes to assign to image block.
 	*/
 	function getHrefAndDestination(image, galleryDestination, imageDestination, attributes, lightboxSetting) {
 		switch (imageDestination ? imageDestination : galleryDestination) {
@@ -46933,8 +46934,8 @@ Icon: ButtonIcon });
 	/**
 	* Whether a value is a plain object (and not an array).
 	*
-	* @param {*} value The value to check.
-	* @return {boolean} Whether the value is a plain object.
+	* @param value The value to check.
+	* @return Whether the value is a plain object.
 	*/
 	function isObject$2(value) {
 		return !!value && typeof value === "object" && !Array.isArray(value);
@@ -46946,8 +46947,8 @@ Icon: ButtonIcon });
 	* explicit layout attribute. Treat missing and malformed layout data as Flex
 	* so existing galleries keep their current appearance.
 	*
-	* @param {*} layout The Gallery layout attribute.
-	* @return {boolean} Whether the Gallery uses its Flex layout.
+	* @param layout The Gallery layout attribute.
+	* @return Whether the Gallery uses its Flex layout.
 	*/
 	function isGalleryFlexLayout(layout) {
 		const layoutType = isObject$2(layout) ? layout.type : void 0;
@@ -46967,8 +46968,8 @@ Icon: ButtonIcon });
 	/**
 	* Returns the image attributes for a gallery aspect ratio.
 	*
-	* @param {string} aspectRatio The gallery aspect ratio.
-	* @return {Object} The `aspectRatio` and `scale` attributes.
+	* @param aspectRatio The gallery aspect ratio.
+	* @return The `aspectRatio` and `scale` attributes.
 	*/
 	function getAspectRatioAttributes(aspectRatio) {
 		const hasAspectRatio = !!aspectRatio && aspectRatio !== "auto";
@@ -46980,10 +46981,10 @@ Icon: ButtonIcon });
 	/**
 	* Returns the attributes that apply the gallery settings to an added image.
 	*
-	* @param {Object} gallery    The gallery attributes, with the resolved `linkTo`.
-	* @param {Object} attributes The image block attributes.
-	* @param {Object} media      The image attachment.
-	* @return {Object} The attributes to set on the image block.
+	* @param gallery    The gallery attributes, with the resolved `linkTo`.
+	* @param attributes The image block attributes.
+	* @param media      The image attachment.
+	* @return The attributes to set on the image block.
 	*/
 	function getImageAttributes(gallery, attributes, media) {
 		const linkTargetAttributes = attributes.linkTarget || attributes.rel ? {
@@ -47012,7 +47013,7 @@ Icon: ButtonIcon });
 			className: clsx(blockProps.className, layoutClassNames, "blocks-gallery-grid", {
 				[`align${align}`]: align,
 				[`columns-${columns}`]: isFlexLayout && columns !== void 0,
-				[`columns-default`]: isFlexLayout && columns === void 0,
+				"columns-default": isFlexLayout && columns === void 0,
 				"is-cropped": isFlexLayout && imageCrop
 			}),
 			children: [children, /* @__PURE__ */ (0, react_jsx_runtime.jsx)(Caption, {
@@ -47034,9 +47035,9 @@ Icon: ButtonIcon });
 	* Retrieves the extended media info for each gallery image from the store. This is used to
 	* determine which image size options are available for the current gallery.
 	*
-	* @param {Array} innerBlockImages An array of the innerBlock images currently in the gallery.
+	* @param innerBlockImages An array of the innerBlock images currently in the gallery.
 	*
-	* @return {Array} An array of media info options for each gallery image.
+	* @return An array of media info options for each gallery image.
 	*/
 	function useGetMedia(innerBlockImages) {
 		return (0, _wordpress_data.useSelect)((select) => {
@@ -49159,8 +49160,8 @@ Icon: ButtonIcon });
 	/**
 	* Returns whether a value can be used as a Gallery aspect ratio.
 	*
-	* @param {*} value Value to check.
-	* @return {boolean} Whether the value is a valid aspect ratio.
+	* @param value Value to check.
+	* @return Whether the value is a valid aspect ratio.
 	*/
 	function isValidGalleryAspectRatio(value) {
 		return typeof value === "string" && ASPECT_RATIO_PATTERN.test(value.trim());
@@ -49168,9 +49169,9 @@ Icon: ButtonIcon });
 	/**
 	* Returns Gallery styles for a viewport.
 	*
-	* @param {Object} style    Gallery block style attribute.
-	* @param {string} viewport Viewport state.
-	* @return {Object} Gallery viewport styles, or an empty object when unavailable.
+	* @param style    Gallery block style attribute.
+	* @param viewport Viewport state.
+	* @return Gallery viewport styles, or an empty object when unavailable.
 	*/
 	function getViewportGalleryStyle(style, viewport) {
 		if (!isObject$1(style) || !isObject$1(style[viewport])) return {};
@@ -49184,12 +49185,12 @@ Icon: ButtonIcon });
 	/**
 	* Updates Gallery layout settings for a viewport without changing base values.
 	*
-	* @param {Object} options              Options.
-	* @param {Object} options.style        Gallery block style attribute.
-	* @param {string} options.viewport     Selected viewport state.
-	* @param {Object} options.baseSettings Gallery base layout settings.
-	* @param {Object} options.settings     Gallery layout settings to update.
-	* @return {Object|undefined} Updated Gallery style attribute.
+	* @param options              Options.
+	* @param options.style        Gallery block style attribute.
+	* @param options.viewport     Selected viewport state.
+	* @param options.baseSettings Gallery base layout settings.
+	* @param options.settings     Gallery layout settings to update.
+	* @return Updated Gallery style attribute.
 	*/
 	function getUpdatedGalleryStyle({ style, viewport, baseSettings, settings }) {
 		const currentStyle = isObject$1(style) ? style : {};
@@ -49234,10 +49235,10 @@ Icon: ButtonIcon });
 	/**
 	* Generates Gallery-specific responsive CSS.
 	*
-	* @param {string} selector     Gallery block selector.
-	* @param {Object} style        Gallery block style attribute.
-	* @param {Object} mediaQueries Map of viewport keys to media queries.
-	* @return {string} Responsive Gallery CSS.
+	* @param selector     Gallery block selector.
+	* @param style        Gallery block style attribute.
+	* @param mediaQueries Map of viewport keys to media queries.
+	* @return Responsive Gallery CSS.
 	*/
 	function getGalleryResponsiveCSS(selector, style, mediaQueries) {
 		if (!isObject$1(mediaQueries)) return "";
@@ -49273,10 +49274,10 @@ Icon: ButtonIcon });
 	* layout's column widths are calculated from, and the Gallery's responsive
 	* viewport CSS.
 	*
-	* @param {Object}  props
-	* @param {Object}  props.style        Gallery block style attribute.
-	* @param {string}  props.clientId     Gallery block client ID.
-	* @param {boolean} props.isFlexLayout Whether the Gallery uses the Flex layout.
+	* @param props
+	* @param props.style        Gallery block style attribute.
+	* @param props.clientId     Gallery block client ID.
+	* @param props.isFlexLayout Whether the Gallery uses the Flex layout.
 	*/
 	function GalleryStyles({ style, clientId, isFlexLayout }) {
 		const selector = `.wp-block-gallery-${clientId}`;
@@ -49291,7 +49292,7 @@ Icon: ButtonIcon });
 			css += getGalleryGapCustomPropertyStyle(selector, styleBlockGap === void 0 ? globalGalleryBlockGap : styleBlockGap);
 			Object.entries(responsiveMediaQueries).forEach(([viewport, mediaQuery]) => {
 				const styleViewportBlockGap = getBlockGapValue(style?.[viewport]);
-				const globalViewportBlockGap = styleBlockGap === void 0 ? globalGalleryStyles?.[viewport]?.spacing?.blockGap : void 0;
+				const globalViewportBlockGap = styleBlockGap === void 0 ? (globalGalleryStyles?.[viewport])?.spacing?.blockGap : void 0;
 				const viewportBlockGap = styleViewportBlockGap === void 0 ? globalViewportBlockGap : styleViewportBlockGap;
 				if (viewportBlockGap === void 0 || viewportBlockGap === null) return;
 				css += `${mediaQuery}{${getGalleryGapCustomPropertyStyle(selector, viewportBlockGap)}}`;
@@ -49499,8 +49500,8 @@ Icon: ButtonIcon });
 	* Returns the descriptor for a dynamic source, or `undefined` for an unknown or
 	* not-yet-implemented source.
 	*
-	* @param {?string} source The `dynamicContent.source` discriminator.
-	* @return {?Object} The source descriptor (`title`, `description`, `emptyMessage`).
+	* @param source The `dynamicContent.source` discriminator.
+	* @return The source descriptor (`title`, `description`, `emptyMessage`).
 	*/
 	function getDynamicSource(source) {
 		return DYNAMIC_SOURCES[source];
@@ -49520,11 +49521,11 @@ Icon: ButtonIcon });
 	* resolved here to the REST `parent` param. The server-side counterpart is
 	* `block_core_gallery_resolve_dynamic_source()` in `index.php`.
 	*
-	* @param {Object} dynamicContent The gallery's `dynamicContent` attribute.
-	* @param {Object} context        Resolution context.
-	* @param {number} context.postId The current post ID.
-	* @return {Object|null} A `getEntityRecords` query, or `null` when the source
-	*                       cannot be resolved (unknown source or missing context).
+	* @param dynamicContent The gallery's `dynamicContent` attribute.
+	* @param context        Resolution context.
+	* @param context.postId The current post ID.
+	* @return A `getEntityRecords` query, or `null` when the source
+	*         cannot be resolved (unknown source or missing context).
 	*/
 	function getSourceQuery(dynamicContent, { postId }) {
 		const { source, args = {} } = dynamicContent ?? {};
@@ -49547,10 +49548,10 @@ Icon: ButtonIcon });
 	* Returns the value an image block is ordered by, or `undefined` when it has no
 	* resolved attachment record to take it from.
 	*
-	* @param {Object} block     A `core/image` inner block.
-	* @param {Map}    mediaById Attachment records for the gallery's images, by id.
-	* @param {string} orderby   `date` or `title`.
-	* @return {?string} The sort key.
+	* @param block     A `core/image` inner block.
+	* @param mediaById Attachment records for the gallery's images, by id.
+	* @param orderby   `date` or `title`.
+	* @return The sort key.
 	*/
 	function getSortKey(block, mediaById, orderby) {
 		const record = mediaById.get(block.attributes.id);
@@ -49563,9 +49564,9 @@ Icon: ButtonIcon });
 	* attachment record. With fewer, sorting is a no-op, so the sort options are
 	* disabled.
 	*
-	* @param {Array} blocks    The gallery's `core/image` inner blocks.
-	* @param {Map}   mediaById Attachment records for the gallery's images, by id.
-	* @return {boolean} Whether the images can be sorted.
+	* @param blocks    The gallery's `core/image` inner blocks.
+	* @param mediaById Attachment records for the gallery's images, by id.
+	* @return Whether the images can be sorted.
 	*/
 	function hasSortableImages(blocks, mediaById) {
 		let sortableCount = 0;
@@ -49581,10 +49582,10 @@ Icon: ButtonIcon });
 	* case-insensitive comparison so `IMG_2` sorts before `IMG_10`; dates are ISO
 	* 8601 strings, so a plain string comparison orders them chronologically.
 	*
-	* @param {string} a       First key.
-	* @param {string} b       Second key.
-	* @param {string} orderby `date` or `title`.
-	* @return {number} Negative when `a` sorts first, positive when `b` does.
+	* @param a       First key.
+	* @param b       Second key.
+	* @param orderby `date` or `title`.
+	* @return Negative when `a` sorts first, positive when `b` does.
 	*/
 	function compareKeys(a, b, orderby) {
 		if (orderby === "title") return a.localeCompare(b, void 0, {
@@ -49603,12 +49604,12 @@ Icon: ButtonIcon });
 	* their relative order (`Array.prototype.sort` is stable), so re-applying the
 	* current order is a no-op.
 	*
-	* @param {Array}  blocks        The gallery's `core/image` inner blocks.
-	* @param {Map}    mediaById     Attachment records for the gallery's images, by id.
-	* @param {Object} order         The order to apply.
-	* @param {string} order.orderby `date` or `title`.
-	* @param {string} order.order   `asc` or `desc`.
-	* @return {Array} A new array holding the same block objects, sorted.
+	* @param blocks        The gallery's `core/image` inner blocks.
+	* @param mediaById     Attachment records for the gallery's images, by id.
+	* @param order         The order to apply.
+	* @param order.orderby `date` or `title`.
+	* @param order.order   `asc` or `desc`.
+	* @return A new array holding the same block objects, sorted.
 	*/
 	function sortImageBlocks(blocks, mediaById, { orderby, order }) {
 		const direction = order === "desc" ? -1 : 1;
@@ -49642,10 +49643,10 @@ Icon: ButtonIcon });
 	/**
 	* Returns the 'Resolution' options: the image sizes at least one image has.
 	*
-	* @param {Array} media      Media items of the gallery images.
-	* @param {Array} imageSizes Image sizes from the block editor settings.
+	* @param media      Media items of the gallery images.
+	* @param imageSizes Image sizes from the block editor settings.
 	*
-	* @return {Array} Image size options.
+	* @return Image size options.
 	*/
 	function getImageSizeOptions(media, imageSizes) {
 		return imageSizes.reduce((options, { name, slug }) => {
@@ -49765,7 +49766,7 @@ Icon: ButtonIcon });
 		}
 		function updateImagesSize(newSizeSlug) {
 			setAttributes({ sizeSlug: newSizeSlug });
-			updateInnerImages((block, media) => getImageSizeAttributes(media, newSizeSlug));
+			updateInnerImages((_block, media) => getImageSizeAttributes(media, newSizeSlug));
 			const imageSize = imageSizeOptions.find((size) => size.value === newSizeSlug);
 			createSuccessNotice((0, _wordpress_i18n.sprintf)(
 				/** translators: %s: image size settings */
@@ -49783,10 +49784,10 @@ Icon: ButtonIcon });
 		* style. A viewport value is instead rendered
 		* from the Gallery's responsive CSS, which overrides that inline style.
 		*
-		* @param {string|undefined} value Aspect ratio to set. In a viewport state
-		*                                 `'auto'` is an override that cancels the
-		*                                 base ratio, while `undefined` removes the
-		*                                 override so the base value applies again.
+		* @param value Aspect ratio to set. In a viewport state
+		*              `'auto'` is an override that cancels the
+		*              base ratio, while `undefined` removes the
+		*              override so the base value applies again.
 		*/
 		function setAspectRatio(value) {
 			if (isViewportStyleState) setGallerySettings({ aspectRatio: value });
@@ -49970,9 +49971,9 @@ Icon: ButtonIcon });
 	* ("pinned") back to individual images. The frontend equivalent is
 	* `block_core_gallery_render_dynamic_image()` in `index.php`.
 	*
-	* @param {Object} media             A media object as returned by the REST API.
-	* @param {Object} galleryAttributes The gallery block's attributes.
-	* @return {Object} Attributes to pass to `createBlock( 'core/image', ... )`.
+	* @param media             A media object as returned by the REST API.
+	* @param galleryAttributes The gallery block's attributes.
+	* @return Attributes to pass to `createBlock( 'core/image', ... )`.
 	*/
 	function buildImageBlockAttributes(media, galleryAttributes) {
 		const { sizeSlug, linkTo, linkTarget, aspectRatio } = galleryAttributes;
@@ -49994,9 +49995,9 @@ Icon: ButtonIcon });
 	* gallery-wide settings. Each call mints fresh client IDs, so it can produce
 	* both the editor preview and the materialized inner blocks on convert.
 	*
-	* @param {Object[]} media             Media records from the REST API.
-	* @param {Object}   galleryAttributes The image-relevant gallery attributes.
-	* @return {Object[]} New `core/image` block instances.
+	* @param media             Media records from the REST API.
+	* @param galleryAttributes The image-relevant gallery attributes.
+	* @return New `core/image` block instances.
 	*/
 	function buildImageBlocks(media, galleryAttributes) {
 		return media.map((mediaItem) => (0, _wordpress_blocks.createBlock)("core/image", buildImageBlockAttributes(mediaItem, galleryAttributes)));
@@ -50012,13 +50013,13 @@ Icon: ButtonIcon });
 	* concerns (e.g. the convert-to-dynamic confirmation) live in the components
 	* that own them.
 	*
-	* @param {Object}   options
-	* @param {Object}   options.attributes    The gallery block attributes, with `linkTo` defaulted.
-	* @param {Function} options.setAttributes The block's `setAttributes`.
-	* @param {string}   options.clientId      The block client ID.
-	* @param {?number}  options.postId        The current post ID (from block context).
-	* @param {?string}  options.postType      The current post type (from block context).
-	* @return {Object} Dynamic-mode source data and actions.
+	* @param options
+	* @param options.attributes    The gallery block attributes, with `linkTo` defaulted.
+	* @param options.setAttributes The block's `setAttributes`.
+	* @param options.clientId      The block client ID.
+	* @param options.postId        The current post ID (from block context).
+	* @param options.postType      The current post type (from block context).
+	* @return Dynamic-mode source data and actions.
 	*/
 	function useDynamicGallery({ attributes, setAttributes, clientId, postId, postType }) {
 		const { dynamicContent } = attributes;
@@ -50131,9 +50132,9 @@ Icon: ButtonIcon });
 	* its source, so it's worth confirming — mirroring the dialog `GallerySourcePanel`
 	* shows for the opposite direction.
 	*
-	* @param {Object}   props
-	* @param {Function} props.onConfirm Called when the user confirms detaching.
-	* @param {Function} props.onCancel  Called when the user dismisses the dialog.
+	* @param props
+	* @param props.onConfirm Called when the user confirms detaching.
+	* @param props.onCancel  Called when the user dismisses the dialog.
 	*/
 	function DetachGalleryDialog({ onConfirm, onCancel }) {
 		return /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.__experimentalConfirmDialog, {
@@ -50156,9 +50157,9 @@ Icon: ButtonIcon });
 	* dialog this panel owns. Rendered inside the block's `InspectorControls`,
 	* alongside the Settings panel, which owns the ordering for both modes.
 	*
-	* @param {Object}  props
-	* @param {Object}  props.dynamic   The `useDynamicGallery` result.
-	* @param {boolean} props.hasImages Whether the gallery has manually-added images.
+	* @param props
+	* @param props.dynamic   The `useDynamicGallery` result.
+	* @param props.hasImages Whether the gallery has manually-added images.
 	*/
 	function GallerySourcePanel({ dynamic, hasImages }) {
 		const { dynamicContent, canUseDynamicSource, sourceDescriptor, convertToStatic, enableDynamicMode, isResolvingDynamic, hasMoreImagesThanCap, dynamicMediaTotal } = dynamic;
@@ -50250,9 +50251,9 @@ Icon: ButtonIcon });
 	* cropped gallery would keep its baseline `height: auto` and defeat the
 	* gallery's cropping CSS.
 	*
-	* @param {Object}   props
-	* @param {Object[]} props.imageBlocks Non-persisted `core/image` blocks to preview.
-	* @param {Object}   props.layout      The gallery's layout, for the preview's layout context.
+	* @param props
+	* @param props.imageBlocks Non-persisted `core/image` blocks to preview.
+	* @param props.layout      The gallery's layout, for the preview's layout context.
 	*/
 	function GalleryImagesPreview({ imageBlocks, layout }) {
 		const { children, ref, className } = (0, _wordpress_block_editor.__experimentalUseBlockPreview)({
@@ -50279,9 +50280,9 @@ Icon: ButtonIcon });
 	*   keeps syncing to block list settings (which blocks insertion and hides the
 	*   List View).
 	*
-	* @param {Object} props
-	* @param {Object} props.dynamic          The `useDynamicGallery` result.
-	* @param {Object} props.innerBlocksProps The gallery's `useInnerBlocksProps()` result.
+	* @param props
+	* @param props.dynamic          The `useDynamicGallery` result.
+	* @param props.innerBlocksProps The gallery's `useInnerBlocksProps()` result.
 	*/
 	function GalleryDynamicView({ dynamic, innerBlocksProps, ...galleryProps }) {
 		const { attributes, multiGallerySelection } = galleryProps;
@@ -50795,11 +50796,8 @@ Icon: ButtonIcon });
 	* in a core release, this could be deprecated and removed after
 	* plugin authors have been given time to update transforms.
 	*
-	* @typedef  {Object} Attributes
-	* @typedef  {Object} Block
-	* @property {Attributes} attributes The attributes of the block.
-	* @param    {Block}      block      The transformed block.
-	* @return   {Block}                 The transformed block.
+	* @param block The transformed block.
+	* @return The transformed block.
 	*/
 	function updateThirdPartyTransformToGallery(block) {
 		if (block.name === "core/gallery" && block.attributes?.images.length > 0) {
@@ -50827,15 +50825,12 @@ Icon: ButtonIcon });
 	* in a core release, this could be deprecated and removed after
 	* plugin authors have been given time to update transforms.
 	*
-	* @typedef  {Object} Attributes
-	* @typedef  {Object} Block
-	* @property {Attributes} attributes The attributes of the block.
-	* @param    {Block}      toBlock    The block to transform to.
-	* @param    {Block[]}    fromBlocks The blocks to transform from.
-	* @return   {Block}                 The transformed block.
+	* @param toBlock    The block to transform to.
+	* @param fromBlocks The blocks to transform from.
+	* @return The transformed block.
 	*/
 	function updateThirdPartyTransformFromGallery(toBlock, fromBlocks) {
-		const galleryBlock = (Array.isArray(fromBlocks) ? fromBlocks : [fromBlocks]).find((transformedBlock) => transformedBlock.name === "core/gallery" && transformedBlock.innerBlocks.length > 0 && !transformedBlock.attributes.images?.length > 0 && !toBlock.name.includes("core/"));
+		const galleryBlock = (Array.isArray(fromBlocks) ? fromBlocks : [fromBlocks]).find((transformedBlock) => transformedBlock.name === "core/gallery" && transformedBlock.innerBlocks.length > 0 && !(transformedBlock.attributes.images?.length > 0) && !toBlock.name.includes("core/"));
 		if (galleryBlock) {
 			const images = galleryBlock.innerBlocks.map(({ attributes: { url, id, alt } }) => ({
 				url,
@@ -50890,8 +50885,8 @@ Icon: ButtonIcon });
 			{
 				type: "shortcode",
 				tag: "gallery",
-				transform({ named: { ids, columns = 3, link, orderby, size } }) {
-					const imageIds = parseShortcodeIds(ids).map((id) => parseInt(id, 10));
+				transform({ named: { ids, columns = "3", link, orderby, size } }) {
+					const imageIds = parseShortcodeIds(ids).map((id) => parseInt(String(id), 10));
 					let linkTo = LINK_DESTINATION_NONE$2;
 					if (link === "post") linkTo = LINK_DESTINATION_ATTACHMENT$2;
 					else if (link === "file") linkTo = LINK_DESTINATION_MEDIA$2;
