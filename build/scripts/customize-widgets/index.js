@@ -4398,17 +4398,17 @@ Icon: ButtonIcon });
 // packages/admin-ui/build-module/admin-theme-colors/index.mjs
 	const DEFAULT_THEME_COLORS = {
 		primary: "#3858e9",
-		background: "#222524"
+		background: "#121514"
 	};
 	const ADMIN_THEME_COLORS = /* @__PURE__ */ new Map([
 		["modern", DEFAULT_THEME_COLORS],
 		["fresh", {
-			primary: "#007cba",
-			background: "#25292b"
+			primary: "#006daa",
+			background: "#121618"
 		}],
 		["midnight", {
-			primary: "#cf4339",
-			background: "#3d4042"
+			primary: "#bf332b",
+			background: "#111416"
 		}],
 		["coffee", {
 			primary: "#916745",
@@ -4423,8 +4423,8 @@ Icon: ButtonIcon });
 			background: "#24567e"
 		}],
 		["ectoplasm", {
-			primary: "#646c3e",
-			background: "#4f386e"
+			primary: "#606e00",
+			background: "#544769"
 		}],
 		["sunrise", {
 			primary: "#ad631e",
