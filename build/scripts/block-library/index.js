@@ -81285,9 +81285,9 @@ Icon: ButtonIcon });
 /**
 	* Returns a boolean whether passed unit is percentage
 	*
-	* @param {string} unit Block width unit.
+	* @param unit Block width unit.
 	*
-	* @return {boolean} 	Whether unit is '%'.
+	* @return Whether unit is '%'.
 	*/
 	function isPercentageUnit(unit) {
 		return unit === "%";
@@ -81355,6 +81355,7 @@ Icon: ButtonIcon });
 				borderRadius: `${borderRadius}px`
 			}
 		};
+		const borderStyle = borderProps.style;
 		const colorProps = (0, _wordpress_block_editor.__experimentalUseColorProps)(attributes);
 		const backgroundProps = (0, _wordpress_block_editor.useBackgroundProps)(attributes);
 		const shadowProps = (0, _wordpress_block_editor.__experimentalGetShadowClassesAndStyles)(attributes);
@@ -81371,8 +81372,8 @@ Icon: ButtonIcon });
 		const hasNoButton = "no-button" === buttonPosition;
 		const hasOnlyButton = "button-only" === buttonPosition;
 		const isSearchFieldHidden = hasOnlyButton && !isSelected;
-		const searchFieldRef = (0, _wordpress_element.useRef)();
-		const buttonRef = (0, _wordpress_element.useRef)();
+		const searchFieldRef = (0, _wordpress_element.useRef)(null);
+		const buttonRef = (0, _wordpress_element.useRef)(null);
 		const units = (0, _wordpress_components.__experimentalUseCustomUnits)({
 			availableUnits: ["%", "px"],
 			defaultValues: {
@@ -81414,13 +81415,13 @@ Icon: ButtonIcon });
 				...hasNoButton ? colorProps.style : {},
 				...hasNoButton ? backgroundProps.style : {},
 				...isButtonPositionInside ? {
-					borderRadius: borderProps.style?.borderRadius,
-					borderTopLeftRadius: borderProps.style?.borderTopLeftRadius,
-					borderTopRightRadius: borderProps.style?.borderTopRightRadius,
-					borderBottomLeftRadius: borderProps.style?.borderBottomLeftRadius,
-					borderBottomRightRadius: borderProps.style?.borderBottomRightRadius
+					borderRadius: borderStyle?.borderRadius,
+					borderTopLeftRadius: borderStyle?.borderTopLeftRadius,
+					borderTopRightRadius: borderStyle?.borderTopRightRadius,
+					borderBottomLeftRadius: borderStyle?.borderBottomLeftRadius,
+					borderBottomRightRadius: borderStyle?.borderBottomRightRadius
 				} : {
-					...borderProps.style,
+					...borderStyle,
 					...shadowProps.style
 				},
 				...typographyProps.style,
@@ -81444,13 +81445,13 @@ Icon: ButtonIcon });
 				...backgroundProps.style,
 				...typographyProps.style,
 				...isButtonPositionInside ? {
-					borderRadius: borderProps.style?.borderRadius,
-					borderTopLeftRadius: borderProps.style?.borderTopLeftRadius,
-					borderTopRightRadius: borderProps.style?.borderTopRightRadius,
-					borderBottomLeftRadius: borderProps.style?.borderBottomLeftRadius,
-					borderBottomRightRadius: borderProps.style?.borderBottomRightRadius
+					borderRadius: borderStyle?.borderRadius,
+					borderTopLeftRadius: borderStyle?.borderTopLeftRadius,
+					borderTopRightRadius: borderStyle?.borderTopRightRadius,
+					borderBottomLeftRadius: borderStyle?.borderBottomLeftRadius,
+					borderBottomRightRadius: borderStyle?.borderBottomRightRadius
 				} : {
-					...borderProps.style,
+					...borderStyle,
 					...shadowProps.style
 				}
 			};
@@ -81545,7 +81546,7 @@ Icon: ButtonIcon });
 						max: isPercentageUnit(widthUnit) ? 100 : void 0,
 						step: 1,
 						onChange: (newWidth) => {
-							setAttributes({ width: newWidth === "" ? void 0 : parseInt(newWidth, 10) });
+							setAttributes({ width: newWidth === "" ? void 0 : parseInt(String(newWidth), 10) });
 						},
 						onUnitChange: (newUnit) => {
 							setAttributes({
@@ -81589,29 +81590,29 @@ Icon: ButtonIcon });
 				itemToStringValue: (item) => `tag:${item.value}`,
 				onValueChange: (item) => {
 					if (!item || item.value === tagName) return;
-					const { value } = item;
+					const value = item.value;
 					setAttributes({ tagName: value });
 					(0, _wordpress_a11y.speak)(TAG_NAME_MESSAGES[value].replace(/[<>]/g, ""));
 				},
 				description: TAG_NAME_MESSAGES[tagName]
 			})
 		})] });
-		const isNonZeroBorderRadius = (radius) => radius !== void 0 && parseInt(radius, 10) !== 0;
+		const isNonZeroBorderRadius = (radius) => radius !== void 0 && parseInt(String(radius), 10) !== 0;
 		const padBorderRadius = (radius) => isNonZeroBorderRadius(radius) ? `calc(${radius} + ${DEFAULT_INNER_PADDING})` : void 0;
 		const getWrapperStyles = () => {
 			const styles = isButtonPositionInside ? {
-				...borderProps.style,
+				...borderStyle,
 				...shadowProps.style
 			} : {
-				borderRadius: borderProps.style?.borderRadius,
-				borderTopLeftRadius: borderProps.style?.borderTopLeftRadius,
-				borderTopRightRadius: borderProps.style?.borderTopRightRadius,
-				borderBottomLeftRadius: borderProps.style?.borderBottomLeftRadius,
-				borderBottomRightRadius: borderProps.style?.borderBottomRightRadius
+				borderRadius: borderStyle?.borderRadius,
+				borderTopLeftRadius: borderStyle?.borderTopLeftRadius,
+				borderTopRightRadius: borderStyle?.borderTopRightRadius,
+				borderBottomLeftRadius: borderStyle?.borderBottomLeftRadius,
+				borderBottomRightRadius: borderStyle?.borderBottomRightRadius
 			};
 			if (isButtonPositionInside) {
 				if (typeof borderRadius === "object") {
-					const { borderTopLeftRadius, borderTopRightRadius, borderBottomLeftRadius, borderBottomRightRadius } = borderProps.style;
+					const { borderTopLeftRadius, borderTopRightRadius, borderBottomLeftRadius, borderBottomRightRadius } = borderStyle;
 					return {
 						...styles,
 						borderTopLeftRadius: padBorderRadius(borderTopLeftRadius),
@@ -81653,16 +81654,16 @@ Icon: ButtonIcon });
 				minWidth: isResizing ? 220 : dimensionsProps.style?.minWidth,
 				minHeight: isResizing ? void 0 : dimensionsProps.style?.minHeight,
 				enable: getResizableSides(),
-				onResizeStart: (event, direction, elt) => {
+				onResizeStart: (_event, _direction, elt) => {
 					setAttributes({
-						width: parseInt(elt.offsetWidth, 10),
+						width: parseInt(String(elt.offsetWidth), 10),
 						widthUnit: "px"
 					});
 					setIsResizing(true);
 					toggleSelection(false);
 				},
-				onResizeStop: (event, direction, elt, delta) => {
-					setAttributes({ width: parseInt(width + delta.width, 10) });
+				onResizeStop: (_event, _direction, _elt, delta) => {
+					setAttributes({ width: parseInt(String(width + delta.width), 10) });
 					setIsResizing(false);
 					toggleSelection(true);
 				},
@@ -86041,7 +86042,7 @@ Icon: ButtonIcon });
 			});
 		},
 		isEligible: (attributes) => {
-			return attributes.backgroundColor && attributes.backgroundColor in oldColors && !attributes.style;
+			return Boolean(attributes.backgroundColor && attributes.backgroundColor in oldColors && !attributes.style);
 		},
 		migrate: (attributes) => {
 			return {
@@ -86170,11 +86171,11 @@ Icon: ButtonIcon });
 	/**
 	* Creates a table state.
 	*
-	* @param {Object} options
-	* @param {number} options.rowCount    Row count for the table to create.
-	* @param {number} options.columnCount Column count for the table to create.
+	* @param options
+	* @param options.rowCount    Row count for the table to create.
+	* @param options.columnCount Column count for the table to create.
 	*
-	* @return {Object} New table state.
+	* @return New table state.
 	*/
 	function createTable({ rowCount, columnCount }) {
 		return { body: Array.from({ length: rowCount }).map(() => ({ cells: Array.from({ length: columnCount }).map(() => ({
@@ -86185,9 +86186,9 @@ Icon: ButtonIcon });
 	/**
 	* Returns the first row in the table.
 	*
-	* @param {Object} state Current table state.
+	* @param state Current table state.
 	*
-	* @return {Object | undefined} The first table row.
+	* @return The first table row.
 	*/
 	function getFirstRow(state) {
 		if (!isEmptyTableSection(state.head)) return state.head[0];
@@ -86197,11 +86198,11 @@ Icon: ButtonIcon });
 	/**
 	* Gets an attribute for a cell.
 	*
-	* @param {Object} state         Current table state.
-	* @param {Object} cellLocation  The location of the cell
-	* @param {string} attributeName The name of the attribute to get the value of.
+	* @param state         Current table state.
+	* @param cellLocation  The location of the cell
+	* @param attributeName The name of the attribute to get the value of.
 	*
-	* @return {*} The attribute value.
+	* @return The attribute value.
 	*/
 	function getCellAttribute(state, cellLocation, attributeName) {
 		const { sectionName, rowIndex, columnIndex } = cellLocation;
@@ -86210,11 +86211,11 @@ Icon: ButtonIcon });
 	/**
 	* Returns updated cell attributes after applying the `updateCell` function to the selection.
 	*
-	* @param {Object}   state      The block attributes.
-	* @param {Object}   selection  The selection of cells to update.
-	* @param {Function} updateCell A function to update the selected cell attributes.
+	* @param state      The block attributes.
+	* @param selection  The selection of cells to update.
+	* @param updateCell A function to update the selected cell attributes.
 	*
-	* @return {Object} New table state including the updated cells.
+	* @return New table state including the updated cells.
 	*/
 	function updateSelectedCell(state, selection, updateCell) {
 		if (!selection) return state;
@@ -86243,13 +86244,13 @@ Icon: ButtonIcon });
 	/**
 	* Returns whether a cell covers any of the logical columns in a column selection.
 	*
-	* @param {Object} position             The logical position of the cell.
-	* @param {number} position.columnIndex The logical column where the cell starts.
-	* @param {number} position.colspan     The number of columns the cell covers.
-	* @param {Object} selection            A column selection, with the logical
-	*                                      `columnIndex` and optional `colspan`.
+	* @param position             The logical position of the cell.
+	* @param position.columnIndex The logical column where the cell starts.
+	* @param position.colspan     The number of columns the cell covers.
+	* @param selection            A column selection, with the logical
+	*                             `columnIndex` and optional `colspan`.
 	*
-	* @return {boolean} True if the cell is in the selection, false otherwise.
+	* @return True if the cell is in the selection, false otherwise.
 	*/
 	function isCellInColumnSelection({ columnIndex, colspan }, selection) {
 		const start = selection.columnIndex;
@@ -86258,10 +86259,10 @@ Icon: ButtonIcon });
 	/**
 	* Returns whether the cell at `cellLocation` is included in the selection `selection`.
 	*
-	* @param {Object} cellLocation An object containing cell location properties.
-	* @param {Object} selection    An object containing selection properties.
+	* @param cellLocation An object containing cell location properties.
+	* @param selection    An object containing selection properties.
 	*
-	* @return {boolean} True if the cell is selected, false otherwise.
+	* @return True if the cell is selected, false otherwise.
 	*/
 	function isCellSelected(cellLocation, selection) {
 		if (!cellLocation || !selection) return false;
@@ -86274,21 +86275,21 @@ Icon: ButtonIcon });
 	* Parses a `colspan` or `rowspan` value, falling back to 1 when it's missing
 	* or invalid.
 	*
-	* @param {string|number|undefined} value The span value.
+	* @param value The span value.
 	*
-	* @return {number} The span as a positive integer.
+	* @return The span as a positive integer.
 	*/
 	function getSpan(value) {
-		return Math.max(parseInt(value, 10) || 1, 1);
+		return Math.max(parseInt(String(value), 10) || 1, 1);
 	}
 	/**
 	* Returns a copy of the cell with the given rowspan, omitting the attribute
 	* when the cell no longer spans multiple rows.
 	*
-	* @param {Object} cell    The cell attributes.
-	* @param {number} rowspan The new rowspan.
+	* @param cell    The cell attributes.
+	* @param rowspan The new rowspan.
 	*
-	* @return {Object} The updated cell attributes.
+	* @return The updated cell attributes.
 	*/
 	function setCellRowspan(cell, rowspan) {
 		const newCell = { ...cell };
@@ -86300,10 +86301,10 @@ Icon: ButtonIcon });
 	* Returns a copy of the cell with the given colspan, omitting the attribute
 	* when the cell no longer spans multiple columns.
 	*
-	* @param {Object} cell    The cell attributes.
-	* @param {number} colspan The new colspan.
+	* @param cell    The cell attributes.
+	* @param colspan The new colspan.
 	*
-	* @return {Object} The updated cell attributes.
+	* @return The updated cell attributes.
 	*/
 	function setCellColspan(cell, colspan) {
 		const newCell = { ...cell };
@@ -86314,9 +86315,9 @@ Icon: ButtonIcon });
 	/**
 	* Calculates the effective column count in a row, accounting for colspan values.
 	*
-	* @param {Object} row The row object containing cells.
+	* @param row The row object containing cells.
 	*
-	* @return {number} The effective column count.
+	* @return The effective column count.
 	*/
 	function getRowColumnCount(row) {
 		if (!row?.cells?.length) return 0;
@@ -86325,10 +86326,10 @@ Icon: ButtonIcon });
 	/**
 	* Gets the cell that covers a specific logical column in a row.
 	*
-	* @param {Object} row         The row object containing cells.
-	* @param {number} columnIndex The logical column index.
+	* @param row         The row object containing cells.
+	* @param columnIndex The logical column index.
 	*
-	* @return {Object} The cell that covers the specified column, or an empty object.
+	* @return The cell that covers the specified column, or an empty object.
 	*/
 	function getCellAtColumnIndex(row, columnIndex) {
 		if (!row?.cells?.length) return {};
@@ -86347,10 +86348,10 @@ Icon: ButtonIcon });
 	* The rowspan is clamped to the end of the section, since a cell can't span
 	* across sections.
 	*
-	* @param {Array} section The table section.
+	* @param section The table section.
 	*
-	* @return {Array} For each row, an array with the `columnIndex`, `colspan` and
-	*                 `rowspan` of each of its cells.
+	* @return For each row, an array with the `columnIndex`, `colspan` and
+	*         `rowspan` of each of its cells.
 	*/
 	function getSectionCellPositions(section) {
 		const occupiedColumns = section.map(() => /* @__PURE__ */ new Set());
@@ -86374,10 +86375,10 @@ Icon: ButtonIcon });
 	/**
 	* Returns the number of rows a cell covers, clamped to the end of its section.
 	*
-	* @param {Object} state        Current table state.
-	* @param {Object} cellLocation The location of the cell.
+	* @param state        Current table state.
+	* @param cellLocation The location of the cell.
 	*
-	* @return {number} The cell's rowspan, or 1 when the cell doesn't exist.
+	* @return The cell's rowspan, or 1 when the cell doesn't exist.
 	*/
 	function getCellRowspan(state, cellLocation) {
 		const { sectionName, rowIndex, columnIndex } = cellLocation;
@@ -86390,11 +86391,11 @@ Icon: ButtonIcon });
 	* Lists, for every row of a table section, the cells that cover it: the row's
 	* own cells and the cells spanning down into it from the rows above.
 	*
-	* @param {Array} positions Cell positions from `getSectionCellPositions`.
+	* @param positions Cell positions from `getSectionCellPositions`.
 	*
-	* @return {Array} For each row, an array with the `rowIndex` and `cellIndex`
-	*                 of each covering cell, and the logical `start` and `end`
-	*                 (exclusive) columns it covers.
+	* @return For each row, an array with the `rowIndex` and `cellIndex`
+	*         of each covering cell, and the logical `start` and `end`
+	*         (exclusive) columns it covers.
 	*/
 	function getSectionCellCoverage(positions) {
 		const coverage = positions.map(() => []);
@@ -86414,10 +86415,10 @@ Icon: ButtonIcon });
 	* Returns the logical columns covered by a cell, accounting for colspan and
 	* rowspan in the table section.
 	*
-	* @param {Object} state        Current table state.
-	* @param {Object} cellLocation The location of the cell.
+	* @param state        Current table state.
+	* @param cellLocation The location of the cell.
 	*
-	* @return {Object} The logical `columnIndex` where the cell starts, and its `colspan`.
+	* @return The logical `columnIndex` where the cell starts, and its `colspan`.
 	*/
 	function getCellColumnRange(state, cellLocation) {
 		const { sectionName, rowIndex, columnIndex } = cellLocation;
@@ -86430,13 +86431,13 @@ Icon: ButtonIcon });
 	/**
 	* Inserts a row in the table state.
 	*
-	* @param {Object} state               Current table state.
-	* @param {Object} options
-	* @param {string} options.sectionName Section in which to insert the row.
-	* @param {number} options.rowIndex    Row index at which to insert the row.
-	* @param {number} options.columnCount Column count for the table to create.
+	* @param state               Current table state.
+	* @param options
+	* @param options.sectionName Section in which to insert the row.
+	* @param options.rowIndex    Row index at which to insert the row.
+	* @param options.columnCount Column count for the table to create.
 	*
-	* @return {Object} New table state.
+	* @return New table state.
 	*/
 	function insertRow(state, { sectionName, rowIndex, columnCount }) {
 		const firstRow = getFirstRow(state);
@@ -86473,12 +86474,12 @@ Icon: ButtonIcon });
 	/**
 	* Deletes a row from the table state.
 	*
-	* @param {Object} state               Current table state.
-	* @param {Object} options
-	* @param {string} options.sectionName Section in which to delete the row.
-	* @param {number} options.rowIndex    Row index to delete.
+	* @param state               Current table state.
+	* @param options
+	* @param options.sectionName Section in which to delete the row.
+	* @param options.rowIndex    Row index to delete.
 	*
-	* @return {Object} New table state.
+	* @return New table state.
 	*/
 	function deleteRow(state, { sectionName, rowIndex }) {
 		if (!state[sectionName]) return state;
@@ -86510,16 +86511,16 @@ Icon: ButtonIcon });
 				};
 			}
 			return row;
-		}).filter((row, index) => index !== rowIndex) };
+		}).filter((_row, index) => index !== rowIndex) };
 	}
 	/**
 	* Inserts a column in the table state.
 	*
-	* @param {Object} state               Current table state.
-	* @param {Object} options
-	* @param {number} options.columnIndex Column index at which to insert the column.
+	* @param state               Current table state.
+	* @param options
+	* @param options.columnIndex Column index at which to insert the column.
 	*
-	* @return {Object} New table state.
+	* @return New table state.
 	*/
 	function insertColumn(state, { columnIndex }) {
 		const tableSections = Object.fromEntries(Object.entries(state).filter(([key]) => [
@@ -86564,11 +86565,11 @@ Icon: ButtonIcon });
 	/**
 	* Deletes a column from the table state.
 	*
-	* @param {Object} state               Current table state.
-	* @param {Object} options
-	* @param {number} options.columnIndex Column index to delete.
+	* @param state               Current table state.
+	* @param options
+	* @param options.columnIndex Column index to delete.
 	*
-	* @return {Object} New table state.
+	* @return New table state.
 	*/
 	function deleteColumn(state, { columnIndex }) {
 		const tableSections = Object.fromEntries(Object.entries(state).filter(([key]) => [
@@ -86597,10 +86598,10 @@ Icon: ButtonIcon });
 	/**
 	* Toggles the existence of a section.
 	*
-	* @param {Object} state       Current table state.
-	* @param {string} sectionName Name of the section to toggle.
+	* @param state       Current table state.
+	* @param sectionName Name of the section to toggle.
 	*
-	* @return {Object} New table state.
+	* @return New table state.
 	*/
 	function toggleSection(state, sectionName) {
 		if (!isEmptyTableSection(state[sectionName])) return { [sectionName]: [] };
@@ -86613,9 +86614,9 @@ Icon: ButtonIcon });
 	/**
 	* Determines whether a table section is empty.
 	*
-	* @param {Object} section Table section state.
+	* @param section Table section state.
 	*
-	* @return {boolean} True if the table section is empty, false otherwise.
+	* @return True if the table section is empty, false otherwise.
 	*/
 	function isEmptyTableSection(section) {
 		return !section || !section.length || section.every(isEmptyRow);
@@ -86623,9 +86624,9 @@ Icon: ButtonIcon });
 	/**
 	* Determines whether a table row is empty.
 	*
-	* @param {Object} row Table row state.
+	* @param row Table row state.
 	*
-	* @return {boolean} True if the table section is empty, false otherwise.
+	* @return True if the table section is empty, false otherwise.
 	*/
 	function isEmptyRow(row) {
 		return !(row.cells && row.cells.length);
@@ -86678,13 +86679,13 @@ Icon: ButtonIcon });
 		const backgroundProps = (0, _wordpress_block_editor.useBackgroundProps)(attributes);
 		const textAlign = attributes?.style?.typography?.textAlign;
 		const blockEditingMode = (0, _wordpress_block_editor.useBlockEditingMode)();
-		const tableRef = (0, _wordpress_element.useRef)();
+		const tableRef = (0, _wordpress_element.useRef)(null);
 		const [hasTableCreated, setHasTableCreated] = (0, _wordpress_element.useState)(false);
 		const dropdownMenuProps = useToolsPanelDropdownMenuProps();
 		/**
 		* Updates the initial column count used for table creation.
 		*
-		* @param {number} count New initial column count.
+		* @param count New initial column count.
 		*/
 		function onChangeInitialColumnCount(count) {
 			setInitialColumnCount(count);
@@ -86692,7 +86693,7 @@ Icon: ButtonIcon });
 		/**
 		* Updates the initial row count used for table creation.
 		*
-		* @param {number} count New initial row count.
+		* @param count New initial row count.
 		*/
 		function onChangeInitialRowCount(count) {
 			setInitialRowCount(count);
@@ -86700,13 +86701,13 @@ Icon: ButtonIcon });
 		/**
 		* Creates a table based on dimensions in local state.
 		*
-		* @param {Object} event Form submit event.
+		* @param event Form submit event.
 		*/
 		function onCreateTable(event) {
 			event.preventDefault();
 			setAttributes(createTable({
-				rowCount: parseInt(initialRowCount, 10) || 2,
-				columnCount: parseInt(initialColumnCount, 10) || 2
+				rowCount: parseInt(String(initialRowCount), 10) || 2,
+				columnCount: parseInt(String(initialColumnCount), 10) || 2
 			}));
 			setHasTableCreated(true);
 		}
@@ -86719,7 +86720,7 @@ Icon: ButtonIcon });
 		/**
 		* Changes the content of the currently selected cell.
 		*
-		* @param {Array} content A RichText content value.
+		* @param content A RichText content value.
 		*/
 		const onChange = (0, _wordpress_element.useCallback)(function(content) {
 			if (!selectedCell) return;
@@ -86731,7 +86732,7 @@ Icon: ButtonIcon });
 		/**
 		* Align text within the a column.
 		*
-		* @param {string} align The new alignment to apply to the column.
+		* @param align The new alignment to apply to the column.
 		*/
 		function onChangeColumnAlignment(align) {
 			if (!selectedCell) return;
@@ -86748,7 +86749,7 @@ Icon: ButtonIcon });
 		/**
 		* Get the alignment of the currently selected cell.
 		*
-		* @return {string | undefined} The new alignment to apply to the column.
+		* @return The new alignment to apply to the column.
 		*/
 		function getCellAlignment() {
 			if (!selectedCell) return;
@@ -86769,7 +86770,7 @@ Icon: ButtonIcon });
 		/**
 		* Inserts a row at the currently selected row index, plus `delta`.
 		*
-		* @param {number} delta Offset for selected row index at which to insert.
+		* @param delta Offset for selected row index at which to insert.
 		*/
 		function onInsertRow(delta) {
 			if (!selectedCell) return;
@@ -86804,7 +86805,7 @@ Icon: ButtonIcon });
 		function onDeleteRow() {
 			if (!selectedCell) return;
 			const { sectionName, rowIndex } = selectedCell;
-			setSelectedCell();
+			setSelectedCell(void 0);
 			setAttributes(deleteRow(attributes, {
 				sectionName,
 				rowIndex
@@ -86813,7 +86814,7 @@ Icon: ButtonIcon });
 		/**
 		* Inserts a column at the currently selected column index, plus `delta`.
 		*
-		* @param {number} delta Offset for selected column index at which to insert.
+		* @param delta Offset for selected column index at which to insert.
 		*/
 		function onInsertColumn(delta = 0) {
 			if (!selectedCell) return;
@@ -86851,17 +86852,17 @@ Icon: ButtonIcon });
 				...newAttributes,
 				...deleteColumn(newAttributes, { columnIndex: index })
 			};
-			setSelectedCell();
+			setSelectedCell(void 0);
 			setAttributes(newAttributes);
 		}
 		const [prevIsSingleSelected, setPrevIsSingleSelected] = (0, _wordpress_element.useState)(isSingleSelected);
 		if (isSingleSelected !== prevIsSingleSelected) {
 			setPrevIsSingleSelected(isSingleSelected);
-			if (!isSingleSelected) setSelectedCell();
+			if (!isSingleSelected) setSelectedCell(void 0);
 		}
 		(0, _wordpress_element.useEffect)(() => {
 			if (hasTableCreated) {
-				tableRef?.current?.querySelector("td div[contentEditable=\"true\"]")?.focus();
+				(tableRef?.current?.querySelector("td div[contentEditable=\"true\"]"))?.focus();
 				setHasTableCreated(false);
 			}
 		}, [hasTableCreated]);
@@ -87362,12 +87363,12 @@ Icon: ButtonIcon });
 	* Returns undefined if the parameter is not a positive number
 	* or the default value (1) for rowspan/colspan.
 	*
-	* @param {number|undefined} rowColSpan rowspan/colspan value.
+	* @param rowColSpan rowspan/colspan value.
 	*
-	* @return {string|undefined} normalized rowspan/colspan value.
+	* @return normalized rowspan/colspan value.
 	*/
 	function normalizeRowColSpan(rowColSpan) {
-		const parsedValue = parseInt(rowColSpan, 10);
+		const parsedValue = parseInt(String(rowColSpan), 10);
 		if (!Number.isInteger(parsedValue)) return;
 		return parsedValue < 0 || parsedValue === 1 ? void 0 : parsedValue.toString();
 	}
@@ -87631,8 +87632,8 @@ Icon: ButtonIcon });
 	var deprecated_default$3 = [{
 		attributes: attributes$11,
 		supports: supports$14,
-		isEligible: (blockAttributes, innerBlocks, { blockNode } = {}) => {
-			return hasOwn(blockAttributes, "headings") || blockNode?.innerHTML?.includes("wp-block-table-of-contents");
+		isEligible: (blockAttributes, _innerBlocks, { blockNode } = {}) => {
+			return Boolean(hasOwn(blockAttributes, "headings") || blockNode?.innerHTML?.includes("wp-block-table-of-contents"));
 		},
 		migrate: ({ headings, ...persistentAttributes }) => persistentAttributes,
 		save({ attributes: { headings = [], ordered = true } }) {
@@ -87796,9 +87797,9 @@ Icon: ButtonIcon });
 	* Flattens a block tree in document order, the same order the server walks
 	* the post content in.
 	*
-	* @param {Object[]} blocks Blocks to flatten.
+	* @param blocks Blocks to flatten.
 	*
-	* @return {Object[]} Flat list of blocks.
+	* @return Flat list of blocks.
 	*/
 	function flattenBlocks(blocks) {
 		return blocks.flatMap((block) => [block, ...flattenBlocks(block.innerBlocks ?? [])]);
@@ -87838,14 +87839,14 @@ Icon: ButtonIcon });
 	* Returns the headings of the post given by the block context, including
 	* unsaved edits.
 	*
-	* @param {Object}  options
-	* @param {string}  options.clientId               Table of Contents block client ID.
-	* @param {number}  options.postId                 Post ID from the block context.
-	* @param {string}  options.postType               Post type from the block context.
-	* @param {boolean} options.onlyIncludeCurrentPage Whether to only include headings from the current page.
-	* @param {number}  options.maxLevel               Maximum heading level to include.
+	* @param options
+	* @param options.clientId               Table of Contents block client ID.
+	* @param options.postId                 Post ID from the block context.
+	* @param options.postType               Post type from the block context.
+	* @param options.onlyIncludeCurrentPage Whether to only include headings from the current page.
+	* @param options.maxLevel               Maximum heading level to include.
 	*
-	* @return {Object[]} Heading data.
+	* @return Heading data.
 	*/
 	function useHeadings({ clientId, postId, postType, onlyIncludeCurrentPage, maxLevel }) {
 		const [blocks] = (0, _wordpress_core_data.useEntityBlockEditor)("postType", postType, { id: postId });
@@ -87897,7 +87898,6 @@ Icon: ButtonIcon });
 			label: (0, _wordpress_i18n.__)("Heading 6")
 		}
 	];
-	/** @typedef {import('./utils').HeadingData} HeadingData */
 	function TableOfContentsToolbar({ canDetach, clientId, headingTree, ordered, setAttributes }) {
 		const canInsertList = (0, _wordpress_data.useSelect)((select) => {
 			const { getBlockRootClientId, canInsertBlockType } = select(_wordpress_block_editor.store);
