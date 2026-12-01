@@ -52093,16 +52093,14 @@ Icon: ButtonIcon });
 // packages/block-library/build-module/heading/autogenerate-anchors.mjs
 /**
 	* Object map tracking anchors.
-	*
-	* @type {Record<string, string | null>}
 	*/
 	const anchors = {};
 	/**
 	* Returns the text without markup.
 	*
-	* @param {string} text The text.
+	* @param text The text.
 	*
-	* @return {string} The text without markup.
+	* @return The text without markup.
 	*/
 	const getTextWithoutMarkup = (text) => {
 		const dummyElement = document.createElement("div");
@@ -52113,18 +52111,18 @@ Icon: ButtonIcon });
 	/**
 	* Get the slug from the content.
 	*
-	* @param {string} content The block content.
+	* @param content The block content.
 	*
-	* @return {string} Returns the slug.
+	* @return Returns the slug.
 	*/
 	const getSlug = (content) => (0, _wordpress_url.cleanForSlug)(getTextWithoutMarkup(content));
 	/**
 	* Generate the anchor for a heading.
 	*
-	* @param {string} clientId The block ID.
-	* @param {string} content  The block content.
+	* @param clientId The block ID.
+	* @param content  The block content.
 	*
-	* @return {string|null} Return the heading anchor.
+	* @return Return the heading anchor.
 	*/
 	const generateAnchor = (clientId, content) => {
 		const slug = getSlug(content);
@@ -52141,8 +52139,8 @@ Icon: ButtonIcon });
 	/**
 	* Set the anchor for a heading.
 	*
-	* @param {string}      clientId The block ID.
-	* @param {string|null} anchor   The block anchor.
+	* @param clientId The block ID.
+	* @param anchor   The block anchor.
 	*/
 	const setAnchor = (clientId, anchor) => {
 		anchors[clientId] = anchor;
@@ -52303,9 +52301,9 @@ Icon: ButtonIcon });
 /**
 	* Given a node name string for a heading node, returns its numeric level.
 	*
-	* @param {string} nodeName Heading node name.
+	* @param nodeName Heading node name.
 	*
-	* @return {number} Heading level.
+	* @return Heading level.
 	*/
 	function getLevelFromHeadingNodeName(nodeName) {
 		return Number(nodeName.substr(1));
@@ -52507,11 +52505,11 @@ Icon: ButtonIcon });
 			if (context === "accessibility") return !hasContent ? (0, _wordpress_i18n.sprintf)(
 				/** translators: accessibility text. %s: heading level. */
 				(0, _wordpress_i18n.__)("Level %s. Empty."),
-				level
+				String(level)
 			) : (0, _wordpress_i18n.sprintf)(
 				/** translators: accessibility text. 1: heading level. 2: heading content. */
 				(0, _wordpress_i18n.__)("Level %1$s. %2$s"),
-				level,
+				String(level),
 				content
 			);
 		},
@@ -67459,9 +67457,9 @@ Icon: ButtonIcon });
 	* If a plugin is still using the old align attribute, we need to migrate its value
 	* to the new style.typography.textAlign attribute.
 	*
-	* @param {string?}          align         Align attribute value.
-	* @param {Object?}          style         Style attribute value.
-	* @param {(Object) => void} setAttributes Updater function for block attributes.
+	* @param align         Align attribute value.
+	* @param style         Style attribute value.
+	* @param setAttributes Updater function for block attributes.
 	*/
 	function useDeprecatedAlign(align, style, setAttributes) {
 		const { __unstableMarkNextChangeAsNotPersistent } = (0, _wordpress_data.useDispatch)(_wordpress_block_editor.store);
@@ -67479,7 +67477,7 @@ Icon: ButtonIcon });
 				}
 			} });
 		});
-		const lastUpdatedAlignRef = (0, _wordpress_element.useRef)();
+		const lastUpdatedAlignRef = (0, _wordpress_element.useRef)(void 0);
 		(0, _wordpress_element.useEffect)(() => {
 			if (align === "full" || align === "wide" || align === lastUpdatedAlignRef.current) return;
 			lastUpdatedAlignRef.current = align;
@@ -75971,7 +75969,7 @@ Icon: ButtonIcon });
 					figureStyles = { borderColor: (0, _wordpress_block_editor.getColorObjectByAttributeValues)(colors, mainColor).color };
 				}
 				const blockquoteTextColorClass = (0, _wordpress_block_editor.getColorClassName)("color", textColor);
-				const blockquoteClasses = textColor || customTextColor ? clsx("has-text-color", { [blockquoteTextColorClass]: blockquoteTextColorClass }) : void 0;
+				const blockquoteClasses = (textColor || customTextColor) && clsx("has-text-color", { [blockquoteTextColorClass]: blockquoteTextColorClass });
 				return /* @__PURE__ */ (0, react_jsx_runtime.jsx)("figure", {
 					className: figureClass,
 					style: figureStyles,
