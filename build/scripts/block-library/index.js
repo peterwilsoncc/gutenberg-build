@@ -45888,14 +45888,16 @@ Icon: ButtonIcon });
 			],
 			transform: (attributes) => {
 				const href = attributes.src ?? attributes.url;
-				return (0, _wordpress_blocks.createBlock)("core/file", {
+				const block = (0, _wordpress_blocks.createBlock)("core/file", {
 					href,
-					fileName: attributes.caption || (0, _wordpress_escape_html.escapeEditableHTML)((0, _wordpress_url.getFilename)(href) ?? ""),
+					fileName: _wordpress_block_editor.RichText.isEmpty(attributes.caption) ? (0, _wordpress_escape_html.escapeEditableHTML)((0, _wordpress_url.getFilename)(href) ?? "") : attributes.caption,
 					textLinkHref: href,
 					id: attributes.id,
 					anchor: attributes.anchor,
 					downloadButtonText
 				});
+				block.attributes.fileId = `wp-block-file--media-${block.clientId}`;
+				return block;
 			}
 		}],
 		to: [
