@@ -85112,8 +85112,8 @@ Icon: ButtonIcon });
 	* lazily inside the callbacks via `registry.select`, so consumers don't
 	* re-render when the tab structure changes.
 	*
-	* @param {string|null} tabsClientId The client ID of the parent tabs block.
-	* @return {{ insertTab: Function, removeTab: Function, moveTab: Function }} Tab action callbacks.
+	* @param tabsClientId The client ID of the parent tabs block.
+	* @return Tab action callbacks.
 	*/
 	function useTabActions(tabsClientId) {
 		const registry = (0, _wordpress_data.useRegistry)();
@@ -85198,9 +85198,9 @@ Icon: ButtonIcon });
 	* Inserts or removes a core/tab-panel. The tab-list items attribute is kept
 	* in sync automatically via useTabListItemsSync.
 	*
-	* @param {Object} props
-	* @param {string} props.tabsClientId The client ID of the parent tabs block.
-	* @return {React.JSX.Element} The toolbar control element.
+	* @param props              Component props.
+	* @param props.tabsClientId The client ID of the parent tabs block.
+	* @return The toolbar control element.
 	*/
 	function TabToolbarControls({ tabsClientId }) {
 		const { insertTab, removeTab } = useTabActions(tabsClientId);
@@ -88001,9 +88001,9 @@ Icon: ButtonIcon });
 	* follow their panel automatically via useTabListItemsSync. The buttons are
 	* disabled at the first/last position.
 	*
-	* @param {Object} props
-	* @param {string} props.tabsClientId The client ID of the parent tabs block.
-	* @return {React.JSX.Element} The toolbar control element.
+	* @param props              Component props.
+	* @param props.tabsClientId The client ID of the parent tabs block.
+	* @return The toolbar control element.
 	*/
 	function TabMovers({ tabsClientId }) {
 		const { moveTab } = useTabActions(tabsClientId);
@@ -88081,7 +88081,7 @@ Icon: ButtonIcon });
 			const tab = tabsList[tabIndex];
 			if (tab?.clientId) updateBlockAttributes(tab.clientId, { label: newLabel });
 		}
-		const menuRef = (0, _wordpress_element.useRef)();
+		const menuRef = (0, _wordpress_element.useRef)(null);
 		const prevTabCountRef = (0, _wordpress_element.useRef)(tabsList.length);
 		(0, _wordpress_element.useEffect)(() => {
 			const prevCount = prevTabCountRef.current;
@@ -88313,9 +88313,9 @@ Icon: ButtonIcon });
 	*
 	* Whenever the list of core/tab-panel blocks changes (add, remove, reorder, or
 	* label edit), this hook updates the `tabs` attribute on the core/tab-list
-	* block so that save.jsx can render the correct buttons.
+	* block so that save.tsx can render the correct buttons.
 	*
-	* @param {string} tabsClientId Client ID of the core/tabs block.
+	* @param tabsClientId Client ID of the core/tabs block.
 	*/
 	function useTabListItemsSync(tabsClientId) {
 		const { tabPanels, tabListClientId } = (0, _wordpress_data.useSelect)((select) => {
@@ -88461,7 +88461,7 @@ Icon: ButtonIcon });
 					label: (0, _wordpress_i18n.sprintf)(
 						/** translators: %s: tab index number */
 						(0, _wordpress_i18n.__)("Tab %s"),
-						index
+						String(index)
 					)
 				},
 				innerBlocks: [{
