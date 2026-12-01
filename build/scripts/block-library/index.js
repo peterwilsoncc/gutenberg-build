@@ -57463,8 +57463,8 @@ Icon: ButtonIcon });
 		const { values, start, reversed, ordered, type, ...otherAttributes } = attributes;
 		const list = document.createElement(ordered ? "ol" : "ul");
 		list.innerHTML = values;
-		if (start) list.setAttribute("start", start);
-		if (reversed) list.setAttribute("reversed", true);
+		if (start) list.setAttribute("start", String(start));
+		if (reversed) list.setAttribute("reversed", String(true));
 		if (type) list.setAttribute("type", type);
 		const [listBlock] = (0, _wordpress_blocks.rawHandler)({ HTML: list.outerHTML });
 		return [{
@@ -57743,9 +57743,7 @@ Icon: ButtonIcon });
 				});
 			},
 			migrate: migrate_font_family_default,
-			isEligible({ style }) {
-				return style?.typography?.fontFamily;
-			}
+			isEligible: ({ style }) => !!style?.typography?.fontFamily
 		}
 	];
 
@@ -57847,8 +57845,8 @@ Icon: ButtonIcon });
 	* (like when using CPT templates). For this reason, this hook is necessary
 	* to avoid breaking templates using the old list block format.
 	*
-	* @param {Object} attributes Block attributes.
-	* @param {string} clientId   Block client ID.
+	* @param attributes Block attributes.
+	* @param clientId   Block client ID.
 	*/
 	function useMigrateOnLoad$1(attributes, clientId) {
 		const registry = (0, _wordpress_data.useRegistry)();
@@ -58511,10 +58509,10 @@ Icon: ButtonIcon });
 	* The previous sibling to nest a list item under when indenting, or undefined
 	* for the first item, which has no sibling to nest under.
 	*
-	* @param {Object} select   The block editor store's selectors.
-	* @param {string} clientId The list item's client ID.
+	* @param select   The block editor store's selectors.
+	* @param clientId The list item's client ID.
 	*
-	* @return {string|undefined} The client ID to nest the item under.
+	* @return The client ID to nest the item under.
 	*/
 	function getIndentTarget(select, clientId) {
 		return select.getPreviousBlockClientId(clientId);
@@ -58523,10 +58521,10 @@ Icon: ButtonIcon });
 	* The ancestor list item the given item's list is nested in when outdenting, or
 	* undefined at the top level, where there is nothing to outdent to.
 	*
-	* @param {Object} select   The block editor store's selectors.
-	* @param {string} clientId The list item's client ID.
+	* @param select   The block editor store's selectors.
+	* @param clientId The list item's client ID.
 	*
-	* @return {string|undefined} The ancestor list item's client ID.
+	* @return The ancestor list item's client ID.
 	*/
 	function getOutdentTarget(select, clientId) {
 		const listId = select.getBlockRootClientId(clientId);
@@ -58539,11 +58537,11 @@ Icon: ButtonIcon });
 	* list item has no nested list yet, one is created from the source list so it
 	* inherits its attributes.
 	*
-	* @param {Object}   registry     The data registry.
-	* @param {string[]} clientIds    The blocks to move.
-	* @param {string}   sourceListId The list the blocks currently live in, also
-	*                                cloned when a nested list has to be created.
-	* @param {string}   listItemId   The list item to nest the blocks under.
+	* @param registry     The data registry.
+	* @param clientIds    The blocks to move.
+	* @param sourceListId The list the blocks currently live in, also
+	*                     cloned when a nested list has to be created.
+	* @param listItemId   The list item to nest the blocks under.
 	*/
 	function moveBlocksToNestedList(registry, clientIds, sourceListId, listItemId) {
 		const { getBlockOrder, getBlock } = registry.select(_wordpress_block_editor.store);
@@ -58564,10 +58562,10 @@ Icon: ButtonIcon });
 	* Indents the selected list items, nesting them under the previous sibling of
 	* the given item. Defaults to the first selected item.
 	*
-	* @param {Object} registry   The data registry.
-	* @param {string} [clientId] The list item providing the sibling to nest under.
+	* @param registry   The data registry.
+	* @param [clientId] The list item providing the sibling to nest under.
 	*
-	* @return {boolean} Whether the items were indented.
+	* @return Whether the items were indented.
 	*/
 	function indentListItems(registry, clientId) {
 		const select = registry.select(_wordpress_block_editor.store);
@@ -58592,10 +58590,10 @@ Icon: ButtonIcon });
 	* Outdents list items, moving them up a level. Defaults to the selected items;
 	* a specific set can be passed, e.g. to outdent an item's children.
 	*
-	* @param {Object}          registry    The data registry.
-	* @param {string[]|string} [clientIds] The list items to outdent.
+	* @param registry    The data registry.
+	* @param [clientIds] The list items to outdent.
 	*
-	* @return {boolean} Whether the items were outdented.
+	* @return Whether the items were outdented.
 	*/
 	function outdentListItems(registry, clientIds) {
 		const select = registry.select(_wordpress_block_editor.store);
