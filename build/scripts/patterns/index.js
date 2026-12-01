@@ -93,7 +93,7 @@ react = __toESM(react, 1);
 			meta: syncType === PATTERN_SYNC_TYPES.unsynced ? { wp_pattern_sync_status: syncType } : void 0,
 			wp_pattern_category: categories
 		};
-		return await registry.dispatch(_wordpress_core_data.store).saveEntityRecord("postType", "wp_block", reusableBlock);
+		return await registry.dispatch(_wordpress_core_data.store).saveEntityRecord("postType", "wp_block", reusableBlock, { throwOnError: true });
 	};
 	/**
 	* Create a pattern from a JSON file.
