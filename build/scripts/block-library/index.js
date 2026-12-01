@@ -83538,8 +83538,8 @@ Icon: ButtonIcon });
 /**
 	* Retrieves the social service's icon component and label.
 	*
-	* @param {Object} variation The object of the social service variation.
-	* @return {Object} An object containing the Icon component for social service and label.
+	* @param variation The object of the social service variation.
+	* @return An object containing the Icon component for social service and label.
 	*/
 	function getSocialService(variation) {
 		if (!variation?.name) return {
@@ -83578,13 +83578,13 @@ Icon: ButtonIcon });
 	* because `URLInput` remounts its input the first time it is given
 	* a validity, which would otherwise interrupt typing.
 	*
-	* @param {string} url The link.
-	* @return {Object} The `URLInput` props, and `validate`, which checks the link
-	*                  and returns whether it is valid.
+	* @param url The link.
+	* @return The `URLInput` props, and `validate`, which checks the link
+	*         and returns whether it is valid.
 	*/
 	function useLinkValidity(url) {
 		const [customValidity, setCustomValidity] = (0, _wordpress_element.useState)();
-		const inputRef = (0, _wordpress_element.useRef)();
+		const inputRef = (0, _wordpress_element.useRef)(null);
 		if (customValidity && isValidLink(url)) setCustomValidity(void 0);
 		const validate = () => {
 			if (isValidLink(url)) return true;
@@ -83606,8 +83606,8 @@ Icon: ButtonIcon });
 	* Keep this in sync with how `render_block_core_social_link()` in `index.php`
 	* builds the link, so View opens the same URL as the front end.
 	*
-	* @param {string} url The link.
-	* @return {string|undefined} The rendered link.
+	* @param url The link.
+	* @return The rendered link.
 	*/
 	const getRenderedLink = (url) => {
 		if (!url || !isValidLink(url)) return;
@@ -83678,7 +83678,7 @@ Icon: ButtonIcon });
 		}, [name, attributes]);
 		const { icon, label: socialLinkName } = getSocialService(activeVariation);
 		const socialLinkText = label.trim() === "" ? socialLinkName : label;
-		const ref = (0, _wordpress_element.useRef)();
+		const ref = (0, _wordpress_element.useRef)(null);
 		const blockProps = (0, _wordpress_block_editor.useBlockProps)({
 			className: "wp-block-social-link-anchor",
 			ref: (0, _wordpress_compose.useMergeRefs)([setPopoverAnchor, ref]),
