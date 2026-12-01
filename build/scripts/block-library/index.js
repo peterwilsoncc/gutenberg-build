@@ -69890,8 +69890,8 @@ Icon: ButtonIcon });
 	/**
 	* Transform media library image data into track image attributes.
 	*
-	* @param {Object} image - Image object from the media library.
-	* @return {Object} Track image attributes for the playlist-track block.
+	* @param image - Image object from the media library.
+	* @return Track image attributes for the playlist-track block.
 	*/
 	function getTrackImageAttributes(image) {
 		const imageSrc = image?.src ?? getMediaUrl(image);
@@ -69907,8 +69907,8 @@ Icon: ButtonIcon });
 	/**
 	* Transform media library data into track block attributes.
 	*
-	* @param {Object} media - Media object from the media library.
-	* @return {Object} Track attributes for the playlist-track block.
+	* @param media - Media object from the media library.
+	* @return Track attributes for the playlist-track block.
 	*/
 	function getTrackAttributes(media) {
 		const mediaUrl = getMediaUrl(media);
@@ -70447,7 +70447,7 @@ Icon: ButtonIcon });
 		to: [{
 			type: "block",
 			blocks: ["core/audio"],
-			isMatch: ({}, block) => block.innerBlocks.length === 1 && block.innerBlocks[0].name === "core/playlist-track",
+			isMatch: (_attributes, block) => block.innerBlocks.length === 1 && block.innerBlocks[0].name === "core/playlist-track",
 			transform: ({ style, ...attributes }, [track]) => (0, _wordpress_blocks.createBlock)("core/audio", {
 				...attributes,
 				...style?.spacing && { style: { spacing: style.spacing } },
@@ -70555,9 +70555,9 @@ Icon: ButtonIcon });
 		/**
 		* Handle audio upload errors.
 		*
-		* @param {string}  message                      Error message to show.
-		* @param {Object}  [options]
-		* @param {boolean} [options.removeTrackOnError] Remove the track as well. Useful for drag/drop where a track is optimistically created before upload finishes.
+		* @param message                      Error message to show.
+		* @param [options]
+		* @param [options.removeTrackOnError] Remove the track as well. Useful for drag/drop where a track is optimistically created before upload finishes.
 		*/
 		function onUploadError(message, { removeTrackOnError = false } = {}) {
 			createErrorNotice(message, { type: "snackbar" });
@@ -70565,7 +70565,7 @@ Icon: ButtonIcon });
 				removeTrack(clientId);
 				return;
 			}
-			setTemporaryURL();
+			setTemporaryURL(void 0);
 		}
 		const hasTrackSource = !!src || !!temporaryURL;
 		(0, _wordpress_element.useEffect)(() => {
@@ -70589,7 +70589,7 @@ Icon: ButtonIcon });
 			const mediaUrl = media?.url ?? media?.source_url;
 			if (!media || !mediaUrl) {
 				setAttributes({ blob: void 0 });
-				setTemporaryURL();
+				setTemporaryURL(void 0);
 				return;
 			}
 			if ((0, _wordpress_blob.isBlobURL)(mediaUrl)) {
@@ -70600,11 +70600,11 @@ Icon: ButtonIcon });
 				blob: void 0,
 				...getTrackAttributes(media)
 			});
-			setTemporaryURL();
+			setTemporaryURL(void 0);
 		}
 		function onSelectTrackImage(trackImage) {
 			if (!trackImage) {
-				setTemporaryImageURL();
+				setTemporaryImageURL(void 0);
 				return;
 			}
 			const imageSrc = trackImage?.src ?? trackImage?.url ?? trackImage?.source_url;
@@ -70612,11 +70612,11 @@ Icon: ButtonIcon });
 				setTemporaryImageURL(imageSrc);
 				return;
 			}
-			setTemporaryImageURL();
+			setTemporaryImageURL(void 0);
 			setAttributes(getTrackImageAttributes(trackImage));
 		}
 		function onRemoveTrackImage() {
-			setTemporaryImageURL();
+			setTemporaryImageURL(void 0);
 			setAttributes({
 				image: void 0,
 				imageAlt: void 0
@@ -70627,7 +70627,7 @@ Icon: ButtonIcon });
 				type: "snackbar",
 				explicitDismiss: true
 			});
-			setTemporaryImageURL();
+			setTemporaryImageURL(void 0);
 		}
 		if (!hasTrackSource) return /* @__PURE__ */ (0, react_jsx_runtime.jsx)("div", {
 			...blockProps,

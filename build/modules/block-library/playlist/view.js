@@ -2198,10 +2198,10 @@ const { state } = store("core/playlist", {
 /**
 * Initialize the waveform player for a given element.
 *
-* @param {Element} ref            - The container element.
-* @param {Object}  track          - The track data.
-* @param {boolean} shouldAutoPlay - Whether to auto-play after initialization.
-* @param {Object}  context        - The Interactivity API context.
+* @param ref            - The container element.
+* @param track          - The track data.
+* @param shouldAutoPlay - Whether to auto-play after initialization.
+* @param context        - The Interactivity API context.
 */
 function initPlayer(ref, track, shouldAutoPlay, context) {
 	const existing = playerState.get(ref);
