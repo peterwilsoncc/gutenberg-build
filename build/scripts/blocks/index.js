@@ -7834,6 +7834,31 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 		element.parentNode.removeChild(element);
 	}
 
+// packages/blocks/build-module/api/raw-handling/ms-comment-remover.mjs
+/**
+	* Removes Microsoft Word comments from pasted content.
+	*
+	* Word marks each comment in the text (e.g. `[AB1]`) and lists the comments
+	* after the copied content. Both are removed. The text the comment was made on
+	* is kept.
+	*
+	* @param node The node to check.
+	*/
+	function msCommentRemover(node) {
+		if (node.nodeType !== node.ELEMENT_NODE) return;
+		const element = node;
+		const style = element.getAttribute("style") ?? "";
+		if (/mso-element:\s*comment/i.test(style)) {
+			(0, _wordpress_dom.remove)(element);
+			return;
+		}
+		if (element.classList.contains("MsoCommentReference") || element.classList.contains("msocomanchor")) {
+			(0, _wordpress_dom.remove)(element);
+			return;
+		}
+		if (element.nodeName === "A" && !element.hasAttribute("href") && /mso-comment-(reference|parent)/i.test(style)) (0, _wordpress_dom.unwrap)(element);
+	}
+
 // packages/blocks/build-module/api/raw-handling/image-corrector.mjs
 	function imageCorrector(img) {
 		if (img.nodeName !== "IMG") return;
@@ -9841,6 +9866,7 @@ Please report this to https://github.com/markedjs/marked.`, e) {
 			headRemover,
 			googleDocsUIdRemover,
 			msListIgnore,
+			msCommentRemover,
 			phrasingContentReducer,
 			commentRemover
 		]);
@@ -9902,6 +9928,7 @@ Please report this to https://github.com/markedjs/marked.`, e) {
 			if (typeof piece !== "string") return piece;
 			const filters = [
 				googleDocsUIdRemover,
+				msCommentRemover,
 				msListConverter,
 				headRemover,
 				listReducer,
