@@ -90384,7 +90384,7 @@ Icon: ButtonIcon });
 /**
 	* Retrieve publicly-queryable taxonomies.
 	*
-	* @return {Object[]} Array of public taxonomy objects.
+	* @return Array of public taxonomy objects.
 	*/
 	function usePublicTaxonomies() {
 		const taxonomies = (0, _wordpress_data.useSelect)((select) => select(_wordpress_core_data.store).getTaxonomies({ per_page: -1 }), []);
@@ -90772,7 +90772,7 @@ Icon: ButtonIcon });
 
 // packages/block-library/build-module/terms-query/edit/terms-query-content.mjs
 	function TermsQueryContent({ attributes, setAttributes, clientId, context }) {
-		const { tagName: TagName } = attributes;
+		const TagName = attributes.tagName;
 		const blockProps = (0, _wordpress_block_editor.useBlockProps)();
 		const innerBlocksProps = (0, _wordpress_block_editor.useInnerBlocksProps)(blockProps, {});
 		const setQuery = (0, _wordpress_element.useCallback)((newQuery) => setAttributes((prevAttributes) => ({ termQuery: {
@@ -90798,7 +90798,7 @@ Icon: ButtonIcon });
 				scopeVariations: getBlockVariations(name, "block")
 			};
 		}, [name, attributes]);
-		const icon = activeBlockVariation?.icon?.src || activeBlockVariation?.icon || blockType?.icon?.src;
+		const icon = (activeBlockVariation?.icon)?.src || activeBlockVariation?.icon || blockType?.icon?.src;
 		const label = activeBlockVariation?.title || blockType?.title;
 		const { replaceInnerBlocks } = (0, _wordpress_data.useDispatch)(_wordpress_block_editor.store);
 		const blockProps = (0, _wordpress_block_editor.useBlockProps)();
