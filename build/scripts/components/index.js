@@ -37199,7 +37199,7 @@ Icon: Object.assign(AlignmentMatrixControlIcon, { displayName: "AlignmentMatrixC
 	const isBrowser$1 = typeof window !== "undefined";
 
 // node_modules/.store/framer-motion@11.18.2-c6uTn1GdwNuTiEI_ZcwZaQ/node_modules/framer-motion/dist/es/utils/use-isomorphic-effect.mjs
-	const useIsomorphicLayoutEffect$3 = isBrowser$1 ? react$1.useLayoutEffect : react$1.useEffect;
+	const useIsomorphicLayoutEffect$4 = isBrowser$1 ? react$1.useLayoutEffect : react$1.useEffect;
 
 // node_modules/.store/framer-motion@11.18.2-c6uTn1GdwNuTiEI_ZcwZaQ/node_modules/framer-motion/dist/es/components/AnimatePresence/index.mjs
 /**
@@ -37267,7 +37267,7 @@ Icon: Object.assign(AlignmentMatrixControlIcon, { displayName: "AlignmentMatrixC
 		*/
 		const [diffedChildren, setDiffedChildren] = (0, react$1.useState)(presentChildren);
 		const [renderedChildren, setRenderedChildren] = (0, react$1.useState)(presentChildren);
-		useIsomorphicLayoutEffect$3(() => {
+		useIsomorphicLayoutEffect$4(() => {
 			isInitialRender.current = false;
 			pendingPresentChildren.current = presentChildren;
 			/**
@@ -37876,7 +37876,7 @@ get: (_target, key) => {
 		*/
 		const optimisedAppearId = props[optimizedAppearDataAttribute];
 		const wantsHandoff = (0, react$1.useRef)(Boolean(optimisedAppearId) && !((_a = window.MotionHandoffIsComplete) === null || _a === void 0 ? void 0 : _a.call(window, optimisedAppearId)) && ((_b = window.MotionHasOptimisedAnimation) === null || _b === void 0 ? void 0 : _b.call(window, optimisedAppearId)));
-		useIsomorphicLayoutEffect$3(() => {
+		useIsomorphicLayoutEffect$4(() => {
 			if (!visualElement) return;
 			isMounted.current = true;
 			window.MotionIsMounted = true;
@@ -56985,8 +56985,8 @@ VisualLabel });
 	function UnforwardedOptionAsOption(props, forwardedRef) {
 		const { id, isSelected, label, ...additionalProps } = props;
 		const { setActiveId, activeId } = (0, _wordpress_element.useContext)(CircularOptionPickerContext);
-		(0, _wordpress_element.useEffect)(() => {
-			if (isSelected && !activeId) window.setTimeout(() => setActiveId?.(id), 0);
+		(0, _wordpress_compose.useIsomorphicLayoutEffect)(() => {
+			if (isSelected && !activeId) setActiveId?.(id);
 		}, [
 			isSelected,
 			setActiveId,
