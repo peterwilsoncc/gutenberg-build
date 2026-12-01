@@ -2320,6 +2320,16 @@ _wordpress_theme = __toESM(_wordpress_theme, 1);
 	FocusGuard.displayName = "FocusGuard";
 
 // node_modules/.store/@floating-ui/utils@0.2.12-gOxTzMf36nCrbeHpEew-rw/node_modules/@floating-ui/utils/dist/floating-ui.utils.mjs
+/**
+	* Custom positioning reference element.
+	* @see https://floating-ui.com/docs/virtual-elements
+	*/
+	const sides$1 = [
+		"top",
+		"right",
+		"bottom",
+		"left"
+	];
 	const min = Math.min;
 	const max = Math.max;
 	const round = Math.round;
@@ -7031,6 +7041,56 @@ _wordpress_theme = __toESM(_wordpress_theme, 1);
 			}
 		};
 	};
+	function getSideOffsets(overflow, rect) {
+		return {
+			top: overflow.top - rect.height,
+			right: overflow.right - rect.width,
+			bottom: overflow.bottom - rect.height,
+			left: overflow.left - rect.width
+		};
+	}
+	function isAnySideFullyClipped(overflow) {
+		return sides$1.some((side) => overflow[side] >= 0);
+	}
+	/**
+	* Provides data to hide the floating element in applicable situations, such as
+	* when it is not in the same clipping context as the reference element.
+	* @see https://floating-ui.com/docs/hide
+	*/
+	const hide$1 = function(options) {
+		if (options === void 0) options = {};
+		return {
+			name: "hide",
+			options,
+			async fn(state) {
+				const { rects, platform } = state;
+				const { strategy = "referenceHidden", ...detectOverflowOptions } = evaluate(options, state);
+				switch (strategy) {
+					case "referenceHidden": {
+						const offsets = getSideOffsets(await platform.detectOverflow(state, {
+							...detectOverflowOptions,
+							elementContext: "reference"
+						}), rects.reference);
+						return { data: {
+							referenceHiddenOffsets: offsets,
+							referenceHidden: isAnySideFullyClipped(offsets)
+						} };
+					}
+					case "escaped": {
+						const offsets = getSideOffsets(await platform.detectOverflow(state, {
+							...detectOverflowOptions,
+							altBoundary: true
+						}), rects.floating);
+						return { data: {
+							escapedOffsets: offsets,
+							escaped: isAnySideFullyClipped(offsets)
+						} };
+					}
+					default: return {};
+				}
+			}
+		};
+	};
 	const originSides = /*#__PURE__*/ new Set(["left", "top"]);
 	async function convertValueToCoords(state, options) {
 		const { placement, platform, elements } = state;
@@ -7740,6 +7800,12 @@ _wordpress_theme = __toESM(_wordpress_theme, 1);
 	* @see https://floating-ui.com/docs/size
 	*/
 	const size$2 = size$1;
+	/**
+	* Provides data to hide the floating element in applicable situations, such as
+	* when it is not in the same clipping context as the reference element.
+	* @see https://floating-ui.com/docs/hide
+	*/
+	const hide$2 = hide$1;
 	/**
 	* Provides data to position an inner element of the floating element so that it
 	* appears centered to the reference element.
@@ -22168,16 +22234,6 @@ Icon: ButtonIcon });
 		Separator: Separator$2
 	});
 
-// node_modules/.store/@ariakit/react-components@0.7.2-VnozTUXqAW_lkge2E6xscw/node_modules/@ariakit/react-components/dist/button/utils.js
-	function withDefaultButtonType(props) {
-		const { render, type } = props;
-		if (render || type !== void 0) return props;
-		return {
-			...props,
-			type: "button"
-		};
-	}
-
 // node_modules/.store/@ariakit/utils@0.2.3-jeutzd9HpwVEM2HBUtYYiA/node_modules/@ariakit/utils/dist/index.js
 /**
 	* Array helpers used by Ariakit packages.
@@ -23666,631 +23722,6 @@ Icon: ButtonIcon });
 		};
 	}
 
-// node_modules/.store/@ariakit/react-components@0.7.2-VnozTUXqAW_lkge2E6xscw/node_modules/@ariakit/react-components/dist/collection/collection-context.js
-	const ctx$12 = createStoreContext();
-	/**
-	* Returns the collection store from the nearest collection container.
-	* @example
-	* function CollectionItem() {
-	*   const store = useCollectionContext();
-	*
-	*   if (!store) {
-	*     throw new Error("CollectionItem must be wrapped in CollectionProvider");
-	*   }
-	*
-	*   // Use the store...
-	* }
-	*/
-	const useCollectionContext = ctx$12.useContext;
-	const useCollectionScopedContext = ctx$12.useScopedContext;
-	const useCollectionProviderContext = ctx$12.useProviderContext;
-	const CollectionContextProvider = ctx$12.ContextProvider;
-	const CollectionScopedContextProvider = ctx$12.ScopedContextProvider;
-
-// node_modules/.store/@ariakit/react-components@0.7.2-VnozTUXqAW_lkge2E6xscw/node_modules/@ariakit/react-components/dist/collection/collection-item.js
-	const TagName$56 = "div";
-	/**
-	* Returns props to create a `CollectionItem` component. This hook will register
-	* the item in the collection store. If this hook is used in a component that is
-	* wrapped by `Collection` or a component that implements `useCollection`,
-	* there's no need to explicitly pass the `store` prop.
-	* @see https://ariakit.com/components/collection
-	* @example
-	* ```jsx
-	* const store = useCollectionStore();
-	* const props = useCollectionItem({ store });
-	* <Role {...props}>Item</Role>
-	* ```
-	*/
-	const useCollectionItem = createHook(function useCollectionItem({ store, shouldRegisterItem = true, getItem = identity$2, element, ...props }) {
-		const context = useCollectionContext();
-		store = store || context;
-		const id = useId$4(props.id);
-		const ref = (0, react$1.useRef)(element);
-		(0, react$1.useEffect)(() => {
-			const element = ref.current;
-			if (!id) return;
-			if (!element) return;
-			if (!shouldRegisterItem) return;
-			const item = getItem({
-				id,
-				element
-			});
-			return store?.renderItem(item);
-		}, [
-			id,
-			shouldRegisterItem,
-			getItem,
-			store
-		]);
-		props = {
-			...props,
-			ref: useMergeRefs$26(ref, props.ref)
-		};
-		return props;
-	});
-	/**
-	* Renders an item in a collection. The collection store can be passed
-	* explicitly through the
-	* [`store`](https://ariakit.com/reference/collection-item#store) prop or
-	* implicitly through the parent
-	* [`Collection`](https://ariakit.com/reference/collection) component.
-	* @see https://ariakit.com/components/collection
-	* @example
-	* ```jsx
-	* const store = useCollectionStore();
-	* <CollectionItem store={store}>Item 1</CollectionItem>
-	* <CollectionItem store={store}>Item 2</CollectionItem>
-	* <CollectionItem store={store}>Item 3</CollectionItem>
-	* ```
-	*/
-	const CollectionItem = forwardRef$96(function CollectionItem(props) {
-		const htmlProps = useCollectionItem(props);
-		return createElement$5(TagName$56, htmlProps);
-	});
-
-// node_modules/.store/@ariakit/react-components@0.7.2-VnozTUXqAW_lkge2E6xscw/node_modules/@ariakit/react-components/dist/__chunks/J8A8SkE3.js
-	const accessibleWhenDisabledSymbol = Symbol("accessibleWhenDisabled");
-	function accessibleWhenDisabledFromProps(props) {
-		return props.accessibleWhenDisabled ?? props.onLoadedMetadataCapture?.[accessibleWhenDisabledSymbol];
-	}
-	const trulyDisabledAttribute = "data-truly-disabled";
-	/**
-	* Checks whether Focusable resolved this element as disabled and not keyboard
-	* accessible, based on the exact boolean value it stamps on the element.
-	*/
-	function trulyDisabledFromElement(element) {
-		return element.getAttribute(trulyDisabledAttribute) === "true";
-	}
-	/**
-	* Returns the exact disabled result stamped by an active Focusable, or
-	* undefined when no active Focusable resolved the element.
-	*/
-	function resolvedTrulyDisabledFromElement(element) {
-		const value = element.getAttribute(trulyDisabledAttribute);
-		if (value === "true") return true;
-		if (value === "false") return false;
-	}
-	function isCompositeMoveKey(key) {
-		return key === "ArrowUp" || key === "ArrowRight" || key === "ArrowDown" || key === "ArrowLeft" || key === "Home" || key === "End" || key === "PageUp" || key === "PageDown";
-	}
-	function isShadowRoot(node) {
-		return node.nodeType === node.DOCUMENT_FRAGMENT_NODE && "host" in node;
-	}
-	/**
-	* Returns the focused element as seen from the tree that contains `node`.
-	* Inside a shadow tree, the document reports the shadow host as its active
-	* element, so only the shadow root knows which element in it has focus. Focus
-	* outside that tree, such as in a portal, is still read from the document.
-	*/
-	function getTreeActiveElement(node) {
-		const root = node?.getRootNode();
-		if (root && isShadowRoot(root) && root.activeElement) return root.activeElement;
-		return getActiveElement(node);
-	}
-	/**
-	* Like `hasFocus`, but also sees focus on `element` when it is inside a shadow
-	* tree.
-	*/
-	function hasTreeFocus(element) {
-		return hasFocus(element) || getTreeActiveElement(element) === element;
-	}
-
-// node_modules/.store/@ariakit/react-components@0.7.2-VnozTUXqAW_lkge2E6xscw/node_modules/@ariakit/react-components/dist/focusable/focusable-context.js
-	const FocusableContext = (0, react$1.createContext)(true);
-
-// node_modules/.store/@ariakit/react-components@0.7.2-VnozTUXqAW_lkge2E6xscw/node_modules/@ariakit/react-components/dist/focusable/focusable.js
-	const TagName$55 = "div";
-	const isSafariBrowser$1 = isSafari();
-	const nativeTabbableMask = 1;
-	const supportsDisabledMask = 2;
-	const defaultElementCapabilities = 3;
-	const alwaysFocusVisibleInputTypes = [
-		"text",
-		"search",
-		"url",
-		"tel",
-		"email",
-		"password",
-		"number",
-		"date",
-		"month",
-		"week",
-		"time",
-		"datetime",
-		"datetime-local"
-	];
-	function isAlwaysFocusVisible(element) {
-		const { tagName, readOnly, type } = element;
-		if (tagName === "TEXTAREA" && !readOnly) return true;
-		if (tagName === "SELECT" && !readOnly) return true;
-		if (tagName === "INPUT" && !readOnly) return alwaysFocusVisibleInputTypes.includes(type);
-		if (element.isContentEditable) return true;
-		if (element.getAttribute("role") === "combobox" && element.dataset.name) return true;
-		return false;
-	}
-	function isNativeTabbable(tagName) {
-		if (!tagName) return true;
-		return tagName === "button" || tagName === "summary" || tagName === "input" || tagName === "select" || tagName === "textarea" || tagName === "a";
-	}
-	function supportsDisabledAttribute(tagName) {
-		if (!tagName) return true;
-		return tagName === "button" || tagName === "input" || tagName === "select" || tagName === "textarea";
-	}
-	function getElementCapabilities(tagName) {
-		let capabilities = 0;
-		if (isNativeTabbable(tagName)) capabilities |= nativeTabbableMask;
-		if (supportsDisabledAttribute(tagName)) capabilities |= supportsDisabledMask;
-		return capabilities;
-	}
-	function isNativeSubmitControl(element) {
-		if (element.tagName === "BUTTON") {
-			const { type } = element;
-			return type === "submit";
-		}
-		if (element.tagName === "INPUT") {
-			const { type } = element;
-			return type === "submit" || type === "image";
-		}
-		return false;
-	}
-	function getTabIndex({ focusable, trulyDisabled, nativeTabbable, supportsDisabled, safariTabIndex, tabIndexProp }) {
-		if (!focusable) return tabIndexProp;
-		if (trulyDisabled) {
-			if (nativeTabbable && !supportsDisabled) return -1;
-			return;
-		}
-		if (nativeTabbable) {
-			if (safariTabIndex && tabIndexProp == null) return 0;
-			return tabIndexProp;
-		}
-		return tabIndexProp ?? 0;
-	}
-	function useDisableEvent(onEvent, disabled) {
-		return useEvent$8((event) => {
-			onEvent?.(event);
-			if (event.defaultPrevented) return;
-			if (disabled) {
-				event.stopPropagation();
-				event.preventDefault();
-			}
-		});
-	}
-	let hasInstalledGlobalEventListeners = false;
-	let isKeyboardModality = true;
-	function onGlobalMouseDown(event) {
-		const target = event.target;
-		if (isElement(target) && !target.hasAttribute("data-focus-visible")) isKeyboardModality = false;
-	}
-	function onGlobalKeyDown(event) {
-		if (isCompositeMoveKey(event.key)) {
-			isKeyboardModality = true;
-			return;
-		}
-		if (event.metaKey) return;
-		if (event.ctrlKey) return;
-		if (event.altKey) {
-			if (!isSafariBrowser$1) return;
-			if (event.key !== "Tab") return;
-		}
-		isKeyboardModality = true;
-	}
-	/**
-	* Returns props to create a `Focusable` component.
-	* @see https://ariakit.com/components/focusable
-	* @example
-	* ```jsx
-	* const props = useFocusable();
-	* <Role {...props}>Focusable</Role>
-	* ```
-	*/
-	const useFocusable = createHook(function useFocusable({ focusable = true, accessibleWhenDisabled, autoFocus, onFocusVisible, ...props }) {
-		const ref = (0, react$1.useRef)(null);
-		const [parentAccessibleWhenDisabled, metadataProps] = useMetadataProps(props, accessibleWhenDisabledSymbol, accessibleWhenDisabled);
-		accessibleWhenDisabled ??= parentAccessibleWhenDisabled;
-		(0, react$1.useEffect)(() => {
-			if (!focusable) return;
-			if (hasInstalledGlobalEventListeners) return;
-			addGlobalEventListener("mousedown", onGlobalMouseDown, true);
-			addGlobalEventListener("keydown", onGlobalKeyDown, true);
-			hasInstalledGlobalEventListeners = true;
-		}, [focusable]);
-		const disabled = focusable && disabledFromProps(props);
-		const trulyDisabled = disabled && !accessibleWhenDisabled;
-		const [focusVisible, setFocusVisible] = (0, react$1.useState)(false);
-		const focusVisibleRef = (0, react$1.useRef)(false);
-		const nativeSubmitObserverCleanupRef = (0, react$1.useRef)(null);
-		const cleanupFocusVisible = useEvent$8((element) => {
-			nativeSubmitObserverCleanupRef.current?.();
-			nativeSubmitObserverCleanupRef.current = null;
-			focusVisibleRef.current = false;
-			element?.removeAttribute("data-focus-visible");
-		});
-		(0, react$1.useEffect)(() => {
-			if (focusable && !trulyDisabled) return;
-			cleanupFocusVisible(ref.current);
-			if (focusVisible) setFocusVisible(false);
-		}, [
-			focusable,
-			trulyDisabled,
-			focusVisible,
-			cleanupFocusVisible
-		]);
-		(0, react$1.useEffect)(() => {
-			if (!focusable) return;
-			if (!focusVisible) return;
-			const element = ref.current;
-			if (!element) return;
-			if (typeof IntersectionObserver === "undefined") return;
-			const observer = new IntersectionObserver(() => {
-				if (!isFocusable(element)) {
-					focusVisibleRef.current = false;
-					setFocusVisible(false);
-				}
-			});
-			observer.observe(element);
-			return () => observer.disconnect();
-		}, [focusable, focusVisible]);
-		(0, react$1.useEffect)(() => {
-			return () => nativeSubmitObserverCleanupRef.current?.();
-		}, []);
-		const onKeyPressCapture = useDisableEvent(props.onKeyPressCapture, disabled);
-		const onMouseDownCapture = useDisableEvent(props.onMouseDownCapture, disabled);
-		const onClickCapture = useDisableEvent(props.onClickCapture, disabled);
-		const onAuxClickCapture = useDisableEvent(props.onAuxClickCapture, disabled);
-		const handleFocusVisible = (event, currentTarget) => {
-			if (currentTarget) event.currentTarget = currentTarget;
-			if (!focusable) return;
-			const element = event.currentTarget;
-			if (!element) return;
-			if (!hasTreeFocus(element)) return;
-			onFocusVisible?.(event);
-			if (event.defaultPrevented) return;
-			element.dataset.focusVisible = "true";
-			focusVisibleRef.current = true;
-			if (isNativeSubmitControl(element)) {
-				nativeSubmitObserverCleanupRef.current?.();
-				nativeSubmitObserverCleanupRef.current = null;
-				if (typeof IntersectionObserver !== "undefined") {
-					const observer = new IntersectionObserver(() => {
-						if (isFocusable(element)) return;
-						cleanupFocusVisible(element);
-					});
-					observer.observe(element);
-					nativeSubmitObserverCleanupRef.current = () => observer.disconnect();
-				}
-				return;
-			}
-			setFocusVisible(true);
-		};
-		const onKeyDownCaptureProp = props.onKeyDownCapture;
-		const onKeyDownCapture = useEvent$8((event) => {
-			onKeyDownCaptureProp?.(event);
-			if (event.defaultPrevented) return;
-			if (!focusable) return;
-			if (focusVisible) return;
-			if (focusVisibleRef.current) return;
-			if ((event.metaKey || event.altKey || event.ctrlKey) && !isCompositeMoveKey(event.key)) return;
-			if (!isSelfTarget(event)) return;
-			const element = event.currentTarget;
-			const applyFocusVisible = () => handleFocusVisible(event, element);
-			queueBeforeEvent(element, "focusout", applyFocusVisible);
-		});
-		const onFocusCaptureProp = props.onFocusCapture;
-		const onFocusCapture = useEvent$8((event) => {
-			onFocusCaptureProp?.(event);
-			if (event.defaultPrevented) return;
-			if (!focusable) return;
-			if (!isSelfTarget(event)) {
-				setFocusVisible(false);
-				return;
-			}
-			const element = event.currentTarget;
-			const applyFocusVisible = () => handleFocusVisible(event, element);
-			if (isKeyboardModality || isAlwaysFocusVisible(event.target)) queueBeforeEvent(event.target, "focusout", applyFocusVisible);
-			else setFocusVisible(false);
-		});
-		const onBlurProp = props.onBlur;
-		const onBlur = useEvent$8((event) => {
-			onBlurProp?.(event);
-			if (!focusable) return;
-			if (!isFocusEventOutside(event)) return;
-			cleanupFocusVisible(event.currentTarget);
-			setFocusVisible(false);
-		});
-		const autoFocusOnShow = (0, react$1.useContext)(FocusableContext);
-		const autoFocusRef = useEvent$8((element) => {
-			if (!focusable) return;
-			if (!autoFocus) return;
-			if (!element) return;
-			if (!autoFocusOnShow) return;
-			queueMicrotask(() => {
-				if (hasFocus(element)) return;
-				if (!isFocusable(element)) return;
-				element.focus();
-			});
-		});
-		const [elementCapabilities, setElementCapabilities] = (0, react$1.useState)(defaultElementCapabilities);
-		useSafeLayoutEffect(() => {
-			const element = ref.current;
-			if (!element) return;
-			const nextCapabilities = getElementCapabilities(element.tagName.toLowerCase());
-			if (nextCapabilities === defaultElementCapabilities) return;
-			setElementCapabilities(nextCapabilities);
-		}, []);
-		const nativeTabbable = focusable && !!(elementCapabilities & nativeTabbableMask);
-		const supportsDisabled = focusable && !!(elementCapabilities & supportsDisabledMask);
-		const [safariTabIndex, setSafariTabIndex] = (0, react$1.useState)(false);
-		if (isSafariBrowser$1) (0, react$1.useEffect)(() => {
-			if (!focusable) return;
-			const element = ref.current;
-			if (!element) return;
-			const { type } = element;
-			const isNativeCheckboxOrRadio = element.tagName === "INPUT" && (type === "checkbox" || type === "radio");
-			setSafariTabIndex(isButton(element) || isNativeCheckboxOrRadio);
-		}, [focusable]);
-		const styleProp = props.style;
-		const style = (0, react$1.useMemo)(() => {
-			if (trulyDisabled) return {
-				pointerEvents: "none",
-				...styleProp
-			};
-			return styleProp;
-		}, [trulyDisabled, styleProp]);
-		props = {
-			"data-focus-visible": focusable && focusVisible || void 0,
-			"data-autofocus": autoFocus || void 0,
-			"aria-disabled": disabled || void 0,
-			...props,
-			...metadataProps,
-			ref: useMergeRefs$26(ref, autoFocusRef, props.ref),
-			style,
-			tabIndex: getTabIndex({
-				focusable,
-				trulyDisabled,
-				nativeTabbable,
-				supportsDisabled,
-				safariTabIndex,
-				tabIndexProp: props.tabIndex
-			}),
-			disabled: supportsDisabled && trulyDisabled ? true : void 0,
-			[trulyDisabledAttribute]: disabled ? trulyDisabled : void 0,
-			contentEditable: disabled ? void 0 : props.contentEditable,
-			onKeyPressCapture,
-			onClickCapture,
-			onAuxClickCapture,
-			onMouseDownCapture,
-			onKeyDownCapture,
-			onFocusCapture,
-			onBlur
-		};
-		return removeUndefinedValues(props);
-	});
-	/**
-	* Renders a focusable element. When this element gains keyboard focus, it gets
-	* a
-	* [`data-focus-visible`](https://ariakit.com/guide/styling#data-focus-visible)
-	* attribute and triggers the
-	* [`onFocusVisible`](https://ariakit.com/reference/focusable#onfocusvisible)
-	* prop.
-	*
-	* The `Focusable` component supports the
-	* [`disabled`](https://ariakit.com/reference/focusable#disabled) prop for all
-	* elements, even those not supporting the native `disabled` attribute. Disabled
-	* elements using the `Focusable` component may be still accessible via keyboard
-	* by using the the
-	* [`accessibleWhenDisabled`](https://ariakit.com/reference/focusable#accessiblewhendisabled)
-	* prop.
-	* @see https://ariakit.com/components/focusable
-	* @example
-	* ```jsx
-	* <Focusable>Focusable</Focusable>
-	* ```
-	*/
-	const Focusable = forwardRef$96(function Focusable(props) {
-		const htmlProps = useFocusable(props);
-		return createElement$5(TagName$55, htmlProps);
-	});
-
-// node_modules/.store/@ariakit/react-components@0.7.2-VnozTUXqAW_lkge2E6xscw/node_modules/@ariakit/react-components/dist/command/command.js
-	const TagName$54 = "button";
-	function isNativeClick(event) {
-		if (!event.isTrusted) return false;
-		// istanbul ignore next: can't test trusted events yet
-		const element = event.currentTarget;
-		if (event.key === "Enter") return isButton(element) || element.tagName === "SUMMARY" || element.tagName === "A";
-		if (event.key === " ") return isButton(element) || element.tagName === "SUMMARY" || element.tagName === "INPUT" || element.tagName === "SELECT";
-		return false;
-	}
-	const symbol$2 = Symbol("command");
-	/**
-	* Returns props to create a `Command` component. If the element is not a native
-	* clickable element (like a button), this hook will return additional props to
-	* make sure it's accessible.
-	* @see https://ariakit.com/components/command
-	* @example
-	* ```jsx
-	* const props = useCommand({ render: <div /> });
-	* <Role {...props}>Accessible button</Role>
-	* ```
-	*/
-	const useCommand = createHook(function useCommand({ clickOnEnter = true, clickOnSpace = true, ...props }) {
-		const ref = (0, react$1.useRef)(null);
-		const [isNativeButton, setIsNativeButton] = (0, react$1.useState)(false);
-		const type = props.type;
-		(0, react$1.useEffect)(() => {
-			const element = ref.current;
-			if (!element) return;
-			const nativeButton = isButton(element);
-			if (type !== void 0 && nativeButton && element.type === "button") return;
-			setIsNativeButton(nativeButton);
-		}, [type]);
-		const [active, setActive] = (0, react$1.useState)(false);
-		const activeRef = (0, react$1.useRef)(false);
-		const disabled = disabledFromProps(props);
-		const [isDuplicate, metadataProps] = useMetadataProps(props, symbol$2, true);
-		useSafeLayoutEffect(() => {
-			if (!disabled) return;
-			activeRef.current = false;
-			setActive(false);
-		}, [disabled]);
-		const onKeyDownProp = props.onKeyDown;
-		const onKeyDown = useEvent$8((event) => {
-			onKeyDownProp?.(event);
-			const element = event.currentTarget;
-			if (event.defaultPrevented) return;
-			if (isDuplicate) return;
-			if (disabled) return;
-			if (!isSelfTarget(event)) return;
-			if (isTextField(element)) return;
-			if (element.isContentEditable) return;
-			const isEnter = clickOnEnter && event.key === "Enter";
-			const isSpace = clickOnSpace && event.key === " ";
-			const shouldPreventEnter = event.key === "Enter" && !clickOnEnter;
-			const shouldPreventSpace = event.key === " " && !clickOnSpace;
-			if (shouldPreventEnter || shouldPreventSpace) {
-				event.preventDefault();
-				return;
-			}
-			if (isEnter || isSpace) {
-				const nativeClick = isNativeClick(event);
-				if (isEnter) {
-					if (!nativeClick) {
-						event.preventDefault();
-						const { view, ...eventInit } = event;
-						const click = () => fireClickEvent(element, eventInit);
-						if (isFirefox()) queueBeforeEvent(element, "keyup", click);
-						else queueMicrotask(click);
-					}
-				} else if (isSpace) {
-					activeRef.current = true;
-					if (!nativeClick) {
-						event.preventDefault();
-						setActive(true);
-					}
-				}
-			}
-		});
-		const onKeyUpProp = props.onKeyUp;
-		const onKeyUp = useEvent$8((event) => {
-			onKeyUpProp?.(event);
-			if (isDuplicate) return;
-			const isSpace = clickOnSpace && event.key === " ";
-			if (!activeRef.current || !isSpace) return;
-			const nativeClick = isNativeClick(event);
-			activeRef.current = false;
-			if (!nativeClick) setActive(false);
-			if (event.defaultPrevented) return;
-			if (!isSelfTarget(event)) return;
-			if (disabled) return;
-			if (event.metaKey) return;
-			if (nativeClick) return;
-			event.preventDefault();
-			const element = event.currentTarget;
-			const { view, ...eventInit } = event;
-			queueMicrotask(() => fireClickEvent(element, eventInit));
-		});
-		const onBlurProp = props.onBlur;
-		const onBlur = useEvent$8((event) => {
-			onBlurProp?.(event);
-			if (!activeRef.current) return;
-			activeRef.current = false;
-			setActive(false);
-		});
-		props = {
-			"data-active": active || void 0,
-			type: isNativeButton ? "button" : void 0,
-			...metadataProps,
-			...props,
-			ref: useMergeRefs$26(ref, props.ref),
-			onKeyDown,
-			onKeyUp,
-			onBlur
-		};
-		props = useFocusable(props);
-		return props;
-	});
-	/**
-	* Renders a clickable element, which is a `button` by default, and inherits
-	* features from the [`Focusable`](https://ariakit.com/reference/focusable)
-	* component.
-	*
-	* If the base element isn't a native clickable one, this component will provide
-	* extra attributes and event handlers to ensure accessibility. It can be
-	* activated with the keyboard using the
-	* [`clickOnEnter`](https://ariakit.com/reference/command#clickonenter) and
-	* [`clickOnSpace`](https://ariakit.com/reference/command#clickonspace) props.
-	* Both are set to `true` by default.
-	* @see https://ariakit.com/components/command
-	* @example
-	* ```jsx
-	* <Command>Button</Command>
-	* ```
-	*/
-	const Command = forwardRef$96(function Command(props) {
-		const htmlProps = useCommand(withDefaultButtonType(props));
-		return createElement$5(TagName$54, htmlProps);
-	});
-
-// node_modules/.store/@ariakit/react-components@0.7.2-VnozTUXqAW_lkge2E6xscw/node_modules/@ariakit/react-components/dist/composite/composite-context.js
-	const ctx$11 = createStoreContext([CollectionContextProvider], [CollectionScopedContextProvider]);
-	/**
-	* Returns the composite store from the nearest composite container.
-	* @example
-	* function CompositeItem() {
-	*   const store = useCompositeContext();
-	*
-	*   if (!store) {
-	*     throw new Error("CompositeItem must be wrapped in CompositeProvider");
-	*   }
-	*
-	*   // Use the store...
-	* }
-	*/
-	const useCompositeContext$1 = ctx$11.useContext;
-	const useCompositeScopedContext = ctx$11.useScopedContext;
-	const useCompositeProviderContext = ctx$11.useProviderContext;
-	const CompositeContextProvider = ctx$11.ContextProvider;
-	const CompositeScopedContextProvider = ctx$11.ScopedContextProvider;
-	const CompositeItemContext = (0, react$1.createContext)(void 0);
-	const CompositeRowContext = (0, react$1.createContext)(void 0);
-
-// node_modules/.store/@ariakit/react-components@0.7.2-VnozTUXqAW_lkge2E6xscw/node_modules/@ariakit/react-components/dist/__chunks/BQXs5KP6.js
-	const listeners = /* @__PURE__ */ new WeakMap();
-	/** Notifies every containing renderer before a composite presents an item. */
-	function prepareScrollIntoView(request) {
-		const cleanups = [];
-		let ancestor = request.element.parentElement;
-		while (ancestor) {
-			const cleanup = listeners.get(ancestor)?.(request);
-			if (cleanup) cleanups.push(cleanup);
-			ancestor = ancestor.parentElement;
-		}
-		return () => {
-			for (const cleanup of cleanups) cleanup();
-		};
-	}
-
 // node_modules/.store/@ariakit/store@0.1.12-eIWWlfJPA6K0CLbC-kCrmw/node_modules/@ariakit/store/dist/index.js
 	function getInternal(store, key) {
 		const internals = store.__unstableInternals;
@@ -24836,6 +24267,801 @@ If there's a particular need for this, please submit a feature request at https:
 `);
 	}
 
+// node_modules/.store/@ariakit/react-store@0.1.14-zWumvQeLklV5IZpGeXO1ew/node_modules/@ariakit/react-store/dist/index.js
+	const noopSubscribe = () => () => {};
+	function isStoreKeyArray(value) {
+		return Array.isArray(value);
+	}
+	function isSameValue(value, other) {
+		return value === other || value !== value && other !== other;
+	}
+	function hasSameStoreKeys(keys, otherKeys) {
+		if (keys?.length !== otherKeys.length) return false;
+		for (let index = 0; index < keys.length; index += 1) {
+			if (isSameValue(keys[index], otherKeys[index])) continue;
+			return false;
+		}
+		return true;
+	}
+	function useStableStoreKeys(keys) {
+		const [stableKeys, setStableKeys] = react$1.useState(() => keys === null ? null : [...keys]);
+		if (keys === null) {
+			if (stableKeys !== null) setStableKeys(null);
+			return null;
+		}
+		if (hasSameStoreKeys(stableKeys, keys)) return stableKeys;
+		const nextKeys = [...keys];
+		setStableKeys(nextKeys);
+		return nextKeys;
+	}
+	function useStoreState(store, keyOrKeysOrSelector = identity$2, selector) {
+		const subscriptionKeys = useStableStoreKeys(isStoreKeyArray(keyOrKeysOrSelector) ? keyOrKeysOrSelector : typeof keyOrKeysOrSelector === "function" ? null : [keyOrKeysOrSelector]);
+		const storeSubscribe = react$1.useCallback((callback) => {
+			if (!store) return noopSubscribe();
+			if (subscriptionKeys?.length === 0) return noopSubscribe();
+			return subscribe(store, subscriptionKeys, callback);
+		}, [store, subscriptionKeys]);
+		const getSnapshot = () => {
+			const state = store?.getState();
+			if (isStoreKeyArray(keyOrKeysOrSelector)) return selector?.(state);
+			if (typeof keyOrKeysOrSelector === "function") return keyOrKeysOrSelector(state);
+			if (!state) return;
+			if (!hasOwnProperty(state, keyOrKeysOrSelector)) return;
+			return state[keyOrKeysOrSelector];
+		};
+		return (0, import_shim.useSyncExternalStore)(storeSubscribe, getSnapshot, getSnapshot);
+	}
+	function getStoreStateObjectKeys(object, selectorKeys) {
+		const keys = [];
+		let hasSelector = false;
+		for (const prop in object) {
+			const keyOrSelector = object[prop];
+			if (keyOrSelector === void 0) continue;
+			if (typeof keyOrSelector === "function") {
+				hasSelector = true;
+				continue;
+			}
+			if (keys.includes(keyOrSelector)) continue;
+			keys.push(keyOrSelector);
+		}
+		if (!hasSelector) return keys;
+		if (!selectorKeys) return null;
+		for (const key of selectorKeys) {
+			if (keys.includes(key)) continue;
+			keys.push(key);
+		}
+		return keys;
+	}
+	function getStoreStateObjectValue(state, keyOrSelector) {
+		if (typeof keyOrSelector === "function") return keyOrSelector(state);
+		if (!state) return;
+		if (!hasOwnProperty(state, keyOrSelector)) return;
+		return state[keyOrSelector];
+	}
+	function useStoreStateObject(store, objectOrKeys, object) {
+		const stateObject = isStoreKeyArray(objectOrKeys) ? object ?? {} : objectOrKeys;
+		const selectorKeys = isStoreKeyArray(objectOrKeys) ? objectOrKeys : void 0;
+		const objRef = react$1.useRef({});
+		const subscriptionKeys = useStableStoreKeys(getStoreStateObjectKeys(stateObject, selectorKeys));
+		const storeSubscribe = react$1.useCallback((callback) => {
+			if (!store) return noopSubscribe();
+			if (subscriptionKeys?.length === 0) return noopSubscribe();
+			return subscribe(store, subscriptionKeys, callback);
+		}, [store, subscriptionKeys]);
+		const getSnapshot = () => {
+			const state = store?.getState();
+			const previous = objRef.current;
+			let next = previous;
+			let selectedCount = 0;
+			const getWritableNext = () => {
+				if (next === previous) next = { ...previous };
+				return next;
+			};
+			for (const prop in stateObject) {
+				const keyOrSelector = stateObject[prop];
+				if (keyOrSelector === void 0) continue;
+				selectedCount += 1;
+				const value = getStoreStateObjectValue(state, keyOrSelector);
+				if (hasOwnProperty(next, prop) && Object.is(value, next[prop])) continue;
+				getWritableNext()[prop] = value;
+			}
+			if (Object.keys(next).length > selectedCount) {
+				const selectedProps = /* @__PURE__ */ new Set();
+				for (const prop in stateObject) {
+					if (stateObject[prop] === void 0) continue;
+					selectedProps.add(prop);
+				}
+				const writableNext = getWritableNext();
+				for (const prop of Object.keys(writableNext)) {
+					if (selectedProps.has(prop)) continue;
+					delete writableNext[prop];
+				}
+			}
+			objRef.current = next;
+			return next;
+		};
+		return (0, import_shim.useSyncExternalStore)(storeSubscribe, getSnapshot, getSnapshot);
+	}
+	/**
+	* Synchronizes the store with the props, including parent store props.
+	* @param store The store to synchronize.
+	* @param props The props to synchronize with.
+	* @param key The key of the value prop.
+	* @param setKey The key of the setValue prop.
+	*/
+	function useStoreProps(store, props, key, setKey) {
+		const value = hasOwnProperty(props, key) ? props[key] : void 0;
+		const setValue = setKey ? props[setKey] : void 0;
+		const hasSetValue = !!setValue;
+		const propsRef = useLiveRef({
+			value,
+			setValue
+		});
+		useSafeLayoutEffect(() => {
+			if (!hasSetValue) return;
+			return subscribe(store, [key], (state, prev) => {
+				const { value, setValue } = propsRef.current;
+				if (!setValue) return;
+				if (isSameValue(state[key], prev[key])) return;
+				if (isSameValue(state[key], value)) return;
+				setValue(state[key]);
+			});
+		}, [
+			store,
+			key,
+			hasSetValue,
+			propsRef
+		]);
+		useSafeLayoutEffect(() => {
+			if (value === void 0) return;
+			store.setState(key, value);
+			return batch(store, [key], () => {
+				if (value === void 0) return;
+				store.setState(key, value);
+			});
+		});
+	}
+	/**
+	* Creates a React store from a core store object and returns a tuple with the
+	* store and a function to update the store.
+	* @param createStore A function that receives the props and returns a core
+	*   store object.
+	* @param props The props to pass to the createStore function.
+	*/
+	function useStore(createStore, props) {
+		const [store, setStore] = react$1.useState(() => createStore(props));
+		useSafeLayoutEffect(() => init(store), [store]);
+		const useState = react$1.useCallback((keyOrSelector) => useStoreState(store, keyOrSelector), [store]);
+		return [react$1.useMemo(() => ({
+			...store,
+			useState
+		}), [store, useState]), useEvent$8(() => {
+			setStore((store) => createStore({
+				...props,
+				...store.getState()
+			}));
+		})];
+	}
+
+// node_modules/.store/@ariakit/react-components@0.7.3-rH88o3nQZaWWSiySEeUWWA/node_modules/@ariakit/react-components/dist/button/utils.js
+	function withDefaultButtonType(props) {
+		const { render, type } = props;
+		if (render || type !== void 0) return props;
+		return {
+			...props,
+			type: "button"
+		};
+	}
+
+// node_modules/.store/@ariakit/react-components@0.7.3-rH88o3nQZaWWSiySEeUWWA/node_modules/@ariakit/react-components/dist/collection/collection-context.js
+	const ctx$12 = createStoreContext();
+	/**
+	* Returns the collection store from the nearest collection container.
+	* @example
+	* function CollectionItem() {
+	*   const store = useCollectionContext();
+	*
+	*   if (!store) {
+	*     throw new Error("CollectionItem must be wrapped in CollectionProvider");
+	*   }
+	*
+	*   // Use the store...
+	* }
+	*/
+	const useCollectionContext = ctx$12.useContext;
+	const useCollectionScopedContext = ctx$12.useScopedContext;
+	const useCollectionProviderContext = ctx$12.useProviderContext;
+	const CollectionContextProvider = ctx$12.ContextProvider;
+	const CollectionScopedContextProvider = ctx$12.ScopedContextProvider;
+
+// node_modules/.store/@ariakit/react-components@0.7.3-rH88o3nQZaWWSiySEeUWWA/node_modules/@ariakit/react-components/dist/collection/collection-item.js
+	const TagName$55 = "div";
+	/**
+	* Returns props to create a `CollectionItem` component. This hook will register
+	* the item in the collection store. If this hook is used in a component that is
+	* wrapped by `Collection` or a component that implements `useCollection`,
+	* there's no need to explicitly pass the `store` prop.
+	* @see https://ariakit.com/components/collection
+	* @example
+	* ```jsx
+	* const store = useCollectionStore();
+	* const props = useCollectionItem({ store });
+	* <Role {...props}>Item</Role>
+	* ```
+	*/
+	const useCollectionItem = createHook(function useCollectionItem({ store, shouldRegisterItem = true, getItem = identity$2, element, ...props }) {
+		const context = useCollectionContext();
+		store = store || context;
+		const id = useId$4(props.id);
+		const ref = (0, react$1.useRef)(element);
+		(0, react$1.useEffect)(() => {
+			const element = ref.current;
+			if (!id) return;
+			if (!element) return;
+			if (!shouldRegisterItem) return;
+			const item = getItem({
+				id,
+				element
+			});
+			return store?.renderItem(item);
+		}, [
+			id,
+			shouldRegisterItem,
+			getItem,
+			store
+		]);
+		props = {
+			...props,
+			ref: useMergeRefs$26(ref, props.ref)
+		};
+		return props;
+	});
+	/**
+	* Renders an item in a collection. The collection store can be passed
+	* explicitly through the
+	* [`store`](https://ariakit.com/reference/collection-item#store) prop or
+	* implicitly through the parent
+	* [`Collection`](https://ariakit.com/reference/collection) component.
+	* @see https://ariakit.com/components/collection
+	* @example
+	* ```jsx
+	* const store = useCollectionStore();
+	* <CollectionItem store={store}>Item 1</CollectionItem>
+	* <CollectionItem store={store}>Item 2</CollectionItem>
+	* <CollectionItem store={store}>Item 3</CollectionItem>
+	* ```
+	*/
+	const CollectionItem = forwardRef$96(function CollectionItem(props) {
+		const htmlProps = useCollectionItem(props);
+		return createElement$5(TagName$55, htmlProps);
+	});
+
+// node_modules/.store/@ariakit/react-components@0.7.3-rH88o3nQZaWWSiySEeUWWA/node_modules/@ariakit/react-components/dist/__chunks/Bu8yaWn2.js
+	const accessibleWhenDisabledSymbol = Symbol("accessibleWhenDisabled");
+	function accessibleWhenDisabledFromProps(props) {
+		return props.accessibleWhenDisabled ?? props.onLoadedMetadataCapture?.[accessibleWhenDisabledSymbol];
+	}
+	const trulyDisabledAttribute = "data-truly-disabled";
+	/**
+	* Checks whether Focusable resolved this element as disabled and not keyboard
+	* accessible, based on the exact boolean value it stamps on the element.
+	*/
+	function trulyDisabledFromElement(element) {
+		return element.getAttribute(trulyDisabledAttribute) === "true";
+	}
+	/**
+	* Returns the exact disabled result stamped by an active Focusable, or
+	* undefined when no active Focusable resolved the element.
+	*/
+	function resolvedTrulyDisabledFromElement(element) {
+		const value = element.getAttribute(trulyDisabledAttribute);
+		if (value === "true") return true;
+		if (value === "false") return false;
+	}
+	function isCompositeMoveKey(key) {
+		return key === "ArrowUp" || key === "ArrowRight" || key === "ArrowDown" || key === "ArrowLeft" || key === "Home" || key === "End" || key === "PageUp" || key === "PageDown";
+	}
+	function isShadowRoot(node) {
+		return node.nodeType === node.DOCUMENT_FRAGMENT_NODE && "host" in node;
+	}
+	/**
+	* Returns the focused element as seen from the tree that contains `node`.
+	* Inside a shadow tree, the document reports the shadow host as its active
+	* element, so only the shadow root knows which element in it has focus. Focus
+	* outside that tree, such as in a portal, is still read from the document.
+	*/
+	function getTreeActiveElement(node) {
+		const root = node?.getRootNode();
+		if (root && isShadowRoot(root) && root.activeElement) return root.activeElement;
+		return getActiveElement(node);
+	}
+	/**
+	* Like `hasFocus`, but also sees focus on `element` when it is inside a shadow
+	* tree.
+	*/
+	function hasTreeFocus(element) {
+		return hasFocus(element) || getTreeActiveElement(element) === element;
+	}
+
+// node_modules/.store/@ariakit/react-components@0.7.3-rH88o3nQZaWWSiySEeUWWA/node_modules/@ariakit/react-components/dist/focusable/focusable-context.js
+	const FocusableContext = (0, react$1.createContext)(true);
+
+// node_modules/.store/@ariakit/react-components@0.7.3-rH88o3nQZaWWSiySEeUWWA/node_modules/@ariakit/react-components/dist/focusable/focusable.js
+	const TagName$54 = "div";
+	const isSafariBrowser$1 = isSafari();
+	const nativeTabbableMask = 1;
+	const supportsDisabledMask = 2;
+	const defaultElementCapabilities = 3;
+	const alwaysFocusVisibleInputTypes = [
+		"text",
+		"search",
+		"url",
+		"tel",
+		"email",
+		"password",
+		"number",
+		"date",
+		"month",
+		"week",
+		"time",
+		"datetime",
+		"datetime-local"
+	];
+	function isAlwaysFocusVisible(element) {
+		const { tagName, readOnly, type } = element;
+		if (tagName === "TEXTAREA" && !readOnly) return true;
+		if (tagName === "SELECT" && !readOnly) return true;
+		if (tagName === "INPUT" && !readOnly) return alwaysFocusVisibleInputTypes.includes(type);
+		if (element.isContentEditable) return true;
+		if (element.getAttribute("role") === "combobox" && element.dataset.name) return true;
+		return false;
+	}
+	function isNativeTabbable(tagName) {
+		if (!tagName) return true;
+		return tagName === "button" || tagName === "summary" || tagName === "input" || tagName === "select" || tagName === "textarea" || tagName === "a";
+	}
+	function supportsDisabledAttribute(tagName) {
+		if (!tagName) return true;
+		return tagName === "button" || tagName === "input" || tagName === "select" || tagName === "textarea";
+	}
+	function getElementCapabilities(tagName) {
+		let capabilities = 0;
+		if (isNativeTabbable(tagName)) capabilities |= nativeTabbableMask;
+		if (supportsDisabledAttribute(tagName)) capabilities |= supportsDisabledMask;
+		return capabilities;
+	}
+	function isNativeSubmitControl(element) {
+		if (element.tagName === "BUTTON") {
+			const { type } = element;
+			return type === "submit";
+		}
+		if (element.tagName === "INPUT") {
+			const { type } = element;
+			return type === "submit" || type === "image";
+		}
+		return false;
+	}
+	function getTabIndex({ focusable, trulyDisabled, nativeTabbable, supportsDisabled, safariTabIndex, tabIndexProp }) {
+		if (!focusable) return tabIndexProp;
+		if (trulyDisabled) {
+			if (nativeTabbable && !supportsDisabled) return -1;
+			return;
+		}
+		if (nativeTabbable) {
+			if (safariTabIndex && tabIndexProp == null) return 0;
+			return tabIndexProp;
+		}
+		return tabIndexProp ?? 0;
+	}
+	function useDisableEvent(onEvent, disabled) {
+		return useEvent$8((event) => {
+			onEvent?.(event);
+			if (event.defaultPrevented) return;
+			if (disabled) {
+				event.stopPropagation();
+				event.preventDefault();
+			}
+		});
+	}
+	let hasInstalledGlobalEventListeners = false;
+	let isKeyboardModality = true;
+	function onGlobalMouseDown(event) {
+		const target = event.target;
+		if (isElement(target) && !target.hasAttribute("data-focus-visible")) isKeyboardModality = false;
+	}
+	function onGlobalKeyDown(event) {
+		if (isCompositeMoveKey(event.key)) {
+			isKeyboardModality = true;
+			return;
+		}
+		if (event.metaKey) return;
+		if (event.ctrlKey) return;
+		if (event.altKey) {
+			if (!isSafariBrowser$1) return;
+			if (event.key !== "Tab") return;
+		}
+		isKeyboardModality = true;
+	}
+	/**
+	* Returns props to create a `Focusable` component.
+	* @see https://ariakit.com/components/focusable
+	* @example
+	* ```jsx
+	* const props = useFocusable();
+	* <Role {...props}>Focusable</Role>
+	* ```
+	*/
+	const useFocusable = createHook(function useFocusable({ focusable = true, accessibleWhenDisabled, autoFocus, onFocusVisible, ...props }) {
+		const ref = (0, react$1.useRef)(null);
+		const [parentAccessibleWhenDisabled, metadataProps] = useMetadataProps(props, accessibleWhenDisabledSymbol, accessibleWhenDisabled);
+		accessibleWhenDisabled ??= parentAccessibleWhenDisabled;
+		(0, react$1.useEffect)(() => {
+			if (!focusable) return;
+			if (hasInstalledGlobalEventListeners) return;
+			addGlobalEventListener("mousedown", onGlobalMouseDown, true);
+			addGlobalEventListener("keydown", onGlobalKeyDown, true);
+			hasInstalledGlobalEventListeners = true;
+		}, [focusable]);
+		const disabled = focusable && disabledFromProps(props);
+		const trulyDisabled = disabled && !accessibleWhenDisabled;
+		const [focusVisible, setFocusVisible] = (0, react$1.useState)(false);
+		const focusVisibleRef = (0, react$1.useRef)(false);
+		const nativeSubmitObserverCleanupRef = (0, react$1.useRef)(null);
+		const cleanupFocusVisible = useEvent$8((element) => {
+			nativeSubmitObserverCleanupRef.current?.();
+			nativeSubmitObserverCleanupRef.current = null;
+			focusVisibleRef.current = false;
+			element?.removeAttribute("data-focus-visible");
+		});
+		(0, react$1.useEffect)(() => {
+			if (focusable && !trulyDisabled) return;
+			cleanupFocusVisible(ref.current);
+			if (focusVisible) setFocusVisible(false);
+		}, [
+			focusable,
+			trulyDisabled,
+			focusVisible,
+			cleanupFocusVisible
+		]);
+		(0, react$1.useEffect)(() => {
+			if (!focusable) return;
+			if (!focusVisible) return;
+			const element = ref.current;
+			if (!element) return;
+			if (typeof IntersectionObserver === "undefined") return;
+			const observer = new IntersectionObserver(() => {
+				if (!isFocusable(element)) {
+					focusVisibleRef.current = false;
+					setFocusVisible(false);
+				}
+			});
+			observer.observe(element);
+			return () => observer.disconnect();
+		}, [focusable, focusVisible]);
+		(0, react$1.useEffect)(() => {
+			return () => nativeSubmitObserverCleanupRef.current?.();
+		}, []);
+		const onKeyPressCapture = useDisableEvent(props.onKeyPressCapture, disabled);
+		const onMouseDownCapture = useDisableEvent(props.onMouseDownCapture, disabled);
+		const onClickCapture = useDisableEvent(props.onClickCapture, disabled);
+		const onAuxClickCapture = useDisableEvent(props.onAuxClickCapture, disabled);
+		const handleFocusVisible = (event, currentTarget) => {
+			if (currentTarget) event.currentTarget = currentTarget;
+			if (!focusable) return;
+			const element = event.currentTarget;
+			if (!element) return;
+			if (!hasTreeFocus(element)) return;
+			onFocusVisible?.(event);
+			if (event.defaultPrevented) return;
+			element.dataset.focusVisible = "true";
+			focusVisibleRef.current = true;
+			if (isNativeSubmitControl(element)) {
+				nativeSubmitObserverCleanupRef.current?.();
+				nativeSubmitObserverCleanupRef.current = null;
+				if (typeof IntersectionObserver !== "undefined") {
+					const observer = new IntersectionObserver(() => {
+						if (isFocusable(element)) return;
+						cleanupFocusVisible(element);
+					});
+					observer.observe(element);
+					nativeSubmitObserverCleanupRef.current = () => observer.disconnect();
+				}
+				return;
+			}
+			setFocusVisible(true);
+		};
+		const onKeyDownCaptureProp = props.onKeyDownCapture;
+		const onKeyDownCapture = useEvent$8((event) => {
+			onKeyDownCaptureProp?.(event);
+			if (event.defaultPrevented) return;
+			if (!focusable) return;
+			if (focusVisible) return;
+			if (focusVisibleRef.current) return;
+			if ((event.metaKey || event.altKey || event.ctrlKey) && !isCompositeMoveKey(event.key)) return;
+			if (!isSelfTarget(event)) return;
+			const element = event.currentTarget;
+			const applyFocusVisible = () => handleFocusVisible(event, element);
+			queueBeforeEvent(element, "focusout", applyFocusVisible);
+		});
+		const onFocusCaptureProp = props.onFocusCapture;
+		const onFocusCapture = useEvent$8((event) => {
+			onFocusCaptureProp?.(event);
+			if (event.defaultPrevented) return;
+			if (!focusable) return;
+			if (!isSelfTarget(event)) {
+				setFocusVisible(false);
+				return;
+			}
+			const element = event.currentTarget;
+			const applyFocusVisible = () => handleFocusVisible(event, element);
+			if (isKeyboardModality || isAlwaysFocusVisible(event.target)) queueBeforeEvent(event.target, "focusout", applyFocusVisible);
+			else setFocusVisible(false);
+		});
+		const onBlurProp = props.onBlur;
+		const onBlur = useEvent$8((event) => {
+			onBlurProp?.(event);
+			if (!focusable) return;
+			if (!isFocusEventOutside(event)) return;
+			cleanupFocusVisible(event.currentTarget);
+			setFocusVisible(false);
+		});
+		const autoFocusOnShow = (0, react$1.useContext)(FocusableContext);
+		const autoFocusRef = useEvent$8((element) => {
+			if (!focusable) return;
+			if (!autoFocus) return;
+			if (!element) return;
+			if (!autoFocusOnShow) return;
+			queueMicrotask(() => {
+				if (hasFocus(element)) return;
+				if (!isFocusable(element)) return;
+				element.focus();
+			});
+		});
+		const [elementCapabilities, setElementCapabilities] = (0, react$1.useState)(defaultElementCapabilities);
+		useSafeLayoutEffect(() => {
+			const element = ref.current;
+			if (!element) return;
+			const nextCapabilities = getElementCapabilities(element.tagName.toLowerCase());
+			if (nextCapabilities === defaultElementCapabilities) return;
+			setElementCapabilities(nextCapabilities);
+		}, []);
+		const nativeTabbable = focusable && !!(elementCapabilities & nativeTabbableMask);
+		const supportsDisabled = focusable && !!(elementCapabilities & supportsDisabledMask);
+		const [safariTabIndex, setSafariTabIndex] = (0, react$1.useState)(false);
+		if (isSafariBrowser$1) (0, react$1.useEffect)(() => {
+			if (!focusable) return;
+			const element = ref.current;
+			if (!element) return;
+			const { type } = element;
+			const isNativeCheckboxOrRadio = element.tagName === "INPUT" && (type === "checkbox" || type === "radio");
+			setSafariTabIndex(isButton(element) || isNativeCheckboxOrRadio);
+		}, [focusable]);
+		const styleProp = props.style;
+		const style = (0, react$1.useMemo)(() => {
+			if (trulyDisabled) return {
+				pointerEvents: "none",
+				...styleProp
+			};
+			return styleProp;
+		}, [trulyDisabled, styleProp]);
+		props = {
+			"data-focus-visible": focusable && focusVisible || void 0,
+			"data-autofocus": autoFocus || void 0,
+			"aria-disabled": disabled || void 0,
+			...props,
+			...metadataProps,
+			ref: useMergeRefs$26(ref, autoFocusRef, props.ref),
+			style,
+			tabIndex: getTabIndex({
+				focusable,
+				trulyDisabled,
+				nativeTabbable,
+				supportsDisabled,
+				safariTabIndex,
+				tabIndexProp: props.tabIndex
+			}),
+			disabled: supportsDisabled && trulyDisabled ? true : void 0,
+			[trulyDisabledAttribute]: disabled ? trulyDisabled : void 0,
+			contentEditable: disabled ? void 0 : props.contentEditable,
+			onKeyPressCapture,
+			onClickCapture,
+			onAuxClickCapture,
+			onMouseDownCapture,
+			onKeyDownCapture,
+			onFocusCapture,
+			onBlur
+		};
+		return removeUndefinedValues(props);
+	});
+	/**
+	* Renders a focusable element. When this element gains keyboard focus, it gets
+	* a
+	* [`data-focus-visible`](https://ariakit.com/guide/styling#data-focus-visible)
+	* attribute and triggers the
+	* [`onFocusVisible`](https://ariakit.com/reference/focusable#onfocusvisible)
+	* prop.
+	*
+	* The `Focusable` component supports the
+	* [`disabled`](https://ariakit.com/reference/focusable#disabled) prop for all
+	* elements, even those not supporting the native `disabled` attribute. Disabled
+	* elements using the `Focusable` component may be still accessible via keyboard
+	* by using the the
+	* [`accessibleWhenDisabled`](https://ariakit.com/reference/focusable#accessiblewhendisabled)
+	* prop.
+	* @see https://ariakit.com/components/focusable
+	* @example
+	* ```jsx
+	* <Focusable>Focusable</Focusable>
+	* ```
+	*/
+	const Focusable = forwardRef$96(function Focusable(props) {
+		const htmlProps = useFocusable(props);
+		return createElement$5(TagName$54, htmlProps);
+	});
+
+// node_modules/.store/@ariakit/react-components@0.7.3-rH88o3nQZaWWSiySEeUWWA/node_modules/@ariakit/react-components/dist/command/command.js
+	const TagName$53 = "button";
+	function isNativeClick(event) {
+		if (!event.isTrusted) return false;
+		// istanbul ignore next: can't test trusted events yet
+		const element = event.currentTarget;
+		if (event.key === "Enter") return isButton(element) || element.tagName === "SUMMARY" || element.tagName === "A";
+		if (event.key === " ") return isButton(element) || element.tagName === "SUMMARY" || element.tagName === "INPUT" || element.tagName === "SELECT";
+		return false;
+	}
+	const symbol$2 = Symbol("command");
+	/**
+	* Returns props to create a `Command` component. If the element is not a native
+	* clickable element (like a button), this hook will return additional props to
+	* make sure it's accessible.
+	* @see https://ariakit.com/components/command
+	* @example
+	* ```jsx
+	* const props = useCommand({ render: <div /> });
+	* <Role {...props}>Accessible button</Role>
+	* ```
+	*/
+	const useCommand = createHook(function useCommand({ clickOnEnter = true, clickOnSpace = true, ...props }) {
+		const ref = (0, react$1.useRef)(null);
+		const [isNativeButton, setIsNativeButton] = (0, react$1.useState)(false);
+		const type = props.type;
+		(0, react$1.useEffect)(() => {
+			const element = ref.current;
+			if (!element) return;
+			const nativeButton = isButton(element);
+			if (type !== void 0 && nativeButton && element.type === "button") return;
+			setIsNativeButton(nativeButton);
+		}, [type]);
+		const [active, setActive] = (0, react$1.useState)(false);
+		const activeRef = (0, react$1.useRef)(false);
+		const disabled = disabledFromProps(props);
+		const [isDuplicate, metadataProps] = useMetadataProps(props, symbol$2, true);
+		useSafeLayoutEffect(() => {
+			if (!disabled) return;
+			activeRef.current = false;
+			setActive(false);
+		}, [disabled]);
+		const onKeyDownProp = props.onKeyDown;
+		const onKeyDown = useEvent$8((event) => {
+			onKeyDownProp?.(event);
+			const element = event.currentTarget;
+			if (event.defaultPrevented) return;
+			if (isDuplicate) return;
+			if (disabled) return;
+			if (!isSelfTarget(event)) return;
+			if (isTextField(element)) return;
+			if (element.isContentEditable) return;
+			const isEnter = clickOnEnter && event.key === "Enter";
+			const isSpace = clickOnSpace && event.key === " ";
+			const shouldPreventEnter = event.key === "Enter" && !clickOnEnter;
+			const shouldPreventSpace = event.key === " " && !clickOnSpace;
+			if (shouldPreventEnter || shouldPreventSpace) {
+				event.preventDefault();
+				return;
+			}
+			if (isEnter || isSpace) {
+				const nativeClick = isNativeClick(event);
+				if (isEnter) {
+					if (!nativeClick) {
+						event.preventDefault();
+						const { view, ...eventInit } = event;
+						const click = () => fireClickEvent(element, eventInit);
+						if (isFirefox()) queueBeforeEvent(element, "keyup", click);
+						else queueMicrotask(click);
+					}
+				} else if (isSpace) {
+					activeRef.current = true;
+					if (!nativeClick) {
+						event.preventDefault();
+						setActive(true);
+					}
+				}
+			}
+		});
+		const onKeyUpProp = props.onKeyUp;
+		const onKeyUp = useEvent$8((event) => {
+			onKeyUpProp?.(event);
+			if (isDuplicate) return;
+			const isSpace = clickOnSpace && event.key === " ";
+			if (!activeRef.current || !isSpace) return;
+			const nativeClick = isNativeClick(event);
+			activeRef.current = false;
+			if (!nativeClick) setActive(false);
+			if (event.defaultPrevented) return;
+			if (!isSelfTarget(event)) return;
+			if (disabled) return;
+			if (event.metaKey) return;
+			if (nativeClick) return;
+			event.preventDefault();
+			const element = event.currentTarget;
+			const { view, ...eventInit } = event;
+			queueMicrotask(() => fireClickEvent(element, eventInit));
+		});
+		const onBlurProp = props.onBlur;
+		const onBlur = useEvent$8((event) => {
+			onBlurProp?.(event);
+			if (!activeRef.current) return;
+			activeRef.current = false;
+			setActive(false);
+		});
+		props = {
+			"data-active": active || void 0,
+			type: isNativeButton ? "button" : void 0,
+			...metadataProps,
+			...props,
+			ref: useMergeRefs$26(ref, props.ref),
+			onKeyDown,
+			onKeyUp,
+			onBlur
+		};
+		props = useFocusable(props);
+		return props;
+	});
+	/**
+	* Renders a clickable element, which is a `button` by default, and inherits
+	* features from the [`Focusable`](https://ariakit.com/reference/focusable)
+	* component.
+	*
+	* If the base element isn't a native clickable one, this component will provide
+	* extra attributes and event handlers to ensure accessibility. It can be
+	* activated with the keyboard using the
+	* [`clickOnEnter`](https://ariakit.com/reference/command#clickonenter) and
+	* [`clickOnSpace`](https://ariakit.com/reference/command#clickonspace) props.
+	* Both are set to `true` by default.
+	* @see https://ariakit.com/components/command
+	* @example
+	* ```jsx
+	* <Command>Button</Command>
+	* ```
+	*/
+	const Command = forwardRef$96(function Command(props) {
+		const htmlProps = useCommand(withDefaultButtonType(props));
+		return createElement$5(TagName$53, htmlProps);
+	});
+
+// node_modules/.store/@ariakit/react-components@0.7.3-rH88o3nQZaWWSiySEeUWWA/node_modules/@ariakit/react-components/dist/composite/composite-context.js
+	const ctx$11 = createStoreContext([CollectionContextProvider], [CollectionScopedContextProvider]);
+	/**
+	* Returns the composite store from the nearest composite container.
+	* @example
+	* function CompositeItem() {
+	*   const store = useCompositeContext();
+	*
+	*   if (!store) {
+	*     throw new Error("CompositeItem must be wrapped in CompositeProvider");
+	*   }
+	*
+	*   // Use the store...
+	* }
+	*/
+	const useCompositeContext$1 = ctx$11.useContext;
+	const useCompositeScopedContext = ctx$11.useScopedContext;
+	const useCompositeProviderContext = ctx$11.useProviderContext;
+	const CompositeContextProvider = ctx$11.ContextProvider;
+	const CompositeScopedContextProvider = ctx$11.ScopedContextProvider;
+	const CompositeItemContext = (0, react$1.createContext)(void 0);
+	const CompositeRowContext = (0, react$1.createContext)(void 0);
+
 // node_modules/.store/@ariakit/components@0.1.16-zCuSt5Gi3ktUm1CY73HjCg/node_modules/@ariakit/components/dist/collection/collection-store.js
 	function getCommonParent(items) {
 		const firstItem = items.find((item) => !!item.element);
@@ -25336,7 +25562,23 @@ If there's a particular need for this, please submit a feature request at https:
 		};
 	}
 
-// node_modules/.store/@ariakit/react-components@0.7.2-VnozTUXqAW_lkge2E6xscw/node_modules/@ariakit/react-components/dist/composite/utils.js
+// node_modules/.store/@ariakit/react-components@0.7.3-rH88o3nQZaWWSiySEeUWWA/node_modules/@ariakit/react-components/dist/__chunks/BvT9iD-u.js
+	const listeners$1 = /* @__PURE__ */ new WeakMap();
+	/** Notifies every containing renderer before a composite presents an item. */
+	function prepareScrollIntoView(request) {
+		const cleanups = [];
+		let ancestor = request.element.parentElement;
+		while (ancestor) {
+			const cleanup = listeners$1.get(ancestor)?.(request);
+			if (cleanup) cleanups.push(cleanup);
+			ancestor = ancestor.parentElement;
+		}
+		return () => {
+			for (const cleanup of cleanups) cleanup();
+		};
+	}
+
+// node_modules/.store/@ariakit/react-components@0.7.3-rH88o3nQZaWWSiySEeUWWA/node_modules/@ariakit/react-components/dist/composite/utils.js
 	const flipItems = flipItems$1;
 	const findFirstEnabledItem = findFirstEnabledItem$1;
 	const groupItemsByRows = groupItemsByRows$1;
@@ -25630,184 +25872,8 @@ If there's a particular need for this, please submit a feature request at https:
 		return true;
 	}
 
-// node_modules/.store/@ariakit/react-store@0.1.14-zWumvQeLklV5IZpGeXO1ew/node_modules/@ariakit/react-store/dist/index.js
-	const noopSubscribe = () => () => {};
-	function isStoreKeyArray(value) {
-		return Array.isArray(value);
-	}
-	function isSameValue(value, other) {
-		return value === other || value !== value && other !== other;
-	}
-	function hasSameStoreKeys(keys, otherKeys) {
-		if (keys?.length !== otherKeys.length) return false;
-		for (let index = 0; index < keys.length; index += 1) {
-			if (isSameValue(keys[index], otherKeys[index])) continue;
-			return false;
-		}
-		return true;
-	}
-	function useStableStoreKeys(keys) {
-		const [stableKeys, setStableKeys] = react$1.useState(() => keys === null ? null : [...keys]);
-		if (keys === null) {
-			if (stableKeys !== null) setStableKeys(null);
-			return null;
-		}
-		if (hasSameStoreKeys(stableKeys, keys)) return stableKeys;
-		const nextKeys = [...keys];
-		setStableKeys(nextKeys);
-		return nextKeys;
-	}
-	function useStoreState(store, keyOrKeysOrSelector = identity$2, selector) {
-		const subscriptionKeys = useStableStoreKeys(isStoreKeyArray(keyOrKeysOrSelector) ? keyOrKeysOrSelector : typeof keyOrKeysOrSelector === "function" ? null : [keyOrKeysOrSelector]);
-		const storeSubscribe = react$1.useCallback((callback) => {
-			if (!store) return noopSubscribe();
-			if (subscriptionKeys?.length === 0) return noopSubscribe();
-			return subscribe(store, subscriptionKeys, callback);
-		}, [store, subscriptionKeys]);
-		const getSnapshot = () => {
-			const state = store?.getState();
-			if (isStoreKeyArray(keyOrKeysOrSelector)) return selector?.(state);
-			if (typeof keyOrKeysOrSelector === "function") return keyOrKeysOrSelector(state);
-			if (!state) return;
-			if (!hasOwnProperty(state, keyOrKeysOrSelector)) return;
-			return state[keyOrKeysOrSelector];
-		};
-		return (0, import_shim.useSyncExternalStore)(storeSubscribe, getSnapshot, getSnapshot);
-	}
-	function getStoreStateObjectKeys(object, selectorKeys) {
-		const keys = [];
-		let hasSelector = false;
-		for (const prop in object) {
-			const keyOrSelector = object[prop];
-			if (keyOrSelector === void 0) continue;
-			if (typeof keyOrSelector === "function") {
-				hasSelector = true;
-				continue;
-			}
-			if (keys.includes(keyOrSelector)) continue;
-			keys.push(keyOrSelector);
-		}
-		if (!hasSelector) return keys;
-		if (!selectorKeys) return null;
-		for (const key of selectorKeys) {
-			if (keys.includes(key)) continue;
-			keys.push(key);
-		}
-		return keys;
-	}
-	function getStoreStateObjectValue(state, keyOrSelector) {
-		if (typeof keyOrSelector === "function") return keyOrSelector(state);
-		if (!state) return;
-		if (!hasOwnProperty(state, keyOrSelector)) return;
-		return state[keyOrSelector];
-	}
-	function useStoreStateObject(store, objectOrKeys, object) {
-		const stateObject = isStoreKeyArray(objectOrKeys) ? object ?? {} : objectOrKeys;
-		const selectorKeys = isStoreKeyArray(objectOrKeys) ? objectOrKeys : void 0;
-		const objRef = react$1.useRef({});
-		const subscriptionKeys = useStableStoreKeys(getStoreStateObjectKeys(stateObject, selectorKeys));
-		const storeSubscribe = react$1.useCallback((callback) => {
-			if (!store) return noopSubscribe();
-			if (subscriptionKeys?.length === 0) return noopSubscribe();
-			return subscribe(store, subscriptionKeys, callback);
-		}, [store, subscriptionKeys]);
-		const getSnapshot = () => {
-			const state = store?.getState();
-			const previous = objRef.current;
-			let next = previous;
-			let selectedCount = 0;
-			const getWritableNext = () => {
-				if (next === previous) next = { ...previous };
-				return next;
-			};
-			for (const prop in stateObject) {
-				const keyOrSelector = stateObject[prop];
-				if (keyOrSelector === void 0) continue;
-				selectedCount += 1;
-				const value = getStoreStateObjectValue(state, keyOrSelector);
-				if (hasOwnProperty(next, prop) && Object.is(value, next[prop])) continue;
-				getWritableNext()[prop] = value;
-			}
-			if (Object.keys(next).length > selectedCount) {
-				const selectedProps = /* @__PURE__ */ new Set();
-				for (const prop in stateObject) {
-					if (stateObject[prop] === void 0) continue;
-					selectedProps.add(prop);
-				}
-				const writableNext = getWritableNext();
-				for (const prop of Object.keys(writableNext)) {
-					if (selectedProps.has(prop)) continue;
-					delete writableNext[prop];
-				}
-			}
-			objRef.current = next;
-			return next;
-		};
-		return (0, import_shim.useSyncExternalStore)(storeSubscribe, getSnapshot, getSnapshot);
-	}
-	/**
-	* Synchronizes the store with the props, including parent store props.
-	* @param store The store to synchronize.
-	* @param props The props to synchronize with.
-	* @param key The key of the value prop.
-	* @param setKey The key of the setValue prop.
-	*/
-	function useStoreProps(store, props, key, setKey) {
-		const value = hasOwnProperty(props, key) ? props[key] : void 0;
-		const setValue = setKey ? props[setKey] : void 0;
-		const hasSetValue = !!setValue;
-		const propsRef = useLiveRef({
-			value,
-			setValue
-		});
-		useSafeLayoutEffect(() => {
-			if (!hasSetValue) return;
-			return subscribe(store, [key], (state, prev) => {
-				const { value, setValue } = propsRef.current;
-				if (!setValue) return;
-				if (isSameValue(state[key], prev[key])) return;
-				if (isSameValue(state[key], value)) return;
-				setValue(state[key]);
-			});
-		}, [
-			store,
-			key,
-			hasSetValue,
-			propsRef
-		]);
-		useSafeLayoutEffect(() => {
-			if (value === void 0) return;
-			store.setState(key, value);
-			return batch(store, [key], () => {
-				if (value === void 0) return;
-				store.setState(key, value);
-			});
-		});
-	}
-	/**
-	* Creates a React store from a core store object and returns a tuple with the
-	* store and a function to update the store.
-	* @param createStore A function that receives the props and returns a core
-	*   store object.
-	* @param props The props to pass to the createStore function.
-	*/
-	function useStore(createStore, props) {
-		const [store, setStore] = react$1.useState(() => createStore(props));
-		useSafeLayoutEffect(() => init(store), [store]);
-		const useState = react$1.useCallback((keyOrSelector) => useStoreState(store, keyOrSelector), [store]);
-		return [react$1.useMemo(() => ({
-			...store,
-			useState
-		}), [store, useState]), useEvent$8(() => {
-			setStore((store) => createStore({
-				...props,
-				...store.getState()
-			}));
-		})];
-	}
-
-// node_modules/.store/@ariakit/react-components@0.7.2-VnozTUXqAW_lkge2E6xscw/node_modules/@ariakit/react-components/dist/composite/composite-item.js
-	const TagName$53 = "button";
+// node_modules/.store/@ariakit/react-components@0.7.3-rH88o3nQZaWWSiySEeUWWA/node_modules/@ariakit/react-components/dist/composite/composite-item.js
+	const TagName$52 = "button";
 	function isEditableElement(element) {
 		if (isTextbox(element)) return true;
 		return element.tagName === "INPUT" && !isButton(element);
@@ -26149,10 +26215,10 @@ If there's a particular need for this, please submit a feature request at https:
 	*/
 	const CompositeItem$2 = memo$4(forwardRef$96(function CompositeItem(props) {
 		const htmlProps = useCompositeItem(withDefaultButtonType(props));
-		return createElement$5(TagName$53, htmlProps);
+		return createElement$5(TagName$52, htmlProps);
 	}));
 
-// node_modules/.store/@ariakit/react-components@0.7.2-VnozTUXqAW_lkge2E6xscw/node_modules/@ariakit/react-components/dist/tab/tab-context.js
+// node_modules/.store/@ariakit/react-components@0.7.3-rH88o3nQZaWWSiySEeUWWA/node_modules/@ariakit/react-components/dist/tab/tab-context.js
 	const ctx$10 = createStoreContext([CompositeContextProvider], [CompositeScopedContextProvider]);
 	/**
 	* Returns the tab store from the nearest tab container.
@@ -26173,8 +26239,8 @@ If there's a particular need for this, please submit a feature request at https:
 	const TabContextProvider = ctx$10.ContextProvider;
 	const TabScopedContextProvider = ctx$10.ScopedContextProvider;
 
-// node_modules/.store/@ariakit/react-components@0.7.2-VnozTUXqAW_lkge2E6xscw/node_modules/@ariakit/react-components/dist/tab/tab.js
-	const TagName$52 = "button";
+// node_modules/.store/@ariakit/react-components@0.7.3-rH88o3nQZaWWSiySEeUWWA/node_modules/@ariakit/react-components/dist/tab/tab.js
+	const TagName$51 = "button";
 	/**
 	* Returns props to create a `Tab` component.
 	* @see https://ariakit.com/components/tab
@@ -26283,10 +26349,10 @@ If there's a particular need for this, please submit a feature request at https:
 	*/
 	const Tab$1 = memo$4(forwardRef$96(function Tab(props) {
 		const htmlProps = useTab(withDefaultButtonType(props));
-		return createElement$5(TagName$52, htmlProps);
+		return createElement$5(TagName$51, htmlProps);
 	}));
 
-// node_modules/.store/@ariakit/react-components@0.7.2-VnozTUXqAW_lkge2E6xscw/node_modules/@ariakit/react-components/dist/__chunks/iBcgpDqT.js
+// node_modules/.store/@ariakit/react-components@0.7.3-rH88o3nQZaWWSiySEeUWWA/node_modules/@ariakit/react-components/dist/__chunks/i7CR2yZT.js
 	const sourceEvents = /* @__PURE__ */ new WeakMap();
 	/**
 	* Dispatches a copy of a keyboard event on an element and records the event it
@@ -26307,7 +26373,7 @@ If there's a particular need for this, please submit a feature request at https:
 		return sourceEvents.get(event) ?? event;
 	}
 
-// node_modules/.store/@ariakit/react-components@0.7.2-VnozTUXqAW_lkge2E6xscw/node_modules/@ariakit/react-components/dist/__chunks/D-AamQTr.js
+// node_modules/.store/@ariakit/react-components@0.7.3-rH88o3nQZaWWSiySEeUWWA/node_modules/@ariakit/react-components/dist/__chunks/D_M-Zr9x.js
 	const cancelled = Symbol("cancelled");
 	/**
 	* Tracks the current move per store. This has to outlive the component: `moves`
@@ -26341,8 +26407,8 @@ If there's a particular need for this, please submit a feature request at https:
 		return request;
 	}
 
-// node_modules/.store/@ariakit/react-components@0.7.2-VnozTUXqAW_lkge2E6xscw/node_modules/@ariakit/react-components/dist/composite/composite.js
-	const TagName$51 = "div";
+// node_modules/.store/@ariakit/react-components@0.7.3-rH88o3nQZaWWSiySEeUWWA/node_modules/@ariakit/react-components/dist/composite/composite.js
+	const TagName$50 = "div";
 	function isGrid(items) {
 		return items.some((item) => !!item.rowId);
 	}
@@ -26719,11 +26785,11 @@ If there's a particular need for this, please submit a feature request at https:
 	*/
 	const Composite$1 = forwardRef$96(function Composite(props) {
 		const htmlProps = useComposite(props);
-		return createElement$5(TagName$51, htmlProps);
+		return createElement$5(TagName$50, htmlProps);
 	});
 
-// node_modules/.store/@ariakit/react-components@0.7.2-VnozTUXqAW_lkge2E6xscw/node_modules/@ariakit/react-components/dist/tab/tab-list.js
-	const TagName$50 = "div";
+// node_modules/.store/@ariakit/react-components@0.7.3-rH88o3nQZaWWSiySEeUWWA/node_modules/@ariakit/react-components/dist/tab/tab-list.js
+	const TagName$49 = "div";
 	/**
 	* Returns props to create a `TabList` component.
 	* @see https://ariakit.com/components/tab
@@ -26781,10 +26847,10 @@ If there's a particular need for this, please submit a feature request at https:
 	*/
 	const TabList$1 = forwardRef$96(function TabList(props) {
 		const htmlProps = useTabList(props);
-		return createElement$5(TagName$50, htmlProps);
+		return createElement$5(TagName$49, htmlProps);
 	});
 
-// node_modules/.store/@ariakit/react-components@0.7.2-VnozTUXqAW_lkge2E6xscw/node_modules/@ariakit/react-components/dist/disclosure/disclosure-context.js
+// node_modules/.store/@ariakit/react-components@0.7.3-rH88o3nQZaWWSiySEeUWWA/node_modules/@ariakit/react-components/dist/disclosure/disclosure-context.js
 	const ctx$9 = createStoreContext();
 	/**
 	* Returns the disclosure store from the nearest disclosure container.
@@ -26805,7 +26871,7 @@ If there's a particular need for this, please submit a feature request at https:
 	const DisclosureContextProvider = ctx$9.ContextProvider;
 	const DisclosureScopedContextProvider = ctx$9.ScopedContextProvider;
 
-// node_modules/.store/@ariakit/react-components@0.7.2-VnozTUXqAW_lkge2E6xscw/node_modules/@ariakit/react-components/dist/dialog/dialog-context.js
+// node_modules/.store/@ariakit/react-components@0.7.3-rH88o3nQZaWWSiySEeUWWA/node_modules/@ariakit/react-components/dist/dialog/dialog-context.js
 	const ctx$8 = createStoreContext([DisclosureContextProvider], [DisclosureScopedContextProvider]);
 	/**
 	* Returns the dialog store from the nearest dialog container.
@@ -26828,8 +26894,8 @@ If there's a particular need for this, please submit a feature request at https:
 	const DialogHeadingContext = (0, react$1.createContext)(void 0);
 	const DialogDescriptionContext = (0, react$1.createContext)(void 0);
 
-// node_modules/.store/@ariakit/react-components@0.7.2-VnozTUXqAW_lkge2E6xscw/node_modules/@ariakit/react-components/dist/disclosure/disclosure-content.js
-	const TagName$49 = "div";
+// node_modules/.store/@ariakit/react-components@0.7.3-rH88o3nQZaWWSiySEeUWWA/node_modules/@ariakit/react-components/dist/disclosure/disclosure-content.js
+	const TagName$48 = "div";
 	function afterTimeout(timeoutMs, cb) {
 		const timeoutId = setTimeout(cb, timeoutMs);
 		return () => clearTimeout(timeoutId);
@@ -26982,7 +27048,7 @@ If there's a particular need for this, please submit a feature request at https:
 	});
 	const DisclosureContentImpl = forwardRef$96(function DisclosureContentImpl(props) {
 		const htmlProps = useDisclosureContent(props);
-		return createElement$5(TagName$49, htmlProps);
+		return createElement$5(TagName$48, htmlProps);
 	});
 	/**
 	* Renders an element that can be shown or hidden by a
@@ -27098,7 +27164,7 @@ If there's a particular need for this, please submit a feature request at https:
 		};
 	}
 
-// node_modules/.store/@ariakit/react-components@0.7.2-VnozTUXqAW_lkge2E6xscw/node_modules/@ariakit/react-components/dist/disclosure/disclosure-store.js
+// node_modules/.store/@ariakit/react-components@0.7.3-rH88o3nQZaWWSiySEeUWWA/node_modules/@ariakit/react-components/dist/disclosure/disclosure-store.js
 	function useDisclosureStoreProps(store, update, props) {
 		useUpdateEffect$1(update, [
 			props.store,
@@ -27127,8 +27193,8 @@ If there's a particular need for this, please submit a feature request at https:
 		return useDisclosureStoreProps(store, update, props);
 	}
 
-// node_modules/.store/@ariakit/react-components@0.7.2-VnozTUXqAW_lkge2E6xscw/node_modules/@ariakit/react-components/dist/tab/tab-panel.js
-	const TagName$48 = "div";
+// node_modules/.store/@ariakit/react-components@0.7.3-rH88o3nQZaWWSiySEeUWWA/node_modules/@ariakit/react-components/dist/tab/tab-panel.js
+	const TagName$47 = "div";
 	/**
 	* Returns props to create a `TabPanel` component.
 	* @see https://ariakit.com/components/tab
@@ -27285,131 +27351,8 @@ If there's a particular need for this, please submit a feature request at https:
 	*/
 	const TabPanel$1 = forwardRef$96(function TabPanel(props) {
 		const htmlProps = useTabPanel(props);
-		return createElement$5(TagName$48, htmlProps);
+		return createElement$5(TagName$47, htmlProps);
 	});
-
-// node_modules/.store/@ariakit/react-components@0.7.2-VnozTUXqAW_lkge2E6xscw/node_modules/@ariakit/react-components/dist/popover/popover-context.js
-	const ctx$7 = createStoreContext([DialogContextProvider], [DialogScopedContextProvider]);
-	/**
-	* Returns the popover store from the nearest popover container.
-	* @example
-	* function Popover() {
-	*   const store = usePopoverContext();
-	*
-	*   if (!store) {
-	*     throw new Error("Popover must be wrapped in PopoverProvider");
-	*   }
-	*
-	*   // Use the store...
-	* }
-	*/
-	const usePopoverContext = ctx$7.useContext;
-	const usePopoverScopedContext = ctx$7.useScopedContext;
-	const usePopoverProviderContext = ctx$7.useProviderContext;
-	const PopoverContextProvider = ctx$7.ContextProvider;
-	const PopoverScopedContextProvider = ctx$7.ScopedContextProvider;
-
-// node_modules/.store/@ariakit/react-components@0.7.2-VnozTUXqAW_lkge2E6xscw/node_modules/@ariakit/react-components/dist/combobox/combobox-context.js
-	const ComboboxListRoleContext = (0, react$1.createContext)(null);
-	const ctx$6 = createStoreContext([PopoverContextProvider, CompositeContextProvider], [PopoverScopedContextProvider, CompositeScopedContextProvider]);
-	/**
-	* Returns the combobox store from the nearest combobox container.
-	* @example
-	* function Combobox() {
-	*   const store = useComboboxContext();
-	*
-	*   if (!store) {
-	*     throw new Error("Combobox must be wrapped in ComboboxProvider");
-	*   }
-	*
-	*   // Use the store...
-	* }
-	*/
-	const useComboboxContext = ctx$6.useContext;
-	const useComboboxScopedContext = ctx$6.useScopedContext;
-	const useComboboxProviderContext = ctx$6.useProviderContext;
-	const ComboboxContextProvider = ctx$6.ContextProvider;
-	const ComboboxScopedContextProvider = ctx$6.ScopedContextProvider;
-	const ComboboxItemValueContext = (0, react$1.createContext)(void 0);
-	const ComboboxItemCheckedContext = (0, react$1.createContext)(false);
-	const ComboboxHeadingContext = (0, react$1.createContext)(null);
-
-// node_modules/.store/@ariakit/react-components@0.7.2-VnozTUXqAW_lkge2E6xscw/node_modules/@ariakit/react-components/dist/collection/collection-store.js
-	function useCollectionStoreProps(store, update, props) {
-		useUpdateEffect$1(update, [props.store, update]);
-		useStoreProps(store, props, "items", "setItems");
-		return store;
-	}
-
-// node_modules/.store/@ariakit/react-components@0.7.2-VnozTUXqAW_lkge2E6xscw/node_modules/@ariakit/react-components/dist/composite/composite-store.js
-/**
-	* Supplies a React-generated store ID when neither the props nor the stores
-	* that the core store synchronizes with provide one. Otherwise, the core store
-	* falls back to a random ID during render, which breaks prerendering and
-	* hydration.
-	* @param syncStores The stores, besides `props.store`, whose state the core
-	*   store merges.
-	*/
-	function useCompositeStoreOptions(props, ...syncStores) {
-		const id = useId$4();
-		if (props.id !== void 0) return props;
-		if ([props.store, ...syncStores].some((store) => store?.getState().id != null)) return props;
-		return {
-			...props,
-			id
-		};
-	}
-	function useCompositeStoreProps(store, update, props) {
-		store = useCollectionStoreProps(store, update, props);
-		getMoveRequest(store, props.store);
-		useStoreProps(store, props, "activeId", "setActiveId");
-		const focusOrderProps = { compositeElementInFocusOrder: props.compositeElementInFocusOrder ?? props.includesBaseElement };
-		useStoreProps(store, focusOrderProps, "compositeElementInFocusOrder");
-		useStoreProps(store, props, "virtualFocus");
-		useStoreProps(store, props, "orientation");
-		useStoreProps(store, props, "rtl");
-		useStoreProps(store, props, "focusLoop");
-		useStoreProps(store, props, "focusWrap");
-		useStoreProps(store, props, "focusShift");
-		return store;
-	}
-	function useCompositeStore(props = {}) {
-		props = useCompositeStoreOptions(props);
-		const [store, update] = useStore(createCompositeStore, props);
-		return useCompositeStoreProps(store, update, props);
-	}
-
-// node_modules/.store/@ariakit/react-components@0.7.2-VnozTUXqAW_lkge2E6xscw/node_modules/@ariakit/react-components/dist/select/select-context.js
-	const ctx$5 = createStoreContext([PopoverContextProvider, CompositeContextProvider], [PopoverScopedContextProvider, CompositeScopedContextProvider]);
-	/**
-	* Returns the select store from the nearest select container.
-	* @deprecated Use
-	*   [`useComboboxContext`](https://ariakit.com/reference/use-combobox-context)
-	*   instead.
-	* @example
-	* function Select() {
-	*   const store = useSelectContext();
-	*
-	*   if (!store) {
-	*     throw new Error("Select must be wrapped in SelectProvider");
-	*   }
-	*
-	*   // Use the store...
-	* }
-	*/
-	const useSelectContext = ctx$5.useContext;
-	/** @deprecated Use `useComboboxScopedContext` instead. */
-	const useSelectScopedContext = ctx$5.useScopedContext;
-	/** @deprecated Use `useComboboxProviderContext` instead. */
-	const useSelectProviderContext = ctx$5.useProviderContext;
-	/** @deprecated Use `ComboboxContextProvider` instead. */
-	const SelectContextProvider = ctx$5.ContextProvider;
-	/** @deprecated Use `ComboboxScopedContextProvider` instead. */
-	const SelectScopedContextProvider = ctx$5.ScopedContextProvider;
-	/** @deprecated Use `ComboboxItemCheckedContext` instead. */
-	const SelectItemCheckedContext = (0, react$1.createContext)(false);
-	/** @deprecated Use `ComboboxHeadingContext` instead. */
-	const SelectHeadingContext = (0, react$1.createContext)(null);
 
 // node_modules/.store/@ariakit/components@0.1.16-zCuSt5Gi3ktUm1CY73HjCg/node_modules/@ariakit/components/dist/tab/tab-store.js
 	function getFocusedTab(items) {
@@ -27568,7 +27511,130 @@ If there's a particular need for this, please submit a feature request at https:
 		};
 	}
 
-// node_modules/.store/@ariakit/react-components@0.7.2-VnozTUXqAW_lkge2E6xscw/node_modules/@ariakit/react-components/dist/tab/tab-store.js
+// node_modules/.store/@ariakit/react-components@0.7.3-rH88o3nQZaWWSiySEeUWWA/node_modules/@ariakit/react-components/dist/popover/popover-context.js
+	const ctx$7 = createStoreContext([DialogContextProvider], [DialogScopedContextProvider]);
+	/**
+	* Returns the popover store from the nearest popover container.
+	* @example
+	* function Popover() {
+	*   const store = usePopoverContext();
+	*
+	*   if (!store) {
+	*     throw new Error("Popover must be wrapped in PopoverProvider");
+	*   }
+	*
+	*   // Use the store...
+	* }
+	*/
+	const usePopoverContext = ctx$7.useContext;
+	const usePopoverScopedContext = ctx$7.useScopedContext;
+	const usePopoverProviderContext = ctx$7.useProviderContext;
+	const PopoverContextProvider = ctx$7.ContextProvider;
+	const PopoverScopedContextProvider = ctx$7.ScopedContextProvider;
+
+// node_modules/.store/@ariakit/react-components@0.7.3-rH88o3nQZaWWSiySEeUWWA/node_modules/@ariakit/react-components/dist/combobox/combobox-context.js
+	const ComboboxListRoleContext = (0, react$1.createContext)(null);
+	const ctx$6 = createStoreContext([PopoverContextProvider, CompositeContextProvider], [PopoverScopedContextProvider, CompositeScopedContextProvider]);
+	/**
+	* Returns the combobox store from the nearest combobox container.
+	* @example
+	* function Combobox() {
+	*   const store = useComboboxContext();
+	*
+	*   if (!store) {
+	*     throw new Error("Combobox must be wrapped in ComboboxProvider");
+	*   }
+	*
+	*   // Use the store...
+	* }
+	*/
+	const useComboboxContext = ctx$6.useContext;
+	const useComboboxScopedContext = ctx$6.useScopedContext;
+	const useComboboxProviderContext = ctx$6.useProviderContext;
+	const ComboboxContextProvider = ctx$6.ContextProvider;
+	const ComboboxScopedContextProvider = ctx$6.ScopedContextProvider;
+	const ComboboxItemValueContext = (0, react$1.createContext)(void 0);
+	const ComboboxItemCheckedContext = (0, react$1.createContext)(false);
+	const ComboboxHeadingContext = (0, react$1.createContext)(null);
+
+// node_modules/.store/@ariakit/react-components@0.7.3-rH88o3nQZaWWSiySEeUWWA/node_modules/@ariakit/react-components/dist/collection/collection-store.js
+	function useCollectionStoreProps(store, update, props) {
+		useUpdateEffect$1(update, [props.store, update]);
+		useStoreProps(store, props, "items", "setItems");
+		return store;
+	}
+
+// node_modules/.store/@ariakit/react-components@0.7.3-rH88o3nQZaWWSiySEeUWWA/node_modules/@ariakit/react-components/dist/composite/composite-store.js
+/**
+	* Supplies a React-generated store ID when neither the props nor the stores
+	* that the core store synchronizes with provide one. Otherwise, the core store
+	* falls back to a random ID during render, which breaks prerendering and
+	* hydration.
+	* @param syncStores The stores, besides `props.store`, whose state the core
+	*   store merges.
+	*/
+	function useCompositeStoreOptions(props, ...syncStores) {
+		const id = useId$4();
+		if (props.id !== void 0) return props;
+		if ([props.store, ...syncStores].some((store) => store?.getState().id != null)) return props;
+		return {
+			...props,
+			id
+		};
+	}
+	function useCompositeStoreProps(store, update, props) {
+		store = useCollectionStoreProps(store, update, props);
+		getMoveRequest(store, props.store);
+		useStoreProps(store, props, "activeId", "setActiveId");
+		const focusOrderProps = { compositeElementInFocusOrder: props.compositeElementInFocusOrder ?? props.includesBaseElement };
+		useStoreProps(store, focusOrderProps, "compositeElementInFocusOrder");
+		useStoreProps(store, props, "virtualFocus");
+		useStoreProps(store, props, "orientation");
+		useStoreProps(store, props, "rtl");
+		useStoreProps(store, props, "focusLoop");
+		useStoreProps(store, props, "focusWrap");
+		useStoreProps(store, props, "focusShift");
+		return store;
+	}
+	function useCompositeStore(props = {}) {
+		props = useCompositeStoreOptions(props);
+		const [store, update] = useStore(createCompositeStore, props);
+		return useCompositeStoreProps(store, update, props);
+	}
+
+// node_modules/.store/@ariakit/react-components@0.7.3-rH88o3nQZaWWSiySEeUWWA/node_modules/@ariakit/react-components/dist/select/select-context.js
+	const ctx$5 = createStoreContext([PopoverContextProvider, CompositeContextProvider], [PopoverScopedContextProvider, CompositeScopedContextProvider]);
+	/**
+	* Returns the select store from the nearest select container.
+	* @deprecated Use
+	*   [`useComboboxContext`](https://ariakit.com/reference/use-combobox-context)
+	*   instead.
+	* @example
+	* function Select() {
+	*   const store = useSelectContext();
+	*
+	*   if (!store) {
+	*     throw new Error("Select must be wrapped in SelectProvider");
+	*   }
+	*
+	*   // Use the store...
+	* }
+	*/
+	const useSelectContext = ctx$5.useContext;
+	/** @deprecated Use `useComboboxScopedContext` instead. */
+	const useSelectScopedContext = ctx$5.useScopedContext;
+	/** @deprecated Use `useComboboxProviderContext` instead. */
+	const useSelectProviderContext = ctx$5.useProviderContext;
+	/** @deprecated Use `ComboboxContextProvider` instead. */
+	const SelectContextProvider = ctx$5.ContextProvider;
+	/** @deprecated Use `ComboboxScopedContextProvider` instead. */
+	const SelectScopedContextProvider = ctx$5.ScopedContextProvider;
+	/** @deprecated Use `ComboboxItemCheckedContext` instead. */
+	const SelectItemCheckedContext = (0, react$1.createContext)(false);
+	/** @deprecated Use `ComboboxHeadingContext` instead. */
+	const SelectHeadingContext = (0, react$1.createContext)(null);
+
+// node_modules/.store/@ariakit/react-components@0.7.3-rH88o3nQZaWWSiySEeUWWA/node_modules/@ariakit/react-components/dist/tab/tab-store.js
 	function useTabStoreProps(store, update, props) {
 		useUpdateEffect$1(update, [
 			props.composite,
@@ -27618,7 +27684,7 @@ If there's a particular need for this, please submit a feature request at https:
 		return useTabStoreProps(store, update, storeProps);
 	}
 
-// node_modules/.store/@ariakit/react-components@0.7.2-VnozTUXqAW_lkge2E6xscw/node_modules/@ariakit/react-components/dist/toolbar/toolbar-context.js
+// node_modules/.store/@ariakit/react-components@0.7.3-rH88o3nQZaWWSiySEeUWWA/node_modules/@ariakit/react-components/dist/toolbar/toolbar-context.js
 	const ctx$4 = createStoreContext([CompositeContextProvider], [CompositeScopedContextProvider]);
 	/**
 	* Returns the toolbar store from the nearest toolbar container.
@@ -27652,7 +27718,7 @@ If there's a particular need for this, please submit a feature request at https:
 		});
 	}
 
-// node_modules/.store/@ariakit/react-components@0.7.2-VnozTUXqAW_lkge2E6xscw/node_modules/@ariakit/react-components/dist/toolbar/toolbar-store.js
+// node_modules/.store/@ariakit/react-components@0.7.3-rH88o3nQZaWWSiySEeUWWA/node_modules/@ariakit/react-components/dist/toolbar/toolbar-store.js
 	function useToolbarStoreProps(store, update, props) {
 		return useCompositeStoreProps(store, update, props);
 	}
@@ -27677,8 +27743,8 @@ If there's a particular need for this, please submit a feature request at https:
 		return useToolbarStoreProps(store, update, props);
 	}
 
-// node_modules/.store/@ariakit/react-components@0.7.2-VnozTUXqAW_lkge2E6xscw/node_modules/@ariakit/react-components/dist/toolbar/toolbar.js
-	const TagName$47 = "div";
+// node_modules/.store/@ariakit/react-components@0.7.3-rH88o3nQZaWWSiySEeUWWA/node_modules/@ariakit/react-components/dist/toolbar/toolbar.js
+	const TagName$46 = "div";
 	/**
 	* Returns props to create a `Toolbar` component.
 	* @see https://ariakit.com/components/toolbar
@@ -27731,11 +27797,11 @@ If there's a particular need for this, please submit a feature request at https:
 	*/
 	const Toolbar$1 = forwardRef$96(function Toolbar(props) {
 		const htmlProps = useToolbar(props);
-		return createElement$5(TagName$47, htmlProps);
+		return createElement$5(TagName$46, htmlProps);
 	});
 
-// node_modules/.store/@ariakit/react-components@0.7.2-VnozTUXqAW_lkge2E6xscw/node_modules/@ariakit/react-components/dist/toolbar/toolbar-item.js
-	const TagName$46 = "button";
+// node_modules/.store/@ariakit/react-components@0.7.3-rH88o3nQZaWWSiySEeUWWA/node_modules/@ariakit/react-components/dist/toolbar/toolbar-item.js
+	const TagName$45 = "button";
 	/**
 	* Returns props to create a `ToolbarItem` component.
 	* @see https://ariakit.com/components/toolbar
@@ -27770,11 +27836,11 @@ If there's a particular need for this, please submit a feature request at https:
 	*/
 	const ToolbarItem$1 = memo$4(forwardRef$96(function ToolbarItem(props) {
 		const htmlProps = useToolbarItem(withDefaultButtonType(props));
-		return createElement$5(TagName$46, htmlProps);
+		return createElement$5(TagName$45, htmlProps);
 	}));
 
-// node_modules/.store/@ariakit/react-components@0.7.2-VnozTUXqAW_lkge2E6xscw/node_modules/@ariakit/react-components/dist/separator/separator.js
-	const TagName$45 = "hr";
+// node_modules/.store/@ariakit/react-components@0.7.3-rH88o3nQZaWWSiySEeUWWA/node_modules/@ariakit/react-components/dist/separator/separator.js
+	const TagName$44 = "hr";
 	/**
 	* Returns props to create a `Separator` component.
 	* @see https://ariakit.com/components/separator
@@ -27802,11 +27868,11 @@ If there's a particular need for this, please submit a feature request at https:
 	*/
 	const Separator$1 = forwardRef$96(function Separator(props) {
 		const htmlProps = useSeparator(props);
-		return createElement$5(TagName$45, htmlProps);
+		return createElement$5(TagName$44, htmlProps);
 	});
 
-// node_modules/.store/@ariakit/react-components@0.7.2-VnozTUXqAW_lkge2E6xscw/node_modules/@ariakit/react-components/dist/composite/composite-separator.js
-	const TagName$44 = "hr";
+// node_modules/.store/@ariakit/react-components@0.7.3-rH88o3nQZaWWSiySEeUWWA/node_modules/@ariakit/react-components/dist/composite/composite-separator.js
+	const TagName$43 = "hr";
 	/**
 	* Returns props to create a `CompositeSeparator` component.
 	* @see https://ariakit.com/components/composite
@@ -27849,11 +27915,11 @@ If there's a particular need for this, please submit a feature request at https:
 	*/
 	const CompositeSeparator = forwardRef$96(function CompositeSeparator(props) {
 		const htmlProps = useCompositeSeparator(props);
-		return createElement$5(TagName$44, htmlProps);
+		return createElement$5(TagName$43, htmlProps);
 	});
 
-// node_modules/.store/@ariakit/react-components@0.7.2-VnozTUXqAW_lkge2E6xscw/node_modules/@ariakit/react-components/dist/focusable/focusable-container.js
-	const TagName$43 = "div";
+// node_modules/.store/@ariakit/react-components@0.7.3-rH88o3nQZaWWSiySEeUWWA/node_modules/@ariakit/react-components/dist/focusable/focusable-container.js
+	const TagName$42 = "div";
 	/**
 	* Returns props to create a `FocusableContainer` component.
 	* @see https://ariakit.com/components/focusable
@@ -27884,13 +27950,13 @@ If there's a particular need for this, please submit a feature request at https:
 	*/
 	const FocusableContainer = forwardRef$96(function FocusableContainer(props) {
 		const htmlProps = useFocusableContainer(props);
-		return createElement$5(TagName$43, htmlProps);
+		return createElement$5(TagName$42, htmlProps);
 	});
 
-// node_modules/.store/@ariakit/react-components@0.7.2-VnozTUXqAW_lkge2E6xscw/node_modules/@ariakit/react-components/dist/heading/heading-context.js
+// node_modules/.store/@ariakit/react-components@0.7.3-rH88o3nQZaWWSiySEeUWWA/node_modules/@ariakit/react-components/dist/heading/heading-context.js
 	const HeadingContext = (0, react$1.createContext)(0);
 
-// node_modules/.store/@ariakit/react-components@0.7.2-VnozTUXqAW_lkge2E6xscw/node_modules/@ariakit/react-components/dist/heading/heading-level.js
+// node_modules/.store/@ariakit/react-components@0.7.3-rH88o3nQZaWWSiySEeUWWA/node_modules/@ariakit/react-components/dist/heading/heading-level.js
 /**
 	* A component that sets the heading level for its children. It doesn't render
 	* any HTML element, just sets the
@@ -27916,8 +27982,8 @@ If there's a particular need for this, please submit a feature request at https:
 		});
 	}
 
-// node_modules/.store/@ariakit/react-components@0.7.2-VnozTUXqAW_lkge2E6xscw/node_modules/@ariakit/react-components/dist/visually-hidden/visually-hidden.js
-	const TagName$42 = "span";
+// node_modules/.store/@ariakit/react-components@0.7.3-rH88o3nQZaWWSiySEeUWWA/node_modules/@ariakit/react-components/dist/visually-hidden/visually-hidden.js
+	const TagName$41 = "span";
 	/**
 	* Returns styles to visually hide an element while keeping it accessible to
 	* screen readers.
@@ -27969,11 +28035,11 @@ If there's a particular need for this, please submit a feature request at https:
 	*/
 	const VisuallyHidden$1 = forwardRef$96(function VisuallyHidden(props) {
 		const htmlProps = useVisuallyHidden(props);
-		return createElement$5(TagName$42, htmlProps);
+		return createElement$5(TagName$41, htmlProps);
 	});
 
-// node_modules/.store/@ariakit/react-components@0.7.2-VnozTUXqAW_lkge2E6xscw/node_modules/@ariakit/react-components/dist/focus-trap/focus-trap.js
-	const TagName$41 = "span";
+// node_modules/.store/@ariakit/react-components@0.7.3-rH88o3nQZaWWSiySEeUWWA/node_modules/@ariakit/react-components/dist/focus-trap/focus-trap.js
+	const TagName$40 = "span";
 	/**
 	* Returns props to create a `FocusTrap` component.
 	* @see https://ariakit.com/components/focus-trap
@@ -28009,10 +28075,10 @@ If there's a particular need for this, please submit a feature request at https:
 	*/
 	const FocusTrap = forwardRef$96(function FocusTrap(props) {
 		const htmlProps = useFocusTrap(props);
-		return createElement$5(TagName$41, htmlProps);
+		return createElement$5(TagName$40, htmlProps);
 	});
 
-// node_modules/.store/@ariakit/react-components@0.7.2-VnozTUXqAW_lkge2E6xscw/node_modules/@ariakit/react-components/dist/portal/portal-context.js
+// node_modules/.store/@ariakit/react-components@0.7.3-rH88o3nQZaWWSiySEeUWWA/node_modules/@ariakit/react-components/dist/portal/portal-context.js
 /**
 	* Stores the element that will contain the portal. By default, it will be the
 	* body of the document.
@@ -28031,8 +28097,8 @@ If there's a particular need for this, please submit a feature request at https:
 	*/
 	const PortalContext = (0, react$1.createContext)(null);
 
-// node_modules/.store/@ariakit/react-components@0.7.2-VnozTUXqAW_lkge2E6xscw/node_modules/@ariakit/react-components/dist/portal/portal.js
-	const TagName$40 = "div";
+// node_modules/.store/@ariakit/react-components@0.7.3-rH88o3nQZaWWSiySEeUWWA/node_modules/@ariakit/react-components/dist/portal/portal.js
+	const TagName$39 = "div";
 	function getRootElement(element, parentPortalNode) {
 		const doc = getDocument(element);
 		const rootElement = parentPortalNode || doc.body;
@@ -28321,7 +28387,7 @@ If there's a particular need for this, please submit a feature request at https:
 	*/
 	const Portal = forwardRef$96(function Portal(props) {
 		const htmlProps = usePortal(props);
-		return createElement$5(TagName$40, htmlProps);
+		return createElement$5(TagName$39, htmlProps);
 	});
 
 // node_modules/.store/@ariakit/components@0.1.16-zCuSt5Gi3ktUm1CY73HjCg/node_modules/@ariakit/components/dist/role/role.js
@@ -28444,8 +28510,8 @@ If there's a particular need for this, please submit a feature request at https:
 		"svg"
 	];
 
-// node_modules/.store/@ariakit/react-components@0.7.2-VnozTUXqAW_lkge2E6xscw/node_modules/@ariakit/react-components/dist/role/role.js
-	const TagName$39 = "div";
+// node_modules/.store/@ariakit/react-components@0.7.3-rH88o3nQZaWWSiySEeUWWA/node_modules/@ariakit/react-components/dist/role/role.js
+	const TagName$38 = "div";
 	/**
 	* Returns props to create a `Role` component.
 	* @see https://ariakit.com/components/role
@@ -28469,7 +28535,7 @@ If there's a particular need for this, please submit a feature request at https:
 	* ```
 	*/
 	const Role = forwardRef$96(function Role(props) {
-		return createElement$5(TagName$39, props);
+		return createElement$5(TagName$38, props);
 	});
 	Object.assign(Role, elements.reduce((acc, element) => {
 		acc[element] = forwardRef$96(function Role(props) {
@@ -28478,7 +28544,7 @@ If there's a particular need for this, please submit a feature request at https:
 		return acc;
 	}, {}));
 
-// node_modules/.store/@ariakit/react-components@0.7.2-VnozTUXqAW_lkge2E6xscw/node_modules/@ariakit/react-components/dist/dialog/utils/is-backdrop.js
+// node_modules/.store/@ariakit/react-components@0.7.3-rH88o3nQZaWWSiySEeUWWA/node_modules/@ariakit/react-components/dist/dialog/utils/is-backdrop.js
 	function isBackdrop(element, ...ids) {
 		if (!element) return false;
 		const backdrop = element.getAttribute("data-backdrop");
@@ -28489,7 +28555,7 @@ If there's a particular need for this, please submit a feature request at https:
 		return ids.some((id) => backdrop === id);
 	}
 
-// node_modules/.store/@ariakit/react-components@0.7.2-VnozTUXqAW_lkge2E6xscw/node_modules/@ariakit/react-components/dist/dialog/utils/orchestrate.js
+// node_modules/.store/@ariakit/react-components@0.7.3-rH88o3nQZaWWSiySEeUWWA/node_modules/@ariakit/react-components/dist/dialog/utils/orchestrate.js
 	const cleanups = /* @__PURE__ */ new WeakMap();
 	function flushCleanupStack(elementCleanups, key, stack) {
 		while (stack.length) {
@@ -28571,7 +28637,7 @@ If there's a particular need for this, please submit a feature request at https:
 		return orchestrate(element, property, setup);
 	}
 
-// node_modules/.store/@ariakit/react-components@0.7.2-VnozTUXqAW_lkge2E6xscw/node_modules/@ariakit/react-components/dist/dialog/utils/tree-cleanup.js
+// node_modules/.store/@ariakit/react-components@0.7.3-rH88o3nQZaWWSiySEeUWWA/node_modules/@ariakit/react-components/dist/dialog/utils/tree-cleanup.js
 /**
 	* Finds marks in the owning dialog's current walk. IDs cannot identify their
 	* owner because dialogs in different roots can share an ID.
@@ -28681,7 +28747,7 @@ If there's a particular need for this, please submit a feature request at https:
 		cleanups.clear();
 	}
 
-// node_modules/.store/@ariakit/react-components@0.7.2-VnozTUXqAW_lkge2E6xscw/node_modules/@ariakit/react-components/dist/dialog/dialog-backdrop.js
+// node_modules/.store/@ariakit/react-components@0.7.3-rH88o3nQZaWWSiySEeUWWA/node_modules/@ariakit/react-components/dist/dialog/dialog-backdrop.js
 	function DialogBackdrop({ store, backdrop, backdropRef, onElementChange, alwaysVisible, hidden }) {
 		const [backdropElement, setBackdropElement] = (0, react$1.useState)(null);
 		const disclosure = useDisclosureStore({ disclosure: store });
@@ -28738,7 +28804,7 @@ If there's a particular need for this, please submit a feature request at https:
 		return createDisclosureStore(props);
 	}
 
-// node_modules/.store/@ariakit/react-components@0.7.2-VnozTUXqAW_lkge2E6xscw/node_modules/@ariakit/react-components/dist/dialog/dialog-store.js
+// node_modules/.store/@ariakit/react-components@0.7.3-rH88o3nQZaWWSiySEeUWWA/node_modules/@ariakit/react-components/dist/dialog/dialog-store.js
 	function useDialogStoreProps(store, update, props) {
 		return useDisclosureStoreProps(store, update, props);
 	}
@@ -28759,7 +28825,15 @@ If there's a particular need for this, please submit a feature request at https:
 		return useDialogStoreProps(store, update, props);
 	}
 
-// node_modules/.store/@ariakit/react-components@0.7.2-VnozTUXqAW_lkge2E6xscw/node_modules/@ariakit/react-components/dist/__chunks/CqjMKeIW.js
+// node_modules/.store/@ariakit/react-components@0.7.3-rH88o3nQZaWWSiySEeUWWA/node_modules/@ariakit/react-components/dist/__chunks/BWHtNZ6F.js
+/**
+	* Matches the elements that a dialog focuses when it opens without an
+	* `initialFocus` element. Ariakit components that consume the `autoFocus` prop
+	* render the `data-autofocus` attribute instead of the native one.
+	*/
+	const autoFocusSelector = "[data-autofocus=true],[autofocus]";
+
+// node_modules/.store/@ariakit/react-components@0.7.3-rH88o3nQZaWWSiySEeUWWA/node_modules/@ariakit/react-components/dist/__chunks/HFnz2VtV.js
 	function isHiddenDismiss(element, ...ids) {
 		if (!element) return false;
 		const dismiss = element.getAttribute("data-dialog-hidden-dismiss");
@@ -28769,7 +28843,7 @@ If there's a particular need for this, please submit a feature request at https:
 		return ids.some((id) => dismiss === id);
 	}
 
-// node_modules/.store/@ariakit/react-components@0.7.2-VnozTUXqAW_lkge2E6xscw/node_modules/@ariakit/react-components/dist/__chunks/DG2x0p-x.js
+// node_modules/.store/@ariakit/react-components@0.7.3-rH88o3nQZaWWSiySEeUWWA/node_modules/@ariakit/react-components/dist/__chunks/C7Hf3k7q.js
 	function getSnapshotPropertyName(id) {
 		return `__ariakit-dialog-snapshot-${id}`;
 	}
@@ -28864,12 +28938,12 @@ If there's a particular need for this, please submit a feature request at https:
 		return chain$1(setProperty(body, getSnapshotPropertyName(id), true), addToWalkTreeSnapshot(id, snapshotElements), addAncestorsToWalkTreeSnapshot(id, ancestors));
 	}
 
-// node_modules/.store/@ariakit/react-components@0.7.2-VnozTUXqAW_lkge2E6xscw/node_modules/@ariakit/react-components/dist/dialog/utils/disable-accessibility-tree-outside.js
+// node_modules/.store/@ariakit/react-components@0.7.3-rH88o3nQZaWWSiySEeUWWA/node_modules/@ariakit/react-components/dist/dialog/utils/disable-accessibility-tree-outside.js
 	function hideElementFromAccessibilityTree(element) {
 		return setAttribute(element, "aria-hidden", "true");
 	}
 
-// node_modules/.store/@ariakit/react-components@0.7.2-VnozTUXqAW_lkge2E6xscw/node_modules/@ariakit/react-components/dist/dialog/utils/is-focus-trap.js
+// node_modules/.store/@ariakit/react-components@0.7.3-rH88o3nQZaWWSiySEeUWWA/node_modules/@ariakit/react-components/dist/dialog/utils/is-focus-trap.js
 	function isFocusTrap(element, ...ids) {
 		if (!element) return false;
 		const attr = element.getAttribute("data-focus-trap");
@@ -28879,12 +28953,12 @@ If there's a particular need for this, please submit a feature request at https:
 		return ids.some((id) => attr === id);
 	}
 
-// node_modules/.store/@ariakit/react-components@0.7.2-VnozTUXqAW_lkge2E6xscw/node_modules/@ariakit/react-components/dist/dialog/utils/supports-inert.js
+// node_modules/.store/@ariakit/react-components@0.7.3-rH88o3nQZaWWSiySEeUWWA/node_modules/@ariakit/react-components/dist/dialog/utils/supports-inert.js
 	function supportsInert() {
 		return "inert" in HTMLElement.prototype;
 	}
 
-// node_modules/.store/@ariakit/react-components@0.7.2-VnozTUXqAW_lkge2E6xscw/node_modules/@ariakit/react-components/dist/dialog/utils/disable-tree.js
+// node_modules/.store/@ariakit/react-components@0.7.3-rH88o3nQZaWWSiySEeUWWA/node_modules/@ariakit/react-components/dist/dialog/utils/disable-tree.js
 	function disableTree(element, ignoredElements) {
 		if (!("style" in element)) return noop$22;
 		if (supportsInert()) return setProperty(element, "inert", true);
@@ -28954,7 +29028,7 @@ If there's a particular need for this, please submit a feature request at https:
 		return finishCleanupWalk(walk);
 	}
 
-// node_modules/.store/@ariakit/react-components@0.7.2-VnozTUXqAW_lkge2E6xscw/node_modules/@ariakit/react-components/dist/dialog/utils/mark-tree-outside.js
+// node_modules/.store/@ariakit/react-components@0.7.3-rH88o3nQZaWWSiySEeUWWA/node_modules/@ariakit/react-components/dist/dialog/utils/mark-tree-outside.js
 	function markTreeOutside(id, elements, previousCleanups) {
 		const walk = startCleanupWalk(previousCleanups);
 		const ids = elements.map((el) => el?.id);
@@ -28976,7 +29050,7 @@ If there's a particular need for this, please submit a feature request at https:
 		return finishCleanupWalk(walk);
 	}
 
-// node_modules/.store/@ariakit/react-components@0.7.2-VnozTUXqAW_lkge2E6xscw/node_modules/@ariakit/react-components/dist/dialog/utils/use-previous-mouse-down-ref.js
+// node_modules/.store/@ariakit/react-components@0.7.3-rH88o3nQZaWWSiySEeUWWA/node_modules/@ariakit/react-components/dist/dialog/utils/use-previous-mouse-down-ref.js
 /**
 	* Returns an element followed by its iframe hosts up to the highest readable
 	* document.
@@ -29036,7 +29110,7 @@ If there's a particular need for this, please submit a feature request at https:
 		return previousMouseDownRef;
 	}
 
-// node_modules/.store/@ariakit/react-components@0.7.2-VnozTUXqAW_lkge2E6xscw/node_modules/@ariakit/react-components/dist/dialog/utils/use-hide-on-interact-outside.js
+// node_modules/.store/@ariakit/react-components@0.7.3-rH88o3nQZaWWSiySEeUWWA/node_modules/@ariakit/react-components/dist/dialog/utils/use-hide-on-interact-outside.js
 	function getHighestReadableWindow(element) {
 		const highestElement = getFrameChain(element).at(-1);
 		return getWindow(highestElement ?? element);
@@ -29189,7 +29263,7 @@ If there's a particular need for this, please submit a feature request at https:
 		});
 	}
 
-// node_modules/.store/@ariakit/react-components@0.7.2-VnozTUXqAW_lkge2E6xscw/node_modules/@ariakit/react-components/dist/dialog/utils/use-nested-dialogs.js
+// node_modules/.store/@ariakit/react-components@0.7.3-rH88o3nQZaWWSiySEeUWWA/node_modules/@ariakit/react-components/dist/dialog/utils/use-nested-dialogs.js
 	const NestedDialogsContext = (0, react$1.createContext)({});
 	function useNestedDialogs(store) {
 		const context = (0, react$1.useContext)(NestedDialogsContext);
@@ -29220,7 +29294,7 @@ If there's a particular need for this, please submit a feature request at https:
 		};
 	}
 
-// node_modules/.store/@ariakit/react-components@0.7.2-VnozTUXqAW_lkge2E6xscw/node_modules/@ariakit/react-components/dist/dialog/utils/use-root-dialog.js
+// node_modules/.store/@ariakit/react-components@0.7.3-rH88o3nQZaWWSiySEeUWWA/node_modules/@ariakit/react-components/dist/dialog/utils/use-root-dialog.js
 	function useRootDialog({ attribute, contentId, contentElement, enabled }) {
 		const [updated, retry] = useForceUpdate();
 		const isRootDialog = (0, react$1.useCallback)(() => {
@@ -29260,7 +29334,7 @@ If there's a particular need for this, please submit a feature request at https:
 		return isRootDialog;
 	}
 
-// node_modules/.store/@ariakit/react-components@0.7.2-VnozTUXqAW_lkge2E6xscw/node_modules/@ariakit/react-components/dist/dialog/utils/use-prevent-body-scroll.js
+// node_modules/.store/@ariakit/react-components@0.7.3-rH88o3nQZaWWSiySEeUWWA/node_modules/@ariakit/react-components/dist/dialog/utils/use-prevent-body-scroll.js
 	const isIOS = isApple() && !isMac();
 	const useLockEffect = isIOS ? react$1.useEffect : useSafeLayoutEffect;
 	function supportsScrollbarGutter(win) {
@@ -29333,7 +29407,7 @@ If there's a particular need for this, please submit a feature request at https:
 		}, [isRootDialog, contentElement]);
 	}
 
-// node_modules/.store/@ariakit/react-components@0.7.2-VnozTUXqAW_lkge2E6xscw/node_modules/@ariakit/react-components/dist/__chunks/RfhabEWE.js
+// node_modules/.store/@ariakit/react-components@0.7.3-rH88o3nQZaWWSiySEeUWWA/node_modules/@ariakit/react-components/dist/__chunks/Bsp-zrmH.js
 	const capturedDisclosures = /* @__PURE__ */ new WeakSet();
 	function captureDisclosure(element) {
 		capturedDisclosures.add(element);
@@ -29429,7 +29503,7 @@ If there's a particular need for this, please submit a feature request at https:
 		}
 		return !(openedAfterDialog && isAboveEarlierDialog);
 	}
-	const TagName$38 = "div";
+	const TagName$37 = "div";
 	const isSafariBrowser = isSafari();
 	const openModalPortals = /* @__PURE__ */ new WeakSet();
 	const escapeKeyPressesThatHid = /* @__PURE__ */ new WeakSet();
@@ -30159,7 +30233,7 @@ If there's a particular need for this, please submit a feature request at https:
 	}
 	const DialogWithStore = createDialogComponent(forwardRef$96(function DialogImpl(props) {
 		const htmlProps = useDialog(props);
-		return createElement$5(TagName$38, htmlProps);
+		return createElement$5(TagName$37, htmlProps);
 	}), useDialogProviderContext);
 	const DialogWithInternalStore = forwardRef$96(function DialogWithInternalStore(props) {
 		const store = useDialogStore({ open: props.open });
@@ -30194,13 +30268,13 @@ If there's a particular need for this, please submit a feature request at https:
 		return /* @__PURE__ */ (0, react_jsx_runtime.jsx)(DialogWithInternalStore, { ...props });
 	});
 
-// node_modules/.store/@ariakit/react-components@0.7.2-VnozTUXqAW_lkge2E6xscw/node_modules/@ariakit/react-components/dist/__chunks/d-mbi-QE.js
+// node_modules/.store/@ariakit/react-components@0.7.3-rH88o3nQZaWWSiySEeUWWA/node_modules/@ariakit/react-components/dist/__chunks/DUwP62HO.js
 	function getBasePlacement(placement) {
 		return placement.split("-")[0];
 	}
 
-// node_modules/.store/@ariakit/react-components@0.7.2-VnozTUXqAW_lkge2E6xscw/node_modules/@ariakit/react-components/dist/popover/popover.js
-	const TagName$37 = "div";
+// node_modules/.store/@ariakit/react-components@0.7.3-rH88o3nQZaWWSiySEeUWWA/node_modules/@ariakit/react-components/dist/popover/popover.js
+	const TagName$36 = "div";
 	/**
 	* How many mounted popovers are currently asserting `unstable_placing` on each
 	* store. The state belongs to the store, so a StrictMode pair, a remount, a
@@ -30376,7 +30450,7 @@ If there's a particular need for this, please submit a feature request at https:
 	* <Role {...props}>Popover</Role>
 	* ```
 	*/
-	const usePopover = createHook(function usePopover({ store, modal = false, portal = modal, preserveTabOrder = true, autoFocusOnShow = true, wrapperProps, fixed = false, flip = true, shift = 0, slide = true, overlap = false, sameWidth = false, fitViewport = false, gutter, arrowPadding, overflowPadding = 8, getAnchorRect, updatePosition, ...props }) {
+	const usePopover = createHook(function usePopover({ store, modal = false, portal = modal, preserveTabOrder = true, autoFocusOnShow = true, wrapperProps, fixed = false, flip = true, shift = 0, slide = true, overlap = false, sameWidth = false, fitViewport = false, gutter, arrowPadding, overflowPadding = 8, getAnchorRect, updatePosition, hideWhenAnchorHidden = false, ...props }) {
 		const context = usePopoverProviderContext();
 		store = store || context;
 		invariant$1(store, "Popover must receive a `store` prop or be wrapped in a PopoverProvider component.");
@@ -30428,10 +30502,40 @@ If there's a particular need for this, please submit a feature request at https:
 			const anchor = getAnchorElement(anchorElement, getAnchorRectProp);
 			let canceled = false;
 			let placed = false;
+			let anchorWasVisible = false;
 			const shouldCancelUpdate = () => {
 				if (canceled) return true;
 				if (!popoverElement.isConnected) return true;
 				return false;
+			};
+			const hasFocusInside = () => {
+				if (hasFocusWithin(popoverElement)) return true;
+				const contentElement = store?.getState().contentElement;
+				const isInside = (element) => {
+					if (contains(popoverElement, element)) return true;
+					if (!contentElement) return false;
+					return isElementInside(element, contentElement);
+				};
+				const documentActiveElement = getActiveElement(popoverElement, { frame: false });
+				if (documentActiveElement && isInside(documentActiveElement)) return true;
+				let activeElement = getTreeActiveElement(popoverElement);
+				while (activeElement) {
+					if (isInside(activeElement)) return true;
+					activeElement = activeElement.shadowRoot?.activeElement ?? null;
+				}
+				return false;
+			};
+			const hideIfAnchorHidden = (anchorHidden = false) => {
+				if (!anchorHidden) {
+					anchorWasVisible = true;
+					return;
+				}
+				if (!anchorWasVisible) return;
+				if (anchorElement && !anchorElement.isConnected) return;
+				if (!store?.getState().open) return;
+				if (hasFocusInside()) return;
+				anchorWasVisible = false;
+				store.hide();
 			};
 			const updatePosition = async () => {
 				if (shouldCancelUpdate()) return;
@@ -30458,7 +30562,11 @@ If there's a particular need for this, please submit a feature request at https:
 						sameWidth,
 						fitViewport,
 						overflowPadding: positioningPadding
-					}, shouldCancelUpdate)
+					}, shouldCancelUpdate),
+					hideWhenAnchorHidden && hide$2({
+						strategy: "referenceHidden",
+						rootBoundary: "document"
+					})
 				];
 				const pos = await computePosition(anchor, popoverElement, {
 					placement,
@@ -30496,6 +30604,7 @@ If there's a particular need for this, please submit a feature request at https:
 						[side]: "100%"
 					});
 				}
+				if (hideWhenAnchorHidden) hideIfAnchorHidden(pos.middlewareData.hide?.referenceHidden);
 			};
 			const update = async () => {
 				if (shouldCancelUpdate()) return;
@@ -30539,7 +30648,8 @@ If there's a particular need for this, please submit a feature request at https:
 			overflowPaddingLeft,
 			getAnchorRectProp,
 			hasCustomUpdatePosition,
-			updatePositionProp
+			updatePositionProp,
+			hideWhenAnchorHidden
 		]);
 		useSafeLayoutEffect(() => {
 			if (!mounted) return;
@@ -30632,10 +30742,143 @@ If there's a particular need for this, please submit a feature request at https:
 	*/
 	const Popover$2 = createDialogComponent(forwardRef$96(function Popover(props) {
 		const htmlProps = usePopover(props);
-		return createElement$5(TagName$37, htmlProps);
+		return createElement$5(TagName$36, htmlProps);
 	}), usePopoverProviderContext);
 
-// node_modules/.store/@ariakit/react-components@0.7.2-VnozTUXqAW_lkge2E6xscw/node_modules/@ariakit/react-components/dist/hovercard/hovercard-context.js
+// node_modules/.store/@ariakit/react-components@0.7.3-rH88o3nQZaWWSiySEeUWWA/node_modules/@ariakit/react-components/dist/__chunks/BcoF6uTd.js
+	const anchors = /* @__PURE__ */ new Set();
+	const listeners = /* @__PURE__ */ new Set();
+	let mice = /* @__PURE__ */ new WeakMap();
+	let removeGlobalListeners = null;
+	function getEventDocument(event) {
+		return getDocument(isNode(event.target) ? event.target : null);
+	}
+	function getPath(element) {
+		const path = [];
+		for (let node = element; node; node = node.parentElement) path.push(node);
+		return path;
+	}
+	function getAnchorsByElement() {
+		const anchorsByElement = /* @__PURE__ */ new Map();
+		for (const anchor of anchors) {
+			const element = anchor.getElement();
+			if (!element) continue;
+			const elementAnchors = anchorsByElement.get(element);
+			if (elementAnchors) {
+				elementAnchors.push(anchor);
+				continue;
+			}
+			anchorsByElement.set(element, [anchor]);
+		}
+		return anchorsByElement;
+	}
+	function findAnchors(path, anchorsByElement) {
+		return path.flatMap((element) => anchorsByElement.get(element) ?? []);
+	}
+	const modifierKeys = /* @__PURE__ */ new Set([
+		"Shift",
+		"Control",
+		"Alt",
+		"Meta"
+	]);
+	function disarm(event) {
+		const mouse = mice.get(getEventDocument(event));
+		if (!mouse) return;
+		mouse.armed = false;
+	}
+	function onKeyDown(event) {
+		if (modifierKeys.has(event.key)) return;
+		disarm(event);
+	}
+	function onPointerMove(event) {
+		if (event.pointerType !== "mouse" || event.buttons) {
+			disarm(event);
+			return;
+		}
+		const document = getEventDocument(event);
+		const mouse = mice.get(document);
+		const target = isElement(event.target) ? event.target : null;
+		const armedOrMoved = !mouse || mouse.armed || mouse.x !== event.clientX || mouse.y !== event.clientY;
+		const onFrame = !!target && isFrame(target);
+		mice.set(document, {
+			x: event.clientX,
+			y: event.clientY,
+			target,
+			armed: armedOrMoved && !onFrame
+		});
+	}
+	function onMouseOut(event) {
+		const { relatedTarget } = event;
+		const leftDocument = !relatedTarget;
+		const enteredFrame = isElement(relatedTarget) && isFrame(relatedTarget);
+		if (!leftDocument && !enteredFrame) return;
+		disarm(event);
+	}
+	function onScroll(event) {
+		const document = getEventDocument(event);
+		const mouse = mice.get(document);
+		if (!mouse?.armed) return;
+		const anchorsByElement = getAnchorsByElement();
+		const previousAnchors = new Set(findAnchors(getPath(mouse.target), anchorsByElement));
+		mouse.target = document.elementFromPoint(mouse.x, mouse.y);
+		const path = getPath(mouse.target);
+		for (const anchor of findAnchors(path, anchorsByElement)) {
+			if (previousAnchors.has(anchor)) continue;
+			if (!anchor.canHover(event)) continue;
+			anchor.hover();
+		}
+		const point = {
+			x: mouse.x,
+			y: mouse.y,
+			document
+		};
+		for (const listener of listeners) listener(event, path, point);
+	}
+	/**
+	* Registers an anchor that a scroll can hover. Scrolls under a resting mouse
+	* are tracked only while at least one such anchor exists. Returns a function
+	* that removes the anchor.
+	*/
+	function addScrollHoverAnchor(anchor) {
+		anchors.add(anchor);
+		if (!removeGlobalListeners) removeGlobalListeners = chain$1(addGlobalEventListener("pointermove", onPointerMove, true), addGlobalEventListener("pointerdown", disarm, true), addGlobalEventListener("keydown", onKeyDown, true), addGlobalEventListener("mouseout", onMouseOut, true), addGlobalEventListener("scroll", onScroll, true));
+		return () => {
+			anchors.delete(anchor);
+			if (anchors.size) return;
+			removeGlobalListeners?.();
+			removeGlobalListeners = null;
+			mice = /* @__PURE__ */ new WeakMap();
+		};
+	}
+	/**
+	* Listens to the scrolls that count as hover. A listener runs after the anchor
+	* under the mouse acts on the scroll. Returns a function that removes the
+	* listener.
+	*/
+	function addScrollHoverListener(listener) {
+		listeners.add(listener);
+		return () => {
+			listeners.delete(listener);
+		};
+	}
+	/** Returns the scroll hover anchor that an element registered for a store. */
+	function getScrollHoverAnchor(element, store) {
+		for (const anchor of anchors) {
+			if (anchor.store !== store) continue;
+			if (anchor.getElement() !== element) continue;
+			return anchor;
+		}
+		return null;
+	}
+	/** Whether the resting mouse is over the element after a scroll. */
+	function isScrollHovered(element) {
+		const mouse = mice.get(getDocument(element));
+		if (!mouse?.armed) return false;
+		if (!mouse.target) return false;
+		return contains(element, mouse.target);
+	}
+
+// node_modules/.store/@ariakit/react-components@0.7.3-rH88o3nQZaWWSiySEeUWWA/node_modules/@ariakit/react-components/dist/hovercard/hovercard-context.js
 	const ctx$3 = createStoreContext([PopoverContextProvider], [PopoverScopedContextProvider]);
 	/**
 	* Returns the hovercard store from the nearest hovercard container.
@@ -30656,7 +30899,7 @@ If there's a particular need for this, please submit a feature request at https:
 	const HovercardContextProvider = ctx$3.ContextProvider;
 	const HovercardScopedContextProvider = ctx$3.ScopedContextProvider;
 
-// node_modules/.store/@ariakit/react-components@0.7.2-VnozTUXqAW_lkge2E6xscw/node_modules/@ariakit/react-components/dist/hovercard/utils/polygon.js
+// node_modules/.store/@ariakit/react-components@0.7.3-rH88o3nQZaWWSiySEeUWWA/node_modules/@ariakit/react-components/dist/hovercard/utils/polygon.js
 	function getEventPoint(event) {
 		return [event.clientX, event.clientY];
 	}
@@ -30726,7 +30969,7 @@ If there's a particular need for this, please submit a feature request at https:
 		return polygon;
 	}
 
-// node_modules/.store/@ariakit/react-components@0.7.2-VnozTUXqAW_lkge2E6xscw/node_modules/@ariakit/react-components/dist/__chunks/PFajdLJA.js
+// node_modules/.store/@ariakit/react-components@0.7.3-rH88o3nQZaWWSiySEeUWWA/node_modules/@ariakit/react-components/dist/__chunks/WqY1Kkn4.js
 /**
 	* Wraps the `hideOnEscape` and `onClose` props of a dialog to call
 	* `onEscapeClose` once a close that Escape requested goes through. The
@@ -30757,26 +31000,56 @@ If there's a particular need for this, please submit a feature request at https:
 			})
 		};
 	}
-	const TagName$36 = "div";
-	function isMovingOnHovercard(path, card, hoverElements, nested) {
-		if (hasFocusWithin(card)) return true;
-		if (path.includes(card)) return true;
-		if (hoverElements.some((element) => element && path.includes(element))) return true;
-		if (nested?.some((card) => hasFocusWithin(card) || path.includes(card))) return true;
+	const TagName$35 = "div";
+	const TRANSIT_REST_DELAY = 50;
+	function isFrameWindowInside(element, view) {
+		const elementWindow = getWindow(element);
+		if (view === elementWindow) return false;
+		let frameWindow = view;
+		let parent = frameWindow.parent;
+		while (parent !== elementWindow) {
+			if (!parent) return false;
+			if (parent === frameWindow) return false;
+			frameWindow = parent;
+			parent = frameWindow.parent;
+		}
+		for (const frame of element.querySelectorAll("iframe")) if (frame.contentWindow === frameWindow) return true;
 		return false;
+	}
+	function hasFocusInHovercard(card) {
+		if (hasFocusWithin(card)) return true;
+		const activeElement = getActiveElement(card, { frame: false });
+		if (activeElement && contains(card, activeElement)) return true;
+		const treeActiveElement = getTreeActiveElement(card);
+		if (!treeActiveElement) return false;
+		return contains(card, treeActiveElement);
+	}
+	function isOnHovercard(card, { path, view }) {
+		if (path.includes(card)) return true;
+		if (!view) return false;
+		return isFrameWindowInside(card, view);
+	}
+	function isMovingOnHovercard({ target, card, hoverElements, nested }) {
+		if (hasFocusInHovercard(card)) return true;
+		if (isOnHovercard(card, target)) return true;
+		if (hoverElements.some((element) => element && target.path.includes(element))) return true;
+		if (nested?.some((card) => hasFocusInHovercard(card) || isOnHovercard(card, target))) return true;
+		return false;
+	}
+	function isInDocumentTree(element) {
+		return element.getRootNode() === getDocument(element);
 	}
 	function disableEventOnTransit({ event, element, enterPointRef, disablePointerEvents, refreshEnterPoint = false }) {
 		const enterPoint = enterPointRef.current;
-		if (!enterPoint) return false;
+		if (!enterPoint) return null;
 		const currentPoint = getEventPoint(event);
 		const polygon = getElementPolygon(element, enterPoint);
-		if (!isPointInPolygon(currentPoint, polygon)) return false;
+		if (!isPointInPolygon(currentPoint, polygon)) return null;
 		if (refreshEnterPoint) enterPointRef.current = currentPoint;
-		if (disablePointerEvents(event)) {
-			event.preventDefault();
-			event.stopPropagation();
-		}
-		return true;
+		if (!disablePointerEvents(event)) return "passed";
+		event.preventDefault();
+		event.stopPropagation();
+		return "blocked";
 	}
 	function useAutoFocusOnHide({ store, ...props }) {
 		const [autoFocusOnHide, setAutoFocusOnHide] = (0, react$1.useState)(false);
@@ -30816,7 +31089,7 @@ If there's a particular need for this, please submit a feature request at https:
 	* <Role {...props}>Details</Role>
 	* ```
 	*/
-	const useHovercard = createHook(function useHovercard({ store, modal = false, portal = modal, hideOnEscape = true, hideOnHoverOutside = true, disablePointerEventsOnApproach = !!hideOnHoverOutside, ...props }) {
+	const useHovercard = createHook(function useHovercard({ store, modal = false, portal = modal, hideOnEscape = true, hideOnHoverOutside = true, disablePointerEventsOnApproach = !!hideOnHoverOutside, hideWhenAnchorHidden = true, ...props }) {
 		const context = useHovercardProviderContext();
 		store = store || context;
 		invariant$1(store, "Hovercard must receive a `store` prop or be wrapped in a HovercardProvider component.");
@@ -30849,38 +31122,182 @@ If there's a particular need for this, please submit a feature request at https:
 			const element = ref.current;
 			if (!element) return;
 			let lastPath = [];
-			const onMouseMove = (event) => {
+			let pressedOnHovercard = false;
+			const onPointerDown = (event) => {
+				const target = {
+					path: event.composedPath(),
+					view: event.view
+				};
+				pressedOnHovercard = [element, ...nestedHovercardsRef.current].some((card) => isOnHovercard(card, target));
+			};
+			const cardWindow = getWindow(element);
+			let restFrame = 0;
+			let lastTransitTime = 0;
+			let lastTransitEvent = null;
+			let lastTransitPath = [];
+			let lastTransitBlocked = false;
+			const stopRestCheck = () => {
+				cardWindow.cancelAnimationFrame(restFrame);
+				restFrame = 0;
+			};
+			const scheduleHide = () => {
 				if (!store) return;
-				const path = event.composedPath();
-				lastPath = path;
-				if (!isMouseMoving()) return;
-				const { anchorElement, disclosureElement, hideTimeout, timeout } = store.getState();
-				const hoverElements = [anchorElement, disclosureElement];
-				const hoveredElement = hoverElements.find((element) => element && path.includes(element));
-				if (isMovingOnHovercard(path, element, hoverElements, nestedHovercardsRef.current)) {
-					enterPointRef.current = hoveredElement ? getEventPoint(event) : null;
-					clearHideTimeout();
-					return;
-				}
-				if (hideTimeoutRef.current) return;
-				if (disableEventOnTransit({
-					event,
-					element,
-					enterPointRef,
-					disablePointerEvents: disablePointerEventsProp,
-					refreshEnterPoint: true
-				})) return;
-				if (!hideOnHoverOutsideProp(event)) return;
+				stopRestCheck();
+				const { hideTimeout, timeout } = store.getState();
 				hideTimeoutRef.current = window.setTimeout(() => {
 					hideTimeoutRef.current = 0;
 					if (!store) return;
 					const { anchorElement, disclosureElement } = store.getState();
 					if (anchorElement && lastPath.includes(anchorElement)) return;
 					if (disclosureElement && lastPath.includes(disclosureElement)) return;
+					if (hasFocusInHovercard(element)) return;
+					if (nestedHovercardsRef.current.some(hasFocusInHovercard)) return;
 					store.hide();
 				}, hideTimeout ?? timeout);
 			};
-			return chain$1(addGlobalEventListener("mousemove", onMouseMove, true), clearHideTimeout);
+			const replayMove = (event, target) => {
+				const view = getWindow(target);
+				const move = new view.MouseEvent("mousemove", {
+					bubbles: true,
+					cancelable: true,
+					composed: true,
+					view,
+					clientX: event.clientX,
+					clientY: event.clientY,
+					screenX: event.screenX,
+					screenY: event.screenY,
+					buttons: event.buttons,
+					altKey: event.altKey,
+					ctrlKey: event.ctrlKey,
+					metaKey: event.metaKey,
+					shiftKey: event.shiftKey
+				});
+				target.dispatchEvent(move);
+				return move;
+			};
+			const checkTransitRest = () => {
+				if (cardWindow.performance.now() - lastTransitTime < TRANSIT_REST_DELAY) {
+					restFrame = cardWindow.requestAnimationFrame(checkTransitRest);
+					return;
+				}
+				restFrame = 0;
+				enterPointRef.current = null;
+				const event = lastTransitEvent;
+				const path = lastTransitPath;
+				lastTransitEvent = null;
+				lastTransitPath = [];
+				if (!event) return;
+				if (!store) return;
+				const target = path[0];
+				let move = null;
+				if (lastTransitBlocked && isElement(target) && target.isConnected) move = replayMove(event, target);
+				if (move && isMouseMoving()) return;
+				if (hideTimeoutRef.current) return;
+				const { anchorElement, disclosureElement } = store.getState();
+				if (isMovingOnHovercard({
+					target: {
+						path,
+						view: event.view
+					},
+					card: element,
+					hoverElements: [anchorElement, disclosureElement],
+					nested: nestedHovercardsRef.current
+				})) return;
+				if (!hideOnHoverOutsideProp(move ?? event)) return;
+				scheduleHide();
+			};
+			const trackTransit = (event, path, blocked) => {
+				lastTransitTime = cardWindow.performance.now();
+				lastTransitEvent = event;
+				lastTransitPath = path;
+				lastTransitBlocked = blocked;
+				if (restFrame) return;
+				restFrame = cardWindow.requestAnimationFrame(checkTransitRest);
+			};
+			const onMouseMove = (event) => {
+				if (!store) return;
+				const path = event.composedPath();
+				lastPath = path;
+				if (!isMouseMoving()) return;
+				if (pressedOnHovercard && event.buttons) {
+					stopRestCheck();
+					clearHideTimeout();
+					return;
+				}
+				const { anchorElement, disclosureElement } = store.getState();
+				const hoverElements = [anchorElement, disclosureElement];
+				const hoveredElement = hoverElements.find((element) => element && path.includes(element));
+				if (isMovingOnHovercard({
+					target: {
+						path,
+						view: event.view
+					},
+					card: element,
+					hoverElements,
+					nested: nestedHovercardsRef.current
+				})) {
+					enterPointRef.current = hoveredElement ? getEventPoint(event) : null;
+					stopRestCheck();
+					clearHideTimeout();
+					return;
+				}
+				if (hideTimeoutRef.current) return;
+				const transit = disableEventOnTransit({
+					event,
+					element,
+					enterPointRef,
+					disablePointerEvents: disablePointerEventsProp,
+					refreshEnterPoint: true
+				});
+				if (transit) {
+					trackTransit(event, path, transit === "blocked");
+					return;
+				}
+				stopRestCheck();
+				if (!hideOnHoverOutsideProp(event)) return;
+				scheduleHide();
+			};
+			const onScrollHover = (event, path, point) => {
+				if (!store) return;
+				const { anchorElement, disclosureElement } = store.getState();
+				if (!anchorElement) return;
+				if (!getScrollHoverAnchor(anchorElement, store)?.canHover(event)) return;
+				const hoverElements = [anchorElement, disclosureElement];
+				const nested = nestedHovercardsRef.current;
+				for (const hoverElement of [
+					...hoverElements,
+					element,
+					...nested
+				]) {
+					if (!hoverElement) continue;
+					if (!isInDocumentTree(hoverElement)) return;
+				}
+				lastPath = path;
+				const view = getWindow(point.document);
+				if (isMovingOnHovercard({
+					target: {
+						path,
+						view
+					},
+					card: element,
+					hoverElements,
+					nested
+				})) {
+					const onHoverElement = hoverElements.some((element) => element && path.includes(element));
+					enterPointRef.current = onHoverElement ? [point.x, point.y] : null;
+					stopRestCheck();
+					clearHideTimeout();
+					return;
+				}
+				if (hideTimeoutRef.current) return;
+				const mouseEvent = new view.MouseEvent("mousemove", {
+					clientX: point.x,
+					clientY: point.y
+				});
+				if (!hideOnHoverOutsideProp(mouseEvent)) return;
+				scheduleHide();
+			};
+			return chain$1(addGlobalEventListener("pointerdown", onPointerDown, true), addGlobalEventListener("mousemove", onMouseMove, true), addScrollHoverListener(onScrollHover), stopRestCheck, clearHideTimeout);
 		}, [
 			store,
 			isMouseMoving,
@@ -30989,6 +31406,7 @@ If there's a particular need for this, please submit a feature request at https:
 			modal,
 			portal,
 			autoFocusOnShow,
+			hideWhenAnchorHidden,
 			...props,
 			portalRef,
 			hideOnEscape: escapeClose.hideOnEscape,
@@ -31011,10 +31429,10 @@ If there's a particular need for this, please submit a feature request at https:
 	*/
 	const Hovercard = createDialogComponent(forwardRef$96(function Hovercard(props) {
 		const htmlProps = useHovercard(props);
-		return createElement$5(TagName$36, htmlProps);
+		return createElement$5(TagName$35, htmlProps);
 	}), useHovercardProviderContext);
 
-// node_modules/.store/@ariakit/react-components@0.7.2-VnozTUXqAW_lkge2E6xscw/node_modules/@ariakit/react-components/dist/__chunks/BnJidWJ9.js
+// node_modules/.store/@ariakit/react-components@0.7.3-rH88o3nQZaWWSiySEeUWWA/node_modules/@ariakit/react-components/dist/__chunks/Cw0yFnLe.js
 	const globalStore = createStore({
 		activeStore: null,
 		instantVersion: 0
@@ -31039,7 +31457,7 @@ If there's a particular need for this, please submit a feature request at https:
 		globalStore.setState("instantVersion", (version) => version + 1);
 	}
 
-// node_modules/.store/@ariakit/react-components@0.7.2-VnozTUXqAW_lkge2E6xscw/node_modules/@ariakit/react-components/dist/tooltip/tooltip-context.js
+// node_modules/.store/@ariakit/react-components@0.7.3-rH88o3nQZaWWSiySEeUWWA/node_modules/@ariakit/react-components/dist/tooltip/tooltip-context.js
 	const ctx$2 = createStoreContext([HovercardContextProvider], [HovercardScopedContextProvider]);
 	/**
 	* Returns the tooltip store from the nearest tooltip container.
@@ -31060,8 +31478,8 @@ If there's a particular need for this, please submit a feature request at https:
 	const TooltipContextProvider = ctx$2.ContextProvider;
 	const TooltipScopedContextProvider = ctx$2.ScopedContextProvider;
 
-// node_modules/.store/@ariakit/react-components@0.7.2-VnozTUXqAW_lkge2E6xscw/node_modules/@ariakit/react-components/dist/tooltip/tooltip.js
-	const TagName$35 = "div";
+// node_modules/.store/@ariakit/react-components@0.7.3-rH88o3nQZaWWSiySEeUWWA/node_modules/@ariakit/react-components/dist/tooltip/tooltip.js
+	const TagName$34 = "div";
 	/**
 	* Returns props to create a `Tooltip` component.
 	* @see https://ariakit.com/components/tooltip
@@ -31143,19 +31561,52 @@ If there's a particular need for this, please submit a feature request at https:
 	*/
 	const Tooltip$1 = createDialogComponent(forwardRef$96(function Tooltip(props) {
 		const htmlProps = useTooltip(props);
-		return createElement$5(TagName$35, htmlProps);
+		return createElement$5(TagName$34, htmlProps);
 	}), useTooltipProviderContext);
 
-// node_modules/.store/@ariakit/react-components@0.7.2-VnozTUXqAW_lkge2E6xscw/node_modules/@ariakit/react-components/dist/__chunks/D1DUjBLS.js
+// node_modules/.store/@ariakit/react-components@0.7.3-rH88o3nQZaWWSiySEeUWWA/node_modules/@ariakit/react-components/dist/__chunks/DrupxGpt.js
 /**
 	* Returns props that add hovercard trigger behavior to an element.
 	* @see https://ariakit.com/components/hovercard
 	*/
-	const useHovercardTrigger = createHook(function useHovercardTrigger({ store, showOnHover = true, unstable_showOnHoverWhenDisabled: showOnHoverWhenDisabled = true, setAnchorElement = false, ...props }) {
+	const useHovercardTrigger = createHook(function useHovercardTrigger({ store, showOnHover = true, hoverOnScroll = false, unstable_showOnHoverWhenDisabled: showOnHoverWhenDisabled = true, showOnScrollHover, hideOnClick = false, blockHoverAfterHide = true, setAnchorElement = false, ...props }) {
 		const disabled = disabledFromProps(props);
 		const focusable = props.focusable !== false;
 		const triggerRef = (0, react$1.useRef)(null);
 		const showTimeoutRef = (0, react$1.useRef)(0);
+		const unhoverRef = (0, react$1.useRef)(null);
+		const hoverBlockedRef = (0, react$1.useRef)(false);
+		const blockHover = (0, react$1.useCallback)(() => {
+			if (!blockHoverAfterHide) return;
+			if (!unhoverRef.current) return;
+			hoverBlockedRef.current = true;
+		}, [blockHoverAfterHide]);
+		const hover = (0, react$1.useCallback)(() => {
+			if (unhoverRef.current) return;
+			const trigger = triggerRef.current;
+			if (!trigger) return;
+			const unhover = () => unhoverRef.current?.();
+			const onMouseMove = (event) => {
+				if (event.composedPath().includes(trigger)) return;
+				unhover();
+			};
+			const removeMoveListener = addGlobalEventListener("mousemove", onMouseMove, true);
+			trigger.addEventListener("mouseleave", unhover);
+			unhoverRef.current = () => {
+				removeMoveListener();
+				trigger.removeEventListener("mouseleave", unhover);
+				unhoverRef.current = null;
+				hoverBlockedRef.current = false;
+			};
+		}, []);
+		(0, react$1.useEffect)(() => () => unhoverRef.current?.(), []);
+		(0, react$1.useEffect)(() => {
+			return subscribe(store, ["open"], (state, prevState) => {
+				if (state.open) return;
+				if (!prevState.open) return;
+				blockHover();
+			});
+		}, [store, blockHover]);
 		const isTrulyDisabled = useEvent$8((element) => {
 			if (disabled && !focusable) return true;
 			return trulyDisabledFromElement(element);
@@ -31175,23 +31626,13 @@ If there's a particular need for this, please submit a feature request at https:
 		const showOnHoverProp = useBooleanEvent(showOnHover);
 		const showOnHoverWhenDisabledProp = useBooleanEvent(showOnHoverWhenDisabled);
 		const isMouseMoving = useIsMouseMoving();
-		const onMouseMove = useEvent$8((event) => {
-			onMouseMoveProp?.(event);
-			if (event.defaultPrevented) return;
-			if (showTimeoutRef.current) return;
-			if (!isMouseMoving()) return;
-			const element = event.currentTarget;
-			if (isTrulyDisabled(element)) return;
-			if (disabled || disabledFromElement(element)) {
-				if (!showOnHoverWhenDisabledProp(event)) return;
-			}
-			if (!showOnHoverProp(event)) return;
+		const scheduleShow = useEvent$8((element, isHovering) => {
 			if (setAnchorElement) store.setAnchorElement(element);
 			store.setDisclosureElement(element);
 			const { showTimeout, timeout } = store.getState();
 			const showHovercard = () => {
 				showTimeoutRef.current = 0;
-				if (!isMouseMoving()) return;
+				if (!isHovering()) return;
 				if (isTrulyDisabled(element)) return;
 				if (setAnchorElement) store.setAnchorElement(element);
 				store.show();
@@ -31203,11 +31644,71 @@ If there's a particular need for this, please submit a feature request at https:
 			if (timeoutMs === 0) showHovercard();
 			else showTimeoutRef.current = window.setTimeout(showHovercard, timeoutMs);
 		});
+		const onMouseMove = useEvent$8((event) => {
+			hover();
+			onMouseMoveProp?.(event);
+			if (event.defaultPrevented) return;
+			if (showTimeoutRef.current) return;
+			if (hoverBlockedRef.current) return;
+			if (!isMouseMoving()) return;
+			const element = event.currentTarget;
+			if (isTrulyDisabled(element)) return;
+			if (disabled || disabledFromElement(element)) {
+				if (!showOnHoverWhenDisabledProp(event)) return;
+			}
+			if (!showOnHoverProp(event)) return;
+			scheduleShow(element, isMouseMoving);
+		});
+		const mayHoverOnScroll = !!hoverOnScroll;
+		const hoverOnScrollProp = useBooleanEvent(hoverOnScroll);
+		const onScrollHover = useEvent$8(() => {
+			const element = triggerRef.current;
+			if (!element) return;
+			hover();
+			hoverBlockedRef.current = false;
+			window.clearTimeout(showTimeoutRef.current);
+			showTimeoutRef.current = 0;
+			if (isTrulyDisabled(element)) return;
+			if (disabled || disabledFromElement(element)) {
+				if (showOnHoverWhenDisabled === false) return;
+			}
+			if (showOnHover === false) return;
+			if (showOnScrollHover && !showOnScrollHover(element)) return;
+			scheduleShow(element, () => isScrollHovered(element));
+		});
+		(0, react$1.useEffect)(() => {
+			if (!mayHoverOnScroll) return;
+			return addScrollHoverAnchor({
+				store,
+				getElement: () => triggerRef.current,
+				canHover: hoverOnScrollProp,
+				hover: onScrollHover
+			});
+		}, [
+			mayHoverOnScroll,
+			store,
+			hoverOnScrollProp,
+			onScrollHover
+		]);
 		const onClickProp = props.onClick;
+		const hideOnClickProp = useBooleanEvent(hideOnClick);
 		const onClick = useEvent$8((event) => {
+			if (event.detail) hover();
 			onClickProp?.(event);
 			window.clearTimeout(showTimeoutRef.current);
 			showTimeoutRef.current = 0;
+			if (event.defaultPrevented) return;
+			if (isDownloading(event)) return;
+			if (isOpeningInNewTab(event)) return;
+			if (!hideOnClickProp(event)) return;
+			blockHover();
+			store.hide();
+		});
+		const onBlurProp = props.onBlur;
+		const onBlur = useEvent$8((event) => {
+			onBlurProp?.(event);
+			if (event.defaultPrevented) return;
+			blockHover();
 		});
 		const ref = (0, react$1.useCallback)((element) => {
 			triggerRef.current = element;
@@ -31220,54 +31721,14 @@ If there's a particular need for this, please submit a feature request at https:
 			...props,
 			ref: useMergeRefs$26(ref, props.ref),
 			onMouseMove,
-			onClick
+			onClick,
+			onBlur
 		};
 		props = useFocusable(props);
 		return props;
 	});
 
-// node_modules/.store/@ariakit/react-components@0.7.2-VnozTUXqAW_lkge2E6xscw/node_modules/@ariakit/react-components/dist/hovercard/hovercard-anchor.js
-	const TagName$34 = "a";
-	/**
-	* Returns props to create a `HovercardAnchor` component.
-	* @see https://ariakit.com/components/hovercard
-	* @example
-	* ```jsx
-	* const store = useHovercardStore();
-	* const props = useHovercardAnchor({ store });
-	* <Role {...props} render={<a />}>@username</Role>
-	* <Hovercard store={store}>Details</Hovercard>
-	* ```
-	*/
-	const useHovercardAnchor = createHook(function useHovercardAnchor({ store, showOnHover = true, ...props }) {
-		const context = useHovercardProviderContext();
-		store = store || context;
-		invariant$1(store, "HovercardAnchor must receive a `store` prop or be wrapped in a HovercardProvider component.");
-		return useHovercardTrigger({
-			store,
-			showOnHover,
-			setAnchorElement: true,
-			...props
-		});
-	});
-	/**
-	* Renders an anchor element that will open a
-	* [`Hovercard`](https://ariakit.com/reference/hovercard) popup on hover.
-	* @see https://ariakit.com/components/hovercard
-	* @example
-	* ```jsx {2}
-	* <HovercardProvider>
-	*   <HovercardAnchor>@username</HovercardAnchor>
-	*   <Hovercard>Details</Hovercard>
-	* </HovercardProvider>
-	* ```
-	*/
-	const HovercardAnchor = forwardRef$96(function HovercardAnchor(props) {
-		const htmlProps = useHovercardAnchor(props);
-		return createElement$5(TagName$34, htmlProps);
-	});
-
-// node_modules/.store/@ariakit/react-components@0.7.2-VnozTUXqAW_lkge2E6xscw/node_modules/@ariakit/react-components/dist/tooltip/tooltip-anchor.js
+// node_modules/.store/@ariakit/react-components@0.7.3-rH88o3nQZaWWSiySEeUWWA/node_modules/@ariakit/react-components/dist/tooltip/tooltip-anchor.js
 	const TagName$33 = "div";
 	function createRemoveStoreCallback(store) {
 		return () => {
@@ -31322,13 +31783,6 @@ If there's a particular need for this, please submit a feature request at https:
 		const context = useTooltipProviderContext();
 		store = store || context;
 		invariant$1(store, "TooltipAnchor must receive a `store` prop or be wrapped in a TooltipProvider component.");
-		const canShowOnHoverRef = (0, react$1.useRef)(false);
-		(0, react$1.useEffect)(() => {
-			return sync(store, ["mounted"], (state) => {
-				if (state.mounted) return;
-				canShowOnHoverRef.current = false;
-			});
-		}, [store]);
 		const returningFocusRef = (0, react$1.useRef)(false);
 		const returnedFocusRef = (0, react$1.useRef)(null);
 		(0, react$1.useEffect)(() => {
@@ -31364,11 +31818,6 @@ If there's a particular need for this, please submit a feature request at https:
 				return () => clearTimeout(id);
 			}));
 		}, [store]);
-		const onMouseEnterProp = props.onMouseEnter;
-		const onMouseEnter = useEvent$8((event) => {
-			onMouseEnterProp?.(event);
-			canShowOnHoverRef.current = true;
-		});
 		const onFocusVisibleProp = props.onFocusVisible;
 		const onFocusVisible = useEvent$8((event) => {
 			onFocusVisibleProp?.(event);
@@ -31384,7 +31833,6 @@ If there's a particular need for this, please submit a feature request at https:
 			onBlurProp?.(event);
 			if (event.defaultPrevented) return;
 			const { activeStore } = globalStore.getState();
-			canShowOnHoverRef.current = false;
 			if (activeStore === store) globalStore.setState("activeStore", null);
 		});
 		const labelElement = useStoreState(store, ["type", "contentElement"], (state) => state.type === "label" ? state.contentElement : null);
@@ -31393,22 +31841,28 @@ If there's a particular need for this, please submit a feature request at https:
 		props = {
 			"aria-labelledby": props["aria-label"] == null ? labelledBy : void 0,
 			...props,
-			onMouseEnter,
 			onFocus,
 			onFocusVisible,
 			onBlur
 		};
-		props = useHovercardAnchor({
+		const showOnHoverIntent = (element) => {
+			if (!store) return false;
+			const { activeStore } = globalStore.getState();
+			if (!activeStore) return true;
+			store.setAnchorElement(element);
+			if (showStore(store)) setInstant(store, true);
+			return false;
+		};
+		props = useHovercardTrigger({
 			store,
+			setAnchorElement: true,
 			showOnHover(event) {
-				if (!canShowOnHoverRef.current) return false;
 				if (isFalsyBooleanCallback(showOnHover, event)) return false;
-				if (!store) return false;
-				const { activeStore } = globalStore.getState();
-				if (!activeStore) return true;
-				store.setAnchorElement(event.currentTarget);
-				if (showStore(store)) setInstant(store, true);
-				return false;
+				return showOnHoverIntent(event.currentTarget);
+			},
+			showOnScrollHover(element) {
+				if (showOnHover === false) return false;
+				return showOnHoverIntent(element);
 			},
 			...props
 		});
@@ -31488,13 +31942,6 @@ If there's a particular need for this, please submit a feature request at https:
 		};
 	}
 
-// node_modules/.store/@ariakit/react-components@0.7.2-VnozTUXqAW_lkge2E6xscw/node_modules/@ariakit/react-components/dist/popover/popover-store.js
-	function usePopoverStoreProps(store, update, props) {
-		useUpdateEffect$1(update, [props.popover, update]);
-		useStoreProps(store, props, "placement");
-		return useDialogStoreProps(store, update, props);
-	}
-
 // node_modules/.store/@ariakit/components@0.1.16-zCuSt5Gi3ktUm1CY73HjCg/node_modules/@ariakit/components/dist/hovercard/hovercard-store.js
 /**
 	* Creates a hovercard store.
@@ -31521,14 +31968,6 @@ If there's a particular need for this, please submit a feature request at https:
 		};
 	}
 
-// node_modules/.store/@ariakit/react-components@0.7.2-VnozTUXqAW_lkge2E6xscw/node_modules/@ariakit/react-components/dist/hovercard/hovercard-store.js
-	function useHovercardStoreProps(store, update, props) {
-		useStoreProps(store, props, "timeout");
-		useStoreProps(store, props, "showTimeout");
-		useStoreProps(store, props, "hideTimeout");
-		return usePopoverStoreProps(store, update, props);
-	}
-
 // node_modules/.store/@ariakit/components@0.1.16-zCuSt5Gi3ktUm1CY73HjCg/node_modules/@ariakit/components/dist/tooltip/tooltip-store.js
 /**
 	* Creates a tooltip store.
@@ -31553,7 +31992,22 @@ If there's a particular need for this, please submit a feature request at https:
 		};
 	}
 
-// node_modules/.store/@ariakit/react-components@0.7.2-VnozTUXqAW_lkge2E6xscw/node_modules/@ariakit/react-components/dist/tooltip/tooltip-store.js
+// node_modules/.store/@ariakit/react-components@0.7.3-rH88o3nQZaWWSiySEeUWWA/node_modules/@ariakit/react-components/dist/popover/popover-store.js
+	function usePopoverStoreProps(store, update, props) {
+		useUpdateEffect$1(update, [props.popover, update]);
+		useStoreProps(store, props, "placement");
+		return useDialogStoreProps(store, update, props);
+	}
+
+// node_modules/.store/@ariakit/react-components@0.7.3-rH88o3nQZaWWSiySEeUWWA/node_modules/@ariakit/react-components/dist/hovercard/hovercard-store.js
+	function useHovercardStoreProps(store, update, props) {
+		useStoreProps(store, props, "timeout");
+		useStoreProps(store, props, "showTimeout");
+		useStoreProps(store, props, "hideTimeout");
+		return usePopoverStoreProps(store, update, props);
+	}
+
+// node_modules/.store/@ariakit/react-components@0.7.3-rH88o3nQZaWWSiySEeUWWA/node_modules/@ariakit/react-components/dist/tooltip/tooltip-store.js
 	function useTooltipStoreProps(store, update, props) {
 		useStoreProps(store, props, "type");
 		useStoreProps(store, props, "skipTimeout");
@@ -31576,7 +32030,7 @@ If there's a particular need for this, please submit a feature request at https:
 		return useTooltipStoreProps(store, update, props);
 	}
 
-// node_modules/.store/@ariakit/react-components@0.7.2-VnozTUXqAW_lkge2E6xscw/node_modules/@ariakit/react-components/dist/menubar/menubar-context.js
+// node_modules/.store/@ariakit/react-components@0.7.3-rH88o3nQZaWWSiySEeUWWA/node_modules/@ariakit/react-components/dist/menubar/menubar-context.js
 	const menubar = createStoreContext([CompositeContextProvider], [CompositeScopedContextProvider]);
 	/**
 	* Returns the menubar store from the nearest menubar container.
@@ -31597,7 +32051,7 @@ If there's a particular need for this, please submit a feature request at https:
 	const MenubarContextProvider = menubar.ContextProvider;
 	const MenubarScopedContextProvider = menubar.ScopedContextProvider;
 
-// node_modules/.store/@ariakit/react-components@0.7.2-VnozTUXqAW_lkge2E6xscw/node_modules/@ariakit/react-components/dist/button/button.js
+// node_modules/.store/@ariakit/react-components@0.7.3-rH88o3nQZaWWSiySEeUWWA/node_modules/@ariakit/react-components/dist/button/button.js
 	const TagName$32 = "button";
 	/**
 	* Returns props to create a `Button` component. If the element is not a native
@@ -31643,7 +32097,7 @@ If there's a particular need for this, please submit a feature request at https:
 		return createElement$5(TagName$32, htmlProps);
 	});
 
-// node_modules/.store/@ariakit/react-components@0.7.2-VnozTUXqAW_lkge2E6xscw/node_modules/@ariakit/react-components/dist/disclosure/disclosure.js
+// node_modules/.store/@ariakit/react-components@0.7.3-rH88o3nQZaWWSiySEeUWWA/node_modules/@ariakit/react-components/dist/disclosure/disclosure.js
 	const TagName$31 = "button";
 	const symbol$1 = Symbol("disclosure");
 	const releasedElements = /* @__PURE__ */ new WeakMap();
@@ -31735,7 +32189,7 @@ If there's a particular need for this, please submit a feature request at https:
 		return createElement$5(TagName$31, htmlProps);
 	});
 
-// node_modules/.store/@ariakit/react-components@0.7.2-VnozTUXqAW_lkge2E6xscw/node_modules/@ariakit/react-components/dist/dialog/dialog-disclosure.js
+// node_modules/.store/@ariakit/react-components@0.7.3-rH88o3nQZaWWSiySEeUWWA/node_modules/@ariakit/react-components/dist/dialog/dialog-disclosure.js
 	const TagName$30 = "button";
 	/**
 	* Returns props to create a `DialogDisclosure` component.
@@ -31780,7 +32234,7 @@ If there's a particular need for this, please submit a feature request at https:
 		return createElement$5(TagName$30, htmlProps);
 	});
 
-// node_modules/.store/@ariakit/react-components@0.7.2-VnozTUXqAW_lkge2E6xscw/node_modules/@ariakit/react-components/dist/popover/popover-disclosure.js
+// node_modules/.store/@ariakit/react-components@0.7.3-rH88o3nQZaWWSiySEeUWWA/node_modules/@ariakit/react-components/dist/popover/popover-disclosure.js
 	const TagName$29 = "button";
 	/**
 	* Returns props to create a `PopoverDisclosure` component.
@@ -31824,7 +32278,7 @@ If there's a particular need for this, please submit a feature request at https:
 		return createElement$5(TagName$29, htmlProps);
 	});
 
-// node_modules/.store/@ariakit/react-components@0.7.2-VnozTUXqAW_lkge2E6xscw/node_modules/@ariakit/react-components/dist/popover/popover-disclosure-arrow.js
+// node_modules/.store/@ariakit/react-components@0.7.3-rH88o3nQZaWWSiySEeUWWA/node_modules/@ariakit/react-components/dist/popover/popover-disclosure-arrow.js
 	const TagName$28 = "span";
 	const pointsMap = {
 		top: "4,10 8,6 12,10",
@@ -31898,7 +32352,7 @@ If there's a particular need for this, please submit a feature request at https:
 		return createElement$5(TagName$28, htmlProps);
 	});
 
-// node_modules/.store/@ariakit/react-components@0.7.2-VnozTUXqAW_lkge2E6xscw/node_modules/@ariakit/react-components/dist/radio/radio-context.js
+// node_modules/.store/@ariakit/react-components@0.7.3-rH88o3nQZaWWSiySEeUWWA/node_modules/@ariakit/react-components/dist/radio/radio-context.js
 	const ctx$1 = createStoreContext([CompositeContextProvider], [CompositeScopedContextProvider]);
 	/**
 	* Returns the radio store from the nearest radio container.
@@ -31920,7 +32374,7 @@ If there's a particular need for this, please submit a feature request at https:
 	const RadioScopedContextProvider = ctx$1.ScopedContextProvider;
 	const RadioGroupDisabledContext = (0, react$1.createContext)(false);
 
-// node_modules/.store/@ariakit/react-components@0.7.2-VnozTUXqAW_lkge2E6xscw/node_modules/@ariakit/react-components/dist/radio/radio.js
+// node_modules/.store/@ariakit/react-components@0.7.3-rH88o3nQZaWWSiySEeUWWA/node_modules/@ariakit/react-components/dist/radio/radio.js
 	const TagName$27 = "input";
 	function getIsChecked(value, storeValue) {
 		if (storeValue === void 0) return;
@@ -32058,10 +32512,10 @@ If there's a particular need for this, please submit a feature request at https:
 		return createElement$5(TagName$27, htmlProps);
 	}));
 
-// node_modules/.store/@ariakit/react-components@0.7.2-VnozTUXqAW_lkge2E6xscw/node_modules/@ariakit/react-components/dist/group/group-label-context.js
+// node_modules/.store/@ariakit/react-components@0.7.3-rH88o3nQZaWWSiySEeUWWA/node_modules/@ariakit/react-components/dist/group/group-label-context.js
 	const GroupLabelContext = (0, react$1.createContext)(void 0);
 
-// node_modules/.store/@ariakit/react-components@0.7.2-VnozTUXqAW_lkge2E6xscw/node_modules/@ariakit/react-components/dist/group/group.js
+// node_modules/.store/@ariakit/react-components@0.7.3-rH88o3nQZaWWSiySEeUWWA/node_modules/@ariakit/react-components/dist/group/group.js
 	const TagName$26 = "div";
 	/**
 	* Returns props to create a `Group` component.
@@ -32100,7 +32554,7 @@ If there's a particular need for this, please submit a feature request at https:
 		return createElement$5(TagName$26, htmlProps);
 	});
 
-// node_modules/.store/@ariakit/react-components@0.7.2-VnozTUXqAW_lkge2E6xscw/node_modules/@ariakit/react-components/dist/radio/radio-group.js
+// node_modules/.store/@ariakit/react-components@0.7.3-rH88o3nQZaWWSiySEeUWWA/node_modules/@ariakit/react-components/dist/radio/radio-group.js
 	const TagName$25 = "div";
 	function isCheckedRadio(element) {
 		if (!element) return false;
@@ -32186,7 +32640,7 @@ If there's a particular need for this, please submit a feature request at https:
 		return createElement$5(TagName$25, htmlProps);
 	});
 
-// node_modules/.store/@ariakit/react-components@0.7.2-VnozTUXqAW_lkge2E6xscw/node_modules/@ariakit/react-components/dist/group/group-label.js
+// node_modules/.store/@ariakit/react-components@0.7.3-rH88o3nQZaWWSiySEeUWWA/node_modules/@ariakit/react-components/dist/group/group-label.js
 	const TagName$24 = "div";
 	/**
 	* Returns props to create a `GroupLabel` component. This hook must be used in a
@@ -32253,7 +32707,7 @@ If there's a particular need for this, please submit a feature request at https:
 		};
 	}
 
-// node_modules/.store/@ariakit/react-components@0.7.2-VnozTUXqAW_lkge2E6xscw/node_modules/@ariakit/react-components/dist/radio/radio-store.js
+// node_modules/.store/@ariakit/react-components@0.7.3-rH88o3nQZaWWSiySEeUWWA/node_modules/@ariakit/react-components/dist/radio/radio-store.js
 	function useRadioStoreProps(store, update, props) {
 		store = useCompositeStoreProps(store, update, props);
 		useStoreProps(store, props, "value", "setValue");
@@ -32279,7 +32733,7 @@ If there's a particular need for this, please submit a feature request at https:
 		return useRadioStoreProps(store, update, props);
 	}
 
-// node_modules/.store/@ariakit/react-components@0.7.2-VnozTUXqAW_lkge2E6xscw/node_modules/@ariakit/react-components/dist/composite/composite-typeahead.js
+// node_modules/.store/@ariakit/react-components@0.7.3-rH88o3nQZaWWSiySEeUWWA/node_modules/@ariakit/react-components/dist/composite/composite-typeahead.js
 	const TagName$23 = "div";
 	const typeaheadStates = /* @__PURE__ */ new WeakMap();
 	function getTypeaheadState(store) {
@@ -32402,7 +32856,7 @@ If there's a particular need for this, please submit a feature request at https:
 		return createElement$5(TagName$23, htmlProps);
 	});
 
-// node_modules/.store/@ariakit/react-components@0.7.2-VnozTUXqAW_lkge2E6xscw/node_modules/@ariakit/react-components/dist/select/select-arrow.js
+// node_modules/.store/@ariakit/react-components@0.7.3-rH88o3nQZaWWSiySEeUWWA/node_modules/@ariakit/react-components/dist/select/select-arrow.js
 	const TagName$22 = "span";
 	/**
 	* Returns props to create a `SelectArrow` component.
@@ -32458,7 +32912,7 @@ If there's a particular need for this, please submit a feature request at https:
 		return createElement$5(TagName$22, htmlProps);
 	});
 
-// node_modules/.store/@ariakit/react-components@0.7.2-VnozTUXqAW_lkge2E6xscw/node_modules/@ariakit/react-components/dist/select/select.js
+// node_modules/.store/@ariakit/react-components@0.7.3-rH88o3nQZaWWSiySEeUWWA/node_modules/@ariakit/react-components/dist/select/select.js
 	const TagName$21 = "button";
 	function getSelectedValues(select) {
 		return Array.from(select.selectedOptions).map((option) => option.value);
@@ -32650,7 +33104,7 @@ If there's a particular need for this, please submit a feature request at https:
 		return createElement$5(TagName$21, htmlProps);
 	});
 
-// node_modules/.store/@ariakit/react-components@0.7.2-VnozTUXqAW_lkge2E6xscw/node_modules/@ariakit/react-components/dist/composite/composite-group.js
+// node_modules/.store/@ariakit/react-components@0.7.3-rH88o3nQZaWWSiySEeUWWA/node_modules/@ariakit/react-components/dist/composite/composite-group.js
 	const TagName$20 = "div";
 	/**
 	* Returns props to create a `CompositeGroup` component.
@@ -32696,7 +33150,7 @@ If there's a particular need for this, please submit a feature request at https:
 		return createElement$5(TagName$20, htmlProps);
 	});
 
-// node_modules/.store/@ariakit/react-components@0.7.2-VnozTUXqAW_lkge2E6xscw/node_modules/@ariakit/react-components/dist/composite/composite-group-label.js
+// node_modules/.store/@ariakit/react-components@0.7.3-rH88o3nQZaWWSiySEeUWWA/node_modules/@ariakit/react-components/dist/composite/composite-group-label.js
 	const TagName$19 = "div";
 	/**
 	* Returns props to create a `CompositeGroupLabel` component. This hook must be
@@ -32737,7 +33191,7 @@ If there's a particular need for this, please submit a feature request at https:
 		return createElement$5(TagName$19, htmlProps);
 	});
 
-// node_modules/.store/@ariakit/react-components@0.7.2-VnozTUXqAW_lkge2E6xscw/node_modules/@ariakit/react-components/dist/composite/composite-hover.js
+// node_modules/.store/@ariakit/react-components@0.7.3-rH88o3nQZaWWSiySEeUWWA/node_modules/@ariakit/react-components/dist/composite/composite-hover.js
 	const TagName$18 = "div";
 	function hoveringInside(event) {
 		const nextElement = event.relatedTarget;
@@ -32840,7 +33294,7 @@ If there's a particular need for this, please submit a feature request at https:
 		return createElement$5(TagName$18, htmlProps);
 	}));
 
-// node_modules/.store/@ariakit/react-components@0.7.2-VnozTUXqAW_lkge2E6xscw/node_modules/@ariakit/react-components/dist/select/select-item.js
+// node_modules/.store/@ariakit/react-components@0.7.3-rH88o3nQZaWWSiySEeUWWA/node_modules/@ariakit/react-components/dist/select/select-item.js
 	const TagName$17 = "div";
 	function isSelected(storeValue, itemValue) {
 		if (itemValue == null) return;
@@ -32980,10 +33434,10 @@ If there's a particular need for this, please submit a feature request at https:
 		return createElement$5(TagName$17, htmlProps);
 	}));
 
-// node_modules/.store/@ariakit/react-components@0.7.2-VnozTUXqAW_lkge2E6xscw/node_modules/@ariakit/react-components/dist/checkbox/checkbox-checked-context.js
+// node_modules/.store/@ariakit/react-components@0.7.3-rH88o3nQZaWWSiySEeUWWA/node_modules/@ariakit/react-components/dist/checkbox/checkbox-checked-context.js
 	const CheckboxCheckedContext = (0, react$1.createContext)(false);
 
-// node_modules/.store/@ariakit/react-components@0.7.2-VnozTUXqAW_lkge2E6xscw/node_modules/@ariakit/react-components/dist/checkbox/checkbox-check.js
+// node_modules/.store/@ariakit/react-components@0.7.3-rH88o3nQZaWWSiySEeUWWA/node_modules/@ariakit/react-components/dist/checkbox/checkbox-check.js
 	const TagName$16 = "span";
 	const checkmark = /* @__PURE__ */ (0, react_jsx_runtime.jsx)("svg", {
 		display: "block",
@@ -33051,7 +33505,7 @@ If there's a particular need for this, please submit a feature request at https:
 		return createElement$5(TagName$16, htmlProps);
 	});
 
-// node_modules/.store/@ariakit/react-components@0.7.2-VnozTUXqAW_lkge2E6xscw/node_modules/@ariakit/react-components/dist/select/select-item-check.js
+// node_modules/.store/@ariakit/react-components@0.7.3-rH88o3nQZaWWSiySEeUWWA/node_modules/@ariakit/react-components/dist/select/select-item-check.js
 	const TagName$15 = "span";
 	/**
 	* Returns props to create a `SelectItemCheck` component. This hook must be used
@@ -33109,7 +33563,7 @@ If there's a particular need for this, please submit a feature request at https:
 		return createElement$5(TagName$15, htmlProps);
 	});
 
-// node_modules/.store/@ariakit/react-components@0.7.2-VnozTUXqAW_lkge2E6xscw/node_modules/@ariakit/react-components/dist/select/select-label.js
+// node_modules/.store/@ariakit/react-components@0.7.3-rH88o3nQZaWWSiySEeUWWA/node_modules/@ariakit/react-components/dist/select/select-label.js
 	const TagName$14 = "div";
 	/**
 	* Returns props to create a `SelectLabel` component. Since it's not a native
@@ -33177,7 +33631,7 @@ If there's a particular need for this, please submit a feature request at https:
 		return createElement$5(TagName$14, htmlProps);
 	}));
 
-// node_modules/.store/@ariakit/react-components@0.7.2-VnozTUXqAW_lkge2E6xscw/node_modules/@ariakit/react-components/dist/select/select-list.js
+// node_modules/.store/@ariakit/react-components@0.7.3-rH88o3nQZaWWSiySEeUWWA/node_modules/@ariakit/react-components/dist/select/select-list.js
 	const TagName$13 = "div";
 	const SelectListContext = (0, react$1.createContext)(null);
 	/**
@@ -33311,7 +33765,7 @@ If there's a particular need for this, please submit a feature request at https:
 		return createElement$5(TagName$13, htmlProps);
 	});
 
-// node_modules/.store/@ariakit/react-components@0.7.2-VnozTUXqAW_lkge2E6xscw/node_modules/@ariakit/react-components/dist/select/select-popover.js
+// node_modules/.store/@ariakit/react-components@0.7.3-rH88o3nQZaWWSiySEeUWWA/node_modules/@ariakit/react-components/dist/select/select-popover.js
 	const TagName$12 = "div";
 	/**
 	* Returns props to create a `SelectPopover` component.
@@ -33461,7 +33915,7 @@ If there's a particular need for this, please submit a feature request at https:
 		};
 	}
 
-// node_modules/.store/@ariakit/react-components@0.7.2-VnozTUXqAW_lkge2E6xscw/node_modules/@ariakit/react-components/dist/select/select-store.js
+// node_modules/.store/@ariakit/react-components@0.7.3-rH88o3nQZaWWSiySEeUWWA/node_modules/@ariakit/react-components/dist/select/select-store.js
 /** @deprecated Use `useComboboxStoreOptions` instead. */
 	function useSelectStoreOptions(props) {
 		const combobox = useComboboxProviderContext();
@@ -33484,7 +33938,7 @@ If there's a particular need for this, please submit a feature request at https:
 		return useSelectStoreProps(store, update, props);
 	}
 
-// node_modules/.store/@ariakit/react-components@0.7.2-VnozTUXqAW_lkge2E6xscw/node_modules/@ariakit/react-components/dist/composite/composite-row.js
+// node_modules/.store/@ariakit/react-components@0.7.3-rH88o3nQZaWWSiySEeUWWA/node_modules/@ariakit/react-components/dist/composite/composite-row.js
 	const TagName$11 = "div";
 	/**
 	* Returns props to create a `CompositeRow` component. Wrapping `CompositeItem`
@@ -33573,7 +34027,7 @@ If there's a particular need for this, please submit a feature request at https:
 		};
 	}
 
-// node_modules/.store/@ariakit/react-components@0.7.2-VnozTUXqAW_lkge2E6xscw/node_modules/@ariakit/react-components/dist/checkbox/checkbox-store.js
+// node_modules/.store/@ariakit/react-components@0.7.3-rH88o3nQZaWWSiySEeUWWA/node_modules/@ariakit/react-components/dist/checkbox/checkbox-store.js
 	function useCheckboxStoreProps(store, update, props) {
 		useUpdateEffect$1(update, [props.store, update]);
 		useStoreProps(store, props, "value", "setValue");
@@ -33584,7 +34038,7 @@ If there's a particular need for this, please submit a feature request at https:
 		return useCheckboxStoreProps(store, update, props);
 	}
 
-// node_modules/.store/@ariakit/react-components@0.7.2-VnozTUXqAW_lkge2E6xscw/node_modules/@ariakit/react-components/dist/checkbox/checkbox-context.js
+// node_modules/.store/@ariakit/react-components@0.7.3-rH88o3nQZaWWSiySEeUWWA/node_modules/@ariakit/react-components/dist/checkbox/checkbox-context.js
 	const ctx = createStoreContext();
 	/**
 	* Returns the checkbox store from the nearest checkbox container.
@@ -33605,7 +34059,7 @@ If there's a particular need for this, please submit a feature request at https:
 	const CheckboxContextProvider = ctx.ContextProvider;
 	const CheckboxScopedContextProvider = ctx.ScopedContextProvider;
 
-// node_modules/.store/@ariakit/react-components@0.7.2-VnozTUXqAW_lkge2E6xscw/node_modules/@ariakit/react-components/dist/__chunks/BfmEgX8I.js
+// node_modules/.store/@ariakit/react-components@0.7.3-rH88o3nQZaWWSiySEeUWWA/node_modules/@ariakit/react-components/dist/__chunks/Cjpfejri.js
 	function getPrimitiveValue(value) {
 		if (Array.isArray(value)) return value.toString();
 		return value;
@@ -33742,7 +34196,7 @@ If there's a particular need for this, please submit a feature request at https:
 		return createElement$5(TagName$10, htmlProps);
 	});
 
-// node_modules/.store/@ariakit/react-components@0.7.2-VnozTUXqAW_lkge2E6xscw/node_modules/@ariakit/react-components/dist/menu/menu-context.js
+// node_modules/.store/@ariakit/react-components@0.7.3-rH88o3nQZaWWSiySEeUWWA/node_modules/@ariakit/react-components/dist/menu/menu-context.js
 	const menu = createStoreContext([CompositeContextProvider, HovercardContextProvider], [CompositeScopedContextProvider, HovercardScopedContextProvider]);
 	/**
 	* Returns the menu store from the nearest menu container.
@@ -33771,7 +34225,7 @@ If there's a particular need for this, please submit a feature request at https:
 	*/
 	const MenuListHiddenContext = (0, react$1.createContext)(false);
 
-// node_modules/.store/@ariakit/react-components@0.7.2-VnozTUXqAW_lkge2E6xscw/node_modules/@ariakit/react-components/dist/menu/menu-list.js
+// node_modules/.store/@ariakit/react-components@0.7.3-rH88o3nQZaWWSiySEeUWWA/node_modules/@ariakit/react-components/dist/menu/menu-list.js
 	const TagName$9 = "div";
 	function useAriaLabelledBy({ store, ...props }) {
 		const [id, setId] = (0, react$1.useState)(void 0);
@@ -33937,7 +34391,7 @@ If there's a particular need for this, please submit a feature request at https:
 		return createElement$5(TagName$9, htmlProps);
 	});
 
-// node_modules/.store/@ariakit/react-components@0.7.2-VnozTUXqAW_lkge2E6xscw/node_modules/@ariakit/react-components/dist/menu/menu.js
+// node_modules/.store/@ariakit/react-components@0.7.3-rH88o3nQZaWWSiySEeUWWA/node_modules/@ariakit/react-components/dist/menu/menu.js
 	const TagName$8 = "div";
 	/**
 	* Checks if the user is on something inside the menu that they can stay on: an
@@ -33969,7 +34423,7 @@ If there's a particular need for this, please submit a feature request at https:
 	* </Role>
 	* ```
 	*/
-	const useMenu = createHook(function useMenu({ store, modal: modalProp = false, portal = modalProp, hideOnEscape = true, autoFocusOnShow = true, hideOnHoverOutside, alwaysVisible, getPersistentElements, unstable_treeSnapshotKey, ...props }) {
+	const useMenu = createHook(function useMenu({ store, modal: modalProp = false, portal = modalProp, hideOnEscape = true, autoFocusOnShow = true, hideOnHoverOutside, hideWhenAnchorHidden = false, alwaysVisible, getPersistentElements, unstable_treeSnapshotKey, ...props }) {
 		const context = useMenuProviderContext();
 		store = store || context;
 		invariant$1(store, "Menu must receive a `store` prop or be wrapped in a MenuProvider component.");
@@ -34072,6 +34526,7 @@ If there's a particular need for this, please submit a feature request at https:
 		props = useHovercard({
 			store,
 			alwaysVisible,
+			hideWhenAnchorHidden,
 			initialFocus: initialFocusRef,
 			autoFocusOnShow: autoFocusOnShowProp,
 			finalFocus: finalFocusElement,
@@ -34143,7 +34598,7 @@ If there's a particular need for this, please submit a feature request at https:
 		return createElement$5(TagName$8, htmlProps);
 	}), useMenuProviderContext);
 
-// node_modules/.store/@ariakit/react-components@0.7.2-VnozTUXqAW_lkge2E6xscw/node_modules/@ariakit/react-components/dist/menu/menu-button.js
+// node_modules/.store/@ariakit/react-components@0.7.3-rH88o3nQZaWWSiySEeUWWA/node_modules/@ariakit/react-components/dist/menu/menu-button.js
 	const TagName$7 = "button";
 	function getInitialFocus(event, dir) {
 		return {
@@ -34264,6 +34719,8 @@ If there's a particular need for this, please submit a feature request at https:
 			focusable,
 			accessibleWhenDisabled,
 			...props,
+			hideOnClick: false,
+			blockHoverAfterHide: false,
 			unstable_showOnHoverWhenDisabled: showOnHoverWhenDisabled,
 			showOnHover: (event) => {
 				const getShowOnHover = () => {
@@ -34316,7 +34773,7 @@ If there's a particular need for this, please submit a feature request at https:
 		return createElement$5(TagName$7, withDefaultButtonType(htmlProps));
 	});
 
-// node_modules/.store/@ariakit/react-components@0.7.2-VnozTUXqAW_lkge2E6xscw/node_modules/@ariakit/react-components/dist/menu/menu-group.js
+// node_modules/.store/@ariakit/react-components@0.7.3-rH88o3nQZaWWSiySEeUWWA/node_modules/@ariakit/react-components/dist/menu/menu-group.js
 	const TagName$6 = "div";
 	/**
 	* Returns props to create a `MenuGroup` component.
@@ -34364,7 +34821,7 @@ If there's a particular need for this, please submit a feature request at https:
 		return createElement$5(TagName$6, htmlProps);
 	});
 
-// node_modules/.store/@ariakit/react-components@0.7.2-VnozTUXqAW_lkge2E6xscw/node_modules/@ariakit/react-components/dist/menu/menu-group-label.js
+// node_modules/.store/@ariakit/react-components@0.7.3-rH88o3nQZaWWSiySEeUWWA/node_modules/@ariakit/react-components/dist/menu/menu-group-label.js
 	const TagName$5 = "div";
 	/**
 	* Returns props to create a `MenuGroupLabel` component. This hook must be used
@@ -34406,7 +34863,7 @@ If there's a particular need for this, please submit a feature request at https:
 		return createElement$5(TagName$5, htmlProps);
 	});
 
-// node_modules/.store/@ariakit/react-components@0.7.2-VnozTUXqAW_lkge2E6xscw/node_modules/@ariakit/react-components/dist/menu/menu-item.js
+// node_modules/.store/@ariakit/react-components@0.7.3-rH88o3nQZaWWSiySEeUWWA/node_modules/@ariakit/react-components/dist/menu/menu-item.js
 	const TagName$4 = "div";
 	function menuHasFocus(compositeElement, items, currentTarget) {
 		if (!compositeElement) return false;
@@ -34520,7 +34977,7 @@ If there's a particular need for this, please submit a feature request at https:
 		return createElement$5(TagName$4, htmlProps);
 	}));
 
-// node_modules/.store/@ariakit/react-components@0.7.2-VnozTUXqAW_lkge2E6xscw/node_modules/@ariakit/react-components/dist/menu/menu-item-check.js
+// node_modules/.store/@ariakit/react-components@0.7.3-rH88o3nQZaWWSiySEeUWWA/node_modules/@ariakit/react-components/dist/menu/menu-item-check.js
 	const TagName$3 = "span";
 	/**
 	* Returns props to create a `MenuItemCheck` component.
@@ -34573,7 +35030,7 @@ If there's a particular need for this, please submit a feature request at https:
 		return createElement$5(TagName$3, htmlProps);
 	});
 
-// node_modules/.store/@ariakit/react-components@0.7.2-VnozTUXqAW_lkge2E6xscw/node_modules/@ariakit/react-components/dist/menu/menu-item-checkbox.js
+// node_modules/.store/@ariakit/react-components@0.7.3-rH88o3nQZaWWSiySEeUWWA/node_modules/@ariakit/react-components/dist/menu/menu-item-checkbox.js
 	const TagName$2 = "div";
 	function getValue$1(storeValue, value, checked) {
 		if (value === void 0) {
@@ -34709,7 +35166,7 @@ If there's a particular need for this, please submit a feature request at https:
 		return createElement$5(TagName$2, htmlProps);
 	}));
 
-// node_modules/.store/@ariakit/react-components@0.7.2-VnozTUXqAW_lkge2E6xscw/node_modules/@ariakit/react-components/dist/menu/menu-item-radio.js
+// node_modules/.store/@ariakit/react-components@0.7.3-rH88o3nQZaWWSiySEeUWWA/node_modules/@ariakit/react-components/dist/menu/menu-item-radio.js
 	const TagName$1 = "div";
 	function getValue(prevValue, value, checked) {
 		if (checked === void 0) return prevValue;
@@ -34888,7 +35345,7 @@ If there's a particular need for this, please submit a feature request at https:
 		};
 	}
 
-// node_modules/.store/@ariakit/react-components@0.7.2-VnozTUXqAW_lkge2E6xscw/node_modules/@ariakit/react-components/dist/menu/menu-store.js
+// node_modules/.store/@ariakit/react-components@0.7.3-rH88o3nQZaWWSiySEeUWWA/node_modules/@ariakit/react-components/dist/menu/menu-store.js
 	function useMenuStoreProps(store, update, props) {
 		useUpdateEffect$1(update, [
 			props.combobox,
@@ -34918,7 +35375,7 @@ If there's a particular need for this, please submit a feature request at https:
 		return useMenuStoreProps(store, update, props);
 	}
 
-// node_modules/.store/@ariakit/react-components@0.7.2-VnozTUXqAW_lkge2E6xscw/node_modules/@ariakit/react-components/dist/menu/menu-separator.js
+// node_modules/.store/@ariakit/react-components@0.7.3-rH88o3nQZaWWSiySEeUWWA/node_modules/@ariakit/react-components/dist/menu/menu-separator.js
 	const TagName = "hr";
 	/**
 	* Returns props to create a `MenuSeparator` component.
