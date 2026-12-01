@@ -36974,7 +36974,8 @@ Icon: ButtonIcon });
 				}
 			}
 		},
-		save({ attributes: { tagName: Tag } }) {
+		save({ attributes }) {
+			const { tagName: Tag } = attributes;
 			const blockProps = _wordpress_block_editor.useBlockProps.save();
 			const { className } = blockProps;
 			const newClasses = (className?.split(" ") || [])?.filter((cls) => cls !== "wp-block-comments");
