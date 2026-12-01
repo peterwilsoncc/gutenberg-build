@@ -33213,9 +33213,7 @@ Icon: ButtonIcon });
 				});
 			},
 			migrate: (0, _wordpress_compose.compose)(migrateWidth, migrate_font_family_default),
-			isEligible({ style, width }) {
-				return style?.typography?.fontFamily || typeof width === "number";
-			}
+			isEligible: ({ style, width }) => !!style?.typography?.fontFamily || typeof width === "number"
 		},
 		{
 			supports: {
@@ -33528,9 +33526,7 @@ Icon: ButtonIcon });
 				},
 				placeholder: { type: "string" }
 			},
-			isEligible(attribute) {
-				return attribute.className && attribute.className.includes("is-style-squared");
-			},
+			isEligible: (attribute) => !!attribute.className && attribute.className.includes("is-style-squared"),
 			migrate(attributes) {
 				let newClassName = attributes.className;
 				if (newClassName) newClassName = newClassName.replace(/is-style-squared[\s]?/, "").trim();
@@ -33670,11 +33666,11 @@ Icon: ButtonIcon });
 /**
 	* Updates the link attributes.
 	*
-	* @param {Object}  attributes               The current block attributes.
-	* @param {string}  attributes.rel           The current link rel attribute.
-	* @param {string}  attributes.url           The current link url.
-	* @param {boolean} attributes.opensInNewTab Whether the link should open in a new window.
-	* @param {boolean} attributes.nofollow      Whether the link should be marked as nofollow.
+	* @param attributes               The current block attributes.
+	* @param attributes.rel           The current link rel attribute.
+	* @param attributes.url           The current link url.
+	* @param attributes.opensInNewTab Whether the link should open in a new window.
+	* @param attributes.nofollow      Whether the link should be marked as nofollow.
 	*/
 	function getUpdatedLinkAttributes({ rel = "", url = "", opensInNewTab, nofollow }) {
 		let newLinkTarget;
@@ -34069,8 +34065,8 @@ Icon: ButtonIcon });
 /**
 	* Returns whether the given width value is a percentage.
 	*
-	* @param {string} width - The width value.
-	* @return {boolean} True if the width is a percentage value.
+	* @param width - The width value.
+	* @return True if the width is a percentage value.
 	*/
 	function isPercentageWidth(width) {
 		return typeof width === "string" && width.endsWith("%");
@@ -34078,8 +34074,8 @@ Icon: ButtonIcon });
 	/**
 	* Returns the width classes for the button based on the width attribute.
 	*
-	* @param {string} width - The width value (e.g., '25%', '50%', '75%', '100%', or custom value).
-	* @return {Object} Object with width-related class names as keys and true as values.
+	* @param width - The width value (e.g., '25%', '50%', '75%', '100%', or custom value).
+	* @return Object with width-related class names as keys and true as values.
 	*/
 	function getWidthClasses(width) {
 		if (!width) return {};
@@ -34144,15 +34140,15 @@ Icon: ButtonIcon });
 	* The canvas, the link popover, and this panel all write through the same
 	* `setText`, `setLink`, and `unlink` so the three surfaces can't drift.
 	*
-	* @param {Object}                   props
-	* @param {string}                   props.text           The button text.
-	* @param {string}                   props.url            The button link.
-	* @param {boolean}                  props.opensInNewTab  Whether the link opens in a new tab.
-	* @param {boolean}                  props.isTextEditable Whether the text field is enabled.
-	* @param {boolean}                  props.isLinkEditable Whether the link fields are shown.
-	* @param {( text: string ) => void} props.setText        Updates the button text.
-	* @param {( link: Object ) => void} props.setLink        Updates the link, new tab, and nofollow attributes.
-	* @param {() => void}               props.unlink         Removes the link and its attributes.
+	* @param props
+	* @param props.text           The button text.
+	* @param props.url            The button link.
+	* @param props.opensInNewTab  Whether the link opens in a new tab.
+	* @param props.isTextEditable Whether the text field is enabled.
+	* @param props.isLinkEditable Whether the link fields are shown.
+	* @param props.setText        Updates the button text.
+	* @param props.setLink        Updates the link, new tab, and nofollow attributes.
+	* @param props.unlink         Removes the link and its attributes.
 	*/
 	function ContentControls({ text, url, opensInNewTab, isTextEditable, isLinkEditable, setText, setLink, unlink }) {
 		const dropdownMenuProps = useToolsPanelDropdownMenuProps();
@@ -34224,8 +34220,8 @@ Icon: ButtonIcon });
 		const shadowProps = (0, _wordpress_block_editor.__experimentalGetShadowClassesAndStyles)(attributes);
 		const backgroundProps = (0, _wordpress_block_editor.useBackgroundProps)(attributes);
 		const dimensionsProps = (0, _wordpress_block_editor.__experimentalGetDimensionsClassesAndStyles)(attributes);
-		const ref = (0, _wordpress_element.useRef)();
-		const richTextRef = (0, _wordpress_element.useRef)();
+		const ref = (0, _wordpress_element.useRef)(null);
+		const richTextRef = (0, _wordpress_element.useRef)(null);
 		const blockProps = (0, _wordpress_block_editor.useBlockProps)({
 			ref: (0, _wordpress_compose.useMergeRefs)([setPopoverAnchor, ref]),
 			onKeyDown
@@ -34678,7 +34674,7 @@ Icon: ButtonIcon });
 
 // packages/block-library/build-module/buttons/deprecated.mjs
 /**
-	* @param {Object} attributes Block's attributes.
+	* @param attributes Block's attributes.
 	*/
 	const migrateWithLayout$2 = (attributes) => {
 		if (!!attributes.layout) return attributes;
@@ -34732,7 +34728,7 @@ Icon: ButtonIcon });
 			return /* @__PURE__ */ (0, react_jsx_runtime.jsx)("div", { children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_block_editor.InnerBlocks.Content, {}) });
 		},
 		isEligible({ align }) {
-			return align && [
+			return !!align && [
 				"center",
 				"left",
 				"right"
