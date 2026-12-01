@@ -19,15 +19,11 @@ function prefersReducedMotion() {
 /**
 * Tracks whether user is touching screen; used to differentiate behavior for
 * touch and mouse input.
-*
-* @type {boolean}
 */
 let isTouching = false;
 /**
 * Tracks the last time the screen was touched; used to differentiate behavior
 * for touch and mouse input.
-*
-* @type {number}
 */
 let lastTouchTime = 0;
 const touchStartEvent = {
@@ -38,15 +34,11 @@ const touchStartEvent = {
 /**
 * Elements made inert while the lightbox is open, so only those are restored
 * when it closes.
-*
-* @type {Element[]}
 */
 let inertElements = [];
 /**
 * Timer for the cleanup that runs after the close animation. Reopening the
 * lightbox cancels it, so it can't clear the new selection.
-*
-* @type {number|undefined}
 */
 let closeCleanupTimer;
 /**
@@ -80,7 +72,7 @@ const FLICK_MAX_DURATION_MS = 300;
 * and marks the single place that would change if the images were ever laid
 * out as a strip rather than one at a time.
 *
-* @return {number} The slide pitch in pixels.
+* @return The slide pitch in pixels.
 */
 function getSlidePitch() {
 	return window.innerWidth;
@@ -91,8 +83,8 @@ function getSlidePitch() {
 * Mirrors the `transform` the stylesheet gives `.lightbox-image-container`, so
 * an animation can start and end on values the element would hold on its own.
 *
-* @param {number} offset Offset from the resting position, in pixels.
-* @return {string} A CSS transform value.
+* @param offset Offset from the resting position, in pixels.
+* @return A CSS transform value.
 */
 function slideTransform(offset) {
 	return `translate(calc(-50% + ${offset}px), -50%)`;
@@ -100,8 +92,8 @@ function slideTransform(offset) {
 /**
 * Places the slides at a horizontal offset from rest.
 *
-* @param {Element[]} els    The slide elements.
-* @param {number}    offset Offset in pixels; 0 returns them to rest.
+* @param els    The slide elements.
+* @param offset Offset in pixels; 0 returns them to rest.
 */
 function setDragOffset(els, offset) {
 	els.forEach((el) => {
@@ -133,8 +125,8 @@ function resetTouchDrag() {
 /**
 * Resolves once an image is ready to be painted.
 *
-* @param {HTMLImageElement|null} img The image to wait for.
-* @return {Promise<void>} Resolves when the image is decoded or has failed.
+* @param img The image to wait for.
+* @return Resolves when the image is decoded or has failed.
 */
 async function waitForImage(img) {
 	await splitTask();
@@ -146,8 +138,9 @@ const focusableSelectors = [".wp-lightbox-close-button", ".wp-lightbox-navigatio
 /**
 * Returns the appropriate src URL for an image.
 *
-* @param {string} uploadedSrc - Full size image src.
-* @return {string} The source URL.
+* @param root0             Image metadata.
+* @param root0.uploadedSrc Full size image src.
+* @return The source URL.
 */
 function getImageSrc({ uploadedSrc }) {
 	return uploadedSrc || "data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=";
@@ -155,8 +148,9 @@ function getImageSrc({ uploadedSrc }) {
 /**
 * Returns the appropriate srcset for an image.
 *
-* @param {string} lightboxSrcset - Image srcset.
-* @return {string} The srcset value.
+* @param root0                Image metadata.
+* @param root0.lightboxSrcset Image srcset.
+* @return The srcset value.
 */
 function getImageSrcset({ lightboxSrcset }) {
 	return lightboxSrcset || "";
@@ -166,8 +160,8 @@ function getImageSrcset({ lightboxSrcset }) {
 * context, so only own properties of `state.metadata` are returned, never an
 * inherited one.
 *
-* @param {string} imageId Image ID.
-* @return {Object|undefined} The image metadata, if it exists.
+* @param imageId Image ID.
+* @return The image metadata, if it exists.
 */
 function getImageMetadata(imageId) {
 	const metadata = state.metadata[imageId];
@@ -459,8 +453,8 @@ const { state, actions, callbacks } = store("core/image", {
 					originalWidth = widthWithoutSpace;
 				}
 			}
-			const imgMaxWidth = parseFloat(state.selectedImage.targetWidth && state.selectedImage.targetWidth !== "none" ? state.selectedImage.targetWidth : naturalWidth);
-			const imgMaxHeight = parseFloat(state.selectedImage.targetHeight && state.selectedImage.targetHeight !== "none" ? state.selectedImage.targetHeight : naturalHeight);
+			const imgMaxWidth = parseFloat(state.selectedImage.targetWidth && state.selectedImage.targetWidth !== "none" ? state.selectedImage.targetWidth : String(naturalWidth));
+			const imgMaxHeight = parseFloat(state.selectedImage.targetHeight && state.selectedImage.targetHeight !== "none" ? state.selectedImage.targetHeight : String(naturalHeight));
 			const fullSizeRatio = imgMaxWidth / imgMaxHeight;
 			let containerWidth = imgMaxWidth;
 			let containerHeight = imgMaxHeight;

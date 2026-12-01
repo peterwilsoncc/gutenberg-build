@@ -54718,10 +54718,10 @@ Icon: ButtonIcon });
 	* selected size may not exist on the edited image; fall back to full when it
 	* doesn't.
 	*
-	* @param {string|undefined} sizeSlug   The block's currently selected size.
-	* @param {Object}           attachment The new attachment record.
+	* @param sizeSlug   The block's currently selected size.
+	* @param attachment The new attachment record.
 	*
-	* @return {Object|undefined} Attributes to apply, if any.
+	* @return Attributes to apply, if any.
 	*/
 	function getNewAttachmentSizeAttributes(sizeSlug, attachment) {
 		const sizes = attachment.media_details?.sizes;
@@ -54743,10 +54743,10 @@ Icon: ButtonIcon });
 	* at, so both are left alone. When the record doesn't carry the field, the
 	* existing link is kept rather than cleared.
 	*
-	* @param {string|undefined} linkDestination The block's link destination.
-	* @param {Object}           attachment      The new attachment record.
+	* @param linkDestination The block's link destination.
+	* @param attachment      The new attachment record.
 	*
-	* @return {Object|undefined} Attributes to apply, if any.
+	* @return Attributes to apply, if any.
 	*/
 	function getNewAttachmentLinkAttributes(linkDestination, attachment) {
 		if (linkDestination === "media") return attachment.source_url ? { href: attachment.source_url } : void 0;
@@ -54764,11 +54764,11 @@ Icon: ButtonIcon });
 	* was before the edit. Everything else the user set on the block — dimensions,
 	* lightbox, title, custom links — is left untouched.
 	*
-	* @param {Object}           blockAttributes The block's current attributes.
-	* @param {Object|undefined} attachment      The new attachment record.
+	* @param blockAttributes The block's current attributes.
+	* @param attachment      The new attachment record.
 	*
-	* @return {Object|undefined} Attributes to apply, or undefined when the
-	*                            attachment record isn't known yet.
+	* @return Attributes to apply, or undefined when the
+	*         attachment record isn't known yet.
 	*/
 	function getNewAttachmentImageBlockAttributes(blockAttributes, attachment) {
 		if (!attachment) return;
@@ -54803,7 +54803,7 @@ Icon: ButtonIcon });
 			linkDestination,
 			href
 		});
-		const mediaEditorMetadataBaselineRef = (0, _wordpress_element.useRef)();
+		const mediaEditorMetadataBaselineRef = (0, _wordpress_element.useRef)(void 0);
 		const mediaEditorMetadataSyncRequestRef = (0, _wordpress_element.useRef)(0);
 		(0, _wordpress_element.useEffect)(() => {
 			blockAttributesRef.current = {
@@ -55085,7 +55085,7 @@ Icon: ButtonIcon });
 			};
 		}, [clientId]);
 		const { getBlock, getSettings } = (0, _wordpress_data.useSelect)(_wordpress_block_editor.store);
-		const cropButtonRef = (0, _wordpress_element.useRef)();
+		const cropButtonRef = (0, _wordpress_element.useRef)(null);
 		const [pendingSwapUrl, setPendingSwapUrl] = (0, _wordpress_element.useState)();
 		const isSwappingMedia = !!pendingSwapUrl;
 		const handleMediaEditorModalClose = (0, _wordpress_element.useCallback)(() => cropButtonRef.current?.focus(), []);
@@ -55441,7 +55441,6 @@ Icon: ButtonIcon });
 							children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(MediaControl, {
 								mediaId: id,
 								mediaUrl: url,
-								alt,
 								filename: image?.media_details?.sizes?.full?.file || image?.slug || (0, _wordpress_url.getFilename)(url),
 								allowedTypes: ALLOWED_MEDIA_TYPES$7,
 								onSelect: onSelectImage,
@@ -55697,7 +55696,7 @@ Icon: ButtonIcon });
 // packages/block-library/build-module/image/use-max-width-observer.mjs
 	function useMaxWidthObserver() {
 		const [contentResizeListener, { width }] = (0, _wordpress_compose.useResizeObserver)();
-		const observerRef = (0, _wordpress_element.useRef)();
+		const observerRef = (0, _wordpress_element.useRef)(null);
 		return [/* @__PURE__ */ (0, react_jsx_runtime.jsx)("div", {
 			className: "wp-block",
 			"aria-hidden": "true",
@@ -55728,20 +55727,20 @@ Icon: ButtonIcon });
 	* Is the url for the image hosted externally. An externally hosted image has no
 	* id and is not a blob url.
 	*
-	* @param {number=} id  The id of the image.
-	* @param {string=} url The url of the image.
+	* @param id  The id of the image.
+	* @param url The url of the image.
 	*
-	* @return {boolean} Is the url an externally hosted url?
+	* @return Is the url an externally hosted url?
 	*/
 	const isExternalImage = (id, url) => url && !id && !(0, _wordpress_blob.isBlobURL)(url);
 	/**
 	* Checks if WP generated the specified image size. Size generation is skipped
 	* when the image is smaller than the said size.
 	*
-	* @param {Object} image
-	* @param {string} size
+	* @param image
+	* @param size
 	*
-	* @return {boolean} Whether or not it has default image size.
+	* @return Whether or not it has default image size.
 	*/
 	function hasSize(image, size) {
 		return "url" in (image?.sizes?.[size] ?? {}) || "source_url" in (image?.media_details?.sizes?.[size] ?? {});
@@ -55749,7 +55748,7 @@ Icon: ButtonIcon });
 	function ImageEdit({ attributes, setAttributes, isSelected: isSingleSelected, className, insertBlocksAfter, onReplace, context, clientId, __unstableParentLayout: parentLayout }) {
 		const { url = "", id, width, height, sizeSlug, aspectRatio, scale, align, metadata } = attributes;
 		const [temporaryURL, setTemporaryURL] = (0, _wordpress_element.useState)(attributes.blob);
-		const containerRef = (0, _wordpress_element.useRef)();
+		const containerRef = (0, _wordpress_element.useRef)(null);
 		const layoutType = parentLayout?.type || parentLayout?.default?.type;
 		const isMaxWidthContainerWidth = !layoutType || layoutType !== "flex" && layoutType !== "grid";
 		const [maxWidthObserver, maxContentWidth] = useMaxWidthObserver();
@@ -55777,7 +55776,7 @@ Icon: ButtonIcon });
 				type: "snackbar",
 				explicitDismiss: true
 			});
-			setTemporaryURL();
+			setTemporaryURL(void 0);
 			setAttributes({ blob: void 0 });
 		}
 		function onFilesPreUpload(files) {
@@ -55786,7 +55785,6 @@ Icon: ButtonIcon });
 		function onSelectImagesList(images) {
 			const win = containerRef.current?.ownerDocument.defaultView;
 			if (images.every((file) => file instanceof win.File)) {
-				/** @type {File[]} */
 				const files = images;
 				const rootClientId = getBlockRootClientId(clientId);
 				if (files.some((file) => !isValidFileType(file))) createErrorNotice((0, _wordpress_i18n.__)("If uploading to a gallery all files need to be image formats"), {
@@ -55806,34 +55804,35 @@ Icon: ButtonIcon });
 				onSelectImagesList(media);
 				return;
 			}
-			if (!media || !media.url) {
+			const singleMedia = media;
+			if (!singleMedia || !singleMedia.url) {
 				setAttributes({ blob: void 0 });
-				setTemporaryURL();
+				setTemporaryURL(void 0);
 				return;
 			}
-			if ((0, _wordpress_blob.isBlobURL)(media.url)) {
-				setTemporaryURL(media.url);
+			if ((0, _wordpress_blob.isBlobURL)(singleMedia.url)) {
+				setTemporaryURL(singleMedia.url);
 				return;
 			}
-			const { imageDefaultSize } = getSettings();
+			const imageDefaultSize = getSettings().imageDefaultSize;
 			let newSize = DEFAULT_MEDIA_SIZE_SLUG$2;
-			if (sizeSlug && hasSize(media, sizeSlug)) newSize = sizeSlug;
-			else if (hasSize(media, imageDefaultSize)) newSize = imageDefaultSize;
-			let mediaAttributes = pickRelevantMediaFiles(media, newSize);
+			if (sizeSlug && hasSize(singleMedia, sizeSlug)) newSize = sizeSlug;
+			else if (hasSize(singleMedia, imageDefaultSize)) newSize = imageDefaultSize;
+			let mediaAttributes = pickRelevantMediaFiles(singleMedia, newSize);
 			if (typeof mediaAttributes.caption === "string" && mediaAttributes.caption.includes("\n")) mediaAttributes.caption = mediaAttributes.caption.replace(/\n/g, "<br>");
 			if (!mediaAttributes.caption) {
 				const { caption: omittedCaption, ...restMediaAttributes } = mediaAttributes;
 				mediaAttributes = restMediaAttributes;
 			}
 			let additionalAttributes;
-			if (!media.id || media.id !== id) additionalAttributes = { sizeSlug: newSize };
+			if (!singleMedia.id || singleMedia.id !== id) additionalAttributes = { sizeSlug: newSize };
 			const linkDestination = attributes.linkDestination || getDefaultLinkDestination();
 			switch (linkDestination) {
 				case LINK_DESTINATION_MEDIA$1:
-					mediaAttributes.href = media.url;
+					mediaAttributes.href = singleMedia.url;
 					break;
 				case LINK_DESTINATION_ATTACHMENT$1:
-					mediaAttributes.href = media.link;
+					mediaAttributes.href = singleMedia.link;
 					break;
 				case LINK_DESTINATION_NONE$1: mediaAttributes.href = void 0;
 			}
@@ -55843,7 +55842,7 @@ Icon: ButtonIcon });
 				...additionalAttributes,
 				linkDestination
 			});
-			setTemporaryURL();
+			setTemporaryURL(void 0);
 		}
 		function onResetImage() {
 			setAttributes({
@@ -55854,7 +55853,7 @@ Icon: ButtonIcon });
 				caption: void 0,
 				blob: void 0
 			});
-			setTemporaryURL();
+			setTemporaryURL(void 0);
 		}
 		function onSelectURL(newURL) {
 			const normalizedNewURL = (0, _wordpress_url.getProtocol)(newURL) ? newURL : (0, _wordpress_url.prependHTTPS)(newURL);
@@ -55865,7 +55864,7 @@ Icon: ButtonIcon });
 					id: void 0,
 					sizeSlug: getSettings().imageDefaultSize
 				});
-				setTemporaryURL();
+				setTemporaryURL(void 0);
 			}
 		}
 		useUploadMediaFromBlobURL({
@@ -56197,8 +56196,8 @@ Icon: ButtonIcon });
 	* carried: the Video block has no equivalent, so copying them would leave
 	* attributes the target block cannot represent.
 	*
-	* @param {Object} attributes Source block attributes.
-	* @return {Object} Attributes to spread into the converted block.
+	* @param attributes Source block attributes.
+	* @return Attributes to spread into the converted block.
 	*/
 	function getCarriedGifConversionAttributes(attributes) {
 		const { align, anchor, className, style } = attributes;
@@ -56223,10 +56222,10 @@ Icon: ButtonIcon });
 	* the record is resolved. The Image block resolves the record while the block
 	* is selected, which is also when the block switcher can offer the transform.
 	*
-	* @param {number} id  Image attachment ID.
-	* @param {string} url Image block URL, used to cheaply skip non-GIF media.
-	* @return {Object|null} Companion details (absolute `src`/`poster` URLs and
-	*                       the GIF's intrinsic `width`/`height`), or `null`.
+	* @param id  Image attachment ID.
+	* @param url Image block URL, used to cheaply skip non-GIF media.
+	* @return Companion details (absolute `src`/`poster` URLs and
+	*         the GIF's intrinsic `width`/`height`), or `null`.
 	*/
 	function getAnimatedGifVideoCompanion(id, url) {
 		if (!id) return null;
