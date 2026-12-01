@@ -63812,12 +63812,11 @@ Icon: ButtonIcon });
 	/**
 	* Returns the blocks to be pasted from the clipboard event.
 	*
-	* @param event                    The clipboard event.
+	* @param event               The clipboard event.
 	* @param event.clipboardData
-	* @param canUserUseUnfilteredHTML Whether the user can or can't post unfiltered HTML.
 	* @return A list of blocks.
 	*/
-	function getPasteBlocks(event, canUserUseUnfilteredHTML) {
+	function getPasteBlocks(event) {
 		const { plainText, html, files } = getPasteEventData(event);
 		let blocks = [];
 		if (files.length) {
@@ -63830,8 +63829,7 @@ Icon: ButtonIcon });
 		} else blocks = (0, _wordpress_blocks.pasteHandler)({
 			HTML: html,
 			plainText,
-			mode: "BLOCKS",
-			canUserUseUnfilteredHTML
+			mode: "BLOCKS"
 		});
 		return blocks;
 	}
@@ -65279,7 +65277,7 @@ Icon: ButtonIcon });
 						__unstableDeleteSelection();
 					}
 				} else if (event.type === "paste" || event.type === "drop") {
-					const { __experimentalCanUserUseUnfilteredHTML: canUserUseUnfilteredHTML, mediaUpload } = getSettings();
+					const { mediaUpload } = getSettings();
 					const clipboardData = "dataTransfer" in event ? event.dataTransfer : event.clipboardData;
 					if (clipboardData.getData("rich-text") === "true") return;
 					const { plainText, html, files } = getPasteEventData({ clipboardData });
@@ -65299,8 +65297,7 @@ Icon: ButtonIcon });
 					} else blocks = (0, _wordpress_blocks.pasteHandler)({
 						HTML: html,
 						plainText,
-						mode: isFullySelected ? "BLOCKS" : "AUTO",
-						canUserUseUnfilteredHTML
+						mode: isFullySelected ? "BLOCKS" : "AUTO"
 					});
 					if (typeof blocks === "string") return;
 					if (isFullySelected) {
@@ -100077,7 +100074,7 @@ If there's a particular need for this, please submit a feature request at https:
 // packages/block-editor/build-module/components/list-view/use-clipboard-handler.mjs
 	function useClipboardHandler({ selectBlock }) {
 		const registry = (0, _wordpress_data.useRegistry)();
-		const { getBlockOrder, getBlockRootClientId, getBlocksByClientId, getPreviousBlockClientId, getSelectedBlockClientIds, getSettings, canInsertBlockType, canRemoveBlocks } = (0, _wordpress_data.useSelect)(store);
+		const { getBlockOrder, getBlockRootClientId, getBlocksByClientId, getPreviousBlockClientId, getSelectedBlockClientIds, canInsertBlockType, canRemoveBlocks } = (0, _wordpress_data.useSelect)(store);
 		const { flashBlock, removeBlocks, replaceBlocks, insertBlocks } = (0, _wordpress_data.useDispatch)(store);
 		const notifyCopy = useNotifyCopy();
 		return (0, _wordpress_compose.useRefEffect)((node) => {
@@ -100119,8 +100116,7 @@ If there's a particular need for this, please submit a feature request at https:
 					if (!blockToFocus) blockToFocus = getBlockOrder()[0];
 					updateFocusAndSelection(blockToFocus, shouldUpdateSelection);
 				} else if (event.type === "paste") {
-					const { __experimentalCanUserUseUnfilteredHTML: canUserUseUnfilteredHTML } = getSettings();
-					const blocks = getPasteBlocks(event, canUserUseUnfilteredHTML);
+					const blocks = getPasteBlocks(event);
 					if (selectedBlockClientIds.length === 1) {
 						const [selectedBlockClientId] = selectedBlockClientIds;
 						if (blocks.every((block) => canInsertBlockType(block.name, selectedBlockClientId))) {
@@ -107867,7 +107863,7 @@ If there's a particular need for this, please submit a feature request at https:
 		return function _onPaste(event) {
 			const pasteProps = event.type === "drop" ? getDropPasteProps(props.current, element, event) : props.current;
 			if (!pasteProps) return;
-			const { disableFormats, onChange, value, formatTypes, tagName, onReplace, __unstableEmbedURLOnPaste, preserveWhiteSpace, pastePlainText, registry } = pasteProps;
+			const { disableFormats, onChange, value, formatTypes, tagName, onReplace, __unstableEmbedURLOnPaste, pastePlainText, registry } = pasteProps;
 			if (!element.contains(event.target) && !ownsSelection$1(element)) return;
 			if (event.defaultPrevented) return;
 			const { clipboardData = event.dataTransfer } = event;
@@ -107915,8 +107911,7 @@ If there's a particular need for this, please submit a feature request at https:
 				HTML: html,
 				plainText,
 				mode,
-				tagName,
-				preserveWhiteSpace
+				tagName
 			});
 			if (typeof content === "string") {
 				pasteInline(content);
