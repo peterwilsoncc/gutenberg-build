@@ -106292,6 +106292,50 @@ If there's a particular need for this, please submit a feature request at https:
 		});
 	}
 
+// packages/editor/build-module/components/provider/template-around.mjs
+/**
+	* Post types that are rendered on their own unless the caller names a template
+	* to render around them: no template applies to them the way one applies to a
+	* page or a post.
+	*/
+	const POST_TYPES_RENDERED_ON_THEIR_OWN = [
+		"wp_template",
+		"wp_template_part",
+		"wp_block",
+		"wp_navigation"
+	];
+	/**
+	* Returns the template the canvas renders around a post.
+	*
+	* A caller editing a template can name that template as its template too, as
+	* the extensible site editor does. There is nothing to render around the
+	* template then.
+	*
+	* @param post     The post being edited.
+	* @param template The template the caller names for it.
+	* @return The template to render around the post, or `undefined` when there is none.
+	*/
+	function getTemplateAround(post, template) {
+		if (!template || template.id === post.id) return;
+		return template;
+	}
+	/**
+	* Returns whether a post is rendered on its own, with no template around it
+	* now or to come.
+	*
+	* A page or a post whose template has not loaded yet has no template around it
+	* for now, but one is coming. A template, a template part, a pattern or a
+	* navigation menu has none unless the caller names one, so its only rendering
+	* mode is `post-only`.
+	*
+	* @param post     The post being edited.
+	* @param template The template the caller names for it.
+	* @return Whether the post is rendered on its own.
+	*/
+	function isRenderedOnItsOwn(post, template) {
+		return POST_TYPES_RENDERED_ON_THEIR_OWN.includes(post.type ?? "") && !getTemplateAround(post, template);
+	}
+
 // packages/editor/build-module/components/provider/index.mjs
 	const { ExperimentalBlockEditorProvider } = unlock$5(_wordpress_block_editor.privateApis);
 	const { PatternsMenuItems } = unlock$5(_wordpress_patterns.privateApis);
@@ -106388,13 +106432,15 @@ If there's a particular need for this, please submit a feature request at https:
 	*
 	* @return {Object} The rendered ExperimentalEditorProvider component.
 	*/
-	const ExperimentalEditorProvider = withRegistryProvider(({ post, settings, recovery, initialEdits, initialViewport, renderingMode, children, BlockEditorProviderComponent = ExperimentalBlockEditorProvider, __unstableTemplate: template }) => {
+	const ExperimentalEditorProvider = withRegistryProvider(({ post, settings, recovery, initialEdits, initialViewport, renderingMode: requestedRenderingMode, children, BlockEditorProviderComponent = ExperimentalBlockEditorProvider, __unstableTemplate: template }) => {
 		const hasTemplate = !!template;
+		const renderedOnItsOwn = isRenderedOnItsOwn(post, template);
+		const renderingMode = requestedRenderingMode && renderedOnItsOwn ? "post-only" : requestedRenderingMode;
 		const { editorSettings, selection, isReady, mode, defaultMode, postTypeEntities, isInRevisionsMode, currentRevisionId, browserBackup } = (0, _wordpress_data.useSelect)((select) => {
 			const { getEditorSettings, getRenderingMode, __unstableIsEditorReady, getDefaultRenderingMode, isRevisionsMode: _isRevisionsMode, getCurrentRevisionId: _getCurrentRevisionId, getBrowserBackup: _getBrowserBackup } = unlock$5(select(store));
 			const { getEntitiesConfig, getEntityRecordEdits } = select(_wordpress_core_data.store);
-			const _mode = getRenderingMode();
-			const _defaultMode = renderingMode ?? getDefaultRenderingMode(post.type);
+			const _mode = renderedOnItsOwn ? "post-only" : getRenderingMode();
+			const _defaultMode = renderedOnItsOwn ? "post-only" : renderingMode ?? getDefaultRenderingMode(post.type);
 			/**
 			* To avoid content "flash", wait until rendering mode has been resolved.
 			* This is important for the initial render of the editor.
@@ -106420,6 +106466,7 @@ If there's a particular need for this, please submit a feature request at https:
 			post.type,
 			post.id,
 			hasTemplate,
+			renderedOnItsOwn,
 			renderingMode
 		]);
 		const shouldRenderTemplate = hasTemplate && mode !== "post-only";
