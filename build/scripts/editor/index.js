@@ -89831,7 +89831,6 @@ If there's a particular need for this, please submit a feature request at https:
 			if (!postContentClientId) return;
 			return select(_wordpress_block_editor.store).getClientIdsOfDescendants(postContentClientId);
 		}, []);
-		const prevHeadingLevelRef = (0, _wordpress_element.useRef)(1);
 		const headings = (0, _wordpress_element.useMemo)(() => computeOutlineHeadings(blocks), [blocks]);
 		const canvasDocument = useBlockElement$3(headings[0]?.clientId)?.ownerDocument;
 		if (headings.length < 1) return /* @__PURE__ */ (0, react_jsx_runtime.jsxs)("div", {
@@ -89858,10 +89857,10 @@ If there's a particular need for this, please submit a feature request at https:
 				},
 				isDisabled: hasOutlineItemsDisabled,
 				children: title
-			}), headings.map((item) => {
-				const isIncorrectLevel = item.level > prevHeadingLevelRef.current + 1;
+			}), headings.map((item, index) => {
+				const prevHeadingLevel = headings[index - 1]?.level ?? 1;
+				const isIncorrectLevel = item.level > prevHeadingLevel + 1;
 				const isValid = !item.isEmpty && !isIncorrectLevel && !!item.level && (item.level !== 1 || !hasMultipleH1 && !hasTitle);
-				prevHeadingLevelRef.current = item.level;
 				return /* @__PURE__ */ (0, react_jsx_runtime.jsxs)(TableOfContentsItem, {
 					level: `H${item.level}`,
 					isValid,
