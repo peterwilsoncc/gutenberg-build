@@ -5233,7 +5233,7 @@ _wordpress_theme = __toESM(_wordpress_theme, 1);
 	};
 
 // packages/block-library/build-module/accordion-heading/deprecated.mjs
-	var deprecated_default$38 = [
+	var deprecated_default$37 = [
 		{
 			attributes: {
 				openByDefault: {
@@ -5551,7 +5551,7 @@ _wordpress_theme = __toESM(_wordpress_theme, 1);
 		icon: accordion_heading_default,
 		edit: Edit$16,
 		save: save$49,
-		deprecated: deprecated_default$38
+		deprecated: deprecated_default$37
 	};
 	const init$113 = () => initBlock({
 		name: name$227,
@@ -31199,7 +31199,7 @@ Icon: ButtonIcon });
 	});
 
 // packages/block-library/build-module/audio/deprecated.mjs
-	var deprecated_default$37 = [{
+	const deprecated$23 = [{
 		attributes: {
 			src: {
 				type: "string",
@@ -31799,15 +31799,15 @@ Icon: ButtonIcon });
 	/**
 	* Renders the `core/audio` block on the editor.
 	*
-	* @param {Object}   props                   React props.
-	* @param {Object}   props.attributes        Block attributes: `blob`, `src`, `caption`, `id`, `autoplay`, `loop` and `preload`.
-	* @param {string}   props.className         Class name generated for the block.
-	* @param {Function} props.setAttributes     Callback for updating block attributes.
-	* @param {Function} props.onReplace         Callback for replacing this block with other blocks.
-	* @param {boolean}  props.isSelected        Whether the block is the only selected block.
-	* @param {Function} props.insertBlocksAfter Callback for inserting blocks after this one.
+	* @param props                   React props.
+	* @param props.attributes        Block attributes: `blob`, `src`, `caption`, `id`, `autoplay`, `loop` and `preload`.
+	* @param props.className         Class name generated for the block.
+	* @param props.setAttributes     Callback for updating block attributes.
+	* @param props.onReplace         Callback for replacing this block with other blocks.
+	* @param props.isSelected        Whether the block is the only selected block.
+	* @param props.insertBlocksAfter Callback for inserting blocks after this one.
 	*
-	* @return {React.JSX.Element} React element.
+	* @return React element.
 	*/
 	function AudioEdit({ attributes, className, setAttributes, onReplace, isSelected: isSingleSelected, insertBlocksAfter }) {
 		const { id, autoplay, loop, preload, src } = attributes;
@@ -31836,7 +31836,7 @@ Icon: ButtonIcon });
 					id: void 0,
 					blob: void 0
 				});
-				setTemporaryURL();
+				setTemporaryURL(void 0);
 			}
 		}
 		const { createErrorNotice } = (0, _wordpress_data.useDispatch)(_wordpress_notices.store);
@@ -31846,7 +31846,7 @@ Icon: ButtonIcon });
 		function onSelectAudio(media) {
 			if (!media || !media.url) {
 				setAttributes({ blob: void 0 });
-				setTemporaryURL();
+				setTemporaryURL(void 0);
 				return;
 			}
 			if ((0, _wordpress_blob.isBlobURL)(media.url)) {
@@ -31859,7 +31859,7 @@ Icon: ButtonIcon });
 				id: media.id,
 				caption: media.caption
 			});
-			setTemporaryURL();
+			setTemporaryURL(void 0);
 		}
 		function onResetAudio() {
 			setAttributes({
@@ -31868,7 +31868,7 @@ Icon: ButtonIcon });
 				caption: void 0,
 				blob: void 0
 			});
-			setTemporaryURL();
+			setTemporaryURL(void 0);
 		}
 		const classes = clsx(className, { "is-transient": !!temporaryURL });
 		const blockProps = (0, _wordpress_block_editor.useBlockProps)({ className: classes });
@@ -32127,7 +32127,7 @@ Icon: ButtonIcon });
 			viewportWidth: 350
 		},
 		transforms: transforms$39,
-		deprecated: deprecated_default$37,
+		deprecated: deprecated$23,
 		edit: AudioEdit,
 		save: save$47
 	};
@@ -92053,7 +92053,7 @@ Icon: ButtonIcon });
 			return select(_wordpress_block_editor.store).getSettings().mediaUpload;
 		}, []);
 		const [trackBeingEdited, setTrackBeingEdited] = (0, _wordpress_element.useState)(null);
-		const dropdownPopoverRef = (0, _wordpress_element.useRef)();
+		const dropdownPopoverRef = (0, _wordpress_element.useRef)(null);
 		const handleTrackSelect = (selectedTracks = [], appendTracks = false) => {
 			const existingTracksMap = new Map(tracks.map((track) => [track.id, track]));
 			const tracksToAdd = selectedTracks.map(({ id, title, url }) => {
@@ -92186,7 +92186,7 @@ Icon: ButtonIcon });
 		function onSelectVideo(media) {
 			if (!media || !media.url) {
 				setAttributes({ blob: void 0 });
-				setTemporaryURL();
+				setTemporaryURL(void 0);
 				return;
 			}
 			if ((0, _wordpress_blob.isBlobURL)(media.url)) {
@@ -92200,7 +92200,7 @@ Icon: ButtonIcon });
 				poster: media.image?.src !== media.icon ? media.image?.src : void 0,
 				caption: media.caption
 			});
-			setTemporaryURL();
+			setTemporaryURL(void 0);
 		}
 		function onResetVideo() {
 			setAttributes({
@@ -92210,7 +92210,7 @@ Icon: ButtonIcon });
 				caption: void 0,
 				blob: void 0
 			});
-			setTemporaryURL();
+			setTemporaryURL(void 0);
 		}
 		function onSelectURL(newSrc) {
 			if (newSrc !== src) {
@@ -92226,7 +92226,7 @@ Icon: ButtonIcon });
 					id: void 0,
 					poster: void 0
 				});
-				setTemporaryURL();
+				setTemporaryURL(void 0);
 			}
 		}
 		const { createErrorNotice } = (0, _wordpress_data.useDispatch)(_wordpress_notices.store);
