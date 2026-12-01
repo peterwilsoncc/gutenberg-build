@@ -9602,7 +9602,7 @@ function TitleView({ item }) {
 * The JavaScript parts of the title field; its data is in `field.php`.
 */
 const fieldExtensions = {
-	getValue: ({ item }) => getItemTitle(item),
+	getValue: ({ item }) => getRawContent(item.title),
 	render: TitleView
 };
 
