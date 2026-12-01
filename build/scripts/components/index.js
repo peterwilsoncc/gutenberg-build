@@ -76748,6 +76748,7 @@ The screen with id ${screen.id} will not be added.`);
 	const MIN_GAIN = .2;
 	const MAX_GAIN = 2;
 	const MAX_SETTLES = 10;
+	const LOW_GAINS_TO_STOP_FOLLOWING = 2;
 	function getMaxGain(matrix, direction) {
 		const scale = getAxisScale(matrix);
 		const [x, y] = getHandleVector(direction);
@@ -76781,6 +76782,7 @@ The screen with id ${screen.id} will not be added.`);
 				handleElement: event.currentTarget,
 				gain: 1,
 				maxGain: getMaxGain(matrix, direction),
+				lowGains: 0,
 				settles: 0,
 				isSettling: false
 			};
@@ -76827,8 +76829,13 @@ The screen with id ${screen.id} will not be added.`);
 					x: handle.x - drag.last.handle.x,
 					y: handle.y - drag.last.handle.y
 				});
-				if (gain !== void 0 && gain < MIN_GAIN) drag.cannotFollow = true;
-				else if (gain !== void 0 && gain <= drag.maxGain) drag.gain = gain;
+				if (gain !== void 0 && gain < MIN_GAIN) {
+					drag.lowGains++;
+					if (drag.lowGains >= LOW_GAINS_TO_STOP_FOLLOWING) drag.cannotFollow = true;
+				} else if (gain !== void 0) {
+					drag.lowGains = 0;
+					if (gain <= drag.maxGain) drag.gain = gain;
+				}
 			}
 			drag.last = {
 				size,
