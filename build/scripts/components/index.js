@@ -65753,17 +65753,25 @@ VisualLabel });
 		const elements = gradients ?? duotones ?? colors;
 		const duotoneColorPalette = (0, _wordpress_element.useMemo)(() => getUsableDuotoneColors(colorPalette), [colorPalette]);
 		const [isEditing, setIsEditing] = (0, _wordpress_element.useState)(false);
-		const [editingElement, setEditingElement] = (0, _wordpress_element.useState)(null);
-		const isAdding = isEditing && !!editingElement && elements[editingElement] && !elements[editingElement].slug;
+		const [editingTarget, setEditingTarget] = (0, _wordpress_element.useState)(null);
+		const editingElement = editingTarget && editingTarget.index < elements.length && elements[editingTarget.index].slug === editingTarget.slug ? editingTarget.index : null;
+		if (editingTarget && editingElement === null) setEditingTarget(null);
 		const hasElements = elements.length > 0;
 		const debounceOnChange = (0, _wordpress_compose.useDebounce)(onChange, 100);
 		const onSelectPaletteItem = (0, _wordpress_element.useCallback)((value, newEditingElementIndex) => {
 			const selectedElement = newEditingElementIndex === void 0 ? void 0 : elements[newEditingElementIndex];
-			if (!!selectedElement && selectedElement[variant === "gradient" ? "gradient" : "color"] === value) setEditingElement(newEditingElementIndex);
+			if (newEditingElementIndex !== void 0 && !!selectedElement && selectedElement[variant === "gradient" ? "gradient" : "color"] === value) setEditingTarget({
+				index: newEditingElementIndex,
+				slug: selectedElement.slug
+			});
 			else setIsEditing(true);
 		}, [variant, elements]);
 		const onSelectDuotoneItem = (0, _wordpress_element.useCallback)((value, newEditingElementIndex) => {
-			if (newEditingElementIndex !== void 0 && (duotones ?? [])[newEditingElementIndex]) setEditingElement(newEditingElementIndex);
+			const selectedDuotone = newEditingElementIndex === void 0 ? void 0 : duotones?.[newEditingElementIndex];
+			if (newEditingElementIndex !== void 0 && selectedDuotone) setEditingTarget({
+				index: newEditingElementIndex,
+				slug: selectedDuotone.slug
+			});
 			else setIsEditing(true);
 		}, [duotones]);
 		const addColorRef = (0, _wordpress_element.useRef)(null);
@@ -65785,14 +65793,13 @@ VisualLabel });
 							size: "small",
 							onClick: () => {
 								setIsEditing(false);
-								setEditingElement(null);
+								setEditingTarget(null);
 							},
 							children: (0, _wordpress_i18n.__)("Done")
 						}),
 						!canOnlyChangeValues && /* @__PURE__ */ (0, react_jsx_runtime.jsx)(Button, {
 							ref: addColorRef,
 							size: "small",
-							isPressed: isAdding,
 							icon: plus_default,
 							label: getAddLabel(variant),
 							onClick: () => {
@@ -65813,7 +65820,6 @@ VisualLabel });
 									slug
 								}]);
 								setIsEditing(true);
-								setEditingElement(elements.length);
 							}
 						}),
 						hasElements && (!isEditing || !canOnlyChangeValues || canReset) && /* @__PURE__ */ (0, react_jsx_runtime.jsxs)(Root$4, {
@@ -65832,7 +65838,7 @@ VisualLabel });
 									}),
 									!canOnlyChangeValues && /* @__PURE__ */ (0, react_jsx_runtime.jsx)(Item$4, {
 										onClick: () => {
-											setEditingElement(null);
+											setEditingTarget(null);
 											setIsEditing(false);
 											onChange();
 										},
@@ -65840,7 +65846,7 @@ VisualLabel });
 									}),
 									canReset && /* @__PURE__ */ (0, react_jsx_runtime.jsx)(Item$4, {
 										onClick: () => {
-											setEditingElement(null);
+											setEditingTarget(null);
 											onChange();
 										},
 										children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(ItemLabel$2, { children: getResetLabel(variant) })
@@ -65865,14 +65871,14 @@ VisualLabel });
 						!isEditing && editingElement !== null && /* @__PURE__ */ (0, react_jsx_runtime.jsx)(ColorPickerPopover, {
 							variant,
 							colorPalette: duotoneColorPalette,
-							onClose: () => setEditingElement(null),
+							onClose: () => setEditingTarget(null),
 							onChange: (newElement) => {
 								debounceOnChange(elements.map((currentElement, currentIndex) => {
 									if (currentIndex === editingElement) return newElement;
 									return currentElement;
 								}));
 							},
-							element: elements[editingElement ?? -1],
+							element: elements[editingElement],
 							popoverProps
 						}),
 						!isEditing && variant === "gradient" && /* @__PURE__ */ (0, react_jsx_runtime.jsx)(GradientPicker, {
