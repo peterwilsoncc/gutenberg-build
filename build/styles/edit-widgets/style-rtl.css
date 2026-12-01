@@ -128,14 +128,14 @@ body.admin-color-fresh {
 }
 
 /**
- * Colors
- */
-/**
  * SCSS Variables.
  *
  * Please use variables from this sheet to ensure consistency across the UI.
  * Don't add to this sheet unless you're pretty sure the value will be reused in many places.
  * For example, don't add rules to this sheet that affect block visuals. It's purely for UI.
+ */
+/**
+ * Colors
  */
 /**
  * Fonts & basic variables.
@@ -173,7 +173,7 @@ body.admin-color-fresh {
  * These variables do not appear to be used anywhere else.
  */
 .interface-complementary-area-header {
-  background: #fff;
+  background: var(--wpds-color-background-surface-neutral-strong, #fff);
   padding-left: 8px;
   gap: 4px;
 }
@@ -233,8 +233,8 @@ body.admin-color-fresh {
  * @param {String} $size - The size of the squares in the checkerboard pattern. Default is 12px.
  */
 .interface-complementary-area {
-  background: #fff;
-  color: #1e1e1e;
+  background: var(--wpds-color-background-surface-neutral-strong, #fff);
+  color: var(--wpds-color-foreground-content-neutral, #1e1e1e);
   height: 100%;
   overflow: auto;
   width: 100vw;
@@ -268,7 +268,7 @@ body.admin-color-fresh {
 .interface-complementary-area h2 {
   font-size: var(--wpds-typography-font-size-md, 13px);
   font-weight: var(--wpds-typography-font-weight-emphasis, 600);
-  color: #1e1e1e;
+  color: var(--wpds-color-foreground-content-neutral, #1e1e1e);
   margin-bottom: 1.5em;
 }
 
@@ -276,13 +276,13 @@ body.admin-color-fresh {
   font-size: 11px;
   text-transform: uppercase;
   font-weight: var(--wpds-typography-font-weight-emphasis, 600);
-  color: #1e1e1e;
+  color: var(--wpds-color-foreground-content-neutral, #1e1e1e);
   margin-bottom: 1.5em;
 }
 
 .interface-complementary-area hr {
   border-top: none;
-  border-bottom: 1px solid #f0f0f0;
+  border-bottom: 1px solid var(--wpds-color-stroke-surface-neutral, #dbdbdb);
   margin: 1.5em 0;
 }
 
@@ -424,8 +424,8 @@ body.is-fullscreen-mode .interface-interface-skeleton {
   top: 0;
   right: 0;
   bottom: 0;
-  background: #fff;
-  color: #1e1e1e;
+  background: var(--wpds-color-background-surface-neutral-strong, #fff);
+  color: var(--wpds-color-foreground-content-neutral, #1e1e1e);
   width: auto;
 }
 
@@ -436,46 +436,46 @@ body.is-fullscreen-mode .interface-interface-skeleton {
   }
 }
 .interface-interface-skeleton__sidebar {
-  border-top: 1px solid #e0e0e0;
+  border-top: 1px solid var(--wpds-color-stroke-surface-neutral, #dbdbdb);
   overflow: hidden;
 }
 
 @media (min-width: 782px) {
   .interface-interface-skeleton__sidebar {
-    box-shadow: 1px 0 0 0 rgba(0, 0, 0, 0.133);
+    box-shadow: 1px 0 0 0 var(--wpds-color-stroke-surface-neutral, #dbdbdb);
     outline: 1px solid transparent;
   }
 }
 .interface-interface-skeleton__secondary-sidebar {
-  border-top: 1px solid #e0e0e0;
+  border-top: 1px solid var(--wpds-color-stroke-surface-neutral, #dbdbdb);
   left: 0;
 }
 
 @media (min-width: 782px) {
   .interface-interface-skeleton__secondary-sidebar {
-    box-shadow: -1px 0 0 0 rgba(0, 0, 0, 0.133);
+    box-shadow: -1px 0 0 0 var(--wpds-color-stroke-surface-neutral, #dbdbdb);
     outline: 1px solid transparent;
   }
 }
 .interface-interface-skeleton__header {
   flex-shrink: 0;
   height: auto;
-  box-shadow: 0 1px 0 0 rgba(0, 0, 0, 0.133);
+  box-shadow: 0 1px 0 0 var(--wpds-color-stroke-surface-neutral, #dbdbdb);
   z-index: 30;
-  color: #1e1e1e;
+  color: var(--wpds-color-foreground-content-neutral, #1e1e1e);
   outline: 1px solid transparent;
 }
 
 .interface-interface-skeleton__footer {
   height: auto;
   flex-shrink: 0;
-  border-top: 1px solid #e0e0e0;
-  color: #1e1e1e;
+  border-top: 1px solid var(--wpds-color-stroke-surface-neutral, #dbdbdb);
+  color: var(--wpds-color-foreground-content-neutral, #1e1e1e);
   position: absolute;
   bottom: 0;
   right: 0;
   width: 100%;
-  background-color: #fff;
+  background-color: var(--wpds-color-background-surface-neutral-strong, #fff);
   z-index: 90;
   display: none;
 }
@@ -492,8 +492,8 @@ body.is-fullscreen-mode .interface-interface-skeleton {
   bottom: auto;
   right: auto;
   left: 0;
-  color: #1e1e1e;
-  background: #fff;
+  color: var(--wpds-color-foreground-content-neutral, #1e1e1e);
+  background: var(--wpds-color-background-surface-neutral-strong, #fff);
   width: 100vw;
 }
 
@@ -514,7 +514,7 @@ body.is-fullscreen-mode .interface-interface-skeleton {
 
 @media (min-width: 782px) {
   .is-entity-save-view-open .interface-interface-skeleton__actions {
-    border-right: 1px solid #ddd;
+    border-right: 1px solid var(--wpds-color-stroke-surface-neutral, #dbdbdb);
     top: 32px;
   }
   .is-fullscreen-mode .is-entity-save-view-open .interface-interface-skeleton__actions {

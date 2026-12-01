@@ -89619,6 +89619,7 @@ If there's a particular need for this, please submit a feature request at https:
 						children: [icon && /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_block_editor.BlockIcon, { icon }), /* @__PURE__ */ (0, react_jsx_runtime.jsxs)(_wordpress_components.__experimentalText, {
 							size: "body",
 							as: "h1",
+							color: "inherit",
 							children: [
 								/* @__PURE__ */ (0, react_jsx_runtime.jsx)("span", {
 									className: "editor-document-bar__post-title",

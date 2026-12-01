@@ -241,7 +241,8 @@ body.admin-color-fresh {
 }
 
 .customize-widgets-layout__inserter-panel {
-  background: #fff;
+  background: var(--wpds-color-background-surface-neutral-strong, #fff);
+  color: var(--wpds-color-foreground-content-neutral, #1e1e1e);
 }
 
 .customize-widgets-layout__inserter-panel-content .block-editor-inserter__menu.has-single-tab .block-editor-tabbed-sidebar__tablist-and-close-button {
@@ -255,14 +256,15 @@ body.admin-color-fresh {
   padding: 16px;
   height: 46px;
   box-sizing: border-box;
-  border-bottom: 1px solid #ddd;
+  border-bottom: 1px solid var(--wpds-color-stroke-surface-neutral, #dbdbdb);
 }
 .customize-widgets-layout__inserter-panel-header .customize-widgets-layout__inserter-panel-header-title {
   margin: 0;
+  color: inherit;
 }
 
 .block-editor-inserter__quick-inserter .block-editor-inserter__panel-content {
-  background: #fff;
+  background: var(--wpds-color-background-surface-neutral-strong, #fff);
 }
 
 .customize-widgets-keyboard-shortcut-help-modal__section {
