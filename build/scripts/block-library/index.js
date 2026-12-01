@@ -39466,8 +39466,8 @@ Icon: ButtonIcon });
 	/**
 	* Checks of the contentPosition is the center (default) position.
 	*
-	* @param {string} contentPosition The current content position.
-	* @return {boolean} Whether the contentPosition is center.
+	* @param contentPosition The current content position.
+	* @return Whether the contentPosition is center.
 	*/
 	function isContentPositionCenter(contentPosition) {
 		return !contentPosition || contentPosition === "center center" || contentPosition === "center";
@@ -39476,8 +39476,8 @@ Icon: ButtonIcon });
 	* Retrieves the className for the current contentPosition.
 	* The default position (center) will not have a className.
 	*
-	* @param {string} contentPosition The current content position.
-	* @return {string} The className assigned to the contentPosition.
+	* @param contentPosition The current content position.
+	* @return The className assigned to the contentPosition.
 	*/
 	function getPositionClassName(contentPosition) {
 		if (isContentPositionCenter(contentPosition)) return "";
@@ -39493,8 +39493,8 @@ Icon: ButtonIcon });
 	*
 	* Used in deprecations: v1-7.
 	*
-	* @param {number} ratio ratio to use for opacity.
-	* @return {string}       background opacity class   .
+	* @param ratio ratio to use for opacity.
+	* @return background opacity class   .
 	*/
 	function dimRatioToClassV1(ratio) {
 		return ratio === 0 || ratio === 50 || !ratio ? null : "has-background-dim-" + 10 * Math.round(ratio / 10);
@@ -39519,8 +39519,8 @@ Icon: ButtonIcon });
 	*
 	* Used in deprecations: v4-v15.
 	*
-	* @param {Object} attributes Block attributes.
-	* @return {Object} Migrated block attributes.
+	* @param attributes Block attributes.
+	* @return Migrated block attributes.
 	*/
 	function migrateMinHeight(attributes) {
 		const { minHeight, minHeightUnit, ...newAttributes } = attributes;
@@ -41330,7 +41330,7 @@ Icon: ButtonIcon });
 							onDragStart: imperativeFocalPointPreview,
 							onDrag: imperativeFocalPointPreview,
 							onChange: (newFocalPoint) => setAttributes({ focalPoint: newFocalPoint })
-						}, prefersReducedMotion)
+						}, String(prefersReducedMotion))
 					}),
 					isVideoBackground && /* @__PURE__ */ (0, react_jsx_runtime.jsx)(PosterImage, {
 						poster,
@@ -41461,8 +41461,8 @@ Icon: ButtonIcon });
 	/**
 	* Resolves the list of providers that are actually allowed.
 	*
-	* @param {string[]} [allowedVideoProviders] The providers configured via the block attribute.
-	* @return {string[]} The supported providers that remain allowed.
+	* @param [allowedVideoProviders] The providers configured via the block attribute.
+	* @return The supported providers that remain allowed.
 	*/
 	function getAllowedVideoProviders(allowedVideoProviders) {
 		if (!Array.isArray(allowedVideoProviders)) return [];
@@ -41471,10 +41471,10 @@ Icon: ButtonIcon });
 	/**
 	* Checks if a URL is a valid video embed URL from allowed providers.
 	*
-	* @param {string}   url                The URL to validate.
-	* @param {string[]} [allowedProviders] The allowed providers, Defaults to all
-	*                                      supported providers.
-	* @return {boolean} True if the URL matches an allowed video provider pattern.
+	* @param url                The URL to validate.
+	* @param [allowedProviders] The allowed providers, Defaults to all
+	*                           supported providers.
+	* @return True if the URL matches an allowed video provider pattern.
 	*/
 	function isValidVideoEmbedUrl(url, allowedProviders) {
 		if (!url) return false;
@@ -41483,10 +41483,10 @@ Icon: ButtonIcon });
 	/**
 	* Finds a matching video embed block variation for the given URL.
 	*
-	* @param {string}   url                The URL to match against provider patterns.
-	* @param {string[]} [allowedProviders] The allowed providers, Defaults to all
-	*                                      supported providers.
-	* @return {Object|null} The matching block variation or null if not found.
+	* @param url                The URL to match against provider patterns.
+	* @param [allowedProviders] The allowed providers, Defaults to all
+	*                           supported providers.
+	* @return The matching block variation or null if not found.
 	*/
 	function findVideoEmbedProvider(url, allowedProviders = DEFAULT_VIDEO_PROVIDERS) {
 		const embedVariations = (0, _wordpress_blocks.getBlockVariations)(DEFAULT_EMBED_BLOCK);
@@ -41498,10 +41498,10 @@ Icon: ButtonIcon });
 	/**
 	* Modifies embed HTML to use background video parameters.
 	*
-	* @param {string}  html             The original embed HTML.
-	* @param {Object}  options          Options.
-	* @param {boolean} options.autoplay Whether the video should start playing on load.
-	* @return {string|null} The modified embed HTML, or null if not possible.
+	* @param html             The original embed HTML.
+	* @param options          Options.
+	* @param options.autoplay Whether the video should start playing on load.
+	* @return The modified embed HTML, or null if not possible.
 	*/
 	function getBackgroundEmbedHtml(html, { autoplay = true } = {}) {
 		const srcMatch = html?.match(/src=["']([^"']+)["']/);
@@ -41513,8 +41513,8 @@ Icon: ButtonIcon });
 	/**
 	* Detects the video provider from an iframe src URL.
 	*
-	* @param {string} src The iframe src URL.
-	* @return {string|null} The provider name slug or null if not recognized.
+	* @param src The iframe src URL.
+	* @return The provider name slug or null if not recognized.
 	*/
 	function detectProviderFromSrc(src) {
 		if (!src) return null;
@@ -41531,10 +41531,10 @@ Icon: ButtonIcon });
 	* Modifies an iframe src URL to add background video parameters.
 	* Automatically detects the provider from the URL.
 	*
-	* @param {string}  src              The iframe src URL.
-	* @param {Object}  options          Options.
-	* @param {boolean} options.autoplay Whether the video should start playing on load.
-	* @return {string} The modified URL.
+	* @param src              The iframe src URL.
+	* @param options          Options.
+	* @param options.autoplay Whether the video should start playing on load.
+	* @return The modified URL.
 	*/
 	function getBackgroundVideoSrc(src, { autoplay = true } = {}) {
 		if (!src) return src;
@@ -42690,9 +42690,6 @@ Icon: ButtonIcon });
 	}();
 
 // packages/block-library/build-module/cover/edit/color-utils.mjs
-/**
-	* @typedef {import('colord').RgbaColor} RgbaColor
-	*/
 	D$1([e]);
 	/**
 	* Fallback color when the average color can't be computed. The image may be
@@ -42708,10 +42705,10 @@ Icon: ButtonIcon });
 	*
 	* @see {@link https://www.w3.org/TR/compositing-1/#porterduffcompositingoperators_srcover}
 	*
-	* @param {RgbaColor} source Source color.
-	* @param {RgbaColor} dest   Destination color.
+	* @param source Source color.
+	* @param dest   Destination color.
 	*
-	* @return {RgbaColor} Composite color.
+	* @return Composite color.
 	*/
 	function compositeSourceOver(source, dest) {
 		return {
@@ -42721,21 +42718,22 @@ Icon: ButtonIcon });
 			a: source.a + dest.a * (1 - source.a)
 		};
 	}
+	let fastAverageColor;
 	/**
 	* Retrieves the FastAverageColor singleton.
 	*
-	* @return {FastAverageColor} The FastAverageColor singleton.
+	* @return The FastAverageColor singleton.
 	*/
 	function retrieveFastAverageColor() {
-		if (!retrieveFastAverageColor.fastAverageColor) retrieveFastAverageColor.fastAverageColor = new FastAverageColor();
-		return retrieveFastAverageColor.fastAverageColor;
+		if (!fastAverageColor) fastAverageColor = new FastAverageColor();
+		return fastAverageColor;
 	}
 	/**
 	* Computes the average color of an image.
 	*
-	* @param {string} url The url of the image.
+	* @param url The url of the image.
 	*
-	* @return {Promise<string>} Promise of an average color as a hex string.
+	* @return Promise of an average color as a hex string.
 	*/
 	const getMediaColor = memize(async (url) => {
 		if (!url) return DEFAULT_BACKGROUND_COLOR;
@@ -42759,11 +42757,11 @@ Icon: ButtonIcon });
 	/**
 	* Computes if the color combination of the overlay and background color is dark.
 	*
-	* @param {number} dimRatio        Opacity of the overlay between 0 and 100.
-	* @param {string} overlayColor    CSS color string for the overlay.
-	* @param {string} backgroundColor CSS color string for the background.
+	* @param dimRatio        Opacity of the overlay between 0 and 100.
+	* @param overlayColor    CSS color string for the overlay.
+	* @param backgroundColor CSS color string for the background.
 	*
-	* @return {boolean} true if the color combination composite result is dark.
+	* @return true if the color combination composite result is dark.
 	*/
 	function compositeIsDark(dimRatio, overlayColor, backgroundColor) {
 		if (overlayColor === backgroundColor || dimRatio === 100) return q$1(overlayColor).isDark();
@@ -42784,18 +42782,18 @@ Icon: ButtonIcon });
 	* Is the URL a temporary blob URL? A blob URL is one that is used temporarily while
 	* the media (image or video) is being uploaded and will not have an id allocated yet.
 	*
-	* @param {number} id  The id of the media.
-	* @param {string} url The url of the media.
+	* @param id  The id of the media.
+	* @param url The url of the media.
 	*
-	* @return {boolean} Is the URL a Blob URL.
+	* @return Is the URL a Blob URL.
 	*/
 	const isTemporaryMedia = (id, url) => !id && (0, _wordpress_blob.isBlobURL)(url);
 	/**
 	* Gets the pixel size of a CSS length unit in the element's document.
 	*
-	* @param {HTMLElement|null|undefined} element Element used to resolve the unit.
-	* @param {string}                     unit    CSS length unit.
-	* @return {number|undefined} Pixels per unit, if it can be resolved.
+	* @param element Element used to resolve the unit.
+	* @param unit    CSS length unit.
+	* @return Pixels per unit, if it can be resolved.
 	*/
 	function getPixelsPerUnit(element, unit) {
 		if (!element) return;
@@ -42996,7 +42994,7 @@ Icon: ButtonIcon });
 		const mediaStyle = { objectPosition: focalPoint && isImgElement ? mediaPosition$1(focalPoint) : void 0 };
 		const hasBackground = !!(url || overlayColor.color || gradientValue);
 		const hasInnerBlocks = (0, _wordpress_data.useSelect)((select) => select(_wordpress_block_editor.store).getBlock(clientId).innerBlocks.length > 0, [clientId]);
-		const ref = (0, _wordpress_element.useRef)();
+		const ref = (0, _wordpress_element.useRef)(null);
 		const resizeUnitRef = (0, _wordpress_element.useRef)({
 			unit: "px",
 			pixelsPerUnit: 1
@@ -43008,8 +43006,8 @@ Icon: ButtonIcon });
 			templateLock,
 			dropZoneElement
 		});
-		const mediaElement = (0, _wordpress_element.useRef)();
-		const editMediaButtonRef = (0, _wordpress_element.useRef)();
+		const mediaElement = (0, _wordpress_element.useRef)(null);
+		const editMediaButtonRef = (0, _wordpress_element.useRef)(null);
 		(0, _wordpress_element.useEffect)(() => {
 			if (prefersReducedMotion && isVideoBackground) mediaElement.current?.pause();
 		}, [prefersReducedMotion, isVideoBackground]);
