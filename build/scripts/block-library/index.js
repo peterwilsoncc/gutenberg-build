@@ -61474,8 +61474,8 @@ Icon: ButtonIcon });
 	* 4: Theme colors
 	* 5: Global styles
 	*
-	* @param {Object}  context
-	* @param {boolean} isSubMenu
+	* @param context   Color context attributes.
+	* @param isSubMenu Whether the menu is a submenu.
 	*/
 	function getColors(context, isSubMenu) {
 		const { textColor, customTextColor, backgroundColor, customBackgroundColor, overlayTextColor, customOverlayTextColor, overlayBackgroundColor, customOverlayBackgroundColor, style } = context;
@@ -61513,9 +61513,9 @@ Icon: ButtonIcon });
 	* This implementation is copied from:
 	* packages/fields/src/components/create-template-part-modal/utils.js
 	*
-	* @param {string} title         The original template part title.
-	* @param {Object} templateParts The array of template part entities.
-	* @return {string} A unique template part title.
+	* @param title         The original template part title.
+	* @param templateParts The array of template part entities.
+	* @return A unique template part title.
 	*/
 	const getUniqueTemplatePartTitle = (title, templateParts) => {
 		const lowercaseTitle = title.toLowerCase();
@@ -61533,8 +61533,8 @@ Icon: ButtonIcon });
 	* This implementation is copied from:
 	* packages/fields/src/components/create-template-part-modal/utils.js
 	*
-	* @param {string} title The template part title.
-	* @return {string} A valid template part slug.
+	* @param title The template part title.
+	* @return A valid template part slug.
 	*/
 	const getCleanTemplatePartSlug = (title) => {
 		return (0, _wordpress_url.cleanForSlug)(title).replace(/[^\w-]+/g, "") || "wp-custom-part";
@@ -62042,8 +62042,8 @@ Icon: ButtonIcon });
 	* Using a function instead of a constant allows for future enhancements where the binding
 	* might need dynamic data (e.g., entity ID, context-specific arguments).
 	*
-	* @param {('post-type'|'taxonomy')} kind - The kind of entity. Only 'post-type' and 'taxonomy' are supported.
-	* @return {Object} Entity binding configuration object
+	* @param  kind - The kind of entity. Only 'post-type' and 'taxonomy' are supported.
+	* @return        Entity binding configuration object
 	* @throws {Error} If kind is not 'post-type' or 'taxonomy'
 	*/
 	function buildNavigationLinkEntityBinding(kind) {
@@ -62060,10 +62060,10 @@ Icon: ButtonIcon });
 	* This hook provides common entity binding logic that can be used by both
 	* Navigation Link and Navigation Submenu blocks to maintain feature parity.
 	*
-	* @param {Object} props            - Hook parameters
-	* @param {string} props.clientId   - Block client ID
-	* @param {Object} props.attributes - Block attributes
-	* @return {Object} Hook return value
+	* @param props            - Hook parameters
+	* @param props.clientId   - Block client ID
+	* @param props.attributes - Block attributes
+	* @return Hook return value
 	*/
 	function useEntityBinding({ clientId, attributes }) {
 		const { updateBlockBindings } = (0, _wordpress_block_editor.useBlockBindingsUtils)(clientId);
@@ -62732,9 +62732,9 @@ Icon: ButtonIcon });
 /**
 	* Determines if an entity link should be severed based on URL changes.
 	*
-	* @param {string} originalUrl - The original URL
-	* @param {string} newUrl      - The new URL
-	* @return {boolean} True if the entity link should be severed
+	* @param originalUrl - The original URL
+	* @param newUrl      - The new URL
+	* @return True if the entity link should be severed
 	*/
 	const shouldSeverEntityLink = (originalUrl, newUrl) => {
 		if (!originalUrl || !newUrl) return false;
@@ -62769,28 +62769,11 @@ Icon: ButtonIcon });
 		return false;
 	};
 	/**
-	* @typedef {'post-type'|'custom'|'taxonomy'|'post-type-archive'} WPNavigationLinkKind
-	*/
-	/**
-	* Navigation Link Block Attributes
-	*
-	* @typedef {Object} WPNavigationLinkBlockAttributes
-	*
-	* @property {string}               [label]         Link text.
-	* @property {WPNavigationLinkKind} [kind]          Kind is used to differentiate between term and post ids to check post draft status.
-	* @property {string}               [type]          The type such as post, page, tag, category and other custom types.
-	* @property {string}               [rel]           The relationship of the linked URL.
-	* @property {number}               [id]            A post or term id.
-	* @property {boolean}              [opensInNewTab] Sets link target to _blank when true.
-	* @property {string}               [url]           Link href.
-	* @property {string}               [title]         Link title attribute.
-	*/
-	/**
 	* Link Control onChange handler that updates block attributes when a setting is changed.
 	*
-	* @param {Object}                          updatedValue    New block attributes to update.
-	* @param {Function}                        setAttributes   Block attribute update function.
-	* @param {WPNavigationLinkBlockAttributes} blockAttributes Current block attributes.
+	* @param updatedValue    New block attributes to update.
+	* @param setAttributes   Block attribute update function.
+	* @param blockAttributes Current block attributes.
 	*/
 	const updateAttributes = (updatedValue = {}, setAttributes, blockAttributes = {}) => {
 		const { label: originalLabel = "", kind: originalKind = "", type: originalType = "" } = blockAttributes;
@@ -62840,12 +62823,12 @@ Icon: ButtonIcon });
 	* Manages the transition between entity links and custom links,
 	* including proper binding creation and cleanup.
 	*
-	* @param {Object}   options                 - Configuration options
-	* @param {string}   options.clientId        - Block client ID
-	* @param {Object}   options.attributes      - Current block attributes
-	* @param {Function} options.setAttributes   - Standard setAttribute function
-	* @param {boolean}  options.allowTextUpdate - Whether this control can update the link text
-	* @return {Function} Callback function to handle link changes
+	* @param options                 - Configuration options
+	* @param options.clientId        - Block client ID
+	* @param options.attributes      - Current block attributes
+	* @param options.setAttributes   - Standard setAttribute function
+	* @param options.allowTextUpdate - Whether this control can update the link text
+	* @return Callback function to handle link changes
 	*/
 	function useHandleLinkChange({ clientId, attributes, setAttributes, allowTextUpdate = false }) {
 		const { updateBlockAttributes } = (0, _wordpress_data.useDispatch)(_wordpress_block_editor.store);
@@ -62900,12 +62883,12 @@ Icon: ButtonIcon });
 /**
 	* A React hook to determine if a navigation link or submenu's parent link is invalid.
 	*
-	* @param {string}  kind    The kind of link (post-type, custom, taxonomy, etc).
-	* @param {string}  type    The type of post (post, page, etc).
-	* @param {number}  id      The post or term id.
-	* @param {boolean} enabled Whether to enable the validation check.
+	* @param kind    The kind of link (post-type, custom, taxonomy, etc).
+	* @param type    The type of post (post, page, etc).
+	* @param id      The post or term id.
+	* @param enabled Whether to enable the validation check.
 	*
-	* @return {Array} Array containing [isInvalid, isDraft] booleans.
+	* @return Array containing [isInvalid, isDraft] booleans.
 	*/
 	const useIsInvalidLink = (kind, type, id, enabled) => {
 		const isPostType = kind === "post-type" || type === "post" || type === "page";
@@ -62946,9 +62929,9 @@ Icon: ButtonIcon });
 	/**
 	* Get a human-readable entity type name.
 	*
-	* @param {string} type - The entity type
-	* @param {string} kind - The entity kind
-	* @return {string} Human-readable entity type name
+	* @param type - The entity type
+	* @param kind - The entity kind
+	* @return Human-readable entity type name
 	*/
 	function getEntityTypeName(type, kind) {
 		if (kind === "post-type") switch (type) {
@@ -62969,11 +62952,11 @@ Icon: ButtonIcon });
 	* This component provides the inspector controls (ToolsPanel) that are identical
 	* between both navigation blocks.
 	*
-	* @param {Object}   props                - Component props
-	* @param {Object}   props.attributes     - Block attributes
-	* @param {Function} props.setAttributes  - Function to update block attributes
-	* @param {string}   props.clientId       - Block client ID
-	* @param {boolean}  props.isLinkEditable - Whether link editing should be allowed
+	* @param props                - Component props
+	* @param props.attributes     - Block attributes
+	* @param props.setAttributes  - Function to update block attributes
+	* @param props.clientId       - Block client ID
+	* @param props.isLinkEditable - Whether link editing should be allowed
 	*/
 	function Controls$1({ attributes, setAttributes, clientId, isLinkEditable = true }) {
 		const { label, url, description, rel, opensInNewTab } = attributes;
@@ -63109,7 +63092,7 @@ Icon: ButtonIcon });
 	/**
 	* Returns help text for invalid links.
 	*
-	* @return {string} Error help text string (empty string if valid).
+	* @return Error help text string (empty string if valid).
 	*/
 	function getInvalidLinkHelpText() {
 		return (0, _wordpress_i18n.__)("This link is invalid and will not appear on your site. Please update the link.");
@@ -63117,10 +63100,10 @@ Icon: ButtonIcon });
 	/**
 	* Returns the help text for links to draft entities
 	*
-	* @param {Object} props      - Function props
-	* @param {string} props.type - The entity type
-	* @param {string} props.kind - The entity kind
-	* @return {string} Draft help text
+	* @param props      - Function props
+	* @param props.type - The entity type
+	* @param props.kind - The entity kind
+	* @return Draft help text
 	*/
 	function getDraftHelpText({ type, kind }) {
 		const entityType = getEntityTypeName(type, kind);
@@ -63135,9 +63118,9 @@ Icon: ButtonIcon });
 /**
 	* Shared BackButton component for consistent navigation across LinkUI sub-components.
 	*
-	* @param {Object}   props           Component props.
-	* @param {string}   props.className CSS class name for the button.
-	* @param {Function} props.onBack    Callback when user wants to go back.
+	* @param props           Component props.
+	* @param props.className CSS class name for the button.
+	* @param props.onBack    Callback when user wants to go back.
 	*/
 	function BackButton({ className, onBack }) {
 		return /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.Button, {
@@ -63154,12 +63137,12 @@ Icon: ButtonIcon });
 	/**
 	* Shared DialogWrapper component for consistent dialog structure across LinkUI sub-components.
 	*
-	* @param {Object}   props             Component props.
-	* @param {string}   props.className   CSS class name for the dialog container.
-	* @param {string}   props.title       Dialog title for accessibility.
-	* @param {string}   props.description Dialog description for accessibility.
-	* @param {Function} props.onBack      Callback when user wants to go back.
-	* @param {Object}   props.children    Child components to render inside the dialog.
+	* @param props             Component props.
+	* @param props.className   CSS class name for the dialog container.
+	* @param props.title       Dialog title for accessibility.
+	* @param props.description Dialog description for accessibility.
+	* @param props.onBack      Callback when user wants to go back.
+	* @param props.children    Child components to render inside the dialog.
 	*/
 	function DialogWrapper({ className, title, description, onBack, children }) {
 		const dialogTitleId = (0, _wordpress_compose.useInstanceId)(DialogWrapper, "link-ui-dialog-title");
@@ -63193,11 +63176,11 @@ Icon: ButtonIcon });
 /**
 	* Component for creating new pages within the Navigation Link UI.
 	*
-	* @param {Object}   props                Component props.
-	* @param {string}   props.postType       The post type to create.
-	* @param {Function} props.onBack         Callback when user wants to go back.
-	* @param {Function} props.onPageCreated  Callback when page is successfully created.
-	* @param {string}   [props.initialTitle] Initial title to pre-fill the form.
+	* @param props               Component props.
+	* @param props.postType      The post type to create.
+	* @param props.onBack        Callback when user wants to go back.
+	* @param props.onPageCreated Callback when page is successfully created.
+	* @param props.initialTitle  Initial title to pre-fill the form.
 	*/
 	function LinkUIPageCreator({ postType, onBack, onPageCreated, initialTitle = "" }) {
 		const [title, setTitle] = (0, _wordpress_element.useState)(initialTitle);
@@ -63304,10 +63287,10 @@ Icon: ButtonIcon });
 	/**
 	* Component for inserting blocks within the Navigation Link UI.
 	*
-	* @param {Object}   props               Component props.
-	* @param {string}   props.clientId      Client ID of the navigation link block.
-	* @param {Function} props.onBack        Callback when user wants to go back.
-	* @param {Function} props.onBlockInsert Callback when a block is inserted.
+	* @param props               Component props.
+	* @param props.clientId      Client ID of the navigation link block.
+	* @param props.onBack        Callback when user wants to go back.
+	* @param props.onBlockInsert Callback when a block is inserted.
 	*/
 	function LinkUIBlockInserter({ clientId, onBack, onBlockInsert }) {
 		const { rootBlockClientId } = (0, _wordpress_data.useSelect)((select) => {
@@ -63354,9 +63337,9 @@ Icon: ButtonIcon });
 			searchInputValueRef.current = value;
 			setInitialSearchValue(value);
 		};
-		const linkControlWrapperRef = (0, _wordpress_element.useRef)();
-		const addPageButtonRef = (0, _wordpress_element.useRef)();
-		const addBlockButtonRef = (0, _wordpress_element.useRef)();
+		const linkControlWrapperRef = (0, _wordpress_element.useRef)(null);
+		const addPageButtonRef = (0, _wordpress_element.useRef)(null);
+		const addBlockButtonRef = (0, _wordpress_element.useRef)(null);
 		const { isBoundEntityAvailable } = useEntityBinding({
 			clientId,
 			attributes: props.link
@@ -63529,13 +63512,13 @@ Icon: ButtonIcon });
 /**
 	* Displays a label with an "(Invalid)" or "(Draft)" indicator for navigation links.
 	*
-	* @param {Object}  props           Component props.
-	* @param {string}  props.label     The label text to display.
-	* @param {boolean} props.isInvalid Whether the link is invalid (deleted or trashed).
-	* @param {boolean} props.isDraft   Whether the link is a draft.
-	* @param {string}  props.className Optional additional CSS class for the label element.
+	* @param props           Component props.
+	* @param props.label     The label text to display.
+	* @param props.isInvalid Whether the link is invalid (deleted or trashed).
+	* @param props.isDraft   Whether the link is a draft.
+	* @param props.className Optional additional CSS class for the label element.
 	*
-	* @return {Element} The invalid/draft display component.
+	* @return The invalid/draft display component.
 	*/
 	function InvalidDraftDisplay({ label, isInvalid, isDraft, className = "wp-block-navigation-link__label" }) {
 		if (!isInvalid && !isDraft) return null;
@@ -63563,8 +63546,8 @@ Icon: ButtonIcon });
 	* or any of its inner blocks are selected. This ensures validation only runs
 	* when the user is actively working within the navigation structure.
 	*
-	* @param {string} clientId The client ID of the current block.
-	* @return {boolean} Whether link status validation should be enabled.
+	* @param clientId The client ID of the current block.
+	* @return Whether link status validation should be enabled.
 	*/
 	function useEnableLinkStatusValidation(clientId) {
 		return (0, _wordpress_data.useSelect)((select) => {
@@ -63579,11 +63562,9 @@ Icon: ButtonIcon });
 /**
 	* A React hook to determine if it's dragging within the target element.
 	*
-	* @typedef {import('@wordpress/element').RefObject} RefObject
+	* @param elementRef The target elementRef object.
 	*
-	* @param {RefObject<HTMLElement>} elementRef The target elementRef object.
-	*
-	* @return {boolean} Is dragging within the target element.
+	* @return Is dragging within the target element.
 	*/
 	const useIsDraggingWithin = (elementRef) => {
 		const [isDraggingWithin, setIsDraggingWithin] = (0, _wordpress_element.useState)(false);
@@ -63615,7 +63596,7 @@ Icon: ButtonIcon });
 /**
 	* Focus the Link label text and select it.
 	*
-	* @param {Object} ref React ref object pointing to the label element.
+	* @param ref React ref object pointing to the label element.
 	*/
 	function selectLabelText(ref) {
 		ref.current.focus();
@@ -63641,8 +63622,8 @@ Icon: ButtonIcon });
 	* "block", whose results arrive with that type. Only a block suggestion
 	* carries the inserter item it was made from.
 	*
-	* @param {Object} suggestion A link suggestion.
-	* @return {boolean} Whether it is a block suggestion.
+	* @param suggestion A link suggestion.
+	* @return Whether it is a block suggestion.
 	*/
 	function isBlockSuggestion(suggestion) {
 		return suggestion?.type === "block" && typeof suggestion.blockItemId === "string";
@@ -63659,10 +63640,10 @@ Icon: ButtonIcon });
 	* A block whose title starts with the search is what was asked for by name,
 	* so it goes before the links. Any other matching block goes after them.
 	*
-	* @param {Array}  suggestions Link suggestions.
-	* @param {Array}  blockItems  Inserter items the Navigation allows.
-	* @param {string} searchTerm  What the user typed.
-	* @return {Array} The suggestions, with any matching blocks added.
+	* @param suggestions Link suggestions.
+	* @param blockItems  Inserter items the Navigation allows.
+	* @param searchTerm  What the user typed.
+	* @return The suggestions, with any matching blocks added.
 	*/
 	function addBlockSuggestions(suggestions, blockItems, searchTerm) {
 		if (!searchTerm?.trim()) return suggestions;
@@ -63699,19 +63680,18 @@ Icon: ButtonIcon });
 	* The allowed blocks are read when a search runs, not subscribed to, so an
 	* open link UI does no work as the editor changes.
 	*
-	* @param {Object}    options                   Hook options.
-	* @param {string}    options.clientId          Client ID of the link or submenu.
-	* @param {boolean}   options.isEnabled         Whether to list blocks at all.
-	* @param {string[]=} options.allowedBlockNames Names of the blocks to list.
-	*                                              Every allowed block is listed
-	*                                              when left out, and none when
-	*                                              empty.
-	* @param {Function=} options.onBlockInsert     Called with the inserted block by a
-	*                                              caller that tracks the new link,
-	*                                              such as the list view.
-	* @param {Function=} options.onClose           Closes the link UI.
-	* @return {{ transformSuggestions: Function|undefined, insertBlockFromSuggestion: Function }}
-	* The `transformSuggestions` to give LinkControl, and the handler for a chosen
+	* @param options                   Hook options.
+	* @param options.clientId          Client ID of the link or submenu.
+	* @param options.isEnabled         Whether to list blocks at all.
+	* @param options.allowedBlockNames Names of the blocks to list.
+	*                                  Every allowed block is listed
+	*                                  when left out, and none when
+	*                                  empty.
+	* @param options.onBlockInsert     Called with the inserted block by a
+	*                                  caller that tracks the new link,
+	*                                  such as the list view.
+	* @param options.onClose           Closes the link UI.
+	* @return The `transformSuggestions` to give LinkControl, and the handler for a chosen
 	* block suggestion.
 	*/
 	function useBlockSuggestions({ clientId, isEnabled, allowedBlockNames, onBlockInsert, onClose }) {
