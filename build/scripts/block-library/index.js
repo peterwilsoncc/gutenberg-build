@@ -76355,30 +76355,13 @@ Icon: ButtonIcon });
 	};
 
 // packages/block-library/build-module/query/utils.mjs
-/** @typedef {import('@wordpress/blocks').WPBlockVariation} WPBlockVariation */
-	/** @typedef {import('@wordpress/components/build-types/query-controls/types').OrderByOption} OrderByOption */
-	/**
-	* @typedef IHasNameAndId
-	* @property {string|number} id   The entity's id.
-	* @property {string}        name The entity's name.
-	*/
-	/**
-	* The object used in Query block that contains info and helper mappings
-	* from an array of IHasNameAndId objects.
-	*
-	* @typedef {Object} QueryEntitiesInfo
-	* @property {IHasNameAndId[]}               entities  The array of entities.
-	* @property {Object<string, IHasNameAndId>} mapById   Object mapping with the id as key and the entity as value.
-	* @property {Object<string, IHasNameAndId>} mapByName Object mapping with the name as key and the entity as value.
-	* @property {string[]}                      names     Array with the entities' names.
-	*/
-	/**
+/**
 	* Returns a helper object with mapping from Objects that implement
 	* the `IHasNameAndId` interface. The returned object is used for
 	* integration with `FormTokenField` component.
 	*
-	* @param {IHasNameAndId[]} entities The entities to extract of helper object.
-	* @return {QueryEntitiesInfo} The object with the entities information.
+	* @param entities The entities to extract of helper object.
+	* @return The object with the entities information.
 	*/
 	const getEntitiesInfo = (entities) => {
 		return {
@@ -76401,9 +76384,9 @@ Icon: ButtonIcon });
 	* Path is specified as a string of properties, separated by dots,
 	* for example: "parent.child".
 	*
-	* @param {Object} object Input object.
-	* @param {string} path   Path to the object property.
-	* @return {*} Value of the object property at the specified path.
+	* @param object Input object.
+	* @param path   Path to the object property.
+	* @return Value of the object property at the specified path.
 	*/
 	const getValueFromObjectPath = (object, path) => {
 		const normalizedPath = path.split(".");
@@ -76418,9 +76401,9 @@ Icon: ButtonIcon });
 	* provided path, in order to handle all entities in the same
 	* fashion(implementing`IHasNameAndId` interface).
 	*
-	* @param {Object[]} entities The array of entities.
-	* @param {string}   path     The path to map a `name` property from the entity.
-	* @return {IHasNameAndId[]} An array of entities that now implement the `IHasNameAndId` interface.
+	* @param entities The array of entities.
+	* @param path     The path to map a `name` property from the entity.
+	* @return An array of entities that now implement the `IHasNameAndId` interface.
 	*/
 	const mapToIHasNameAndId = (entities, path) => {
 		return (entities || []).map((entity) => ({
@@ -76433,7 +76416,7 @@ Icon: ButtonIcon });
 	* types that can be queried, as options to be passed to a `SelectControl`, or
 	* `undefined` while they load.
 	*
-	* @return {Object} The helper object related to post types.
+	* @return The helper object related to post types.
 	*/
 	const usePostTypes = () => {
 		const postTypes = (0, _wordpress_data.useSelect)((select) => {
@@ -76451,8 +76434,8 @@ Icon: ButtonIcon });
 	/**
 	* Hook that returns the taxonomies associated with a specific post type.
 	*
-	* @param {string} postType The post type from which to retrieve the associated taxonomies.
-	* @return {Object[]} An array of the associated taxonomies.
+	* @param postType The post type from which to retrieve the associated taxonomies.
+	* @return An array of the associated taxonomies.
 	*/
 	const useTaxonomies = (postType) => {
 		const taxonomies = (0, _wordpress_data.useSelect)((select) => {
@@ -76470,8 +76453,8 @@ Icon: ButtonIcon });
 	/**
 	* Hook that returns whether a specific post type is hierarchical.
 	*
-	* @param {string} postType The post type to check.
-	* @return {boolean} Whether a specific post type is hierarchical.
+	* @param postType The post type to check.
+	* @return Whether a specific post type is hierarchical.
 	*/
 	function useIsPostTypeHierarchical(postType) {
 		return (0, _wordpress_data.useSelect)((select) => {
@@ -76482,8 +76465,8 @@ Icon: ButtonIcon });
 	/**
 	* List of available options to order by.
 	*
-	* @param {string} postType The post type to check.
-	* @return {OrderByOption[]} List of order options.
+	* @param postType The post type to check.
+	* @return List of order options.
 	*/
 	function useOrderByOptions(postType) {
 		const supportsCustomOrder = (0, _wordpress_data.useSelect)((select) => {
@@ -76534,8 +76517,8 @@ Icon: ButtonIcon });
 	* Hook that returns the query properties' names defined by the active
 	* block variation, to determine which block's filters to show.
 	*
-	* @param {Object} attributes Block attributes.
-	* @return {string[]} An array of the query attributes.
+	* @param attributes Block attributes.
+	* @return An array of the query attributes.
 	*/
 	function useAllowedControls(attributes) {
 		return (0, _wordpress_data.useSelect)((select) => select(_wordpress_blocks.store).getActiveBlockVariation("core/query", attributes)?.allowedControls, [attributes]);
@@ -76554,9 +76537,9 @@ Icon: ButtonIcon });
 	* Returns the cloned/transformed blocks and array of existing Query Loop
 	* client ids for further manipulation, in order to avoid multiple recursions.
 	*
-	* @param {WPBlock[]}        blocks               The list of blocks to look through and transform(mutate).
-	* @param {Record<string,*>} queryBlockAttributes The existing Query Loop's attributes.
-	* @return {{ newBlocks: WPBlock[], queryClientIds: string[] }} An object with the cloned/transformed blocks and all the Query Loop clients from these blocks.
+	* @param blocks               The list of blocks to look through and transform(mutate).
+	* @param queryBlockAttributes The existing Query Loop's attributes.
+	* @return An object with the cloned/transformed blocks and all the Query Loop clients from these blocks.
 	*/
 	const getTransformedBlocksFromPattern = (blocks, queryBlockAttributes) => {
 		const { query: { postType, inherit }, namespace } = queryBlockAttributes;
@@ -76593,9 +76576,9 @@ Icon: ButtonIcon });
 	* If there are no such patterns, the default ones for Query Loop are going
 	* to be suggested.
 	*
-	* @param {string} clientId   The block's client ID.
-	* @param {Object} attributes The block's attributes.
-	* @return {string} The block name to be used in the patterns suggestions.
+	* @param clientId   The block's client ID.
+	* @param attributes The block's attributes.
+	* @return The block name to be used in the patterns suggestions.
 	*/
 	function useBlockNameForPatterns(clientId, attributes) {
 		return (0, _wordpress_data.useSelect)((select) => {
@@ -76626,8 +76609,8 @@ Icon: ButtonIcon });
 	* If the user selects this variation, the `namespace` attribute will be overridden by the
 	* main `inserter` variation.
 	*
-	* @param {Object} attributes The block's attributes.
-	* @return {WPBlockVariation[]} The block variations to be suggested in setup flow, when clicking to `start blank`.
+	* @param attributes The block's attributes.
+	* @return The block variations to be suggested in setup flow, when clicking to `start blank`.
 	*/
 	function useScopedBlockVariations(attributes) {
 		const { activeVariationName, blockVariations } = (0, _wordpress_data.useSelect)((select) => {
@@ -76640,7 +76623,7 @@ Icon: ButtonIcon });
 		return (0, _wordpress_element.useMemo)(() => {
 			const isNotConnected = (variation) => !variation.attributes?.namespace;
 			if (!activeVariationName) return blockVariations.filter(isNotConnected);
-			const connectedVariations = blockVariations.filter((variation) => variation.attributes?.namespace?.includes(activeVariationName));
+			const connectedVariations = blockVariations.filter((variation) => (variation.attributes?.namespace)?.includes(activeVariationName));
 			if (!!connectedVariations.length) return connectedVariations;
 			return blockVariations.filter(isNotConnected);
 		}, [activeVariationName, blockVariations]);
@@ -76648,9 +76631,9 @@ Icon: ButtonIcon });
 	/**
 	* Hook that returns the block patterns for a specific block type.
 	*
-	* @param {string} clientId The block's client ID.
-	* @param {string} name     The block type name.
-	* @return {Object[]} An array of valid block patterns.
+	* @param clientId The block's client ID.
+	* @param name     The block type name.
+	* @return An array of valid block patterns.
 	*/
 	const usePatterns = (clientId, name) => {
 		return (0, _wordpress_data.useSelect)((select) => {
@@ -76662,8 +76645,8 @@ Icon: ButtonIcon });
 	* Hook that, given a block clientId, returns the titles of the unsupported
 	* blocks it contains, without duplicates.
 	*
-	* @param {string} clientId The block's client ID.
-	* @return {string[]} The titles of the unsupported blocks.
+	* @param clientId The block's client ID.
+	* @return The titles of the unsupported blocks.
 	*/
 	const useUnsupportedBlocks = (clientId) => {
 		return (0, _wordpress_data.useSelect)((select) => {
@@ -76683,8 +76666,8 @@ Icon: ButtonIcon });
 	* Helper function that returns the query context from the editor based on the
 	* available template slug.
 	*
-	* @param {string} templateSlug Current template slug based on context.
-	* @return {Object} An object with isSingular and templateType properties.
+	* @param templateSlug Current template slug based on context.
+	* @return An object with isSingular and templateType properties.
 	*/
 	function getQueryContextFromTemplate(templateSlug) {
 		if (!templateSlug) return { isSingular: true };
@@ -76926,15 +76909,15 @@ Icon: ButtonIcon });
 	/**
 	* Matches items by term id.
 	*
-	* @param {{value: string}} item     An item from the list.
-	* @param {{value: string}} selected A currently selected item.
-	* @return {boolean} Whether both refer to the same term.
+	* @param item     An item from the list.
+	* @param selected A currently selected item.
+	* @return Whether both refer to the same term.
 	*/
 	const isItemEqualToValue = (item, selected) => item.value === selected.value;
 	/**
 	* Announces how many terms the list holds.
 	*
-	* @return {React.JSX.Element|null} The announcement, or nothing while the list is empty.
+	* @return The announcement, or nothing while the list is empty.
 	*/
 	function ListedTermCount() {
 		const count = SearchableChipSelectControl.useFilteredItems().length;
@@ -76948,10 +76931,10 @@ Icon: ButtonIcon });
 	/**
 	* Explains that the server returned only part of the matching terms, and how to find more.
 	*
-	* @param {Object}  props
-	* @param {boolean} props.isSearch Whether the terms are search results.
-	* @param {number}  props.shown    The number of terms shown.
-	* @param {number}  props.total    The number of matching terms.
+	* @param props
+	* @param props.isSearch Whether the terms are search results.
+	* @param props.shown    The number of terms shown.
+	* @param props.total    The number of matching terms.
 	*/
 	function LimitedTermCount({ isSearch, shown, total }) {
 		if (!isSearch) return (0, _wordpress_i18n.sprintf)(
@@ -76974,8 +76957,8 @@ Icon: ButtonIcon });
 	* Turns the terms of a hierarchical taxonomy into items, keyed by term id.
 	* A nested term carries the terms it sits under as its description.
 	*
-	* @param {Array<{id: number, name: string, parent: number}>} terms All the terms of the taxonomy.
-	* @return {Map<number, {value: string, label: string, description?: string}>} The items, keyed by term id.
+	* @param terms All the terms of the taxonomy.
+	* @return The items, keyed by term id.
 	*/
 	function getTreeItems(terms) {
 		const termById = new Map(terms.map((term) => [term.id, term]));
@@ -77006,8 +76989,8 @@ Icon: ButtonIcon });
 	* Renders the selected terms of a hierarchical taxonomy as chips, showing the
 	* terms a nested term sits under in a quieter style than its name.
 	*
-	* @param {Array<{value: string, label: string, description?: string}>} selected The selected items.
-	* @return {React.JSX.Element[]} The chips.
+	* @param selected The selected items.
+	* @return The chips.
 	*/
 	function renderTreeChips(selected) {
 		return selected.map((item) => /* @__PURE__ */ (0, react_jsx_runtime.jsxs)(SearchableChipSelectControl.ChipWithRemove, {
@@ -77071,13 +77054,13 @@ Icon: ButtonIcon });
 	* the list down, in the browser for a hierarchical taxonomy and through a
 	* server side search for a flat one.
 	*
-	* @param {Object}   props                 The props for the component.
-	* @param {Object}   props.taxonomy        The taxonomy object.
-	* @param {number[]} props.termIds         An array with the block's term ids for the given taxonomy.
-	* @param {number[]} props.oppositeTermIds An array with the opposite control's term ids (to exclude from suggestions).
-	* @param {Function} props.onChange        Callback `onChange` function.
-	* @param {string}   props.label           Label of the control.
-	* @return {React.JSX.Element} The rendered component.
+	* @param props                 The props for the component.
+	* @param props.taxonomy        The taxonomy object.
+	* @param props.termIds         An array with the block's term ids for the given taxonomy.
+	* @param props.oppositeTermIds An array with the opposite control's term ids (to exclude from suggestions).
+	* @param props.onChange        Callback `onChange` function.
+	* @param props.label           Label of the control.
+	* @return The rendered component.
 	*/
 	function TaxonomyItem({ taxonomy, termIds, oppositeTermIds, onChange, label }) {
 		const [hasOpened, setHasOpened] = (0, _wordpress_element.useState)(false);
@@ -77164,7 +77147,7 @@ Icon: ButtonIcon });
 		(0, _wordpress_element.useEffect)(() => {
 			if (!termIds?.length) setValue(EMPTY_ARRAY$5);
 			if (!selectedItemById.size) return;
-			setValue(termIds.map((id) => selectedItemById.get(id)).filter(Boolean));
+			setValue(termIds.map((id) => selectedItemById.get(id)).filter((item) => Boolean(item)));
 		}, [termIds, selectedItemById]);
 		const items = (0, _wordpress_element.useMemo)(() => {
 			const excludedIds = new Set(oppositeTermIds.map(String));
@@ -77359,7 +77342,7 @@ Icon: ButtonIcon });
 					offset
 				});
 			},
-			value: parseInt(perPage, 10)
+			value: parseInt(String(perPage), 10)
 		});
 	};
 
@@ -77372,7 +77355,7 @@ Icon: ButtonIcon });
 			value: offset,
 			min: MIN_OFFSET,
 			onChange: (newOffset) => {
-				if (isNaN(newOffset) || newOffset < MIN_OFFSET || newOffset > MAX_OFFSET) return;
+				if (isNaN(Number(newOffset)) || Number(newOffset) < MIN_OFFSET || Number(newOffset) > MAX_OFFSET) return;
 				onChange({ offset: newOffset });
 			}
 		});
@@ -77385,7 +77368,7 @@ Icon: ButtonIcon });
 			value: pages,
 			min: 0,
 			onChange: (newPages) => {
-				if (isNaN(newPages) || newPages < 0) return;
+				if (isNaN(Number(newPages)) || Number(newPages) < 0) return;
 				onChange({ pages: newPages });
 			},
 			help: (0, _wordpress_i18n.__)("Limit the pages you want to show, even if the query has more results. To show all pages use 0 (zero).")
@@ -77722,7 +77705,7 @@ Icon: ButtonIcon });
 		const filteredBlockPatterns = (0, _wordpress_element.useMemo)(() => {
 			return searchPatterns(blockPatterns, searchValue);
 		}, [blockPatterns, searchValue]);
-		const onBlockPatternSelect = (pattern, blocks) => {
+		const onBlockPatternSelect = (_pattern, blocks) => {
 			const { newBlocks, queryClientIds } = getTransformedBlocksFromPattern(blocks, attributes);
 			replaceBlock(clientId, newBlocks);
 			if (queryClientIds[0]) selectBlock(queryClientIds[0]);
@@ -77785,7 +77768,8 @@ Icon: ButtonIcon });
 	const { HTMLElementControl: HTMLElementControl$2 } = unlock$1(_wordpress_block_editor.privateApis);
 	const DEFAULTS_POSTS_PER_PAGE = 3;
 	function QueryContent({ attributes, setAttributes, clientId, context, name, isSelected }) {
-		const { queryId, query, enhancedPagination, tagName: TagName = "div", query: { inherit } = {} } = attributes;
+		const { queryId, query, enhancedPagination, tagName: Tag = "div", query: { inherit } = {} } = attributes;
+		const TagName = Tag;
 		const { templateSlug, postType } = context;
 		const { isSingular, templateType } = getQueryContextFromTemplate(templateSlug);
 		const { __unstableMarkNextChangeAsNotPersistent } = (0, _wordpress_data.useDispatch)(_wordpress_block_editor.store);
@@ -77879,7 +77863,7 @@ Icon: ButtonIcon });
 			/* @__PURE__ */ (0, react_jsx_runtime.jsxs)(_wordpress_block_editor.InspectorControls, {
 				group: "advanced",
 				children: [/* @__PURE__ */ (0, react_jsx_runtime.jsx)(HTMLElementControl$2, {
-					tagName: TagName,
+					tagName: Tag,
 					onChange: (value) => setAttributes({ tagName: value }),
 					clientId,
 					options: [
@@ -77926,7 +77910,7 @@ Icon: ButtonIcon });
 			};
 		}, [name, attributes]);
 		const hasPatterns = !!useBlockPatterns(clientId, attributes).length;
-		const icon = activeBlockVariation?.icon?.src || activeBlockVariation?.icon || blockType?.icon?.src;
+		const icon = (activeBlockVariation?.icon)?.src || activeBlockVariation?.icon || blockType?.icon?.src;
 		const label = activeBlockVariation?.title || blockType?.title;
 		const blockProps = (0, _wordpress_block_editor.useBlockProps)({ ref: resizeObserverRef });
 		if (isStartingBlank) return /* @__PURE__ */ (0, react_jsx_runtime.jsx)(QueryVariationPicker, {
@@ -78348,7 +78332,7 @@ Icon: ButtonIcon });
 				const innerBlocksProps = _wordpress_block_editor.useInnerBlocksProps.save(blockProps);
 				return /* @__PURE__ */ (0, react_jsx_runtime.jsx)(Tag, { ...innerBlocksProps });
 			},
-			isEligible: ({ layout }) => layout?.inherit || layout?.contentSize && layout?.type !== "constrained",
+			isEligible: ({ layout }) => !!(layout?.inherit || layout?.contentSize && layout?.type !== "constrained"),
 			migrate(attributes, innerBlocks) {
 				const withConstrainedLayoutAttributes = migrateToConstrainedLayout(attributes);
 				return migrateDisplayLayout(withConstrainedLayoutAttributes, innerBlocks);
@@ -78400,7 +78384,7 @@ Icon: ButtonIcon });
 			},
 			isEligible(attributes) {
 				const { style, backgroundColor, gradient, textColor } = attributes;
-				return backgroundColor || gradient || textColor || style?.color || style?.elements?.link;
+				return !!(backgroundColor || gradient || textColor || style?.color || style?.elements?.link);
 			},
 			migrate(attributes, innerBlocks) {
 				const [withColorAttributes, withColorInnerBlocks] = migrateColors(attributes, innerBlocks);
@@ -78452,7 +78436,7 @@ Icon: ButtonIcon });
 				},
 				layout: true
 			},
-			isEligible: ({ query: { categoryIds, tagIds } = {} }) => categoryIds || tagIds,
+			isEligible: ({ query: { categoryIds, tagIds } = {} }) => !!(categoryIds || tagIds),
 			migrate(attributes, innerBlocks) {
 				const withTaxQuery = migrateToTaxQuery(attributes);
 				const [withColorAttributes, withColorInnerBlocks] = migrateColors(withTaxQuery, innerBlocks);
