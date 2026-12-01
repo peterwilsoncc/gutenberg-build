@@ -35193,16 +35193,40 @@ Icon: ButtonIcon });
 		style: "wp-block-categories"
 	};
 
+// packages/block-library/build-module/utils/add-unavailable-item.mjs
+/**
+	* Adds the block's saved value to the items of a select control as a disabled
+	* item when the items don't include it, so the control shows the value the
+	* block uses instead of another item.
+	*
+	* @param items      The items, or `undefined` while they load.
+	* @param savedValue The value saved in the block's attributes.
+	* @return The items, starting with the saved value when it's missing.
+	*/
+	function addUnavailableItem(items, savedValue) {
+		if (!items) return [];
+		if (!savedValue || items.some((item) => item.value === savedValue)) return items;
+		return [{
+			label: (0, _wordpress_i18n.sprintf)(
+				/** translators: %s: The saved value, such as a taxonomy or post type slug. */
+				(0, _wordpress_i18n.__)("%s (unavailable)"),
+				savedValue
+			),
+			value: savedValue,
+			disabled: true
+		}, ...items];
+	}
+
 // packages/block-library/build-module/categories/edit.mjs
 	function CategoriesEdit({ attributes: { displayAsDropdown, showHierarchy, showPostCounts, showOnlyTopLevel, showEmpty, label, showLabel, taxonomy: taxonomySlug }, setAttributes, className, clientId }) {
 		const selectId = (0, _wordpress_compose.useInstanceId)(CategoriesEdit, "blocks-category-select");
 		const { records: allTaxonomies, isResolvingTaxonomies } = (0, _wordpress_core_data.useEntityRecords)("root", "taxonomy", { per_page: -1 });
 		const taxonomies = allTaxonomies?.filter((t) => t.visibility.public);
-		const taxonomyItems = (taxonomies ?? []).map((t) => ({
+		const taxonomyItems = addUnavailableItem(taxonomies?.map((t) => ({
 			label: t.name,
 			value: t.slug
-		}));
-		const taxonomy = taxonomies?.find((t) => t.slug === taxonomySlug);
+		})), taxonomySlug);
+		const taxonomy = allTaxonomies?.find((t) => t.slug === taxonomySlug);
 		const isHierarchicalTaxonomy = !isResolvingTaxonomies && taxonomy?.hierarchical;
 		const query = {
 			per_page: -1,
@@ -35307,7 +35331,7 @@ Icon: ButtonIcon });
 					},
 					dropdownMenuProps,
 					children: [
-						taxonomyItems.length > 0 && /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.__experimentalToolsPanelItem, {
+						!!taxonomies?.length && /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.__experimentalToolsPanelItem, {
 							hasValue: () => {
 								return taxonomySlug !== "category";
 							},
@@ -35319,7 +35343,7 @@ Icon: ButtonIcon });
 							children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(SelectControl, {
 								label: (0, _wordpress_i18n.__)("Taxonomy"),
 								items: taxonomyItems,
-								value: taxonomyItems.find((item) => item.value === taxonomySlug) ?? taxonomyItems[0],
+								value: taxonomyItems.find((item) => item.value === taxonomySlug) ?? null,
 								onValueChange: (item) => item && setAttributes({ taxonomy: item.value })
 							})
 						}),
@@ -35397,7 +35421,7 @@ Icon: ButtonIcon });
 					label: (0, _wordpress_i18n.__)("Terms"),
 					children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.Spinner, {})
 				}),
-				!isResolving && categories?.length === 0 && /* @__PURE__ */ (0, react_jsx_runtime.jsx)("p", { children: taxonomy.labels.no_terms }),
+				!isResolving && categories?.length === 0 && /* @__PURE__ */ (0, react_jsx_runtime.jsx)("p", { children: taxonomy?.labels?.no_terms ?? (0, _wordpress_i18n.__)("No terms found.") }),
 				!isResolving && categories?.length > 0 && (displayAsDropdown ? renderCategoryDropdown() : renderCategoryList())
 			]
 		});
@@ -73905,21 +73929,23 @@ Icon: ButtonIcon });
 			}
 		});
 		const taxonomies = (0, _wordpress_data.useSelect)((select) => {
-			const { getTaxonomies } = select(_wordpress_core_data.store);
-			return getTaxonomies({
+			const { getTaxonomies, hasFinishedResolution } = select(_wordpress_core_data.store);
+			const query = {
 				type: postType,
 				per_page: -1
-			});
+			};
+			const records = getTaxonomies(query);
+			return hasFinishedResolution("getTaxonomies", [query]) ? records ?? [] : void 0;
 		}, [postType]);
 		const taxonomyOptions = [{
 			label: (0, _wordpress_i18n.__)("Unfiltered"),
 			value: ""
-		}, ...(taxonomies ?? []).filter(({ visibility }) => !!visibility?.publicly_queryable).map((item) => {
+		}, ...addUnavailableItem(taxonomies?.filter(({ visibility }) => !!visibility?.publicly_queryable).map((item) => {
 			return {
 				value: item.slug,
 				label: item.name
 			};
-		})];
+		}), taxonomy)];
 		const dropdownMenuProps = useToolsPanelDropdownMenuProps();
 		return /* @__PURE__ */ (0, react_jsx_runtime.jsxs)(react_jsx_runtime.Fragment, { children: [
 			/* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_block_editor.InspectorControls, { children: /* @__PURE__ */ (0, react_jsx_runtime.jsxs)(_wordpress_components.__experimentalToolsPanel, {
@@ -73993,7 +74019,7 @@ Icon: ButtonIcon });
 					label: (0, _wordpress_i18n.__)("Filter by taxonomy"),
 					items: taxonomyOptions,
 					itemToStringValue: (item) => `taxonomy:${item.value}`,
-					value: taxonomyOptions.find((item) => item.value === taxonomy) ?? taxonomyOptions[0],
+					value: taxonomyOptions.find((item) => item.value === taxonomy) ?? null,
 					onValueChange: (item) => item && setAttributes({ taxonomy: item.value }),
 					description: (0, _wordpress_i18n.__)("Only link to posts that have the same taxonomy terms as the current post. For example the same tags or categories.")
 				})
@@ -76345,39 +76371,24 @@ Icon: ButtonIcon });
 		}));
 	};
 	/**
-	* Returns a helper object that contains:
-	* 1. An `options` object from the available post types, to be passed to a `SelectControl`.
-	* 2. A helper map with available taxonomies per post type.
-	* 3. A helper map with post format support per post type.
+	* Returns a helper object that contains `postTypesSelectOptions`: the post
+	* types that can be queried, as options to be passed to a `SelectControl`, or
+	* `undefined` while they load.
 	*
 	* @return {Object} The helper object related to post types.
 	*/
 	const usePostTypes = () => {
 		const postTypes = (0, _wordpress_data.useSelect)((select) => {
-			const { getPostTypes } = select(_wordpress_core_data.store);
+			const { getPostTypes, hasFinishedResolution } = select(_wordpress_core_data.store);
 			const excludedPostTypes = ["attachment"];
-			return getPostTypes({ per_page: -1 })?.filter(({ viewable, slug }) => viewable && !excludedPostTypes.includes(slug));
+			const query = { per_page: -1 };
+			const records = getPostTypes(query);
+			return hasFinishedResolution("getPostTypes", [query]) ? (records ?? []).filter(({ viewable, slug }) => viewable && !excludedPostTypes.includes(slug)) : void 0;
 		}, []);
-		return {
-			postTypesTaxonomiesMap: (0, _wordpress_element.useMemo)(() => {
-				if (!postTypes?.length) return;
-				return postTypes.reduce((accumulator, type) => {
-					accumulator[type.slug] = type.taxonomies;
-					return accumulator;
-				}, {});
-			}, [postTypes]),
-			postTypesSelectOptions: (0, _wordpress_element.useMemo)(() => (postTypes || []).map(({ labels, slug }) => ({
-				label: labels.singular_name,
-				value: slug
-			})), [postTypes]),
-			postTypeFormatSupportMap: (0, _wordpress_element.useMemo)(() => {
-				if (!postTypes?.length) return {};
-				return postTypes.reduce((accumulator, type) => {
-					accumulator[type.slug] = type.supports?.["post-formats"] || false;
-					return accumulator;
-				}, {});
-			}, [postTypes])
-		};
+		return { postTypesSelectOptions: (0, _wordpress_element.useMemo)(() => postTypes?.map(({ labels, slug }) => ({
+			label: labels.singular_name,
+			value: slug
+		})), [postTypes]) };
 	};
 	/**
 	* Hook that returns the taxonomies associated with a specific post type.
@@ -77325,18 +77336,22 @@ Icon: ButtonIcon });
 
 // packages/block-library/build-module/query/edit/inspector-controls/index.mjs
 	function QueryInspectorControls(props) {
-		const { attributes, setQuery, isSingular, shouldExcludeCurrentPost } = props;
+		const { attributes, clientId, setQuery, isSingular, shouldExcludeCurrentPost } = props;
 		const { query } = attributes;
 		const { order, orderBy, author: authorIds, pages, postType = "post", perPage, offset, sticky, inherit, taxQuery, parents, format, excludeCurrent } = query;
 		const allowedControls = useAllowedControls(attributes);
 		const showSticky = postType === "post";
-		const { postTypesTaxonomiesMap, postTypesSelectOptions, postTypeFormatSupportMap } = usePostTypes();
+		const { postTypesSelectOptions } = usePostTypes();
 		const taxonomies = useTaxonomies(postType);
 		const isPostTypeHierarchical = useIsPostTypeHierarchical(postType);
-		const onPostTypeChange = (newValue) => {
+		const registry = (0, _wordpress_data.useRegistry)();
+		const onPostTypeChange = async (newValue) => {
+			const newPostType = await registry.resolveSelect(_wordpress_core_data.store).getEntityRecord("root", "postType", newValue).catch(() => void 0);
+			const { getBlockAttributes } = registry.select(_wordpress_block_editor.store);
+			const latestTaxQuery = getBlockAttributes(clientId)?.query.taxQuery;
 			const updateQuery = { postType: newValue };
-			const supportedTaxonomies = postTypesTaxonomiesMap[newValue];
-			if (!!supportedTaxonomies?.length && !!taxQuery) {
+			const supportedTaxonomies = newPostType?.taxonomies;
+			if (!!supportedTaxonomies && !!latestTaxQuery) {
 				const buildTaxQuery = (_taxQuery) => {
 					return Object.entries(_taxQuery || {}).reduce((accumulator, [taxonomy, terms]) => {
 						if (supportedTaxonomies.includes(taxonomy)) accumulator[taxonomy] = terms;
@@ -77344,15 +77359,15 @@ Icon: ButtonIcon });
 					}, {});
 				};
 				const updatedTaxQuery = {};
-				const builtIncludeTaxQuery = buildTaxQuery(taxQuery.include);
+				const builtIncludeTaxQuery = buildTaxQuery(latestTaxQuery.include);
 				if (!!Object.keys(builtIncludeTaxQuery).length) updatedTaxQuery.include = builtIncludeTaxQuery;
-				const builtExcludeTaxQuery = buildTaxQuery(taxQuery.exclude);
+				const builtExcludeTaxQuery = buildTaxQuery(latestTaxQuery.exclude);
 				if (!!Object.keys(builtExcludeTaxQuery).length) updatedTaxQuery.exclude = builtExcludeTaxQuery;
 				updateQuery.taxQuery = !!Object.keys(updatedTaxQuery).length ? updatedTaxQuery : void 0;
 			}
 			if (newValue !== "post") updateQuery.sticky = "";
 			updateQuery.parents = [];
-			if (!postTypeFormatSupportMap[newValue]) updateQuery.format = [];
+			if (!newPostType?.supports?.["post-formats"]) updateQuery.format = [];
 			setQuery(updateQuery);
 		};
 		const [querySearch, setQuerySearch] = (0, _wordpress_element.useState)(query.search);
@@ -77364,6 +77379,10 @@ Icon: ButtonIcon });
 		const orderByOptions = useOrderByOptions(postType);
 		const showInheritControl = isControlAllowed(allowedControls, "inherit");
 		const showPostTypeControl = !inherit && isControlAllowed(allowedControls, "postType");
+		const postTypeItems = addUnavailableItem(postTypesSelectOptions, postType);
+		const selectedPostType = postTypeItems.find((item) => item.value === postType) ?? null;
+		const [showPostTypeSelect, setShowPostTypeSelect] = (0, _wordpress_element.useState)(false);
+		if (!showPostTypeSelect && (postTypeItems.length > 2 || selectedPostType?.disabled)) setShowPostTypeSelect(true);
 		const postTypeControlLabel = (0, _wordpress_i18n.__)("Post type");
 		const postTypeControlHelp = (0, _wordpress_i18n.__)("Select the type of content to display: posts, pages, or custom post types.");
 		const showOrderControl = !inherit && isControlAllowed(allowedControls, "order");
@@ -77373,12 +77392,12 @@ Icon: ButtonIcon });
 		const showAuthorControl = isControlAllowed(allowedControls, "author");
 		const showSearchControl = isControlAllowed(allowedControls, "search");
 		const showParentControl = isControlAllowed(allowedControls, "parents") && isPostTypeHierarchical;
-		const postTypeHasFormatSupport = postTypeFormatSupportMap[postType];
 		const showFormatControl = (0, _wordpress_data.useSelect)((select) => {
-			if (!postTypeHasFormatSupport || !isControlAllowed(allowedControls, "format")) return false;
+			const { getPostType } = select(_wordpress_core_data.store);
+			if (!getPostType(postType)?.supports?.["post-formats"] || !isControlAllowed(allowedControls, "format")) return false;
 			const themeSupports = select(_wordpress_core_data.store).getThemeSupports();
 			return themeSupports.formats && themeSupports.formats.length > 0 && themeSupports.formats.some((type) => type !== "standard");
-		}, [allowedControls, postTypeHasFormatSupport]);
+		}, [allowedControls, postType]);
 		const showExcludeCurrentControl = shouldExcludeCurrentPost && isControlAllowed(allowedControls, "excludeCurrent");
 		const postTypeSingularName = (0, _wordpress_data.useSelect)((select) => select(_wordpress_core_data.store).getPostType(postType)?.labels?.singular_name, [postType]);
 		const showFiltersPanel = showTaxControl || showAuthorControl || showSearchControl || showParentControl || showFormatControl || showExcludeCurrentControl;
@@ -77436,9 +77455,9 @@ Icon: ButtonIcon });
 						label: postTypeControlLabel,
 						onDeselect: () => onPostTypeChange("post"),
 						isShownByDefault: true,
-						children: postTypesSelectOptions.length > 2 ? /* @__PURE__ */ (0, react_jsx_runtime.jsx)(SelectControl, {
-							items: postTypesSelectOptions,
-							value: postTypesSelectOptions.find((item) => item.value === postType) ?? postTypesSelectOptions[0],
+						children: showPostTypeSelect ? /* @__PURE__ */ (0, react_jsx_runtime.jsx)(SelectControl, {
+							items: postTypeItems,
+							value: selectedPostType,
 							label: postTypeControlLabel,
 							onValueChange: (item) => {
 								if (item && item.value !== postType) onPostTypeChange(item.value);
@@ -77450,7 +77469,7 @@ Icon: ButtonIcon });
 							label: postTypeControlLabel,
 							onChange: onPostTypeChange,
 							help: postTypeControlHelp,
-							children: postTypesSelectOptions.map((option) => /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.__experimentalToggleGroupControlOption, {
+							children: postTypesSelectOptions?.map((option) => /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.__experimentalToggleGroupControlOption, {
 								value: option.value,
 								label: option.label
 							}, option.value))
@@ -88601,17 +88620,22 @@ Icon: ButtonIcon });
 			"rem",
 			"pt"
 		] });
-		const taxonomies = (0, _wordpress_data.useSelect)((select) => select(_wordpress_core_data.store).getTaxonomies({ per_page: -1 }), []);
+		const taxonomies = (0, _wordpress_data.useSelect)((select) => {
+			const { getTaxonomies, hasFinishedResolution } = select(_wordpress_core_data.store);
+			const query = { per_page: -1 };
+			const records = getTaxonomies(query);
+			return hasFinishedResolution("getTaxonomies", [query]) ? records ?? [] : void 0;
+		}, []);
 		const taxonomyItems = [{
 			label: (0, _wordpress_i18n.__)("- Select -"),
 			value: "",
 			disabled: true
-		}, ...(taxonomies ?? []).filter((tax) => !!tax.show_cloud).map((item) => {
+		}, ...addUnavailableItem(taxonomies?.filter((tax) => !!tax.show_cloud).map((item) => {
 			return {
 				value: item.slug,
 				label: item.name
 			};
-		})];
+		}), taxonomy)];
 		const onFontSizeChange = (fontSizeLabel, newValue) => {
 			const [quantity, newUnit] = (0, _wordpress_components.__experimentalParseQuantityAndUnitFromRawValue)(newValue);
 			if (!Number.isFinite(quantity)) return;
@@ -88648,7 +88672,7 @@ Icon: ButtonIcon });
 						items: taxonomyItems,
 						itemToStringValue: (item) => `taxonomy:${item.value}`,
 						placeholder: "",
-						value: taxonomyItems.find((item) => item.value === taxonomy) ?? taxonomyItems.find((item) => !item.disabled) ?? null,
+						value: taxonomyItems.find((item) => item.value === taxonomy) ?? null,
 						onValueChange: (item) => item && setAttributes({ taxonomy: item.value })
 					})
 				}),
