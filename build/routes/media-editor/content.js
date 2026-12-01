@@ -9549,7 +9549,7 @@ ListboxSeparator.displayName = "ListboxSeparator";
 *
 * Documentation: [Base UI Button](https://base-ui.com/react/components/button)
 */
-const Button$11 = /*#__PURE__*/ import__wp_global_react.forwardRef(function Button(componentProps, forwardedRef) {
+const Button$10 = /*#__PURE__*/ import__wp_global_react.forwardRef(function Button(componentProps, forwardedRef) {
 	const { render, className, disabled = false, focusableWhenDisabled = false, nativeButton = true, style, ...elementProps } = componentProps;
 	const { getButtonProps, buttonRef } = useButton({
 		disabled,
@@ -9562,7 +9562,7 @@ const Button$11 = /*#__PURE__*/ import__wp_global_react.forwardRef(function Butt
 		props: [elementProps, getButtonProps]
 	});
 });
-Button$11.displayName = "Button";
+Button$10.displayName = "Button";
 
 // node_modules/.store/@base-ui/react@1.9.0-uHNeM94OdjIeOtpyYGvL0A/node_modules/@base-ui/react/field/item/FieldItemContext.mjs
 const FieldItemContext = /*#__PURE__*/ import__wp_global_react.createContext({ disabled: false });
@@ -15738,12 +15738,12 @@ var global_css_defense_module_default$13 = {
 * See the [Usage Guidelines](https://wordpress.github.io/gutenberg/?path=/docs/design-system-components-button-usage-guidelines--docs)
 * for when to use `Button`, `IconButton`, `Link`, or `ButtonLink`.
 */
-const Button$10 = (0, import_element.forwardRef)(function UnforwardedButton({ tone = "brand", variant = "solid", size = "default", className, focusableWhenDisabled = true, disabled, loading, loadingAnnouncement = (0, import_i18n.__)("Loading"), children, ...props }, ref) {
+const Button$9 = (0, import_element.forwardRef)(function UnforwardedButton({ tone = "brand", variant = "solid", size = "default", className, focusableWhenDisabled = true, disabled, loading, loadingAnnouncement = (0, import_i18n.__)("Loading"), children, ...props }, ref) {
 	const mergedClassName = clsx(global_css_defense_module_default$13.button, resets_module_default$11["box-sizing"], focus_module_default$5["outset-ring--focus-except-active"], variant !== "unstyled" && style_module_default$45.button, style_module_default$45[`is-${tone}`], style_module_default$45[`is-${variant}`], style_module_default$45[`is-${size}`], loading && style_module_default$45["is-loading"], className);
 	(0, import_element.useEffect)(() => {
 		if (loading && loadingAnnouncement) speak(loadingAnnouncement);
 	}, [loading, loadingAnnouncement]);
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Button$11, {
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Button$10, {
 		ref,
 		className: mergedClassName,
 		focusableWhenDisabled,
@@ -15919,7 +15919,7 @@ ButtonIcon.displayName = "Button.Icon";
 * See the [Usage Guidelines](https://wordpress.github.io/gutenberg/?path=/docs/design-system-components-button-usage-guidelines--docs)
 * for when to use `Button`, `IconButton`, `Link`, or `ButtonLink`.
 */
-const Button$9 = Object.assign(Button$10, { 
+const Button$8 = Object.assign(Button$9, { 
 /**
 * An icon component specifically designed to work well when rendered inside
 * a `Button` component.
@@ -20437,7 +20437,7 @@ const IconButton = (0, import_element.forwardRef)(function UnforwardedIconButton
 		ref,
 		...targetProps,
 		disabled: disabled && !focusableWhenDisabled,
-		render: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button$9, {
+		render: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button$8, {
 			...restProps,
 			size,
 			"aria-label": label,
@@ -40217,10 +40217,12 @@ function SummaryButton({ data, field, fieldLabel, summaryFields, validity, touch
 					showPlaceholderIfEmpty
 				}, summaryField.id))
 			}),
-			!disabled && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_components.Button, {
+			!disabled && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(IconButton, {
 				className: "dataforms-layouts-panel__field-trigger-icon",
 				label: ariaLabel,
 				icon: pencil_default,
+				variant: "minimal",
+				tone: "neutral",
 				size: "small",
 				"aria-expanded": isOpen,
 				"aria-haspopup": "dialog",
