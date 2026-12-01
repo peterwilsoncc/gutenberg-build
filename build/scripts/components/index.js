@@ -76787,7 +76787,12 @@ The screen with id ${screen.id} will not be added.`);
 				isSettling: false
 			};
 		}
+		onMouseMove(event) {
+			if (this.transformedDrag && !this.transformedDrag.isSettling) (0, _wordpress_element.flushSync)(() => super.onMouseMove(event));
+			else super.onMouseMove(event);
+		}
 		onMouseUp(event) {
+			this.finishSettling();
 			this.stopTransformedDrag();
 			super.onMouseUp(event);
 		}
@@ -76860,16 +76865,28 @@ The screen with id ${screen.id} will not be added.`);
 			drag.frame = view.requestAnimationFrame(() => {
 				drag.frame = view.requestAnimationFrame(() => {
 					drag.frame = void 0;
-					if (this.transformedDrag !== drag || !drag.pointer) return;
-					drag.settles++;
-					drag.isSettling = true;
-					this.onMouseMove(new view.MouseEvent("mousemove", {
-						clientX: drag.pointer.x,
-						clientY: drag.pointer.y
-					}));
-					drag.isSettling = false;
+					if (this.transformedDrag === drag) this.settle(drag, view);
 				});
 			});
+		}
+		finishSettling() {
+			const drag = this.transformedDrag;
+			const view = this.window;
+			while (drag?.frame && view) {
+				view.cancelAnimationFrame(drag.frame);
+				drag.frame = void 0;
+				(0, _wordpress_element.flushSync)(() => this.settle(drag, view));
+			}
+		}
+		settle(drag, view) {
+			if (!drag.pointer) return;
+			drag.settles++;
+			drag.isSettling = true;
+			this.onMouseMove(new view.MouseEvent("mousemove", {
+				clientX: drag.pointer.x,
+				clientY: drag.pointer.y
+			}));
+			drag.isSettling = false;
 		}
 	};
 
