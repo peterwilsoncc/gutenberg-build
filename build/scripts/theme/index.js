@@ -4390,6 +4390,20 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 		return color1.space === color2.space && color1.alpha === color2.alpha && color1.coords.every((c, i) => c === color2.coords[i]);
 	}
 
+// node_modules/.store/colorjs.io@0.7.1-METd09ReG36PFivDyznZ-w/node_modules/colorjs.io/src/luminance.js
+/**
+	* Relative luminance
+	*/
+	/** @import { ColorTypes } from "./types.js" */
+	/**
+	*
+	* @param {ColorTypes} color
+	* @returns {number}
+	*/
+	function getLuminance(color) {
+		return get(color, [xyz_d65_default, "y"]);
+	}
+
 // node_modules/.store/colorjs.io@0.7.1-METd09ReG36PFivDyznZ-w/node_modules/colorjs.io/src/interpolation.js
 /**
 	* Functions related to color interpolation
@@ -6080,6 +6094,183 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 		});
 	}
 
+// packages/theme/build-module/shadow.mjs
+/**
+	* Reference shadow opacity on white. On other backgrounds, the scale is the
+	* opacity that darkens them by the same perceived amount, divided by this.
+	*/
+	const REFERENCE_OPACITY = .05;
+	/**
+	* Highest scale. Near black, a black shadow has little left to darken, so no
+	* opacity reaches the target and the shadow shows less.
+	*/
+	const SCALE_MAX = 5;
+	/**
+	* Highest opacity for any single layer once scaled, so the heaviest layers
+	* don't turn into a solid dark band on dark backgrounds.
+	*/
+	const LAYER_OPACITY_MAX = .25;
+	/**
+	* Each shadow level is four black layers, with their opacity on a white
+	* background. Keep in sync with `tokens/shadow.json`, which holds the default
+	* values (tested in `test/shadow.test.ts`).
+	*/
+	const SHADOW_LEVELS = {
+		xs: [
+			{
+				offsetY: 1,
+				blur: 1,
+				opacity: .03
+			},
+			{
+				offsetY: 1,
+				blur: 2,
+				opacity: .02
+			},
+			{
+				offsetY: 3,
+				blur: 3,
+				opacity: .02
+			},
+			{
+				offsetY: 4,
+				blur: 4,
+				opacity: .01
+			}
+		],
+		sm: [
+			{
+				offsetY: 1,
+				blur: 2,
+				opacity: .05
+			},
+			{
+				offsetY: 2,
+				blur: 3,
+				opacity: .04
+			},
+			{
+				offsetY: 6,
+				blur: 6,
+				opacity: .03
+			},
+			{
+				offsetY: 8,
+				blur: 8,
+				opacity: .02
+			}
+		],
+		md: [
+			{
+				offsetY: 2,
+				blur: 3,
+				opacity: .05
+			},
+			{
+				offsetY: 4,
+				blur: 5,
+				opacity: .04
+			},
+			{
+				offsetY: 12,
+				blur: 12,
+				opacity: .03
+			},
+			{
+				offsetY: 16,
+				blur: 16,
+				opacity: .02
+			}
+		],
+		lg: [
+			{
+				offsetY: 5,
+				blur: 15,
+				opacity: .08
+			},
+			{
+				offsetY: 15,
+				blur: 27,
+				opacity: .07
+			},
+			{
+				offsetY: 30,
+				blur: 36,
+				opacity: .04
+			},
+			{
+				offsetY: 50,
+				blur: 43,
+				opacity: .02
+			}
+		]
+	};
+	/**
+	* CIELAB lightness (L*) of a color, from its sRGB channels.
+	*
+	* @param coords sRGB channels, 0 to 1.
+	*/
+	function lightness(coords) {
+		const y = getLuminance({
+			space: srgb_default,
+			coords,
+			alpha: 1
+		});
+		return 116 * (y > 216 / 24389 ? Math.cbrt(y) : (24389 / 27 * y + 16) / 116) - 16;
+	}
+	/**
+	* How much a black shadow at `opacity` darkens the background, in L*.
+	* Browsers composite in gamma-encoded sRGB, so each channel scales by
+	* `1 − opacity`.
+	*
+	* @param coords  Background sRGB channels, 0 to 1.
+	* @param opacity Shadow opacity.
+	*/
+	function darkening(coords, opacity) {
+		return lightness(coords) - lightness(coords.map((channel) => channel * (1 - opacity)));
+	}
+	/**
+	* Get how much to strengthen the shadows for a background color.
+	*
+	* Black shadows show less on darker backgrounds. The scale is chosen so a
+	* shadow darkens the background by the same perceived amount (CIELAB ΔL*) as
+	* it does on white: 1 on white, rising on darker backgrounds, and capped at 5.
+	*
+	* @param background An sRGB-parseable background color.
+	* @return Multiplier for every layer's opacity, rounded to one decimal.
+	*/
+	function getShadowScale(background) {
+		ColorSpace.register(srgb_default);
+		const coords = to(background, srgb_default).coords.map((channel) => Math.min(Math.max(channel ?? 0, 0), 1));
+		const target = darkening([
+			1,
+			1,
+			1
+		], REFERENCE_OPACITY);
+		const max = REFERENCE_OPACITY * SCALE_MAX;
+		if (darkening(coords, max) <= target) return SCALE_MAX;
+		let low = 0;
+		let high = max;
+		for (let i = 0; i < 20; i++) {
+			const mid = (low + high) / 2;
+			if (darkening(coords, mid) < target) low = mid;
+			else high = mid;
+		}
+		return Math.round(high / REFERENCE_OPACITY * 10) / 10;
+	}
+	const toHexAlpha = (opacity) => Math.round(opacity * 255).toString(16).padStart(2, "0");
+	/**
+	* Get the `--wpds-shadow-outer-*` custom properties for a background color, in
+	* the same format as the static design tokens stylesheet.
+	*
+	* @param background An sRGB-parseable background color.
+	* @return Custom property name and value pairs.
+	*/
+	function shadowTokensCSS(background) {
+		const scale = getShadowScale(background);
+		return Object.entries(SHADOW_LEVELS).map(([level, layers]) => [`--wpds-shadow-outer-${level}`, layers.map(({ offsetY, blur, opacity }) => `0px ${offsetY}px ${blur}px #000000${toHexAlpha(Math.min(opacity * scale, LAYER_OPACITY_MAX))}`).join(", ")]);
+	}
+
 // packages/theme/build-module/color-ramps/lib/default-ramps.mjs
 	const DEFAULT_RAMPS = {
 		background: {
@@ -6358,9 +6549,10 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 		}
 		return entries;
 	}
-	function generateStyles({ primary, colorEntries }) {
+	function generateStyles({ primary, surface, colorEntries }) {
 		const styles = Object.fromEntries([
 			colorEntries,
+			shadowTokensCSS(surface),
 			legacyWpAdminThemeOverridesCSS(primary),
 			legacyWpComponentsOverridesCSS
 		].flat());
@@ -6385,6 +6577,7 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 		return {
 			styles: generateStyles({
 				primary: seeds.primary,
+				surface: bgRamp.ramp.surface2,
 				colorEntries
 			}),
 			warnings: collectThemeProviderColorWarnings(computedColorRamps, new Map(colorEntries))
