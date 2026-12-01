@@ -62585,16 +62585,15 @@ Icon: ButtonIcon });
 			})
 		);
 		const { rootClientId, canDuplicate, canInsertBlock, isFirst, isLast } = (0, _wordpress_data.useSelect)((select) => {
-			const { getBlockRootClientId, getBlockName, canInsertBlockType, getDirectInsertBlock, getBlockIndex, getBlockCount } = select(_wordpress_block_editor.store);
+			const { getBlockRootClientId, getBlockName, canInsertBlockType, getBlockListSettings, getBlockIndex, getBlockCount } = select(_wordpress_block_editor.store);
 			const { getDefaultBlockName } = select(_wordpress_blocks.store);
 			const _rootClientId = getBlockRootClientId(clientId);
 			const _blockName = getBlockName(clientId);
-			const canInsertDefaultBlock = canInsertBlockType(getDefaultBlockName(), _rootClientId);
-			const directInsertBlock = _rootClientId ? getDirectInsertBlock(_rootClientId) : null;
+			const canInsertDefaultBlock = canInsertBlockType((_rootClientId ? getBlockListSettings(_rootClientId)?.defaultBlock : void 0)?.name ?? getDefaultBlockName(), _rootClientId);
 			return {
 				rootClientId: _rootClientId,
 				canDuplicate: !!_blockName && (0, _wordpress_blocks.hasBlockSupport)(_blockName, "multiple", true) && canInsertBlockType(_blockName, _rootClientId),
-				canInsertBlock: (canInsertDefaultBlock || !!directInsertBlock) && !!_blockName && canInsertBlockType(_blockName, _rootClientId),
+				canInsertBlock: canInsertDefaultBlock,
 				isFirst: getBlockIndex(clientId) === 0,
 				isLast: getBlockIndex(clientId) === getBlockCount(_rootClientId) - 1
 			};

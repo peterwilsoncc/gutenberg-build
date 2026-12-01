@@ -95777,16 +95777,13 @@ If there's a particular need for this, please submit a feature request at https:
 	function BlockActions({ clientIds, children, __experimentalUpdateSelection: updateSelection }) {
 		const { getDefaultBlockName, getGroupingBlockName } = (0, _wordpress_data.useSelect)(_wordpress_blocks.store);
 		const selected = (0, _wordpress_data.useSelect)((select) => {
-			const { canInsertBlockType, getBlockRootClientId, getBlocksByClientId, getDirectInsertBlock, canRemoveBlocks } = select(store);
+			const { canInsertBlockType, getBlockRootClientId, getBlocksByClientId, getBlockListSettings, canRemoveBlocks } = select(store);
 			const blocks = getBlocksByClientId(clientIds);
 			const rootClientId = getBlockRootClientId(clientIds[0]);
-			const canInsertDefaultBlock = canInsertBlockType(getDefaultBlockName(), rootClientId);
-			const directInsertBlock = rootClientId ? getDirectInsertBlock(rootClientId) : null;
+			const canInsertDefaultBlock = canInsertBlockType((rootClientId ? getBlockListSettings(rootClientId)?.defaultBlock : void 0)?.name ?? getDefaultBlockName(), rootClientId);
 			return {
 				canRemove: canRemoveBlocks(clientIds),
-				canInsertBlock: blocks.every((block) => {
-					return (canInsertDefaultBlock || !!directInsertBlock) && canInsertBlockType(block.name, rootClientId);
-				}),
+				canInsertBlock: canInsertDefaultBlock,
 				canCopyStyles: blocks.every((block) => {
 					return !!block && ((0, _wordpress_blocks.hasBlockSupport)(block.name, "color") || (0, _wordpress_blocks.hasBlockSupport)(block.name, "typography"));
 				}),
@@ -98704,17 +98701,21 @@ If there's a particular need for this, please submit a feature request at https:
 		};
 	};
 	const getQuickActionsCommands = () => function useQuickActionsCommands() {
-		const { clientIds, isUngroupable, isGroupable, blockVisibilitySetting } = (0, _wordpress_data.useSelect)((select) => {
-			const { getSelectedBlockClientIds, getSettings, isUngroupable: _isUngroupable, isGroupable: _isGroupable } = select(store);
+		const { clientIds, isUngroupable, isGroupable, blockVisibilitySetting, canInsertDefaultBlock } = (0, _wordpress_data.useSelect)((select) => {
+			const { getSelectedBlockClientIds, getSettings, getBlockRootClientId, getBlockListSettings, canInsertBlockType, isUngroupable: _isUngroupable, isGroupable: _isGroupable } = select(store);
+			const selectedBlockClientIds = getSelectedBlockClientIds();
+			const rootClientId = selectedBlockClientIds.length ? getBlockRootClientId(selectedBlockClientIds[0]) : null;
+			const defaultBlock = rootClientId ? getBlockListSettings(rootClientId)?.defaultBlock : void 0;
 			return {
-				clientIds: getSelectedBlockClientIds(),
+				clientIds: selectedBlockClientIds,
+				canInsertDefaultBlock: selectedBlockClientIds.length > 0 && canInsertBlockType(defaultBlock?.name ?? select(_wordpress_blocks.store).getDefaultBlockName(), rootClientId),
 				isUngroupable: _isUngroupable(),
 				isGroupable: _isGroupable(),
 				blockVisibilitySetting: getSettings().__experimentalFeatures?.blockVisibility?.allowEditing
 			};
 		}, []);
 		const { canInsertBlockType, getBlockRootClientId, getBlocksByClientId, canRemoveBlocks, isBlockHiddenAnywhere, canEditBlocksVisibility } = unlock$2((0, _wordpress_data.useSelect)(store));
-		const { getDefaultBlockName, getGroupingBlockName } = (0, _wordpress_data.useSelect)(_wordpress_blocks.store);
+		const { getGroupingBlockName } = (0, _wordpress_data.useSelect)(_wordpress_blocks.store);
 		const blocks = getBlocksByClientId(clientIds);
 		const blockEditorDispatch = (0, _wordpress_data.useDispatch)(store);
 		const { removeBlocks, replaceBlocks, duplicateBlocks, insertAfterBlock, insertBeforeBlock } = blockEditorDispatch;
@@ -98737,7 +98738,6 @@ If there's a particular need for this, please submit a feature request at https:
 		};
 		const { showViewportModal } = unlock$2(blockEditorDispatch);
 		const rootClientId = getBlockRootClientId(clientIds[0]);
-		const canInsertDefaultBlock = canInsertBlockType(getDefaultBlockName(), rootClientId);
 		const canDuplicate = blocks.every((block) => {
 			return !!block && (0, _wordpress_blocks.hasBlockSupport)(block.name, "multiple", true) && canInsertBlockType(block.name, rootClientId);
 		});
