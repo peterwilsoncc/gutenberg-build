@@ -14810,11 +14810,22 @@ var global_css_defense_module_default$7 = {
 * `<h1>`–`<h6>` element: the trigger is a `<div>`, which a native heading
 * can't contain.
 *
-* Avoid placing interactive elements (buttons, links, inputs) inside the
-* header, since the entire area is clickable and their events will bubble
-* to trigger the collapse toggle.
+* The trigger is a button. Its text content is the button's accessible
+* name, and any `CollapsibleCard.HeaderDescription` is its accessible
+* description. As a result:
 *
-* Place full-bleed media in `CollapsibleCard.Content`, not the header.
+* - Don't place interactive elements (links, buttons, inputs) in the header.
+*   A button can't contain them, and stopping event propagation doesn't
+*   change that.
+* - Don't place rich content (headings, lists, paragraphs) in the header.
+*   A button's children are presentational, so assistive technologies may
+*   not convey their structure.
+* - Keep it short. When the header receives focus, a screen reader may
+*   announce both its name and its description.
+*
+* Use the header to say what the section is, and optionally its state.
+* Place everything else, including links and full-bleed media, in
+* `CollapsibleCard.Content`.
 */
 const Header$3 = (0, import_element.forwardRef)(function CollapsibleCardHeader({ children, className, render, "aria-describedby": ariaDescribedByProp, ...restProps }, ref) {
 	const [descriptionIds, setDescriptionIds] = (0, import_element.useState)([]);
@@ -14990,8 +15001,8 @@ var style_module_default$16 = {
 const DEFAULT_TAG = /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {});
 /**
 * Secondary content placed in the collapsible card header that describes
-* the trigger button via `aria-describedby`. Use it for supplementary
-* information such as status badges or summary values.
+* the trigger button via `aria-describedby`. Use it for a short status or
+* summary value, such as a badge or "3 items configured".
 *
 * Must be rendered inside `CollapsibleCard.Header`.
 *
@@ -14999,8 +15010,9 @@ const DEFAULT_TAG = /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {});
 * assistive technologies consume it only through the `aria-describedby`
 * relationship on the trigger, avoiding double announcements.
 *
-* Avoid interactive elements (buttons, links, inputs) inside this
-* component — the entire header is the toggle trigger.
+* Don't place interactive elements (links, buttons, inputs) or rich content
+* in the description, since it is part of the header's button. Place
+* longer explanations and links at the start of `CollapsibleCard.Content`.
 */
 const HeaderDescription = (0, import_element.forwardRef)(function CollapsibleCardHeaderDescription({ children, className, id: idProp, render = DEFAULT_TAG, ...restProps }, ref) {
 	const generatedId = (0, import_element.useId)();
