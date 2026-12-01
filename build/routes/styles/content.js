@@ -1,6 +1,6 @@
 import { useNavigate, useSearch } from "@wordpress/route";
-import { speak } from "@wordpress/a11y";
 import { useEditorAssets, useEditorSettings } from "@wordpress/lazy-editor";
+import { speak } from "@wordpress/a11y";
 
 // \0rolldown/runtime.js
 var __create = Object.create;
@@ -12,12 +12,12 @@ var __hasOwnProp = Object.prototype.hasOwnProperty;
 var __commonJSMin = (cb, mod) => () => (mod || (cb((mod = { exports: {} }).exports, mod, mod.exports), cb = null), mod.exports);
 var __copyProps = (to, from, except, desc) => {
 	if (from && typeof from === "object" || typeof from === "function") {
-		for (var keys = __getOwnPropNames(from), i = 0, n = keys.length, key; i < n; i++) {
-			key = keys[i];
+		for (let key of __getOwnPropNames(from)) {
 			if (!__hasOwnProp.call(to, key) && key !== except) {
+				desc = __getOwnPropDesc(from, key);
 				__defProp(to, key, {
-					get: ((k) => from[k]).bind(null, key),
-					enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable
+					get: desc && desc.get && !desc.configurable ? desc.get : () => from[key],
+					enumerable: !desc || desc.enumerable
 				});
 			}
 		}
@@ -643,7 +643,7 @@ function resolveRef(maybeRef) {
 function getFiniteAnimations(element, options) {
 	return element.getAnimations(options).filter((animation) => {
 		const timing = animation.effect?.getTiming();
-		return timing?.duration !== Infinity && timing?.iterations !== Infinity;
+		return timing?.duration !== 1e400 && timing?.iterations !== 1e400;
 	});
 }
 
@@ -3645,8 +3645,7 @@ var ReactStore = class extends Store {
 	* @param key Key of the selector to use.
 	*/
 	select(key, a1, a2, a3) {
-		const selector = this.selectors[key];
-		return selector(this.state, a1, a2, a3);
+		return (0, this.selectors[key])(this.state, a1, a2, a3);
 	}
 	/**
 	* Returns a value from the store's state using a selector function.
@@ -5382,8 +5381,7 @@ function getOffsetParent(element, polyfill) {
 }
 const getElementRects = async function(data) {
 	const getOffsetParentFn = this.getOffsetParent || getOffsetParent;
-	const getDimensionsFn = this.getDimensions;
-	const floatingDimensions = await getDimensionsFn(data.floating);
+	const floatingDimensions = await (0, this.getDimensions)(data.floating);
 	return {
 		reference: getRectRelativeToOffsetParent(data.reference, await getOffsetParentFn(data.floating), data.strategy),
 		floating: {
@@ -9644,8 +9642,7 @@ function getValueFromPresetVariable(features, blockName, variable, [presetType, 
 	const presetObject = findInPresetsBy(features.settings, blockName, metadata.path, "slug", slug);
 	if (presetObject) {
 		const { valueKey } = metadata;
-		const result = presetObject[valueKey];
-		return getValueFromVariable(features, blockName, result);
+		return getValueFromVariable(features, blockName, presetObject[valueKey]);
 	}
 	return variable;
 }
@@ -13002,8 +12999,7 @@ var unbrotli_default = (function() {
 					}
 					var p = n[i] = { exports: {} };
 					e[i][0].call(p.exports, function(r) {
-						var n = e[i][1][r];
-						return o(n || r);
+						return o(e[i][1][r] || r);
 					}, p, p.exports, r, e, n, t);
 				}
 				return n[i].exports;
@@ -13038,11 +13034,11 @@ var unbrotli_default = (function() {
 				131071,
 				262143,
 				524287,
-				1048575,
+				0xfffff,
 				2097151,
 				4194303,
 				8388607,
-				16777215
+				0xffffff
 			]);
 			function BrotliBitReader(input) {
 				this.buf_ = new Uint8Array(BROTLI_IBUF_SIZE);
@@ -15640,7 +15636,7 @@ var unbrotli_default = (function() {
 						prev_byte1 = ringbuffer[pos - 1 & ringbuffer_mask];
 						prev_byte2 = ringbuffer[pos - 2 & ringbuffer_mask];
 					}
-					pos &= 1073741823;
+					pos &= 0x3fffffff;
 				}
 				output.write(ringbuffer, pos & ringbuffer_mask);
 			}
@@ -15665,8 +15661,7 @@ var unbrotli_default = (function() {
 			* it's own dictionary. 😜
 			*/
 			exports.init = function() {
-				var BrotliDecompressBuffer = require("./decode").BrotliDecompressBuffer;
-				return BrotliDecompressBuffer(base64.toByteArray(require("./dictionary.bin.js")));
+				return (0, require("./decode").BrotliDecompressBuffer)(base64.toByteArray(require("./dictionary.bin.js")));
 			};
 		}, {
 			"./decode": 3,
@@ -15882,7 +15877,7 @@ var unbrotli_default = (function() {
 				var tmp;
 				var output = [];
 				for (var i = start; i < end; i += 3) {
-					tmp = (uint8[i] << 16 & 16711680) + (uint8[i + 1] << 8 & 65280) + (uint8[i + 2] & 255);
+					tmp = (uint8[i] << 16 & 0xff0000) + (uint8[i + 1] << 8 & 65280) + (uint8[i + 2] & 255);
 					output.push(tripletToBase64(tmp));
 				}
 				return output.join("");
@@ -16283,8 +16278,7 @@ var inflate_default = (function() {
 					}
 					var p = n[i] = { exports: {} };
 					e[i][0].call(p.exports, function(r) {
-						var n = e[i][1][r];
-						return o(n || r);
+						return o(e[i][1][r] || r);
 					}, p, p.exports, r, e, n, t);
 				}
 				return n[i].exports;
@@ -16535,7 +16529,7 @@ var inflate_default = (function() {
 				var c, table = [];
 				for (var n = 0; n < 256; n++) {
 					c = n;
-					for (var k = 0; k < 8; k++) c = c & 1 ? 3988292384 ^ c >>> 1 : c >>> 1;
+					for (var k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ c >>> 1 : c >>> 1;
 					table[n] = c;
 				}
 				return table;
@@ -17714,7 +17708,7 @@ var inflate_default = (function() {
 								hold += input[next++] << bits;
 								bits += 8;
 							}
-							if (hold !== (state.total & 4294967295)) {
+							if (hold !== (state.total & 0xffffffff)) {
 								strm.msg = "incorrect length check";
 								state.mode = BAD;
 								break;

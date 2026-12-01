@@ -8,27 +8,27 @@
 	var __getOwnPropNames = Object.getOwnPropertyNames;
 	var __getProtoOf = Object.getPrototypeOf;
 	var __hasOwnProp = Object.prototype.hasOwnProperty;
-	var __exportAll = (all, no_symbols) => {
-		let target = {};
+	var __exportAll = (all, flags) => {
+		let target = Object.setPrototypeOf({}, null);
 		for (var name in all) {
 			__defProp(target, name, {
 				get: all[name],
 				enumerable: true
 			});
 		}
-		if (!no_symbols) {
+		if (!(flags & 1)) {
 			__defProp(target, Symbol.toStringTag, { value: "Module" });
 		}
-		return target;
+		return flags & 2 ? target : Object.preventExtensions(target);
 	};
 	var __copyProps = (to, from, except, desc) => {
 		if (from && typeof from === "object" || typeof from === "function") {
-			for (var keys = __getOwnPropNames(from), i = 0, n = keys.length, key; i < n; i++) {
-				key = keys[i];
+			for (let key of __getOwnPropNames(from)) {
 				if (!__hasOwnProp.call(to, key) && key !== except) {
+					desc = __getOwnPropDesc(from, key);
 					__defProp(to, key, {
-						get: ((k) => from[k]).bind(null, key),
-						enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable
+						get: desc && desc.get && !desc.configurable ? desc.get : () => from[key],
+						enumerable: !desc || desc.enumerable
 					});
 				}
 			}
@@ -377,7 +377,7 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 				}
 			}
 		} else {
-			let position = Infinity;
+			let position = 1e400;
 			for (let index = startIndex; index < endIndex; index++) if (newFormats[index]) {
 				newFormats[index] = newFormats[index].filter(({ type }) => type !== format.type);
 				const length = newFormats[index].length;
@@ -2608,12 +2608,9 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 	function addListeners(ownerDocument, handlers, capture) {
 		const defaultView = ownerDocument.defaultView;
 		for (const [eventType, { selection, target }] of Object.entries(handlers)) defaultView.addEventListener(eventType, (event) => {
-			if (selection) {
-				const anchorNode = defaultView.getSelection()?.anchorNode;
-				forEachField(anchorNode ?? ownerDocument.activeElement, (field) => {
-					if (ownsSelection(field.element)) for (const handler of selection) handler(field, event);
-				});
-			}
+			if (selection) forEachField(defaultView.getSelection()?.anchorNode ?? ownerDocument.activeElement, (field) => {
+				if (ownsSelection(field.element)) for (const handler of selection) handler(field, event);
+			});
 			if (target) forEachField(event.target, (field) => {
 				for (const handler of target) handler(field, event);
 			});

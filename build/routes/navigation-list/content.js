@@ -9,27 +9,27 @@ var __getOwnPropNames = Object.getOwnPropertyNames;
 var __getProtoOf = Object.getPrototypeOf;
 var __hasOwnProp = Object.prototype.hasOwnProperty;
 var __commonJSMin = (cb, mod) => () => (mod || (cb((mod = { exports: {} }).exports, mod, mod.exports), cb = null), mod.exports);
-var __exportAll = (all, no_symbols) => {
-	let target = {};
+var __exportAll = (all, flags) => {
+	let target = Object.setPrototypeOf({}, null);
 	for (var name in all) {
 		__defProp(target, name, {
 			get: all[name],
 			enumerable: true
 		});
 	}
-	if (!no_symbols) {
+	if (!(flags & 1)) {
 		__defProp(target, Symbol.toStringTag, { value: "Module" });
 	}
-	return target;
+	return flags & 2 ? target : Object.preventExtensions(target);
 };
 var __copyProps = (to, from, except, desc) => {
 	if (from && typeof from === "object" || typeof from === "function") {
-		for (var keys = __getOwnPropNames(from), i = 0, n = keys.length, key; i < n; i++) {
-			key = keys[i];
+		for (let key of __getOwnPropNames(from)) {
 			if (!__hasOwnProp.call(to, key) && key !== except) {
+				desc = __getOwnPropDesc(from, key);
 				__defProp(to, key, {
-					get: ((k) => from[k]).bind(null, key),
-					enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable
+					get: desc && desc.get && !desc.configurable ? desc.get : () => from[key],
+					enumerable: !desc || desc.enumerable
 				});
 			}
 		}
@@ -661,7 +661,7 @@ function resolveRef(maybeRef) {
 function getFiniteAnimations(element, options) {
 	return element.getAnimations(options).filter((animation) => {
 		const timing = animation.effect?.getTiming();
-		return timing?.duration !== Infinity && timing?.iterations !== Infinity;
+		return timing?.duration !== 1e400 && timing?.iterations !== 1e400;
 	});
 }
 
@@ -1757,8 +1757,7 @@ function supportsStableScrollbarGutter(referenceElement) {
 	if (!(typeof CSS !== "undefined" && CSS.supports && CSS.supports("scrollbar-gutter", "stable")) || typeof document === "undefined") return false;
 	const doc = ownerDocument(referenceElement);
 	const html = doc.documentElement;
-	const body = doc.body;
-	const scrollContainer = getViewportScroller(html, body);
+	const scrollContainer = getViewportScroller(html, doc.body);
 	const originalScrollContainerOverflowY = scrollContainer.style.overflowY;
 	const originalHtmlStyleGutter = html.style.scrollbarGutter;
 	html.style.scrollbarGutter = "stable";
@@ -1772,9 +1771,7 @@ function supportsStableScrollbarGutter(referenceElement) {
 }
 function preventScrollOverlayScrollbars(referenceElement) {
 	const doc = ownerDocument(referenceElement);
-	const html = doc.documentElement;
-	const body = doc.body;
-	const elementToLock = getViewportScroller(html, body);
+	const elementToLock = getViewportScroller(doc.documentElement, doc.body);
 	const originalElementToLockStyles = {
 		overflowY: elementToLock.style.overflowY,
 		overflowX: elementToLock.style.overflowX
@@ -2778,8 +2775,7 @@ function applyAttributeToOthers(uncorrectedAvoidElements, body, ariaHidden, { ma
 }
 function markOthers(avoidElements, options = {}) {
 	const { ariaHidden = false, mark = true } = options;
-	const body = ownerDocument(avoidElements[0]).body;
-	return applyAttributeToOthers(avoidElements, body, ariaHidden, { mark });
+	return applyAttributeToOthers(avoidElements, ownerDocument(avoidElements[0]).body, ariaHidden, { mark });
 }
 
 // node_modules/.store/@base-ui/react@1.9.0-uHNeM94OdjIeOtpyYGvL0A/node_modules/@base-ui/react/internals/constants.mjs
@@ -5189,8 +5185,7 @@ var ReactStore = class extends Store {
 	* @param key Key of the selector to use.
 	*/
 	select(key, a1, a2, a3) {
-		const selector = this.selectors[key];
-		return selector(this.state, a1, a2, a3);
+		return (0, this.selectors[key])(this.state, a1, a2, a3);
 	}
 	/**
 	* Returns a value from the store's state using a selector function.
@@ -7499,8 +7494,7 @@ function getOffsetParent(element, polyfill) {
 }
 const getElementRects = async function(data) {
 	const getOffsetParentFn = this.getOffsetParent || getOffsetParent;
-	const getDimensionsFn = this.getDimensions;
-	const floatingDimensions = await getDimensionsFn(data.floating);
+	const floatingDimensions = await (0, this.getDimensions)(data.floating);
 	return {
 		reference: getRectRelativeToOffsetParent(data.reference, await getOffsetParentFn(data.floating), data.strategy),
 		floating: {
@@ -13997,7 +13991,7 @@ const SelectPopup = /*#__PURE__*/ import__wp_global_react.forwardRef(function Se
 			store.context.handleScrollArrowVisibility(scroller);
 			return;
 		}
-		if (maxAvailableHeight - nextHeight > 1) nextScrollTop = isTopPositioned ? Infinity : 0;
+		if (maxAvailableHeight - nextHeight > 1) nextScrollTop = isTopPositioned ? 1e400 : 0;
 		else if (isBottomPositioned && scrollTop < maxScrollTop) nextScrollTop = scrollTop - (diff - (currentHeight + diff - maxAvailableHeight));
 		const nextPositionerHeight = Math.ceil(nextHeight);
 		if (nextPositionerHeight !== 0) setHeight(nextPositionerHeight);
@@ -14202,7 +14196,7 @@ const SelectPopup = /*#__PURE__*/ import__wp_global_react.forwardRef(function Se
 SelectPopup.displayName = "SelectPopup";
 function getMaxPopupHeight(popupStyles) {
 	const maxHeightStyle = popupStyles.maxHeight;
-	return maxHeightStyle.endsWith("px") ? parseFloat(maxHeightStyle) || Infinity : Infinity;
+	return maxHeightStyle.endsWith("px") ? parseFloat(maxHeightStyle) || 1e400 : 1e400;
 }
 function getMaxScrollTop(scroller) {
 	return getMaxScrollOffset(scroller.scrollHeight, scroller.clientHeight);
@@ -22520,10 +22514,7 @@ function format$5(date, formatStr, options) {
 	if (!isValid(originalDate)) throw new RangeError("Invalid time value");
 	let parts = formatStr.match(longFormattingTokensRegExp$1).map((substring) => {
 		const firstCharacter = substring[0];
-		if (firstCharacter === "p" || firstCharacter === "P") {
-			const longFormatter = longFormatters[firstCharacter];
-			return longFormatter(substring, locale.formatLong);
-		}
+		if (firstCharacter === "p" || firstCharacter === "P") return (0, longFormatters[firstCharacter])(substring, locale.formatLong);
 		return substring;
 	}).join("").match(formattingTokensRegExp$1).map((substring) => {
 		if (substring === "''") return {
@@ -22555,8 +22546,7 @@ function format$5(date, formatStr, options) {
 		if (!part.isToken) return part.value;
 		const token = part.value;
 		if (!options?.useAdditionalWeekYearTokens && isProtectedWeekYearToken(token) || !options?.useAdditionalDayOfYearTokens && isProtectedDayOfYearToken(token)) warnOrThrowProtectedError(token, formatStr, String(date));
-		const formatter = formatters[token[0]];
-		return formatter(originalDate, token, locale.localize, formatterOptions);
+		return (0, formatters[token[0]])(originalDate, token, locale.localize, formatterOptions);
 	}).join("");
 }
 function cleanEscapedString$1(input) {
@@ -29154,10 +29144,7 @@ function parse(dateStr, formatStr, referenceDate, options) {
 	const setters = [new DateTimezoneSetter(options?.in, referenceDate)];
 	const tokens = formatStr.match(longFormattingTokensRegExp).map((substring) => {
 		const firstCharacter = substring[0];
-		if (firstCharacter in longFormatters) {
-			const longFormatter = longFormatters[firstCharacter];
-			return longFormatter(substring, locale.formatLong);
-		}
+		if (firstCharacter in longFormatters) return (0, longFormatters[firstCharacter])(substring, locale.formatLong);
 		return substring;
 	}).join("").match(formattingTokensRegExp);
 	const usedTokens = [];
@@ -33845,8 +33832,7 @@ function getApplicablePersistedView(persistedView, defaultLayouts) {
 */
 function resolveBaseView(layers, effectiveType) {
 	const { defaultView, defaultLayouts, activeViewOverrides } = layers;
-	const layoutDefaults = defaultLayouts?.[effectiveType];
-	return applyLockedFilters([layoutDefaults, activeViewOverrides].reduce((lower, upper) => mergeLayer(lower, withoutQueryParams(upper)), withoutQueryParams(defaultView)), activeViewOverrides);
+	return applyLockedFilters([defaultLayouts?.[effectiveType], activeViewOverrides].reduce((lower, upper) => mergeLayer(lower, withoutQueryParams(upper)), withoutQueryParams(defaultView)), activeViewOverrides);
 }
 /**
 * Resolves a view out of its layers. Later layers override earlier ones:
@@ -35019,7 +35005,7 @@ function getClosestSelectedId({ targetId, orderedIds, selection }) {
 	if (targetIndex === -1) return null;
 	const selectedIds = new Set(selection);
 	let closestId = null;
-	let closestDistance = Infinity;
+	let closestDistance = 1e400;
 	orderedIds.forEach((id, index) => {
 		if (!selectedIds.has(id)) return;
 		const distance = Math.abs(index - targetIndex);
@@ -40934,8 +40920,7 @@ function isSameValue(value, other) {
 function hasSameStoreKeys(keys, otherKeys) {
 	if (keys?.length !== otherKeys.length) return false;
 	for (let index = 0; index < keys.length; index += 1) {
-		const key = keys[index];
-		if (isSameValue(key, otherKeys[index])) continue;
+		if (isSameValue(keys[index], otherKeys[index])) continue;
 		return false;
 	}
 	return true;

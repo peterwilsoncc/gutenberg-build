@@ -1,4 +1,4 @@
-import { Link, useParams } from "@wordpress/route";
+import { Link as Link$1, useParams } from "@wordpress/route";
 import { useEditorAssets } from "@wordpress/lazy-editor";
 
 // \0rolldown/runtime.js
@@ -11,12 +11,12 @@ var __hasOwnProp = Object.prototype.hasOwnProperty;
 var __commonJSMin = (cb, mod) => () => (mod || (cb((mod = { exports: {} }).exports, mod, mod.exports), cb = null), mod.exports);
 var __copyProps = (to, from, except, desc) => {
 	if (from && typeof from === "object" || typeof from === "function") {
-		for (var keys = __getOwnPropNames(from), i = 0, n = keys.length, key; i < n; i++) {
-			key = keys[i];
+		for (let key of __getOwnPropNames(from)) {
 			if (!__hasOwnProp.call(to, key) && key !== except) {
+				desc = __getOwnPropDesc(from, key);
 				__defProp(to, key, {
-					get: ((k) => from[k]).bind(null, key),
-					enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable
+					get: desc && desc.get && !desc.configurable ? desc.get : () => from[key],
+					enumerable: !desc || desc.enumerable
 				});
 			}
 		}
@@ -851,7 +851,7 @@ var global_css_defense_module_default = {
 * See the [Usage Guidelines](https://wordpress.github.io/gutenberg/?path=/docs/design-system-components-button-usage-guidelines--docs)
 * for when to use `Button`, `IconButton`, `Link`, or `ButtonLink`.
 */
-const Link$1 = (0, import_element.forwardRef)(function UnforwardedLink({ children, variant = "default", tone = "brand", openInNewTab = false, target, render, className, ...props }, ref) {
+const Link = (0, import_element.forwardRef)(function UnforwardedLink({ children, variant = "default", tone = "brand", openInNewTab = false, target, render, className, ...props }, ref) {
 	const shouldShowNewTabIndicator = openInNewTab || /^_blank$/i.test(target ?? "");
 	return useRender({
 		render,
@@ -1156,9 +1156,9 @@ const Breadcrumbs = ({ items }) => {
 			className: style_module_default$4.list,
 			children: [precedingItems.map((item, index) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("li", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Text, {
 				variant: "body-lg",
-				render: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Link$1, {
+				render: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Link, {
 					tone: "neutral",
-					render: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Link, { to: item.to })
+					render: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Link$1, { to: item.to })
 				}),
 				children: item.label
 			}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Text, {
@@ -1168,9 +1168,9 @@ const Breadcrumbs = ({ items }) => {
 				children: "/"
 			})] }, index)), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("li", { children: lastItem.to ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Text, {
 				variant: "body-lg",
-				render: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Link$1, {
+				render: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Link, {
 					tone: "neutral",
-					render: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Link, { to: lastItem.to })
+					render: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Link$1, { to: lastItem.to })
 				}),
 				children: lastItem.label
 			}) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Text, {
@@ -1335,7 +1335,7 @@ const Navigation = ({ items, currentHref, ariaLabel = (0, import_i18n.__)("Secti
 				children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Text, {
 					variant: "body-md",
 					className: style_module_default$3.item,
-					render: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Link$1, {
+					render: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Link, {
 						variant: "unstyled",
 						"aria-current": item.href === currentHref ? "page" : void 0,
 						render: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(LinkComponent, { href: item.href })

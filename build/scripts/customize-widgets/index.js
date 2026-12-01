@@ -1,4 +1,4 @@
-(function(exports, _wordpress_element, _wordpress_block_library, _wordpress_widgets, _wordpress_blocks, _wordpress_data, _wordpress_preferences, _wordpress_i18n, react, react_jsx_runtime, react_dom, _wordpress_compose, _wordpress_a11y, _wordpress_primitives, _wordpress_theme, _wordpress_private_apis, _wordpress_components, _wordpress_hooks, _wordpress_core_data, _wordpress_block_editor, _wordpress_media_utils, _wordpress_keycodes, _wordpress_keyboard_shortcuts, _wordpress_is_shallow_equal, _wordpress_dom) {
+(function(exports, _wordpress_element, _wordpress_block_library, _wordpress_widgets, _wordpress_blocks, _wordpress_data, _wordpress_preferences, _wordpress_components, _wordpress_theme, _wordpress_a11y, _wordpress_i18n, react, _wordpress_compose, _wordpress_hooks, react_jsx_runtime, _wordpress_core_data, _wordpress_block_editor, _wordpress_media_utils, _wordpress_keycodes, _wordpress_primitives, _wordpress_keyboard_shortcuts, _wordpress_is_shallow_equal, _wordpress_private_apis, _wordpress_dom, react_dom) {
 
 "use strict";
 // \0rolldown/runtime.js
@@ -9,27 +9,27 @@
 	var __getProtoOf = Object.getPrototypeOf;
 	var __hasOwnProp = Object.prototype.hasOwnProperty;
 	var __commonJSMin = (cb, mod) => () => (mod || (cb((mod = { exports: {} }).exports, mod, mod.exports), cb = null), mod.exports);
-	var __exportAll = (all, no_symbols) => {
-		let target = {};
+	var __exportAll = (all, flags) => {
+		let target = Object.setPrototypeOf({}, null);
 		for (var name in all) {
 			__defProp(target, name, {
 				get: all[name],
 				enumerable: true
 			});
 		}
-		if (!no_symbols) {
+		if (!(flags & 1)) {
 			__defProp(target, Symbol.toStringTag, { value: "Module" });
 		}
-		return target;
+		return flags & 2 ? target : Object.preventExtensions(target);
 	};
 	var __copyProps = (to, from, except, desc) => {
 		if (from && typeof from === "object" || typeof from === "function") {
-			for (var keys = __getOwnPropNames(from), i = 0, n = keys.length, key; i < n; i++) {
-				key = keys[i];
+			for (let key of __getOwnPropNames(from)) {
 				if (!__hasOwnProp.call(to, key) && key !== except) {
+					desc = __getOwnPropDesc(from, key);
 					__defProp(to, key, {
-						get: ((k) => from[k]).bind(null, key),
-						enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable
+						get: desc && desc.get && !desc.configurable ? desc.get : () => from[key],
+						enumerable: !desc || desc.enumerable
 					});
 				}
 			}
@@ -633,7 +633,7 @@ react_dom = __toESM(react_dom, 1);
 	function getFiniteAnimations(element, options) {
 		return element.getAnimations(options).filter((animation) => {
 			const timing = animation.effect?.getTiming();
-			return timing?.duration !== Infinity && timing?.iterations !== Infinity;
+			return timing?.duration !== 1e400 && timing?.iterations !== 1e400;
 		});
 	}
 
@@ -5160,8 +5160,8 @@ Icon: ButtonIcon });
 	}));
 
 // packages/customize-widgets/build-module/utils.mjs
-var import_es6 = /* @__PURE__ */ __toESM(require_es6(), 1);
-/**
+	var import_es6 = /* @__PURE__ */ __toESM(require_es6(), 1);
+	/**
 	* Convert settingId to widgetId.
 	*
 	* @param {string} settingId The setting id.
@@ -6230,5 +6230,5 @@ exports.store = store;
 Object.defineProperty(exports, '__esModule', { value: true });
 (window.wp ||= {}).customizeWidgets = exports;
 return exports;
-})({}, window.wp.element, window.wp.blockLibrary, window.wp.widgets, window.wp.blocks, window.wp.data, window.wp.preferences, window.wp.i18n, window.React, window.ReactJSXRuntime, window.ReactDOM, window.wp.compose, window.wp.a11y, window.wp.primitives, window.wp.theme, window.wp.privateApis, window.wp.components, window.wp.hooks, window.wp.coreData, window.wp.blockEditor, window.wp.mediaUtils, window.wp.keycodes, window.wp.keyboardShortcuts, window.wp.isShallowEqual, window.wp.dom);
+})({}, window.wp.element, window.wp.blockLibrary, window.wp.widgets, window.wp.blocks, window.wp.data, window.wp.preferences, window.wp.components, window.wp.theme, window.wp.a11y, window.wp.i18n, window.React, window.wp.compose, window.wp.hooks, window.ReactJSXRuntime, window.wp.coreData, window.wp.blockEditor, window.wp.mediaUtils, window.wp.keycodes, window.wp.primitives, window.wp.keyboardShortcuts, window.wp.isShallowEqual, window.wp.privateApis, window.wp.dom, window.ReactDOM);
 //# sourceMappingURL=index.js.map

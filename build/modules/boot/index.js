@@ -1,4 +1,4 @@
-import { privateApis, useNavigate, useSearch } from "@wordpress/route";
+import { privateApis as privateApis$3, useNavigate, useSearch } from "@wordpress/route";
 import { speak } from "@wordpress/a11y";
 
 // \0rolldown/runtime.js
@@ -9,27 +9,27 @@ var __getOwnPropNames = Object.getOwnPropertyNames;
 var __getProtoOf = Object.getPrototypeOf;
 var __hasOwnProp = Object.prototype.hasOwnProperty;
 var __commonJSMin = (cb, mod) => () => (mod || (cb((mod = { exports: {} }).exports, mod, mod.exports), cb = null), mod.exports);
-var __exportAll = (all, no_symbols) => {
-	let target = {};
+var __exportAll = (all, flags) => {
+	let target = Object.setPrototypeOf({}, null);
 	for (var name in all) {
 		__defProp(target, name, {
 			get: all[name],
 			enumerable: true
 		});
 	}
-	if (!no_symbols) {
+	if (!(flags & 1)) {
 		__defProp(target, Symbol.toStringTag, { value: "Module" });
 	}
-	return target;
+	return flags & 2 ? target : Object.preventExtensions(target);
 };
 var __copyProps = (to, from, except, desc) => {
 	if (from && typeof from === "object" || typeof from === "function") {
-		for (var keys = __getOwnPropNames(from), i = 0, n = keys.length, key; i < n; i++) {
-			key = keys[i];
+		for (let key of __getOwnPropNames(from)) {
 			if (!__hasOwnProp.call(to, key) && key !== except) {
+				desc = __getOwnPropDesc(from, key);
 				__defProp(to, key, {
-					get: ((k) => from[k]).bind(null, key),
-					enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable
+					get: desc && desc.get && !desc.configurable ? desc.get : () => from[key],
+					enumerable: !desc || desc.enumerable
 				});
 			}
 		}
@@ -661,7 +661,7 @@ function resolveRef(maybeRef) {
 function getFiniteAnimations(element, options) {
 	return element.getAnimations(options).filter((animation) => {
 		const timing = animation.effect?.getTiming();
-		return timing?.duration !== Infinity && timing?.iterations !== Infinity;
+		return timing?.duration !== 1e400 && timing?.iterations !== 1e400;
 	});
 }
 
@@ -3706,8 +3706,7 @@ var ReactStore = class extends Store {
 	* @param key Key of the selector to use.
 	*/
 	select(key, a1, a2, a3) {
-		const selector = this.selectors[key];
-		return selector(this.state, a1, a2, a3);
+		return (0, this.selectors[key])(this.state, a1, a2, a3);
 	}
 	/**
 	* Returns a value from the store's state using a selector function.
@@ -5443,8 +5442,7 @@ function getOffsetParent(element, polyfill) {
 }
 const getElementRects = async function(data) {
 	const getOffsetParentFn = this.getOffsetParent || getOffsetParent;
-	const getDimensionsFn = this.getDimensions;
-	const floatingDimensions = await getDimensionsFn(data.floating);
+	const floatingDimensions = await (0, this.getDimensions)(data.floating);
 	return {
 		reference: getRectRelativeToOffsetParent(data.reference, await getOffsetParentFn(data.floating), data.strategy),
 		floating: {
@@ -10068,7 +10066,7 @@ const store = (0, import_data.createReduxStore)(STORE_NAME, {
 const { lock, unlock } = (0, import_private_apis.__dangerousOptInToUnstableAPIsOnlyForCoreModules)("I acknowledge private features are not for use in themes or plugins and doing so will break in the next version of WordPress.", "@wordpress/boot");
 
 // packages/boot/build-module/components/navigation/router-link-item.mjs
-const { createLink } = unlock(privateApis);
+const { createLink } = unlock(privateApis$3);
 function AnchorOnlyItem(props, forwardedRef) {
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_components.__experimentalItem, {
 		as: "a",
@@ -10830,7 +10828,7 @@ const findDropdownParent = (id, menuItems) => {
 };
 
 // packages/boot/build-module/components/navigation/use-sidebar-parent.mjs
-const { useRouter: useRouter$1, useMatches: useMatches$3 } = unlock(privateApis);
+const { useRouter: useRouter$1, useMatches: useMatches$3 } = unlock(privateApis$3);
 /**
 * The `useSidebarParent` hook returns the ID of the parent menu item
 * to render in the sidebar based on the current route.
@@ -11515,7 +11513,7 @@ function getDeviceType(viewport) {
 }
 
 // packages/boot/build-module/components/canvas/use-navigate-to-entity-record.mjs
-const { useCanGoBack, useRouter } = unlock(privateApis);
+const { useCanGoBack, useRouter } = unlock(privateApis$3);
 /**
 * Builds the editor's entity navigation callbacks.
 *
@@ -11964,7 +11962,7 @@ function PluginArea() {
 }
 
 // packages/boot/build-module/components/app/use-route-title.mjs
-const { useLocation: useLocation$1, useMatches: useMatches$2 } = unlock(privateApis);
+const { useLocation: useLocation$1, useMatches: useMatches$2 } = unlock(privateApis$3);
 /**
 * Hook that manages document title updates based on route changes.
 * Formats titles with WordPress conventions and announces them to screen readers.
@@ -12129,7 +12127,7 @@ var style_module_default$3 = {
 	"slideSidebarFromRight": "_08fb3da5295b47f8__slideSidebarFromRight",
 	"slideSidebarToRight": "a0bb8b58f3887328__slideSidebarToRight"
 };
-const { useRouterState } = unlock(privateApis);
+const { useRouterState } = unlock(privateApis$3);
 /**
 * Hook that moves focus to the new page when a navigation removes the focused
 * element, such as a breadcrumb link that becomes the new page's heading.
@@ -12312,7 +12310,7 @@ var style_module_default$2 = {
 	"slideSidebarFromRight": "_08fb3da5295b47f8__slideSidebarFromRight",
 	"slideSidebarToRight": "a0bb8b58f3887328__slideSidebarToRight"
 };
-const { useLocation, useMatches: useMatches$1, Outlet: Outlet$1 } = unlock(privateApis);
+const { useLocation, useMatches: useMatches$1, Outlet: Outlet$1 } = unlock(privateApis$3);
 const { UnsavedChangesWarning: UnsavedChangesWarning$1 } = unlock(import_core_data.privateApis);
 function Root() {
 	const matches = useMatches$1();
@@ -12547,7 +12545,7 @@ var style_module_default$1 = {
 	"slideSidebarFromRight": "_08fb3da5295b47f8__slideSidebarFromRight",
 	"slideSidebarToRight": "a0bb8b58f3887328__slideSidebarToRight"
 };
-const { createLazyRoute, createRouter, createRootRoute, createRoute, RouterProvider, createBrowserHistory, parseHref, useLoaderData } = unlock(privateApis);
+const { createLazyRoute, createRouter, createRootRoute, createRoute, RouterProvider, createBrowserHistory, parseHref, useLoaderData } = unlock(privateApis$3);
 function NotFoundComponent() {
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 		className: style_module_default$1.stage,
@@ -12798,7 +12796,7 @@ var style_module_default = {
 	"slideSidebarFromRight": "_08fb3da5295b47f8__slideSidebarFromRight",
 	"slideSidebarToRight": "a0bb8b58f3887328__slideSidebarToRight"
 };
-const { useMatches, Outlet } = unlock(privateApis);
+const { useMatches, Outlet } = unlock(privateApis$3);
 const { UnsavedChangesWarning } = unlock(import_core_data.privateApis);
 /**
 * Root component for single page mode (no sidebar).

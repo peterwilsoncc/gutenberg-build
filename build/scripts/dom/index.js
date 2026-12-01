@@ -8,27 +8,27 @@
 	var __getOwnPropNames = Object.getOwnPropertyNames;
 	var __getProtoOf = Object.getPrototypeOf;
 	var __hasOwnProp = Object.prototype.hasOwnProperty;
-	var __exportAll = (all, no_symbols) => {
-		let target = {};
+	var __exportAll = (all, flags) => {
+		let target = Object.setPrototypeOf({}, null);
 		for (var name in all) {
 			__defProp(target, name, {
 				get: all[name],
 				enumerable: true
 			});
 		}
-		if (!no_symbols) {
+		if (!(flags & 1)) {
 			__defProp(target, Symbol.toStringTag, { value: "Module" });
 		}
-		return target;
+		return flags & 2 ? target : Object.preventExtensions(target);
 	};
 	var __copyProps = (to, from, except, desc) => {
 		if (from && typeof from === "object" || typeof from === "function") {
-			for (var keys = __getOwnPropNames(from), i = 0, n = keys.length, key; i < n; i++) {
-				key = keys[i];
+			for (let key of __getOwnPropNames(from)) {
 				if (!__hasOwnProp.call(to, key) && key !== except) {
+					desc = __getOwnPropDesc(from, key);
 					__defProp(to, key, {
-						get: ((k) => from[k]).bind(null, key),
-						enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable
+						get: desc && desc.get && !desc.configurable ? desc.get : () => from[key],
+						enumerable: !desc || desc.enumerable
 					});
 				}
 			}
@@ -425,7 +425,7 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 		if (!matrix.flat().every(Number.isFinite)) return IDENTITY_3D;
 		const quarters = 2 * angle / Math.PI;
 		if (ux === 0 && uy === 0 || Math.abs(quarters - Math.round(quarters)) > 1e-9) return matrix;
-		return matrix.map((column) => column.map((entry) => Math.round(entry * 0xe8d4a51000) / 0xe8d4a51000 + 0));
+		return matrix.map((column) => column.map((entry) => Math.round(entry * 1e12) / 1e12 + 0));
 	}
 	function getScale(value) {
 		const [x, y, z] = parseScale(value);

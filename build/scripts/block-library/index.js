@@ -1,4 +1,4 @@
-(function(exports, _wordpress_blocks, _wordpress_compose, _wordpress_data, _wordpress_block_editor, _wordpress_server_side_render, _wordpress_i18n, _wordpress_dom, react_jsx_runtime, _wordpress_element, _wordpress_blob, _wordpress_core_data, _wordpress_primitives, _wordpress_components, react, react_dom, _wordpress_warning, _wordpress_a11y, _wordpress_theme, _wordpress_private_apis, _wordpress_url, _wordpress_html_entities, _wordpress_notices, _wordpress_keycodes, _wordpress_deprecated, _wordpress_rich_text, _wordpress_date, _wordpress_hooks, _wordpress_escape_html, _wordpress_style_engine, _wordpress_upload_media, _wordpress_wordcount, _wordpress_patterns, _wordpress_autop, _wordpress_shortcode) {
+(function(exports, _wordpress_blocks, _wordpress_compose, _wordpress_data, _wordpress_block_editor, _wordpress_server_side_render, _wordpress_i18n, _wordpress_dom, react_jsx_runtime, _wordpress_element, _wordpress_blob, _wordpress_core_data, _wordpress_primitives, _wordpress_components, react, _wordpress_warning, _wordpress_url, _wordpress_html_entities, _wordpress_notices, _wordpress_private_apis, _wordpress_keycodes, _wordpress_deprecated, _wordpress_rich_text, _wordpress_date, _wordpress_hooks, _wordpress_escape_html, _wordpress_style_engine, _wordpress_upload_media, _wordpress_a11y, _wordpress_wordcount, _wordpress_patterns, _wordpress_autop, _wordpress_shortcode, react_dom, _wordpress_theme) {
 
 "use strict";
 // \0rolldown/runtime.js
@@ -9,27 +9,27 @@
 	var __getProtoOf = Object.getPrototypeOf;
 	var __hasOwnProp = Object.prototype.hasOwnProperty;
 	var __commonJSMin = (cb, mod) => () => (mod || (cb((mod = { exports: {} }).exports, mod, mod.exports), cb = null), mod.exports);
-	var __exportAll = (all, no_symbols) => {
-		let target = {};
+	var __exportAll = (all, flags) => {
+		let target = Object.setPrototypeOf({}, null);
 		for (var name in all) {
 			__defProp(target, name, {
 				get: all[name],
 				enumerable: true
 			});
 		}
-		if (!no_symbols) {
+		if (!(flags & 1)) {
 			__defProp(target, Symbol.toStringTag, { value: "Module" });
 		}
-		return target;
+		return flags & 2 ? target : Object.preventExtensions(target);
 	};
 	var __copyProps = (to, from, except, desc) => {
 		if (from && typeof from === "object" || typeof from === "function") {
-			for (var keys = __getOwnPropNames(from), i = 0, n = keys.length, key; i < n; i++) {
-				key = keys[i];
+			for (let key of __getOwnPropNames(from)) {
 				if (!__hasOwnProp.call(to, key) && key !== except) {
+					desc = __getOwnPropDesc(from, key);
 					__defProp(to, key, {
-						get: ((k) => from[k]).bind(null, key),
-						enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable
+						get: desc && desc.get && !desc.configurable ? desc.get : () => from[key],
+						enumerable: !desc || desc.enumerable
 					});
 				}
 			}
@@ -42,10 +42,10 @@
 	}) : target, mod));
 
 react = __toESM(react, 1);
-react_dom = __toESM(react_dom, 1);
 _wordpress_warning = __toESM(_wordpress_warning, 1);
-_wordpress_theme = __toESM(_wordpress_theme, 1);
 _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
+react_dom = __toESM(react_dom, 1);
+_wordpress_theme = __toESM(_wordpress_theme, 1);
 
 // node_modules/.store/clsx@2.1.1-XOLP1vUL9vEGfpiXm37fAw/node_modules/clsx/dist/clsx.mjs
 	function r$1(e) {
@@ -6356,7 +6356,7 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 	function getFiniteAnimations(element, options) {
 		return element.getAnimations(options).filter((animation) => {
 			const timing = animation.effect?.getTiming();
-			return timing?.duration !== Infinity && timing?.iterations !== Infinity;
+			return timing?.duration !== 1e400 && timing?.iterations !== 1e400;
 		});
 	}
 
@@ -7437,8 +7437,7 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 		if (!(typeof CSS !== "undefined" && CSS.supports && CSS.supports("scrollbar-gutter", "stable")) || typeof document === "undefined") return false;
 		const doc = ownerDocument(referenceElement);
 		const html = doc.documentElement;
-		const body = doc.body;
-		const scrollContainer = getViewportScroller(html, body);
+		const scrollContainer = getViewportScroller(html, doc.body);
 		const originalScrollContainerOverflowY = scrollContainer.style.overflowY;
 		const originalHtmlStyleGutter = html.style.scrollbarGutter;
 		html.style.scrollbarGutter = "stable";
@@ -7452,9 +7451,7 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 	}
 	function preventScrollOverlayScrollbars(referenceElement) {
 		const doc = ownerDocument(referenceElement);
-		const html = doc.documentElement;
-		const body = doc.body;
-		const elementToLock = getViewportScroller(html, body);
+		const elementToLock = getViewportScroller(doc.documentElement, doc.body);
 		const originalElementToLockStyles = {
 			overflowY: elementToLock.style.overflowY,
 			overflowX: elementToLock.style.overflowX
@@ -8618,8 +8615,7 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 	}
 	function markOthers(avoidElements, options = {}) {
 		const { ariaHidden = false, mark = true } = options;
-		const body = ownerDocument(avoidElements[0]).body;
-		return applyAttributeToOthers(avoidElements, body, ariaHidden, { mark });
+		return applyAttributeToOthers(avoidElements, ownerDocument(avoidElements[0]).body, ariaHidden, { mark });
 	}
 
 // node_modules/.store/@base-ui/react@1.9.0-uHNeM94OdjIeOtpyYGvL0A/node_modules/@base-ui/react/internals/constants.mjs
@@ -10952,8 +10948,7 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 		* @param key Key of the selector to use.
 		*/
 		select(key, a1, a2, a3) {
-			const selector = this.selectors[key];
-			return selector(this.state, a1, a2, a3);
+			return (0, this.selectors[key])(this.state, a1, a2, a3);
 		}
 		/**
 		* Returns a value from the store's state using a selector function.
@@ -13262,8 +13257,7 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 	}
 	const getElementRects = async function(data) {
 		const getOffsetParentFn = this.getOffsetParent || getOffsetParent;
-		const getDimensionsFn = this.getDimensions;
-		const floatingDimensions = await getDimensionsFn(data.floating);
+		const floatingDimensions = await (0, this.getDimensions)(data.floating);
 		return {
 			reference: getRectRelativeToOffsetParent(data.reference, await getOffsetParentFn(data.floating), data.strategy),
 			floating: {
@@ -14632,7 +14626,7 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 				let currentCount = 0;
 				for (const group of groupedItems) {
 					if (limit > -1 && currentCount >= limit) break;
-					const remainingLimit = limit > -1 ? limit - currentCount : Infinity;
+					const remainingLimit = limit > -1 ? limit - currentCount : 1e400;
 					const itemsToTake = filterQuery === "" ? group.items.slice(0, remainingLimit) : [];
 					if (filterQuery !== "") for (const item of group.items) {
 						if (itemsToTake.length >= remainingLimit) break;
@@ -18093,8 +18087,7 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 		}
 		function removeChip(event) {
 			const eventDetails = createChangeEventDetails(chipRemovePress, event.nativeEvent);
-			const removedItem = selectedValue[index];
-			clearActiveIndexForRemovedItem(removedItem, event.nativeEvent);
+			clearActiveIndexForRemovedItem(selectedValue[index], event.nativeEvent);
 			store.context.setSelectedValue(selectedValue.filter((_, i) => i !== index), eventDetails);
 			store.context.inputRef.current?.focus();
 			return eventDetails;
@@ -19936,7 +19929,7 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 				store.context.handleScrollArrowVisibility(scroller);
 				return;
 			}
-			if (maxAvailableHeight - nextHeight > 1) nextScrollTop = isTopPositioned ? Infinity : 0;
+			if (maxAvailableHeight - nextHeight > 1) nextScrollTop = isTopPositioned ? 1e400 : 0;
 			else if (isBottomPositioned && scrollTop < maxScrollTop) nextScrollTop = scrollTop - (diff - (currentHeight + diff - maxAvailableHeight));
 			const nextPositionerHeight = Math.ceil(nextHeight);
 			if (nextPositionerHeight !== 0) setHeight(nextPositionerHeight);
@@ -20141,7 +20134,7 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 	SelectPopup.displayName = "SelectPopup";
 	function getMaxPopupHeight(popupStyles) {
 		const maxHeightStyle = popupStyles.maxHeight;
-		return maxHeightStyle.endsWith("px") ? parseFloat(maxHeightStyle) || Infinity : Infinity;
+		return maxHeightStyle.endsWith("px") ? parseFloat(maxHeightStyle) || 1e400 : 1e400;
 	}
 	function getMaxScrollTop(scroller) {
 		return getMaxScrollOffset(scroller.scrollHeight, scroller.clientHeight);
@@ -36086,7 +36079,7 @@ Icon: ButtonIcon });
 		if (width && /\d/.test(String(width))) {
 			let flexBasis = Number.isFinite(width) ? width + "%" : width;
 			if (!Number.isFinite(width) && width?.endsWith("%")) {
-				const multiplier = 0xe8d4a51000;
+				const multiplier = 1e12;
 				flexBasis = Math.round(Number.parseFloat(width) * multiplier) / multiplier + "%";
 			}
 			style = { flexBasis };
@@ -46789,7 +46782,7 @@ Icon: ButtonIcon });
 	function evalAspectRatio(value) {
 		const [width, height = 1] = value.split("/").map(Number);
 		const aspectRatio = width / height;
-		return aspectRatio === Infinity || aspectRatio === 0 ? NaN : aspectRatio;
+		return aspectRatio === 1e400 || aspectRatio === 0 ? NaN : aspectRatio;
 	}
 	function removeNewTabRel(currentRel) {
 		let newRel = currentRel;
@@ -92934,5 +92927,5 @@ exports.registerCoreBlocks = registerCoreBlocks;
 Object.defineProperty(exports, '__esModule', { value: true });
 (window.wp ||= {}).blockLibrary = exports;
 return exports;
-})({}, window.wp.blocks, window.wp.compose, window.wp.data, window.wp.blockEditor, window.wp.serverSideRender, window.wp.i18n, window.wp.dom, window.ReactJSXRuntime, window.wp.element, window.wp.blob, window.wp.coreData, window.wp.primitives, window.wp.components, window.React, window.ReactDOM, window.wp.warning, window.wp.a11y, window.wp.theme, window.wp.privateApis, window.wp.url, window.wp.htmlEntities, window.wp.notices, window.wp.keycodes, window.wp.deprecated, window.wp.richText, window.wp.date, window.wp.hooks, window.wp.escapeHtml, window.wp.styleEngine, window.wp.uploadMedia, window.wp.wordcount, window.wp.patterns, window.wp.autop, window.wp.shortcode);
+})({}, window.wp.blocks, window.wp.compose, window.wp.data, window.wp.blockEditor, window.wp.serverSideRender, window.wp.i18n, window.wp.dom, window.ReactJSXRuntime, window.wp.element, window.wp.blob, window.wp.coreData, window.wp.primitives, window.wp.components, window.React, window.wp.warning, window.wp.url, window.wp.htmlEntities, window.wp.notices, window.wp.privateApis, window.wp.keycodes, window.wp.deprecated, window.wp.richText, window.wp.date, window.wp.hooks, window.wp.escapeHtml, window.wp.styleEngine, window.wp.uploadMedia, window.wp.a11y, window.wp.wordcount, window.wp.patterns, window.wp.autop, window.wp.shortcode, window.ReactDOM, window.wp.theme);
 //# sourceMappingURL=index.js.map

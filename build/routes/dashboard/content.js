@@ -1,6 +1,6 @@
-import { Link } from "@wordpress/route";
+import { Link as Link$1 } from "@wordpress/route";
 import { speak } from "@wordpress/a11y";
-import { HostLink, WidgetHostProvider, WidgetRender, registerFieldType, useWidgetTypes } from "@wordpress/widget-primitives";
+import { HostLink, WidgetHostProvider, WidgetRender as WidgetRender$1, registerFieldType, useWidgetTypes } from "@wordpress/widget-primitives";
 
 // \0rolldown/runtime.js
 var __create = Object.create;
@@ -10,27 +10,27 @@ var __getOwnPropNames = Object.getOwnPropertyNames;
 var __getProtoOf = Object.getPrototypeOf;
 var __hasOwnProp = Object.prototype.hasOwnProperty;
 var __commonJSMin = (cb, mod) => () => (mod || (cb((mod = { exports: {} }).exports, mod, mod.exports), cb = null), mod.exports);
-var __exportAll = (all, no_symbols) => {
-	let target = {};
+var __exportAll = (all, flags) => {
+	let target = Object.setPrototypeOf({}, null);
 	for (var name in all) {
 		__defProp(target, name, {
 			get: all[name],
 			enumerable: true
 		});
 	}
-	if (!no_symbols) {
+	if (!(flags & 1)) {
 		__defProp(target, Symbol.toStringTag, { value: "Module" });
 	}
-	return target;
+	return flags & 2 ? target : Object.preventExtensions(target);
 };
 var __copyProps = (to, from, except, desc) => {
 	if (from && typeof from === "object" || typeof from === "function") {
-		for (var keys = __getOwnPropNames(from), i = 0, n = keys.length, key; i < n; i++) {
-			key = keys[i];
+		for (let key of __getOwnPropNames(from)) {
 			if (!__hasOwnProp.call(to, key) && key !== except) {
+				desc = __getOwnPropDesc(from, key);
 				__defProp(to, key, {
-					get: ((k) => from[k]).bind(null, key),
-					enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable
+					get: desc && desc.get && !desc.configurable ? desc.get : () => from[key],
+					enumerable: !desc || desc.enumerable
 				});
 			}
 		}
@@ -652,7 +652,7 @@ function resolveRef(maybeRef) {
 function getFiniteAnimations(element, options) {
 	return element.getAnimations(options).filter((animation) => {
 		const timing = animation.effect?.getTiming();
-		return timing?.duration !== Infinity && timing?.iterations !== Infinity;
+		return timing?.duration !== 1e400 && timing?.iterations !== 1e400;
 	});
 }
 
@@ -2149,8 +2149,7 @@ function supportsStableScrollbarGutter(referenceElement) {
 	if (!(typeof CSS !== "undefined" && CSS.supports && CSS.supports("scrollbar-gutter", "stable")) || typeof document === "undefined") return false;
 	const doc = ownerDocument(referenceElement);
 	const html = doc.documentElement;
-	const body = doc.body;
-	const scrollContainer = getViewportScroller(html, body);
+	const scrollContainer = getViewportScroller(html, doc.body);
 	const originalScrollContainerOverflowY = scrollContainer.style.overflowY;
 	const originalHtmlStyleGutter = html.style.scrollbarGutter;
 	html.style.scrollbarGutter = "stable";
@@ -2164,9 +2163,7 @@ function supportsStableScrollbarGutter(referenceElement) {
 }
 function preventScrollOverlayScrollbars(referenceElement) {
 	const doc = ownerDocument(referenceElement);
-	const html = doc.documentElement;
-	const body = doc.body;
-	const elementToLock = getViewportScroller(html, body);
+	const elementToLock = getViewportScroller(doc.documentElement, doc.body);
 	const originalElementToLockStyles = {
 		overflowY: elementToLock.style.overflowY,
 		overflowX: elementToLock.style.overflowX
@@ -3397,8 +3394,7 @@ function applyAttributeToOthers(uncorrectedAvoidElements, body, ariaHidden, { ma
 }
 function markOthers(avoidElements, options = {}) {
 	const { ariaHidden = false, mark = true } = options;
-	const body = ownerDocument(avoidElements[0]).body;
-	return applyAttributeToOthers(avoidElements, body, ariaHidden, { mark });
+	return applyAttributeToOthers(avoidElements, ownerDocument(avoidElements[0]).body, ariaHidden, { mark });
 }
 
 // node_modules/.store/@base-ui/react@1.9.0-uHNeM94OdjIeOtpyYGvL0A/node_modules/@base-ui/react/internals/constants.mjs
@@ -5826,8 +5822,7 @@ var ReactStore = class extends Store {
 	* @param key Key of the selector to use.
 	*/
 	select(key, a1, a2, a3) {
-		const selector = this.selectors[key];
-		return selector(this.state, a1, a2, a3);
+		return (0, this.selectors[key])(this.state, a1, a2, a3);
 	}
 	/**
 	* Returns a value from the store's state using a selector function.
@@ -8136,8 +8131,7 @@ function getOffsetParent(element, polyfill) {
 }
 const getElementRects = async function(data) {
 	const getOffsetParentFn = this.getOffsetParent || getOffsetParent;
-	const getDimensionsFn = this.getDimensions;
-	const floatingDimensions = await getDimensionsFn(data.floating);
+	const floatingDimensions = await (0, this.getDimensions)(data.floating);
 	return {
 		reference: getRectRelativeToOffsetParent(data.reference, await getOffsetParentFn(data.floating), data.strategy),
 		floating: {
@@ -10061,7 +10055,7 @@ function AriaCombobox(props) {
 			let currentCount = 0;
 			for (const group of groupedItems) {
 				if (limit > -1 && currentCount >= limit) break;
-				const remainingLimit = limit > -1 ? limit - currentCount : Infinity;
+				const remainingLimit = limit > -1 ? limit - currentCount : 1e400;
 				const itemsToTake = filterQuery === "" ? group.items.slice(0, remainingLimit) : [];
 				if (filterQuery !== "") for (const item of group.items) {
 					if (itemsToTake.length >= remainingLimit) break;
@@ -15805,7 +15799,7 @@ function resolveSnapPointValue(snapPoint, viewportHeight, rootFontSize) {
 */
 function closestSnapPointIndex(values, target) {
 	let closestIndex = -1;
-	let closestDistance = Infinity;
+	let closestDistance = 1e400;
 	for (let index = 0; index < values.length; index += 1) {
 		const distance = Math.abs(values[index] - target);
 		if (distance < closestDistance) {
@@ -16792,8 +16786,7 @@ function useSwipeDismiss(options) {
 		if (!enabled || !isSwipingRef.current) return;
 		const target = getTarget(event.nativeEvent);
 		if (isTouchLikeEvent(event) && !swipeFromScrollableRef.current) {
-			const boundaryElement = event.currentTarget;
-			if (findGestureScrollableTouchTarget(target, boundaryElement)) return;
+			if (findGestureScrollableTouchTarget(target, event.currentTarget)) return;
 		}
 		if (!("touches" in event)) event.preventDefault();
 		if (isFirstPointerMoveRef.current) {
@@ -20439,7 +20432,7 @@ const SelectPopup = /*#__PURE__*/ import__wp_global_react.forwardRef(function Se
 			store.context.handleScrollArrowVisibility(scroller);
 			return;
 		}
-		if (maxAvailableHeight - nextHeight > 1) nextScrollTop = isTopPositioned ? Infinity : 0;
+		if (maxAvailableHeight - nextHeight > 1) nextScrollTop = isTopPositioned ? 1e400 : 0;
 		else if (isBottomPositioned && scrollTop < maxScrollTop) nextScrollTop = scrollTop - (diff - (currentHeight + diff - maxAvailableHeight));
 		const nextPositionerHeight = Math.ceil(nextHeight);
 		if (nextPositionerHeight !== 0) setHeight(nextPositionerHeight);
@@ -20644,7 +20637,7 @@ const SelectPopup = /*#__PURE__*/ import__wp_global_react.forwardRef(function Se
 SelectPopup.displayName = "SelectPopup";
 function getMaxPopupHeight(popupStyles) {
 	const maxHeightStyle = popupStyles.maxHeight;
-	return maxHeightStyle.endsWith("px") ? parseFloat(maxHeightStyle) || Infinity : Infinity;
+	return maxHeightStyle.endsWith("px") ? parseFloat(maxHeightStyle) || 1e400 : 1e400;
 }
 function getMaxScrollTop(scroller) {
 	return getMaxScrollOffset(scroller.scrollHeight, scroller.clientHeight);
@@ -26024,7 +26017,7 @@ var global_css_defense_module_default$9 = {
 * See the [Usage Guidelines](https://wordpress.github.io/gutenberg/?path=/docs/design-system-components-button-usage-guidelines--docs)
 * for when to use `Button`, `IconButton`, `Link`, or `ButtonLink`.
 */
-const Link$1 = (0, import_element.forwardRef)(function UnforwardedLink({ children, variant = "default", tone = "brand", openInNewTab = false, target, render, className, ...props }, ref) {
+const Link = (0, import_element.forwardRef)(function UnforwardedLink({ children, variant = "default", tone = "brand", openInNewTab = false, target, render, className, ...props }, ref) {
 	const shouldShowNewTabIndicator = openInNewTab || /^_blank$/i.test(target ?? "");
 	return useRender({
 		render,
@@ -30867,7 +30860,7 @@ var style_module_default$21 = { "button-link": "_536f317cc24e88ad__button-link" 
 * for when to use `Button`, `IconButton`, `Link`, or `ButtonLink`.
 */
 const ForwardedButtonLink = (0, import_element.forwardRef)(function ButtonLink({ tone = "brand", variant = "solid", size = "default", className, children, ...props }, ref) {
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Link$1, {
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Link, {
 		ref,
 		variant: "unstyled",
 		className: clsx(style_module_default$21["button-link"], variant !== "unstyled" && style_module_default$1$1.button, style_module_default$1$1[`is-${tone}`], style_module_default$1$1[`is-${variant}`], style_module_default$1$1[`is-${size}`], className),
@@ -34664,10 +34657,7 @@ function format$5(date, formatStr, options) {
 	if (!isValid(originalDate)) throw new RangeError("Invalid time value");
 	let parts = formatStr.match(longFormattingTokensRegExp$1).map((substring) => {
 		const firstCharacter = substring[0];
-		if (firstCharacter === "p" || firstCharacter === "P") {
-			const longFormatter = longFormatters[firstCharacter];
-			return longFormatter(substring, locale.formatLong);
-		}
+		if (firstCharacter === "p" || firstCharacter === "P") return (0, longFormatters[firstCharacter])(substring, locale.formatLong);
 		return substring;
 	}).join("").match(formattingTokensRegExp$1).map((substring) => {
 		if (substring === "''") return {
@@ -34699,8 +34689,7 @@ function format$5(date, formatStr, options) {
 		if (!part.isToken) return part.value;
 		const token = part.value;
 		if (!options?.useAdditionalWeekYearTokens && isProtectedWeekYearToken(token) || !options?.useAdditionalDayOfYearTokens && isProtectedDayOfYearToken(token)) warnOrThrowProtectedError(token, formatStr, String(date));
-		const formatter = formatters[token[0]];
-		return formatter(originalDate, token, locale.localize, formatterOptions);
+		return (0, formatters[token[0]])(originalDate, token, locale.localize, formatterOptions);
 	}).join("");
 }
 function cleanEscapedString$1(input) {
@@ -41298,10 +41287,7 @@ function parse(dateStr, formatStr, referenceDate, options) {
 	const setters = [new DateTimezoneSetter(options?.in, referenceDate)];
 	const tokens = formatStr.match(longFormattingTokensRegExp).map((substring) => {
 		const firstCharacter = substring[0];
-		if (firstCharacter in longFormatters) {
-			const longFormatter = longFormatters[firstCharacter];
-			return longFormatter(substring, locale.formatLong);
-		}
+		if (firstCharacter in longFormatters) return (0, longFormatters[firstCharacter])(substring, locale.formatLong);
 		return substring;
 	}).join("").match(formattingTokensRegExp);
 	const usedTokens = [];
@@ -46565,9 +46551,9 @@ const Breadcrumbs = ({ items }) => {
 			className: style_module_default$3.list,
 			children: [precedingItems.map((item, index) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("li", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Text$1, {
 				variant: "body-lg",
-				render: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Link$1, {
+				render: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Link, {
 					tone: "neutral",
-					render: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Link, { to: item.to })
+					render: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Link$1, { to: item.to })
 				}),
 				children: item.label
 			}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Text$1, {
@@ -46577,9 +46563,9 @@ const Breadcrumbs = ({ items }) => {
 				children: "/"
 			})] }, index)), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("li", { children: lastItem.to ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Text$1, {
 				variant: "body-lg",
-				render: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Link$1, {
+				render: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Link, {
 					tone: "neutral",
-					render: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Link, { to: lastItem.to })
+					render: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Link$1, { to: lastItem.to })
 				}),
 				children: lastItem.label
 			}) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Text$1, {
@@ -46744,7 +46730,7 @@ const Navigation = ({ items, currentHref, ariaLabel = (0, import_i18n.__)("Secti
 				children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Text$1, {
 					variant: "body-md",
 					className: style_module_default$2.item,
-					render: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Link$1, {
+					render: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Link, {
 						variant: "unstyled",
 						"aria-current": item.href === currentHref ? "page" : void 0,
 						render: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(LinkComponent, { href: item.href })
@@ -48344,7 +48330,7 @@ const WidgetInfotip = (0, import_element.forwardRef)(function UnforwardedWidgetI
 							direction: "row",
 							align: "start",
 							gap: "sm",
-							children: links.map((link) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Link$1, {
+							children: links.map((link) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Link, {
 								href: link.href,
 								className: widget_header_module_default$1.link,
 								children: link.label
@@ -48675,7 +48661,7 @@ function WidgetHeader({ widgetType, titleId, showIdentity = false, overlay = fal
 *
 * @param {WidgetRenderProps} props Component props.
 */
-function WidgetRender$2({ widget, widgetType }) {
+function WidgetRender({ widget, widgetType }) {
 	const { layout, onLayoutChange, resolveWidgetModule, canPerform, runtimeActions } = useDashboardInternalContext();
 	const canEdit = canPerform({
 		operation: "edit",
@@ -48703,7 +48689,7 @@ function WidgetRender$2({ widget, widgetType }) {
 	]);
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(WidgetHostProvider, {
 		value: host,
-		children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(WidgetRender, {
+		children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(WidgetRender$1, {
 			widgetType,
 			attributes: widget.attributes,
 			setAttributes: canEdit ? setAttributes : void 0,
@@ -49035,7 +49021,7 @@ function WidgetFooter({ uuid, actions, editMode = false }) {
 				action,
 				isPending: pendingIds.has(action.id),
 				onRun: run
-			}, action.id) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Link$1, {
+			}, action.id) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Link, {
 				className: widget_footer_module_default["link-action"],
 				download: action.download,
 				openInNewTab: action.openInNewTab,
@@ -49060,7 +49046,7 @@ function WidgetFooter({ uuid, actions, editMode = false }) {
 				return action.icon ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(IconAction, { action: {
 					...action,
 					icon: action.icon
-				} }, action.id) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Link$1, {
+				} }, action.id) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Link, {
 					download: action.download,
 					openInNewTab: action.openInNewTab,
 					render: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(HostLink, { href: action.href }),
@@ -49233,7 +49219,7 @@ function WidgetFrame({ widget, widgetType, titleId, editMode = false, headerTool
 	const isBodyBleeding = presentation === "full-bleed" || presentation === "content-bleed";
 	const body = /* @__PURE__ */ (0, import_jsx_runtime.jsx)(WidgetErrorBoundary, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_element.Suspense, {
 		fallback: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(LoadingOverlay, {}),
-		children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(WidgetRender$2, {
+		children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(WidgetRender, {
 			widget,
 			widgetType
 		})
@@ -50519,7 +50505,7 @@ function getClosestSelectedId({ targetId, orderedIds, selection }) {
 	if (targetIndex === -1) return null;
 	const selectedIds = new Set(selection);
 	let closestId = null;
-	let closestDistance = Infinity;
+	let closestDistance = 1e400;
 	orderedIds.forEach((id, index) => {
 		if (!selectedIds.has(id)) return;
 		const distance = Math.abs(index - targetIndex);
@@ -56560,8 +56546,7 @@ function isSameValue(value, other) {
 function hasSameStoreKeys(keys, otherKeys) {
 	if (keys?.length !== otherKeys.length) return false;
 	for (let index = 0; index < keys.length; index += 1) {
-		const key = keys[index];
-		if (isSameValue(key, otherKeys[index])) continue;
+		if (isSameValue(keys[index], otherKeys[index])) continue;
 		return false;
 	}
 	return true;
@@ -69469,8 +69454,7 @@ const DndContext = /*#__PURE__*/ (0, import__wp_global_react.memo)(function DndC
 					activeSensorRef.current = null;
 					const eventName = type === Action.DragEnd ? "onDragEnd" : "onDragCancel";
 					if (event) {
-						const handler = latestProps.current[eventName];
-						handler?.(event);
+						(0, latestProps.current[eventName])?.(event);
 						dispatchMonitorEvent({
 							type: eventName,
 							event
@@ -70715,7 +70699,7 @@ function pixelLimitsToSpanBounds(limits, columnWidth, gapPx, rowHeightPx, maxCol
 		if (limits.maxWidth) maxWidth = Math.min(Math.max(1, Math.floor((limits.maxWidth + gapPx) / columnTrack)), maxColumns);
 	}
 	let minHeight = 1;
-	let maxHeight = Infinity;
+	let maxHeight = 1e400;
 	if (rowHeightPx !== null && rowHeightPx > 0) {
 		const rowTrack = rowHeightPx + gapPx;
 		if (limits.minHeight) minHeight = Math.max(1, Math.ceil((limits.minHeight + gapPx) / rowTrack));
@@ -72176,7 +72160,7 @@ const DashboardGrid = (0, import_element.forwardRef)(function UnforwardedDashboa
 		}
 		const baseline = resizeBaselineRef.current;
 		const newWidth = clampSpan$2(baseline.width + relativeDelta.width, bounds?.minWidth ?? 1, bounds?.maxWidth ?? effectiveColumns);
-		const newHeight = clampSpan$2(baseline.height + relativeDelta.height, bounds?.minHeight ?? 1, bounds?.maxHeight ?? Infinity);
+		const newHeight = clampSpan$2(baseline.height + relativeDelta.height, bounds?.minHeight ?? 1, bounds?.maxHeight ?? 1e400);
 		setResizeSnapPreview({
 			id,
 			snap: gridSpanToPixelSize(newWidth, newHeight, columnWidth, gapPx, rowHeightPx)
@@ -72571,7 +72555,7 @@ function computeLanePlacements(input) {
 	for (const item of autoItems) {
 		const span = clampSpan$1(item.span, lanes);
 		let bestLane = 0;
-		let bestBaseline = Infinity;
+		let bestBaseline = 1e400;
 		for (let candidate = 0; candidate <= lanes - span; candidate++) {
 			const baseline = maxBaselineAcross(laneBottoms, candidate, span);
 			if (bestBaseline - baseline > tolerance) {
@@ -74888,7 +74872,7 @@ function toRouteTarget(path) {
 	};
 }
 const DashboardRouteLink = (0, import_element.forwardRef)(function UnforwardedDashboardRouteLink({ path, ...props }, ref) {
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Link, {
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Link$1, {
 		ref,
 		...toRouteTarget(path),
 		...props

@@ -1,4 +1,4 @@
-import { executeAbility, store } from "@wordpress/abilities";
+import { executeAbility, store as store$1 } from "@wordpress/abilities";
 
 // \0rolldown/runtime.js
 var __create = Object.create;
@@ -10,12 +10,12 @@ var __hasOwnProp = Object.prototype.hasOwnProperty;
 var __commonJSMin = (cb, mod) => () => (mod || (cb((mod = { exports: {} }).exports, mod, mod.exports), cb = null), mod.exports);
 var __copyProps = (to, from, except, desc) => {
 	if (from && typeof from === "object" || typeof from === "function") {
-		for (var keys = __getOwnPropNames(from), i = 0, n = keys.length, key; i < n; i++) {
-			key = keys[i];
+		for (let key of __getOwnPropNames(from)) {
 			if (!__hasOwnProp.call(to, key) && key !== except) {
+				desc = __getOwnPropDesc(from, key);
 				__defProp(to, key, {
-					get: ((k) => from[k]).bind(null, key),
-					enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable
+					get: desc && desc.get && !desc.configurable ? desc.get : () => from[key],
+					enumerable: !desc || desc.enumerable
 				});
 			}
 		}
@@ -637,7 +637,7 @@ function resolveRef(maybeRef) {
 function getFiniteAnimations(element, options) {
 	return element.getAnimations(options).filter((animation) => {
 		const timing = animation.effect?.getTiming();
-		return timing?.duration !== Infinity && timing?.iterations !== Infinity;
+		return timing?.duration !== 1e400 && timing?.iterations !== 1e400;
 	});
 }
 
@@ -3198,8 +3198,7 @@ var ReactStore = class extends Store {
 	* @param key Key of the selector to use.
 	*/
 	select(key, a1, a2, a3) {
-		const selector = this.selectors[key];
-		return selector(this.state, a1, a2, a3);
+		return (0, this.selectors[key])(this.state, a1, a2, a3);
 	}
 	/**
 	* Returns a value from the store's state using a selector function.
@@ -4553,7 +4552,7 @@ function AriaCombobox(props) {
 			let currentCount = 0;
 			for (const group of groupedItems) {
 				if (limit > -1 && currentCount >= limit) break;
-				const remainingLimit = limit > -1 ? limit - currentCount : Infinity;
+				const remainingLimit = limit > -1 ? limit - currentCount : 1e400;
 				const itemsToTake = filterQuery === "" ? group.items.slice(0, remainingLimit) : [];
 				if (filterQuery !== "") for (const item of group.items) {
 					if (itemsToTake.length >= remainingLimit) break;
@@ -8221,7 +8220,7 @@ function WorkflowPalette({ onClose }) {
 	const containerRef = (0, import_element.useRef)(null);
 	const inputRef = (0, import_element.useRef)(null);
 	const abilities = (0, import_data.useSelect)((select) => {
-		return select(store).getAbilities() || EMPTY_ARRAY;
+		return select(store$1).getAbilities() || EMPTY_ARRAY;
 	}, []);
 	const filteredAbilities = (0, import_element.useMemo)(() => {
 		if (!search$1) return abilities;

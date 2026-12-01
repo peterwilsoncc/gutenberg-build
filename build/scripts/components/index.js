@@ -1,4 +1,4 @@
-(function(exports, _wordpress_primitives, _wordpress_i18n, _wordpress_compose, _wordpress_element, react, react_jsx_runtime, react_dom, _wordpress_warning, _wordpress_a11y, _wordpress_theme, _wordpress_private_apis, _wordpress_deprecated, _wordpress_keycodes, _wordpress_rich_text, _wordpress_is_shallow_equal, _wordpress_dom, _wordpress_date, _wordpress_escape_html, _wordpress_html_entities, _wordpress_hooks) {
+(function(exports, _wordpress_primitives, _wordpress_i18n, _wordpress_compose, _wordpress_element, react_jsx_runtime, _wordpress_warning, _wordpress_deprecated, react, _wordpress_keycodes, _wordpress_rich_text, _wordpress_a11y, react_dom, _wordpress_is_shallow_equal, _wordpress_private_apis, _wordpress_dom, _wordpress_date, _wordpress_escape_html, _wordpress_html_entities, _wordpress_hooks, _wordpress_theme) {
 
 "use strict";
 // \0rolldown/runtime.js
@@ -11,12 +11,12 @@
 	var __commonJSMin = (cb, mod) => () => (mod || (cb((mod = { exports: {} }).exports, mod, mod.exports), cb = null), mod.exports);
 	var __copyProps = (to, from, except, desc) => {
 		if (from && typeof from === "object" || typeof from === "function") {
-			for (var keys = __getOwnPropNames(from), i = 0, n = keys.length, key; i < n; i++) {
-				key = keys[i];
+			for (let key of __getOwnPropNames(from)) {
 				if (!__hasOwnProp.call(to, key) && key !== except) {
+					desc = __getOwnPropDesc(from, key);
 					__defProp(to, key, {
-						get: ((k) => from[k]).bind(null, key),
-						enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable
+						get: desc && desc.get && !desc.configurable ? desc.get : () => from[key],
+						enumerable: !desc || desc.enumerable
 					});
 				}
 			}
@@ -28,12 +28,12 @@
 		enumerable: true
 	}) : target, mod));
 
+_wordpress_warning = __toESM(_wordpress_warning, 1);
+_wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 let react$1 = __toESM(react, 1);
 react = __toESM(react);
 react_dom = __toESM(react_dom, 1);
-_wordpress_warning = __toESM(_wordpress_warning, 1);
 _wordpress_theme = __toESM(_wordpress_theme, 1);
-_wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 
 // node_modules/.store/clsx@2.1.1-XOLP1vUL9vEGfpiXm37fAw/node_modules/clsx/dist/clsx.mjs
 	function r$3(e) {
@@ -639,7 +639,7 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 	function getFiniteAnimations(element, options) {
 		return element.getAnimations(options).filter((animation) => {
 			const timing = animation.effect?.getTiming();
-			return timing?.duration !== Infinity && timing?.iterations !== Infinity;
+			return timing?.duration !== 1e400 && timing?.iterations !== 1e400;
 		});
 	}
 
@@ -1714,8 +1714,7 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 		if (!(typeof CSS !== "undefined" && CSS.supports && CSS.supports("scrollbar-gutter", "stable")) || typeof document === "undefined") return false;
 		const doc = ownerDocument(referenceElement);
 		const html = doc.documentElement;
-		const body = doc.body;
-		const scrollContainer = getViewportScroller(html, body);
+		const scrollContainer = getViewportScroller(html, doc.body);
 		const originalScrollContainerOverflowY = scrollContainer.style.overflowY;
 		const originalHtmlStyleGutter = html.style.scrollbarGutter;
 		html.style.scrollbarGutter = "stable";
@@ -1729,9 +1728,7 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 	}
 	function preventScrollOverlayScrollbars(referenceElement) {
 		const doc = ownerDocument(referenceElement);
-		const html = doc.documentElement;
-		const body = doc.body;
-		const elementToLock = getViewportScroller(html, body);
+		const elementToLock = getViewportScroller(doc.documentElement, doc.body);
 		const originalElementToLockStyles = {
 			overflowY: elementToLock.style.overflowY,
 			overflowX: elementToLock.style.overflowX
@@ -2781,8 +2778,7 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 	}
 	function markOthers(avoidElements, options = {}) {
 		const { ariaHidden = false, mark = true } = options;
-		const body = ownerDocument(avoidElements[0]).body;
-		return applyAttributeToOthers(avoidElements, body, ariaHidden, { mark });
+		return applyAttributeToOthers(avoidElements, ownerDocument(avoidElements[0]).body, ariaHidden, { mark });
 	}
 
 // node_modules/.store/@base-ui/react@1.9.0-uHNeM94OdjIeOtpyYGvL0A/node_modules/@base-ui/react/internals/constants.mjs
@@ -5213,8 +5209,7 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 		* @param key Key of the selector to use.
 		*/
 		select(key, a1, a2, a3) {
-			const selector = this.selectors[key];
-			return selector(this.state, a1, a2, a3);
+			return (0, this.selectors[key])(this.state, a1, a2, a3);
 		}
 		/**
 		* Returns a value from the store's state using a selector function.
@@ -7572,8 +7567,7 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 	}
 	const getElementRects = async function(data) {
 		const getOffsetParentFn = this.getOffsetParent || getOffsetParent;
-		const getDimensionsFn = this.getDimensions;
-		const floatingDimensions = await getDimensionsFn(data.floating);
+		const floatingDimensions = await (0, this.getDimensions)(data.floating);
 		return {
 			reference: getRectRelativeToOffsetParent(data.reference, await getOffsetParentFn(data.floating), data.strategy),
 			floating: {
@@ -13107,7 +13101,7 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 				store.context.handleScrollArrowVisibility(scroller);
 				return;
 			}
-			if (maxAvailableHeight - nextHeight > 1) nextScrollTop = isTopPositioned ? Infinity : 0;
+			if (maxAvailableHeight - nextHeight > 1) nextScrollTop = isTopPositioned ? 1e400 : 0;
 			else if (isBottomPositioned && scrollTop < maxScrollTop) nextScrollTop = scrollTop - (diff - (currentHeight + diff - maxAvailableHeight));
 			const nextPositionerHeight = Math.ceil(nextHeight);
 			if (nextPositionerHeight !== 0) setHeight(nextPositionerHeight);
@@ -13312,7 +13306,7 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 	SelectPopup.displayName = "SelectPopup";
 	function getMaxPopupHeight(popupStyles) {
 		const maxHeightStyle = popupStyles.maxHeight;
-		return maxHeightStyle.endsWith("px") ? parseFloat(maxHeightStyle) || Infinity : Infinity;
+		return maxHeightStyle.endsWith("px") ? parseFloat(maxHeightStyle) || 1e400 : 1e400;
 	}
 	function getMaxScrollTop(scroller) {
 		return getMaxScrollOffset(scroller.scrollHeight, scroller.clientHeight);
@@ -25647,8 +25641,7 @@ If there's a particular need for this, please submit a feature request at https:
 	function hasSameStoreKeys(keys, otherKeys) {
 		if (keys?.length !== otherKeys.length) return false;
 		for (let index = 0; index < keys.length; index += 1) {
-			const key = keys[index];
-			if (isSameValue(key, otherKeys[index])) continue;
+			if (isSameValue(keys[index], otherKeys[index])) continue;
 			return false;
 		}
 		return true;
@@ -33837,20 +33830,19 @@ If there's a particular need for this, please submit a feature request at https:
 				if (isNext && selection.end !== getTextboxValue(target).length) return;
 			}
 			if (hasParentMenu || parentMenubar && !isHorizontal) {
-				const action = {
+				if ((0, {
 					ArrowRight: () => dir === "left" && !isHorizontal,
 					ArrowLeft: () => dir === "right" && !isHorizontal,
 					ArrowUp: () => dir === "bottom" && isHorizontal,
 					ArrowDown: () => dir === "top" && isHorizontal
-				}[event.key];
-				if (action?.()) {
+				}[event.key])?.()) {
 					event.stopPropagation();
 					event.preventDefault();
 					return store?.hide();
 				}
 			}
 			if (parentMenubar) {
-				const action = {
+				const id = (0, {
 					ArrowRight: () => {
 						if (!isMenubarHorizontal) return;
 						return parentMenubar.next();
@@ -33867,8 +33859,7 @@ If there's a particular need for this, please submit a feature request at https:
 						if (isMenubarHorizontal) return;
 						return parentMenubar.up();
 					}
-				}[event.key];
-				const id = action?.();
+				}[event.key])?.();
 				if (id !== void 0) {
 					event.stopPropagation();
 					event.preventDefault();
@@ -35368,9 +35359,9 @@ If there's a particular need for this, please submit a feature request at https:
 	}));
 
 // node_modules/.store/is-plain-object@5.1.0-5G_-lUnpSwJHYfRbkIxLrw/node_modules/is-plain-object/dist/is-plain-object.mjs
-var import_cjs = /* @__PURE__ */ __toESM(require_cjs(), 1);
-var import_es6 = /* @__PURE__ */ __toESM(require_es6(), 1);
-/*!
+	var import_cjs = /* @__PURE__ */ __toESM(require_cjs(), 1);
+	var import_es6 = /* @__PURE__ */ __toESM(require_es6(), 1);
+	/*!
 	* is-plain-object <https://github.com/jonschlinkert/is-plain-object>
 	*
 	* Copyright (c) 2014-2017, Jon Schlinkert.
@@ -36108,8 +36099,7 @@ var import_es6 = /* @__PURE__ */ __toESM(require_es6(), 1);
 	* @return         The item value
 	*/
 	function getItemValue(prefixId, id) {
-		const value = id?.replace(prefixId + "-", "");
-		return normalize(value);
+		return normalize(id?.replace(prefixId + "-", ""));
 	}
 	/**
 	* Retrieves the alignment index from a value.
@@ -36255,7 +36245,7 @@ var import_es6 = /* @__PURE__ */ __toESM(require_es6(), 1);
 // packages/components/build-module/alignment-matrix-control/icon.mjs
 	const BASE_SIZE = 24;
 	const GRID_CELL_SIZE = 7;
-	const GRID_PADDING = 3 / 2;
+	const GRID_PADDING = 1.5;
 	const DOT_SIZE = 2;
 	const DOT_SIZE_SELECTED = 4;
 	function AlignmentMatrixControlIcon({ className, disablePointerEvents = true, size, width, height, style = {}, value = "center", ...props }) {
@@ -38424,7 +38414,7 @@ get: (_target, key) => {
 			duration += timeStep;
 			state = generator.next(duration);
 		}
-		return duration >= 2e4 ? Infinity : duration;
+		return duration >= 2e4 ? 1e400 : duration;
 	}
 
 // node_modules/.store/motion-dom@11.18.1-htOr62B-vQubScG73qIrlQ/node_modules/motion-dom/dist/es/animation/generators/utils/is-generator.mjs
@@ -39960,7 +39950,7 @@ get: (_target, key) => {
 		if (t < 0) t += 1;
 		if (t > 1) t -= 1;
 		if (t < 1 / 6) return p + (q - p) * 6 * t;
-		if (t < 1 / 2) return q;
+		if (t < .5) return q;
 		if (t < 2 / 3) return p + (q - p) * (2 / 3 - t) * 6;
 		return p;
 	}
@@ -41493,7 +41483,7 @@ get: (_target, key) => {
 			* If a variant has been removed at a given index, and this component is controlling
 			* variant animations, we want to ensure lower-priority variants are forced to animate.
 			*/
-			let removedVariantIndex = Infinity;
+			let removedVariantIndex = 1e400;
 			/**
 			* Iterate through all animation types in reverse priority order. For each, we want to
 			* detect which values it's handling and whether or not they've changed (and therefore
@@ -41922,8 +41912,8 @@ get: (_target, key) => {
 			x: (lastPoint.x - timestampedPoint.x) / time,
 			y: (lastPoint.y - timestampedPoint.y) / time
 		};
-		if (currentVelocity.x === Infinity) currentVelocity.x = 0;
-		if (currentVelocity.y === Infinity) currentVelocity.y = 0;
+		if (currentVelocity.x === 1e400) currentVelocity.x = 0;
+		if (currentVelocity.y === 1e400) currentVelocity.y = 0;
 		return currentVelocity;
 	}
 
@@ -47648,7 +47638,7 @@ get: (_target, key) => {
 		}
 	};
 	function rubberband(distance, dimension, constant) {
-		if (dimension === 0 || Math.abs(dimension) === Infinity) return Math.pow(distance, constant * 5);
+		if (dimension === 0 || Math.abs(dimension) === 1e400) return Math.pow(distance, constant * 5);
 		return distance * dimension * constant / (dimension + constant * distance);
 	}
 	function rubberbandIfOutOfBounds(position, min, max, constant = .15) {
@@ -47871,7 +47861,7 @@ get: (_target, key) => {
 			state._distance = [0, 0];
 			state._direction = [0, 0];
 			state._delta = [0, 0];
-			state._bounds = [[-Infinity, Infinity], [-Infinity, Infinity]];
+			state._bounds = [[-1e400, 1e400], [-1e400, 1e400]];
 			state.args = args;
 			state.axis = void 0;
 			state.memo = void 0;
@@ -48114,7 +48104,7 @@ get: (_target, key) => {
 			if (typeof value === "function") return (state) => coordinatesConfigResolver.bounds(value(state));
 			if ("current" in value) return () => value.current;
 			if (typeof HTMLElement === "function" && value instanceof HTMLElement) return value;
-			const { left = -Infinity, right = Infinity, top = -Infinity, bottom = Infinity } = value;
+			const { left = -1e400, right = 1e400, top = -1e400, bottom = 1e400 } = value;
 			return [[left, right], [top, bottom]];
 		}
 	});
@@ -48480,15 +48470,15 @@ get: (_target, key) => {
 		bounds(_v, _k, { scaleBounds = {}, angleBounds = {} }) {
 			const _scaleBounds = (state) => {
 				const D = assignDefault(call(scaleBounds, state), {
-					min: -Infinity,
-					max: Infinity
+					min: -1e400,
+					max: 1e400
 				});
 				return [D.min, D.max];
 			};
 			const _angleBounds = (state) => {
 				const A = assignDefault(call(angleBounds, state), {
-					min: -Infinity,
-					max: Infinity
+					min: -1e400,
+					max: 1e400
 				});
 				return [A.min, A.max];
 			};
@@ -50517,7 +50507,7 @@ VisualLabel });
 	};
 	const noop$17 = () => {};
 	function UnforwardedNumberControl(props, forwardedRef) {
-		const { __unstableStateReducer: stateReducerProp, className, dragDirection = "n", hideHTMLArrows = false, spinControls = hideHTMLArrows ? "none" : "native", isDragEnabled = true, isShiftStepEnabled = true, label, max = Infinity, min = -Infinity, required = false, shiftStep = 10, step = 1, spinFactor = 1, type: typeProp = "number", value: valueProp, size = "default", suffix, onChange = noop$17, ...restProps } = props;
+		const { __unstableStateReducer: stateReducerProp, className, dragDirection = "n", hideHTMLArrows = false, spinControls = hideHTMLArrows ? "none" : "native", isDragEnabled = true, isShiftStepEnabled = true, label, max = 1e400, min = -1e400, required = false, shiftStep = 10, step = 1, spinFactor = 1, type: typeProp = "number", value: valueProp, size = "default", suffix, onChange = noop$17, ...restProps } = props;
 		if (hideHTMLArrows) (0, _wordpress_deprecated.default)("wp.components.NumberControl hideHTMLArrows prop ", {
 			alternative: "spinControls=\"none\"",
 			since: "6.2",
@@ -50611,8 +50601,8 @@ VisualLabel });
 			dragDirection,
 			isDragEnabled,
 			label,
-			max: max === Infinity ? void 0 : max,
-			min: min === -Infinity ? void 0 : min,
+			max: max === 1e400 ? void 0 : max,
+			min: min === -1e400 ? void 0 : min,
 			ref: mergedRef,
 			required,
 			step,
@@ -76752,7 +76742,7 @@ The screen with id ${screen.id} will not be added.`);
 	function getMaxGain(matrix, direction) {
 		const scale = getAxisScale(matrix);
 		const [x, y] = getHandleVector(direction);
-		return MAX_GAIN / Math.min(1, x ? scale.x : Infinity, y ? scale.y : Infinity);
+		return MAX_GAIN / Math.min(1, x ? scale.x : 1e400, y ? scale.y : 1e400);
 	}
 	/**
 	* Keeps the dragged handle under the pointer when the box or an ancestor is
@@ -83219,5 +83209,5 @@ exports.withSpokenMessages = with_spoken_messages_default;
 Object.defineProperty(exports, '__esModule', { value: true });
 (window.wp ||= {}).components = exports;
 return exports;
-})({}, window.wp.primitives, window.wp.i18n, window.wp.compose, window.wp.element, window.React, window.ReactJSXRuntime, window.ReactDOM, window.wp.warning, window.wp.a11y, window.wp.theme, window.wp.privateApis, window.wp.deprecated, window.wp.keycodes, window.wp.richText, window.wp.isShallowEqual, window.wp.dom, window.wp.date, window.wp.escapeHtml, window.wp.htmlEntities, window.wp.hooks);
+})({}, window.wp.primitives, window.wp.i18n, window.wp.compose, window.wp.element, window.ReactJSXRuntime, window.wp.warning, window.wp.deprecated, window.React, window.wp.keycodes, window.wp.richText, window.wp.a11y, window.ReactDOM, window.wp.isShallowEqual, window.wp.privateApis, window.wp.dom, window.wp.date, window.wp.escapeHtml, window.wp.htmlEntities, window.wp.hooks, window.wp.theme);
 //# sourceMappingURL=index.js.map

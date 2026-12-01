@@ -11,12 +11,12 @@
 	var __commonJSMin = (cb, mod) => () => (mod || (cb((mod = { exports: {} }).exports, mod, mod.exports), cb = null), mod.exports);
 	var __copyProps = (to, from, except, desc) => {
 		if (from && typeof from === "object" || typeof from === "function") {
-			for (var keys = __getOwnPropNames(from), i = 0, n = keys.length, key; i < n; i++) {
-				key = keys[i];
+			for (let key of __getOwnPropNames(from)) {
 				if (!__hasOwnProp.call(to, key) && key !== except) {
+					desc = __getOwnPropDesc(from, key);
 					__defProp(to, key, {
-						get: ((k) => from[k]).bind(null, key),
-						enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable
+						get: desc && desc.get && !desc.configurable ? desc.get : () => from[key],
+						enumerable: !desc || desc.enumerable
 					});
 				}
 			}
@@ -38,6 +38,7 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 
 // node_modules/.store/moment-timezone@0.6.6-m5GidizdmV8_6oQXvryPaw/node_modules/moment-timezone/builds/moment-timezone-with-data-1970-2030.js
 	var require_moment_timezone_with_data_1970_2030 = /* @__PURE__ */ __commonJSMin(((exports, module, this$2) => {
+		var define;
 		//! moment-timezone.js
 		//! version : 0.6.6
 		//! Copyright (c) JS Foundation and other contributors
@@ -85,7 +86,7 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 			}
 			function intToUntil(array, length) {
 				for (var i = 0; i < length; i++) array[i] = Math.round((array[i - 1] || 0) + array[i] * 6e4);
-				array[length - 1] = Infinity;
+				array[length - 1] = 1e400;
 			}
 			function mapIndices(source, indices) {
 				var out = [], i = 0;
@@ -115,7 +116,7 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 			function closest(num, arr) {
 				var len = arr.length;
 				if (num < arr[0]) return 0;
-				else if (len > 1 && arr[len - 1] === Infinity && num >= arr[len - 2]) return len - 1;
+				else if (len > 1 && arr[len - 1] === 1e400 && num >= arr[len - 2]) return len - 1;
 				else if (num >= arr[len - 1]) return -1;
 				var mid;
 				var lo = 0;
@@ -136,7 +137,7 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 					this.population = unpacked.population;
 				},
 				_index: function(timestamp) {
-					var target = +timestamp, untils = this.untils, i = closest(target, untils);
+					var i = closest(+timestamp, this.untils);
 					if (i >= 0) return i;
 				},
 				countries: function() {
@@ -171,7 +172,7 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 			utcDefaultZone._set({
 				name: "UTC",
 				abbrs: ["UTC"],
-				untils: [Infinity],
+				untils: [1e400],
 				offsets: [0],
 				population: 0
 			});
@@ -1449,6 +1450,7 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 
 // node_modules/.store/moment-timezone@0.6.6-m5GidizdmV8_6oQXvryPaw/node_modules/moment-timezone/moment-timezone-utils.js
 	var require_moment_timezone_utils = /* @__PURE__ */ __commonJSMin(((exports, module, this$1) => {
+		var define;
 		//! moment-timezone-utils.js
 		//! version : 0.6.6
 		//! Copyright (c) JS Foundation and other contributors
@@ -1822,7 +1824,7 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 		else packed = moment.default.tz.pack({
 			name: WP_ZONE,
 			abbrs: [WP_ZONE],
-			untils: [Infinity],
+			untils: [1e400],
 			offsets: [-settings.timezone.offset * 60 || 0]
 		});
 		wpZonePacked = packed;

@@ -1,4 +1,4 @@
-(function(exports, _wordpress_i18n, _wordpress_blob, _wordpress_api_fetch, _wordpress_element, _wordpress_core_data, _wordpress_data, _wordpress_components, _wordpress_primitives, react_jsx_runtime, react, react_dom, _wordpress_warning, _wordpress_compose, _wordpress_a11y, _wordpress_theme, _wordpress_private_apis, _wordpress_deprecated, _wordpress_keycodes, _wordpress_date, _wordpress_preferences, _wordpress_url, _wordpress_notices, _wordpress_html_entities) {
+(function(exports, _wordpress_i18n, _wordpress_blob, _wordpress_api_fetch, _wordpress_element, _wordpress_core_data, _wordpress_data, _wordpress_components, _wordpress_primitives, react_jsx_runtime, react, _wordpress_compose, _wordpress_keycodes, _wordpress_a11y, _wordpress_date, _wordpress_warning, _wordpress_preferences, _wordpress_private_apis, _wordpress_url, _wordpress_notices, _wordpress_html_entities, _wordpress_deprecated, react_dom, _wordpress_theme) {
 
 "use strict";
 // \0rolldown/runtime.js
@@ -9,27 +9,27 @@
 	var __getProtoOf = Object.getPrototypeOf;
 	var __hasOwnProp = Object.prototype.hasOwnProperty;
 	var __commonJSMin = (cb, mod) => () => (mod || (cb((mod = { exports: {} }).exports, mod, mod.exports), cb = null), mod.exports);
-	var __exportAll$1 = (all, no_symbols) => {
-		let target = {};
+	var __exportAll$1 = (all, flags) => {
+		let target = Object.setPrototypeOf({}, null);
 		for (var name in all) {
 			__defProp$1(target, name, {
 				get: all[name],
 				enumerable: true
 			});
 		}
-		if (!no_symbols) {
+		if (!(flags & 1)) {
 			__defProp$1(target, Symbol.toStringTag, { value: "Module" });
 		}
-		return target;
+		return flags & 2 ? target : Object.preventExtensions(target);
 	};
 	var __copyProps = (to, from, except, desc) => {
 		if (from && typeof from === "object" || typeof from === "function") {
-			for (var keys = __getOwnPropNames(from), i = 0, n = keys.length, key; i < n; i++) {
-				key = keys[i];
+			for (let key of __getOwnPropNames(from)) {
 				if (!__hasOwnProp.call(to, key) && key !== except) {
+					desc = __getOwnPropDesc(from, key);
 					__defProp$1(to, key, {
-						get: ((k) => from[k]).bind(null, key),
-						enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable
+						get: desc && desc.get && !desc.configurable ? desc.get : () => from[key],
+						enumerable: !desc || desc.enumerable
 					});
 				}
 			}
@@ -43,10 +43,10 @@
 
 _wordpress_api_fetch = __toESM(_wordpress_api_fetch, 1);
 react = __toESM(react, 1);
-react_dom = __toESM(react_dom, 1);
 _wordpress_warning = __toESM(_wordpress_warning, 1);
-_wordpress_theme = __toESM(_wordpress_theme, 1);
 _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
+react_dom = __toESM(react_dom, 1);
+_wordpress_theme = __toESM(_wordpress_theme, 1);
 
 // packages/media-utils/build-module/utils/flatten-form-data.mjs
 /**
@@ -1506,7 +1506,7 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 	function getFiniteAnimations(element, options) {
 		return element.getAnimations(options).filter((animation) => {
 			const timing = animation.effect?.getTiming();
-			return timing?.duration !== Infinity && timing?.iterations !== Infinity;
+			return timing?.duration !== 1e400 && timing?.iterations !== 1e400;
 		});
 	}
 
@@ -2580,8 +2580,7 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 		if (!(typeof CSS !== "undefined" && CSS.supports && CSS.supports("scrollbar-gutter", "stable")) || typeof document === "undefined") return false;
 		const doc = ownerDocument(referenceElement);
 		const html = doc.documentElement;
-		const body = doc.body;
-		const scrollContainer = getViewportScroller(html, body);
+		const scrollContainer = getViewportScroller(html, doc.body);
 		const originalScrollContainerOverflowY = scrollContainer.style.overflowY;
 		const originalHtmlStyleGutter = html.style.scrollbarGutter;
 		html.style.scrollbarGutter = "stable";
@@ -2595,9 +2594,7 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 	}
 	function preventScrollOverlayScrollbars(referenceElement) {
 		const doc = ownerDocument(referenceElement);
-		const html = doc.documentElement;
-		const body = doc.body;
-		const elementToLock = getViewportScroller(html, body);
+		const elementToLock = getViewportScroller(doc.documentElement, doc.body);
 		const originalElementToLockStyles = {
 			overflowY: elementToLock.style.overflowY,
 			overflowX: elementToLock.style.overflowX
@@ -3601,8 +3598,7 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 	}
 	function markOthers(avoidElements, options = {}) {
 		const { ariaHidden = false, mark = true } = options;
-		const body = ownerDocument(avoidElements[0]).body;
-		return applyAttributeToOthers(avoidElements, body, ariaHidden, { mark });
+		return applyAttributeToOthers(avoidElements, ownerDocument(avoidElements[0]).body, ariaHidden, { mark });
 	}
 
 // node_modules/.store/@base-ui/react@1.9.0-uHNeM94OdjIeOtpyYGvL0A/node_modules/@base-ui/react/internals/constants.mjs
@@ -6017,8 +6013,7 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 		* @param key Key of the selector to use.
 		*/
 		select(key, a1, a2, a3) {
-			const selector = this.selectors[key];
-			return selector(this.state, a1, a2, a3);
+			return (0, this.selectors[key])(this.state, a1, a2, a3);
 		}
 		/**
 		* Returns a value from the store's state using a selector function.
@@ -8327,8 +8322,7 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 	}
 	const getElementRects = async function(data) {
 		const getOffsetParentFn = this.getOffsetParent || getOffsetParent;
-		const getDimensionsFn = this.getDimensions;
-		const floatingDimensions = await getDimensionsFn(data.floating);
+		const floatingDimensions = await (0, this.getDimensions)(data.floating);
 		return {
 			reference: getRectRelativeToOffsetParent(data.reference, await getOffsetParentFn(data.floating), data.strategy),
 			floating: {
@@ -14825,7 +14819,7 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 				store.context.handleScrollArrowVisibility(scroller);
 				return;
 			}
-			if (maxAvailableHeight - nextHeight > 1) nextScrollTop = isTopPositioned ? Infinity : 0;
+			if (maxAvailableHeight - nextHeight > 1) nextScrollTop = isTopPositioned ? 1e400 : 0;
 			else if (isBottomPositioned && scrollTop < maxScrollTop) nextScrollTop = scrollTop - (diff - (currentHeight + diff - maxAvailableHeight));
 			const nextPositionerHeight = Math.ceil(nextHeight);
 			if (nextPositionerHeight !== 0) setHeight(nextPositionerHeight);
@@ -15030,7 +15024,7 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 	SelectPopup.displayName = "SelectPopup";
 	function getMaxPopupHeight(popupStyles) {
 		const maxHeightStyle = popupStyles.maxHeight;
-		return maxHeightStyle.endsWith("px") ? parseFloat(maxHeightStyle) || Infinity : Infinity;
+		return maxHeightStyle.endsWith("px") ? parseFloat(maxHeightStyle) || 1e400 : 1e400;
 	}
 	function getMaxScrollTop(scroller) {
 		return getMaxScrollOffset(scroller.scrollHeight, scroller.clientHeight);
@@ -22904,10 +22898,7 @@ Icon: ButtonIcon });
 		if (!isValid(originalDate)) throw new RangeError("Invalid time value");
 		let parts = formatStr.match(longFormattingTokensRegExp$1).map((substring) => {
 			const firstCharacter = substring[0];
-			if (firstCharacter === "p" || firstCharacter === "P") {
-				const longFormatter = longFormatters[firstCharacter];
-				return longFormatter(substring, locale.formatLong);
-			}
+			if (firstCharacter === "p" || firstCharacter === "P") return (0, longFormatters[firstCharacter])(substring, locale.formatLong);
 			return substring;
 		}).join("").match(formattingTokensRegExp$1).map((substring) => {
 			if (substring === "''") return {
@@ -22939,8 +22930,7 @@ Icon: ButtonIcon });
 			if (!part.isToken) return part.value;
 			const token = part.value;
 			if (!options?.useAdditionalWeekYearTokens && isProtectedWeekYearToken(token) || !options?.useAdditionalDayOfYearTokens && isProtectedDayOfYearToken(token)) warnOrThrowProtectedError(token, formatStr, String(date));
-			const formatter = formatters[token[0]];
-			return formatter(originalDate, token, locale.localize, formatterOptions);
+			return (0, formatters[token[0]])(originalDate, token, locale.localize, formatterOptions);
 		}).join("");
 	}
 	function cleanEscapedString$1(input) {
@@ -29538,10 +29528,7 @@ Icon: ButtonIcon });
 		const setters = [new DateTimezoneSetter(options?.in, referenceDate)];
 		const tokens = formatStr.match(longFormattingTokensRegExp).map((substring) => {
 			const firstCharacter = substring[0];
-			if (firstCharacter in longFormatters) {
-				const longFormatter = longFormatters[firstCharacter];
-				return longFormatter(substring, locale.formatLong);
-			}
+			if (firstCharacter in longFormatters) return (0, longFormatters[firstCharacter])(substring, locale.formatLong);
 			return substring;
 		}).join("").match(formattingTokensRegExp);
 		const usedTokens = [];
@@ -34511,7 +34498,7 @@ Icon: ButtonIcon });
 		if (targetIndex === -1) return null;
 		const selectedIds = new Set(selection);
 		let closestId = null;
-		let closestDistance = Infinity;
+		let closestDistance = 1e400;
 		orderedIds.forEach((id, index) => {
 			if (!selectedIds.has(id)) return;
 			const distance = Math.abs(index - targetIndex);
@@ -40552,8 +40539,7 @@ If there's a particular need for this, please submit a feature request at https:
 	function hasSameStoreKeys(keys, otherKeys) {
 		if (keys?.length !== otherKeys.length) return false;
 		for (let index = 0; index < keys.length; index += 1) {
-			const key = keys[index];
-			if (isSameValue(key, otherKeys[index])) continue;
+			if (isSameValue(keys[index], otherKeys[index])) continue;
 			return false;
 		}
 		return true;
@@ -49289,8 +49275,7 @@ If there's a particular need for this, please submit a feature request at https:
 	*/
 	function resolveBaseView(layers, effectiveType) {
 		const { defaultView, defaultLayouts, activeViewOverrides } = layers;
-		const layoutDefaults = defaultLayouts?.[effectiveType];
-		return applyLockedFilters([layoutDefaults, activeViewOverrides].reduce((lower, upper) => mergeLayer(lower, withoutQueryParams(upper)), withoutQueryParams(defaultView)), activeViewOverrides);
+		return applyLockedFilters([defaultLayouts?.[effectiveType], activeViewOverrides].reduce((lower, upper) => mergeLayer(lower, withoutQueryParams(upper)), withoutQueryParams(defaultView)), activeViewOverrides);
 	}
 	/**
 	* Resolves a view out of its layers. Later layers override earlier ones:
@@ -51380,155 +51365,155 @@ createStates() {
 	const clamp = (min, max, v) => Math.min(Math.max(v, min), max);
 	const colors = {
 		transparent: 0,
-		aliceblue: 4042850303,
-		antiquewhite: 4209760255,
-		aqua: 16777215,
-		aquamarine: 2147472639,
-		azure: 4043309055,
-		beige: 4126530815,
-		bisque: 4293182719,
+		aliceblue: 0xf0f8ffff,
+		antiquewhite: 0xfaebd7ff,
+		aqua: 0xffffff,
+		aquamarine: 0x7fffd4ff,
+		azure: 0xf0ffffff,
+		beige: 0xf5f5dcff,
+		bisque: 0xffe4c4ff,
 		black: 255,
-		blanchedalmond: 4293643775,
+		blanchedalmond: 0xffebcdff,
 		blue: 65535,
-		blueviolet: 2318131967,
-		brown: 2771004159,
-		burlywood: 3736635391,
-		burntsienna: 3934150143,
-		cadetblue: 1604231423,
-		chartreuse: 2147418367,
-		chocolate: 3530104575,
-		coral: 4286533887,
-		cornflowerblue: 1687547391,
-		cornsilk: 4294499583,
-		crimson: 3692313855,
-		cyan: 16777215,
+		blueviolet: 0x8a2be2ff,
+		brown: 0xa52a2aff,
+		burlywood: 0xdeb887ff,
+		burntsienna: 0xea7e5dff,
+		cadetblue: 0x5f9ea0ff,
+		chartreuse: 0x7fff00ff,
+		chocolate: 0xd2691eff,
+		coral: 0xff7f50ff,
+		cornflowerblue: 0x6495edff,
+		cornsilk: 0xfff8dcff,
+		crimson: 0xdc143cff,
+		cyan: 0xffffff,
 		darkblue: 35839,
 		darkcyan: 9145343,
-		darkgoldenrod: 3095792639,
-		darkgray: 2846468607,
+		darkgoldenrod: 0xb8860bff,
+		darkgray: 0xa9a9a9ff,
 		darkgreen: 6553855,
-		darkgrey: 2846468607,
-		darkkhaki: 3182914559,
-		darkmagenta: 2332068863,
-		darkolivegreen: 1433087999,
-		darkorange: 4287365375,
-		darkorchid: 2570243327,
-		darkred: 2332033279,
-		darksalmon: 3918953215,
-		darkseagreen: 2411499519,
-		darkslateblue: 1211993087,
+		darkgrey: 0xa9a9a9ff,
+		darkkhaki: 0xbdb76bff,
+		darkmagenta: 0x8b008bff,
+		darkolivegreen: 0x556b2fff,
+		darkorange: 0xff8c00ff,
+		darkorchid: 0x9932ccff,
+		darkred: 0x8b0000ff,
+		darksalmon: 0xe9967aff,
+		darkseagreen: 0x8fbc8fff,
+		darkslateblue: 0x483d8bff,
 		darkslategray: 793726975,
 		darkslategrey: 793726975,
-		darkturquoise: 13554175,
-		darkviolet: 2483082239,
-		deeppink: 4279538687,
-		deepskyblue: 12582911,
-		dimgray: 1768516095,
-		dimgrey: 1768516095,
+		darkturquoise: 0xced1ff,
+		darkviolet: 0x9400d3ff,
+		deeppink: 0xff1493ff,
+		deepskyblue: 0xbfffff,
+		dimgray: 0x696969ff,
+		dimgrey: 0x696969ff,
 		dodgerblue: 512819199,
-		firebrick: 2988581631,
-		floralwhite: 4294635775,
+		firebrick: 0xb22222ff,
+		floralwhite: 0xfffaf0ff,
 		forestgreen: 579543807,
-		fuchsia: 4278255615,
-		gainsboro: 3705462015,
-		ghostwhite: 4177068031,
-		gold: 4292280575,
-		goldenrod: 3668254975,
-		gray: 2155905279,
+		fuchsia: 0xff00ffff,
+		gainsboro: 0xdcdcdcff,
+		ghostwhite: 0xf8f8ffff,
+		gold: 0xffd700ff,
+		goldenrod: 0xdaa520ff,
+		gray: 0x808080ff,
 		green: 8388863,
-		greenyellow: 2919182335,
-		grey: 2155905279,
-		honeydew: 4043305215,
-		hotpink: 4285117695,
-		indianred: 3445382399,
-		indigo: 1258324735,
-		ivory: 4294963455,
-		khaki: 4041641215,
-		lavender: 3873897215,
-		lavenderblush: 4293981695,
-		lawngreen: 2096890111,
-		lemonchiffon: 4294626815,
-		lightblue: 2916673279,
-		lightcoral: 4034953471,
-		lightcyan: 3774873599,
-		lightgoldenrodyellow: 4210742015,
-		lightgray: 3553874943,
-		lightgreen: 2431553791,
-		lightgrey: 3553874943,
-		lightpink: 4290167295,
-		lightsalmon: 4288707327,
+		greenyellow: 0xadff2fff,
+		grey: 0x808080ff,
+		honeydew: 0xf0fff0ff,
+		hotpink: 0xff69b4ff,
+		indianred: 0xcd5c5cff,
+		indigo: 0x4b0082ff,
+		ivory: 0xfffff0ff,
+		khaki: 0xf0e68cff,
+		lavender: 0xe6e6faff,
+		lavenderblush: 0xfff0f5ff,
+		lawngreen: 0x7cfc00ff,
+		lemonchiffon: 0xfffacdff,
+		lightblue: 0xadd8e6ff,
+		lightcoral: 0xf08080ff,
+		lightcyan: 0xe0ffffff,
+		lightgoldenrodyellow: 0xfafad2ff,
+		lightgray: 0xd3d3d3ff,
+		lightgreen: 0x90ee90ff,
+		lightgrey: 0xd3d3d3ff,
+		lightpink: 0xffb6c1ff,
+		lightsalmon: 0xffa07aff,
 		lightseagreen: 548580095,
-		lightskyblue: 2278488831,
-		lightslategray: 2005441023,
-		lightslategrey: 2005441023,
-		lightsteelblue: 2965692159,
-		lightyellow: 4294959359,
-		lime: 16711935,
+		lightskyblue: 0x87cefaff,
+		lightslategray: 0x778899ff,
+		lightslategrey: 0x778899ff,
+		lightsteelblue: 0xb0c4deff,
+		lightyellow: 0xffffe0ff,
+		lime: 0xff00ff,
 		limegreen: 852308735,
-		linen: 4210091775,
-		magenta: 4278255615,
-		maroon: 2147483903,
-		mediumaquamarine: 1724754687,
+		linen: 0xfaf0e6ff,
+		magenta: 0xff00ffff,
+		maroon: 0x800000ff,
+		mediumaquamarine: 0x66cdaaff,
 		mediumblue: 52735,
-		mediumorchid: 3126187007,
-		mediumpurple: 2473647103,
-		mediumseagreen: 1018393087,
-		mediumslateblue: 2070474495,
-		mediumspringgreen: 16423679,
-		mediumturquoise: 1221709055,
-		mediumvioletred: 3340076543,
+		mediumorchid: 0xba55d3ff,
+		mediumpurple: 0x9370dbff,
+		mediumseagreen: 0x3cb371ff,
+		mediumslateblue: 0x7b68eeff,
+		mediumspringgreen: 0xfa9aff,
+		mediumturquoise: 0x48d1ccff,
+		mediumvioletred: 0xc71585ff,
 		midnightblue: 421097727,
-		mintcream: 4127193855,
-		mistyrose: 4293190143,
-		moccasin: 4293178879,
-		navajowhite: 4292783615,
+		mintcream: 0xf5fffaff,
+		mistyrose: 0xffe4e1ff,
+		moccasin: 0xffe4b5ff,
+		navajowhite: 0xffdeadff,
 		navy: 33023,
-		oldlace: 4260751103,
-		olive: 2155872511,
-		olivedrab: 1804477439,
-		orange: 4289003775,
-		orangered: 4282712319,
-		orchid: 3664828159,
-		palegoldenrod: 4008225535,
-		palegreen: 2566625535,
-		paleturquoise: 2951671551,
-		palevioletred: 3681588223,
-		papayawhip: 4293907967,
-		peachpuff: 4292524543,
-		peru: 3448061951,
-		pink: 4290825215,
-		plum: 3718307327,
-		powderblue: 2967529215,
-		purple: 2147516671,
-		rebeccapurple: 1714657791,
-		red: 4278190335,
-		rosybrown: 3163525119,
-		royalblue: 1097458175,
-		saddlebrown: 2336560127,
-		salmon: 4202722047,
-		sandybrown: 4104413439,
+		oldlace: 0xfdf5e6ff,
+		olive: 0x808000ff,
+		olivedrab: 0x6b8e23ff,
+		orange: 0xffa500ff,
+		orangered: 0xff4500ff,
+		orchid: 0xda70d6ff,
+		palegoldenrod: 0xeee8aaff,
+		palegreen: 0x98fb98ff,
+		paleturquoise: 0xafeeeeff,
+		palevioletred: 0xdb7093ff,
+		papayawhip: 0xffefd5ff,
+		peachpuff: 0xffdab9ff,
+		peru: 0xcd853fff,
+		pink: 0xffc0cbff,
+		plum: 0xdda0ddff,
+		powderblue: 0xb0e0e6ff,
+		purple: 0x800080ff,
+		rebeccapurple: 0x663399ff,
+		red: 0xff0000ff,
+		rosybrown: 0xbc8f8fff,
+		royalblue: 0x4169e1ff,
+		saddlebrown: 0x8b4513ff,
+		salmon: 0xfa8072ff,
+		sandybrown: 0xf4a460ff,
 		seagreen: 780883967,
-		seashell: 4294307583,
-		sienna: 2689740287,
-		silver: 3233857791,
-		skyblue: 2278484991,
-		slateblue: 1784335871,
-		slategray: 1887473919,
-		slategrey: 1887473919,
-		snow: 4294638335,
-		springgreen: 16744447,
-		steelblue: 1182971135,
-		tan: 3535047935,
+		seashell: 0xfff5eeff,
+		sienna: 0xa0522dff,
+		silver: 0xc0c0c0ff,
+		skyblue: 0x87ceebff,
+		slateblue: 0x6a5acdff,
+		slategray: 0x708090ff,
+		slategrey: 0x708090ff,
+		snow: 0xfffafaff,
+		springgreen: 0xff7fff,
+		steelblue: 0x4682b4ff,
+		tan: 0xd2b48cff,
 		teal: 8421631,
-		thistle: 3636451583,
-		tomato: 4284696575,
-		turquoise: 1088475391,
-		violet: 4001558271,
-		wheat: 4125012991,
-		white: 4294967295,
-		whitesmoke: 4126537215,
-		yellow: 4294902015,
-		yellowgreen: 2597139199
+		thistle: 0xd8bfd8ff,
+		tomato: 0xff6347ff,
+		turquoise: 0x40e0d0ff,
+		violet: 0xee82eeff,
+		wheat: 0xf5deb3ff,
+		white: 0xffffffff,
+		whitesmoke: 0xf5f5f5ff,
+		yellow: 0xffff00ff,
+		yellowgreen: 0x9acd32ff
 	};
 	const NUMBER = "[-+]?\\d*\\.?\\d+";
 	const PERCENTAGE = "[-+]?\\d*\\.?\\d+%";
@@ -51545,7 +51530,7 @@ createStates() {
 	const hex8 = /^#([0-9a-fA-F]{8})$/;
 	function normalizeColor(color) {
 		let match;
-		if (typeof color === "number") return color >>> 0 === color && color >= 0 && color <= 4294967295 ? color : null;
+		if (typeof color === "number") return color >>> 0 === color && color >= 0 && color <= 0xffffffff ? color : null;
 		if (match = hex6.exec(color)) return parseInt(match[1] + "ff", 16) >>> 0;
 		if (colors$1 && colors$1[color] !== void 0) return colors$1[color];
 		if (match = rgb.exec(color)) return (parse255(match[1]) << 24 | parse255(match[2]) << 16 | parse255(match[3]) << 8 | 255) >>> 0;
@@ -51561,7 +51546,7 @@ createStates() {
 		if (t < 0) t += 1;
 		if (t > 1) t -= 1;
 		if (t < 1 / 6) return p + (q - p) * 6 * t;
-		if (t < 1 / 2) return q;
+		if (t < .5) return q;
 		if (t < 2 / 3) return p + (q - p) * (2 / 3 - t) * 6;
 		return p;
 	}
@@ -51598,7 +51583,7 @@ createStates() {
 		let int32Color = normalizeColor(input);
 		if (int32Color === null) return input;
 		int32Color = int32Color || 0;
-		return `rgba(${(int32Color & 4278190080) >>> 24}, ${(int32Color & 16711680) >>> 16}, ${(int32Color & 65280) >>> 8}, ${(int32Color & 255) / 255})`;
+		return `rgba(${(int32Color & 0xff000000) >>> 24}, ${(int32Color & 0xff0000) >>> 16}, ${(int32Color & 65280) >>> 8}, ${(int32Color & 255) / 255})`;
 	}
 	const createInterpolator = (range, output, extrapolate) => {
 		if (is.fun(range)) return range;
@@ -51631,12 +51616,12 @@ createStates() {
 		}
 		if (outputMin === outputMax) return outputMin;
 		if (inputMin === inputMax) return input <= inputMin ? outputMin : outputMax;
-		if (inputMin === -Infinity) result = -result;
-		else if (inputMax === Infinity) result = result - inputMin;
+		if (inputMin === -1e400) result = -result;
+		else if (inputMax === 1e400) result = result - inputMin;
 		else result = (result - inputMin) / (inputMax - inputMin);
 		result = easing(result);
-		if (outputMin === -Infinity) result = -result;
-		else if (outputMax === Infinity) result = result + outputMin;
+		if (outputMin === -1e400) result = -result;
+		else if (outputMax === 1e400) result = result + outputMin;
 		else result = result * (outputMax - outputMin) + outputMin;
 		return result;
 	}
@@ -54649,5 +54634,5 @@ exports.validateMimeTypeForUser = validateMimeTypeForUser;
 Object.defineProperty(exports, '__esModule', { value: true });
 (window.wp ||= {}).mediaUtils = exports;
 return exports;
-})({}, window.wp.i18n, window.wp.blob, window.wp.apiFetch, window.wp.element, window.wp.coreData, window.wp.data, window.wp.components, window.wp.primitives, window.ReactJSXRuntime, window.React, window.ReactDOM, window.wp.warning, window.wp.compose, window.wp.a11y, window.wp.theme, window.wp.privateApis, window.wp.deprecated, window.wp.keycodes, window.wp.date, window.wp.preferences, window.wp.url, window.wp.notices, window.wp.htmlEntities);
+})({}, window.wp.i18n, window.wp.blob, window.wp.apiFetch, window.wp.element, window.wp.coreData, window.wp.data, window.wp.components, window.wp.primitives, window.ReactJSXRuntime, window.React, window.wp.compose, window.wp.keycodes, window.wp.a11y, window.wp.date, window.wp.warning, window.wp.preferences, window.wp.privateApis, window.wp.url, window.wp.notices, window.wp.htmlEntities, window.wp.deprecated, window.ReactDOM, window.wp.theme);
 //# sourceMappingURL=index.js.map

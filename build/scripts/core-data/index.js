@@ -1,4 +1,4 @@
-(function(exports, _wordpress_data, _wordpress_compose, _wordpress_undo_manager, _wordpress_api_fetch, _wordpress_hooks, _wordpress_warning, _wordpress_blocks, _wordpress_i18n, _wordpress_block_editor, _wordpress_private_apis, _wordpress_rich_text, _wordpress_url, _wordpress_deprecated, _wordpress_notices, _wordpress_html_entities, _wordpress_element, react_jsx_runtime, _wordpress_primitives, _wordpress_components) {
+(function(exports, _wordpress_data, _wordpress_compose, _wordpress_undo_manager, _wordpress_api_fetch, _wordpress_blocks, _wordpress_i18n, _wordpress_block_editor, _wordpress_private_apis, _wordpress_rich_text, _wordpress_url, _wordpress_deprecated, _wordpress_warning, _wordpress_notices, _wordpress_html_entities, _wordpress_element, react_jsx_runtime, _wordpress_hooks, _wordpress_primitives, _wordpress_components) {
 
 "use strict";
 // \0rolldown/runtime.js
@@ -9,27 +9,27 @@
 	var __getProtoOf = Object.getPrototypeOf;
 	var __hasOwnProp = Object.prototype.hasOwnProperty;
 	var __commonJSMin = (cb, mod) => () => (mod || (cb((mod = { exports: {} }).exports, mod, mod.exports), cb = null), mod.exports);
-	var __exportAll = (all, no_symbols) => {
-		let target = {};
+	var __exportAll = (all, flags) => {
+		let target = Object.setPrototypeOf({}, null);
 		for (var name in all) {
 			__defProp(target, name, {
 				get: all[name],
 				enumerable: true
 			});
 		}
-		if (!no_symbols) {
+		if (!(flags & 1)) {
 			__defProp(target, Symbol.toStringTag, { value: "Module" });
 		}
-		return target;
+		return flags & 2 ? target : Object.preventExtensions(target);
 	};
 	var __copyProps = (to, from, except, desc) => {
 		if (from && typeof from === "object" || typeof from === "function") {
-			for (var keys = __getOwnPropNames(from), i = 0, n = keys.length, key; i < n; i++) {
-				key = keys[i];
+			for (let key of __getOwnPropNames(from)) {
 				if (!__hasOwnProp.call(to, key) && key !== except) {
+					desc = __getOwnPropDesc(from, key);
 					__defProp(to, key, {
-						get: ((k) => from[k]).bind(null, key),
-						enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable
+						get: desc && desc.get && !desc.configurable ? desc.get : () => from[key],
+						enumerable: !desc || desc.enumerable
 					});
 				}
 			}
@@ -42,8 +42,8 @@
 	}) : target, mod));
 
 _wordpress_api_fetch = __toESM(_wordpress_api_fetch, 1);
-_wordpress_warning = __toESM(_wordpress_warning, 1);
 _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
+_wordpress_warning = __toESM(_wordpress_warning, 1);
 
 // node_modules/.store/fast-deep-equal@3.1.3-Dk0kpzcWCOUHE1bkOO2LLA/node_modules/fast-deep-equal/es6/index.js
 	var require_es6 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
@@ -749,7 +749,7 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 	/**
 	* @type {number}
 	*/
-	const BITS31 = 2147483647;
+	const BITS31 = 0x7fffffff;
 
 // node_modules/.store/lib0@0.2.117-AWthJenbqlRhwK8dg2Xkww/node_modules/lib0/number.js
 /**
@@ -1167,7 +1167,7 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 				writeVarString(encoder, data);
 				break;
 			case "number":
-				if (isInteger(data) && abs(data) <= 2147483647) {
+				if (isInteger(data) && abs(data) <= 0x7fffffff) {
 					write(encoder, 125);
 					writeVarInt(encoder, data);
 				} else if (isFloat32(data)) {
@@ -12584,7 +12584,7 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 	const DISCONNECT_DIALOG_RETRY_MS = 3e4;
 	const MANUAL_RETRY_INTERVAL_MS = 15e3;
 	const MAX_UPDATE_SIZE_IN_BYTES = Math.floor(262144) * 3;
-	const MAX_SYNC_REQUEST_BODY_SIZE_IN_BYTES = 15728640;
+	const MAX_SYNC_REQUEST_BODY_SIZE_IN_BYTES = 0xf00000;
 	const MIN_SYNC_REQUEST_BODY_SIZE_LIMIT_IN_BYTES = 2097152;
 	const DEFAULT_POLLING_INTERVAL_IN_MS = 4e3;
 	const DEFAULT_POLLING_INTERVAL_WITH_COLLABORATORS_IN_MS = 1e3;
@@ -14155,7 +14155,7 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 			let editLength = 1;
 			let maxEditLength = newLen + oldLen;
 			if (options.maxEditLength != null) maxEditLength = Math.min(maxEditLength, options.maxEditLength);
-			const maxExecutionTime = (_a = options.timeout) !== null && _a !== void 0 ? _a : Infinity;
+			const maxExecutionTime = (_a = options.timeout) !== null && _a !== void 0 ? _a : 1e400;
 			const abortAfterTimestamp = Date.now() + maxExecutionTime;
 			const bestPath = [{
 				oldPos: -1,
@@ -14163,7 +14163,7 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 			}];
 			let newPos = this.extractCommon(bestPath[0], newTokens, oldTokens, 0, options);
 			if (bestPath[0].oldPos + 1 >= oldLen && newPos + 1 >= newLen) return done(this.buildValues(bestPath[0].lastComponent, newTokens, oldTokens));
-			let minDiagonalToConsider = -Infinity, maxDiagonalToConsider = Infinity;
+			let minDiagonalToConsider = -1e400, maxDiagonalToConsider = 1e400;
 			const execEditLength = () => {
 				for (let diagonalPath = Math.max(minDiagonalToConsider, -editLength); diagonalPath <= Math.min(maxDiagonalToConsider, editLength); diagonalPath += 2) {
 					let basePath;
@@ -14727,10 +14727,10 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 			this.offset = 0;
 		}
 		hasNext() {
-			return this.peekLength() < Infinity;
+			return this.peekLength() < 1e400;
 		}
 		next(length) {
-			if (!length) length = Infinity;
+			if (!length) length = 1e400;
 			const nextOp = this.ops[this.index];
 			if (nextOp) {
 				const offset = this.offset;
@@ -14749,14 +14749,14 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 				else retOp.insert = nextOp.insert;
 				return retOp;
 			}
-			return { retain: Infinity };
+			return { retain: 1e400 };
 		}
 		peek() {
 			return this.ops[this.index];
 		}
 		peekLength() {
 			if (this.ops[this.index]) return Op_default.length(this.ops[this.index]) - this.offset;
-			return Infinity;
+			return 1e400;
 		}
 		peekType() {
 			const op = this.ops[this.index];
@@ -14973,7 +14973,7 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 				return length + Op_default.length(elem);
 			}, 0);
 		}
-		slice(start = 0, end = Infinity) {
+		slice(start = 0, end = 1e400) {
 			const ops = [];
 			const iter = new Iterator$1(this.ops);
 			let index = 0;
@@ -15607,10 +15607,7 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 				"isConnected",
 				"isMe"
 			].includes(field)) return value1 === value2;
-			if (field in this.equalityFieldChecks) {
-				const fn = this.equalityFieldChecks[field];
-				return fn(value1, value2);
-			}
+			if (field in this.equalityFieldChecks) return (0, this.equalityFieldChecks[field])(value1, value2);
 			throw new Error(`No equality check implemented for awareness state field "${field.toString()}".`);
 		}
 		/**
@@ -17046,8 +17043,7 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 	function createYMapFromQuery(query, obj) {
 		if (!isRecord(obj)) return new YMap();
 		const entries = Object.entries(obj).map(([key, val]) => {
-			const subSchema = query[key];
-			return [key, createYValueFromSchema(subSchema, val)];
+			return [key, createYValueFromSchema(query[key], val)];
 		});
 		return new YMap(entries);
 	}
@@ -25526,5 +25522,5 @@ exports.useResourcePermissions = useResourcePermissions;
 Object.defineProperty(exports, '__esModule', { value: true });
 (window.wp ||= {}).coreData = exports;
 return exports;
-})({}, window.wp.data, window.wp.compose, window.wp.undoManager, window.wp.apiFetch, window.wp.hooks, window.wp.warning, window.wp.blocks, window.wp.i18n, window.wp.blockEditor, window.wp.privateApis, window.wp.richText, window.wp.url, window.wp.deprecated, window.wp.notices, window.wp.htmlEntities, window.wp.element, window.ReactJSXRuntime, window.wp.primitives, window.wp.components);
+})({}, window.wp.data, window.wp.compose, window.wp.undoManager, window.wp.apiFetch, window.wp.blocks, window.wp.i18n, window.wp.blockEditor, window.wp.privateApis, window.wp.richText, window.wp.url, window.wp.deprecated, window.wp.warning, window.wp.notices, window.wp.htmlEntities, window.wp.element, window.ReactJSXRuntime, window.wp.hooks, window.wp.primitives, window.wp.components);
 //# sourceMappingURL=index.js.map

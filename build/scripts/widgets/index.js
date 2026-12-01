@@ -1,4 +1,4 @@
-(function(exports, _wordpress_blocks, _wordpress_element, _wordpress_primitives, react_jsx_runtime, _wordpress_block_editor, _wordpress_components, _wordpress_i18n, _wordpress_core_data, react, react_dom, _wordpress_warning, _wordpress_compose, _wordpress_data, _wordpress_notices, _wordpress_api_fetch) {
+(function(exports, _wordpress_blocks, _wordpress_primitives, react_jsx_runtime, _wordpress_block_editor, _wordpress_components, _wordpress_i18n, _wordpress_element, _wordpress_core_data, react, _wordpress_warning, _wordpress_data, _wordpress_notices, _wordpress_compose, _wordpress_api_fetch, react_dom) {
 
 "use strict";
 // \0rolldown/runtime.js
@@ -9,27 +9,27 @@
 	var __getProtoOf = Object.getPrototypeOf;
 	var __hasOwnProp = Object.prototype.hasOwnProperty;
 	var __commonJSMin = (cb, mod) => () => (mod || (cb((mod = { exports: {} }).exports, mod, mod.exports), cb = null), mod.exports);
-	var __exportAll = (all, no_symbols) => {
-		let target = {};
+	var __exportAll = (all, flags) => {
+		let target = Object.setPrototypeOf({}, null);
 		for (var name in all) {
 			__defProp(target, name, {
 				get: all[name],
 				enumerable: true
 			});
 		}
-		if (!no_symbols) {
+		if (!(flags & 1)) {
 			__defProp(target, Symbol.toStringTag, { value: "Module" });
 		}
-		return target;
+		return flags & 2 ? target : Object.preventExtensions(target);
 	};
 	var __copyProps = (to, from, except, desc) => {
 		if (from && typeof from === "object" || typeof from === "function") {
-			for (var keys = __getOwnPropNames(from), i = 0, n = keys.length, key; i < n; i++) {
-				key = keys[i];
+			for (let key of __getOwnPropNames(from)) {
 				if (!__hasOwnProp.call(to, key) && key !== except) {
+					desc = __getOwnPropDesc(from, key);
 					__defProp(to, key, {
-						get: ((k) => from[k]).bind(null, key),
-						enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable
+						get: desc && desc.get && !desc.configurable ? desc.get : () => from[key],
+						enumerable: !desc || desc.enumerable
 					});
 				}
 			}
@@ -42,9 +42,9 @@
 	}) : target, mod));
 
 react = __toESM(react, 1);
-react_dom = __toESM(react_dom, 1);
 _wordpress_warning = __toESM(_wordpress_warning, 1);
 _wordpress_api_fetch = __toESM(_wordpress_api_fetch, 1);
+react_dom = __toESM(react_dom, 1);
 
 // packages/icons/build-module/library/brush.mjs
 	var brush_default = /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_primitives.SVG, {
@@ -744,7 +744,7 @@ _wordpress_api_fetch = __toESM(_wordpress_api_fetch, 1);
 	function getFiniteAnimations(element, options) {
 		return element.getAnimations(options).filter((animation) => {
 			const timing = animation.effect?.getTiming();
-			return timing?.duration !== Infinity && timing?.iterations !== Infinity;
+			return timing?.duration !== 1e400 && timing?.iterations !== 1e400;
 		});
 	}
 
@@ -1805,8 +1805,7 @@ _wordpress_api_fetch = __toESM(_wordpress_api_fetch, 1);
 		if (!(typeof CSS !== "undefined" && CSS.supports && CSS.supports("scrollbar-gutter", "stable")) || typeof document === "undefined") return false;
 		const doc = ownerDocument(referenceElement);
 		const html = doc.documentElement;
-		const body = doc.body;
-		const scrollContainer = getViewportScroller(html, body);
+		const scrollContainer = getViewportScroller(html, doc.body);
 		const originalScrollContainerOverflowY = scrollContainer.style.overflowY;
 		const originalHtmlStyleGutter = html.style.scrollbarGutter;
 		html.style.scrollbarGutter = "stable";
@@ -1820,9 +1819,7 @@ _wordpress_api_fetch = __toESM(_wordpress_api_fetch, 1);
 	}
 	function preventScrollOverlayScrollbars(referenceElement) {
 		const doc = ownerDocument(referenceElement);
-		const html = doc.documentElement;
-		const body = doc.body;
-		const elementToLock = getViewportScroller(html, body);
+		const elementToLock = getViewportScroller(doc.documentElement, doc.body);
 		const originalElementToLockStyles = {
 			overflowY: elementToLock.style.overflowY,
 			overflowX: elementToLock.style.overflowX
@@ -2633,8 +2630,7 @@ _wordpress_api_fetch = __toESM(_wordpress_api_fetch, 1);
 	}
 	function markOthers(avoidElements, options = {}) {
 		const { ariaHidden = false, mark = true } = options;
-		const body = ownerDocument(avoidElements[0]).body;
-		return applyAttributeToOthers(avoidElements, body, ariaHidden, { mark });
+		return applyAttributeToOthers(avoidElements, ownerDocument(avoidElements[0]).body, ariaHidden, { mark });
 	}
 
 // node_modules/.store/@base-ui/react@1.9.0-uHNeM94OdjIeOtpyYGvL0A/node_modules/@base-ui/react/internals/constants.mjs
@@ -4360,8 +4356,7 @@ _wordpress_api_fetch = __toESM(_wordpress_api_fetch, 1);
 		* @param key Key of the selector to use.
 		*/
 		select(key, a1, a2, a3) {
-			const selector = this.selectors[key];
-			return selector(this.state, a1, a2, a3);
+			return (0, this.selectors[key])(this.state, a1, a2, a3);
 		}
 		/**
 		* Returns a value from the store's state using a selector function.
@@ -5824,8 +5819,7 @@ _wordpress_api_fetch = __toESM(_wordpress_api_fetch, 1);
 	}
 	const getElementRects = async function(data) {
 		const getOffsetParentFn = this.getOffsetParent || getOffsetParent;
-		const getDimensionsFn = this.getDimensions;
-		const floatingDimensions = await getDimensionsFn(data.floating);
+		const floatingDimensions = await (0, this.getDimensions)(data.floating);
 		return {
 			reference: getRectRelativeToOffsetParent(data.reference, await getOffsetParentFn(data.floating), data.strategy),
 			floating: {
@@ -9033,7 +9027,7 @@ _wordpress_api_fetch = __toESM(_wordpress_api_fetch, 1);
 				store.context.handleScrollArrowVisibility(scroller);
 				return;
 			}
-			if (maxAvailableHeight - nextHeight > 1) nextScrollTop = isTopPositioned ? Infinity : 0;
+			if (maxAvailableHeight - nextHeight > 1) nextScrollTop = isTopPositioned ? 1e400 : 0;
 			else if (isBottomPositioned && scrollTop < maxScrollTop) nextScrollTop = scrollTop - (diff - (currentHeight + diff - maxAvailableHeight));
 			const nextPositionerHeight = Math.ceil(nextHeight);
 			if (nextPositionerHeight !== 0) setHeight(nextPositionerHeight);
@@ -9238,7 +9232,7 @@ _wordpress_api_fetch = __toESM(_wordpress_api_fetch, 1);
 	SelectPopup.displayName = "SelectPopup";
 	function getMaxPopupHeight(popupStyles) {
 		const maxHeightStyle = popupStyles.maxHeight;
-		return maxHeightStyle.endsWith("px") ? parseFloat(maxHeightStyle) || Infinity : Infinity;
+		return maxHeightStyle.endsWith("px") ? parseFloat(maxHeightStyle) || 1e400 : 1e400;
 	}
 	function getMaxScrollTop(scroller) {
 		return getMaxScrollOffset(scroller.scrollHeight, scroller.clientHeight);
@@ -13727,5 +13721,5 @@ exports.registerWidgetGroupBlock = registerWidgetGroupBlock;
 Object.defineProperty(exports, '__esModule', { value: true });
 (window.wp ||= {}).widgets = exports;
 return exports;
-})({}, window.wp.blocks, window.wp.element, window.wp.primitives, window.ReactJSXRuntime, window.wp.blockEditor, window.wp.components, window.wp.i18n, window.wp.coreData, window.React, window.ReactDOM, window.wp.warning, window.wp.compose, window.wp.data, window.wp.notices, window.wp.apiFetch);
+})({}, window.wp.blocks, window.wp.primitives, window.ReactJSXRuntime, window.wp.blockEditor, window.wp.components, window.wp.i18n, window.wp.element, window.wp.coreData, window.React, window.wp.warning, window.wp.data, window.wp.notices, window.wp.compose, window.wp.apiFetch, window.ReactDOM);
 //# sourceMappingURL=index.js.map

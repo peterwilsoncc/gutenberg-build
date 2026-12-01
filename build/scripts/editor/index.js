@@ -1,4 +1,4 @@
-(function(exports, _wordpress_data, _wordpress_core_data, _wordpress_element, _wordpress_compose, _wordpress_hooks, _wordpress_block_editor, _wordpress_blocks, _wordpress_date, _wordpress_url, _wordpress_deprecated, _wordpress_preferences, _wordpress_private_apis, _wordpress_style_engine, _wordpress_i18n, _wordpress_primitives, react_jsx_runtime, _wordpress_a11y, _wordpress_api_fetch, _wordpress_warning, _wordpress_notices, _wordpress_html_entities, _wordpress_keyboard_shortcuts, _wordpress_components, _wordpress_viewport, _wordpress_plugins, react, react_dom, _wordpress_theme, _wordpress_commands, _wordpress_dom, _wordpress_keycodes, _wordpress_media_utils, _wordpress_rich_text, _wordpress_blob, _wordpress_block_serialization_default_parser, _wordpress_wordcount, _wordpress_patterns, _wordpress_upload_media, _wordpress_server_side_render) {
+(function(exports, _wordpress_data, _wordpress_core_data, _wordpress_element, _wordpress_compose, _wordpress_hooks, _wordpress_block_editor, _wordpress_blocks, _wordpress_date, _wordpress_url, _wordpress_deprecated, _wordpress_preferences, _wordpress_private_apis, _wordpress_style_engine, _wordpress_i18n, _wordpress_primitives, react_jsx_runtime, _wordpress_a11y, _wordpress_api_fetch, _wordpress_warning, _wordpress_notices, _wordpress_html_entities, _wordpress_media_utils, _wordpress_patterns, _wordpress_components, react, _wordpress_keycodes, _wordpress_rich_text, _wordpress_keyboard_shortcuts, _wordpress_theme, _wordpress_commands, _wordpress_dom, _wordpress_wordcount, _wordpress_block_serialization_default_parser, _wordpress_plugins, _wordpress_upload_media, _wordpress_blob, _wordpress_viewport, react_dom, _wordpress_server_side_render) {
 
 "use strict";
 // \0rolldown/runtime.js
@@ -9,27 +9,27 @@
 	var __getProtoOf = Object.getPrototypeOf;
 	var __hasOwnProp = Object.prototype.hasOwnProperty;
 	var __commonJSMin = (cb, mod) => () => (mod || (cb((mod = { exports: {} }).exports, mod, mod.exports), cb = null), mod.exports);
-	var __exportAll = (all, no_symbols) => {
-		let target = {};
+	var __exportAll = (all, flags) => {
+		let target = Object.setPrototypeOf({}, null);
 		for (var name in all) {
 			__defProp(target, name, {
 				get: all[name],
 				enumerable: true
 			});
 		}
-		if (!no_symbols) {
+		if (!(flags & 1)) {
 			__defProp(target, Symbol.toStringTag, { value: "Module" });
 		}
-		return target;
+		return flags & 2 ? target : Object.preventExtensions(target);
 	};
 	var __copyProps = (to, from, except, desc) => {
 		if (from && typeof from === "object" || typeof from === "function") {
-			for (var keys = __getOwnPropNames(from), i = 0, n = keys.length, key; i < n; i++) {
-				key = keys[i];
+			for (let key of __getOwnPropNames(from)) {
 				if (!__hasOwnProp.call(to, key) && key !== except) {
+					desc = __getOwnPropDesc(from, key);
 					__defProp(to, key, {
-						get: ((k) => from[k]).bind(null, key),
-						enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable
+						get: desc && desc.get && !desc.configurable ? desc.get : () => from[key],
+						enumerable: !desc || desc.enumerable
 					});
 				}
 			}
@@ -45,8 +45,8 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 _wordpress_api_fetch = __toESM(_wordpress_api_fetch, 1);
 _wordpress_warning = __toESM(_wordpress_warning, 1);
 react = __toESM(react, 1);
-react_dom = __toESM(react_dom, 1);
 _wordpress_theme = __toESM(_wordpress_theme, 1);
+react_dom = __toESM(react_dom, 1);
 _wordpress_server_side_render = __toESM(_wordpress_server_side_render, 1);
 
 // packages/editor/build-module/store/defaults.mjs
@@ -1248,8 +1248,7 @@ _wordpress_server_side_render = __toESM(_wordpress_server_side_render, 1);
 		const presetObject = findInPresetsBy(features.settings, blockName, metadata.path, "slug", slug);
 		if (presetObject) {
 			const { valueKey } = metadata;
-			const result = presetObject[valueKey];
-			return getValueFromVariable(features, blockName, result);
+			return getValueFromVariable(features, blockName, presetObject[valueKey]);
 		}
 		return variable;
 	}
@@ -10337,7 +10336,7 @@ _wordpress_server_side_render = __toESM(_wordpress_server_side_render, 1);
 	function getFiniteAnimations(element, options) {
 		return element.getAnimations(options).filter((animation) => {
 			const timing = animation.effect?.getTiming();
-			return timing?.duration !== Infinity && timing?.iterations !== Infinity;
+			return timing?.duration !== 1e400 && timing?.iterations !== 1e400;
 		});
 	}
 
@@ -11808,8 +11807,7 @@ _wordpress_server_side_render = __toESM(_wordpress_server_side_render, 1);
 		if (!(typeof CSS !== "undefined" && CSS.supports && CSS.supports("scrollbar-gutter", "stable")) || typeof document === "undefined") return false;
 		const doc = ownerDocument(referenceElement);
 		const html = doc.documentElement;
-		const body = doc.body;
-		const scrollContainer = getViewportScroller(html, body);
+		const scrollContainer = getViewportScroller(html, doc.body);
 		const originalScrollContainerOverflowY = scrollContainer.style.overflowY;
 		const originalHtmlStyleGutter = html.style.scrollbarGutter;
 		html.style.scrollbarGutter = "stable";
@@ -11823,9 +11821,7 @@ _wordpress_server_side_render = __toESM(_wordpress_server_side_render, 1);
 	}
 	function preventScrollOverlayScrollbars(referenceElement) {
 		const doc = ownerDocument(referenceElement);
-		const html = doc.documentElement;
-		const body = doc.body;
-		const elementToLock = getViewportScroller(html, body);
+		const elementToLock = getViewportScroller(doc.documentElement, doc.body);
 		const originalElementToLockStyles = {
 			overflowY: elementToLock.style.overflowY,
 			overflowX: elementToLock.style.overflowX
@@ -13002,8 +12998,7 @@ _wordpress_server_side_render = __toESM(_wordpress_server_side_render, 1);
 	}
 	function markOthers(avoidElements, options = {}) {
 		const { ariaHidden = false, mark = true } = options;
-		const body = ownerDocument(avoidElements[0]).body;
-		return applyAttributeToOthers(avoidElements, body, ariaHidden, { mark });
+		return applyAttributeToOthers(avoidElements, ownerDocument(avoidElements[0]).body, ariaHidden, { mark });
 	}
 
 // node_modules/.store/@base-ui/react@1.9.0-uHNeM94OdjIeOtpyYGvL0A/node_modules/@base-ui/react/internals/constants.mjs
@@ -15418,8 +15413,7 @@ _wordpress_server_side_render = __toESM(_wordpress_server_side_render, 1);
 		* @param key Key of the selector to use.
 		*/
 		select(key, a1, a2, a3) {
-			const selector = this.selectors[key];
-			return selector(this.state, a1, a2, a3);
+			return (0, this.selectors[key])(this.state, a1, a2, a3);
 		}
 		/**
 		* Returns a value from the store's state using a selector function.
@@ -17728,8 +17722,7 @@ _wordpress_server_side_render = __toESM(_wordpress_server_side_render, 1);
 	}
 	const getElementRects = async function(data) {
 		const getOffsetParentFn = this.getOffsetParent || getOffsetParent;
-		const getDimensionsFn = this.getDimensions;
-		const floatingDimensions = await getDimensionsFn(data.floating);
+		const floatingDimensions = await (0, this.getDimensions)(data.floating);
 		return {
 			reference: getRectRelativeToOffsetParent(data.reference, await getOffsetParentFn(data.floating), data.strategy),
 			floating: {
@@ -19098,7 +19091,7 @@ _wordpress_server_side_render = __toESM(_wordpress_server_side_render, 1);
 				let currentCount = 0;
 				for (const group of groupedItems) {
 					if (limit > -1 && currentCount >= limit) break;
-					const remainingLimit = limit > -1 ? limit - currentCount : Infinity;
+					const remainingLimit = limit > -1 ? limit - currentCount : 1e400;
 					const itemsToTake = filterQuery === "" ? group.items.slice(0, remainingLimit) : [];
 					if (filterQuery !== "") for (const item of group.items) {
 						if (itemsToTake.length >= remainingLimit) break;
@@ -22874,8 +22867,7 @@ _wordpress_server_side_render = __toESM(_wordpress_server_side_render, 1);
 		}
 		function removeChip(event) {
 			const eventDetails = createChangeEventDetails(chipRemovePress, event.nativeEvent);
-			const removedItem = selectedValue[index];
-			clearActiveIndexForRemovedItem(removedItem, event.nativeEvent);
+			clearActiveIndexForRemovedItem(selectedValue[index], event.nativeEvent);
 			store.context.setSelectedValue(selectedValue.filter((_, i) => i !== index), eventDetails);
 			store.context.inputRef.current?.focus();
 			return eventDetails;
@@ -27509,7 +27501,7 @@ _wordpress_server_side_render = __toESM(_wordpress_server_side_render, 1);
 				store.context.handleScrollArrowVisibility(scroller);
 				return;
 			}
-			if (maxAvailableHeight - nextHeight > 1) nextScrollTop = isTopPositioned ? Infinity : 0;
+			if (maxAvailableHeight - nextHeight > 1) nextScrollTop = isTopPositioned ? 1e400 : 0;
 			else if (isBottomPositioned && scrollTop < maxScrollTop) nextScrollTop = scrollTop - (diff - (currentHeight + diff - maxAvailableHeight));
 			const nextPositionerHeight = Math.ceil(nextHeight);
 			if (nextPositionerHeight !== 0) setHeight(nextPositionerHeight);
@@ -27714,7 +27706,7 @@ _wordpress_server_side_render = __toESM(_wordpress_server_side_render, 1);
 	SelectPopup.displayName = "SelectPopup";
 	function getMaxPopupHeight(popupStyles) {
 		const maxHeightStyle = popupStyles.maxHeight;
-		return maxHeightStyle.endsWith("px") ? parseFloat(maxHeightStyle) || Infinity : Infinity;
+		return maxHeightStyle.endsWith("px") ? parseFloat(maxHeightStyle) || 1e400 : 1e400;
 	}
 	function getMaxScrollTop(scroller) {
 		return getMaxScrollOffset(scroller.scrollHeight, scroller.clientHeight);
@@ -40244,10 +40236,7 @@ Icon: ButtonIcon });
 		if (!isValid(originalDate)) throw new RangeError("Invalid time value");
 		let parts = formatStr.match(longFormattingTokensRegExp$1).map((substring) => {
 			const firstCharacter = substring[0];
-			if (firstCharacter === "p" || firstCharacter === "P") {
-				const longFormatter = longFormatters[firstCharacter];
-				return longFormatter(substring, locale.formatLong);
-			}
+			if (firstCharacter === "p" || firstCharacter === "P") return (0, longFormatters[firstCharacter])(substring, locale.formatLong);
 			return substring;
 		}).join("").match(formattingTokensRegExp$1).map((substring) => {
 			if (substring === "''") return {
@@ -40279,8 +40268,7 @@ Icon: ButtonIcon });
 			if (!part.isToken) return part.value;
 			const token = part.value;
 			if (!options?.useAdditionalWeekYearTokens && isProtectedWeekYearToken(token) || !options?.useAdditionalDayOfYearTokens && isProtectedDayOfYearToken(token)) warnOrThrowProtectedError(token, formatStr, String(date));
-			const formatter = formatters[token[0]];
-			return formatter(originalDate, token, locale.localize, formatterOptions);
+			return (0, formatters[token[0]])(originalDate, token, locale.localize, formatterOptions);
 		}).join("");
 	}
 	function cleanEscapedString$1(input) {
@@ -46878,10 +46866,7 @@ Icon: ButtonIcon });
 		const setters = [new DateTimezoneSetter(options?.in, referenceDate)];
 		const tokens = formatStr.match(longFormattingTokensRegExp).map((substring) => {
 			const firstCharacter = substring[0];
-			if (firstCharacter in longFormatters) {
-				const longFormatter = longFormatters[firstCharacter];
-				return longFormatter(substring, locale.formatLong);
-			}
+			if (firstCharacter in longFormatters) return (0, longFormatters[firstCharacter])(substring, locale.formatLong);
 			return substring;
 		}).join("").match(formattingTokensRegExp);
 		const usedTokens = [];
@@ -58460,8 +58445,7 @@ Icon: ButtonIcon });
 						}
 						var p = n[i] = { exports: {} };
 						e[i][0].call(p.exports, function(r) {
-							var n = e[i][1][r];
-							return o(n || r);
+							return o(e[i][1][r] || r);
 						}, p, p.exports, r, e, n, t);
 					}
 					return n[i].exports;
@@ -58496,11 +58480,11 @@ Icon: ButtonIcon });
 					131071,
 					262143,
 					524287,
-					1048575,
+					0xfffff,
 					2097151,
 					4194303,
 					8388607,
-					16777215
+					0xffffff
 				]);
 				function BrotliBitReader(input) {
 					this.buf_ = new Uint8Array(BROTLI_IBUF_SIZE);
@@ -61098,7 +61082,7 @@ Icon: ButtonIcon });
 							prev_byte1 = ringbuffer[pos - 1 & ringbuffer_mask];
 							prev_byte2 = ringbuffer[pos - 2 & ringbuffer_mask];
 						}
-						pos &= 1073741823;
+						pos &= 0x3fffffff;
 					}
 					output.write(ringbuffer, pos & ringbuffer_mask);
 				}
@@ -61123,8 +61107,7 @@ Icon: ButtonIcon });
 				* it's own dictionary. 😜
 				*/
 				exports.init = function() {
-					var BrotliDecompressBuffer = require("./decode").BrotliDecompressBuffer;
-					return BrotliDecompressBuffer(base64.toByteArray(require("./dictionary.bin.js")));
+					return (0, require("./decode").BrotliDecompressBuffer)(base64.toByteArray(require("./dictionary.bin.js")));
 				};
 			}, {
 				"./decode": 3,
@@ -61340,7 +61323,7 @@ Icon: ButtonIcon });
 					var tmp;
 					var output = [];
 					for (var i = start; i < end; i += 3) {
-						tmp = (uint8[i] << 16 & 16711680) + (uint8[i + 1] << 8 & 65280) + (uint8[i + 2] & 255);
+						tmp = (uint8[i] << 16 & 0xff0000) + (uint8[i + 1] << 8 & 65280) + (uint8[i + 2] & 255);
 						output.push(tripletToBase64(tmp));
 					}
 					return output.join("");
@@ -61741,8 +61724,7 @@ Icon: ButtonIcon });
 						}
 						var p = n[i] = { exports: {} };
 						e[i][0].call(p.exports, function(r) {
-							var n = e[i][1][r];
-							return o(n || r);
+							return o(e[i][1][r] || r);
 						}, p, p.exports, r, e, n, t);
 					}
 					return n[i].exports;
@@ -61993,7 +61975,7 @@ Icon: ButtonIcon });
 					var c, table = [];
 					for (var n = 0; n < 256; n++) {
 						c = n;
-						for (var k = 0; k < 8; k++) c = c & 1 ? 3988292384 ^ c >>> 1 : c >>> 1;
+						for (var k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ c >>> 1 : c >>> 1;
 						table[n] = c;
 					}
 					return table;
@@ -63172,7 +63154,7 @@ Icon: ButtonIcon });
 									hold += input[next++] << bits;
 									bits += 8;
 								}
-								if (hold !== (state.total & 4294967295)) {
+								if (hold !== (state.total & 0xffffffff)) {
 									strm.msg = "incorrect length check";
 									state.mode = BAD;
 									break;
@@ -70167,7 +70149,7 @@ Icon: ButtonIcon });
 		if (targetIndex === -1) return null;
 		const selectedIds = new Set(selection);
 		let closestId = null;
-		let closestDistance = Infinity;
+		let closestDistance = 1e400;
 		orderedIds.forEach((id, index) => {
 			if (!selectedIds.has(id)) return;
 			const distance = Math.abs(index - targetIndex);
@@ -76208,8 +76190,7 @@ If there's a particular need for this, please submit a feature request at https:
 	function hasSameStoreKeys(keys, otherKeys) {
 		if (keys?.length !== otherKeys.length) return false;
 		for (let index = 0; index < keys.length; index += 1) {
-			const key = keys[index];
-			if (isSameValue(key, otherKeys[index])) continue;
+			if (isSameValue(keys[index], otherKeys[index])) continue;
 			return false;
 		}
 		return true;
@@ -88022,7 +88003,7 @@ If there's a particular need for this, please submit a feature request at https:
 			let editLength = 1;
 			let maxEditLength = newLen + oldLen;
 			if (options.maxEditLength != null) maxEditLength = Math.min(maxEditLength, options.maxEditLength);
-			const maxExecutionTime = (_a = options.timeout) !== null && _a !== void 0 ? _a : Infinity;
+			const maxExecutionTime = (_a = options.timeout) !== null && _a !== void 0 ? _a : 1e400;
 			const abortAfterTimestamp = Date.now() + maxExecutionTime;
 			const bestPath = [{
 				oldPos: -1,
@@ -88030,7 +88011,7 @@ If there's a particular need for this, please submit a feature request at https:
 			}];
 			let newPos = this.extractCommon(bestPath[0], newTokens, oldTokens, 0, options);
 			if (bestPath[0].oldPos + 1 >= oldLen && newPos + 1 >= newLen) return done(this.buildValues(bestPath[0].lastComponent, newTokens, oldTokens));
-			let minDiagonalToConsider = -Infinity, maxDiagonalToConsider = Infinity;
+			let minDiagonalToConsider = -1e400, maxDiagonalToConsider = 1e400;
 			const execEditLength = () => {
 				for (let diagonalPath = Math.max(minDiagonalToConsider, -editLength); diagonalPath <= Math.min(maxDiagonalToConsider, editLength); diagonalPath += 2) {
 					let basePath;
@@ -90702,7 +90683,7 @@ If there's a particular need for this, please submit a feature request at https:
 		const normalizedSearch = (0, import_remove_accents.default)(searchValue || "").toLowerCase();
 		if (normalizedName === normalizedSearch) return 0;
 		if (normalizedName.startsWith(normalizedSearch)) return normalizedName.length;
-		return Infinity;
+		return 1e400;
 	};
 	/**
 	* Renders the Page Attributes Parent component. A dropdown menu in an editor interface
@@ -98178,10 +98159,10 @@ If there's a particular need for this, please submit a feature request at https:
 			[hw, hh],
 			[-hw, hh]
 		];
-		let imgMinX = Infinity;
-		let imgMaxX = -Infinity;
-		let imgMinY = Infinity;
-		let imgMaxY = -Infinity;
+		let imgMinX = 1e400;
+		let imgMaxX = -1e400;
+		let imgMinY = 1e400;
+		let imgMaxY = -1e400;
 		for (const [cx, cy] of corners) {
 			const screenX = ma * cx + mc * cy + tx;
 			const screenY = mb * cx + md * cy + ty;
@@ -98302,10 +98283,10 @@ If there's a particular need for this, please submit a feature request at https:
 			[visibleBounds.left + safeCropRect.x * visibleBounds.width, visibleBounds.top + (safeCropRect.y + safeCropRect.height) * visibleBounds.height]
 		];
 		invert(_scratchMat, camera);
-		let minWx = Infinity;
-		let maxWx = -Infinity;
-		let minWy = Infinity;
-		let maxWy = -Infinity;
+		let minWx = 1e400;
+		let maxWx = -1e400;
+		let minWy = 1e400;
+		let maxWy = -1e400;
 		for (const corner of stencilCorners) {
 			transformMat2d(_scratchVec, corner, _scratchMat);
 			const w = _scratchVec;
@@ -101707,11 +101688,11 @@ If there's a particular need for this, please submit a feature request at https:
 		},
 		{
 			label: (0, _wordpress_i18n.__)("Classic portrait (3:4)"),
-			value: 3 / 4
+			value: .75
 		},
 		{
 			label: (0, _wordpress_i18n.__)("Photo (3:2)"),
-			value: 3 / 2
+			value: 1.5
 		},
 		{
 			label: (0, _wordpress_i18n.__)("Photo portrait (2:3)"),
@@ -111629,7 +111610,7 @@ ${Array.from({ length: 3 }, (_, index) => `.collaborators-overlay-block-label-it
 					}
 					return [clientId];
 				});
-				let nearestDistance = Infinity, nearestClientId = null;
+				let nearestDistance = 1e400, nearestClientId = null;
 				for (const clientId of editableBlockClientIds) {
 					const block = element.querySelector(`[data-block="${clientId}"]`);
 					if (!block) continue;
@@ -118924,5 +118905,5 @@ exports.withFontSizes = withFontSizes;
 Object.defineProperty(exports, '__esModule', { value: true });
 (window.wp ||= {}).editor = exports;
 return exports;
-})({}, window.wp.data, window.wp.coreData, window.wp.element, window.wp.compose, window.wp.hooks, window.wp.blockEditor, window.wp.blocks, window.wp.date, window.wp.url, window.wp.deprecated, window.wp.preferences, window.wp.privateApis, window.wp.styleEngine, window.wp.i18n, window.wp.primitives, window.ReactJSXRuntime, window.wp.a11y, window.wp.apiFetch, window.wp.warning, window.wp.notices, window.wp.htmlEntities, window.wp.keyboardShortcuts, window.wp.components, window.wp.viewport, window.wp.plugins, window.React, window.ReactDOM, window.wp.theme, window.wp.commands, window.wp.dom, window.wp.keycodes, window.wp.mediaUtils, window.wp.richText, window.wp.blob, window.wp.blockSerializationDefaultParser, window.wp.wordcount, window.wp.patterns, window.wp.uploadMedia, window.wp.serverSideRender);
+})({}, window.wp.data, window.wp.coreData, window.wp.element, window.wp.compose, window.wp.hooks, window.wp.blockEditor, window.wp.blocks, window.wp.date, window.wp.url, window.wp.deprecated, window.wp.preferences, window.wp.privateApis, window.wp.styleEngine, window.wp.i18n, window.wp.primitives, window.ReactJSXRuntime, window.wp.a11y, window.wp.apiFetch, window.wp.warning, window.wp.notices, window.wp.htmlEntities, window.wp.mediaUtils, window.wp.patterns, window.wp.components, window.React, window.wp.keycodes, window.wp.richText, window.wp.keyboardShortcuts, window.wp.theme, window.wp.commands, window.wp.dom, window.wp.wordcount, window.wp.blockSerializationDefaultParser, window.wp.plugins, window.wp.uploadMedia, window.wp.blob, window.wp.viewport, window.ReactDOM, window.wp.serverSideRender);
 //# sourceMappingURL=index.js.map

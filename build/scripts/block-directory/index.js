@@ -1,4 +1,4 @@
-(function(exports, _wordpress_plugins, _wordpress_hooks, _wordpress_blocks, _wordpress_data, _wordpress_element, _wordpress_editor, _wordpress_block_editor, _wordpress_i18n, _wordpress_api_fetch, _wordpress_notices, _wordpress_url, _wordpress_compose, _wordpress_components, _wordpress_core_data, _wordpress_html_entities, react, react_jsx_runtime, react_dom, _wordpress_a11y, _wordpress_primitives, _wordpress_theme, _wordpress_private_apis) {
+(function(exports, _wordpress_plugins, _wordpress_hooks, _wordpress_blocks, _wordpress_data, _wordpress_element, _wordpress_editor, _wordpress_block_editor, _wordpress_i18n, _wordpress_api_fetch, _wordpress_notices, _wordpress_url, _wordpress_compose, _wordpress_components, _wordpress_core_data, _wordpress_html_entities, react, _wordpress_primitives, react_jsx_runtime, _wordpress_a11y, react_dom, _wordpress_private_apis, _wordpress_theme) {
 
 "use strict";
 // \0rolldown/runtime.js
@@ -9,27 +9,27 @@
 	var __getProtoOf = Object.getPrototypeOf;
 	var __hasOwnProp = Object.prototype.hasOwnProperty;
 	var __commonJSMin = (cb, mod) => () => (mod || (cb((mod = { exports: {} }).exports, mod, mod.exports), cb = null), mod.exports);
-	var __exportAll = (all, no_symbols) => {
-		let target = {};
+	var __exportAll = (all, flags) => {
+		let target = Object.setPrototypeOf({}, null);
 		for (var name in all) {
 			__defProp(target, name, {
 				get: all[name],
 				enumerable: true
 			});
 		}
-		if (!no_symbols) {
+		if (!(flags & 1)) {
 			__defProp(target, Symbol.toStringTag, { value: "Module" });
 		}
-		return target;
+		return flags & 2 ? target : Object.preventExtensions(target);
 	};
 	var __copyProps = (to, from, except, desc) => {
 		if (from && typeof from === "object" || typeof from === "function") {
-			for (var keys = __getOwnPropNames(from), i = 0, n = keys.length, key; i < n; i++) {
-				key = keys[i];
+			for (let key of __getOwnPropNames(from)) {
 				if (!__hasOwnProp.call(to, key) && key !== except) {
+					desc = __getOwnPropDesc(from, key);
 					__defProp(to, key, {
-						get: ((k) => from[k]).bind(null, key),
-						enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable
+						get: desc && desc.get && !desc.configurable ? desc.get : () => from[key],
+						enumerable: !desc || desc.enumerable
 					});
 				}
 			}
@@ -1268,7 +1268,7 @@ _wordpress_theme = __toESM(_wordpress_theme, 1);
 	function getFiniteAnimations(element, options) {
 		return element.getAnimations(options).filter((animation) => {
 			const timing = animation.effect?.getTiming();
-			return timing?.duration !== Infinity && timing?.iterations !== Infinity;
+			return timing?.duration !== 1e400 && timing?.iterations !== 1e400;
 		});
 	}
 
@@ -4252,8 +4252,7 @@ _wordpress_theme = __toESM(_wordpress_theme, 1);
 		* @param key Key of the selector to use.
 		*/
 		select(key, a1, a2, a3) {
-			const selector = this.selectors[key];
-			return selector(this.state, a1, a2, a3);
+			return (0, this.selectors[key])(this.state, a1, a2, a3);
 		}
 		/**
 		* Returns a value from the store's state using a selector function.
@@ -5989,8 +5988,7 @@ _wordpress_theme = __toESM(_wordpress_theme, 1);
 	}
 	const getElementRects = async function(data) {
 		const getOffsetParentFn = this.getOffsetParent || getOffsetParent;
-		const getDimensionsFn = this.getDimensions;
-		const floatingDimensions = await getDimensionsFn(data.floating);
+		const floatingDimensions = await (0, this.getDimensions)(data.floating);
 		return {
 			reference: getRectRelativeToOffsetParent(data.reference, await getOffsetParentFn(data.floating), data.strategy),
 			floating: {
@@ -9631,5 +9629,5 @@ exports.store = store;
 Object.defineProperty(exports, '__esModule', { value: true });
 (window.wp ||= {}).blockDirectory = exports;
 return exports;
-})({}, window.wp.plugins, window.wp.hooks, window.wp.blocks, window.wp.data, window.wp.element, window.wp.editor, window.wp.blockEditor, window.wp.i18n, window.wp.apiFetch, window.wp.notices, window.wp.url, window.wp.compose, window.wp.components, window.wp.coreData, window.wp.htmlEntities, window.React, window.ReactJSXRuntime, window.ReactDOM, window.wp.a11y, window.wp.primitives, window.wp.theme, window.wp.privateApis);
+})({}, window.wp.plugins, window.wp.hooks, window.wp.blocks, window.wp.data, window.wp.element, window.wp.editor, window.wp.blockEditor, window.wp.i18n, window.wp.apiFetch, window.wp.notices, window.wp.url, window.wp.compose, window.wp.components, window.wp.coreData, window.wp.htmlEntities, window.React, window.wp.primitives, window.ReactJSXRuntime, window.wp.a11y, window.ReactDOM, window.wp.privateApis, window.wp.theme);
 //# sourceMappingURL=index.js.map

@@ -8,12 +8,12 @@ var __hasOwnProp = Object.prototype.hasOwnProperty;
 var __commonJSMin = (cb, mod) => () => (mod || (cb((mod = { exports: {} }).exports, mod, mod.exports), cb = null), mod.exports);
 var __copyProps = (to, from, except, desc) => {
 	if (from && typeof from === "object" || typeof from === "function") {
-		for (var keys = __getOwnPropNames(from), i = 0, n = keys.length, key; i < n; i++) {
-			key = keys[i];
+		for (let key of __getOwnPropNames(from)) {
 			if (!__hasOwnProp.call(to, key) && key !== except) {
+				desc = __getOwnPropDesc(from, key);
 				__defProp(to, key, {
-					get: ((k) => from[k]).bind(null, key),
-					enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable
+					get: desc && desc.get && !desc.configurable ? desc.get : () => from[key],
+					enumerable: !desc || desc.enumerable
 				});
 			}
 		}
@@ -115,7 +115,9 @@ function hasKeys(obj) {
 const createNull = () => Object.create(null);
 const nullReplaceEqualDeep = (prev, next) => replaceEqualDeep(prev, next, true);
 function replaceEqualDeep(prev, next, _nullProto, _depth = 0) {
-	if (void 0) return next;
+	{
+		void 0;
+	}
 	if (prev === next) return prev;
 	if (_depth++ > 500) return next;
 	const array = Array.isArray(prev) && Array.isArray(next);
@@ -1579,8 +1581,7 @@ function createHistory(opts) {
 			};
 		},
 		push: (path, state, navigateOpts) => {
-			const currentIndex = location.state[stateIndexKey];
-			state = assignKeyAndIndex(currentIndex + 1, state);
+			state = assignKeyAndIndex(location.state[stateIndexKey] + 1, state);
 			tryNavigation({
 				task: () => {
 					opts.pushState(path, state);
@@ -1593,8 +1594,7 @@ function createHistory(opts) {
 			});
 		},
 		replace: (path, state, navigateOpts) => {
-			const currentIndex = location.state[stateIndexKey];
-			state = assignKeyAndIndex(currentIndex, state);
+			state = assignKeyAndIndex(location.state[stateIndexKey], state);
 			tryNavigation({
 				task: () => {
 					opts.replaceState(path, state);
@@ -3507,7 +3507,7 @@ function offerPending(router, tx) {
 		const route = getRoute$1(router, match);
 		const delay = success || match.invalid ? 0 : route.options.pendingMs ?? router.options.defaultPendingMs;
 		const component = route.options.pendingComponent ?? router.options.defaultPendingComponent;
-		if (!component || typeof delay !== "number" || delay === Infinity) {
+		if (!component || typeof delay !== "number" || delay === 1e400) {
 			if (session) {
 				session[0] = tx;
 				session[2] = 0;

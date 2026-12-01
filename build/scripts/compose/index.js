@@ -11,12 +11,12 @@
 	var __commonJSMin = (cb, mod) => () => (mod || (cb((mod = { exports: {} }).exports, mod, mod.exports), cb = null), mod.exports);
 	var __copyProps = (to, from, except, desc) => {
 		if (from && typeof from === "object" || typeof from === "function") {
-			for (var keys = __getOwnPropNames(from), i = 0, n = keys.length, key; i < n; i++) {
-				key = keys[i];
+			for (let key of __getOwnPropNames(from)) {
 				if (!__hasOwnProp.call(to, key) && key !== except) {
+					desc = __getOwnPropDesc(from, key);
 					__defProp(to, key, {
-						get: ((k) => from[k]).bind(null, key),
-						enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable
+						get: desc && desc.get && !desc.configurable ? desc.get : () => from[key],
+						enumerable: !desc || desc.enumerable
 					});
 				}
 			}
@@ -1409,6 +1409,7 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 
 // node_modules/.store/mousetrap@1.6.5-wXrhfo95WfPhGlz0ygmxKA/node_modules/mousetrap/mousetrap.js
 	var require_mousetrap = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+		var define;
 		/**
 		* Copyright 2012-2017 Craig Campbell
 		*
@@ -2103,8 +2104,8 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 	}));
 
 // node_modules/.store/mousetrap@1.6.5-wXrhfo95WfPhGlz0ygmxKA/node_modules/mousetrap/plugins/global-bind/mousetrap-global-bind.js
-var import_mousetrap = /* @__PURE__ */ __toESM(require_mousetrap(), 1);
-/**
+	var import_mousetrap = /* @__PURE__ */ __toESM(require_mousetrap(), 1);
+	/**
 	* adds a bindGlobal method to Mousetrap that allows you to
 	* bind specific keyboard shortcuts that will still work
 	* inside a text input field

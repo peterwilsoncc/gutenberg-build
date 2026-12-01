@@ -10,12 +10,12 @@
 	var __hasOwnProp = Object.prototype.hasOwnProperty;
 	var __copyProps = (to, from, except, desc) => {
 		if (from && typeof from === "object" || typeof from === "function") {
-			for (var keys = __getOwnPropNames(from), i = 0, n = keys.length, key; i < n; i++) {
-				key = keys[i];
+			for (let key of __getOwnPropNames(from)) {
 				if (!__hasOwnProp.call(to, key) && key !== except) {
+					desc = __getOwnPropDesc(from, key);
 					__defProp(to, key, {
-						get: ((k) => from[k]).bind(null, key),
-						enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable
+						get: desc && desc.get && !desc.configurable ? desc.get : () => from[key],
+						enumerable: !desc || desc.enumerable
 					});
 				}
 			}
@@ -1763,9 +1763,9 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 	const g = .66;
 	const n = 2610 / 2 ** 14;
 	const ninv = 2 ** 14 / 2610;
-	const c1$1 = 3424 / 4096;
+	const c1$1 = .8359375;
 	const c2$1 = 2413 / 128;
-	const c3$1 = 2392 / 128;
+	const c3$1 = 18.6875;
 	const p$1 = 1.7 * 2523 / 32;
 	const pinv = 32 / (1.7 * 2523);
 	const d = -.56;
@@ -1963,9 +1963,9 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 
 // node_modules/.store/colorjs.io@0.7.1-METd09ReG36PFivDyznZ-w/node_modules/colorjs.io/src/spaces/ictcp.js
 /** @import { Matrix3x3, Vector3 } from "../types.js" */
-	const c1 = 3424 / 4096;
+	const c1 = .8359375;
 	const c2 = 2413 / 128;
-	const c3 = 2392 / 128;
+	const c3 = 18.6875;
 	const m1 = 2610 / 16384;
 	const m2 = 2523 / 32;
 	const im1 = 16384 / 2610;
@@ -1994,8 +1994,8 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 		],
 		LMStoIPT: [
 			[
-				2048 / 4096,
-				2048 / 4096,
+				.5,
+				.5,
 				0
 			],
 			[
@@ -2360,7 +2360,7 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 		const cosh = Math.cos(hRad);
 		const sinh = Math.sin(hRad);
 		let Jroot = 0;
-		if (cam16.J !== void 0) Jroot = spow(cam16.J, 1 / 2) * .1;
+		if (cam16.J !== void 0) Jroot = spow(cam16.J, .5) * .1;
 		else if (cam16.Q !== void 0) Jroot = .25 * env.c * cam16.Q / ((env.aW + 4) * env.flRoot);
 		let alpha = 0;
 		if (cam16.C !== void 0) alpha = cam16.C / Jroot;
@@ -2417,7 +2417,7 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 			J,
 			C,
 			h,
-			s: 50 * spow(env.c * alpha / (env.aW + 4), 1 / 2),
+			s: 50 * spow(env.c * alpha / (env.aW + 4), .5),
 			Q,
 			M: colorfulness,
 			H
@@ -2488,7 +2488,7 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 		const threshold = 2e-12;
 		const max_attempts = 15;
 		let attempt = 0;
-		let last = Infinity;
+		let last = 1e400;
 		let best = [
 			0,
 			0,
@@ -3292,8 +3292,8 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 		1,
 		1
 	]) {
-		let tfar = Infinity;
-		let tnear = -Infinity;
+		let tfar = 1e400;
+		let tnear = -1e400;
 		let direction = [];
 		for (let i = 0; i < 3; i++) {
 			const a = start[i];
@@ -3700,9 +3700,9 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 			0
 		],
 		darkorchid: [
-			153 / 255,
+			.6,
 			50 / 255,
-			204 / 255
+			.8
 		],
 		darkred: [
 			139 / 255,
@@ -3937,12 +3937,12 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 		lightslategray: [
 			119 / 255,
 			136 / 255,
-			153 / 255
+			.6
 		],
 		lightslategrey: [
 			119 / 255,
 			136 / 255,
-			153 / 255
+			.6
 		],
 		lightsteelblue: [
 			176 / 255,
@@ -3980,7 +3980,7 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 			0
 		],
 		mediumaquamarine: [
-			102 / 255,
+			.4,
 			205 / 255,
 			170 / 255
 		],
@@ -4017,7 +4017,7 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 		mediumturquoise: [
 			72 / 255,
 			209 / 255,
-			204 / 255
+			.8
 		],
 		mediumvioletred: [
 			199 / 255,
@@ -4140,9 +4140,9 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 			128 / 255
 		],
 		rebeccapurple: [
-			102 / 255,
-			51 / 255,
-			153 / 255
+			.4,
+			.2,
+			.6
 		],
 		red: [
 			1,
@@ -5159,7 +5159,7 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 		const cmaxSeed = getMaxChromaAtLH(lSeed, hSeed, gamut);
 		const seedRelative = clamp01(cSeed / (cmaxSeed > 0 ? cmaxSeed : 1e-6));
 		const seedCarry = Math.pow(seedRelative, clamp01(carry));
-		const cCap = options.preserveNearGrayTint ? cSeed * (1 + (cSeed / .02) ** 2) : Infinity;
+		const cCap = options.preserveNearGrayTint ? cSeed * (1 + (cSeed / .02) ** 2) : 1e400;
 		return (lTarget) => {
 			const cmaxTarget = getMaxChromaAtLH(clamp01(lTarget), hSeed, gamut);
 			const cIntendedBase = alpha * cmaxTarget;
@@ -5344,7 +5344,7 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 	*/
 	function calculateRamp({ seed, sortedSteps, config, mainDir, oppDir, neutralSurface, pinLightness }) {
 		const rampResults = {};
-		let maxDeficit = -Infinity;
+		let maxDeficit = -1e400;
 		let maxDeficitDirection = "lighter";
 		let maxDeficitStep;
 		const calculatedColors = /* @__PURE__ */ new Map();

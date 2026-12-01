@@ -3,18 +3,18 @@
 "use strict";
 // \0rolldown/runtime.js
 	var __defProp = Object.defineProperty;
-	var __exportAll = (all, no_symbols) => {
-		let target = {};
+	var __exportAll = (all, flags) => {
+		let target = Object.setPrototypeOf({}, null);
 		for (var name in all) {
 			__defProp(target, name, {
 				get: all[name],
 				enumerable: true
 			});
 		}
-		if (!no_symbols) {
+		if (!(flags & 1)) {
 			__defProp(target, Symbol.toStringTag, { value: "Module" });
 		}
-		return target;
+		return flags & 2 ? target : Object.preventExtensions(target);
 	};
 
 // packages/upload-media/build-module/store/types.mjs
@@ -869,7 +869,7 @@
 	* memory. A generous ~1.5 GiB budget acts as a backstop against extreme sizes
 	* while leaving the vast majority of real-world uploads on the client.
 	*/
-	const BASELINE_MEMORY_BUDGET = 1610612736;
+	const BASELINE_MEMORY_BUDGET = 0x60000000;
 	/**
 	* Determines whether an image is too large to process client-side.
 	*
@@ -1184,8 +1184,7 @@
 		const { vipsEncodePixelsAsJpeg: encodePixelsAsJpeg } = await loadVipsModule();
 		const ctx = canvas.getContext("2d");
 		if (!ctx) throw new Error("Could not get canvas 2d context");
-		const pixels = ctx.getImageData(0, 0, width, height).data.buffer;
-		const buffer = await encodePixelsAsJpeg(id, pixels, width, height, {
+		const buffer = await encodePixelsAsJpeg(id, ctx.getImageData(0, 0, width, height).data.buffer, width, height, {
 			quality,
 			metadataSource: await source.arrayBuffer()
 		});
@@ -2057,8 +2056,7 @@
 		r.pos += 3;
 		const entryCount = version === 0 ? r.u16() : r.u32();
 		const itemTypes = /* @__PURE__ */ new Map();
-		const entriesStart = r.pos;
-		const infeBoxes = findBoxes(r, entriesStart, box.offset + box.size);
+		const infeBoxes = findBoxes(r, r.pos, box.offset + box.size);
 		for (let i = 0; i < Math.min(entryCount, infeBoxes.length); i++) {
 			const infe = infeBoxes[i];
 			if (infe.type !== "infe") continue;
@@ -2107,10 +2105,10 @@
 	* @param n 32-bit unsigned integer.
 	*/
 	function reverseBits32(n) {
-		n = n >>> 1 & 1431655765 | (n & 1431655765) << 1;
+		n = n >>> 1 & 0x55555555 | (n & 0x55555555) << 1;
 		n = n >>> 2 & 858993459 | (n & 858993459) << 2;
-		n = n >>> 4 & 252645135 | (n & 252645135) << 4;
-		n = n >>> 8 & 16711935 | (n & 16711935) << 8;
+		n = n >>> 4 & 0xf0f0f0f | (n & 0xf0f0f0f) << 4;
+		n = n >>> 8 & 0xff00ff | (n & 0xff00ff) << 8;
 		n = n >>> 16 | n << 16;
 		return n >>> 0;
 	}
@@ -2215,8 +2213,7 @@
 	*/
 	function parseHeic(buffer) {
 		const r = new Reader(buffer);
-		const fileEnd = buffer.byteLength;
-		const metaBox = findBox(r, 0, fileEnd, "meta");
+		const metaBox = findBox(r, 0, buffer.byteLength, "meta");
 		if (!metaBox) throw new Error("No meta box found in HEIC file");
 		const children = findBoxes(r, metaBox.offset + metaBox.headerSize + 4, metaBox.offset + metaBox.size);
 		const pitmBox = children.find((b) => b.type === "pitm");
@@ -2906,7 +2903,7 @@
 			const buffer = await file.slice(0, headerBytes).arrayBuffer();
 			const view = new DataView(buffer);
 			if (view.byteLength >= 3 && view.getUint16(0) === 65496) return parseJpeg(view);
-			if (view.byteLength >= 8 && view.getUint32(0) === 2303741511 && view.getUint32(4) === 218765834) return parsePng(view);
+			if (view.byteLength >= 8 && view.getUint32(0) === 0x89504e47 && view.getUint32(4) === 0xd0a1a0a) return parsePng(view);
 			return null;
 		} catch {
 			return null;

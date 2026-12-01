@@ -1,4 +1,4 @@
-(function(exports, _wordpress_blocks, _wordpress_data, _wordpress_deprecated, _wordpress_element, _wordpress_block_library, _wordpress_core_data, _wordpress_widgets, _wordpress_preferences, _wordpress_api_fetch, _wordpress_i18n, _wordpress_notices, _wordpress_components, _wordpress_primitives, react_jsx_runtime, _wordpress_viewport, _wordpress_compose, _wordpress_plugins, react, react_dom, _wordpress_a11y, _wordpress_theme, _wordpress_private_apis, _wordpress_block_editor, _wordpress_hooks, _wordpress_media_utils, _wordpress_patterns, _wordpress_keyboard_shortcuts, _wordpress_keycodes, _wordpress_url, _wordpress_dom) {
+(function(exports, _wordpress_blocks, _wordpress_data, _wordpress_deprecated, _wordpress_element, _wordpress_block_library, _wordpress_core_data, _wordpress_widgets, _wordpress_preferences, _wordpress_api_fetch, _wordpress_i18n, _wordpress_notices, _wordpress_block_editor, _wordpress_private_apis, _wordpress_compose, _wordpress_hooks, react_jsx_runtime, _wordpress_media_utils, _wordpress_primitives, _wordpress_components, _wordpress_plugins, _wordpress_theme, _wordpress_a11y, react, _wordpress_patterns, _wordpress_keyboard_shortcuts, _wordpress_keycodes, _wordpress_url, _wordpress_dom, _wordpress_viewport, react_dom) {
 
 "use strict";
 // \0rolldown/runtime.js
@@ -8,27 +8,27 @@
 	var __getOwnPropNames = Object.getOwnPropertyNames;
 	var __getProtoOf = Object.getPrototypeOf;
 	var __hasOwnProp = Object.prototype.hasOwnProperty;
-	var __exportAll = (all, no_symbols) => {
-		let target = {};
+	var __exportAll = (all, flags) => {
+		let target = Object.setPrototypeOf({}, null);
 		for (var name in all) {
 			__defProp(target, name, {
 				get: all[name],
 				enumerable: true
 			});
 		}
-		if (!no_symbols) {
+		if (!(flags & 1)) {
 			__defProp(target, Symbol.toStringTag, { value: "Module" });
 		}
-		return target;
+		return flags & 2 ? target : Object.preventExtensions(target);
 	};
 	var __copyProps = (to, from, except, desc) => {
 		if (from && typeof from === "object" || typeof from === "function") {
-			for (var keys = __getOwnPropNames(from), i = 0, n = keys.length, key; i < n; i++) {
-				key = keys[i];
+			for (let key of __getOwnPropNames(from)) {
 				if (!__hasOwnProp.call(to, key) && key !== except) {
+					desc = __getOwnPropDesc(from, key);
 					__defProp(to, key, {
-						get: ((k) => from[k]).bind(null, key),
-						enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable
+						get: desc && desc.get && !desc.configurable ? desc.get : () => from[key],
+						enumerable: !desc || desc.enumerable
 					});
 				}
 			}
@@ -1607,7 +1607,7 @@ react_dom = __toESM(react_dom, 1);
 	function getFiniteAnimations(element, options) {
 		return element.getAnimations(options).filter((animation) => {
 			const timing = animation.effect?.getTiming();
-			return timing?.duration !== Infinity && timing?.iterations !== Infinity;
+			return timing?.duration !== 1e400 && timing?.iterations !== 1e400;
 		});
 	}
 
@@ -6580,7 +6580,7 @@ Icon: ButtonIcon });
 					kind: "postType",
 					name: "attachment"
 				}) ?? true,
-				reusableBlocks: false ? getEntityRecords("postType", "wp_block") : EMPTY_ARRAY,
+				reusableBlocks: (false, EMPTY_ARRAY),
 				isFixedToolbarActive: !!select(_wordpress_preferences.store).get("core/edit-widgets", "fixedToolbar"),
 				keepCaretInsideBlock: !!select(_wordpress_preferences.store).get("core/edit-widgets", "keepCaretInsideBlock"),
 				pageOnFront: siteSettings?.page_on_front,
@@ -7616,7 +7616,7 @@ Icon: ButtonIcon });
 		"core/more",
 		"core/freeform",
 		"core/template-part",
-		...false ? [] : ["core/block"]
+		...(false, ["core/block"])
 	];
 	/**
 	* Initializes the block editor in the widgets screen.
@@ -7677,5 +7677,5 @@ exports.store = store;
 Object.defineProperty(exports, '__esModule', { value: true });
 (window.wp ||= {}).editWidgets = exports;
 return exports;
-})({}, window.wp.blocks, window.wp.data, window.wp.deprecated, window.wp.element, window.wp.blockLibrary, window.wp.coreData, window.wp.widgets, window.wp.preferences, window.wp.apiFetch, window.wp.i18n, window.wp.notices, window.wp.components, window.wp.primitives, window.ReactJSXRuntime, window.wp.viewport, window.wp.compose, window.wp.plugins, window.React, window.ReactDOM, window.wp.a11y, window.wp.theme, window.wp.privateApis, window.wp.blockEditor, window.wp.hooks, window.wp.mediaUtils, window.wp.patterns, window.wp.keyboardShortcuts, window.wp.keycodes, window.wp.url, window.wp.dom);
+})({}, window.wp.blocks, window.wp.data, window.wp.deprecated, window.wp.element, window.wp.blockLibrary, window.wp.coreData, window.wp.widgets, window.wp.preferences, window.wp.apiFetch, window.wp.i18n, window.wp.notices, window.wp.blockEditor, window.wp.privateApis, window.wp.compose, window.wp.hooks, window.ReactJSXRuntime, window.wp.mediaUtils, window.wp.primitives, window.wp.components, window.wp.plugins, window.wp.theme, window.wp.a11y, window.React, window.wp.patterns, window.wp.keyboardShortcuts, window.wp.keycodes, window.wp.url, window.wp.dom, window.wp.viewport, window.ReactDOM);
 //# sourceMappingURL=index.js.map

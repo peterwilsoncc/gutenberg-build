@@ -9,27 +9,27 @@
 	var __getProtoOf = Object.getPrototypeOf;
 	var __hasOwnProp = Object.prototype.hasOwnProperty;
 	var __commonJSMin = (cb, mod) => () => (mod || (cb((mod = { exports: {} }).exports, mod, mod.exports), cb = null), mod.exports);
-	var __exportAll = (all, no_symbols) => {
-		let target = {};
+	var __exportAll = (all, flags) => {
+		let target = Object.setPrototypeOf({}, null);
 		for (var name in all) {
 			__defProp(target, name, {
 				get: all[name],
 				enumerable: true
 			});
 		}
-		if (!no_symbols) {
+		if (!(flags & 1)) {
 			__defProp(target, Symbol.toStringTag, { value: "Module" });
 		}
-		return target;
+		return flags & 2 ? target : Object.preventExtensions(target);
 	};
 	var __copyProps = (to, from, except, desc) => {
 		if (from && typeof from === "object" || typeof from === "function") {
-			for (var keys = __getOwnPropNames(from), i = 0, n = keys.length, key; i < n; i++) {
-				key = keys[i];
+			for (let key of __getOwnPropNames(from)) {
 				if (!__hasOwnProp.call(to, key) && key !== except) {
+					desc = __getOwnPropDesc(from, key);
 					__defProp(to, key, {
-						get: ((k) => from[k]).bind(null, key),
-						enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable
+						get: desc && desc.get && !desc.configurable ? desc.get : () => from[key],
+						enumerable: !desc || desc.enumerable
 					});
 				}
 			}
@@ -2775,9 +2775,9 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 	}));
 
 // packages/blocks/build-module/store/utils.mjs
-var import_remove_accents = /* @__PURE__ */ __toESM(require_remove_accents(), 1);
-var import_es6 = /* @__PURE__ */ __toESM(require_es6(), 1);
-/**
+	var import_remove_accents = /* @__PURE__ */ __toESM(require_remove_accents(), 1);
+	var import_es6 = /* @__PURE__ */ __toESM(require_es6(), 1);
+	/**
 	* Helper util to return a value from a certain path of the object.
 	* Path is specified as either:
 	* - a string of properties, separated by dots, for example: "x.y".

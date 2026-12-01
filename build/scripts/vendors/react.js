@@ -831,8 +831,7 @@ current: null };
 			var Rejected = 2;
 			function lazyInitializer(payload) {
 				if (payload._status === Uninitialized) {
-					var ctor = payload._result;
-					var thenable = ctor();
+					var thenable = (0, payload._result)();
 					thenable.then(function(moduleObject) {
 						if (payload._status === Pending || payload._status === Uninitialized) {
 							var resolved = payload;
