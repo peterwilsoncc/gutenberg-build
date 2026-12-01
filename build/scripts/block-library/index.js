@@ -45178,7 +45178,7 @@ Icon: ButtonIcon });
 				const pdfEmbedLabel = _wordpress_block_editor.RichText.isEmpty(fileName) ? (0, _wordpress_i18n.__)("PDF embed") : (0, _wordpress_i18n.sprintf)(
 					/** translators: %s: filename. */
 					(0, _wordpress_i18n.__)("Embed of %s."),
-					fileName
+					String(fileName)
 				);
 				const hasFilename = !_wordpress_block_editor.RichText.isEmpty(fileName);
 				const describedById = hasFilename ? fileId : void 0;
@@ -45264,7 +45264,7 @@ Icon: ButtonIcon });
 				const pdfEmbedLabel = _wordpress_block_editor.RichText.isEmpty(fileName) ? (0, _wordpress_i18n.__)("PDF embed") : (0, _wordpress_i18n.sprintf)(
 					/** translators: %s: filename. */
 					(0, _wordpress_i18n.__)("Embed of %s."),
-					fileName
+					String(fileName)
 				);
 				const hasFilename = !_wordpress_block_editor.RichText.isEmpty(fileName);
 				const describedById = hasFilename ? fileId : void 0;
@@ -45344,7 +45344,7 @@ Icon: ButtonIcon });
 				const pdfEmbedLabel = _wordpress_block_editor.RichText.isEmpty(fileName) ? (0, _wordpress_i18n.__)("PDF embed") : (0, _wordpress_i18n.sprintf)(
 					/** translators: %s: filename. */
 					(0, _wordpress_i18n.__)("Embed of %s."),
-					fileName
+					String(fileName)
 				);
 				return href && /* @__PURE__ */ (0, react_jsx_runtime.jsxs)("div", {
 					..._wordpress_block_editor.useBlockProps.save(),
@@ -45475,7 +45475,7 @@ Icon: ButtonIcon });
 	* Uses a combination of user agent matching and feature detection to determine whether
 	* the current browser supports rendering PDFs inline.
 	*
-	* @return {boolean} Whether or not the browser supports inline PDFs.
+	* @return Whether or not the browser supports inline PDFs.
 	*/
 	const browserSupportsPdfs = () => {
 		if (window.navigator.pdfViewerEnabled) return true;
@@ -45489,8 +45489,8 @@ Icon: ButtonIcon });
 	* Helper function for creating ActiveX objects, catching any errors that are thrown
 	* when it's generated.
 	*
-	* @param {string} type The name of the ActiveX object to create.
-	* @return {window.ActiveXObject|undefined} The generated ActiveXObject, or null if it failed.
+	* @param type The name of the ActiveX object to create.
+	* @return The generated ActiveXObject, or undefined if it failed.
 	*/
 	const createActiveXObject = (type) => {
 		let ax;
@@ -45541,7 +45541,7 @@ Icon: ButtonIcon });
 					displayPreview: void 0,
 					previewHeight: void 0
 				});
-				setTemporaryURL();
+				setTemporaryURL(void 0);
 				return;
 			}
 			if ((0, _wordpress_blob.isBlobURL)(newMedia.url)) {
@@ -45562,7 +45562,7 @@ Icon: ButtonIcon });
 				blob: void 0,
 				...pdfAttributes
 			});
-			setTemporaryURL();
+			setTemporaryURL(void 0);
 		}
 		function onUploadError(message) {
 			setAttributes({ href: void 0 });
@@ -45580,12 +45580,12 @@ Icon: ButtonIcon });
 		function changeDisplayPreview(newValue) {
 			setAttributes({ displayPreview: newValue });
 		}
-		function handleOnResizeStop(event, direction, elt, delta) {
+		function handleOnResizeStop(_event, _direction, _elt, delta) {
 			toggleSelection(true);
-			setAttributes({ previewHeight: parseInt(previewHeight + delta.height, 10) });
+			setAttributes({ previewHeight: parseInt(String(previewHeight + delta.height), 10) });
 		}
 		function changePreviewHeight(newValue) {
-			setAttributes({ previewHeight: Math.max(parseInt(newValue, 10), 200) });
+			setAttributes({ previewHeight: Math.max(parseInt(String(newValue), 10), 200) });
 		}
 		const attachmentPage = media && media.link;
 		const blockProps = (0, _wordpress_block_editor.useBlockProps)({ className: clsx(!!temporaryURL && (0, _wordpress_components.__unstableGetAnimateClassName)({ type: "loading" }), { "is-transient": !!temporaryURL }) });
@@ -45654,7 +45654,9 @@ Icon: ButtonIcon });
 						bottomLeft: false,
 						topLeft: false
 					},
-					onResizeStart: () => toggleSelection(false),
+					onResizeStart: () => {
+						toggleSelection(false);
+					},
 					onResizeStop: handleOnResizeStop,
 					showHandle: isSelected,
 					children: [/* @__PURE__ */ (0, react_jsx_runtime.jsx)("object", {
@@ -45856,18 +45858,20 @@ Icon: ButtonIcon });
 	const toMediaTransform = (blockName, mediaType, srcAttribute) => ({
 		type: "block",
 		blocks: [blockName],
-		isMatch: ({ id }) => {
+		isMatch: (attributes) => {
+			const { id } = attributes;
 			if (!id) return false;
 			const { getEntityRecord } = (0, _wordpress_data.select)(_wordpress_core_data.store);
 			const media = getEntityRecord("postType", "attachment", id, { context: "view" });
 			return !!media && media.mime_type.includes(mediaType);
 		},
 		transform: (attributes) => {
+			const attrs = attributes;
 			return (0, _wordpress_blocks.createBlock)(blockName, {
-				[srcAttribute]: attributes.href,
-				caption: attributes.fileName,
-				id: attributes.id,
-				anchor: attributes.anchor
+				[srcAttribute]: attrs.href,
+				caption: attrs.fileName,
+				id: attrs.id,
+				anchor: attrs.anchor
 			});
 		}
 	});
@@ -45901,13 +45905,14 @@ Icon: ButtonIcon });
 				"core/image"
 			],
 			transform: (attributes) => {
-				const href = attributes.src ?? attributes.url;
+				const attrs = attributes;
+				const href = attrs.src ?? attrs.url;
 				const block = (0, _wordpress_blocks.createBlock)("core/file", {
 					href,
-					fileName: _wordpress_block_editor.RichText.isEmpty(attributes.caption) ? (0, _wordpress_escape_html.escapeEditableHTML)((0, _wordpress_url.getFilename)(href) ?? "") : attributes.caption,
+					fileName: _wordpress_block_editor.RichText.isEmpty(attrs.caption) ? (0, _wordpress_escape_html.escapeEditableHTML)((0, _wordpress_url.getFilename)(href) ?? "") : attrs.caption,
 					textLinkHref: href,
-					id: attributes.id,
-					anchor: attributes.anchor,
+					id: attrs.id,
+					anchor: attrs.anchor,
 					downloadButtonText
 				});
 				block.attributes.fileId = `wp-block-file--media-${block.clientId}`;
@@ -53171,9 +53176,9 @@ Icon: ButtonIcon });
 /**
 	* Groups icons by collection, in the order of `collections`.
 	*
-	* @param {Object[]} icons       Icons, each with a `collection` slug.
-	* @param {Object[]} collections Icon collections, each with a `slug` and `label`.
-	* @return {Object[]} Groups, each with a `slug`, `label` and `icons`.
+	* @param icons       Icons, each with a `collection` slug.
+	* @param collections Icon collections, each with a `slug` and `label`.
+	* @return Groups, each with a `slug`, `label` and `icons`.
 	*/
 	function groupIconsByCollection(icons, collections) {
 		const groups = new Map(collections.map(({ slug, label }) => [slug, {
@@ -53220,7 +53225,7 @@ Icon: ButtonIcon });
 			};
 		}, [icons, collections]);
 		const shownIcons = (0, _wordpress_compose.useAsyncList)(orderedIcons, { step: BATCH_SIZE });
-		const selectedIconRef = (0, _wordpress_element.useRef)();
+		const selectedIconRef = (0, _wordpress_element.useRef)(null);
 		const selectedIndex = orderedIcons?.findIndex((icon) => icon.name === value) ?? -1;
 		const isReadyToScroll = selectedIndex >= 0 && (shownIcons.length >= selectedIndex + BATCH_SIZE || shownIcons.length === orderedIcons.length);
 		(0, _wordpress_element.useLayoutEffect)(() => {
@@ -84223,7 +84228,7 @@ Icon: ButtonIcon });
 	* was introduced in https://github.com/WordPress/gutenberg/pull/28980/files and wasn't
 	* declared in block.json.
 	*
-	* @param {Object} attributes Block's attributes.
+	* @param attributes Block's attributes.
 	*/
 	const migrateWithLayout = (attributes) => {
 		if (!!attributes.layout) return attributes;
