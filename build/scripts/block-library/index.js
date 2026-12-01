@@ -1,4 +1,4 @@
-(function(exports, _wordpress_blocks, _wordpress_compose, _wordpress_data, _wordpress_block_editor, _wordpress_server_side_render, _wordpress_i18n, _wordpress_dom, react_jsx_runtime, _wordpress_element, _wordpress_blob, _wordpress_core_data, _wordpress_primitives, _wordpress_components, react, _wordpress_warning, _wordpress_url, _wordpress_html_entities, _wordpress_notices, _wordpress_private_apis, _wordpress_keycodes, _wordpress_deprecated, _wordpress_rich_text, _wordpress_date, _wordpress_hooks, _wordpress_escape_html, _wordpress_style_engine, _wordpress_upload_media, _wordpress_a11y, _wordpress_wordcount, _wordpress_patterns, _wordpress_autop, _wordpress_shortcode, react_dom, _wordpress_theme) {
+(function(exports, _wordpress_blocks, _wordpress_compose, _wordpress_data, _wordpress_block_editor, _wordpress_server_side_render, _wordpress_i18n, _wordpress_dom, react_jsx_runtime, _wordpress_element, _wordpress_blob, _wordpress_core_data, _wordpress_primitives, _wordpress_components, react, _wordpress_warning, _wordpress_url, _wordpress_html_entities, _wordpress_notices, _wordpress_private_apis, _wordpress_keycodes, _wordpress_deprecated, _wordpress_rich_text, _wordpress_date, _wordpress_hooks, _wordpress_escape_html, _wordpress_style_engine, _wordpress_upload_media, _wordpress_a11y, _wordpress_api_fetch, _wordpress_wordcount, _wordpress_patterns, _wordpress_autop, _wordpress_shortcode, react_dom, _wordpress_theme) {
 
 "use strict";
 // \0rolldown/runtime.js
@@ -44,6 +44,7 @@
 react = __toESM(react, 1);
 _wordpress_warning = __toESM(_wordpress_warning, 1);
 _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
+_wordpress_api_fetch = __toESM(_wordpress_api_fetch, 1);
 react_dom = __toESM(react_dom, 1);
 _wordpress_theme = __toESM(_wordpress_theme, 1);
 
@@ -72969,12 +72970,66 @@ Icon: ButtonIcon });
 
 // packages/block-library/build-module/post-excerpt/edit.mjs
 	const ELLIPSIS = "…";
+	const GENERATED_EXCERPT_LENGTH = 101;
+	/**
+	* Requests the excerpt the server generates at `GENERATED_EXCERPT_LENGTH`.
+	*
+	* `getEntityRecord` is deliberately not used here. It caches a single record by
+	* ID and context and ignores the rest of the query, so the response would
+	* overwrite the record the editor has loaded. Generated excerpts are therefore
+	* kept in state keyed by their request.
+	*
+	* Only `excerpt.rendered` is read, so the request asks for the least
+	* privileged context. In that context the REST API returns an empty excerpt
+	* for password protected posts, which callers therefore do not request.
+	*
+	* @param postType  Post type of the post to request.
+	* @param postId    ID of the post to request.
+	* @param isEnabled Whether an excerpt has to be generated.
+	* @param modified  Changes whenever the stored post changes.
+	*
+	* @return The generated excerpt, or `undefined` while the request is in flight.
+	*/
+	function useGeneratedExcerpt(postType, postId, isEnabled, modified) {
+		const baseURL = (0, _wordpress_data.useSelect)((select) => select(_wordpress_core_data.store).getEntityConfig("postType", postType)?.baseURL, [postType]);
+		const [generatedExcerpts, setGeneratedExcerpts] = (0, _wordpress_element.useState)({});
+		const key = isEnabled && baseURL ? `${postId}|${modified}` : void 0;
+		const isRequested = key !== void 0 && key in generatedExcerpts;
+		(0, _wordpress_element.useEffect)(() => {
+			if (key === void 0 || isRequested) return;
+			let isStale = false;
+			(0, _wordpress_api_fetch.default)({ path: (0, _wordpress_url.addQueryArgs)(`${baseURL}/${postId}`, {
+				context: "view",
+				_fields: "excerpt",
+				excerpt_length: GENERATED_EXCERPT_LENGTH
+			}) }).then((post) => {
+				if (!isStale) setGeneratedExcerpts((state) => ({
+					...state,
+					[key]: post?.excerpt?.rendered ?? ""
+				}));
+			}).catch(() => {});
+			return () => {
+				isStale = true;
+			};
+		}, [
+			key,
+			isRequested,
+			baseURL,
+			postId
+		]);
+		return key === void 0 ? void 0 : generatedExcerpts[key];
+	}
 	function PostExcerptEditor(props) {
 		const { attributes: { moreText, showMoreOnNewLine, excerptLength = 55 }, setAttributes, isSelected, context: { postId, postType, queryId } } = props;
 		useDeprecatedTextAlign(props);
 		const isDescendentOfQueryLoop = Number.isFinite(queryId);
 		const userCanEdit = useCanEditEntity("postType", postType, postId);
-		const [rawExcerpt, setExcerpt, { rendered: renderedExcerpt, protected: isProtected } = {}] = (0, _wordpress_core_data.useEntityProp)("postType", postType, "excerpt", postId);
+		const [rawExcerpt, setExcerpt, fullExcerpt] = (0, _wordpress_core_data.useEntityProp)("postType", postType, "excerpt", postId);
+		const record = (0, _wordpress_data.useSelect)((select) => select(_wordpress_core_data.store).getEntityRecord("postType", postType, postId), [postType, postId]);
+		const needsGeneratedExcerpt = !(!!fullExcerpt && fullExcerpt !== record?.excerpt) && !!record && !fullExcerpt?.protected && !fullExcerpt?.raw?.trim() && !rawExcerpt?.trim();
+		const generatedExcerpt = useGeneratedExcerpt(postType, postId, needsGeneratedExcerpt, record?.modified_gmt);
+		const renderedExcerpt = needsGeneratedExcerpt ? generatedExcerpt ?? fullExcerpt?.rendered : fullExcerpt?.rendered;
+		const isProtected = fullExcerpt?.protected;
 		const dropdownMenuProps = useToolsPanelDropdownMenuProps();
 		/**
 		* Check if the post type supports excerpts.
@@ -92951,5 +93006,5 @@ exports.registerCoreBlocks = registerCoreBlocks;
 Object.defineProperty(exports, '__esModule', { value: true });
 (window.wp ||= {}).blockLibrary = exports;
 return exports;
-})({}, window.wp.blocks, window.wp.compose, window.wp.data, window.wp.blockEditor, window.wp.serverSideRender, window.wp.i18n, window.wp.dom, window.ReactJSXRuntime, window.wp.element, window.wp.blob, window.wp.coreData, window.wp.primitives, window.wp.components, window.React, window.wp.warning, window.wp.url, window.wp.htmlEntities, window.wp.notices, window.wp.privateApis, window.wp.keycodes, window.wp.deprecated, window.wp.richText, window.wp.date, window.wp.hooks, window.wp.escapeHtml, window.wp.styleEngine, window.wp.uploadMedia, window.wp.a11y, window.wp.wordcount, window.wp.patterns, window.wp.autop, window.wp.shortcode, window.ReactDOM, window.wp.theme);
+})({}, window.wp.blocks, window.wp.compose, window.wp.data, window.wp.blockEditor, window.wp.serverSideRender, window.wp.i18n, window.wp.dom, window.ReactJSXRuntime, window.wp.element, window.wp.blob, window.wp.coreData, window.wp.primitives, window.wp.components, window.React, window.wp.warning, window.wp.url, window.wp.htmlEntities, window.wp.notices, window.wp.privateApis, window.wp.keycodes, window.wp.deprecated, window.wp.richText, window.wp.date, window.wp.hooks, window.wp.escapeHtml, window.wp.styleEngine, window.wp.uploadMedia, window.wp.a11y, window.wp.apiFetch, window.wp.wordcount, window.wp.patterns, window.wp.autop, window.wp.shortcode, window.ReactDOM, window.wp.theme);
 //# sourceMappingURL=index.js.map
