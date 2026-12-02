@@ -21752,7 +21752,10 @@ var plus_default = /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_primitives
 	style: { fill: "none" },
 	stroke: "currentColor",
 	strokeWidth: "1.5",
-	children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_primitives.Path, { d: "M12 18V6M18 12H6" })
+	children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_primitives.Path, {
+		d: "M12 18V6M18 12H6",
+		strokeLinecap: "square"
+	})
 });
 
 // packages/icons/build-module/library/previous.mjs

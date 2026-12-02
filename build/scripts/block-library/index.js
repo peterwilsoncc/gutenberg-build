@@ -3871,7 +3871,10 @@ _wordpress_theme = __toESM(_wordpress_theme, 1);
 		style: { fill: "none" },
 		stroke: "currentColor",
 		strokeWidth: "1.5",
-		children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_primitives.Path, { d: "M12 18V6M18 12H6" })
+		children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_primitives.Path, {
+			d: "M12 18V6M18 12H6",
+			strokeLinecap: "square"
+		})
 	});
 
 // packages/icons/build-module/library/position-center.mjs
