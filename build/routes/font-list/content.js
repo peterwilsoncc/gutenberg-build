@@ -34013,6 +34013,42 @@ function makeFamiliesFromFaces(fontFaces) {
 	return Object.values(fontFamiliesObject);
 }
 
+// packages/global-styles-ui/build-module/font-library/utils/get-unclamped-weight.mjs
+/**
+* The faces that clamp: the weight each one really is, and the values it
+* reports in place of that weight.
+*
+* @see https://github.com/fonttools/fontbakery/blob/main/Lib/fontbakery/checks/vendorspecific/googlefonts/weightclass.py
+*/
+const CLAMPED_WEIGHTS = {
+	thin: {
+		weight: 100,
+		reportedAs: [250]
+	},
+	extralight: {
+		weight: 200,
+		reportedAs: [250, 275]
+	}
+};
+/**
+* Reads the true weight of a font face whose `usWeightClass` is clamped.
+*
+* Weights below 250 render poorly in some legacy Windows applications, so a
+* static font may raise Thin to 250 and ExtraLight to 275 rather than report
+* their true 100 and 200.
+*
+* @param styleName     The font's style name, such as `Thin` or `Thin Italic`.
+* @param usWeightClass The weight the font reports in its `OS/2` table.
+* @return The true weight, or `undefined` when the face is not clamped, in
+*         which case `usWeightClass` is the weight to use.
+*/
+function getUnclampedWeight(styleName, usWeightClass) {
+	if (!styleName || usWeightClass === void 0) return;
+	const weightName = styleName.toLowerCase().replace(/italic|oblique/g, "").replace(/\s+/g, "");
+	const clamped = CLAMPED_WEIGHTS[weightName];
+	return clamped?.reportedAs.includes(usWeightClass) ? clamped.weight : void 0;
+}
+
 // packages/global-styles-ui/build-module/font-library/upload-fonts.mjs
 function UploadFonts() {
 	const { installFonts } = (0, import_element.useContext)(FontLibraryContext);
@@ -34127,8 +34163,11 @@ function UploadFonts() {
 			(0, import_i18n.__)("%s cannot be installed because it does not include a font family name. Try a different version of this font, for example one downloaded from the font's official source."),
 			fontFile.name
 		));
-		const isItalic = (name?.get(2) || "").toLowerCase().includes("italic");
-		const fontWeight = font.opentype.tables["OS/2"]?.usWeightClass || "normal";
+		const subfamily = name?.get(2) || "";
+		const isItalic = subfamily.toLowerCase().includes("italic");
+		const styleName = name?.get(17) || subfamily;
+		const usWeightClass = font.opentype.tables["OS/2"]?.usWeightClass;
+		const fontWeight = getUnclampedWeight(styleName, usWeightClass) ?? (usWeightClass || "normal");
 		const weightAxis = font.opentype.tables.fvar?.axes.find(({ tag }) => tag === "wght");
 		const weightRange = weightAxis ? `${weightAxis.minValue} ${weightAxis.maxValue}` : null;
 		return {
