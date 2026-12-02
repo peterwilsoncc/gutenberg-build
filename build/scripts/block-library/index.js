@@ -76546,13 +76546,16 @@ Icon: ButtonIcon });
 	* List of available options to order by.
 	*
 	* @param postType The post type to check.
-	* @return List of order options.
+	* @return List of order options, or `undefined` while the post type loads.
 	*/
 	function useOrderByOptions(postType) {
 		const supportsCustomOrder = (0, _wordpress_data.useSelect)((select) => {
-			return !!select(_wordpress_core_data.store).getPostType(postType)?.supports?.["page-attributes"];
+			const { getPostType, hasFinishedResolution } = select(_wordpress_core_data.store);
+			const type = getPostType(postType);
+			return hasFinishedResolution("getPostType", [postType]) ? !!type?.supports?.["page-attributes"] : void 0;
 		}, [postType]);
 		return (0, _wordpress_element.useMemo)(() => {
+			if (supportsCustomOrder === void 0) return;
 			const orderByOptions = [
 				{
 					label: (0, _wordpress_i18n.__)("Newest to oldest"),
@@ -76793,37 +76796,15 @@ Icon: ButtonIcon });
 	}
 
 // packages/block-library/build-module/query/edit/inspector-controls/order-control.mjs
-	const defaultOrderByOptions = [
-		{
-			label: (0, _wordpress_i18n.__)("Newest to oldest"),
-			value: "date/desc"
-		},
-		{
-			label: (0, _wordpress_i18n.__)("Oldest to newest"),
-			value: "date/asc"
-		},
-		{
-			label: (0, _wordpress_i18n.__)(
-				/** translators: Label for ordering posts by title in ascending order. */
-				"A → Z"
-			),
-			value: "title/asc"
-		},
-		{
-			label: (0, _wordpress_i18n.__)(
-				/** translators: Label for ordering posts by title in descending order. */
-				"Z → A"
-			),
-			value: "title/desc"
-		}
-	];
-	function OrderControl$1({ order, orderBy, orderByOptions = defaultOrderByOptions, onChange }) {
+	function OrderControl$1({ order = "desc", orderBy = "date", orderByOptions, onChange }) {
+		const value = `${orderBy}/${order}`;
+		const items = addUnavailableItem(orderByOptions, value);
 		return /* @__PURE__ */ (0, react_jsx_runtime.jsx)(SelectControl, {
 			label: (0, _wordpress_i18n.__)("Order by"),
-			value: orderByOptions.find((item) => item.value === `${orderBy}/${order}`) ?? orderByOptions[0] ?? null,
-			items: orderByOptions,
+			value: items.find((item) => item.value === value) ?? null,
+			items,
 			onValueChange: (item) => {
-				if (!item || item.value === `${orderBy}/${order}`) return;
+				if (!item || item.value === value) return;
 				const [newOrderBy, newOrder] = item.value.split("/");
 				onChange({
 					order: newOrder,
