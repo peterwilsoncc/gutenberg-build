@@ -5116,8 +5116,6 @@ _wordpress_server_side_render = __toESM(_wordpress_server_side_render, 1);
 	* Maps a device preview type to its corresponding viewport style state. Used
 	* when Responsive editing is enabled so the device preview drives which
 	* viewport block style edits are applied to.
-	*
-	* @type {Object}
 	*/
 	const VIEWPORT_STATE_BY_DEVICE_TYPE = {
 		Desktop: "default",
@@ -5127,9 +5125,9 @@ _wordpress_server_side_render = __toESM(_wordpress_server_side_render, 1);
 	/**
 	* Gets the most appropriate device type based on the canvas width.
 	*
-	* @param {number|string|undefined} canvasWidth      The canvas width.
-	* @param {Object}                  viewportSettings Optional viewport breakpoint settings.
-	* @return {string} The device type.
+	* @param canvasWidth      The canvas width.
+	* @param viewportSettings Optional viewport breakpoint settings.
+	* @return The device type.
 	*/
 	function getDeviceTypeByCanvasWidth(canvasWidth, viewportSettings) {
 		const width = getViewportBreakpointValueInPixels$1(canvasWidth);
@@ -5143,9 +5141,9 @@ _wordpress_server_side_render = __toESM(_wordpress_server_side_render, 1);
 	* breakpoint to avoid browser zoom rounding the iframe viewport outside the
 	* intended media query.
 	*
-	* @param {string} deviceType       The device type.
-	* @param {Object} viewportSettings Optional viewport breakpoint settings.
-	* @return {number|undefined} The device preview width in pixels.
+	* @param deviceType       The device type.
+	* @param viewportSettings Optional viewport breakpoint settings.
+	* @return The device preview width in pixels.
 	*/
 	function getCanvasWidthByDeviceType(deviceType, viewportSettings) {
 		const viewportKey = VIEWPORT_KEY_BY_DEVICE_TYPE[deviceType];
@@ -54091,7 +54089,7 @@ Icon: ButtonIcon });
 /**
 	* Custom hook to get the page type badge for the current post on edit site view.
 	*
-	* @param {number|string} postId postId of the current post being edited.
+	* @param postId postId of the current post being edited.
 	*/
 	function usePageTypeBadge(postId) {
 		const { isFrontPage, isPostsPage, isPrivacyPolicyPage } = (0, _wordpress_data.useSelect)((select) => {
@@ -54100,7 +54098,7 @@ Icon: ButtonIcon });
 				kind: "root",
 				name: "site"
 			}) ? getEditedEntityRecord("root", "site") : void 0;
-			const _postId = parseInt(postId, 10);
+			const _postId = parseInt(String(postId), 10);
 			return {
 				isFrontPage: siteSettings?.page_on_front === _postId,
 				isPostsPage: siteSettings?.page_for_posts === _postId,
@@ -103951,9 +103949,9 @@ If there's a particular need for this, please submit a feature request at https:
 	* except hyphens and underscores. Converts remaining string to lowercase.
 	* It does not account for octets, HTML entities, or other encoded characters.
 	*
-	* @param {string} string Title or slug to be processed
+	* @param string Title or slug to be processed
 	*
-	* @return {string} Processed string
+	* @return Processed string
 	*/
 	function cleanForSlug(string) {
 		(0, _wordpress_deprecated.default)("wp.editor.cleanForSlug", {
@@ -106955,9 +106953,9 @@ If there's a particular need for this, please submit a feature request at https:
 	*
 	* @todo Needs to be deduplicated with its copy in `@wordpress/core-data`.
 	*
-	* @param {Object} object Object to modify
-	* @param {Array}  path   Path of the property to set.
-	* @param {*}      value  Value to set.
+	* @param object Object to modify
+	* @param path   Path of the property to set.
+	* @param value  Value to set.
 	*/
 	function setNestedValue(object, path, value) {
 		if (!object || typeof object !== "object") return object;
