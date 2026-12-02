@@ -61799,21 +61799,12 @@ Icon: ButtonIcon });
 					value: templatePart.slug
 				};
 			});
-			if (overlay && !selectedTemplatePart) templatePartOptions.unshift({
-				label: (0, _wordpress_i18n.sprintf)(
-					/** translators: %s: Overlay slug. */
-					(0, _wordpress_i18n.__)("%s (missing)"),
-					overlay
-				),
-				value: overlay
-			});
-			return [...baseOptions, ...templatePartOptions];
+			return [...baseOptions, ...addUnavailableItem(templatePartOptions, overlay)];
 		}, [
 			overlayTemplateParts,
 			hasResolved,
 			isResolving,
-			overlay,
-			selectedTemplatePart
+			overlay
 		]);
 		const handleSelectChange = (value) => {
 			setAttributes({ overlay: value || void 0 });
