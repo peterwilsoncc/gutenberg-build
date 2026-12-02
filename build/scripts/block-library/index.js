@@ -70482,7 +70482,8 @@ Icon: ButtonIcon });
 		supports: {
 			"html": false,
 			"interactivity": { "clientNavigation": true },
-			"reusable": false
+			"reusable": false,
+			"visibility": false
 		},
 		style: "wp-block-playlist-track"
 	};

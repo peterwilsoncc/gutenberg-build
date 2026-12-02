@@ -5646,7 +5646,8 @@ return array(
 			'interactivity' => array(
 				'clientNavigation' => true
 			),
-			'reusable' => false
+			'reusable' => false,
+			'visibility' => false
 		),
 		'style' => 'wp-block-playlist-track'
 	),
