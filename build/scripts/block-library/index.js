@@ -93008,7 +93008,7 @@ Icon: ButtonIcon });
 	/**
 	* Function to register core blocks provided by the block editor.
 	*
-	* @param {Array} blocks An optional array of the core blocks being registered.
+	* @param blocks An optional array of the core blocks being registered.
 	*
 	* @example
 	* ```js
