@@ -103861,19 +103861,19 @@ If there's a particular need for this, please submit a feature request at https:
 	* Upload a media file when the file upload button is activated.
 	* Wrapper around uploadMedia() that injects the current post ID.
 	*
-	* @param {Object}   $0                   Parameters object passed to the function.
-	* @param {?Object}  $0.additionalData    Additional data to include in the request.
-	* @param {string}   $0.allowedTypes      Array with the types of media that can be uploaded, if unset all types are allowed.
-	* @param {Array}    $0.filesList         List of files.
-	* @param {?number}  $0.maxUploadFileSize Maximum upload size in bytes allowed for the site.
-	* @param {Function} $0.onError           Function called when an error happens.
-	* @param {Function} $0.onFileChange      Function called each time a file or a temporary representation of the file is available.
-	* @param {Function} $0.onSuccess         Function called after the final representation of the file is available.
-	* @param {boolean}  $0.multiple          Whether to allow multiple files to be uploaded.
-	* @param {boolean}  $0.isTransportOnly   Whether the caller owns the upload lifecycle UX (progress tracking and
-	*                                        save locking) and uses this function only as its server transport. Set
-	*                                        by the `@wordpress/upload-media` queue, which counts its own items for
-	*                                        the progress snackbar and locks saving via `useUploadSaveLock`.
+	* @param $0                   Parameters object passed to the function.
+	* @param $0.additionalData    Additional data to include in the request.
+	* @param $0.allowedTypes      Array with the types of media that can be uploaded, if unset all types are allowed.
+	* @param $0.filesList         List of files.
+	* @param $0.maxUploadFileSize Maximum upload size in bytes allowed for the site.
+	* @param $0.onError           Function called when an error happens.
+	* @param $0.onFileChange      Function called each time a file or a temporary representation of the file is available.
+	* @param $0.onSuccess         Function called after the final representation of the file is available.
+	* @param $0.multiple          Whether to allow multiple files to be uploaded.
+	* @param $0.isTransportOnly   Whether the caller owns the upload lifecycle UX (progress tracking and
+	*                             save locking) and uses this function only as its server transport. Set
+	*                             by the `@wordpress/upload-media` queue, which counts its own items for
+	*                             the progress snackbar and locks saving via `useUploadSaveLock`.
 	*/
 	function mediaUpload({ additionalData = {}, allowedTypes, filesList, maxUploadFileSize, onError = noop$2, onFileChange, onSuccess, multiple = true, isTransportOnly = false }) {
 		if (!multiple && filesList.length > 1) {
@@ -104035,7 +104035,7 @@ If there's a particular need for this, please submit a feature request at https:
 	* there is nothing left to fetch. An upload the server processed on its own
 	* never goes through `finalize`, so its record is invalidated and refetched.
 	*
-	* @param {Object[]} attachments Array of attachment objects from the upload queue.
+	* @param attachments Array of attachment objects from the upload queue.
 	*/
 	function mediaUploadOnSuccess(attachments) {
 		const { invalidateResolution } = (0, _wordpress_data.dispatch)(_wordpress_core_data.store);
@@ -104067,10 +104067,10 @@ If there's a particular need for this, please submit a feature request at https:
 	* fetch that fails when the editor is cross-origin isolated. Since the server
 	* owns the upload it also generates sub-sizes, as with a regular upload.
 	*
-	* @param {Object}   $0           Parameters object.
-	* @param {string}   $0.url       URL of the external image to sideload.
-	* @param {Function} $0.onSuccess Function called with the new attachment on success.
-	* @param {Function} $0.onError   Function called with an error message on failure.
+	* @param $0           Parameters object.
+	* @param $0.url       URL of the external image to sideload.
+	* @param $0.onSuccess Function called with the new attachment on success.
+	* @param $0.onError   Function called with an error message on failure.
 	*/
 	function mediaSideloadFromUrl({ url, onSuccess, onError = noop$1 }) {
 		const currentPost = (0, _wordpress_data.select)(store).getCurrentPost();
