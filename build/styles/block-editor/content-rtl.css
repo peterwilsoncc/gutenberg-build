@@ -837,6 +837,19 @@ _::-webkit-full-page-media, _:future, :root [data-has-multi-selection=true] .blo
   cursor: text;
 }
 
+.block-editor-grid-visualizer__drop-preview-container {
+  display: grid;
+  position: absolute;
+  grid-area: 1/1/-1/-1;
+  pointer-events: none;
+  z-index: 30;
+}
+
+.block-editor-grid-visualizer__drop-preview {
+  background: var(--wp-admin-theme-color);
+  opacity: 0.2;
+}
+
 .block-editor-iframe__body {
   position: relative;
 }

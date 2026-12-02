@@ -61470,6 +61470,14 @@ Icon: ButtonIcon });
 		]);
 	}
 
+// packages/block-editor/build-module/components/block-draggable/drag-offset.mjs
+/**
+	* The pointer's offset from a directly dragged block's visual, in pixels in
+	* its owner document. Clear this transient geometry when the drag ends.
+	* DataTransfer cannot supply it during dragover, when its data is protected.
+	*/
+	const blockDragOffsets = /* @__PURE__ */ new WeakMap();
+
 // packages/block-editor/build-module/components/block-list/use-block-props/use-selected-block-event-handlers.mjs
 	const PILE_OFFSET = 8;
 	function isColorTransparent(color) {
@@ -61491,7 +61499,7 @@ Icon: ButtonIcon });
 	*/
 	function useEventHandlers({ clientId, isSelected, isMultiSelected }) {
 		const { getBlockRootClientId, getSelectedBlockClientIds, canMoveBlocks, isZoomOut, hasMultiSelection, __unstableIsFullySelected, isSectionBlock, editedContentOnlySection, getBlock } = unlock$2((0, _wordpress_data.useSelect)(store));
-		const { removeBlock, resetZoomLevel, startDraggingBlocks, stopDraggingBlocks, editContentOnlySection } = unlock$2((0, _wordpress_data.useDispatch)(store));
+		const { removeBlock, resetZoomLevel, startDraggingBlocks, stopDraggingBlocks, stopDragging, hideInsertionPoint, editContentOnlySection } = unlock$2((0, _wordpress_data.useDispatch)(store));
 		return (0, _wordpress_compose.useRefEffect)((node) => {
 			if (!isSelected && !isMultiSelected) return;
 			let endDrag;
@@ -61639,6 +61647,9 @@ Icon: ButtonIcon });
 				dataTransfer.setData("wp-blocks", data);
 				const { ownerDocument } = node;
 				const defaultView = ownerDocument.defaultView;
+				const frame = defaultView.frameElement;
+				const outerDocument = frame?.ownerDocument;
+				const dragDocuments = /* @__PURE__ */ new Set([ownerDocument, outerDocument]);
 				defaultView.getSelection().removeAllRanges();
 				const dragElement = ownerDocument.createElement("div");
 				dragElement.style.width = "1px";
@@ -61688,6 +61699,11 @@ Icon: ButtonIcon });
 				const originX = event.clientX - rect.left;
 				const originY = event.clientY - rect.top;
 				const dragScale = rect.height > 200 ? 200 / rect.height : 1;
+				if (isDirectBlockDrag) blockDragOffsets.set(node, {
+					left: originX * dragScale,
+					right: (rect.width - originX) * dragScale,
+					top: originY * dragScale
+				});
 				node.style.zIndex = "1000";
 				node.style.transformOrigin = `${originX * inverted}px ${originY * inverted}px`;
 				node.style.transition = "transform 0.2s ease-out";
@@ -61710,9 +61726,18 @@ Icon: ButtonIcon });
 				let lastClientX = originClientX;
 				let lastClientY = originClientY;
 				function dragOver(e) {
-					if (e.clientX === lastClientX && e.clientY === lastClientY) return;
-					lastClientX = e.clientX;
-					lastClientY = e.clientY;
+					let { clientX, clientY } = e;
+					if (frame && e.currentTarget === outerDocument) {
+						if (e.target === frame) return;
+						const frameRect = frame.getBoundingClientRect();
+						const scaleX = frameRect.width / frame.offsetWidth;
+						const scaleY = frameRect.height / frame.offsetHeight;
+						clientX = (clientX - frameRect.left) / scaleX - frame.clientLeft;
+						clientY = (clientY - frameRect.top) / scaleY - frame.clientTop;
+					}
+					if (clientX === lastClientX && clientY === lastClientY) return;
+					lastClientX = clientX;
+					lastClientY = clientY;
 					over();
 				}
 				function over() {
@@ -61736,10 +61761,14 @@ Icon: ButtonIcon });
 					if (!e.buttons) end();
 				}
 				function end() {
+					if (!endDrag) return;
 					endDrag = void 0;
-					ownerDocument.removeEventListener("dragover", dragOver);
-					ownerDocument.removeEventListener("dragend", end);
-					ownerDocument.removeEventListener("drop", end);
+					blockDragOffsets.delete(node);
+					for (const dragDocument of dragDocuments) {
+						dragDocument?.removeEventListener("dragover", dragOver);
+						dragDocument?.removeEventListener("dragend", end);
+						dragDocument?.removeEventListener("drop", end);
+					}
 					ownerDocument.removeEventListener("mousemove", endOnMouseMove);
 					ownerDocument.removeEventListener("scroll", over);
 					for (const [property, value] of Object.entries(originalNodeProperties)) node.style[property] = value;
@@ -61748,15 +61777,19 @@ Icon: ButtonIcon });
 					pile?.end();
 					dragElement.remove();
 					stopDraggingBlocks();
+					stopDragging();
+					hideInsertionPoint();
 					document.body.classList.remove("is-dragging-components-draggable");
 					ownerDocument.documentElement.classList.remove("is-dragging");
 				}
-				ownerDocument.addEventListener("dragover", dragOver);
-				ownerDocument.addEventListener("dragend", end);
-				ownerDocument.addEventListener("drop", end);
+				endDrag = end;
+				for (const dragDocument of dragDocuments) {
+					dragDocument?.addEventListener("dragover", dragOver);
+					dragDocument?.addEventListener("dragend", end);
+					dragDocument?.addEventListener("drop", end);
+				}
 				ownerDocument.addEventListener("mousemove", endOnMouseMove);
 				ownerDocument.addEventListener("scroll", over);
-				endDrag = end;
 				startDraggingBlocks(clientIds);
 				document.body.classList.add("is-dragging-components-draggable");
 				ownerDocument.documentElement.classList.add("is-dragging");
@@ -61807,6 +61840,8 @@ Icon: ButtonIcon });
 			canMoveBlocks,
 			startDraggingBlocks,
 			stopDraggingBlocks,
+			stopDragging,
+			hideInsertionPoint,
 			isSectionBlock,
 			editedContentOnlySection,
 			editContentOnlySection
@@ -91706,9 +91741,6 @@ If there's a particular need for this, please submit a feature request at https:
 		for (const rect of rects) bottomMostRow = Math.max(bottomMostRow, rect.rowEnd);
 		return Math.max(minimumRowCount, bottomMostRow);
 	}
-	function getComputedCSS$1(element, property) {
-		return element.ownerDocument.defaultView.getComputedStyle(element).getPropertyValue(property);
-	}
 	/**
 	* Converts a computed `column-gap` or `row-gap` value to pixels. Lengths
 	* compute to pixels, but percentages are preserved and `normal` is 0 in grids.
@@ -91768,16 +91800,17 @@ If there's a particular need for this, please submit a feature request at https:
 	* @param gridElement             The grid element.
 	* @param collapseEmptyColumnGaps Whether zero-width auto-fit columns have
 	*                                collapsed gutters.
+	* @param computedStyle           A previously read style declaration.
 	*
 	* @return The measurement, or undefined when the grid can't be measured.
 	*/
-	function getGridMeasurement(gridElement, collapseEmptyColumnGaps = false) {
+	function getGridMeasurement(gridElement, collapseEmptyColumnGaps = false, computedStyle) {
 		if (!gridElement.offsetWidth || !gridElement.offsetHeight) return;
 		const bounds = gridElement.getBoundingClientRect();
 		const scaleX = bounds.width / gridElement.offsetWidth;
 		const scaleY = bounds.height / gridElement.offsetHeight;
 		if (!scaleX || !scaleY) return;
-		const computedStyle = gridElement.ownerDocument.defaultView.getComputedStyle(gridElement);
+		computedStyle ??= gridElement.ownerDocument.defaultView.getComputedStyle(gridElement);
 		const inset = (side) => parseFloat(computedStyle.getPropertyValue(`border-${side}-width`)) + parseFloat(computedStyle.getPropertyValue(`padding-${side}`));
 		const isRightToLeft = computedStyle.direction === "rtl";
 		return {
@@ -91873,27 +91906,20 @@ If there's a particular need for this, please submit a feature request at https:
 		return getGridRect(gridItemElement.parentElement, new window.DOMRect(gridItemElement.offsetLeft, gridItemElement.offsetTop, gridItemElement.offsetWidth, gridItemElement.offsetHeight));
 	}
 	function getGridInfo(gridElement) {
-		const gridTemplateColumns = getComputedCSS$1(gridElement, "grid-template-columns");
-		const gridTemplateRows = getComputedCSS$1(gridElement, "grid-template-rows");
-		const borderTopWidth = getComputedCSS$1(gridElement, "border-top-width");
-		const borderRightWidth = getComputedCSS$1(gridElement, "border-right-width");
-		const borderBottomWidth = getComputedCSS$1(gridElement, "border-bottom-width");
-		const borderLeftWidth = getComputedCSS$1(gridElement, "border-left-width");
-		const paddingTop = getComputedCSS$1(gridElement, "padding-top");
-		const paddingRight = getComputedCSS$1(gridElement, "padding-right");
-		const paddingBottom = getComputedCSS$1(gridElement, "padding-bottom");
-		const paddingLeft = getComputedCSS$1(gridElement, "padding-left");
+		const { gridTemplateColumns, gridTemplateRows, borderTopWidth, borderRightWidth, borderBottomWidth, borderLeftWidth, paddingTop, paddingRight, paddingBottom, paddingLeft, color, gap } = gridElement.ownerDocument.defaultView.getComputedStyle(gridElement);
 		const numColumns = gridTemplateColumns.split(" ").length;
-		const numRows = gridTemplateRows.split(" ").length;
+		const rows = gridTemplateRows.split(" ");
+		const numRows = rows.length;
 		return {
 			numColumns,
 			numRows,
 			numItems: numColumns * numRows,
-			currentColor: getComputedCSS$1(gridElement, "color"),
+			currentColor: color,
 			style: {
 				gridTemplateColumns,
 				gridTemplateRows,
-				gap: getComputedCSS$1(gridElement, "gap"),
+				gridAutoRows: rows[0],
+				gap,
 				inset: `
 				calc(${paddingTop} + ${borderTopWidth})
 				calc(${paddingRight} + ${borderRightWidth})
@@ -97905,6 +97931,7 @@ If there's a particular need for this, please submit a feature request at https:
 		}
 		const blockToolbarRef = usePopoverScroll(__unstableContentRef);
 		const blockToolbarAfterRef = usePopoverScroll(__unstableContentRef);
+		const gridVisualizerRef = usePopoverScroll(__unstableContentRef);
 		return /* @__PURE__ */ (0, react_jsx_runtime.jsxs)("div", {
 			...props,
 			onKeyDown: (0, _wordpress_keycodes.withIgnoreIMEEvents)(onKeyDown),
@@ -97934,6 +97961,13 @@ If there's a particular need for this, please submit a feature request at https:
 						/* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.Popover.Slot, {
 							name: "__unstable-block-tools-after",
 							ref: blockToolbarAfterRef
+						}),
+						/* @__PURE__ */ (0, react_jsx_runtime.jsx)("div", {
+							className: "block-editor-block-tools__grid-visualizer",
+							children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.Popover.Slot, {
+								name: "block-editor-grid-visualizer",
+								ref: gridVisualizerRef
+							})
 						}),
 						isZoomOutMode && !isDragging && /* @__PURE__ */ (0, react_jsx_runtime.jsx)(ZoomOutModeInserters, { __unstableContentRef })
 					]
@@ -121385,11 +121419,361 @@ If there's a particular need for this, please submit a feature request at https:
 	(0, _wordpress_hooks.addFilter)("blocks.registerBlockType", "core/layout/addAttribute", addAttribute);
 	(0, _wordpress_hooks.addFilter)("editor.BlockListBlock", "core/editor/layout/with-layout-styles", withLayoutStyles);
 
+// packages/block-editor/build-module/components/grid/use-manual-grid-drop.mjs
+/**
+	* Returns a callback that applies a manual grid drop.
+	*
+	* The callback updates each dropped block's grid position and spans for its
+	* selected style state.
+	* For default viewport drops, it places dropped blocks among existing siblings
+	* by starting row, then by starting column, so the DOM follows the grid's
+	* reading order. The existing siblings keep their relative order.
+	*
+	* @param gridClientId Client ID of the destination grid.
+	* @param numColumns   Number of columns in the destination grid.
+	* @return Drop handler that takes the placed items and source root client ID.
+	*/
+	function useManualGridDrop(gridClientId, numColumns) {
+		const registry = (0, _wordpress_data.useRegistry)();
+		const { getBlockAttributes, getBlockOrder, getBlockRootClientId, getSelectedBlockClientIds } = (0, _wordpress_data.useSelect)(store);
+		const { updateBlockAttributes, moveBlocksToPosition, moveBlockToPosition, selectBlock, __unstableMarkLastChangeAsPersistent } = (0, _wordpress_data.useDispatch)(store);
+		const getNumberOfBlocksBeforeCell = useGetNumberOfBlocksBeforeCell(gridClientId, numColumns);
+		const getCellIndex = ({ columnStart, rowStart }) => (rowStart - 1) * numColumns + columnStart - 1;
+		function moveSelectionIntoReadingOrder(items, clientIds) {
+			const draggedIds = new Set(clientIds);
+			const selectedIds = getSelectedBlockClientIds();
+			const isMovingWholeSelection = selectedIds.length === draggedIds.size && selectedIds.every((clientId) => draggedIds.has(clientId));
+			const siblings = getBlockOrder(gridClientId).filter((clientId) => !draggedIds.has(clientId));
+			const siblingCells = siblings.map((clientId) => {
+				const style = getBlockAttributes(clientId)?.style;
+				const { columnStart, rowStart } = isPlainObject(style) && isPlainObject(style.layout) ? style.layout : {};
+				return typeof columnStart === "number" && Number.isFinite(columnStart) && typeof rowStart === "number" && Number.isFinite(rowStart) ? getCellIndex({
+					columnStart,
+					rowStart
+				}) : 1e400;
+			}).sort((a, b) => a - b);
+			const orderedItems = items.toSorted((a, b) => getCellIndex(a.rect) - getCellIndex(b.rect));
+			let siblingIndex = siblings.length;
+			let nextClientId;
+			for (let i = orderedItems.length - 1; i >= 0; i--) {
+				const { clientId, rect } = orderedItems[i];
+				const cellIndex = getCellIndex(rect);
+				while (siblingIndex > 0 && siblingCells[siblingIndex - 1] >= cellIndex) nextClientId = siblings[--siblingIndex];
+				const order = getBlockOrder(gridClientId);
+				const fromIndex = order.indexOf(clientId);
+				const nextIndex = nextClientId ? order.indexOf(nextClientId) : order.length;
+				const toIndex = fromIndex < nextIndex ? nextIndex - 1 : nextIndex;
+				if (fromIndex !== toIndex) moveBlockToPosition(clientId, gridClientId, gridClientId, toIndex);
+				nextClientId = clientId;
+			}
+			if (isMovingWholeSelection && getSelectedBlockClientIds().some((clientId) => !draggedIds.has(clientId))) selectBlock(orderedItems[0].clientId);
+		}
+		return (items, sourceRootClientId) => {
+			const clientIds = items.map(({ clientId }) => clientId);
+			const updates = {};
+			for (const { clientId, attributes, selectedState, rect } of items) updates[clientId] = { style: getUpdatedChildLayoutStyle(isPlainObject(attributes.style) ? attributes.style : void 0, {
+				columnStart: rect.columnStart,
+				rowStart: rect.rowStart,
+				columnSpan: rect.columnSpan,
+				rowSpan: rect.rowSpan
+			}, selectedState) };
+			const hasViewportPlacement = items.some(({ selectedState }) => hasViewportBlockStyleState(selectedState));
+			const reorderSelection = !hasViewportPlacement && items.length > 1;
+			registry.batch(() => {
+				updateBlockAttributes(clientIds, updates, { uniqueByBlock: true });
+				if (sourceRootClientId !== gridClientId || !hasViewportPlacement && !reorderSelection) {
+					const firstRect = items.reduce((first, { rect }) => getCellIndex(rect) < getCellIndex(first) ? rect : first, items[0].rect);
+					moveBlocksToPosition(clientIds, sourceRootClientId, gridClientId, getNumberOfBlocksBeforeCell(firstRect.columnStart, firstRect.rowStart));
+				}
+				if (reorderSelection && getBlockRootClientId(clientIds[0]) === gridClientId) moveSelectionIntoReadingOrder(items, clientIds);
+				__unstableMarkLastChangeAsPersistent();
+			});
+		};
+	}
+
+// packages/block-editor/build-module/components/grid/grid-item-size.mjs
+/**
+	* Gets the number of tracks needed by content, allowing for subpixel rounding.
+	*
+	* @param contentSize Content size in pixels.
+	* @param trackSize   Track size in pixels.
+	* @param gap         Gap between tracks in pixels.
+	* @return Required span.
+	*/
+	function getGridSpan(contentSize, trackSize, gap) {
+		return contentSize > trackSize + 1 ? Math.ceil((contentSize + gap) / (trackSize + gap)) : 1;
+	}
+	/**
+	* Measures an item with temporary styles, restoring them before painting.
+	*
+	* @param element   Grid item element.
+	* @param overrides Style declarations to override for the measurement.
+	* @return Grid item dimensions.
+	*/
+	function measureGridItemWithStyles(element, overrides) {
+		const hadStyleAttribute = element.hasAttribute("style");
+		const restoreStyles = overrides.map(([style, property, value]) => {
+			const previousValue = style.getPropertyValue(property);
+			const previousPriority = style.getPropertyPriority(property);
+			style.setProperty(property, value);
+			return () => {
+				if (previousValue) style.setProperty(property, previousValue, previousPriority);
+				else style.removeProperty(property);
+			};
+		});
+		let dimensions;
+		try {
+			dimensions = {
+				offsetWidth: element.offsetWidth,
+				offsetHeight: element.offsetHeight,
+				scrollWidth: element.scrollWidth,
+				scrollHeight: element.scrollHeight
+			};
+		} finally {
+			restoreStyles.forEach((restore) => restore());
+			if (!hadStyleAttribute && !element.style.length) element.removeAttribute("style");
+		}
+		return dimensions;
+	}
+	/**
+	* Measures the live block at a given width without stretching its height.
+	* Keeping the original DOM preserves state such as loaded media dimensions.
+	*
+	* @param element Grid item element.
+	* @param width   Available width in pixels, including padding and borders.
+	* @return Grid item dimensions.
+	*/
+	function measureGridItemAtWidth(element, width) {
+		return measureGridItemWithStyles(element, [
+			[
+				element.style,
+				"width",
+				`${width}px`
+			],
+			[
+				element.style,
+				"max-width",
+				"none"
+			],
+			[
+				element.style,
+				"box-sizing",
+				"border-box"
+			],
+			[
+				element.style,
+				"align-self",
+				"start"
+			]
+		]);
+	}
+	/**
+	* Measures a grid item at a given placement. Temporary styles are restored
+	* before the browser paints.
+	*
+	* @param element   Grid item element.
+	* @param rect      Placement to measure.
+	* @param rowHeight Height of a grid row in pixels.
+	* @return Grid item dimensions.
+	*/
+	function measureGridItemAtRect(element, rect, rowHeight) {
+		const gridStyle = element.parentElement.style;
+		return measureGridItemWithStyles(element, [
+			[
+				element.style,
+				"grid-column",
+				`${rect.columnStart} / span ${rect.columnSpan}`
+			],
+			[
+				element.style,
+				"grid-row",
+				`${rect.rowStart} / span ${rect.rowSpan}`
+			],
+			[
+				gridStyle,
+				"grid-template-rows",
+				`repeat(${rect.rowEnd}, ${rowHeight}px)`
+			],
+			[
+				gridStyle,
+				"grid-auto-rows",
+				`${rowHeight}px`
+			]
+		]);
+	}
+	/**
+	* Gets the content's row span, excluding overflow that cannot be resolved by
+	* adding rows (for example, percentage heights combined with margins).
+	*
+	* @param element       Grid item element.
+	* @param rect          Placement at which the content height was measured.
+	* @param contentHeight Measured content height in pixels.
+	* @param rowHeight     Height of a grid row in pixels.
+	* @param rowGap        Gap between rows in pixels.
+	* @return Required row span.
+	*/
+	function getGridItemRowSpan(element, rect, contentHeight, rowHeight, rowGap) {
+		const rowSpan = getGridSpan(contentHeight, rowHeight, rowGap);
+		if (rowSpan === 1) return rowSpan;
+		const dimensions = measureGridItemAtRect(element, new GridRect({
+			...rect,
+			rowSpan
+		}), rowHeight);
+		const overflow = Math.max(dimensions.offsetHeight, dimensions.scrollHeight) - (rowSpan * (rowHeight + rowGap) - rowGap);
+		return overflow > 1 && overflow >= contentHeight - rowHeight - 1 ? 1 : rowSpan;
+	}
+
+// packages/block-editor/build-module/components/grid/manual-grid-drop.mjs
+	function isPositiveInteger$1(value) {
+		return typeof value === "number" && Number.isInteger(value) && value > 0;
+	}
+	function getSpan(value) {
+		return isPositiveInteger$1(value) ? value : 1;
+	}
+	/**
+	* Reads the destination track sizes and gaps shared by incoming blocks.
+	*
+	* @param gridElement Destination grid.
+	* @return Track sizes and gaps, or null if the grid can't be measured.
+	*/
+	function getManualGridDropTrackSizes(gridElement) {
+		const view = gridElement.ownerDocument.defaultView;
+		if (!view || !(gridElement instanceof view.HTMLElement)) return null;
+		const computedStyle = view.getComputedStyle(gridElement);
+		const measurement = getGridMeasurement(gridElement, false, computedStyle);
+		if (!measurement) return null;
+		const { columns, rows } = measurement;
+		const columnWidth = columns[0]?.end - columns[0]?.start;
+		const rowHeight = rows[0]?.end - rows[0]?.start;
+		if (!Number.isFinite(columnWidth) || !Number.isFinite(rowHeight) || columnWidth <= 0 || rowHeight <= 0) return null;
+		return {
+			columnWidth,
+			rowHeight,
+			columnGap: columns[1] ? columns[1].start - columnWidth : parseFloat(computedStyle.columnGap) || 0,
+			rowGap: rows[1] ? rows[1].start - rowHeight : parseFloat(computedStyle.rowGap) || 0
+		};
+	}
+	/**
+	* Finds a compact width for an incoming block without changing its rendered
+	* height or introducing overflow. Temporary styles are restored before painting.
+	*
+	* @param blockElement Incoming block's element, if it can be measured.
+	* @param layout       Dragged block's resolved layout style.
+	* @param columnCount  Number of destination columns.
+	* @param trackSizes   Measured destination track sizes and gaps.
+	* @return Column and row spans for the dragged block.
+	*/
+	function getManualGridDropSpans(blockElement, layout, columnCount, trackSizes) {
+		const itemLayout = isPlainObject(layout) ? layout : {};
+		const columnSpan = Math.min(getSpan(itemLayout.columnSpan), columnCount);
+		const rowSpan = getSpan(itemLayout.rowSpan);
+		const sourceView = blockElement?.ownerDocument.defaultView;
+		if (!trackSizes || !sourceView || !(blockElement instanceof sourceView.HTMLElement)) return {
+			columnSpan,
+			rowSpan
+		};
+		const renderedWidth = blockElement.offsetWidth;
+		if (renderedWidth <= 0) return {
+			columnSpan,
+			rowSpan
+		};
+		const { columnWidth, columnGap, rowHeight, rowGap } = trackSizes;
+		const renderedHeight = blockElement.offsetHeight;
+		const renderedContentHeight = Math.max(renderedHeight, blockElement.scrollHeight);
+		const getWidth = (span) => span * (columnWidth + columnGap) - columnGap;
+		let minimumSpan = columnSpan;
+		let maximumSpan = Math.min(columnCount, Math.max(columnSpan, getGridSpan(renderedWidth, columnWidth, columnGap)));
+		let fittingMeasurement;
+		while (minimumSpan < maximumSpan) {
+			const candidateSpan = Math.floor((minimumSpan + maximumSpan) / 2);
+			const width = Math.min(renderedWidth, getWidth(candidateSpan));
+			const dimensions = measureGridItemAtWidth(blockElement, width);
+			if (Math.abs(dimensions.offsetHeight - renderedHeight) <= 1 && dimensions.offsetWidth <= width + 1 && dimensions.scrollWidth <= width + 1 && dimensions.scrollHeight <= renderedContentHeight + 1) {
+				maximumSpan = candidateSpan;
+				fittingMeasurement = {
+					width,
+					dimensions
+				};
+			} else minimumSpan = candidateSpan + 1;
+		}
+		const width = getWidth(minimumSpan);
+		const dimensions = fittingMeasurement?.width === width ? fittingMeasurement.dimensions : measureGridItemAtWidth(blockElement, width);
+		return {
+			columnSpan: minimumSpan,
+			rowSpan: Math.max(rowSpan, getGridSpan(Math.max(dimensions.offsetHeight, dimensions.scrollHeight), rowHeight, rowGap))
+		};
+	}
+	/**
+	* Places a selection within the grid's columns, allowing additional rows.
+	* Existing manual placements move together; other selections fill rows in order.
+	*
+	* @param items                     Measured footprints and source layouts.
+	* @param column                    Hovered column.
+	* @param row                       Hovered row.
+	* @param columnCount               Number of destination columns.
+	* @param preserveRelativePositions Whether the source uses manual placement.
+	* @return A placement for every dragged block, in selection order.
+	*/
+	function getManualGridDropRects(items, column, row, columnCount, preserveRelativePositions) {
+		if (!items.length) return [];
+		if (preserveRelativePositions) {
+			const sourceRects = items.map(({ spans, layout }) => {
+				if (!isPlainObject(layout) || !isPositiveInteger$1(layout.columnStart) || !isPositiveInteger$1(layout.rowStart)) return null;
+				return new GridRect({
+					columnStart: layout.columnStart,
+					rowStart: layout.rowStart,
+					...spans
+				});
+			});
+			if (sourceRects.every((rect) => rect !== null)) {
+				let left = 1e400;
+				let top = 1e400;
+				let right = 0;
+				for (const rect of sourceRects) {
+					left = Math.min(left, rect.columnStart);
+					top = Math.min(top, rect.rowStart);
+					right = Math.max(right, rect.columnEnd);
+				}
+				const width = right - left + 1;
+				if (width <= columnCount) {
+					const columnOffset = Math.min(column, columnCount - width + 1) - left;
+					return sourceRects.map((rect) => new GridRect({
+						columnStart: rect.columnStart + columnOffset,
+						rowStart: rect.rowStart + row - top,
+						columnSpan: rect.columnSpan,
+						rowSpan: rect.rowSpan
+					}));
+				}
+			}
+		}
+		let nextColumn = Math.min(column, columnCount - items[0].spans.columnSpan + 1);
+		let nextRow = row;
+		let rowSpan = 0;
+		return items.map(({ spans }) => {
+			if (nextColumn + spans.columnSpan - 1 > columnCount) {
+				nextColumn = 1;
+				nextRow += rowSpan;
+				rowSpan = 0;
+			}
+			const placement = new GridRect({
+				columnStart: nextColumn,
+				rowStart: nextRow,
+				...spans
+			});
+			nextColumn += spans.columnSpan;
+			rowSpan = Math.max(rowSpan, spans.rowSpan);
+			return placement;
+		});
+	}
+
 // packages/block-editor/build-module/components/grid/grid-visualizer.mjs
 	function GridVisualizer({ clientId, contentRef, parentLayout, childGridClientId }) {
-		const isDistractionFree = (0, _wordpress_data.useSelect)((select) => select(store).getSettings().isDistractionFree, []);
+		const isHidden = (0, _wordpress_data.useSelect)((select) => {
+			const { getSettings, isBlockBeingDragged, isAncestorBeingDragged } = select(store);
+			return getSettings().isDistractionFree || isBlockBeingDragged(clientId) || isAncestorBeingDragged(clientId);
+		}, [clientId]);
 		const gridElement = useBlockElement(clientId);
-		if (isDistractionFree || !gridElement) return null;
+		if (isHidden || !gridElement) return null;
 		const isManualGrid = parentLayout?.isManualPlacement && window.__experimentalEnableGridInteractivity;
 		return /* @__PURE__ */ (0, react_jsx_runtime.jsx)(GridVisualizerGrid, {
 			gridClientId: clientId,
@@ -121401,7 +121785,7 @@ If there's a particular need for this, please submit a feature request at https:
 	}
 	const GridVisualizerGrid = (0, _wordpress_element.forwardRef)(({ gridClientId, gridElement, isManualGrid, childGridClientId }, ref) => {
 		const [gridInfo, setGridInfo] = (0, _wordpress_element.useState)(() => getGridInfo(gridElement));
-		const [isDroppingAllowed, setIsDroppingAllowed] = (0, _wordpress_element.useState)(false);
+		const isDragging = (0, _wordpress_data.useSelect)((select) => select(store).isDraggingBlocks(), []);
 		const childGridElement = useBlockElement(childGridClientId);
 		const childGridRect = (0, _wordpress_element.useMemo)(() => {
 			if (!childGridElement) return null;
@@ -121419,32 +121803,23 @@ If there's a particular need for this, please submit a feature request at https:
 				contentBoxSpy.disconnect();
 			};
 		}, [gridElement]);
-		(0, _wordpress_element.useEffect)(() => {
-			function onGlobalDrag() {
-				setIsDroppingAllowed(true);
-			}
-			function onGlobalDragEnd() {
-				setIsDroppingAllowed(false);
-			}
-			document.addEventListener("drag", onGlobalDrag);
-			document.addEventListener("dragend", onGlobalDragEnd);
-			return () => {
-				document.removeEventListener("drag", onGlobalDrag);
-				document.removeEventListener("dragend", onGlobalDragEnd);
-			};
-		}, []);
 		return /* @__PURE__ */ (0, react_jsx_runtime.jsx)(cover_default, {
-			className: clsx("block-editor-grid-visualizer", { "is-dropping-allowed": isDroppingAllowed }),
+			className: clsx("block-editor-grid-visualizer", {
+				"is-dropping-allowed": isDragging,
+				"is-manual-grid": isManualGrid
+			}),
 			clientId: gridClientId,
-			__unstablePopoverSlot: "__unstable-block-tools-after",
+			__unstablePopoverSlot: isManualGrid ? "block-editor-grid-visualizer" : "__unstable-block-tools-after",
 			children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)("div", {
 				ref,
 				className: "block-editor-grid-visualizer__grid",
 				style: gridInfo.style,
 				children: isManualGrid ? /* @__PURE__ */ (0, react_jsx_runtime.jsx)(ManualGridVisualizer, {
 					gridClientId,
+					gridElement,
 					gridInfo,
-					childGridRect
+					childGridRect,
+					isDragging
 				}) : /* @__PURE__ */ (0, react_jsx_runtime.jsx)(AutoGridVisualizer, {
 					gridInfo,
 					childGridRect
@@ -121459,13 +121834,16 @@ If there's a particular need for this, please submit a feature request at https:
 			return /* @__PURE__ */ (0, react_jsx_runtime.jsx)(GridVisualizerCell, { color }, `${row}-${column}`);
 		}));
 	}
-	function ManualGridVisualizer({ gridClientId, gridInfo, childGridRect }) {
-		const [highlightedRect, setHighlightedRect] = (0, _wordpress_element.useState)(null);
+	function ManualGridVisualizer({ gridClientId, gridElement, gridInfo, childGridRect, isDragging }) {
+		const [highlightedItems, setHighlightedItems] = (0, _wordpress_element.useState)(null);
+		const dropZoneRef = useGridVisualizerDropZone(gridClientId, gridElement, gridInfo, isDragging, setHighlightedItems);
 		const gridItemStyles = (0, _wordpress_data.useSelect)((select) => {
+			if (isDragging) return null;
 			const { getBlockOrder, getBlockStyles } = unlock$2(select(store));
 			return getBlockStyles(getBlockOrder(gridClientId));
-		}, [gridClientId]);
+		}, [gridClientId, isDragging]);
 		const occupiedRects = (0, _wordpress_element.useMemo)(() => {
+			if (!gridItemStyles) return null;
 			const rects = [];
 			for (const style of Object.values(gridItemStyles)) {
 				const { columnStart, rowStart, columnSpan = 1, rowSpan = 1 } = style?.layout ?? {};
@@ -121479,102 +121857,192 @@ If there's a particular need for this, please submit a feature request at https:
 			}
 			return rects;
 		}, [gridItemStyles]);
-		return range(1, gridInfo.numRows).map((row) => range(1, gridInfo.numColumns).map((column) => {
+		const cells = (0, _wordpress_element.useMemo)(() => range(1, gridInfo.numRows).map((row) => range(1, gridInfo.numColumns).map((column) => {
 			const isChildGridCell = childGridRect?.contains(column, row);
-			let color = gridInfo.currentColor;
-			if (isChildGridCell) color = "transparent";
-			const isCellOccupied = occupiedRects.some((rect) => rect.contains(column, row));
-			const isHighlighted = highlightedRect?.contains(column, row) ?? false;
+			const showAppender = occupiedRects !== null && (isChildGridCell || !occupiedRects.some((rect) => rect.contains(column, row)));
 			return /* @__PURE__ */ (0, react_jsx_runtime.jsx)(GridVisualizerCell, {
-				color,
-				className: isHighlighted && "is-highlighted",
-				children: isCellOccupied && !isChildGridCell ? /* @__PURE__ */ (0, react_jsx_runtime.jsx)(GridVisualizerDropZone, {
+				column,
+				row,
+				color: isChildGridCell ? "transparent" : gridInfo.currentColor,
+				children: showAppender && /* @__PURE__ */ (0, react_jsx_runtime.jsx)(GridVisualizerAppender, {
 					column,
 					row,
 					gridClientId,
-					gridInfo,
-					setHighlightedRect
-				}) : /* @__PURE__ */ (0, react_jsx_runtime.jsx)(GridVisualizerAppender, {
-					column,
-					row,
-					gridClientId,
-					gridInfo,
-					setHighlightedRect
+					gridInfo
 				})
 			}, `${row}-${column}`);
-		}));
+		})), [
+			gridInfo,
+			childGridRect,
+			occupiedRects,
+			gridClientId
+		]);
+		return /* @__PURE__ */ (0, react_jsx_runtime.jsxs)(react_jsx_runtime.Fragment, { children: [
+			cells,
+			/* @__PURE__ */ (0, react_jsx_runtime.jsx)("div", {
+				className: "block-editor-grid-visualizer__drop-zone",
+				ref: dropZoneRef
+			}),
+			isDragging && highlightedItems && (0, _wordpress_element.createPortal)(/* @__PURE__ */ (0, react_jsx_runtime.jsx)("div", {
+				className: "block-editor-grid-visualizer__drop-preview-container",
+				"aria-hidden": "true",
+				style: {
+					...gridInfo.style,
+					inset: 0
+				},
+				children: highlightedItems.map(({ clientId, rect }) => /* @__PURE__ */ (0, react_jsx_runtime.jsx)("div", {
+					className: "block-editor-grid-visualizer__drop-preview",
+					style: {
+						gridColumn: `${rect.columnStart} / span ${rect.columnSpan}`,
+						gridRow: `${rect.rowStart} / span ${rect.rowSpan}`
+					}
+				}, clientId))
+			}), gridElement)
+		] });
 	}
-	function GridVisualizerCell({ color, children, className }) {
+	function GridVisualizerCell({ color, column, row, children }) {
 		return /* @__PURE__ */ (0, react_jsx_runtime.jsx)("div", {
-			className: clsx("block-editor-grid-visualizer__cell", className),
+			className: "block-editor-grid-visualizer__cell",
 			style: {
+				gridColumn: column,
+				gridRow: row,
 				boxShadow: `inset 0 0 0 1px color-mix(in srgb, ${color} 20%, #0000)`,
 				color
 			},
 			children
 		});
 	}
-	function useGridVisualizerDropZone(column, row, gridClientId, gridInfo, setHighlightedRect) {
-		const { getBlockAttributes, getBlockRootClientId, canInsertBlockType, getBlockName } = (0, _wordpress_data.useSelect)(store);
-		const { updateBlockAttributes, moveBlocksToPosition, __unstableMarkNextChangeAsNotPersistent } = (0, _wordpress_data.useDispatch)(store);
-		const getNumberOfBlocksBeforeCell = useGetNumberOfBlocksBeforeCell(gridClientId, gridInfo.numColumns);
-		return useDropZoneWithValidation({
-			validateDrag(srcClientId) {
-				const blockName = getBlockName(srcClientId);
-				if (!canInsertBlockType(blockName, gridClientId)) return false;
-				const attributes = getBlockAttributes(srcClientId);
-				const rect = new GridRect({
-					columnStart: column,
-					rowStart: row,
-					columnSpan: attributes.style?.layout?.columnSpan,
-					rowSpan: attributes.style?.layout?.rowSpan
+	function useGridVisualizerDropZone(gridClientId, gridElement, gridInfo, isDragging, setHighlightedItems) {
+		const { refsMap } = (0, _wordpress_element.useContext)(BlockRefs);
+		const tracksRef = (0, _wordpress_element.useRef)(null);
+		const { getBlockAttributes, getBlockRootClientId, canInsertBlocks, canMoveBlocks, canRemoveBlocks, getBlockParents, getDraggedBlockClientIds, getSelectedBlockStyleState } = unlock$2((0, _wordpress_data.useSelect)(store));
+		const dropCacheRef = (0, _wordpress_element.useRef)(null);
+		const commitDrop = useManualGridDrop(gridClientId, gridInfo.numColumns);
+		(0, _wordpress_element.useEffect)(() => {
+			if (!isDragging) {
+				dropCacheRef.current = null;
+				setHighlightedItems(null);
+			}
+		}, [isDragging, setHighlightedItems]);
+		function getDrop(event) {
+			const clientIds = getDraggedBlockClientIds();
+			const [srcClientId] = clientIds;
+			const targetParents = [gridClientId, ...getBlockParents(gridClientId)];
+			if (!srcClientId || clientIds.some((clientId) => targetParents.includes(clientId)) || !canMoveBlocks(clientIds) || !canInsertBlocks(clientIds, gridClientId)) return;
+			const sourceRootClientId = getBlockRootClientId(srcClientId);
+			if (clientIds.some((clientId) => getBlockRootClientId(clientId) !== sourceRootClientId) || sourceRootClientId !== gridClientId && !canRemoveBlocks(clientIds)) return;
+			const sourceLayout = sourceRootClientId ? getBlockAttributes(sourceRootClientId)?.layout : void 0;
+			const preserveRelativePositions = sourceRootClientId === gridClientId || isPlainObject(sourceLayout) && sourceLayout.type === "grid" && sourceLayout.isManualPlacement === true;
+			const dropZone = event.currentTarget;
+			const grid = dropZone.parentElement;
+			if (tracksRef.current?.gridInfo !== gridInfo) tracksRef.current = {
+				gridInfo,
+				columns: getGridTracks(grid, "column"),
+				rows: getGridTracks(grid, "row"),
+				isRightToLeft: grid.ownerDocument.defaultView.getComputedStyle(grid).direction === "rtl"
+			};
+			const { columns, rows, isRightToLeft } = tracksRef.current;
+			const bounds = dropZone.getBoundingClientRect();
+			const left = (isRightToLeft ? bounds.right - event.clientX : event.clientX - bounds.left) * dropZone.offsetWidth / bounds.width;
+			const top = (event.clientY - bounds.top) * dropZone.offsetHeight / bounds.height;
+			const blockElement = refsMap.get(srcClientId);
+			const dragOffset = blockElement ? blockDragOffsets.get(blockElement) : void 0;
+			let inlineOffset = 0;
+			let topOffset = 0;
+			if (dragOffset && blockElement) {
+				inlineOffset = isRightToLeft ? dragOffset.right : dragOffset.left;
+				topOffset = dragOffset.top;
+				const frame = blockElement.ownerDocument.defaultView?.frameElement;
+				if (frame && frame.ownerDocument === dropZone.ownerDocument) {
+					const frameBounds = frame.getBoundingClientRect();
+					inlineOffset *= frameBounds.width / frame.offsetWidth;
+					topOffset *= frameBounds.height / frame.offsetHeight;
+				}
+				inlineOffset *= dropZone.offsetWidth / bounds.width;
+				topOffset *= dropZone.offsetHeight / bounds.height;
+			}
+			const getTrack = (tracks, position, offset) => dragOffset ? getClosestTrack(tracks, position - offset) + 1 : tracks.findIndex((track, index) => position <= (track.end + (tracks[index + 1]?.start ?? 1e400)) / 2) + 1;
+			const column = getTrack(columns, left, inlineOffset);
+			const row = getTrack(rows, top, topOffset);
+			if (!column || !row) return;
+			if (dropCacheRef.current?.clientIds !== clientIds || dropCacheRef.current.gridElement !== gridElement || dropCacheRef.current.gridInfo !== gridInfo) dropCacheRef.current = {
+				clientIds,
+				gridElement,
+				gridInfo,
+				blocks: /* @__PURE__ */ new Map()
+			};
+			const cache = dropCacheRef.current;
+			for (const clientId of clientIds) {
+				const attributes = getBlockAttributes(clientId);
+				if (!attributes) return;
+				const selectedState = getSelectedBlockStyleState(clientId);
+				const cachedBlock = cache.blocks.get(clientId);
+				if (cachedBlock && cachedBlock.attributes === attributes && cachedBlock.selectedState?.viewport === selectedState?.viewport && cachedBlock.selectedState?.pseudo === selectedState?.pseudo) continue;
+				const style = isPlainObject(attributes.style) ? attributes.style : void 0;
+				const stateStyle = getStyleForState(style, {
+					...selectedState,
+					pseudo: DEFAULT_BLOCK_STYLE_STATE.pseudo
 				});
-				return new GridRect({
-					columnSpan: gridInfo.numColumns,
-					rowSpan: gridInfo.numRows
-				}).containsRect(rect);
-			},
-			onDragEnter(srcClientId) {
-				const attributes = getBlockAttributes(srcClientId);
-				setHighlightedRect(new GridRect({
-					columnStart: column,
-					rowStart: row,
-					columnSpan: attributes.style?.layout?.columnSpan,
-					rowSpan: attributes.style?.layout?.rowSpan
-				}));
-			},
-			onDragLeave() {
-				setHighlightedRect((prevHighlightedRect) => prevHighlightedRect?.columnStart === column && prevHighlightedRect?.rowStart === row ? null : prevHighlightedRect);
-			},
-			onDrop(srcClientId) {
-				setHighlightedRect(null);
-				const attributes = getBlockAttributes(srcClientId);
-				updateBlockAttributes(srcClientId, { style: {
-					...attributes.style,
-					layout: {
-						...attributes.style?.layout,
-						columnStart: column,
-						rowStart: row
-					}
-				} });
-				__unstableMarkNextChangeAsNotPersistent();
-				moveBlocksToPosition([srcClientId], getBlockRootClientId(srcClientId), gridClientId, getNumberOfBlocksBeforeCell(column, row));
+				const layout = {
+					...isPlainObject(style?.layout) ? style.layout : {},
+					...isPlainObject(stateStyle?.layout) ? stateStyle.layout : {}
+				};
+				const element = refsMap.get(clientId);
+				const incomingElement = element?.parentElement === gridElement ? void 0 : element;
+				if (incomingElement && cache.trackSizes === void 0) cache.trackSizes = getManualGridDropTrackSizes(gridElement);
+				cache.blocks.set(clientId, {
+					clientId,
+					attributes,
+					selectedState,
+					layout,
+					spans: getManualGridDropSpans(incomingElement, layout, gridInfo.numColumns, cache.trackSizes)
+				});
+				cache.preview = void 0;
+			}
+			const previousDrop = cache.preview;
+			if (previousDrop && previousDrop.sourceRootClientId === sourceRootClientId && previousDrop.preserveRelativePositions === preserveRelativePositions && previousDrop.column === column && previousDrop.row === row) return previousDrop;
+			const blocks = clientIds.map((clientId) => cache.blocks.get(clientId));
+			const rects = getManualGridDropRects(blocks, column, row, gridInfo.numColumns, preserveRelativePositions);
+			cache.preview = {
+				items: blocks.map(({ clientId, attributes, selectedState }, index) => ({
+					clientId,
+					attributes,
+					selectedState,
+					rect: rects[index]
+				})),
+				sourceRootClientId,
+				preserveRelativePositions,
+				column,
+				row
+			};
+			return cache.preview;
+		}
+		function highlightDrop(event) {
+			setHighlightedItems(getDrop(event)?.items ?? null);
+		}
+		function clearHighlight() {
+			setHighlightedItems(null);
+			if (dropCacheRef.current) dropCacheRef.current.preview = void 0;
+		}
+		return (0, _wordpress_compose.__experimentalUseDropZone)({
+			onDragEnter: highlightDrop,
+			onDragOver: highlightDrop,
+			onDragLeave: clearHighlight,
+			onDragEnd: clearHighlight,
+			onDrop(event) {
+				const drop = getDrop(event);
+				setHighlightedItems(null);
+				if (!drop) return;
+				commitDrop(drop.items, drop.sourceRootClientId);
 			}
 		});
 	}
-	function GridVisualizerDropZone({ column, row, gridClientId, gridInfo, setHighlightedRect }) {
-		return /* @__PURE__ */ (0, react_jsx_runtime.jsx)("div", {
-			className: "block-editor-grid-visualizer__drop-zone",
-			ref: useGridVisualizerDropZone(column, row, gridClientId, gridInfo, setHighlightedRect)
-		});
-	}
-	function GridVisualizerAppender({ column, row, gridClientId, gridInfo, setHighlightedRect }) {
+	function GridVisualizerAppender({ column, row, gridClientId, gridInfo }) {
 		const { updateBlockAttributes, moveBlocksToPosition, __unstableMarkNextChangeAsNotPersistent } = (0, _wordpress_data.useDispatch)(store);
 		const getNumberOfBlocksBeforeCell = useGetNumberOfBlocksBeforeCell(gridClientId, gridInfo.numColumns);
 		return /* @__PURE__ */ (0, react_jsx_runtime.jsx)(button_block_appender_default, {
 			rootClientId: gridClientId,
 			className: "block-editor-grid-visualizer__appender",
-			ref: useGridVisualizerDropZone(column, row, gridClientId, gridInfo, setHighlightedRect),
 			style: { color: gridInfo.currentColor },
 			onSelect: (block) => {
 				if (!block) return;
@@ -121584,22 +122052,6 @@ If there's a particular need for this, please submit a feature request at https:
 				} } });
 				__unstableMarkNextChangeAsNotPersistent();
 				moveBlocksToPosition([block.clientId], gridClientId, gridClientId, getNumberOfBlocksBeforeCell(column, row));
-			}
-		});
-	}
-	function useDropZoneWithValidation({ validateDrag, onDragEnter, onDragLeave, onDrop }) {
-		const { getDraggedBlockClientIds } = (0, _wordpress_data.useSelect)(store);
-		return (0, _wordpress_compose.__experimentalUseDropZone)({
-			onDragEnter() {
-				const [srcClientId] = getDraggedBlockClientIds();
-				if (srcClientId && validateDrag(srcClientId)) onDragEnter(srcClientId);
-			},
-			onDragLeave() {
-				onDragLeave();
-			},
-			onDrop() {
-				const [srcClientId] = getDraggedBlockClientIds();
-				if (srcClientId && validateDrag(srcClientId)) onDrop(srcClientId);
 			}
 		});
 	}
@@ -121931,61 +122383,6 @@ If there's a particular need for this, please submit a feature request at https:
 		return first.columnStart === second.columnStart && first.rowStart === second.rowStart && first.columnSpan === second.columnSpan && first.rowSpan === second.rowSpan;
 	}
 	/**
-	* Measures a grid item while it occupies a particular grid rectangle. The
-	* temporary inline styles are restored before the browser paints.
-	*
-	* @param element   Grid item element.
-	* @param rect      Grid rectangle to measure.
-	* @param rowHeight Height of a grid row in pixels.
-	*
-	* @return Grid item dimensions at the requested size.
-	*/
-	function measureElementAtRect(element, rect, rowHeight) {
-		const gridStyle = element.parentElement.style;
-		const restoreStyles = [
-			[
-				element.style,
-				"grid-column",
-				`${rect.columnStart} / span ${rect.columnSpan}`
-			],
-			[
-				element.style,
-				"grid-row",
-				`${rect.rowStart} / span ${rect.rowSpan}`
-			],
-			[
-				gridStyle,
-				"grid-template-rows",
-				`repeat(${rect.rowEnd}, ${rowHeight}px)`
-			],
-			[
-				gridStyle,
-				"grid-auto-rows",
-				`${rowHeight}px`
-			]
-		].map(([style, property, value]) => {
-			const previousValue = style.getPropertyValue(property);
-			const previousPriority = style.getPropertyPriority(property);
-			style.setProperty(property, value);
-			return () => {
-				if (previousValue) style.setProperty(property, previousValue, previousPriority);
-				else style.removeProperty(property);
-			};
-		});
-		let dimensions;
-		try {
-			dimensions = {
-				offsetWidth: element.offsetWidth,
-				offsetHeight: element.offsetHeight,
-				scrollWidth: element.scrollWidth,
-				scrollHeight: element.scrollHeight
-			};
-		} finally {
-			restoreStyles.forEach((restore) => restore());
-		}
-		return dimensions;
-	}
-	/**
 	* Expands an item's column span, preferring a collision-free placement that
 	* stays as close as possible to its current position.
 	*
@@ -122083,7 +122480,6 @@ If there's a particular need for this, please submit a feature request at https:
 				const rowGap = getCSSPixelValue(computedStyle.rowGap);
 				const columnGap = getCSSPixelValue(computedStyle.columnGap);
 				const columnCount = gridColumnTracks.length;
-				const rowPitch = rowHeight + rowGap;
 				const columnPitch = columnWidth + columnGap;
 				const rects = /* @__PURE__ */ new Map();
 				const itemLayouts = /* @__PURE__ */ new Map();
@@ -122143,12 +122539,12 @@ If there's a particular need for this, please submit a feature request at https:
 						columnSpan: 1,
 						rowSpan: 1
 					});
-					const oneCellDimensions = measureElementAtRect(element, oneCellRect, rowHeight);
+					const oneCellDimensions = measureGridItemAtRect(element, oneCellRect, rowHeight);
 					const capturedDimensions = resizeDimensions.get(childId);
 					const dimensionsBeforeResponsiveReflow = capturedDimensions?.attributes === attributes ? capturedDimensions : void 0;
 					resizeDimensions.delete(childId);
 					const contentWidth = Math.max(oneCellDimensions.offsetWidth, oneCellDimensions.scrollWidth, rect.columnSpan === 1 ? dimensionsBeforeResponsiveReflow?.scrollWidth ?? 0 : 0);
-					const measuredAutoColumnSpan = Math.min(columnCount, contentWidth > columnWidth + 1 ? Math.ceil((contentWidth + columnGap) / columnPitch) : 1);
+					const measuredAutoColumnSpan = Math.min(columnCount, getGridSpan(contentWidth, columnWidth, columnGap));
 					const gridSizeChanged = itemState && (Math.abs(itemState.gridWidth - gridWidth) > 1 || Math.abs(itemState.columnWidth - columnWidth) > 1 || Math.abs(itemState.rowHeight - rowHeight) > 1);
 					let preserveInitialColumnSpan = itemState?.preserveInitialColumnSpan ?? isPositiveInteger(itemLayout.columnSpan);
 					let preserveInitialRowSpan = itemState?.preserveInitialRowSpan ?? isPositiveInteger(itemLayout.rowSpan);
@@ -122178,19 +122574,9 @@ If there's a particular need for this, please submit a feature request at https:
 						columnSpan: rect.columnSpan,
 						rowSpan: 1
 					}) : getExpandedColumnRect(childId, oneCellRect, desiredColumnSpan, columnCount, rects);
-					const desiredWidthDimensions = areGridRectsEqual(oneCellRect, desiredWidthRect) ? oneCellDimensions : measureElementAtRect(element, desiredWidthRect, rowHeight);
+					const desiredWidthDimensions = areGridRectsEqual(oneCellRect, desiredWidthRect) ? oneCellDimensions : measureGridItemAtRect(element, desiredWidthRect, rowHeight);
 					const contentHeight = Math.max(desiredWidthDimensions.offsetHeight, desiredWidthDimensions.scrollHeight, rect.columnSpan === desiredWidthRect.columnSpan && rect.rowSpan === 1 ? dimensionsBeforeResponsiveReflow?.scrollHeight ?? 0 : 0);
-					let measuredAutoRowSpan = contentHeight > rowHeight + 1 ? Math.ceil((contentHeight + rowGap) / rowPitch) : 1;
-					if (measuredAutoRowSpan > 1) {
-						const expandedDimensions = measureElementAtRect(element, new GridRect({
-							columnStart: desiredWidthRect.columnStart,
-							rowStart: userRowStart,
-							columnSpan: desiredWidthRect.columnSpan,
-							rowSpan: measuredAutoRowSpan
-						}), rowHeight);
-						const expandedOverflow = Math.max(expandedDimensions.offsetHeight, expandedDimensions.scrollHeight) - (measuredAutoRowSpan * rowPitch - rowGap);
-						if (expandedOverflow > 1 && expandedOverflow >= contentHeight - rowHeight - 1) measuredAutoRowSpan = 1;
-					}
+					const measuredAutoRowSpan = getGridItemRowSpan(element, desiredWidthRect, contentHeight, rowHeight, rowGap);
 					const autoRowSpan = itemState && !canShrink && !gridSizeChanged && desiredWidthRect.columnSpan === itemState.appliedRect.columnSpan ? Math.max(itemState.autoRowSpan, measuredAutoRowSpan) : measuredAutoRowSpan;
 					const extraRowSpan = rowSpanChanged ? Math.max(0, rect.rowSpan - autoRowSpan) : itemState?.extraRowSpan ?? Math.max(0, rect.rowSpan - autoRowSpan);
 					const desiredRect = new GridRect({
@@ -122287,7 +122673,12 @@ If there's a particular need for this, please submit a feature request at https:
 					if (adjustItemSpans(allowScheduledShrink)) scheduleCheck();
 				});
 			};
-			const mutationObserver = new view.MutationObserver(() => scheduleCheck(true));
+			const isInDropPreview = (node) => {
+				return !!(node instanceof view.Element ? node : node.parentElement)?.closest(".block-editor-grid-visualizer__drop-preview-container");
+			};
+			const mutationObserver = new view.MutationObserver((mutations) => {
+				if (mutations.some(({ target, type, addedNodes, removedNodes }) => !isInDropPreview(target) && (type === "characterData" || [...addedNodes, ...removedNodes].some((node) => !isInDropPreview(node))))) scheduleCheck(true);
+			});
 			mutationObserver.observe(gridElement, {
 				childList: true,
 				characterData: true,
@@ -122528,10 +122919,11 @@ If there's a particular need for this, please submit a feature request at https:
 		});
 	}
 	function GridTools$1({ clientId, style, setAttributes, allowSizingOnChildren, isManualPlacement, parentLayout }) {
-		const { rootClientId, isVisible, parentBlockVisibility, blockBlockVisibility, deviceType, viewportSettings, isChildBlockAGrid, selectedState, isResponsiveEditing } = (0, _wordpress_data.useSelect)((select) => {
-			const { getBlockRootClientId, getBlockEditingMode, getTemplateLock, getBlockAttributes, getSettings, getSelectedBlockStyleState, isResponsiveEditing: getIsResponsiveEditing } = unlock$2(select(store));
+		const isManualGrid = isManualPlacement && window.__experimentalEnableGridInteractivity;
+		const { rootClientId, isVisible, parentBlockVisibility, blockBlockVisibility, deviceType, viewportSettings, isChildBlockAGrid, selectedState, isResponsiveEditing, isDragging } = (0, _wordpress_data.useSelect)((select) => {
+			const { getBlockRootClientId, getBlockEditingMode, getTemplateLock, getBlockAttributes, getSettings, getSelectedBlockStyleState, getDraggedBlockClientIds, isDraggingBlocks, isResponsiveEditing: getIsResponsiveEditing } = unlock$2(select(store));
 			const _rootClientId = getBlockRootClientId(clientId);
-			if (getTemplateLock(_rootClientId) || getBlockEditingMode(_rootClientId) !== "default") return {
+			if (getTemplateLock(_rootClientId) || getBlockEditingMode(_rootClientId) !== "default" || isManualGrid && getDraggedBlockClientIds().length > 1) return {
 				rootClientId: _rootClientId,
 				isVisible: false
 			};
@@ -122548,9 +122940,10 @@ If there's a particular need for this, please submit a feature request at https:
 				viewportSettings: settings?.__experimentalFeatures?.viewport,
 				isChildBlockAGrid: blockAttributes?.layout?.type === "grid",
 				selectedState: getSelectedBlockStyleState(clientId),
-				isResponsiveEditing: getIsResponsiveEditing()
+				isResponsiveEditing: getIsResponsiveEditing(),
+				isDragging: isDraggingBlocks()
 			};
-		}, [clientId]);
+		}, [clientId, isManualGrid]);
 		const rawCanvasView = useBlockElement(clientId)?.ownerDocument?.defaultView;
 		const canvasView = rawCanvasView === null ? void 0 : rawCanvasView;
 		const { isBlockCurrentlyHidden: isParentBlockCurrentlyHidden, currentViewport } = useBlockVisibility({
@@ -122573,7 +122966,7 @@ If there's a particular need for this, please submit a feature request at https:
 		const [resizerBounds, setResizerBounds] = (0, _wordpress_element.useState)();
 		const childGridClientId = isChildBlockAGrid ? clientId : void 0;
 		if (!isVisible || isParentBlockCurrentlyHidden || isAnyAncestorHidden) return null;
-		const showResizer = allowSizingOnChildren && !isBlockItselfCurrentlyHidden;
+		const showResizer = allowSizingOnChildren && !isBlockItselfCurrentlyHidden && !isDragging;
 		function updateLayout(layout) {
 			setAttributes({ style: getUpdatedChildLayoutStyle(style, layout, selectedState) });
 		}
@@ -122590,7 +122983,7 @@ If there's a particular need for this, please submit a feature request at https:
 				onChange: updateLayout,
 				parentLayout
 			}),
-			isManualPlacement && window.__experimentalEnableGridInteractivity && /* @__PURE__ */ (0, react_jsx_runtime.jsx)(GridItemMovers, {
+			isManualGrid && /* @__PURE__ */ (0, react_jsx_runtime.jsx)(GridItemMovers, {
 				style,
 				selectedState,
 				isResponsiveEditing,
@@ -122984,9 +123377,12 @@ If there's a particular need for this, please submit a feature request at https:
 		useGridAutoSpan(props);
 	}
 	function GridTools({ clientId, layout }) {
+		const isManualGrid = layout.isManualPlacement && window.__experimentalEnableGridInteractivity;
 		const { isVisible, blockVisibility, deviceType, viewportSettings } = (0, _wordpress_data.useSelect)((select) => {
-			const { isBlockSelected, hasSelectedInnerBlock, isDraggingBlocks, getTemplateLock, getBlockEditingMode, getBlockAttributes, getSettings } = select(store);
-			if (!isDraggingBlocks() && !isBlockSelected(clientId) || getTemplateLock(clientId) || getBlockEditingMode(clientId) !== "default" || hasSelectedInnerBlock(clientId)) return { isVisible: false };
+			const { isBlockSelected, hasSelectedInnerBlock, getDraggedBlockClientIds, getTemplateLock, getBlockEditingMode, getBlockAttributes, getSettings } = select(store);
+			const draggedBlockCount = getDraggedBlockClientIds().length;
+			const isMultiBlockCanvasDrag = isManualGrid && draggedBlockCount > 1;
+			if (!draggedBlockCount && !isBlockSelected(clientId) || getTemplateLock(clientId) || getBlockEditingMode(clientId) !== "default" || !isMultiBlockCanvasDrag && hasSelectedInnerBlock(clientId)) return { isVisible: false };
 			const attributes = getBlockAttributes(clientId);
 			const settings = getSettings();
 			const currentDeviceType = settings?.[deviceTypeKey]?.toLowerCase() || BLOCK_VISIBILITY_VIEWPORTS.desktop.key;
@@ -122996,7 +123392,7 @@ If there's a particular need for this, please submit a feature request at https:
 				deviceType: currentDeviceType,
 				viewportSettings: settings?.__experimentalFeatures?.viewport
 			};
-		}, [clientId]);
+		}, [clientId, isManualGrid]);
 		const rawCanvasView = useBlockElement(clientId)?.ownerDocument?.defaultView;
 		const { isBlockCurrentlyHidden, currentViewport } = useBlockVisibility({
 			blockVisibility,

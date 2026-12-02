@@ -1982,6 +1982,9 @@ iframe[name=editor-canvas] {
 .block-editor-grid-visualizer.block-editor-grid-visualizer.block-editor-grid-visualizer .components-popover__content * {
   pointer-events: none;
 }
+.block-editor-grid-visualizer.block-editor-grid-visualizer.block-editor-grid-visualizer.is-manual-grid .block-editor-grid-visualizer__cell {
+  background: rgba(204, 204, 204, 0.1);
+}
 .block-editor-grid-visualizer.block-editor-grid-visualizer.block-editor-grid-visualizer.is-dropping-allowed .block-editor-grid-visualizer__drop-zone {
   pointer-events: all;
 }
@@ -2017,10 +2020,6 @@ iframe[name=editor-canvas] {
   padding: 0 !important;
   opacity: 0;
 }
-.block-editor-grid-visualizer__cell.is-highlighted .block-editor-inserter,
-.block-editor-grid-visualizer__cell.is-highlighted .block-editor-grid-visualizer__drop-zone {
-  background: var(--wp-admin-theme-color);
-}
 .block-editor-grid-visualizer__cell:hover .block-editor-grid-visualizer__appender,
 .block-editor-grid-visualizer__cell .block-editor-grid-visualizer__appender:focus {
   opacity: 1;
@@ -2028,13 +2027,8 @@ iframe[name=editor-canvas] {
 }
 
 .block-editor-grid-visualizer__drop-zone {
-  background: rgba(204, 204, 204, 0.1);
-  width: 100%;
-  height: 100%;
-  grid-column: 1;
-  grid-row: 1;
-  min-width: 8px;
-  min-height: 8px;
+  position: absolute;
+  inset: 0;
 }
 
 .block-editor-grid-item-resizer.block-editor-grid-item-resizer.block-editor-grid-item-resizer {

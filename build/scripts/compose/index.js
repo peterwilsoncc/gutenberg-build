@@ -2719,6 +2719,7 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 			const element = dropZoneElement ?? elem;
 			let isDragging = false;
 			const { ownerDocument } = element;
+			const dragEndDocuments = /* @__PURE__ */ new Set([ownerDocument, ownerDocument.defaultView?.frameElement?.ownerDocument]);
 			/**
 			* Checks if an element is in the drop zone.
 			*
@@ -2738,8 +2739,11 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 			function maybeDragStart(event) {
 				if (isDragging) return;
 				isDragging = true;
-				ownerDocument.addEventListener("dragend", maybeDragEnd);
-				ownerDocument.addEventListener("mousemove", maybeDragEnd);
+				for (const dragDocument of dragEndDocuments) {
+					dragDocument?.addEventListener("dragend", maybeDragEnd);
+					dragDocument?.addEventListener("drop", maybeDragEnd);
+					dragDocument?.addEventListener("mousemove", maybeDragEnd);
+				}
 				if (_onDragStart) onDragStartEvent(event);
 			}
 			function onDragEnter(event) {
@@ -2765,9 +2769,15 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 			function maybeDragEnd(event) {
 				if (!isDragging) return;
 				isDragging = false;
-				ownerDocument.removeEventListener("dragend", maybeDragEnd);
-				ownerDocument.removeEventListener("mousemove", maybeDragEnd);
+				removeDragEndListeners();
 				if (_onDragEnd) onDragEndEvent(event);
+			}
+			function removeDragEndListeners() {
+				for (const dragDocument of dragEndDocuments) {
+					dragDocument?.removeEventListener("dragend", maybeDragEnd);
+					dragDocument?.removeEventListener("drop", maybeDragEnd);
+					dragDocument?.removeEventListener("mousemove", maybeDragEnd);
+				}
 			}
 			element.setAttribute("data-is-drop-zone", "true");
 			element.addEventListener("drop", onDrop);
@@ -2782,8 +2792,7 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 				element.removeEventListener("dragenter", onDragEnter);
 				element.removeEventListener("dragover", onDragOver);
 				element.removeEventListener("dragleave", onDragLeave);
-				ownerDocument.removeEventListener("dragend", maybeDragEnd);
-				ownerDocument.removeEventListener("mousemove", maybeDragEnd);
+				removeDragEndListeners();
 				ownerDocument.removeEventListener("dragenter", maybeDragStart);
 				ownerDocument.removeEventListener("dragover", maybeDragStart, true);
 			};
