@@ -90678,15 +90678,15 @@ If there's a particular need for this, please submit a feature request at https:
 	}
 
 // packages/editor/build-module/components/preferences-modal/enable-plugin-document-setting-panel.mjs
-	const { Fill: Fill$7, Slot: Slot$9 } = (0, _wordpress_components.createSlotFill)("EnablePluginDocumentSettingPanelOption");
-	const EnablePluginDocumentSettingPanelOption = ({ label, panelName }) => /* @__PURE__ */ (0, react_jsx_runtime.jsx)(Fill$7, { children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(EnablePanelOption, {
+	const { Fill: Fill$8, Slot: Slot$10 } = (0, _wordpress_components.createSlotFill)("EnablePluginDocumentSettingPanelOption");
+	const EnablePluginDocumentSettingPanelOption = ({ label, panelName }) => /* @__PURE__ */ (0, react_jsx_runtime.jsx)(Fill$8, { children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(EnablePanelOption, {
 		label,
 		panelName
 	}) });
-	EnablePluginDocumentSettingPanelOption.Slot = Slot$9;
+	EnablePluginDocumentSettingPanelOption.Slot = Slot$10;
 
 // packages/editor/build-module/components/plugin-document-setting-panel/index.mjs
-	const { Fill: Fill$6, Slot: Slot$8 } = (0, _wordpress_components.createSlotFill)("PluginDocumentSettingPanel");
+	const { Fill: Fill$7, Slot: Slot$9 } = (0, _wordpress_components.createSlotFill)("PluginDocumentSettingPanel");
 	/**
 	* Renders items below the Status & Availability panel in the Document Sidebar.
 	*
@@ -90754,7 +90754,7 @@ If there's a particular need for this, please submit a feature request at https:
 		return /* @__PURE__ */ (0, react_jsx_runtime.jsxs)(react_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, react_jsx_runtime.jsx)(EnablePluginDocumentSettingPanelOption, {
 			label: title,
 			panelName
-		}), /* @__PURE__ */ (0, react_jsx_runtime.jsx)(Fill$6, { children: isEnabled && /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.PanelBody, {
+		}), /* @__PURE__ */ (0, react_jsx_runtime.jsx)(Fill$7, { children: isEnabled && /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.PanelBody, {
 			className,
 			title,
 			icon,
@@ -90763,7 +90763,7 @@ If there's a particular need for this, please submit a feature request at https:
 			children
 		}) })] });
 	};
-	PluginDocumentSettingPanel.Slot = Slot$8;
+	PluginDocumentSettingPanel.Slot = Slot$9;
 
 // packages/editor/build-module/components/block-settings-menu/plugin-block-settings-menu-item.mjs
 	const isEverySelectedBlockAllowed = (selected, allowed) => selected.filter((id) => !allowed.includes(id)).length === 0;
@@ -90918,7 +90918,7 @@ If there's a particular need for this, please submit a feature request at https:
 	}
 
 // packages/editor/build-module/components/plugin-post-publish-panel/index.mjs
-	const { Fill: Fill$5, Slot: Slot$7 } = (0, _wordpress_components.createSlotFill)("PluginPostPublishPanel");
+	const { Fill: Fill$6, Slot: Slot$8 } = (0, _wordpress_components.createSlotFill)("PluginPostPublishPanel");
 	/**
 	* Renders provided content to the post-publish panel in the publish flow
 	* (side panel that opens after a user publishes the post).
@@ -90951,7 +90951,7 @@ If there's a particular need for this, please submit a feature request at https:
 	*/
 	const PluginPostPublishPanel = ({ children, className, title, initialOpen = false, icon }) => {
 		const { icon: pluginIcon } = (0, _wordpress_plugins.usePluginContext)();
-		return /* @__PURE__ */ (0, react_jsx_runtime.jsx)(Fill$5, { children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.PanelBody, {
+		return /* @__PURE__ */ (0, react_jsx_runtime.jsx)(Fill$6, { children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.PanelBody, {
 			className,
 			initialOpen: initialOpen || !title,
 			title,
@@ -90959,13 +90959,13 @@ If there's a particular need for this, please submit a feature request at https:
 			children
 		}) });
 	};
-	PluginPostPublishPanel.Slot = Slot$7;
+	PluginPostPublishPanel.Slot = Slot$8;
 
 // packages/editor/build-module/components/plugin-post-status-info/index.mjs
 /**
 	* Defines as extensibility slot for the Summary panel.
 	*/
-	const { Fill: Fill$4, Slot: Slot$6 } = (0, _wordpress_components.createSlotFill)("PluginPostStatusInfo");
+	const { Fill: Fill$5, Slot: Slot$7 } = (0, _wordpress_components.createSlotFill)("PluginPostStatusInfo");
 	/**
 	* Renders a row in the Summary panel of the Document sidebar.
 	* It should be noted that this is named and implemented around the function it serves
@@ -91009,14 +91009,14 @@ If there's a particular need for this, please submit a feature request at https:
 	*
 	* @return {React.ReactNode} The rendered component.
 	*/
-	const PluginPostStatusInfo = ({ children, className }) => /* @__PURE__ */ (0, react_jsx_runtime.jsx)(Fill$4, { children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.PanelRow, {
+	const PluginPostStatusInfo = ({ children, className }) => /* @__PURE__ */ (0, react_jsx_runtime.jsx)(Fill$5, { children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.PanelRow, {
 		className,
 		children
 	}) });
-	PluginPostStatusInfo.Slot = Slot$6;
+	PluginPostStatusInfo.Slot = Slot$7;
 
 // packages/editor/build-module/components/plugin-pre-publish-panel/index.mjs
-	const { Fill: Fill$3, Slot: Slot$5 } = (0, _wordpress_components.createSlotFill)("PluginPrePublishPanel");
+	const { Fill: Fill$4, Slot: Slot$6 } = (0, _wordpress_components.createSlotFill)("PluginPrePublishPanel");
 	/**
 	* Renders provided content to the pre-publish side panel in the publish flow
 	* (side panel that opens when a user first pushes "Publish" from the main editor).
@@ -91052,7 +91052,7 @@ If there's a particular need for this, please submit a feature request at https:
 	*/
 	const PluginPrePublishPanel = ({ children, className, title, initialOpen = false, icon }) => {
 		const { icon: pluginIcon } = (0, _wordpress_plugins.usePluginContext)();
-		return /* @__PURE__ */ (0, react_jsx_runtime.jsx)(Fill$3, { children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.PanelBody, {
+		return /* @__PURE__ */ (0, react_jsx_runtime.jsx)(Fill$4, { children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.PanelBody, {
 			className,
 			initialOpen: initialOpen || !title,
 			title,
@@ -91060,7 +91060,7 @@ If there's a particular need for this, please submit a feature request at https:
 			children
 		}) });
 	};
-	PluginPrePublishPanel.Slot = Slot$5;
+	PluginPrePublishPanel.Slot = Slot$6;
 
 // packages/editor/build-module/components/plugin-preview-menu-item/index.mjs
 /**
@@ -91851,7 +91851,7 @@ If there's a particular need for this, please submit a feature request at https:
 /**
 	* Defines as extensibility slot for the Excerpt panel.
 	*/
-	const { Fill: Fill$2, Slot: Slot$4 } = (0, _wordpress_components.createSlotFill)("PluginPostExcerpt");
+	const { Fill: Fill$3, Slot: Slot$5 } = (0, _wordpress_components.createSlotFill)("PluginPostExcerpt");
 	/**
 	* Renders a post excerpt panel in the post sidebar.
 	*
@@ -91892,12 +91892,12 @@ If there's a particular need for this, please submit a feature request at https:
 	* @return {React.ReactNode} The rendered component.
 	*/
 	const PluginPostExcerpt = ({ children, className }) => {
-		return /* @__PURE__ */ (0, react_jsx_runtime.jsx)(Fill$2, { children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.PanelRow, {
+		return /* @__PURE__ */ (0, react_jsx_runtime.jsx)(Fill$3, { children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.PanelRow, {
 			className,
 			children
 		}) });
 	};
-	PluginPostExcerpt.Slot = Slot$4;
+	PluginPostExcerpt.Slot = Slot$5;
 
 // packages/editor/build-module/components/post-excerpt/panel.mjs
 	const { getTemplateInfo: getTemplateInfo$1 } = unlock$5(_wordpress_core_data.privateApis);
@@ -96574,7 +96574,14 @@ If there's a particular need for this, please submit a feature request at https:
 	}
 
 // packages/media-editor/build-module/utils/get-media-type.mjs
-/**
+/** The media types the editor tells apart, by MIME type prefix. */
+	const MEDIA_TYPES = [
+		"image",
+		"video",
+		"audio",
+		"application"
+	];
+	/**
 	* Determines the media type from a MIME type string.
 	*
 	* @param mimeType - The MIME type to check.
@@ -102262,6 +102269,175 @@ If there's a particular need for this, please submit a feature request at https:
 		});
 	}
 
+// packages/media-editor/build-module/components/media-editor-panel/error-boundary.mjs
+	function getMessage(title) {
+		return {
+			title: (0, _wordpress_i18n.sprintf)(
+				/** translators: %s: the panel's title. */
+				(0, _wordpress_i18n.__)("The \"%s\" panel could not be shown"),
+				title
+			),
+			description: (0, _wordpress_i18n.__)("An unknown error occurred. Reload your browser to try again, or copy the error to report the problem or search.")
+		};
+	}
+	function CopyErrorButton({ error }) {
+		const ref = (0, _wordpress_compose.useCopyToClipboard)(() => {
+			const { message, stack } = error ?? {};
+			return [[error, message].find((part) => typeof part === "string" && part) ?? "An unknown error occurred.", stack].filter((part) => typeof part === "string" && part).join("\n\n");
+		});
+		return /* @__PURE__ */ (0, react_jsx_runtime.jsx)(ActionButton$1, {
+			variant: "outline",
+			ref,
+			children: (0, _wordpress_i18n._x)("Copy error", "button label")
+		});
+	}
+	/**
+	* Keeps a panel's failure inside its tab, so the rest of the editor stays
+	* usable.
+	*/
+	var MediaEditorPanelErrorBoundary = class extends _wordpress_element.Component {
+		state = {
+			hasError: false,
+			error: null
+		};
+		static getDerivedStateFromError(error) {
+			return {
+				hasError: true,
+				error
+			};
+		}
+		componentDidCatch() {
+			const { title, description } = getMessage(this.props.title);
+			(0, _wordpress_a11y.speak)(`${title}. ${description}`, "assertive");
+		}
+		render() {
+			if (!this.state.hasError) return this.props.children;
+			const { title, description } = getMessage(this.props.title);
+			return /* @__PURE__ */ (0, react_jsx_runtime.jsxs)(Root$7, {
+				intent: "error",
+				children: [
+					/* @__PURE__ */ (0, react_jsx_runtime.jsx)(Title, { children: title }),
+					/* @__PURE__ */ (0, react_jsx_runtime.jsx)(Description$1, { children: description }),
+					/* @__PURE__ */ (0, react_jsx_runtime.jsx)(Actions, { children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(CopyErrorButton, { error: this.state.error }) })
+				]
+			});
+		}
+	};
+
+// packages/media-editor/build-module/components/media-editor-panel/index.mjs
+	const MediaEditorPanelsContext = (0, _wordpress_element.createContext)(null);
+	const MediaEditorPanelsProvider = MediaEditorPanelsContext.Provider;
+	/** The `registerPlugin` scope the editor mounts. */
+	const MEDIA_EDITOR_PLUGIN_SCOPE = "media-editor";
+	/** `vendor/panel`: lowercase letters, digits and dashes, with one slash. */
+	const PANEL_NAME_PATTERN = /^[a-z][a-z0-9-]*\/[a-z][a-z0-9-]*$/;
+	function getPanelSlotName(name) {
+		return `MediaEditorPanel/${name}`;
+	}
+	/**
+	* The mounted panels of one editor.
+	*
+	* @return The panels, in the order they mounted, and the context value to provide to them.
+	*/
+	function useMediaEditorPanels() {
+		const [panels, setPanels] = (0, _wordpress_element.useState)({});
+		const ownersRef = (0, _wordpress_element.useRef)(/* @__PURE__ */ new Map());
+		const register = (0, _wordpress_element.useCallback)((panel, instance) => {
+			const owner = ownersRef.current.get(panel.name);
+			if (owner && owner !== instance) {
+				(0, _wordpress_warning.default)(`A media editor panel named "${panel.name}" is already registered, so this one is not shown. Give each panel a unique name.`);
+				return;
+			}
+			ownersRef.current.set(panel.name, instance);
+			setPanels((current) => {
+				const entry = current[panel.name];
+				if (entry?.owner === instance && (0, import_es6.default)(entry.registration, panel)) return current;
+				return {
+					...current,
+					[panel.name]: {
+						registration: panel,
+						owner: instance
+					}
+				};
+			});
+		}, []);
+		const unregister = (0, _wordpress_element.useCallback)((name, instance) => {
+			if (ownersRef.current.get(name) !== instance) return;
+			ownersRef.current.delete(name);
+			setPanels((current) => {
+				if (!Object.hasOwn(current, name)) return current;
+				const next = { ...current };
+				delete next[name];
+				return next;
+			});
+		}, []);
+		const owners = (0, _wordpress_element.useMemo)(() => Object.fromEntries(Object.entries(panels).map(([name, { owner }]) => [name, owner])), [panels]);
+		const contextValue = (0, _wordpress_element.useMemo)(() => ({
+			register,
+			unregister,
+			owners
+		}), [
+			register,
+			unregister,
+			owners
+		]);
+		return {
+			panels: (0, _wordpress_element.useMemo)(() => Object.values(panels).map(({ registration }) => registration), [panels]),
+			contextValue
+		};
+	}
+	/** A tab in the media editor's sidebar, filled with its children. */
+	function MediaEditorPanel({ name, title, mediaTypes, children }) {
+		const context = (0, _wordpress_element.useContext)(MediaEditorPanelsContext);
+		if (!context) throw new Error("MediaEditorPanel is rendered outside the media editor.");
+		const { register, unregister, owners } = context;
+		const [instance] = (0, _wordpress_element.useState)(() => ({}));
+		const owner = owners[name];
+		(0, _wordpress_element.useLayoutEffect)(() => {
+			if (!PANEL_NAME_PATTERN.test(name)) (0, _wordpress_warning.default)(`The media editor panel name "${name}" should be namespaced, like "my-plugin/my-panel": lowercase letters, digits and dashes, with one slash.`);
+			mediaTypes?.forEach((type) => {
+				if (!MEDIA_TYPES.includes(type)) (0, _wordpress_warning.default)(`The media editor panel "${name}" lists the media type "${type}", which the editor does not know, so the panel would never show for it. Known types: ${MEDIA_TYPES.join(", ")}.`);
+			});
+			register({
+				name,
+				title,
+				mediaTypes
+			}, instance);
+		}, [
+			name,
+			title,
+			mediaTypes,
+			register,
+			owner,
+			instance
+		]);
+		(0, _wordpress_element.useLayoutEffect)(() => {
+			return () => unregister(name, instance);
+		}, [
+			name,
+			unregister,
+			instance
+		]);
+		if (owner !== instance) return null;
+		return /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.Fill, {
+			name: getPanelSlotName(name),
+			children: (fillProps) => /* @__PURE__ */ (0, react_jsx_runtime.jsx)(MediaEditorPanelErrorBoundary, {
+				title,
+				children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(MediaEditorPanelContent, {
+					fillProps,
+					children
+				})
+			})
+		});
+	}
+	/**
+	* Calls a function child inside the error boundary, so one that throws is
+	* caught there.
+	*/
+	function MediaEditorPanelContent({ fillProps, children }) {
+		return typeof children === "function" ? children(fillProps) : children;
+	}
+
 // packages/media-editor/build-module/components/media-editor-keyboard-shortcuts-modal/index.mjs
 	const SHORTCUTS = [
 		{
@@ -102501,9 +102677,10 @@ If there's a particular need for this, please submit a feature request at https:
 	* The sidebar stores the open panel's id, so adding a panel only needs a new
 	* id and a new tab.
 	*/
-	const DETAILS_PANEL = "details";
+	const DETAILS_PANEL = "core/details";
 	/** Identifier for the crop panel. Images only; other media has nothing to crop. */
-	const CROP_PANEL = "crop";
+	const CROP_PANEL = "core/crop";
+	const CROP_MEDIA_TYPES = ["image"];
 	const SIDEBAR_ANIMATION_DURATION = .3;
 	const sidebarVariants = {
 		open: { width: "auto" },
@@ -102537,6 +102714,7 @@ If there's a particular need for this, please submit a feature request at https:
 					value: tab.id,
 					tabIndex: -1,
 					className: "media-editor__panel",
+					inert: inertValue(disabled),
 					children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(Stack, {
 						direction: "column",
 						gap: "lg",
@@ -102558,6 +102736,16 @@ If there's a particular need for this, please submit a feature request at https:
 		const context = (0, _wordpress_element.useContext)(MediaEditorFrameContext);
 		if (!context) throw new Error("useMediaEditorFrameContext must be used within MediaEditor");
 		return context;
+	}
+	function CropPanelContent({ disabled }) {
+		const { aspectRatioPresets } = useMediaEditorFrameContext();
+		const { aspectRatioValue, setAspectRatioValue, aspectRatioOptions } = useCropOptions({ aspectRatioPresets });
+		return /* @__PURE__ */ (0, react_jsx_runtime.jsx)(MediaEditorCropPanel, {
+			aspectRatioValue,
+			onAspectRatioChange: setAspectRatioValue,
+			aspectRatioOptions,
+			disabled
+		});
 	}
 	function PanelToggle() {
 		const { isWide, activePanel, onTogglePanel } = useMediaEditorFrameContext();
@@ -102774,7 +102962,17 @@ If there's a particular need for this, please submit a feature request at https:
 		const layout = isWide ? "wide" : "narrow";
 		const sourceMedia = (0, _wordpress_data.useSelect)((select) => select(_wordpress_core_data.store).getEntityRecord("postType", "attachment", id), [id]);
 		const { clearEntityRecordEdits, editEntityRecord, invalidateResolution } = (0, _wordpress_data.useDispatch)(_wordpress_core_data.store);
-		const { removeAllNotices } = (0, _wordpress_data.useDispatch)(_wordpress_notices.store);
+		const { createErrorNotice, removeAllNotices } = (0, _wordpress_data.useDispatch)(_wordpress_notices.store);
+		const handlePluginError = (0, _wordpress_element.useCallback)((name) => {
+			createErrorNotice((0, _wordpress_i18n.sprintf)(
+				/** translators: %s: plugin name */
+				(0, _wordpress_i18n.__)("The \"%s\" plugin has encountered an error and cannot be rendered."),
+				name
+			), {
+				type: "snackbar",
+				context: MEDIA_EDITOR_NOTICES_CONTEXT
+			});
+		}, [createErrorNotice]);
 		const [isDiscardDialogOpen, setIsDiscardDialogOpen] = (0, _wordpress_element.useState)(false);
 		const [isPlacementActive, setIsPlacementActive] = (0, _wordpress_element.useState)(false);
 		const [isCanvasGestureActive, setIsCanvasGestureActive] = (0, _wordpress_element.useState)(false);
@@ -102858,7 +103056,6 @@ If there's a particular need for this, please submit a feature request at https:
 		const togglePanel = (0, _wordpress_element.useCallback)(() => {
 			setChosenPanel(activePanel ? null : currentTab);
 		}, [activePanel, currentTab]);
-		const { aspectRatioValue, setAspectRatioValue, aspectRatioOptions } = useCropOptions({ aspectRatioPresets });
 		const { isSaving, save: saveMediaEditor } = useSaveMediaEditor({
 			session,
 			id,
@@ -102918,95 +103115,78 @@ If there's a particular need for this, please submit a feature request at https:
 			aspectRatioPresets,
 			disabled: isSaving
 		}) : null;
-		const cropTab = {
-			id: CROP_PANEL,
-			title: (0, _wordpress_i18n.__)("Crop"),
-			render: () => /* @__PURE__ */ (0, react_jsx_runtime.jsx)(MediaEditorCropPanel, {
-				aspectRatioValue,
-				onAspectRatioChange: setAspectRatioValue,
-				aspectRatioOptions,
-				disabled: isSaving
+		const { panels, contextValue: panelsContextValue } = useMediaEditorPanels();
+		const availableTabs = panels.filter((panel) => !panel.mediaTypes || panel.mediaTypes.includes(mediaType)).map((panel) => ({
+			id: panel.name,
+			title: panel.title,
+			render: () => /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.Slot, {
+				bubblesVirtually: true,
+				name: getPanelSlotName(panel.name),
+				fillProps: { disabled: isSaving }
 			})
-		};
-		const detailsTab = {
-			id: DETAILS_PANEL,
-			title: (0, _wordpress_i18n.__)("Details"),
-			render: () => /* @__PURE__ */ (0, react_jsx_runtime.jsx)(MediaForm, {})
-		};
-		const availableTabs = [...isImage ? [cropTab] : [], detailsTab];
+		}));
 		const defaultTab = availableTabs.find((tab) => tab.id === defaultPanel);
 		const tabs = defaultTab ? [defaultTab, ...availableTabs.filter((tab) => tab !== defaultTab)] : availableTabs;
 		const ruler = isImage ? /* @__PURE__ */ (0, react_jsx_runtime.jsx)(MediaEditorFineRotation, {
 			onPlacementControlInteraction: signalPlacementControlInteraction,
 			disabled: isSaving
 		}) : null;
-		const children = /* @__PURE__ */ (0, react_jsx_runtime.jsxs)(MediaEditorProvider, {
-			value: media ?? void 0,
-			onChange: handleChange,
-			settings: {
-				fields: isSaving ? fields.map((field) => ({
-					...field,
-					isDisabled: true
-				})) : fields,
-				form
-			},
-			children: [
-				/* @__PURE__ */ (0, react_jsx_runtime.jsx)("div", {
-					className: "media-editor",
-					children: !media ? /* @__PURE__ */ (0, react_jsx_runtime.jsx)("div", {
-						className: "media-editor__loading",
-						children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.Spinner, {})
-					}) : /* @__PURE__ */ (0, react_jsx_runtime.jsxs)("div", {
-						className: clsx("media-editor__body", { "has-panel-open": !!activePanel }),
-						children: [/* @__PURE__ */ (0, react_jsx_runtime.jsxs)(NavigableRegion, {
-							className: "media-editor__content",
-							ariaLabel: isImage ? (0, _wordpress_i18n.__)("Image editor") : (0, _wordpress_i18n.__)("Media preview"),
-							children: [/* @__PURE__ */ (0, react_jsx_runtime.jsx)("div", {
-								className: "media-editor__canvas-area",
-								children: isImage ? /* @__PURE__ */ (0, react_jsx_runtime.jsx)(MediaEditorCanvas, {
-									isPlacementActive,
-									onGestureStart: handleCanvasGestureStart,
-									onGestureEnd: handleCanvasGestureEnd,
-									disabled: isSaving
-								}) : /* @__PURE__ */ (0, react_jsx_runtime.jsx)(MediaPreview, {})
-							}), isImage && /* @__PURE__ */ (0, react_jsx_runtime.jsxs)("div", {
-								className: "media-editor__canvas-toolbar",
-								children: [ruler, imageControls]
-							})]
-						}), /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.__unstableAnimatePresence, {
-							initial: false,
-							custom: sidebarTransition,
-							children: !!activePanel && /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.__unstableMotion.div, {
-								className: "media-editor__sidebar-container",
-								variants: sidebarVariants,
-								initial: "closed",
-								animate: "open",
-								exit: "closed",
-								transition: sidebarTransition,
-								children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(MediaEditorSidebar, {
-									tabs,
-									activeTab: tabs.some((tab) => tab.id === activePanel) ? activePanel : DETAILS_PANEL,
-									onSelectTab: selectPanel,
-									disabled: isSaving
-								})
-							})
+		const children = /* @__PURE__ */ (0, react_jsx_runtime.jsxs)(react_jsx_runtime.Fragment, { children: [
+			/* @__PURE__ */ (0, react_jsx_runtime.jsx)("div", {
+				className: "media-editor",
+				children: !media ? /* @__PURE__ */ (0, react_jsx_runtime.jsx)("div", {
+					className: "media-editor__loading",
+					children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.Spinner, {})
+				}) : /* @__PURE__ */ (0, react_jsx_runtime.jsxs)("div", {
+					className: clsx("media-editor__body", { "has-panel-open": !!activePanel }),
+					children: [/* @__PURE__ */ (0, react_jsx_runtime.jsxs)(NavigableRegion, {
+						className: "media-editor__content",
+						ariaLabel: isImage ? (0, _wordpress_i18n.__)("Image editor") : (0, _wordpress_i18n.__)("Media preview"),
+						children: [/* @__PURE__ */ (0, react_jsx_runtime.jsx)("div", {
+							className: "media-editor__canvas-area",
+							children: isImage ? /* @__PURE__ */ (0, react_jsx_runtime.jsx)(MediaEditorCanvas, {
+								isPlacementActive,
+								onGestureStart: handleCanvasGestureStart,
+								onGestureEnd: handleCanvasGestureEnd,
+								disabled: isSaving
+							}) : /* @__PURE__ */ (0, react_jsx_runtime.jsx)(MediaPreview, {})
+						}), isImage && /* @__PURE__ */ (0, react_jsx_runtime.jsxs)("div", {
+							className: "media-editor__canvas-toolbar",
+							children: [ruler, imageControls]
 						})]
-					})
-				}),
-				/* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.__experimentalConfirmDialog, {
-					isOpen: isDiscardDialogOpen,
-					confirmButtonText: (0, _wordpress_i18n.__)("Discard"),
-					cancelButtonText: (0, _wordpress_i18n.__)("Keep editing"),
-					onCancel: () => setIsDiscardDialogOpen(false),
-					onConfirm: () => {
-						setIsDiscardDialogOpen(false);
-						discardAndClose();
-					},
-					children: (0, _wordpress_i18n.__)("Are you sure you want to discard your unsaved changes?")
-				}),
-				noticesPortalElement ? (0, _wordpress_element.createPortal)(snackbar, noticesPortalElement) : snackbar
-			]
-		});
+					}), /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.__unstableAnimatePresence, {
+						initial: false,
+						custom: sidebarTransition,
+						children: !!activePanel && /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.__unstableMotion.div, {
+							className: "media-editor__sidebar-container",
+							variants: sidebarVariants,
+							initial: "closed",
+							animate: "open",
+							exit: "closed",
+							transition: sidebarTransition,
+							children: tabs.length > 0 && /* @__PURE__ */ (0, react_jsx_runtime.jsx)(MediaEditorSidebar, {
+								tabs,
+								activeTab: tabs.some((tab) => tab.id === activePanel) ? activePanel : DETAILS_PANEL,
+								onSelectTab: selectPanel,
+								disabled: isSaving
+							})
+						})
+					})]
+				})
+			}),
+			/* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.__experimentalConfirmDialog, {
+				isOpen: isDiscardDialogOpen,
+				confirmButtonText: (0, _wordpress_i18n.__)("Discard"),
+				cancelButtonText: (0, _wordpress_i18n.__)("Keep editing"),
+				onCancel: () => setIsDiscardDialogOpen(false),
+				onConfirm: () => {
+					setIsDiscardDialogOpen(false);
+					discardAndClose();
+				},
+				children: (0, _wordpress_i18n.__)("Are you sure you want to discard your unsaved changes?")
+			}),
+			noticesPortalElement ? (0, _wordpress_element.createPortal)(snackbar, noticesPortalElement) : snackbar
+		] });
 		const contextValue = {
 			isImage,
 			isSaving,
@@ -103027,7 +103207,38 @@ If there's a particular need for this, please submit a feature request at https:
 		return /* @__PURE__ */ (0, react_jsx_runtime.jsx)(MediaEditorFrameContext.Provider, {
 			value: contextValue,
 			children: renderFrame({
-				children,
+				children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(MediaEditorProvider, {
+					value: media ?? void 0,
+					onChange: handleChange,
+					settings: {
+						fields: isSaving ? fields.map((field) => ({
+							...field,
+							isDisabled: true
+						})) : fields,
+						form
+					},
+					children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.SlotFillProvider, { children: /* @__PURE__ */ (0, react_jsx_runtime.jsxs)(MediaEditorPanelsProvider, {
+						value: panelsContextValue,
+						children: [
+							/* @__PURE__ */ (0, react_jsx_runtime.jsx)(MediaEditorPanel, {
+								name: CROP_PANEL,
+								title: (0, _wordpress_i18n.__)("Crop"),
+								mediaTypes: CROP_MEDIA_TYPES,
+								children: ({ disabled }) => /* @__PURE__ */ (0, react_jsx_runtime.jsx)(CropPanelContent, { disabled })
+							}),
+							/* @__PURE__ */ (0, react_jsx_runtime.jsx)(MediaEditorPanel, {
+								name: DETAILS_PANEL,
+								title: (0, _wordpress_i18n.__)("Details"),
+								children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(MediaForm, {})
+							}),
+							/* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_plugins.PluginArea, {
+								scope: MEDIA_EDITOR_PLUGIN_SCOPE,
+								onError: handlePluginError
+							}),
+							children
+						]
+					}) })
+				}),
 				isImage,
 				layout,
 				onRequestClose: handleRequestClose,
@@ -103093,7 +103304,7 @@ If there's a particular need for this, please submit a feature request at https:
 			shouldCloseOnEsc: true,
 			noticesClassName: "media-editor-modal__snackbar",
 			noticesPortalElement: portalElement,
-			defaultPanel: "crop",
+			defaultPanel: "core/crop",
 			onClose: handleClose,
 			onSaved: ({ id: savedId, url, previous }) => {
 				if (savedId && onUpdate) onUpdate({
