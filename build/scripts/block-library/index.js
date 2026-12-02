@@ -43801,6 +43801,11 @@ Icon: ButtonIcon });
 			allowedBlocks
 		});
 		const [isOpen, setIsOpen] = (0, _wordpress_element.useState)(showContent);
+		const [prevShowContent, setPrevShowContent] = (0, _wordpress_element.useState)(showContent);
+		if (showContent !== prevShowContent) {
+			setPrevShowContent(showContent);
+			setIsOpen(showContent);
+		}
 		const dropdownMenuProps = useToolsPanelDropdownMenuProps();
 		const hasSelectedInnerBlock = (0, _wordpress_data.useSelect)((select) => select(_wordpress_block_editor.store).hasSelectedInnerBlock(clientId, true), [clientId]);
 		const handleSummaryKeyDown = (event) => {
