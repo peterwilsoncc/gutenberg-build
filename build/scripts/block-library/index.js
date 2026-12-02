@@ -66645,9 +66645,9 @@ Icon: ButtonIcon });
 /**
 	* Converts an array of pages into a nested array of navigation link blocks.
 	*
-	* @param {Array} pages An array of pages.
+	* @param pages An array of pages.
 	*
-	* @return {Array} A nested array of navigation link blocks.
+	* @return A nested array of navigation link blocks.
 	*/
 	function createNavigationLinks(pages = []) {
 		const POST_TYPE_KIND = "post-type";
@@ -66675,10 +66675,10 @@ Icon: ButtonIcon });
 	* Finds a navigation link block by id, recursively.
 	* It might be possible to make this a more generic helper function.
 	*
-	* @param {Array}  navigationLinks An array of navigation link blocks.
-	* @param {number} id              The id of the navigation link to find.
+	* @param navigationLinks An array of navigation link blocks.
+	* @param id              The id of the navigation link to find.
 	*
-	* @return {Object|null} The navigation link block with the given id.
+	* @return The navigation link block with the given id.
 	*/
 	function findNavigationLinkById(navigationLinks, id) {
 		for (const navigationLink of navigationLinks) {
@@ -66777,6 +66777,7 @@ Icon: ButtonIcon });
 			});
 		}
 		if (pages.length > 0) return /* @__PURE__ */ (0, react_jsx_runtime.jsx)("ul", { ...innerBlocksProps });
+		return null;
 	}
 	function PageListEdit({ context, clientId, attributes, setAttributes }) {
 		const { parentPageID } = attributes;
