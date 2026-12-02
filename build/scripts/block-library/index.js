@@ -65245,7 +65245,7 @@ Icon: ButtonIcon });
 	* appender once it has items, so the appender that opened the Link UI may no
 	* longer be there to receive focus when the Link UI closes.
 	*
-	* @param {?Element} container The block list container element.
+	* @param container The block list container element.
 	*/
 	function focusAppender(container) {
 		container?.querySelector(":scope > .block-list-appender button")?.focus();
@@ -65284,8 +65284,8 @@ Icon: ButtonIcon });
 		const listItemRef = (0, _wordpress_element.useRef)(null);
 		const isDraggingWithin = useIsDraggingWithin(listItemRef);
 		const itemLabelPlaceholder = (0, _wordpress_i18n.__)("Add label…");
-		const ref = (0, _wordpress_element.useRef)();
-		const linkUIref = (0, _wordpress_element.useRef)();
+		const ref = (0, _wordpress_element.useRef)(null);
+		const linkUIref = (0, _wordpress_element.useRef)(null);
 		const isNewLink = (0, _wordpress_element.useRef)(label === void 0);
 		const shouldFocusAppenderOnClose = (0, _wordpress_element.useRef)(false);
 		const { isAtMaxNesting, isTopLevelLink, isParentOfSelectedBlock, hasChildren, parentBlockClientId } = (0, _wordpress_data.useSelect)((select) => {
