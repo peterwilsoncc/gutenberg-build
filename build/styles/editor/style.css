@@ -656,8 +656,14 @@ body.is-fullscreen-mode .interface-interface-skeleton {
 .font-library-modal .components-modal__content {
   padding: 0;
   margin-bottom: 90px;
+  border: var(--wpds-border-width-focus, var(--wp-admin-border-width-focus, 2px)) solid transparent;
 }
 
+@media (forced-colors: active) {
+  .font-library-modal .components-modal__content {
+    border-color: Canvas;
+  }
+}
 .font-library-modal .font-library__subtitle {
   text-transform: uppercase;
   font-weight: var(--wpds-typography-font-weight-emphasis, 600);
@@ -696,6 +702,10 @@ body.is-fullscreen-mode .interface-interface-skeleton {
   width: 100%;
 }
 
+.font-library-modal .font-library__tabpanel-layout .components-navigator-screen {
+  padding-inline: calc(24px - var(--wpds-border-width-focus, var(--wp-admin-border-width-focus, 2px)));
+}
+
 .font-library__footer {
   position: absolute;
   width: 100%;
@@ -707,6 +717,10 @@ body.is-fullscreen-mode .interface-interface-skeleton {
   flex-grow: 0 !important;
   flex-shrink: 0;
   height: 90px;
+}
+
+.font-library-modal .font-library__footer {
+  inset-inline-start: 0;
 }
 
 .font-library__page-selection {
