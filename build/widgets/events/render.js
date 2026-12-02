@@ -33080,10 +33080,9 @@ function DataViewsSelectionCheckbox({ selection, onChangeSelection, item, getIte
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Checkbox$2, {
 		className: SELECTION_CHECKBOX_CLASS,
 		"aria-label": selectionLabel,
-		"aria-disabled": disabled,
+		disabled,
 		checked,
 		onCheckedChange: () => {
-			if (disabled) return;
 			onChangeSelection(isInSelectionArray ? selection.filter((itemId) => id !== itemId) : [...selection, id]);
 		},
 		...extraProps
