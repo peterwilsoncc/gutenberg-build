@@ -64,6 +64,19 @@ const HORIZONTAL_DOMINANCE_RATIO = 1.5;
 const COMMIT_DISTANCE_RATIO = .2;
 const FLICK_DISTANCE_PX = 50;
 const FLICK_MAX_DURATION_MS = 300;
+const WHEEL_LINE_HEIGHT_PX = 16;
+/**
+* Converts wheel deltas to pixels for `scrollTop`.
+*
+* @param event    The wheel event.
+* @param scroller The scroll container.
+* @return The scroll distance in pixels.
+*/
+function getWheelDeltaPx(event, scroller) {
+	if (event.deltaMode === WheelEvent.DOM_DELTA_LINE) return event.deltaY * WHEEL_LINE_HEIGHT_PX;
+	if (event.deltaMode === WheelEvent.DOM_DELTA_PAGE) return event.deltaY * scroller.clientHeight;
+	return event.deltaY;
+}
 /**
 * How far a committed swipe travels before the image is swapped.
 *
@@ -134,7 +147,15 @@ async function waitForImage(img) {
 		await img?.decode();
 	} catch {}
 }
-const focusableSelectors = [".wp-lightbox-close-button", ".wp-lightbox-navigation-button"];
+/**
+* Finds tabbable caption links and lightbox buttons.
+*
+* @param overlay The lightbox dialog.
+* @return Elements in sequential focus order.
+*/
+function getTabbableElements(overlay) {
+	return Array.from(overlay.querySelectorAll("a[href], button")).filter((element) => element.tabIndex >= 0 && !element.matches(":disabled") && !element.closest("[inert]") && element.getClientRects().length > 0 && window.getComputedStyle(element).visibility === "visible").sort((a, b) => (a.tabIndex || Number.MAX_SAFE_INTEGER) - (b.tabIndex || Number.MAX_SAFE_INTEGER));
+}
 /**
 * Returns the appropriate src URL for an image.
 *
@@ -289,21 +310,21 @@ const { state, actions, callbacks } = store("core/image", {
 				else if (event.key === "ArrowLeft") actions.showPreviousImage(event);
 				else if (event.key === "ArrowRight") actions.showNextImage(event);
 				else if (event.key === "Tab") {
-					const focusableElements = Array.from(document.querySelectorAll(focusableSelectors));
-					const firstFocusableElement = focusableElements[0];
-					const lastFocusableElement = focusableElements[focusableElements.length - 1];
-					if (event.shiftKey && event.target === firstFocusableElement) {
-						event.preventDefault();
-						lastFocusableElement.focus();
-					} else if (!event.shiftKey && event.target === lastFocusableElement) {
-						event.preventDefault();
-						firstFocusableElement.focus();
-					}
+					const { ref } = getElement();
+					if (!ref || event.defaultPrevented) return;
+					const tabbableElements = getTabbableElements(ref);
+					const index = tabbableElements.findIndex((element) => element === event.target);
+					const step = event.shiftKey ? -1 : 1;
+					const wrapTo = event.shiftKey ? tabbableElements.at(-1) : tabbableElements[0];
+					const next = tabbableElements[index + step] ?? wrapTo;
+					event.preventDefault();
+					next?.focus();
 				}
 			}
 		}),
 		handleTouchMove: withSyncEvent((event) => {
 			if (!state.overlayEnabled) return;
+			if (event.target instanceof Element && event.target.closest(".wp-lightbox-caption-scroll")) return;
 			event.preventDefault();
 			const t = event.touches && event.touches[0];
 			if (!t || !state.hasNavigation) return;
@@ -333,6 +354,15 @@ const { state, actions, callbacks } = store("core/image", {
 			stopDragAnimations();
 			resetTouchDrag();
 		},
+		handleCaptionWheel: withSyncEvent((event) => {
+			const { currentTarget, target } = event;
+			if (!state.overlayEnabled || event.ctrlKey || !(currentTarget instanceof Element)) return;
+			const scroller = currentTarget.querySelector(".wp-lightbox-caption-scroll");
+			if (!scroller || scroller.hidden) return;
+			if (target instanceof Node && scroller.contains(target)) return;
+			scroller.scrollTop += getWheelDeltaPx(event, scroller);
+			event.preventDefault();
+		}),
 		handleTouchCancel() {
 			stopDragAnimations();
 			setDragOffset(touchDrag.slideEls, 0);
@@ -472,6 +502,8 @@ const { state, actions, callbacks } = store("core/image", {
 				horizontalPadding = state.hasNavigation ? 320 : 80;
 				verticalPadding = 80;
 			}
+			horizontalPadding += 48;
+			verticalPadding += 48;
 			const targetMaxWidth = Math.min(window.innerWidth - horizontalPadding, containerWidth);
 			const targetMaxHeight = Math.min(window.innerHeight - verticalPadding, containerHeight);
 			if (fullSizeRatio > targetMaxWidth / targetMaxHeight) {
@@ -570,6 +602,12 @@ const { state, actions, callbacks } = store("core/image", {
 			const { ref } = getElement();
 			const imageMetadata = getImageMetadata(imageId);
 			if (imageMetadata) imageMetadata.buttonRef = ref;
+		},
+		setCaption() {
+			const { ref } = getElement();
+			if (!ref) return;
+			const caption = state.selectedImage?.caption || "";
+			if (ref.innerHTML !== caption) ref.innerHTML = caption;
 		}
 	}
 }, { lock: true });
