@@ -48223,14 +48223,13 @@ Icon: ButtonIcon });
 		runtime.styles.set(hash, css);
 		for (const targetDocument of runtime.documents.keys()) injectStyle$33(targetDocument, hash, css);
 	}
-	registerStyle$33("c7a5eec88f", "@layer wp-ui{@layer utilities, components, compositions, overrides;@layer components{.dd4588792927c360__search-icon:dir(ltr){transform:scaleX(-1)}._4e4b26cc376e9e2a__positioner{z-index:var(--wp-ui-combobox-z-index,initial)}.a1c5409ca1974357__chip{--wp-ui-combobox-chip-content-padding-inline-start:var(--wpds-dimension-padding-sm,8px);align-items:center;background-color:var(--wpds-color-background-interactive-neutral-weak,#0000);border:1px solid var(--wpds-color-stroke-interactive-neutral,#8b8b8b);border-radius:12px;color:var(--wpds-color-foreground-interactive-neutral,#1e1e1e);cursor:default;display:flex;font-size:var(--wpds-typography-font-size-md,13px);line-height:var(--wpds-typography-line-height-xs,16px);max-width:100%;min-height:var(--wpds-dimension-size-sm,24px);overflow:hidden;&:not([data-disabled]):focus,&:not([data-disabled]):has(button:not(:disabled,[aria-disabled=true]):hover){background-color:var(--wpds-color-background-interactive-neutral-weak-active,#ececec);border-color:var(--wpds-color-stroke-interactive-neutral-active,#6c6c6c);color:var(--wpds-color-foreground-interactive-neutral-active,#1e1e1e);outline:none;@media (forced-colors:active){background-color:Highlight;color:HighlightText;._4ee9b2df534c998d__chip-remove:not([data-disabled]),._82a39a736cb2982a__chip-content{forced-color-adjust:none}._82a39a736cb2982a__chip-content :not(mark,mark *){color:inherit!important}._4ee9b2df534c998d__chip-remove:not([data-disabled]){background-color:transparent;color:inherit}}}&[data-disabled]{background-color:var(--wpds-color-background-interactive-neutral-weak-disabled,#0000);border-color:var(--wpds-color-stroke-interactive-neutral-disabled,#dbdbdb);color:var(--wpds-color-foreground-interactive-neutral-disabled,#8b8b8b);@media (forced-colors:active){border-bottom-color:GrayText;border-left-color:GrayText;border-right-color:GrayText;border-top-color:GrayText;color:GrayText}}&:has(._732034d02f69884c__chip-prefix){--wp-ui-combobox-chip-content-padding-inline-start:var(--wpds-dimension-padding-xs,4px)}}._732034d02f69884c__chip-prefix{align-items:center;border-radius:50%;display:flex;flex-shrink:0;height:var(--wpds-dimension-size-xs,20px);justify-content:center;margin-inline-start:1px;overflow:hidden;width:var(--wpds-dimension-size-xs,20px)}._82a39a736cb2982a__chip-content{min-width:0;overflow-wrap:anywhere;padding-block:var(--wpds-dimension-padding-xs,4px);padding-inline-start:var(--wp-ui-combobox-chip-content-padding-inline-start)}._4ee9b2df534c998d__chip-remove{border:none}}}");
+	registerStyle$33("a78dec6061", "@layer wp-ui{@layer utilities, components, compositions, overrides;@layer components{._75996a29fc3dda3a__positioner{z-index:var(--wp-ui-combobox-z-index,initial)}._67e22ace90514a95__chip{--wp-ui-combobox-chip-content-padding-inline-start:var(--wpds-dimension-padding-sm,8px);align-items:center;background-color:var(--wpds-color-background-interactive-neutral-weak,#0000);border:1px solid var(--wpds-color-stroke-interactive-neutral,#8b8b8b);border-radius:12px;color:var(--wpds-color-foreground-interactive-neutral,#1e1e1e);cursor:default;display:flex;font-size:var(--wpds-typography-font-size-md,13px);line-height:var(--wpds-typography-line-height-xs,16px);max-width:100%;min-height:var(--wpds-dimension-size-sm,24px);overflow:hidden;&:not([data-disabled]):focus,&:not([data-disabled]):has(button:not(:disabled,[aria-disabled=true]):hover){background-color:var(--wpds-color-background-interactive-neutral-weak-active,#ececec);border-color:var(--wpds-color-stroke-interactive-neutral-active,#6c6c6c);color:var(--wpds-color-foreground-interactive-neutral-active,#1e1e1e);outline:none;@media (forced-colors:active){background-color:Highlight;color:HighlightText;._0fd262663034fd68__chip-content,.b40f363904028032__chip-remove:not([data-disabled]){forced-color-adjust:none}._0fd262663034fd68__chip-content :not(mark,mark *){color:inherit!important}.b40f363904028032__chip-remove:not([data-disabled]){background-color:transparent;color:inherit}}}&[data-disabled]{background-color:var(--wpds-color-background-interactive-neutral-weak-disabled,#0000);border-color:var(--wpds-color-stroke-interactive-neutral-disabled,#dbdbdb);color:var(--wpds-color-foreground-interactive-neutral-disabled,#8b8b8b);@media (forced-colors:active){border-bottom-color:GrayText;border-left-color:GrayText;border-right-color:GrayText;border-top-color:GrayText;color:GrayText}}&:has(.a3dbbf7a95a10e38__chip-prefix){--wp-ui-combobox-chip-content-padding-inline-start:var(--wpds-dimension-padding-xs,4px)}}.a3dbbf7a95a10e38__chip-prefix{align-items:center;border-radius:50%;display:flex;flex-shrink:0;height:var(--wpds-dimension-size-xs,20px);justify-content:center;margin-inline-start:1px;overflow:hidden;width:var(--wpds-dimension-size-xs,20px)}._0fd262663034fd68__chip-content{min-width:0;overflow-wrap:anywhere;padding-block:var(--wpds-dimension-padding-xs,4px);padding-inline-start:var(--wp-ui-combobox-chip-content-padding-inline-start)}.b40f363904028032__chip-remove{border:none}}}");
 	var style_module_default$9 = {
-		"search-icon": "dd4588792927c360__search-icon",
-		"positioner": "_4e4b26cc376e9e2a__positioner",
-		"chip": "a1c5409ca1974357__chip",
-		"chip-content": "_82a39a736cb2982a__chip-content",
-		"chip-remove": "_4ee9b2df534c998d__chip-remove",
-		"chip-prefix": "_732034d02f69884c__chip-prefix"
+		"positioner": "_75996a29fc3dda3a__positioner",
+		"chip": "_67e22ace90514a95__chip",
+		"chip-content": "_0fd262663034fd68__chip-content",
+		"chip-remove": "b40f363904028032__chip-remove",
+		"chip-prefix": "a3dbbf7a95a10e38__chip-prefix"
 	};
 	/**
 	* A utility component that combines a chip and a remove button,
@@ -48775,7 +48774,7 @@ Icon: ButtonIcon });
 		});
 	});
 
-// packages/ui/build-module/form/primitives/combobox/input.mjs
+// packages/ui/build-module/utils/search-icon-slot/search-icon-slot.mjs
 	const STYLE_HASH_ATTRIBUTE$29 = "data-wp-hash";
 	/**
 	* Returns the shared style runtime registry.
@@ -48877,23 +48876,21 @@ Icon: ButtonIcon });
 		runtime.styles.set(hash, css);
 		for (const targetDocument of runtime.documents.keys()) injectStyle$29(targetDocument, hash, css);
 	}
-	registerStyle$29("c7a5eec88f", "@layer wp-ui{@layer utilities, components, compositions, overrides;@layer components{.dd4588792927c360__search-icon:dir(ltr){transform:scaleX(-1)}._4e4b26cc376e9e2a__positioner{z-index:var(--wp-ui-combobox-z-index,initial)}.a1c5409ca1974357__chip{--wp-ui-combobox-chip-content-padding-inline-start:var(--wpds-dimension-padding-sm,8px);align-items:center;background-color:var(--wpds-color-background-interactive-neutral-weak,#0000);border:1px solid var(--wpds-color-stroke-interactive-neutral,#8b8b8b);border-radius:12px;color:var(--wpds-color-foreground-interactive-neutral,#1e1e1e);cursor:default;display:flex;font-size:var(--wpds-typography-font-size-md,13px);line-height:var(--wpds-typography-line-height-xs,16px);max-width:100%;min-height:var(--wpds-dimension-size-sm,24px);overflow:hidden;&:not([data-disabled]):focus,&:not([data-disabled]):has(button:not(:disabled,[aria-disabled=true]):hover){background-color:var(--wpds-color-background-interactive-neutral-weak-active,#ececec);border-color:var(--wpds-color-stroke-interactive-neutral-active,#6c6c6c);color:var(--wpds-color-foreground-interactive-neutral-active,#1e1e1e);outline:none;@media (forced-colors:active){background-color:Highlight;color:HighlightText;._4ee9b2df534c998d__chip-remove:not([data-disabled]),._82a39a736cb2982a__chip-content{forced-color-adjust:none}._82a39a736cb2982a__chip-content :not(mark,mark *){color:inherit!important}._4ee9b2df534c998d__chip-remove:not([data-disabled]){background-color:transparent;color:inherit}}}&[data-disabled]{background-color:var(--wpds-color-background-interactive-neutral-weak-disabled,#0000);border-color:var(--wpds-color-stroke-interactive-neutral-disabled,#dbdbdb);color:var(--wpds-color-foreground-interactive-neutral-disabled,#8b8b8b);@media (forced-colors:active){border-bottom-color:GrayText;border-left-color:GrayText;border-right-color:GrayText;border-top-color:GrayText;color:GrayText}}&:has(._732034d02f69884c__chip-prefix){--wp-ui-combobox-chip-content-padding-inline-start:var(--wpds-dimension-padding-xs,4px)}}._732034d02f69884c__chip-prefix{align-items:center;border-radius:50%;display:flex;flex-shrink:0;height:var(--wpds-dimension-size-xs,20px);justify-content:center;margin-inline-start:1px;overflow:hidden;width:var(--wpds-dimension-size-xs,20px)}._82a39a736cb2982a__chip-content{min-width:0;overflow-wrap:anywhere;padding-block:var(--wpds-dimension-padding-xs,4px);padding-inline-start:var(--wp-ui-combobox-chip-content-padding-inline-start)}._4ee9b2df534c998d__chip-remove{border:none}}}");
-	var style_module_default$8 = {
-		"search-icon": "dd4588792927c360__search-icon",
-		"positioner": "_4e4b26cc376e9e2a__positioner",
-		"chip": "a1c5409ca1974357__chip",
-		"chip-content": "_82a39a736cb2982a__chip-content",
-		"chip-remove": "_4ee9b2df534c998d__chip-remove",
-		"chip-prefix": "_732034d02f69884c__chip-prefix"
-	};
-	const DEFAULT_RENDER$1 = (props) => /* @__PURE__ */ (0, react_jsx_runtime.jsx)(Input$2, {
-		prefix: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(InputLayout.Slot, {
+	registerStyle$29("09946bf673", "@layer wp-ui{@layer utilities, components, compositions, overrides;@layer components{.c77daded24059704__search-icon:dir(ltr){transform:scaleX(-1)}}}");
+	var style_module_default$8 = { "search-icon": "c77daded24059704__search-icon" };
+	function SearchIconSlot() {
+		return /* @__PURE__ */ (0, react_jsx_runtime.jsx)(InputLayout.Slot, {
 			padding: "minimal",
 			children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(Icon$11, {
 				icon: search_default,
 				className: style_module_default$8["search-icon"]
 			})
-		}),
+		});
+	}
+
+// packages/ui/build-module/form/primitives/combobox/input.mjs
+	const DEFAULT_RENDER$1 = (props) => /* @__PURE__ */ (0, react_jsx_runtime.jsx)(Input$2, {
+		prefix: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(SearchIconSlot, {}),
 		...props
 	});
 	const Input = (0, _wordpress_element.forwardRef)(function UnforwardedInput({ render = DEFAULT_RENDER$1, ...restProps }, ref) {
@@ -49957,14 +49954,13 @@ Icon: ButtonIcon });
 	}
 	registerStyle$22("37477070fb", "@layer wp-ui{@layer utilities, components, compositions, overrides;@layer utilities{.ccc29f9575c4c758__box-sizing{box-sizing:border-box;*,:after,:before{box-sizing:inherit}}}}");
 	var resets_module_default$4 = { "box-sizing": "ccc29f9575c4c758__box-sizing" };
-	registerStyle$22("c7a5eec88f", "@layer wp-ui{@layer utilities, components, compositions, overrides;@layer components{.dd4588792927c360__search-icon:dir(ltr){transform:scaleX(-1)}._4e4b26cc376e9e2a__positioner{z-index:var(--wp-ui-combobox-z-index,initial)}.a1c5409ca1974357__chip{--wp-ui-combobox-chip-content-padding-inline-start:var(--wpds-dimension-padding-sm,8px);align-items:center;background-color:var(--wpds-color-background-interactive-neutral-weak,#0000);border:1px solid var(--wpds-color-stroke-interactive-neutral,#8b8b8b);border-radius:12px;color:var(--wpds-color-foreground-interactive-neutral,#1e1e1e);cursor:default;display:flex;font-size:var(--wpds-typography-font-size-md,13px);line-height:var(--wpds-typography-line-height-xs,16px);max-width:100%;min-height:var(--wpds-dimension-size-sm,24px);overflow:hidden;&:not([data-disabled]):focus,&:not([data-disabled]):has(button:not(:disabled,[aria-disabled=true]):hover){background-color:var(--wpds-color-background-interactive-neutral-weak-active,#ececec);border-color:var(--wpds-color-stroke-interactive-neutral-active,#6c6c6c);color:var(--wpds-color-foreground-interactive-neutral-active,#1e1e1e);outline:none;@media (forced-colors:active){background-color:Highlight;color:HighlightText;._4ee9b2df534c998d__chip-remove:not([data-disabled]),._82a39a736cb2982a__chip-content{forced-color-adjust:none}._82a39a736cb2982a__chip-content :not(mark,mark *){color:inherit!important}._4ee9b2df534c998d__chip-remove:not([data-disabled]){background-color:transparent;color:inherit}}}&[data-disabled]{background-color:var(--wpds-color-background-interactive-neutral-weak-disabled,#0000);border-color:var(--wpds-color-stroke-interactive-neutral-disabled,#dbdbdb);color:var(--wpds-color-foreground-interactive-neutral-disabled,#8b8b8b);@media (forced-colors:active){border-bottom-color:GrayText;border-left-color:GrayText;border-right-color:GrayText;border-top-color:GrayText;color:GrayText}}&:has(._732034d02f69884c__chip-prefix){--wp-ui-combobox-chip-content-padding-inline-start:var(--wpds-dimension-padding-xs,4px)}}._732034d02f69884c__chip-prefix{align-items:center;border-radius:50%;display:flex;flex-shrink:0;height:var(--wpds-dimension-size-xs,20px);justify-content:center;margin-inline-start:1px;overflow:hidden;width:var(--wpds-dimension-size-xs,20px)}._82a39a736cb2982a__chip-content{min-width:0;overflow-wrap:anywhere;padding-block:var(--wpds-dimension-padding-xs,4px);padding-inline-start:var(--wp-ui-combobox-chip-content-padding-inline-start)}._4ee9b2df534c998d__chip-remove{border:none}}}");
+	registerStyle$22("a78dec6061", "@layer wp-ui{@layer utilities, components, compositions, overrides;@layer components{._75996a29fc3dda3a__positioner{z-index:var(--wp-ui-combobox-z-index,initial)}._67e22ace90514a95__chip{--wp-ui-combobox-chip-content-padding-inline-start:var(--wpds-dimension-padding-sm,8px);align-items:center;background-color:var(--wpds-color-background-interactive-neutral-weak,#0000);border:1px solid var(--wpds-color-stroke-interactive-neutral,#8b8b8b);border-radius:12px;color:var(--wpds-color-foreground-interactive-neutral,#1e1e1e);cursor:default;display:flex;font-size:var(--wpds-typography-font-size-md,13px);line-height:var(--wpds-typography-line-height-xs,16px);max-width:100%;min-height:var(--wpds-dimension-size-sm,24px);overflow:hidden;&:not([data-disabled]):focus,&:not([data-disabled]):has(button:not(:disabled,[aria-disabled=true]):hover){background-color:var(--wpds-color-background-interactive-neutral-weak-active,#ececec);border-color:var(--wpds-color-stroke-interactive-neutral-active,#6c6c6c);color:var(--wpds-color-foreground-interactive-neutral-active,#1e1e1e);outline:none;@media (forced-colors:active){background-color:Highlight;color:HighlightText;._0fd262663034fd68__chip-content,.b40f363904028032__chip-remove:not([data-disabled]){forced-color-adjust:none}._0fd262663034fd68__chip-content :not(mark,mark *){color:inherit!important}.b40f363904028032__chip-remove:not([data-disabled]){background-color:transparent;color:inherit}}}&[data-disabled]{background-color:var(--wpds-color-background-interactive-neutral-weak-disabled,#0000);border-color:var(--wpds-color-stroke-interactive-neutral-disabled,#dbdbdb);color:var(--wpds-color-foreground-interactive-neutral-disabled,#8b8b8b);@media (forced-colors:active){border-bottom-color:GrayText;border-left-color:GrayText;border-right-color:GrayText;border-top-color:GrayText;color:GrayText}}&:has(.a3dbbf7a95a10e38__chip-prefix){--wp-ui-combobox-chip-content-padding-inline-start:var(--wpds-dimension-padding-xs,4px)}}.a3dbbf7a95a10e38__chip-prefix{align-items:center;border-radius:50%;display:flex;flex-shrink:0;height:var(--wpds-dimension-size-xs,20px);justify-content:center;margin-inline-start:1px;overflow:hidden;width:var(--wpds-dimension-size-xs,20px)}._0fd262663034fd68__chip-content{min-width:0;overflow-wrap:anywhere;padding-block:var(--wpds-dimension-padding-xs,4px);padding-inline-start:var(--wp-ui-combobox-chip-content-padding-inline-start)}.b40f363904028032__chip-remove{border:none}}}");
 	var style_module_default$7 = {
-		"search-icon": "dd4588792927c360__search-icon",
-		"positioner": "_4e4b26cc376e9e2a__positioner",
-		"chip": "a1c5409ca1974357__chip",
-		"chip-content": "_82a39a736cb2982a__chip-content",
-		"chip-remove": "_4ee9b2df534c998d__chip-remove",
-		"chip-prefix": "_732034d02f69884c__chip-prefix"
+		"positioner": "_75996a29fc3dda3a__positioner",
+		"chip": "_67e22ace90514a95__chip",
+		"chip-content": "_0fd262663034fd68__chip-content",
+		"chip-remove": "b40f363904028032__chip-remove",
+		"chip-prefix": "a3dbbf7a95a10e38__chip-prefix"
 	};
 	/**
 	* Used to apply custom positioning to `Combobox`'s popup content.
