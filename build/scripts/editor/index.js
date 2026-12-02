@@ -55524,7 +55524,7 @@ Icon: ButtonIcon });
 			}
 		};
 	}
-	const { useHasDimensionsPanel: useHasDimensionsPanel$3, useHasTypographyPanel: useHasTypographyPanel$2, useHasBorderPanel: useHasBorderPanel$2, useSettingsForBlockElement: useSettingsForBlockElement$4, useHasColorPanel: useHasColorPanel$1, useHasFiltersPanel, useHasImageSettingsPanel, useHasBackgroundPanel: useHasBackgroundPanel$3, useHasTransformPanel: useHasTransformPanel$1, BackgroundPanel: StylesBackgroundPanel$2, BorderPanel: StylesBorderPanel$1, ColorPanel: StylesColorPanel, TypographyPanel: StylesTypographyPanel$1, DimensionsPanel: StylesDimensionsPanel$2, FiltersPanel: StylesFiltersPanel, TransformPanel: StylesTransformPanel, ImageSettingsPanel, AdvancedPanel: StylesAdvancedPanel$2 } = unlock$2(_wordpress_block_editor.privateApis);
+	const { useHasDimensionsPanel: useHasDimensionsPanel$3, useHasTypographyPanel: useHasTypographyPanel$2, useHasBorderPanel: useHasBorderPanel$2, useSettingsForBlockElement: useSettingsForBlockElement$4, useHasColorPanel: useHasColorPanel$1, useHasFiltersPanel, useHasImageSettingsPanel, useHasBackgroundPanel: useHasBackgroundPanel$3, useHasTransformPanel: useHasTransformPanel$1, BackgroundPanel: StylesBackgroundPanel$2, BorderPanel: StylesBorderPanel$1, ColorPanel: StylesColorPanel, TypographyPanel: StylesTypographyPanel$1, DimensionsPanel: StylesDimensionsPanel$2, FiltersPanel: StylesFiltersPanel, TransformPanel: StylesTransformPanel, ImageSettingsPanel, AdvancedPanel: StylesAdvancedPanel$2, useToolsPanelDropdownMenuProps } = unlock$2(_wordpress_block_editor.privateApis);
 	function ScreenBlock({ name, variation, selectedViewport: controlledSelectedViewport, showResponsiveStateControls = true, showBlockStateControls = true }) {
 		const { user: userConfig, merged: mergedConfig, onChange: onChangeGlobalStyles } = (0, _wordpress_element.useContext)(GlobalStylesContext);
 		let prefixParts = [];
@@ -55544,6 +55544,11 @@ Icon: ButtonIcon });
 		const [baseStyle] = useStyle$1(prefix, name, "merged", false);
 		const baseValue = hasSelectedState ? baseStyle : void 0;
 		const inheritedStyleWithResolvedBackground = useStyleWithResolvedBackground(inheritedStyle);
+		const dropdownMenuProps = useToolsPanelDropdownMenuProps();
+		const resetCSS = () => {
+			const { css: _css, ...rest } = style ?? {};
+			setStyle$1(rest);
+		};
 		const [userSettings] = useSetting("", name, "user");
 		const [rawSettings, setSettings] = useSetting("", name);
 		const settingsForBlockElement = useSettingsForBlockElement$4(rawSettings, name);
@@ -55702,18 +55707,25 @@ Icon: ButtonIcon });
 				value: userSettings,
 				inheritedValue: settings
 			}),
-			canEditCSS && /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.PanelBody, {
-				title: (0, _wordpress_i18n.__)("Advanced"),
-				initialOpen: false,
-				children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(StylesAdvancedPanel$2, {
-					value: style,
-					onChange: setStyle$1,
-					inheritedValue: inheritedStyle,
-					help: (0, _wordpress_i18n.sprintf)(
-						/** translators: %s: is the name of a block e.g., 'Image' or 'Table'. */
-						(0, _wordpress_i18n.__)("Add your own CSS to customize the appearance of the %s block. You do not need to include a CSS selector, just add the property and value."),
-						blockType?.title
-					)
+			canEditCSS && /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.__experimentalToolsPanel, {
+				label: (0, _wordpress_i18n.__)("Advanced"),
+				resetAll: resetCSS,
+				dropdownMenuProps,
+				children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.__experimentalToolsPanelItem, {
+					label: (0, _wordpress_i18n.__)("Additional CSS"),
+					isShownByDefault: true,
+					hasValue: () => typeof style?.css === "string",
+					onDeselect: resetCSS,
+					children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(StylesAdvancedPanel$2, {
+						value: style,
+						onChange: setStyle$1,
+						inheritedValue: inheritedStyle,
+						help: (0, _wordpress_i18n.sprintf)(
+							/** translators: %s: is the name of a block e.g., 'Image' or 'Table'. */
+							(0, _wordpress_i18n.__)("Add your own CSS to customize the appearance of the %s block. You do not need to include a CSS selector, just add the property and value."),
+							blockType?.title
+						)
+					})
 				})
 			})
 		] });
@@ -68637,7 +68649,8 @@ Icon: ButtonIcon });
 	function ScreenCSS() {
 		const [style, setStyle] = useStyle$1("", void 0, "user", false);
 		const [inheritedStyle] = useStyle$1("", void 0, "merged", false);
-		return /* @__PURE__ */ (0, react_jsx_runtime.jsxs)(react_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, react_jsx_runtime.jsx)(ScreenHeader, {
+		const canReset = typeof style?.css === "string";
+		return /* @__PURE__ */ (0, react_jsx_runtime.jsxs)(react_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, react_jsx_runtime.jsx)(PresetEditHeader, {
 			title: (0, _wordpress_i18n.__)("Additional CSS"),
 			description: /* @__PURE__ */ (0, react_jsx_runtime.jsxs)(react_jsx_runtime.Fragment, { children: [
 				(0, _wordpress_i18n.__)("You can add custom CSS to further customize the appearance and layout of your site."),
@@ -68647,7 +68660,16 @@ Icon: ButtonIcon });
 					className: "global-styles-ui-screen-css-help-link",
 					children: (0, _wordpress_i18n.__)("Learn more about CSS")
 				})
-			] })
+			] }),
+			menuLabel: (0, _wordpress_i18n.__)("CSS options"),
+			menuItems: [{
+				label: (0, _wordpress_i18n.__)("Reset"),
+				disabled: !canReset,
+				onClick: () => {
+					const { css: _css, ...rest } = style ?? {};
+					setStyle(rest);
+				}
+			}]
 		}), /* @__PURE__ */ (0, react_jsx_runtime.jsx)("div", {
 			className: "global-styles-ui-screen-css",
 			children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(StylesAdvancedPanel, {

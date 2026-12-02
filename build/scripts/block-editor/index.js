@@ -119152,6 +119152,7 @@ If there's a particular need for this, please submit a feature request at https:
 		useHasTransformPanel: () => useHasTransformPanel,
 		useHasTypographyPanel: () => useHasTypographyPanel,
 		useSettingsForBlockElement: () => useSettingsForBlockElement,
+		useToolsPanelDropdownMenuProps: () => useToolsPanelDropdownMenuProps$1,
 		useToolsPanelItemPopoverProps: () => useToolsPanelItemPopoverProps
 	}, 1);
 
