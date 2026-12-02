@@ -49852,6 +49852,7 @@ Icon: ButtonIcon });
 		const canSortImages = hasSortableImages(innerBlockImages, mediaById);
 		const imageSizeOptions = getImageSizeOptions(isDynamic ? dynamic.dynamicMedia : Array.from(mediaById.values()), imageSizes);
 		const canSetResolution = !multiGallerySelection && imageSizeOptions.length > 0;
+		const imageSizeItems = addUnavailableItem(imageSizeOptions, sizeSlug);
 		function selectRandomOrder() {
 			setAttributes({ randomOrder: true });
 		}
@@ -50036,8 +50037,8 @@ Icon: ButtonIcon });
 					children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(SelectControl, {
 						label: (0, _wordpress_i18n.__)("Resolution"),
 						description: (0, _wordpress_i18n.__)("Select the size of the source images."),
-						value: imageSizeOptions.find((item) => item.value === sizeSlug) ?? imageSizeOptions[0],
-						items: imageSizeOptions,
+						value: imageSizeItems.find((item) => item.value === sizeSlug) ?? null,
+						items: imageSizeItems,
 						onValueChange: (item) => {
 							if (item && item.value !== sizeSlug) updateImagesSize(item.value);
 						}
