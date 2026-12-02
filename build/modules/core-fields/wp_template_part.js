@@ -7601,8 +7601,6 @@ var style_module_default$7 = { "visually-hidden": "e2c3cbe6ada7d785__visually-hi
 * Renders a `<div>` by default. Use the `render` prop to swap the
 * underlying element while preserving the visually-hidden behavior.
 *
-* ## Composing with other components
-*
 * When composing with another component that uses the `render` prop
 * pattern, keep `VisuallyHidden` as the **host** (outer component) and
 * pass the other component via `render`. This keeps the other

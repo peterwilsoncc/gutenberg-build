@@ -16509,8 +16509,6 @@ var style_module_default$48 = { "visually-hidden": "e2c3cbe6ada7d785__visually-h
 * Renders a `<div>` by default. Use the `render` prop to swap the
 * underlying element while preserving the visually-hidden behavior.
 *
-* ## Composing with other components
-*
 * When composing with another component that uses the `render` prop
 * pattern, keep `VisuallyHidden` as the **host** (outer component) and
 * pass the other component via `render`. This keeps the other
@@ -18702,7 +18700,7 @@ function DirectionProvider({ children }) {
 // packages/ui/build-module/menu/root.mjs
 const ROOT_CONTEXT_VALUE = { isSubmenu: false };
 /**
-* Groups all parts of a menu.
+* A menu of actions and options that opens from a trigger button.
 *
 * `Menu.Root` manages the open state and provides context for menu triggers,
 * popups, and items. Compose it with `Menu.Trigger` and `Menu.Popup` to build
@@ -19669,10 +19667,10 @@ const Panel$1 = (0, import_element.forwardRef)(function CollapsiblePanel$1(props
 
 // packages/ui/build-module/collapsible/root.mjs
 /**
-* Groups all parts of the collapsible.
+* A panel that the user can expand and collapse with a button.
 *
-* `Collapsible` is a collection of React components that combine to render
-* a collapsible panel controlled by a button.
+* `Collapsible.Root` groups the `Collapsible.Trigger` button and the
+* `Collapsible.Panel` that it controls.
 */
 const Root$8 = (0, import_element.forwardRef)(function CollapsibleRoot$1(props, forwardedRef) {
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CollapsibleRoot, {
@@ -20658,7 +20656,9 @@ var style_module_default$26 = {
 	"actions": "_5938278e518844cf__actions"
 };
 /**
-* The root container for an empty state component.
+* A message that shows when there is no content to display, such as when a
+* search has no results. It can include a visual, a title, a description, and
+* actions.
 */
 const Root$6 = (0, import_element.forwardRef)(function EmptyStateRoot({ render, ...props }, ref) {
 	const className = clsx(style_module_default$26.root);
@@ -22377,12 +22377,11 @@ const Panel = (0, import_element.forwardRef)(function TabPanel({ className, ...o
 
 // packages/ui/build-module/tabs/root.mjs
 /**
-* Groups the tabs and the corresponding panels.
+* A set of tabs, where each tab shows its panel in place, without a change
+* of URL.
 *
 * `Tabs` is a collection of React components that combine to render
 * an [ARIA-compliant tabs pattern](https://www.w3.org/WAI/ARIA/apg/patterns/tabs/).
-*
-* Each tab shows its panel in place, without a change of URL.
 */
 const Root$4 = (0, import_element.forwardRef)(function TabsRoot$1({ ...otherProps }, forwardedRef) {
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(DirectionProvider, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(TabsValidationProvider, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(TabsRoot, {
@@ -33189,9 +33188,8 @@ var style_module_default$9 = {
 	"layout": "d8ab025eccdf2d49__layout"
 };
 /**
-* A low-level primitive for an input field.
-*
-* Prefer `InputControl` when using with a standard label and description.
+* A low-level primitive for an input field. Prefer `InputControl` when using
+* with a standard label and description.
 */
 const Input = (0, import_element.forwardRef)(function UnforwardedInput({ className, size = "default", prefix, suffix, style, "aria-valuetext": ariaValueText, onValueChange, ...restProps }, ref) {
 	const { ref: valueTextRef, ...valueTextProps } = useNumberValueText({
@@ -33626,9 +33624,8 @@ const DEFAULT_RENDER = (props) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(St
 });
 /**
 * A low-level component that associates an accessible label and description
-* with a single form control element.
-*
-* To label a group of multiple form control elements, use the `Fieldset` component instead.
+* with a single form control element. To label a group of multiple form control
+* elements, use the `Fieldset` component instead.
 *
 * Simply wrapping a control with this component does not guarantee
 * accessible labeling. See examples for how to associate the label in different cases.
@@ -35129,9 +35126,8 @@ const Popup = (0, import_element.forwardRef)(function UnforwardedPopup({ classNa
 
 // packages/ui/build-module/form/primitives/select/root.mjs
 /**
-* A component that lets users choose one option from a list.
-*
-* Prefer `SelectControl` when using with a standard label and description.
+* A component that lets users choose one option from a list. Prefer
+* `SelectControl` when using with a standard label and description.
 *
 * When using object values, pass an `items` array so `Select.Trigger` can
 * auto-resolve the selected item's label. By default, items should use a
@@ -35561,9 +35557,8 @@ const TextareaElement = (0, import_element.forwardRef)(function UnforwardedTexta
 	});
 });
 /**
-* A low-level primitive for a textarea field.
-*
-* Prefer `TextareaControl` when using with a standard label and description.
+* A low-level primitive for a textarea field. Prefer `TextareaControl` when
+* using with a standard label and description.
 */
 const Textarea$1 = (0, import_element.forwardRef)(function UnforwardedTextarea({ className, defaultValue, disabled, onValueChange, render, rows = 4, style, value, ...restProps }, ref) {
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Input, {

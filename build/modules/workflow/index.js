@@ -7134,9 +7134,8 @@ var style_module_default = {
 	"layout": "d8ab025eccdf2d49__layout"
 };
 /**
-* A low-level primitive for an input field.
-*
-* Prefer `InputControl` when using with a standard label and description.
+* A low-level primitive for an input field. Prefer `InputControl` when using
+* with a standard label and description.
 */
 const Input$2 = (0, import_element.forwardRef)(function UnforwardedInput({ className, size = "default", prefix, suffix, style, "aria-valuetext": ariaValueText, onValueChange, ...restProps }, ref) {
 	const { ref: valueTextRef, ...valueTextProps } = useNumberValueText({

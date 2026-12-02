@@ -12526,8 +12526,6 @@ var style_module_default$14 = { "visually-hidden": "e2c3cbe6ada7d785__visually-h
 * Renders a `<div>` by default. Use the `render` prop to swap the
 * underlying element while preserving the visually-hidden behavior.
 *
-* ## Composing with other components
-*
 * When composing with another component that uses the `render` prop
 * pattern, keep `VisuallyHidden` as the **host** (outer component) and
 * pass the other component via `render`. This keeps the other
@@ -24234,9 +24232,8 @@ var style_module_default$5 = {
 	"layout": "d8ab025eccdf2d49__layout"
 };
 /**
-* A low-level primitive for an input field.
-*
-* Prefer `InputControl` when using with a standard label and description.
+* A low-level primitive for an input field. Prefer `InputControl` when using
+* with a standard label and description.
 */
 const Input = (0, import_element.forwardRef)(function UnforwardedInput({ className, size = "default", prefix, suffix, style, "aria-valuetext": ariaValueText, onValueChange, ...restProps }, ref) {
 	const { ref: valueTextRef, ...valueTextProps } = useNumberValueText({
@@ -24671,9 +24668,8 @@ const DEFAULT_RENDER = (props) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(St
 });
 /**
 * A low-level component that associates an accessible label and description
-* with a single form control element.
-*
-* To label a group of multiple form control elements, use the `Fieldset` component instead.
+* with a single form control element. To label a group of multiple form control
+* elements, use the `Fieldset` component instead.
 *
 * Simply wrapping a control with this component does not guarantee
 * accessible labeling. See examples for how to associate the label in different cases.
@@ -26174,9 +26170,8 @@ const Popup = (0, import_element.forwardRef)(function UnforwardedPopup({ classNa
 
 // packages/ui/build-module/form/primitives/select/root.mjs
 /**
-* A component that lets users choose one option from a list.
-*
-* Prefer `SelectControl` when using with a standard label and description.
+* A component that lets users choose one option from a list. Prefer
+* `SelectControl` when using with a standard label and description.
 *
 * When using object values, pass an `items` array so `Select.Trigger` can
 * auto-resolve the selected item's label. By default, items should use a
@@ -26606,9 +26601,8 @@ const TextareaElement = (0, import_element.forwardRef)(function UnforwardedTexta
 	});
 });
 /**
-* A low-level primitive for a textarea field.
-*
-* Prefer `TextareaControl` when using with a standard label and description.
+* A low-level primitive for a textarea field. Prefer `TextareaControl` when
+* using with a standard label and description.
 */
 const Textarea$1 = (0, import_element.forwardRef)(function UnforwardedTextarea({ className, defaultValue, disabled, onValueChange, render, rows = 4, style, value, ...restProps }, ref) {
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Input, {

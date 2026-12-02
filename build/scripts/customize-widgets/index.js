@@ -2559,8 +2559,6 @@ Icon: ButtonIcon });
 	* Renders a `<div>` by default. Use the `render` prop to swap the
 	* underlying element while preserving the visually-hidden behavior.
 	*
-	* ## Composing with other components
-	*
 	* When composing with another component that uses the `render` prop
 	* pattern, keep `VisuallyHidden` as the **host** (outer component) and
 	* pass the other component via `render`. This keeps the other
@@ -3140,10 +3138,10 @@ Icon: ButtonIcon });
 
 // packages/ui/build-module/collapsible/root.mjs
 /**
-	* Groups all parts of the collapsible.
+	* A panel that the user can expand and collapse with a button.
 	*
-	* `Collapsible` is a collection of React components that combine to render
-	* a collapsible panel controlled by a button.
+	* `Collapsible.Root` groups the `Collapsible.Trigger` button and the
+	* `Collapsible.Panel` that it controls.
 	*/
 	const Root$2 = (0, _wordpress_element.forwardRef)(function CollapsibleRoot$1(props, forwardedRef) {
 		return /* @__PURE__ */ (0, react_jsx_runtime.jsx)(CollapsibleRoot, {

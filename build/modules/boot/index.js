@@ -7392,8 +7392,6 @@ var style_module_default$27 = { "visually-hidden": "e2c3cbe6ada7d785__visually-h
 * Renders a `<div>` by default. Use the `render` prop to swap the
 * underlying element while preserving the visually-hidden behavior.
 *
-* ## Composing with other components
-*
 * When composing with another component that uses the `render` prop
 * pattern, keep `VisuallyHidden` as the **host** (outer component) and
 * pass the other component via `render`. This keeps the other
@@ -8557,7 +8555,9 @@ var style_module_default$21 = {
 	"actions": "_5938278e518844cf__actions"
 };
 /**
-* The root container for an empty state component.
+* A message that shows when there is no content to display, such as when a
+* search has no results. It can include a visual, a title, a description, and
+* actions.
 */
 const Root$1 = (0, import_element.forwardRef)(function EmptyStateRoot({ render, ...props }, ref) {
 	const className = clsx(style_module_default$21.root);

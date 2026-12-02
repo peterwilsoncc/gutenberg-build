@@ -9727,8 +9727,6 @@ react_dom = __toESM(react_dom, 1);
 	* Renders a `<div>` by default. Use the `render` prop to swap the
 	* underlying element while preserving the visually-hidden behavior.
 	*
-	* ## Composing with other components
-	*
 	* When composing with another component that uses the `render` prop
 	* pattern, keep `VisuallyHidden` as the **host** (outer component) and
 	* pass the other component via `render`. This keeps the other
@@ -10826,9 +10824,8 @@ react_dom = __toESM(react_dom, 1);
 	});
 	/**
 	* A low-level component that associates an accessible label and description
-	* with a single form control element.
-	*
-	* To label a group of multiple form control elements, use the `Fieldset` component instead.
+	* with a single form control element. To label a group of multiple form control
+	* elements, use the `Fieldset` component instead.
 	*
 	* Simply wrapping a control with this component does not guarantee
 	* accessible labeling. See examples for how to associate the label in different cases.
@@ -12329,9 +12326,8 @@ react_dom = __toESM(react_dom, 1);
 
 // packages/ui/build-module/form/primitives/select/root.mjs
 /**
-	* A component that lets users choose one option from a list.
-	*
-	* Prefer `SelectControl` when using with a standard label and description.
+	* A component that lets users choose one option from a list. Prefer
+	* `SelectControl` when using with a standard label and description.
 	*
 	* When using object values, pass an `items` array so `Select.Trigger` can
 	* auto-resolve the selected item's label. By default, items should use a
