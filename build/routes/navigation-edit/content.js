@@ -703,11 +703,6 @@ const Text = (0, import_element.forwardRef)(function UnforwardedText({ variant =
 	});
 });
 
-// \0wp-global:@wordpress/private-apis
-var require_private_apis = /* @__PURE__ */ __commonJSMin(((exports, module) => {
-	module.exports = window.wp.privateApis;
-}));
-
 // packages/ui/build-module/link/link.mjs
 var import_i18n = require_i18n();
 const STYLE_HASH_ATTRIBUTE$6 = "data-wp-hash";
@@ -1718,6 +1713,11 @@ if (typeof document !== "undefined" && !document.head.querySelector("style[data-
 	style.appendChild(document.createTextNode(".navigation-edit-editor__hidden-blocks{display:none}.navigation-edit-editor__empty-message{margin:0 0 var(--wpds-dimension-gap-md,12px)}"));
 	document.head.appendChild(style);
 }
+
+// \0wp-global:@wordpress/private-apis
+var require_private_apis = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+	module.exports = window.wp.privateApis;
+}));
 
 // routes/lock-unlock/index.ts
 var import_private_apis = require_private_apis();

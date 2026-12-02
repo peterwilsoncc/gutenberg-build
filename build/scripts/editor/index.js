@@ -45,7 +45,6 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 _wordpress_api_fetch = __toESM(_wordpress_api_fetch, 1);
 _wordpress_warning = __toESM(_wordpress_warning, 1);
 react = __toESM(react, 1);
-_wordpress_theme = __toESM(_wordpress_theme, 1);
 react_dom = __toESM(react_dom, 1);
 _wordpress_server_side_render = __toESM(_wordpress_server_side_render, 1);
 
@@ -587,7 +586,7 @@ _wordpress_server_side_render = __toESM(_wordpress_server_side_render, 1);
 	const AUTOSAVE_RETRY_SLOT = Symbol("AutosaveRetry");
 
 // packages/editor/build-module/lock-unlock.mjs
-	const { lock: lock$5, unlock: unlock$5 } = (0, _wordpress_private_apis.__dangerousOptInToUnstableAPIsOnlyForCoreModules)("I acknowledge private features are not for use in themes or plugins and doing so will break in the next version of WordPress.", "@wordpress/editor");
+	const { lock: lock$4, unlock: unlock$4 } = (0, _wordpress_private_apis.__dangerousOptInToUnstableAPIsOnlyForCoreModules)("I acknowledge private features are not for use in themes or plugins and doing so will break in the next version of WordPress.", "@wordpress/editor");
 
 // packages/global-styles-engine/build-module/utils/object.mjs
 /**
@@ -3839,11 +3838,11 @@ _wordpress_server_side_render = __toESM(_wordpress_server_side_render, 1);
 	}
 
 // packages/global-styles-engine/build-module/lock-unlock.mjs
-	const { lock: lock$4, unlock: unlock$4 } = (0, _wordpress_private_apis.__dangerousOptInToUnstableAPIsOnlyForCoreModules)("I acknowledge private features are not for use in themes or plugins and doing so will break in the next version of WordPress.", "@wordpress/global-styles-engine");
+	const { lock: lock$3, unlock: unlock$3 } = (0, _wordpress_private_apis.__dangerousOptInToUnstableAPIsOnlyForCoreModules)("I acknowledge private features are not for use in themes or plugins and doing so will break in the next version of WordPress.", "@wordpress/global-styles-engine");
 
 // packages/global-styles-engine/build-module/private-apis.mjs
 	const privateApis$78 = {};
-	lock$4(privateApis$78, {
+	lock$3(privateApis$78, {
 		getResponsiveMediaQueries,
 		getViewportBreakpoints: getViewportBreakpoints$4,
 		getViewportBreakpointValueInPixels: getViewportBreakpointValueInPixels$2,
@@ -5088,7 +5087,7 @@ _wordpress_server_side_render = __toESM(_wordpress_server_side_render, 1);
 	});
 
 // packages/editor/build-module/utils/device-type.mjs
-	const { getViewportBreakpoints: getViewportBreakpoints$3, getViewportBreakpointValueInPixels: getViewportBreakpointValueInPixels$1 } = unlock$5(privateApis$78);
+	const { getViewportBreakpoints: getViewportBreakpoints$3, getViewportBreakpointValueInPixels: getViewportBreakpointValueInPixels$1 } = unlock$4(privateApis$78);
 	const VIEWPORT_KEY_BY_DEVICE_TYPE = {
 		Tablet: "tablet",
 		Mobile: "mobile"
@@ -5282,7 +5281,7 @@ _wordpress_server_side_render = __toESM(_wordpress_server_side_render, 1);
 		isTyping: () => isTyping,
 		isValidTemplate: () => isValidTemplate
 	}, 1);
-	const { getTemplateInfo: getTemplateInfo$3, getTemplatePartIcon: getTemplatePartIcon$1 } = unlock$5(_wordpress_core_data.privateApis);
+	const { getTemplateInfo: getTemplateInfo$3, getTemplatePartIcon: getTemplatePartIcon$1 } = unlock$4(_wordpress_core_data.privateApis);
 	/**
 	* Shared reference to an empty object for cases where it is important to avoid
 	* returning a new object reference on every invocation, as in a connected or
@@ -6183,7 +6182,7 @@ _wordpress_server_side_render = __toESM(_wordpress_server_side_render, 1);
 	* @return {string} Device type.
 	*/
 	const getDeviceType = (0, _wordpress_data.createRegistrySelector)((select) => (state) => {
-		const blockEditorSelect = unlock$5(select(_wordpress_block_editor.store));
+		const blockEditorSelect = unlock$4(select(_wordpress_block_editor.store));
 		if (blockEditorSelect.isZoomOut()) return "Desktop";
 		const canvasWidth = state.canvasWidth;
 		const viewportSettings = blockEditorSelect.getSettings().__experimentalFeatures?.viewport;
@@ -6540,7 +6539,7 @@ _wordpress_server_side_render = __toESM(_wordpress_server_side_render, 1);
 	}
 
 // packages/editor/build-module/store/local-autosave.mjs
-	const { CRDT_AUTOSAVE_SNAPSHOT_KEY } = unlock$5(_wordpress_core_data.privateApis);
+	const { CRDT_AUTOSAVE_SNAPSHOT_KEY } = unlock$4(_wordpress_core_data.privateApis);
 	/**
 	* Function returning a sessionStorage key to set or retrieve a given post's
 	* automatic session backup.
@@ -6911,7 +6910,7 @@ _wordpress_server_side_render = __toESM(_wordpress_server_side_render, 1);
 		insertionIndex: void 0,
 		filterValue: void 0
 	};
-	const { getTemplatePartIcon } = unlock$5(_wordpress_core_data.privateApis);
+	const { getTemplatePartIcon } = unlock$4(_wordpress_core_data.privateApis);
 	/**
 	* These are rendering modes that the editor supports.
 	*/
@@ -7052,7 +7051,7 @@ _wordpress_server_side_render = __toESM(_wordpress_server_side_render, 1);
 	* @return {number} The canvas width in pixels.
 	*/
 	const getCanvasWidth = (0, _wordpress_data.createRegistrySelector)((select) => (state) => {
-		if (unlock$5(select(_wordpress_block_editor.store)).isZoomOut()) return;
+		if (unlock$4(select(_wordpress_block_editor.store)).isZoomOut()) return;
 		return state.canvasWidth;
 	});
 	/**
@@ -7062,7 +7061,7 @@ _wordpress_server_side_render = __toESM(_wordpress_server_side_render, 1);
 	* @return {number|undefined} Canvas height in pixels, or undefined when unconstrained or zoomed out.
 	*/
 	const getCanvasHeight$1 = (0, _wordpress_data.createRegistrySelector)((select) => (state) => {
-		if (unlock$5(select(_wordpress_block_editor.store)).isZoomOut()) return;
+		if (unlock$4(select(_wordpress_block_editor.store)).isZoomOut()) return;
 		return state.canvasHeight;
 	});
 	/**
@@ -7245,7 +7244,7 @@ _wordpress_server_side_render = __toESM(_wordpress_server_side_render, 1);
 	* @param {Object} state Global application state.
 	* @return {Object|null|undefined} The shown version, shaped like a revision.
 	*/
-	const getShownVersion = (0, _wordpress_data.createRegistrySelector)((select) => (state) => state.browserBackup ?? unlock$5(select("core/editor")).getCurrentRevision());
+	const getShownVersion = (0, _wordpress_data.createRegistrySelector)((select) => (state) => state.browserBackup ?? unlock$4(select("core/editor")).getCurrentRevision());
 	/**
 	* Returns what the revisions view compares the shown version with. The
 	* browser backup is compared with the editor's content, which restoring it
@@ -7255,7 +7254,7 @@ _wordpress_server_side_render = __toESM(_wordpress_server_side_render, 1);
 	* @return {Object|null|undefined} The compared version, shaped like a revision.
 	*/
 	const getComparedVersion = (0, _wordpress_data.createRegistrySelector)((select) => (0, _wordpress_data.createSelector)((state) => {
-		const editor = unlock$5(select(STORE_NAME$2));
+		const editor = unlock$4(select(STORE_NAME$2));
 		if (!state.browserBackup) return editor.getPreviousRevision();
 		return {
 			title: { raw: editor.getEditedPostAttribute("title") },
@@ -7263,7 +7262,7 @@ _wordpress_server_side_render = __toESM(_wordpress_server_side_render, 1);
 			excerpt: { raw: editor.getEditedPostAttribute("excerpt") }
 		};
 	}, (state) => {
-		const editor = unlock$5(select(STORE_NAME$2));
+		const editor = unlock$4(select(STORE_NAME$2));
 		return state.browserBackup ? [
 			state.browserBackup,
 			editor.getEditedPostAttribute("title"),
@@ -7277,7 +7276,7 @@ _wordpress_server_side_render = __toESM(_wordpress_server_side_render, 1);
 	* @return {boolean} Whether collaboration is enabled.
 	*/
 	const isCollaborationEnabledForCurrentPost = (0, _wordpress_data.createRegistrySelector)((select) => (state) => {
-		if (!unlock$5(select(_wordpress_core_data.store)).isCollaborationSupported()) return false;
+		if (!unlock$4(select(_wordpress_core_data.store)).isCollaborationSupported()) return false;
 		const currentPostType = getCurrentPostType(state);
 		const currentPostId = getCurrentPostId(state);
 		const syncConfig = select(_wordpress_core_data.store).getEntityConfig("postType", currentPostType)?.syncConfig;
@@ -7319,8 +7318,8 @@ _wordpress_server_side_render = __toESM(_wordpress_server_side_render, 1);
 	* @param postType The post type.
 	*/
 	const registerPostTypeSchema = (postType) => ({ registry }) => {
-		if (unlock$5(registry.select(store)).isEntityReady("postType", postType)) return;
-		unlock$5(registry.dispatch(store)).setIsReady("postType", postType);
+		if (unlock$4(registry.select(store)).isEntityReady("postType", postType)) return;
+		unlock$4(registry.dispatch(store)).setIsReady("postType", postType);
 		(0, _wordpress_hooks.doAction)("core.registerPostTypeSchema", postType);
 	};
 
@@ -7588,11 +7587,11 @@ _wordpress_server_side_render = __toESM(_wordpress_server_side_render, 1);
 				type: "SET_CANVAS_WIDTH",
 				width
 			});
-			const blockEditorSelect = unlock$5(registry.select(_wordpress_block_editor.store));
+			const blockEditorSelect = unlock$4(registry.select(_wordpress_block_editor.store));
 			if (blockEditorSelect.isResponsiveEditing()) {
 				const viewportSettings = blockEditorSelect.getSettings().__experimentalFeatures?.viewport;
 				const deviceType = getDeviceTypeByCanvasWidth(width, viewportSettings);
-				unlock$5(registry.dispatch(_wordpress_block_editor.store)).setStyleStateViewport(VIEWPORT_STATE_BY_DEVICE_TYPE[deviceType] ?? "default");
+				unlock$4(registry.dispatch(_wordpress_block_editor.store)).setStyleStateViewport(VIEWPORT_STATE_BY_DEVICE_TYPE[deviceType] ?? "default");
 			}
 		};
 	}
@@ -8053,7 +8052,7 @@ _wordpress_server_side_render = __toESM(_wordpress_server_side_render, 1);
 		updatePost: () => updatePost,
 		updatePostLock: () => updatePostLock
 	}, 1);
-	const { getEntitySnapshot } = unlock$5(_wordpress_core_data.privateApis);
+	const { getEntitySnapshot } = unlock$4(_wordpress_core_data.privateApis);
 	const CLIENT_GENERATED_ERROR_CODES = [
 		"offline_error",
 		"fetch_error",
@@ -8275,7 +8274,7 @@ _wordpress_server_side_render = __toESM(_wordpress_server_side_render, 1);
 					details
 				};
 				if (options.isAutosave) {
-					const { NOTICE_SLOT } = unlock$5(_wordpress_notices.privateApis);
+					const { NOTICE_SLOT } = unlock$4(_wordpress_notices.privateApis);
 					args[1] = {
 						...args[1],
 						[NOTICE_SLOT]: AUTOSAVE_RETRY_SLOT
@@ -8581,7 +8580,7 @@ _wordpress_server_side_render = __toESM(_wordpress_server_side_render, 1);
 	*/
 	function setDeviceType(deviceType) {
 		return ({ dispatch, registry }) => {
-			const viewportSettings = unlock$5(registry.select(_wordpress_block_editor.store)).getSettings().__experimentalFeatures?.viewport;
+			const viewportSettings = unlock$4(registry.select(_wordpress_block_editor.store)).getSettings().__experimentalFeatures?.viewport;
 			const width = getCanvasWidthByDeviceType(deviceType, viewportSettings);
 			dispatch(setCanvasWidth(width));
 		};
@@ -8644,7 +8643,7 @@ _wordpress_server_side_render = __toESM(_wordpress_server_side_render, 1);
 	* @return {Object} Action object.
 	*/
 	const setIsInserterOpened = (value) => ({ dispatch, registry }) => {
-		if (typeof value === "object" && value.hasOwnProperty("rootClientId") && value.hasOwnProperty("insertionIndex")) unlock$5(registry.dispatch(_wordpress_block_editor.store)).setInsertionPoint({
+		if (typeof value === "object" && value.hasOwnProperty("rootClientId") && value.hasOwnProperty("insertionIndex")) unlock$4(registry.dispatch(_wordpress_block_editor.store)).setInsertionPoint({
 			rootClientId: value.rootClientId,
 			index: value.insertionIndex
 		});
@@ -8680,7 +8679,7 @@ _wordpress_server_side_render = __toESM(_wordpress_server_side_render, 1);
 			registry.dispatch(_wordpress_preferences.store).set("core", "fixedToolbar", true);
 			dispatch.setIsInserterOpened(false);
 			dispatch.setIsListViewOpened(false);
-			unlock$5(registry.dispatch(_wordpress_block_editor.store)).resetZoomLevel();
+			unlock$4(registry.dispatch(_wordpress_block_editor.store)).resetZoomLevel();
 		});
 		registry.batch(() => {
 			registry.dispatch(_wordpress_preferences.store).set("core", "distractionFree", !isDistractionFree);
@@ -8742,7 +8741,7 @@ _wordpress_server_side_render = __toESM(_wordpress_server_side_render, 1);
 		registry.dispatch(_wordpress_preferences.store).set("core", "editorMode", mode);
 		if (mode !== "visual") {
 			registry.dispatch(_wordpress_block_editor.store).clearSelectedBlock();
-			unlock$5(registry.dispatch(_wordpress_block_editor.store)).resetZoomLevel();
+			unlock$4(registry.dispatch(_wordpress_block_editor.store)).resetZoomLevel();
 		}
 		if (mode === "visual") (0, _wordpress_a11y.speak)((0, _wordpress_i18n.__)("Visual editor selected"), "assertive");
 		else if (mode === "text") {
@@ -8975,7 +8974,7 @@ _wordpress_server_side_render = __toESM(_wordpress_server_side_render, 1);
 	* @param name Entity name.
 	*/
 	const getEntityFields = (kind, name) => async ({ dispatch, registry }) => {
-		const config = await unlock$5(registry.resolveSelect(_wordpress_core_data.store)).getFieldsConfig(kind, name);
+		const config = await unlock$4(registry.resolveSelect(_wordpress_core_data.store)).getFieldsConfig(kind, name);
 		const fields = config ? await resolveFieldsConfig(config) : [];
 		dispatch.receiveEntityFields(kind, name, fields);
 	};
@@ -9001,8 +9000,8 @@ _wordpress_server_side_render = __toESM(_wordpress_server_side_render, 1);
 		resolvers: private_resolvers_exports
 	});
 	(0, _wordpress_data.register)(store);
-	unlock$5(store).registerPrivateActions(private_actions_exports);
-	unlock$5(store).registerPrivateSelectors(private_selectors_exports);
+	unlock$4(store).registerPrivateActions(private_actions_exports);
+	unlock$4(store).registerPrivateSelectors(private_selectors_exports);
 
 // packages/editor/build-module/hooks/custom-sources-backwards-compatibility.mjs
 /** @typedef {import('@wordpress/compose').WPHigherOrderComponent} WPHigherOrderComponent */
@@ -32753,10 +32752,10 @@ Icon: ButtonIcon });
 	}
 	registerStyle$69("37477070fb", "@layer wp-ui{@layer utilities, components, compositions, overrides;@layer utilities{.ccc29f9575c4c758__box-sizing{box-sizing:border-box;*,:after,:before{box-sizing:inherit}}}}");
 	var resets_module_default$16 = { "box-sizing": "ccc29f9575c4c758__box-sizing" };
-	registerStyle$69("c0a01c1cd7", "@layer wp-ui{@layer utilities, components, compositions, overrides;@layer components{._51de50fc81438bba__positioner{--_wp-ui-tooltip-shadow:var(--wpds-shadow-outer-sm,0px 1px 2px #0000000d,0px 2px 3px #0000000a,0px 6px 6px #00000008,0px 8px 8px #00000005);z-index:var(--wp-ui-tooltip-z-index,initial)}.feb6cb21aecbfd94__popup{background-color:var(--wpds-color-background-surface-neutral-strong,#fff);border-radius:var(--wpds-border-radius-md,4px);box-shadow:var(--_wp-ui-tooltip-shadow,var(--wpds-shadow-outer-sm,0 1px 2px #0000000d,0 2px 3px #0000000a,0 6px 6px #00000008,0 8px 8px #00000005));color:var(--wpds-color-foreground-content-neutral,#1e1e1e);font-family:var(--wpds-typography-font-family-body,-apple-system,system-ui,\"Segoe UI\",\"Roboto\",\"Oxygen-Sans\",\"Ubuntu\",\"Cantarell\",\"Helvetica Neue\",sans-serif);font-size:var(--wpds-typography-font-size-sm,12px);line-height:1.4;padding:var(--wpds-dimension-padding-xs,4px) var(--wpds-dimension-padding-sm,8px)}@media (forced-colors:active){.feb6cb21aecbfd94__popup{border:1px solid CanvasText}}}}");
+	registerStyle$69("da62903069", "@layer wp-ui{@layer utilities, components, compositions, overrides;@layer components{.a7a11a0a01af3f76__positioner{z-index:var(--wp-ui-tooltip-z-index,initial)}.d8179762d3a18fc8__popup{background-color:var(--wpds-color-foreground-content-neutral,#1e1e1e);border-radius:var(--wpds-border-radius-md,4px);box-shadow:var(--wpds-shadow-outer-sm,0 1px 2px #0000000d,0 2px 3px #0000000a,0 6px 6px #00000008,0 8px 8px #00000005);color:var(--wpds-color-background-surface-neutral,#fcfcfc);font-family:var(--wpds-typography-font-family-body,-apple-system,system-ui,\"Segoe UI\",\"Roboto\",\"Oxygen-Sans\",\"Ubuntu\",\"Cantarell\",\"Helvetica Neue\",sans-serif);font-size:var(--wpds-typography-font-size-sm,12px);line-height:1.4;padding:var(--wpds-dimension-padding-xs,4px) var(--wpds-dimension-padding-sm,8px)}@media (forced-colors:active){.d8179762d3a18fc8__popup{border:1px solid CanvasText}}}}");
 	var style_module_default$43 = {
-		"positioner": "_51de50fc81438bba__positioner",
-		"popup": "feb6cb21aecbfd94__popup"
+		"positioner": "a7a11a0a01af3f76__positioner",
+		"popup": "d8179762d3a18fc8__popup"
 	};
 	/**
 	* Used to apply custom positioning to `Tooltip`'s floating content.
@@ -32771,18 +32770,6 @@ Icon: ButtonIcon });
 			className: clsx(resets_module_default$16["box-sizing"], style_module_default$43.positioner, className)
 		});
 	});
-
-// packages/ui/build-module/lock-unlock.mjs
-	const { lock: lock$3, unlock: unlock$3 } = (0, _wordpress_private_apis.__dangerousOptInToUnstableAPIsOnlyForCoreModules)("I acknowledge private features are not for use in themes or plugins and doing so will break in the next version of WordPress.", "@wordpress/ui");
-
-// packages/ui/build-module/utils/theme-provider.mjs
-	function getThemeProvider() {
-		const themePackage = _wordpress_theme;
-		if (themePackage.ThemeProvider) return themePackage.ThemeProvider;
-		if (!themePackage.privateApis) throw new Error("@wordpress/ui: @wordpress/theme must expose `ThemeProvider` or `privateApis.ThemeProvider`.");
-		return unlock$3(themePackage.privateApis).ThemeProvider;
-	}
-	const ThemeProvider$2 = getThemeProvider();
 
 // packages/ui/build-module/tooltip/popup.mjs
 	const STYLE_HASH_ATTRIBUTE$68 = "data-wp-hash";
@@ -32886,21 +32873,17 @@ Icon: ButtonIcon });
 		runtime.styles.set(hash, css);
 		for (const targetDocument of runtime.documents.keys()) injectStyle$68(targetDocument, hash, css);
 	}
-	registerStyle$68("c0a01c1cd7", "@layer wp-ui{@layer utilities, components, compositions, overrides;@layer components{._51de50fc81438bba__positioner{--_wp-ui-tooltip-shadow:var(--wpds-shadow-outer-sm,0px 1px 2px #0000000d,0px 2px 3px #0000000a,0px 6px 6px #00000008,0px 8px 8px #00000005);z-index:var(--wp-ui-tooltip-z-index,initial)}.feb6cb21aecbfd94__popup{background-color:var(--wpds-color-background-surface-neutral-strong,#fff);border-radius:var(--wpds-border-radius-md,4px);box-shadow:var(--_wp-ui-tooltip-shadow,var(--wpds-shadow-outer-sm,0 1px 2px #0000000d,0 2px 3px #0000000a,0 6px 6px #00000008,0 8px 8px #00000005));color:var(--wpds-color-foreground-content-neutral,#1e1e1e);font-family:var(--wpds-typography-font-family-body,-apple-system,system-ui,\"Segoe UI\",\"Roboto\",\"Oxygen-Sans\",\"Ubuntu\",\"Cantarell\",\"Helvetica Neue\",sans-serif);font-size:var(--wpds-typography-font-size-sm,12px);line-height:1.4;padding:var(--wpds-dimension-padding-xs,4px) var(--wpds-dimension-padding-sm,8px)}@media (forced-colors:active){.feb6cb21aecbfd94__popup{border:1px solid CanvasText}}}}");
+	registerStyle$68("da62903069", "@layer wp-ui{@layer utilities, components, compositions, overrides;@layer components{.a7a11a0a01af3f76__positioner{z-index:var(--wp-ui-tooltip-z-index,initial)}.d8179762d3a18fc8__popup{background-color:var(--wpds-color-foreground-content-neutral,#1e1e1e);border-radius:var(--wpds-border-radius-md,4px);box-shadow:var(--wpds-shadow-outer-sm,0 1px 2px #0000000d,0 2px 3px #0000000a,0 6px 6px #00000008,0 8px 8px #00000005);color:var(--wpds-color-background-surface-neutral,#fcfcfc);font-family:var(--wpds-typography-font-family-body,-apple-system,system-ui,\"Segoe UI\",\"Roboto\",\"Oxygen-Sans\",\"Ubuntu\",\"Cantarell\",\"Helvetica Neue\",sans-serif);font-size:var(--wpds-typography-font-size-sm,12px);line-height:1.4;padding:var(--wpds-dimension-padding-xs,4px) var(--wpds-dimension-padding-sm,8px)}@media (forced-colors:active){.d8179762d3a18fc8__popup{border:1px solid CanvasText}}}}");
 	var style_module_default$42 = {
-		"positioner": "_51de50fc81438bba__positioner",
-		"popup": "feb6cb21aecbfd94__popup"
+		"positioner": "a7a11a0a01af3f76__positioner",
+		"popup": "d8179762d3a18fc8__popup"
 	};
-	const POPUP_COLOR = { background: "#1e1e1e" };
 	const Popup$2 = (0, _wordpress_element.forwardRef)(function TooltipPopup$1({ portal, positioner, children, className, ...props }, ref) {
-		const popupContent = /* @__PURE__ */ (0, react_jsx_runtime.jsx)(ThemeProvider$2, {
-			color: POPUP_COLOR,
-			children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(TooltipPopup, {
-				ref,
-				className: clsx(style_module_default$42.popup, className),
-				...props,
-				children
-			})
+		const popupContent = /* @__PURE__ */ (0, react_jsx_runtime.jsx)(TooltipPopup, {
+			ref,
+			className: clsx(style_module_default$42.popup, className),
+			...props,
+			children
 		});
 		const positionedPopup = renderSlotWithChildren(positioner, /* @__PURE__ */ (0, react_jsx_runtime.jsx)(Positioner$2, {}), popupContent);
 		return renderSlotWithChildren(portal, /* @__PURE__ */ (0, react_jsx_runtime.jsx)(Portal$2, {}), positionedPopup);
@@ -53876,7 +53859,7 @@ Icon: ButtonIcon });
 	}, 1);
 
 // packages/editor/build-module/components/global-keyboard-shortcuts/index.mjs
-	const { usesNativeUndo } = unlock$5(_wordpress_block_editor.privateApis);
+	const { usesNativeUndo } = unlock$4(_wordpress_block_editor.privateApis);
 	/**
 	* Handles the keyboard shortcuts for the editor.
 	*
@@ -86714,7 +86697,7 @@ If there's a particular need for this, please submit a feature request at https:
 	}
 
 // packages/editor/build-module/components/global-styles/hooks.mjs
-	const { cleanEmptyObject: cleanEmptyObject$2 } = unlock$5(_wordpress_block_editor.privateApis);
+	const { cleanEmptyObject: cleanEmptyObject$2 } = unlock$4(_wordpress_block_editor.privateApis);
 	/**
 	* Hook to fetch and manage user global styles config
 	*/
@@ -86990,7 +86973,7 @@ If there's a particular need for this, please submit a feature request at https:
 	}
 
 // packages/editor/build-module/components/style-book/index.mjs
-	const { ExperimentalBlockEditorProvider: ExperimentalBlockEditorProvider$2 } = unlock$5(_wordpress_block_editor.privateApis);
+	const { ExperimentalBlockEditorProvider: ExperimentalBlockEditorProvider$2 } = unlock$4(_wordpress_block_editor.privateApis);
 	function isObjectEmpty$1(object) {
 		return !object || Object.keys(object).length === 0;
 	}
@@ -88154,7 +88137,7 @@ If there's a particular need for this, please submit a feature request at https:
 		const revisionDiff = (0, _wordpress_data.useSelect)((select) => {
 			const editorSelectors = select(store);
 			const coreSelectors = select(_wordpress_core_data.store);
-			const { getShownVersion, getComparedVersion, getRevisionPage, getRevisionsPerPage, isShowingRevisionDiff } = unlock$5(editorSelectors);
+			const { getShownVersion, getComparedVersion, getRevisionPage, getRevisionsPerPage, isShowingRevisionDiff } = unlock$4(editorSelectors);
 			const _previousRevision = getComparedVersion();
 			const _showDiff = isShowingRevisionDiff();
 			const revisionPage = getRevisionPage();
@@ -88587,7 +88570,7 @@ If there's a particular need for this, please submit a feature request at https:
 	}
 
 // packages/editor/build-module/components/styles-canvas/revisions.mjs
-	const { ExperimentalBlockEditorProvider: ExperimentalBlockEditorProvider$1, BlockStyleVariationOverridesWithConfig } = unlock$5(_wordpress_block_editor.privateApis);
+	const { ExperimentalBlockEditorProvider: ExperimentalBlockEditorProvider$1, BlockStyleVariationOverridesWithConfig } = unlock$4(_wordpress_block_editor.privateApis);
 	function isObjectEmpty(object) {
 		return !object || Object.keys(object).length === 0;
 	}
@@ -88804,7 +88787,7 @@ If there's a particular need for this, please submit a feature request at https:
 	function ResizableEditor({ className, enableResizing, width = "100%", height = "100%", children }) {
 		const [isResizing, setIsResizing] = (0, _wordpress_element.useState)(false);
 		const disableMotion = (0, _wordpress_compose.useReducedMotion)();
-		const { setCanvasWidth, setPhysicalCanvasWidth } = unlock$5((0, _wordpress_data.useDispatch)(store));
+		const { setCanvasWidth, setPhysicalCanvasWidth } = unlock$4((0, _wordpress_data.useDispatch)(store));
 		const measuredRef = (0, _wordpress_compose.useResizeObserver)((entries) => {
 			setPhysicalCanvasWidth(entries[0].contentRect.width);
 		});
@@ -88901,7 +88884,7 @@ If there's a particular need for this, please submit a feature request at https:
 	*/
 	function StylesCanvas() {
 		const { stylesPath, showStylebook, showListViewByDefault, isPreviewMode } = (0, _wordpress_data.useSelect)((select) => {
-			const { getStylesPath, getShowStylebook } = unlock$5(select(store));
+			const { getStylesPath, getShowStylebook } = unlock$4(select(store));
 			const _showListViewByDefault = select(_wordpress_preferences.store).get("core", "showListViewByDefault");
 			return {
 				stylesPath: getStylesPath(),
@@ -88910,7 +88893,7 @@ If there's a particular need for this, please submit a feature request at https:
 				isPreviewMode: select(store).getEditorSettings().isPreviewMode
 			};
 		}, []);
-		const { resetStylesNavigation, setStylesPath } = unlock$5((0, _wordpress_data.useDispatch)(store));
+		const { resetStylesNavigation, setStylesPath } = unlock$4((0, _wordpress_data.useDispatch)(store));
 		const { setIsListViewOpened } = (0, _wordpress_data.useDispatch)(store);
 		const focusOnMountRef = (0, _wordpress_compose.useFocusOnMount)("firstElement");
 		const sectionFocusReturnRef = (0, _wordpress_compose.useFocusReturn)();
@@ -88967,7 +88950,7 @@ If there's a particular need for this, please submit a feature request at https:
 		return (0, _wordpress_data.useSelect)((select) => {
 			const { getBlockAttributes, getBlockName, __experimentalGetParsedPattern } = select(_wordpress_block_editor.store);
 			const { getEditedEntityRecord, getCurrentTheme } = select(_wordpress_core_data.store);
-			const { getEditedContentOnlySection } = unlock$5(select(_wordpress_block_editor.store));
+			const { getEditedContentOnlySection } = unlock$4(select(_wordpress_block_editor.store));
 			const editedSectionId = getEditedContentOnlySection();
 			if (!editedSectionId) return null;
 			const attributes = getBlockAttributes(editedSectionId);
@@ -89004,7 +88987,7 @@ If there's a particular need for this, please submit a feature request at https:
 
 // packages/editor/build-module/components/document-bar/index.mjs
 /** @typedef {import("@wordpress/components").IconType} IconType */
-	const { getTemplateInfo: getTemplateInfo$2 } = unlock$5(_wordpress_core_data.privateApis);
+	const { getTemplateInfo: getTemplateInfo$2 } = unlock$4(_wordpress_core_data.privateApis);
 	const MotionButton = _wordpress_components.__unstableMotion.create(_wordpress_components.Button);
 	/**
 	* This component renders a navigation bar at the top of the editor. It displays the title of the current document,
@@ -89024,7 +89007,7 @@ If there's a particular need for this, please submit a feature request at https:
 	* @return {React.ReactNode} The rendered DocumentBar component.
 	*/
 	function DocumentBar(props) {
-		const { stopEditingContentOnlySection } = unlock$5((0, _wordpress_data.useDispatch)(_wordpress_block_editor.store));
+		const { stopEditingContentOnlySection } = unlock$4((0, _wordpress_data.useDispatch)(_wordpress_block_editor.store));
 		const unlockedPatternInfo = useEditedSectionDetails();
 		const { postId, postType, postTypeLabel, documentTitle, isNotFound, templateTitle, onNavigateToPreviousEntityRecord, isTemplatePreview, stylesCanvasTitle } = (0, _wordpress_data.useSelect)((select) => {
 			const { getCurrentPostType, getCurrentPostId, getEditorSettings, getRenderingMode } = select(store);
@@ -89038,7 +89021,7 @@ If there's a particular need for this, please submit a feature request at https:
 				template: _document
 			});
 			const _postTypeLabel = getPostType(_postType)?.labels?.singular_name;
-			const { getStylesPath, getShowStylebook } = unlock$5(select(store));
+			const { getStylesPath, getShowStylebook } = unlock$4(select(store));
 			const _stylesPath = getStylesPath();
 			const _showStylebook = getShowStylebook();
 			const _stylesCanvasTitle = getStylesCanvasTitle(_stylesPath, _showStylebook);
@@ -89177,7 +89160,7 @@ If there's a particular need for this, please submit a feature request at https:
 	};
 
 // packages/editor/build-module/components/document-outline/index.mjs
-	const { useBlockElement: useBlockElement$3 } = unlock$5(_wordpress_block_editor.privateApis);
+	const { useBlockElement: useBlockElement$3 } = unlock$4(_wordpress_block_editor.privateApis);
 	/**
 	* Module constants
 	*/
@@ -89307,7 +89290,7 @@ If there's a particular need for this, please submit a feature request at https:
 	function DocumentOutline({ onSelect, hasOutlineItemsDisabled }) {
 		const { selectBlock } = (0, _wordpress_data.useDispatch)(_wordpress_block_editor.store);
 		const { title, isTitleSupported, isTitleRendered, postTitleClientId } = (0, _wordpress_data.useSelect)((select) => {
-			const { getEditedPostAttribute, getRenderingMode, getPostBlocksByName } = unlock$5(select(store));
+			const { getEditedPostAttribute, getRenderingMode, getPostBlocksByName } = unlock$4(select(store));
 			const { getPostType } = select(_wordpress_core_data.store);
 			const postTypeSlug = getEditedPostAttribute("type");
 			const postType = getPostType(postTypeSlug);
@@ -89325,7 +89308,7 @@ If there's a particular need for this, please submit a feature request at https:
 		});
 		const contentBlocks = (0, _wordpress_data.useSelect)((select) => {
 			if (select(store).getRenderingMode() === "post-only") return;
-			const [postContentClientId] = unlock$5(select(store)).getPostBlocksByName("core/post-content");
+			const [postContentClientId] = unlock$4(select(store)).getPostBlocksByName("core/post-content");
 			if (!postContentClientId) return;
 			return select(_wordpress_block_editor.store).getClientIdsOfDescendants(postContentClientId);
 		}, []);
@@ -89784,7 +89767,7 @@ If there's a particular need for this, please submit a feature request at https:
 	};
 
 // packages/editor/build-module/components/provider/use-entity-contains-snapshot.mjs
-	const { entityContainsSnapshot } = unlock$5(_wordpress_core_data.privateApis);
+	const { entityContainsSnapshot } = unlock$4(_wordpress_core_data.privateApis);
 	/**
 	* How long the snapshot status decision waits for the shared document to
 	* sync before failing open and resolving to 'missing'. The decision can
@@ -89831,8 +89814,8 @@ If there's a particular need for this, please submit a feature request at https:
 				isCollaborationEnabledForPost: false
 			};
 			return {
-				syncStatus: unlock$5(select(_wordpress_core_data.store)).getEntitySyncConnectionStatus("postType", postType, postId)?.status,
-				isCollaborationEnabledForPost: unlock$5(select(store)).isCollaborationEnabledForCurrentPost()
+				syncStatus: unlock$4(select(_wordpress_core_data.store)).getEntitySyncConnectionStatus("postType", postType, postId)?.status,
+				isCollaborationEnabledForPost: unlock$4(select(store)).isCollaborationEnabledForCurrentPost()
 			};
 		}, [
 			postType,
@@ -89840,7 +89823,7 @@ If there's a particular need for this, please submit a feature request at https:
 			snapshot
 		]);
 		(0, _wordpress_element.useLayoutEffect)(() => {
-			if (!(snapshot && unlock$5(registry.select(store)).isCollaborationEnabledForCurrentPost())) {
+			if (!(snapshot && unlock$4(registry.select(store)).isCollaborationEnabledForCurrentPost())) {
 				setSnapshotStatus("missing");
 				return;
 			}
@@ -89853,8 +89836,8 @@ If there's a particular need for this, please submit a feature request at https:
 		(0, _wordpress_element.useEffect)(() => {
 			if (!isPendingRef.current) return;
 			const containsSnapshot = entityContainsSnapshot("postType", postType, postId, snapshot);
-			const isCollaborationEnabled = unlock$5(registry.select(store)).isCollaborationEnabledForCurrentPost();
-			const connectionStatus = unlock$5(registry.select(_wordpress_core_data.store)).getEntitySyncConnectionStatus("postType", postType, postId);
+			const isCollaborationEnabled = unlock$4(registry.select(store)).isCollaborationEnabledForCurrentPost();
+			const connectionStatus = unlock$4(registry.select(_wordpress_core_data.store)).getEntitySyncConnectionStatus("postType", postType, postId);
 			let nextSnapshotStatus;
 			if (containsSnapshot) nextSnapshotStatus = "present";
 			else if (!isCollaborationEnabled) nextSnapshotStatus = "missing";
@@ -89947,7 +89930,7 @@ If there's a particular need for this, please submit a feature request at https:
 			}
 			if (!!getEditorSettings().autosave) return;
 			const { createWarningNotice } = registry.dispatch(_wordpress_notices.store);
-			const { viewBrowserBackup } = unlock$5(registry.dispatch(store));
+			const { viewBrowserBackup } = unlock$4(registry.dispatch(store));
 			createWarningNotice(localAutosave.time ? (0, _wordpress_i18n.sprintf)(
 				/** translators: %s: Date and time the backup was made. */
 				(0, _wordpress_i18n.__)("The backup of this post in your browser from %s is different from the version below."),
@@ -90394,7 +90377,7 @@ If there's a particular need for this, please submit a feature request at https:
 				getTemplateId: getCurrentTemplateId
 			};
 		});
-		const { createTemplate } = unlock$5((0, _wordpress_data.useDispatch)(store));
+		const { createTemplate } = unlock$4((0, _wordpress_data.useDispatch)(store));
 		const [title, setTitle] = (0, _wordpress_element.useState)("");
 		const [isBusy, setIsBusy] = (0, _wordpress_element.useState)(false);
 		const cancel = () => {
@@ -90707,7 +90690,7 @@ If there's a particular need for this, please submit a feature request at https:
 	}
 
 // packages/editor/build-module/components/preferences-modal/enable-panel.mjs
-	const { PreferenceBaseOption: PreferenceBaseOption$1 } = unlock$5(_wordpress_preferences.privateApis);
+	const { PreferenceBaseOption: PreferenceBaseOption$1 } = unlock$4(_wordpress_preferences.privateApis);
 	function EnablePanelOption(props) {
 		const { toggleEditorPanelEnabled } = (0, _wordpress_data.useDispatch)(store);
 		const { isChecked, isRemoved } = (0, _wordpress_data.useSelect)((select) => {
@@ -91301,7 +91284,7 @@ If there's a particular need for this, please submit a feature request at https:
 	}
 
 // packages/editor/build-module/utils/search-templates.mjs
-	const { searchItems: searchItems$1 } = unlock$5(_wordpress_block_editor.privateApis);
+	const { searchItems: searchItems$1 } = unlock$4(_wordpress_block_editor.privateApis);
 	/**
 	* Filters a template list given a search term.
 	*
@@ -91406,7 +91389,7 @@ If there's a particular need for this, please submit a feature request at https:
 // packages/editor/build-module/components/post-template/block-theme.mjs
 	function BlockThemeControl() {
 		const { isTemplateHidden, onNavigateToEntityRecord, getEditorSettings, hasGoBack, hasRenderingMode, id } = (0, _wordpress_data.useSelect)((select) => {
-			const { getRenderingMode, getEditorSettings: _getEditorSettings, getCurrentTemplateId } = unlock$5(select(store));
+			const { getRenderingMode, getEditorSettings: _getEditorSettings, getCurrentTemplateId } = unlock$4(select(store));
 			const editorSettings = _getEditorSettings();
 			return {
 				isTemplateHidden: getRenderingMode() === "post-only",
@@ -91420,7 +91403,7 @@ If there's a particular need for this, please submit a feature request at https:
 		const { get: getPreference } = (0, _wordpress_data.useSelect)(_wordpress_preferences.store);
 		const { editedRecord: template, hasResolved } = (0, _wordpress_core_data.useEntityRecord)("postType", "wp_template", id);
 		const { createSuccessNotice } = (0, _wordpress_data.useDispatch)(_wordpress_notices.store);
-		const { setRenderingMode, setDefaultRenderingMode } = unlock$5((0, _wordpress_data.useDispatch)(store));
+		const { setRenderingMode, setDefaultRenderingMode } = unlock$4((0, _wordpress_data.useDispatch)(store));
 		const canCreateTemplate = (0, _wordpress_data.useSelect)((select) => !!select(_wordpress_core_data.store).canUser("create", {
 			kind: "postType",
 			name: "wp_template"
@@ -91948,7 +91931,7 @@ If there's a particular need for this, please submit a feature request at https:
 	PluginPostExcerpt.Slot = Slot$5;
 
 // packages/editor/build-module/components/post-excerpt/panel.mjs
-	const { getTemplateInfo: getTemplateInfo$1 } = unlock$5(_wordpress_core_data.privateApis);
+	const { getTemplateInfo: getTemplateInfo$1 } = unlock$4(_wordpress_core_data.privateApis);
 	/**
 	* Module Constants
 	*/
@@ -92441,7 +92424,7 @@ If there's a particular need for this, please submit a feature request at https:
 	*/
 	function PostLastRevision() {
 		const { lastRevisionId, revisionsCount, disableVisualRevisions } = usePostLastRevisionInfo();
-		const { setCurrentRevisionId } = unlock$5((0, _wordpress_data.useDispatch)(store));
+		const { setCurrentRevisionId } = unlock$4((0, _wordpress_data.useDispatch)(store));
 		const buttonProps = disableVisualRevisions ? { href: (0, _wordpress_url.addQueryArgs)("revision.php", { revision: lastRevisionId }) } : { onClick: () => setCurrentRevisionId(lastRevisionId) };
 		return /* @__PURE__ */ (0, react_jsx_runtime.jsx)(PostLastRevisionCheck, { children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.Button, {
 			__next40pxDefaultSize: true,
@@ -92518,7 +92501,7 @@ If there's a particular need for this, please submit a feature request at https:
 // packages/editor/build-module/components/post-locked-modal/index.mjs
 	function CollaborationContext() {
 		const { isCollaborationSupported, syncConnectionStatus } = (0, _wordpress_data.useSelect)((select) => {
-			const { isCollaborationSupported: isSupported, getSyncConnectionStatus } = unlock$5(select(_wordpress_core_data.store));
+			const { isCollaborationSupported: isSupported, getSyncConnectionStatus } = unlock$4(select(_wordpress_core_data.store));
 			return {
 				isCollaborationSupported: isSupported(),
 				syncConnectionStatus: getSyncConnectionStatus()
@@ -92532,7 +92515,7 @@ If there's a particular need for this, please submit a feature request at https:
 		const hookName = "core/editor/post-locked-modal-" + (0, _wordpress_compose.useInstanceId)(PostLockedModal);
 		const { autosave, updatePostLock } = (0, _wordpress_data.useDispatch)(store);
 		const { isCollaborationEnabled, isLocked, isTakeover, user, postId, postLockUtils, activePostLock, postType, previewLink } = (0, _wordpress_data.useSelect)((select) => {
-			const { isPostLocked, isPostLockTakeover, getPostLockUser, getCurrentPostId, getActivePostLock, getEditedPostAttribute, getEditedPostPreviewLink, getEditorSettings, isCollaborationEnabledForCurrentPost } = unlock$5(select(store));
+			const { isPostLocked, isPostLockTakeover, getPostLockUser, getCurrentPostId, getActivePostLock, getEditedPostAttribute, getEditedPostPreviewLink, getEditorSettings, isCollaborationEnabledForCurrentPost } = unlock$4(select(store));
 			const { getPostType } = select(_wordpress_core_data.store);
 			return {
 				isCollaborationEnabled: isCollaborationEnabledForCurrentPost(),
@@ -93306,7 +93289,7 @@ If there's a particular need for this, please submit a feature request at https:
 	}
 
 // packages/editor/build-module/components/post-schedule/index.mjs
-	const { PrivatePublishDateTimePicker } = unlock$5(_wordpress_block_editor.privateApis);
+	const { PrivatePublishDateTimePicker } = unlock$4(_wordpress_block_editor.privateApis);
 	/**
 	* Today's month in the site's timezone: the month the date picker shows when
 	* there is no date. The browser's month can differ near a month boundary.
@@ -93801,7 +93784,7 @@ If there's a particular need for this, please submit a feature request at https:
 	};
 
 // packages/editor/build-module/components/post-taxonomies/hierarchical-term-selector.mjs
-	const { RECEIVE_INTERMEDIATE_RESULTS } = unlock$5(_wordpress_core_data.privateApis);
+	const { RECEIVE_INTERMEDIATE_RESULTS } = unlock$4(_wordpress_core_data.privateApis);
 	/**
 	* Module Constants
 	*/
@@ -94153,7 +94136,7 @@ If there's a particular need for this, please submit a feature request at https:
 	}
 
 // packages/editor/build-module/components/post-publish-panel/maybe-upload-media.mjs
-	const { mediaSideloadFromUrlKey: mediaSideloadFromUrlKey$1 } = unlock$5(_wordpress_block_editor.privateApis);
+	const { mediaSideloadFromUrlKey: mediaSideloadFromUrlKey$1 } = unlock$4(_wordpress_block_editor.privateApis);
 	function flattenBlocks(blocks) {
 		const result = [];
 		blocks.forEach((block) => {
@@ -95290,7 +95273,7 @@ If there's a particular need for this, please submit a feature request at https:
 	}
 
 // packages/editor/build-module/components/post-revisions-preview/block-diff.mjs
-	const { parseRawBlock } = unlock$5(_wordpress_blocks.privateApis);
+	const { parseRawBlock } = unlock$4(_wordpress_blocks.privateApis);
 	/**
 	* Whether a grammar-parsed raw block is a whitespace-only freeform pseudo-block
 	* (the `\n\n` between block markers, etc). These are stripped from both arrays
@@ -95788,7 +95771,7 @@ If there's a particular need for this, please submit a feature request at https:
 	*/
 	function usePostTitle() {
 		const { postType, postId, previousTitle } = (0, _wordpress_data.useSelect)((select) => {
-			const { getCurrentPostType, getCurrentPostId, isRevisionsMode, isShowingRevisionDiff, getComparedVersion } = unlock$5(select(store));
+			const { getCurrentPostType, getCurrentPostId, isRevisionsMode, isShowingRevisionDiff, getComparedVersion } = unlock$4(select(store));
 			const isDiffing = isRevisionsMode() && isShowingRevisionDiff();
 			return {
 				postType: getCurrentPostType(),
@@ -95804,10 +95787,10 @@ If there's a particular need for this, please submit a feature request at https:
 	}
 
 // packages/editor/build-module/components/post-title/index.mjs
-	const { useRichText: useRichText$1 } = unlock$5(_wordpress_rich_text.privateApis);
+	const { useRichText: useRichText$1 } = unlock$4(_wordpress_rich_text.privateApis);
 	const PostTitle = (0, _wordpress_element.forwardRef)((_, forwardedRef) => {
 		const { placeholder, isEditingContentOnlySection, isPreview } = (0, _wordpress_data.useSelect)((select) => {
-			const { getSettings, getEditedContentOnlySection } = unlock$5(select(_wordpress_block_editor.store));
+			const { getSettings, getEditedContentOnlySection } = unlock$4(select(_wordpress_block_editor.store));
 			const { titlePlaceholder, isPreviewMode } = getSettings();
 			return {
 				placeholder: titlePlaceholder,
@@ -96484,7 +96467,7 @@ If there's a particular need for this, please submit a feature request at https:
 	var table_of_contents_default = (0, _wordpress_element.forwardRef)(TableOfContents);
 
 // packages/editor/build-module/components/unsaved-changes-warning/index.mjs
-	const { UnsavedChangesWarning: CoreUnsavedChangesWarning } = unlock$5(_wordpress_core_data.privateApis);
+	const { UnsavedChangesWarning: CoreUnsavedChangesWarning } = unlock$4(_wordpress_core_data.privateApis);
 	/**
 	* Warns the user if there are unsaved changes before leaving the editor.
 	* Compatible with Post Editor and Site Editor.
@@ -96575,7 +96558,7 @@ If there's a particular need for this, please submit a feature request at https:
 	function useAutosaveNotice({ post, recovery, settings }) {
 		const registry = (0, _wordpress_data.useRegistry)();
 		const { createWarningNotice } = (0, _wordpress_data.useDispatch)(_wordpress_notices.store);
-		const { setCurrentRevisionId } = unlock$5((0, _wordpress_data.useDispatch)(store));
+		const { setCurrentRevisionId } = unlock$4((0, _wordpress_data.useDispatch)(store));
 		const snapshotStatus = useEntityContainsSnapshot({
 			postType: post.type,
 			postId: post.id,
@@ -104056,7 +104039,7 @@ If there's a particular need for this, please submit a feature request at https:
 	}
 
 // packages/editor/build-module/utils/media-sideload/index.mjs
-	const { sideloadMedia: mediaSideload } = unlock$5(_wordpress_media_utils.privateApis);
+	const { sideloadMedia: mediaSideload } = unlock$4(_wordpress_media_utils.privateApis);
 
 // packages/editor/build-module/utils/media-sideload-from-url/index.mjs
 	const noop$1 = () => {};
@@ -104110,7 +104093,7 @@ If there's a particular need for this, please submit a feature request at https:
 	}
 
 // packages/editor/build-module/components/provider/use-block-editor-settings.mjs
-	const { store: mediaEditorStore$1 } = unlock$5(privateApis$46);
+	const { store: mediaEditorStore$1 } = unlock$4(privateApis$46);
 	const EMPTY_OBJECT = {};
 	/**
 	* The synced patterns the inserter offers: every pattern the user can read.
@@ -104124,7 +104107,7 @@ If there's a particular need for this, please submit a feature request at https:
 	*                                    or null if the request failed.
 	*/
 	function __experimentalReusableBlocksSelect(select) {
-		const { RECEIVE_INTERMEDIATE_RESULTS } = unlock$5(_wordpress_core_data.privateApis);
+		const { RECEIVE_INTERMEDIATE_RESULTS } = unlock$4(_wordpress_core_data.privateApis);
 		const { getEntityRecords, hasFinishedResolution } = select(_wordpress_core_data.store);
 		const query = {
 			per_page: -1,
@@ -104199,7 +104182,7 @@ If there's a particular need for this, please submit a feature request at https:
 		"__unstableResolvedAssets",
 		"__unstableIsBlockBasedTheme"
 	];
-	const { globalStylesDataKey, globalStylesLinksDataKey, selectBlockPatternsKey, reusableBlocksSelectKey, currentUserIdSelectKey, userPatternCategoriesSelectKey, sectionRootClientIdKey, mediaEditKey, getMediaSelectKey, isIsolatedEditorKey, deviceTypeKey, isNavigationOverlayContextKey, isNavigationPostEditorKey, mediaUploadOnSuccessKey, mediaSideloadFromUrlKey, openMediaEditorModalKey } = unlock$5(_wordpress_block_editor.privateApis);
+	const { globalStylesDataKey, globalStylesLinksDataKey, selectBlockPatternsKey, reusableBlocksSelectKey, currentUserIdSelectKey, userPatternCategoriesSelectKey, sectionRootClientIdKey, mediaEditKey, getMediaSelectKey, isIsolatedEditorKey, deviceTypeKey, isNavigationOverlayContextKey, isNavigationPostEditorKey, mediaUploadOnSuccessKey, mediaSideloadFromUrlKey, openMediaEditorModalKey } = unlock$4(_wordpress_block_editor.privateApis);
 	/**
 	* React hook used to compute the block editor settings to use for the post editor.
 	*
@@ -104217,7 +104200,7 @@ If there's a particular need for this, please submit a feature request at https:
 			const { get } = select(_wordpress_preferences.store);
 			const { getBlockTypes } = select(_wordpress_blocks.store);
 			const { getCurrentPostId, getCurrentPostType } = select(store);
-			const { getDeviceType, isRevisionsMode: _isRevisionsMode } = unlock$5(select(store));
+			const { getDeviceType, isRevisionsMode: _isRevisionsMode } = unlock$4(select(store));
 			const { getBlocksByName, getBlockAttributes } = select(_wordpress_block_editor.store);
 			const siteSettings = canUser("read", {
 				kind: "root",
@@ -104278,7 +104261,7 @@ If there's a particular need for this, please submit a feature request at https:
 		}), [settingsBlockPatterns, postType]);
 		const blockPatternCategories = (0, _wordpress_element.useMemo)(() => [...settingsBlockPatternCategories || [], ...restBlockPatternCategories || []].filter((x, index, arr) => index === arr.findIndex((y) => x.name === y.name)), [settingsBlockPatternCategories, restBlockPatternCategories]);
 		const { undo, setIsInserterOpened } = (0, _wordpress_data.useDispatch)(store);
-		const { editMediaEntity } = unlock$5((0, _wordpress_data.useDispatch)(_wordpress_core_data.store));
+		const { editMediaEntity } = unlock$4((0, _wordpress_data.useDispatch)(_wordpress_core_data.store));
 		const { saveEntityRecord } = (0, _wordpress_data.useDispatch)(_wordpress_core_data.store);
 		const { openMediaEditorModal } = (0, _wordpress_data.useDispatch)(mediaEditorStore$1);
 		/**
@@ -104335,7 +104318,7 @@ If there's a particular need for this, please submit a feature request at https:
 				mediaDelete: hasUploadPermissions ? mediaDelete : void 0,
 				__experimentalBlockPatterns: blockPatterns,
 				[selectBlockPatternsKey]: (select) => {
-					const { hasFinishedResolution, getBlockPatternsForPostType } = unlock$5(select(_wordpress_core_data.store));
+					const { hasFinishedResolution, getBlockPatternsForPostType } = unlock$4(select(_wordpress_core_data.store));
 					const patterns = getBlockPatternsForPostType(postType);
 					return hasFinishedResolution("getBlockPatterns") ? patterns : void 0;
 				},
@@ -104436,7 +104419,7 @@ If there's a particular need for this, please submit a feature request at https:
 	function DisableNonPageContentBlocks() {
 		const postContentBlockTypes = usePostContentBlockTypes();
 		const { contentOnlyIds, templateParts } = (0, _wordpress_data.useSelect)((select) => {
-			const { getPostBlocksByName } = unlock$5(select(store));
+			const { getPostBlocksByName } = unlock$4(select(store));
 			const { getBlocksByName } = select(_wordpress_block_editor.store);
 			return {
 				contentOnlyIds: getPostBlocksByName(postContentBlockTypes),
@@ -104610,7 +104593,7 @@ If there's a particular need for this, please submit a feature request at https:
 	*/
 	function useRevisionBlocks() {
 		const { isInRevisionsMode, showDiff, revision, previousRevision, postType } = (0, _wordpress_data.useSelect)((select) => {
-			const { isRevisionsMode, isShowingRevisionDiff, getShownVersion, getComparedVersion } = unlock$5(select(store));
+			const { isRevisionsMode, isShowingRevisionDiff, getShownVersion, getComparedVersion } = unlock$4(select(store));
 			const { getCurrentPostType } = select(store);
 			const inRevisions = isRevisionsMode();
 			return {
@@ -104649,7 +104632,7 @@ If there's a particular need for this, please submit a feature request at https:
 	}
 
 // packages/editor/build-module/components/pattern-rename-modal/index.mjs
-	const { RenamePatternModal } = unlock$5(_wordpress_patterns.privateApis);
+	const { RenamePatternModal } = unlock$4(_wordpress_patterns.privateApis);
 	const modalName$1 = "editor/pattern-rename";
 	function PatternRenameModal() {
 		const isActive = (0, _wordpress_data.useSelect)((select) => select(store$183).isModalActive(modalName$1));
@@ -104672,7 +104655,7 @@ If there's a particular need for this, please submit a feature request at https:
 	}
 
 // packages/editor/build-module/components/pattern-duplicate-modal/index.mjs
-	const { DuplicatePatternModal } = unlock$5(_wordpress_patterns.privateApis);
+	const { DuplicatePatternModal } = unlock$4(_wordpress_patterns.privateApis);
 	const modalName = "editor/pattern-duplicate";
 	function PatternDuplicateModal() {
 		const isActive = (0, _wordpress_data.useSelect)((select) => select(store$183).isModalActive(modalName));
@@ -104756,7 +104739,7 @@ If there's a particular need for this, please submit a feature request at https:
 		const { toggle } = (0, _wordpress_data.useDispatch)(_wordpress_preferences.store);
 		const { createInfoNotice } = (0, _wordpress_data.useDispatch)(_wordpress_notices.store);
 		const { __unstableSaveForPreview, setIsListViewOpened, switchEditorMode, toggleDistractionFree, toggleSpotlightMode, toggleTopToolbar, updateEditorSettings } = (0, _wordpress_data.useDispatch)(store);
-		const { stopEditingContentOnlySection } = unlock$5((0, _wordpress_data.useDispatch)(_wordpress_block_editor.store));
+		const { stopEditingContentOnlySection } = unlock$4((0, _wordpress_data.useDispatch)(_wordpress_block_editor.store));
 		const { openModal, enableComplementaryArea, disableComplementaryArea } = (0, _wordpress_data.useDispatch)(store$183);
 		const { getCurrentPostId } = (0, _wordpress_data.useSelect)(store);
 		const allowSwitchEditorMode = isCodeEditingEnabled && isRichEditingEnabled;
@@ -104935,7 +104918,7 @@ If there's a particular need for this, please submit a feature request at https:
 			};
 		}, []);
 		const { updateEditorSettings } = (0, _wordpress_data.useDispatch)(store);
-		const { stopEditingContentOnlySection } = unlock$5((0, _wordpress_data.useDispatch)(_wordpress_block_editor.store));
+		const { stopEditingContentOnlySection } = unlock$4((0, _wordpress_data.useDispatch)(_wordpress_block_editor.store));
 		if (search || !hasPatternOrTemplatePartSelection && !disableContentOnlyForPatternsAndTemplateParts || isPreviewMode) return {
 			isLoading: false,
 			commands: []
@@ -104985,7 +104968,7 @@ If there's a particular need for this, please submit a feature request at https:
 	};
 	const getPageContentFocusCommands = () => function usePageContentFocusCommands() {
 		const { onNavigateToEntityRecord, goBack, templateId, isPreviewMode, canEditTemplate } = (0, _wordpress_data.useSelect)((select) => {
-			const { getRenderingMode, getEditorSettings: _getEditorSettings, getCurrentTemplateId } = unlock$5(select(store));
+			const { getRenderingMode, getEditorSettings: _getEditorSettings, getCurrentTemplateId } = unlock$4(select(store));
 			const editorSettings = _getEditorSettings();
 			const _templateId = getCurrentTemplateId();
 			return {
@@ -105048,7 +105031,7 @@ If there's a particular need for this, please submit a feature request at https:
 			};
 		}, []);
 		const { editedRecord: template, hasResolved } = (0, _wordpress_core_data.useEntityRecord)("postType", postType, postId);
-		const { revertTemplate } = unlock$5((0, _wordpress_data.useDispatch)(store));
+		const { revertTemplate } = unlock$4((0, _wordpress_data.useDispatch)(store));
 		if (!hasResolved || !["wp_template_part", "wp_template"].includes(postType)) return {
 			isLoading: true,
 			commands: []
@@ -105149,10 +105132,10 @@ If there's a particular need for this, please submit a feature request at https:
 		(0, _wordpress_element.useEffect)(() => {
 			if (!isEnabled) return;
 			const handleOffline = () => {
-				unlock$5(registry.dispatch(_wordpress_upload_media.store)).pauseQueue();
+				unlock$4(registry.dispatch(_wordpress_upload_media.store)).pauseQueue();
 			};
 			const handleOnline = () => {
-				unlock$5(registry.dispatch(_wordpress_upload_media.store)).resumeQueue();
+				unlock$4(registry.dispatch(_wordpress_upload_media.store)).resumeQueue();
 			};
 			window.addEventListener("offline", handleOffline);
 			window.addEventListener("online", handleOnline);
@@ -105164,7 +105147,7 @@ If there's a particular need for this, please submit a feature request at https:
 	}
 
 // packages/editor/build-module/components/block-removal-warnings/index.mjs
-	const { BlockRemovalWarningModal } = unlock$5(_wordpress_block_editor.privateApis);
+	const { BlockRemovalWarningModal } = unlock$4(_wordpress_block_editor.privateApis);
 	const TEMPLATE_BLOCKS = [
 		"core/post-content",
 		"core/post-template",
@@ -105195,7 +105178,7 @@ If there's a particular need for this, please submit a feature request at https:
 	}
 
 // packages/editor/build-module/components/start-page-options/index.mjs
-	const { getPopulatedCategories, searchItems } = unlock$5(_wordpress_block_editor.privateApis);
+	const { getPopulatedCategories, searchItems } = unlock$4(_wordpress_block_editor.privateApis);
 	const ALL_PATTERNS_CATEGORY = {
 		name: "allPatterns",
 		label: (0, _wordpress_i18n._x)("All", "patterns")
@@ -105776,7 +105759,7 @@ If there's a particular need for this, please submit a feature request at https:
 	}
 
 // packages/editor/build-module/components/template-part-menu-items/convert-to-template-part.mjs
-	const { CreateTemplatePartModal } = unlock$5(_wordpress_patterns.privateApis);
+	const { CreateTemplatePartModal } = unlock$4(_wordpress_patterns.privateApis);
 	function ConvertToTemplatePart({ clientIds, blocks }) {
 		const [isModalOpen, setIsModalOpen] = (0, _wordpress_element.useState)(false);
 		const { replaceBlocks } = (0, _wordpress_data.useDispatch)(_wordpress_block_editor.store);
@@ -105907,7 +105890,7 @@ If there's a particular need for this, please submit a feature request at https:
 	*/
 	function useFields({ kind, name }) {
 		const { fields, isLoading, error } = (0, _wordpress_data.useSelect)((select) => {
-			const { getEntityFields, hasFinishedResolution, getResolutionError } = unlock$5(select(store));
+			const { getEntityFields, hasFinishedResolution, getResolutionError } = unlock$4(select(store));
 			return {
 				fields: getEntityFields(kind, name),
 				isLoading: !hasFinishedResolution("getEntityFields", [kind, name]),
@@ -105932,7 +105915,7 @@ If there's a particular need for this, please submit a feature request at https:
 
 // packages/editor/build-module/components/post-fields/index.mjs
 	function usePostFields({ postType }) {
-		const { registerPostTypeSchema } = unlock$5((0, _wordpress_data.useDispatch)(store));
+		const { registerPostTypeSchema } = unlock$4((0, _wordpress_data.useDispatch)(store));
 		(0, _wordpress_element.useEffect)(() => {
 			registerPostTypeSchema(postType);
 		}, [registerPostTypeSchema, postType]);
@@ -105955,7 +105938,7 @@ If there's a particular need for this, please submit a feature request at https:
 	}
 
 // packages/editor/build-module/components/media/media-editor-modal.mjs
-	const { MediaEditorModal, store: mediaEditorStore } = unlock$5(privateApis$46);
+	const { MediaEditorModal, store: mediaEditorStore } = unlock$4(privateApis$46);
 	const VIEW_CONFIG = {
 		kind: "postType",
 		name: "attachment",
@@ -106057,9 +106040,9 @@ If there's a particular need for this, please submit a feature request at https:
 	}
 
 // packages/editor/build-module/components/provider/index.mjs
-	const { ExperimentalBlockEditorProvider } = unlock$5(_wordpress_block_editor.privateApis);
-	const { PatternsMenuItems } = unlock$5(_wordpress_patterns.privateApis);
-	const { PrivateEntityProvider } = unlock$5(_wordpress_core_data.privateApis);
+	const { ExperimentalBlockEditorProvider } = unlock$4(_wordpress_block_editor.privateApis);
+	const { PatternsMenuItems } = unlock$4(_wordpress_patterns.privateApis);
+	const { PrivateEntityProvider } = unlock$4(_wordpress_core_data.privateApis);
 	const noop = () => {};
 	/**
 	* These are global entities that are only there to split blocks into logical units
@@ -106157,7 +106140,7 @@ If there's a particular need for this, please submit a feature request at https:
 		const renderedOnItsOwn = isRenderedOnItsOwn(post, template);
 		const renderingMode = requestedRenderingMode && renderedOnItsOwn ? "post-only" : requestedRenderingMode;
 		const { editorSettings, selection, isReady, mode, defaultMode, postTypeEntities, isInRevisionsMode, currentRevisionId, browserBackup } = (0, _wordpress_data.useSelect)((select) => {
-			const { getEditorSettings, getRenderingMode, __unstableIsEditorReady, getDefaultRenderingMode, isRevisionsMode: _isRevisionsMode, getCurrentRevisionId: _getCurrentRevisionId, getBrowserBackup: _getBrowserBackup } = unlock$5(select(store));
+			const { getEditorSettings, getRenderingMode, __unstableIsEditorReady, getDefaultRenderingMode, isRevisionsMode: _isRevisionsMode, getCurrentRevisionId: _getCurrentRevisionId, getBrowserBackup: _getBrowserBackup } = unlock$4(select(store));
 			const { getEntitiesConfig, getEntityRecordEdits } = select(_wordpress_core_data.store);
 			const _mode = renderedOnItsOwn ? "post-only" : getRenderingMode();
 			const _defaultMode = renderedOnItsOwn ? "post-only" : renderingMode ?? getDefaultRenderingMode(post.type);
@@ -106222,7 +106205,7 @@ If there's a particular need for this, please submit a feature request at https:
 		const blockEditorSettings = useBlockEditorSettings(editorSettings, type, id, mode);
 		const [blocks, onInput, onChange] = useBlockEditorProps(post, template, mode);
 		const initialCanvasWidth = getCanvasWidthByDeviceType(initialViewport, blockEditorSettings.__experimentalFeatures?.viewport);
-		const { updatePostLock, setupEditor, updateEditorSettings, setCurrentTemplateId, setEditedPost, setRenderingMode, setCanvasWidth } = unlock$5((0, _wordpress_data.useDispatch)(store));
+		const { updatePostLock, setupEditor, updateEditorSettings, setCurrentTemplateId, setEditedPost, setRenderingMode, setCanvasWidth } = unlock$4((0, _wordpress_data.useDispatch)(store));
 		const { editEntityRecord } = (0, _wordpress_data.useDispatch)(_wordpress_core_data.store);
 		const registry = (0, _wordpress_data.useRegistry)();
 		const onChangeSelection = (0, _wordpress_element.useCallback)((newSelection) => {
@@ -106707,7 +106690,7 @@ If there's a particular need for this, please submit a feature request at https:
 	* and toggling the sidebar.
 	*/
 	const TextEditorGlobalKeyboardShortcuts = EditorKeyboardShortcuts;
-	const { EntitiesSavedStates, useEntitiesSavedStatesIsDirty } = unlock$5(_wordpress_core_data.privateApis);
+	const { EntitiesSavedStates, useEntitiesSavedStatesIsDirty } = unlock$4(_wordpress_core_data.privateApis);
 
 // packages/editor/build-module/hooks/default-autocompleters.mjs
 	function setDefaultCompleters(completers = []) {
@@ -106717,7 +106700,7 @@ If there's a particular need for this, please submit a feature request at https:
 	(0, _wordpress_hooks.addFilter)("editor.Autocomplete.completers", "editor/autocompleters/set-default-completers", setDefaultCompleters);
 
 // packages/editor/build-module/hooks/media-upload.mjs
-	const { MediaUploadModal: MediaUploadModalComponent } = unlock$5(_wordpress_media_utils.privateApis);
+	const { MediaUploadModal: MediaUploadModalComponent } = unlock$4(_wordpress_media_utils.privateApis);
 	const EMPTY_FIELDS = [];
 	/**
 	* Supplies the modal with the post it was opened from, so that its "Attached to"
@@ -106750,7 +106733,7 @@ If there's a particular need for this, please submit a feature request at https:
 				postType: currentPostType
 			};
 		}, []);
-		const fields = (0, _wordpress_data.useSelect)((select) => props.isOpen ? unlock$5(select(store)).getEntityFields("postType", "attachment") : EMPTY_FIELDS, [props.isOpen]);
+		const fields = (0, _wordpress_data.useSelect)((select) => props.isOpen ? unlock$4(select(store)).getEntityFields("postType", "attachment") : EMPTY_FIELDS, [props.isOpen]);
 		return /* @__PURE__ */ (0, react_jsx_runtime.jsx)(MediaUploadModalComponent, {
 			...props,
 			postId,
@@ -106808,7 +106791,7 @@ If there's a particular need for this, please submit a feature request at https:
 
 // packages/editor/build-module/hooks/pattern-overrides.mjs
 /** @typedef {import('@wordpress/blocks').WPBlockSettings} WPBlockSettings */
-	const { PatternOverridesControls, ResetOverridesControl, PATTERN_TYPES: PATTERN_TYPES$1, PATTERN_SYNC_TYPES } = unlock$5(_wordpress_patterns.privateApis);
+	const { PatternOverridesControls, ResetOverridesControl, PATTERN_TYPES: PATTERN_TYPES$1, PATTERN_SYNC_TYPES } = unlock$4(_wordpress_patterns.privateApis);
 	/**
 	* Override the default edit UI to include a new block inspector control for
 	* assigning a partial syncing controls to supported blocks in the pattern editor.
@@ -106894,7 +106877,7 @@ If there's a particular need for this, please submit a feature request at https:
 	function TemplatePartNavigationEditButton({ clientId }) {
 		const registry = (0, _wordpress_data.useRegistry)();
 		const { selectBlock, flashBlock } = (0, _wordpress_data.useDispatch)(_wordpress_block_editor.store);
-		const { requestInspectorTab } = unlock$5((0, _wordpress_data.useDispatch)(_wordpress_block_editor.store));
+		const { requestInspectorTab } = unlock$4((0, _wordpress_data.useDispatch)(_wordpress_block_editor.store));
 		const { enableComplementaryArea } = (0, _wordpress_data.useDispatch)(store$183);
 		const { hasNavigationBlocks, firstNavigationBlockId, isNavigationEditable } = (0, _wordpress_data.useSelect)((select) => {
 			const { getClientIdsOfDescendants, getBlockName, getBlockEditingMode } = select(_wordpress_block_editor.store);
@@ -107196,7 +107179,7 @@ If there's a particular need for this, please submit a feature request at https:
 	}
 
 // packages/editor/build-module/hooks/push-changes-to-global-styles/use-review-rows.mjs
-	const { resolveStyle } = unlock$5(privateApis$78);
+	const { resolveStyle } = unlock$4(privateApis$78);
 	/**
 	* Turns a raw style value into readable text, using the row's `format` hint so
 	* borders and spacing show as a single CSS value instead of a raw object.
@@ -107365,7 +107348,7 @@ If there's a particular need for this, please submit a feature request at https:
 	}
 
 // packages/editor/build-module/hooks/push-changes-to-global-styles/index.mjs
-	const { cleanEmptyObject: cleanEmptyObject$1, getBlockElementLayers } = unlock$5(_wordpress_block_editor.privateApis);
+	const { cleanEmptyObject: cleanEmptyObject$1, getBlockElementLayers } = unlock$4(_wordpress_block_editor.privateApis);
 	const STYLE_PROPERTY = {
 		..._wordpress_blocks.__EXPERIMENTAL_STYLE_PROPERTY,
 		blockGap: { value: ["spacing", "blockGap"] }
@@ -107626,7 +107609,7 @@ If there's a particular need for this, please submit a feature request at https:
 	}
 	function useChangesToPush(name, attributes, userConfig) {
 		const supports = (0, _wordpress_data.useSelect)((select) => {
-			return unlock$5(select(_wordpress_blocks.store)).getSupportedStyles(name);
+			return unlock$4(select(_wordpress_blocks.store)).getSupportedStyles(name);
 		}, [name]);
 		const blockUserConfig = userConfig?.styles?.blocks?.[name];
 		return (0, _wordpress_element.useMemo)(() => getChangesToPush(supports, attributes, blockUserConfig), [
@@ -108085,7 +108068,7 @@ If there's a particular need for this, please submit a feature request at https:
 	* ```
 	*/
 	function getPostMetaFields(select, context) {
-		const { getRegisteredPostMeta } = unlock$5(select(_wordpress_core_data.store));
+		const { getRegisteredPostMeta } = unlock$4(select(_wordpress_core_data.store));
 		const registeredFields = getRegisteredPostMeta(context?.postType);
 		const metaFields = [];
 		Object.entries(registeredFields).forEach(([key, props]) => {
@@ -108277,7 +108260,7 @@ If there's a particular need for this, please submit a feature request at https:
 	BackButton.Slot = BackButtonSlot;
 
 // packages/editor/build-module/components/collapsible-block-toolbar/index.mjs
-	const { useHasBlockToolbar } = unlock$5(_wordpress_block_editor.privateApis);
+	const { useHasBlockToolbar } = unlock$4(_wordpress_block_editor.privateApis);
 	function CollapsibleBlockToolbar({ isCollapsed, onToggle }) {
 		const { blockSelectionStart } = (0, _wordpress_data.useSelect)((select) => {
 			return { blockSelectionStart: select(_wordpress_block_editor.store).getBlockSelectionStart() };
@@ -108311,7 +108294,7 @@ If there's a particular need for this, please submit a feature request at https:
 		const { setIsInserterOpened, setIsListViewOpened } = (0, _wordpress_data.useDispatch)(store);
 		const { isDistractionFree, isInserterOpened, isListViewOpen, listViewShortcut, inserterSidebarToggleRef, listViewToggleRef, showIconLabels } = (0, _wordpress_data.useSelect)((select) => {
 			const { get } = select(_wordpress_preferences.store);
-			const { isListViewOpened, getEditorMode, getInserterSidebarToggleRef, getListViewToggleRef } = unlock$5(select(store));
+			const { isListViewOpened, getEditorMode, getInserterSidebarToggleRef, getListViewToggleRef } = unlock$4(select(store));
 			const { getShortcutRepresentation } = select(_wordpress_keyboard_shortcuts.store);
 			return {
 				isInserterOpened: select(store).isInserterOpened(),
@@ -108882,15 +108865,15 @@ If there's a particular need for this, please submit a feature request at https:
 	};
 
 // packages/editor/build-module/components/preview-dropdown/index.mjs
-	const { getViewportBreakpoints } = unlock$5(privateApis$78);
+	const { getViewportBreakpoints } = unlock$4(privateApis$78);
 	function PreviewMenu({ forceIsAutosaveable, disabled }) {
 		const menuActionsRef = (0, _wordpress_element.useRef)(null);
 		(0, _wordpress_element.useEffect)(() => {
 			if (disabled) menuActionsRef.current?.close();
 		}, [disabled]);
 		const { deviceType, homeUrl, hasMobileViewport, hasTabletViewport, isTemplate, isViewable, showIconLabels, isTemplateHidden, hasRenderingMode, templateId, isResponsiveEditing, isResponsiveEditingEnabled, hasBlockSelection, activeComplementaryArea } = (0, _wordpress_data.useSelect)((select) => {
-			const { getCurrentPostType, getCurrentTemplateId, getRenderingMode, getDeviceType, getEditorSettings } = unlock$5(select(store));
-			const { isResponsiveEditing: _isResponsiveEditing, getBlockSelectionStart, getSettings } = unlock$5(select(_wordpress_block_editor.store));
+			const { getCurrentPostType, getCurrentTemplateId, getRenderingMode, getDeviceType, getEditorSettings } = unlock$4(select(store));
+			const { isResponsiveEditing: _isResponsiveEditing, getBlockSelectionStart, getSettings } = unlock$4(select(_wordpress_block_editor.store));
 			const { getEntityRecord, getPostType } = select(_wordpress_core_data.store);
 			const { get } = select(_wordpress_preferences.store);
 			const _currentPostType = getCurrentPostType();
@@ -108912,8 +108895,8 @@ If there's a particular need for this, please submit a feature request at https:
 				activeComplementaryArea: select(store$183).getActiveComplementaryArea("core")
 			};
 		}, []);
-		const { setDeviceType, setRenderingMode, setDefaultRenderingMode } = unlock$5((0, _wordpress_data.useDispatch)(store));
-		const { resetZoomLevel, setStyleStateViewport, setResponsiveEditing } = unlock$5((0, _wordpress_data.useDispatch)(_wordpress_block_editor.store));
+		const { setDeviceType, setRenderingMode, setDefaultRenderingMode } = unlock$4((0, _wordpress_data.useDispatch)(store));
+		const { resetZoomLevel, setStyleStateViewport, setResponsiveEditing } = unlock$4((0, _wordpress_data.useDispatch)(_wordpress_block_editor.store));
 		const { enableComplementaryArea } = (0, _wordpress_data.useDispatch)(store$183);
 		const handleDevicePreviewChange = (newDeviceType) => {
 			setDeviceType(newDeviceType);
@@ -109013,11 +108996,11 @@ If there's a particular need for this, please submit a feature request at https:
 // packages/editor/build-module/components/zoom-out-toggle/index.mjs
 	const ZoomOutToggle = ({ disabled }) => {
 		const { isZoomOut, showIconLabels, isDistractionFree } = (0, _wordpress_data.useSelect)((select) => ({
-			isZoomOut: unlock$5(select(_wordpress_block_editor.store)).isZoomOut(),
+			isZoomOut: unlock$4(select(_wordpress_block_editor.store)).isZoomOut(),
 			showIconLabels: select(_wordpress_preferences.store).get("core", "showIconLabels"),
 			isDistractionFree: select(_wordpress_preferences.store).get("core", "distractionFree")
 		}));
-		const { resetZoomLevel, setZoomLevel } = unlock$5((0, _wordpress_data.useDispatch)(_wordpress_block_editor.store));
+		const { resetZoomLevel, setZoomLevel } = unlock$4((0, _wordpress_data.useDispatch)(_wordpress_block_editor.store));
 		const { registerShortcut, unregisterShortcut } = (0, _wordpress_data.useDispatch)(_wordpress_keyboard_shortcuts.store);
 		(0, _wordpress_element.useEffect)(() => {
 			registerShortcut({
@@ -109793,7 +109776,7 @@ ${Array.from({ length: 3 }, (_, index) => `.collaborators-overlay-block-label-it
 	}
 
 // packages/editor/build-module/components/collaborators-overlay/cursor-dom-utils.mjs
-	const { isElementVisible: isElementVisible$1 } = unlock$5(_wordpress_block_editor.privateApis);
+	const { isElementVisible: isElementVisible$1 } = unlock$4(_wordpress_block_editor.privateApis);
 	/**
 	* Walk up from a hidden element (e.g. text inside a collapsed core/details
 	* or an inactive core/accordion panel) to the nearest [data-block] ancestor
@@ -110068,7 +110051,7 @@ ${Array.from({ length: 3 }, (_, index) => `.collaborators-overlay-block-label-it
 	const isNodeBefore = (a, b) => !!(a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING);
 
 // packages/editor/build-module/components/collaborators-overlay/compute-selection.mjs
-	const { SelectionDirection, SelectionType: SelectionType$3 } = unlock$5(_wordpress_core_data.privateApis);
+	const { SelectionDirection, SelectionType: SelectionType$3 } = unlock$4(_wordpress_core_data.privateApis);
 	/**
 	* Resolve the most specific editor element the selection refers to.
 	*
@@ -110232,7 +110215,7 @@ ${Array.from({ length: 3 }, (_, index) => `.collaborators-overlay-block-label-it
 	}
 
 // packages/editor/build-module/components/collaborators-overlay/resolve-start-position.mjs
-	const { SelectionType: SelectionType$2 } = unlock$5(_wordpress_core_data.privateApis);
+	const { SelectionType: SelectionType$2 } = unlock$4(_wordpress_core_data.privateApis);
 	/**
 	* Reduce any awareness selection shape down to a single resolvable
 	* position — whichever end best represents "where this collaborator is."
@@ -110262,9 +110245,9 @@ ${Array.from({ length: 3 }, (_, index) => `.collaborators-overlay-block-label-it
 	}
 
 // packages/editor/build-module/components/collaborators-overlay/use-block-highlighting.mjs
-	const { useActiveCollaborators: useActiveCollaborators$2, useResolvedSelection: useResolvedSelection$1 } = unlock$5(_wordpress_core_data.privateApis);
-	const { isElementVisible } = unlock$5(_wordpress_block_editor.privateApis);
-	const { SelectionType: SelectionType$1 } = unlock$5(_wordpress_core_data.privateApis);
+	const { useActiveCollaborators: useActiveCollaborators$2, useResolvedSelection: useResolvedSelection$1 } = unlock$4(_wordpress_core_data.privateApis);
+	const { isElementVisible } = unlock$4(_wordpress_block_editor.privateApis);
+	const { SelectionType: SelectionType$1 } = unlock$4(_wordpress_core_data.privateApis);
 	/**
 	* Custom hook for highlighting selected blocks in the editor and computing
 	* their positions for rendering avatar labels in the overlay.
@@ -110514,8 +110497,8 @@ ${Array.from({ length: 3 }, (_, index) => `.collaborators-overlay-block-label-it
 	}
 
 // packages/editor/build-module/components/collaborators-overlay/use-render-cursors.mjs
-	const { useActiveCollaborators: useActiveCollaborators$1, useResolvedSelection } = unlock$5(_wordpress_core_data.privateApis);
-	const { SelectionType } = unlock$5(_wordpress_core_data.privateApis);
+	const { useActiveCollaborators: useActiveCollaborators$1, useResolvedSelection } = unlock$4(_wordpress_core_data.privateApis);
+	const { SelectionType } = unlock$4(_wordpress_core_data.privateApis);
 	/**
 	* Custom hook that computes cursor positions for each remote user in the editor.
 	*
@@ -110773,7 +110756,7 @@ ${Array.from({ length: 3 }, (_, index) => `.collaborators-overlay-block-label-it
 	}
 
 // packages/editor/build-module/components/collaborators-overlay/index.mjs
-	const { BlockCanvasCover: BlockCanvasCover$1 } = unlock$5(_wordpress_block_editor.privateApis);
+	const { BlockCanvasCover: BlockCanvasCover$1 } = unlock$4(_wordpress_block_editor.privateApis);
 	/**
 	* Collaborators Overlay component
 	* @param props                - The props for the CollaboratorsOverlay component
@@ -110792,7 +110775,7 @@ ${Array.from({ length: 3 }, (_, index) => `.collaborators-overlay-block-label-it
 	}
 
 // packages/editor/build-module/components/collaborators-presence/index.mjs
-	const { useActiveCollaborators } = unlock$5(_wordpress_core_data.privateApis);
+	const { useActiveCollaborators } = unlock$4(_wordpress_core_data.privateApis);
 	/**
 	* Renders a list of avatars for the active collaborators, with a maximum of 3 visible avatars.
 	* Shows a popover with all collaborators on hover.
@@ -110864,8 +110847,8 @@ ${Array.from({ length: 3 }, (_, index) => `.collaborators-overlay-block-label-it
 		const { postId, postType, isTextEditor, isPublishSidebarOpened, showIconLabels, hasFixedToolbar, hasBlockSelection, hasSectionRootClientId, isStylesCanvasActive } = (0, _wordpress_data.useSelect)((select) => {
 			const { get: getPreference } = select(_wordpress_preferences.store);
 			const { getEditorMode, getCurrentPostType, getCurrentPostId, isPublishSidebarOpened: _isPublishSidebarOpened } = select(store);
-			const { getStylesPath, getShowStylebook } = unlock$5(select(store));
-			const { getBlockSelectionStart, getSectionRootClientId } = unlock$5(select(_wordpress_block_editor.store));
+			const { getStylesPath, getShowStylebook } = unlock$4(select(store));
+			const { getBlockSelectionStart, getSectionRootClientId } = unlock$4(select(_wordpress_block_editor.store));
 			return {
 				postId: getCurrentPostId(),
 				postType: getCurrentPostType(),
@@ -110922,11 +110905,11 @@ ${Array.from({ length: 3 }, (_, index) => `.collaborators-overlay-block-label-it
 	}
 
 // packages/editor/build-module/components/inserter-sidebar/index.mjs
-	const { PrivateInserterLibrary } = unlock$5(_wordpress_block_editor.privateApis);
+	const { PrivateInserterLibrary } = unlock$4(_wordpress_block_editor.privateApis);
 	function InserterSidebar() {
 		const { blockSectionRootClientId, inserterSidebarToggleRef, inserter, showMostUsedBlocks, sidebarIsOpened } = (0, _wordpress_data.useSelect)((select) => {
-			const { getInserterSidebarToggleRef, getInserter, isPublishSidebarOpened } = unlock$5(select(store));
-			const { getBlockRootClientId, isZoomOut, getSectionRootClientId } = unlock$5(select(_wordpress_block_editor.store));
+			const { getInserterSidebarToggleRef, getInserter, isPublishSidebarOpened } = unlock$4(select(store));
+			const { getBlockRootClientId, isZoomOut, getSectionRootClientId } = unlock$4(select(_wordpress_block_editor.store));
 			const { get } = select(_wordpress_preferences.store);
 			const { getActiveComplementaryArea } = select(store$183);
 			const getBlockSectionRootClientId = () => {
@@ -110995,10 +110978,10 @@ ${Array.from({ length: 3 }, (_, index) => `.collaborators-overlay-block-label-it
 	}
 
 // packages/editor/build-module/components/list-view-sidebar/index.mjs
-	const { TabbedSidebar } = unlock$5(_wordpress_block_editor.privateApis);
+	const { TabbedSidebar } = unlock$4(_wordpress_block_editor.privateApis);
 	function ListViewSidebar() {
 		const { setIsListViewOpened } = (0, _wordpress_data.useDispatch)(store);
-		const { getListViewToggleRef } = unlock$5((0, _wordpress_data.useSelect)(store));
+		const { getListViewToggleRef } = unlock$4((0, _wordpress_data.useSelect)(store));
 		const closeListView = (0, _wordpress_element.useCallback)(() => {
 			setIsListViewOpened(false);
 			getListViewToggleRef().current?.focus();
@@ -111062,7 +111045,7 @@ ${Array.from({ length: 3 }, (_, index) => `.collaborators-overlay-block-label-it
 // packages/editor/build-module/components/post-revisions-preview/revisions-slider.mjs
 	function ConnectedRevisionsSlider() {
 		const revisionData = (0, _wordpress_data.useSelect)((select) => {
-			const { getCurrentRevisionId, getRevisionPage, getPageRevisions, getRevisionsPerPage } = unlock$5(select(store));
+			const { getCurrentRevisionId, getRevisionPage, getPageRevisions, getRevisionsPerPage } = unlock$4(select(store));
 			const postType = select(store).getCurrentPostType();
 			if (!postType) return {};
 			const revisionKey = select(_wordpress_core_data.store).getEntityConfig("postType", postType)?.revisionKey || "id";
@@ -111076,7 +111059,7 @@ ${Array.from({ length: 3 }, (_, index) => `.collaborators-overlay-block-label-it
 				totalRevisions: select(store).getCurrentPostRevisionsCount()
 			};
 		}, []);
-		const revisionActions = unlock$5((0, _wordpress_data.useDispatch)(store));
+		const revisionActions = unlock$4((0, _wordpress_data.useDispatch)(store));
 		return /* @__PURE__ */ (0, react_jsx_runtime.jsx)(RevisionsSlider, {
 			...revisionData,
 			setCurrentRevisionId: revisionActions.setCurrentRevisionId,
@@ -111206,7 +111189,7 @@ ${Array.from({ length: 3 }, (_, index) => `.collaborators-overlay-block-label-it
 	*/
 	function RevisionsHeader({ showDiff, onToggleDiff }) {
 		const { currentRevisionId, isViewingBrowserBackup, browserBackupDate, sidebarIsOpened } = (0, _wordpress_data.useSelect)((select) => {
-			const editor = unlock$5(select(store));
+			const editor = unlock$4(select(store));
 			return {
 				currentRevisionId: editor.getCurrentRevisionId(),
 				isViewingBrowserBackup: editor.isViewingBrowserBackup(),
@@ -111214,7 +111197,7 @@ ${Array.from({ length: 3 }, (_, index) => `.collaborators-overlay-block-label-it
 				sidebarIsOpened: !!select(store$183).getActiveComplementaryArea("core")
 			};
 		}, []);
-		const { setCurrentRevisionId, restoreRevision, restoreBrowserBackup } = unlock$5((0, _wordpress_data.useDispatch)(store));
+		const { setCurrentRevisionId, restoreRevision, restoreBrowserBackup } = unlock$4((0, _wordpress_data.useDispatch)(store));
 		const { enableComplementaryArea, disableComplementaryArea } = (0, _wordpress_data.useDispatch)(store$183);
 		const canRestore = !!currentRevisionId || isViewingBrowserBackup;
 		const handleRestore = () => {
@@ -111376,7 +111359,7 @@ ${Array.from({ length: 3 }, (_, index) => `.collaborators-overlay-block-label-it
 		return Math.sqrt(dx * dx + dy * dy);
 	}
 	function useSelectNearestEditableBlock({ isEnabled = true } = {}) {
-		const { getEnabledClientIdsTree, getBlockName, getBlockOrder } = unlock$5((0, _wordpress_data.useSelect)(_wordpress_block_editor.store));
+		const { getEnabledClientIdsTree, getBlockName, getBlockOrder } = unlock$4((0, _wordpress_data.useSelect)(_wordpress_block_editor.store));
 		const { selectBlock } = (0, _wordpress_data.useDispatch)(_wordpress_block_editor.store);
 		return (0, _wordpress_compose.useRefEffect)((element) => {
 			if (!isEnabled) return;
@@ -111415,8 +111398,8 @@ ${Array.from({ length: 3 }, (_, index) => `.collaborators-overlay-block-label-it
 	* Allows Zoom Out mode to be exited by double clicking in the selected block.
 	*/
 	function useZoomOutModeExit() {
-		const { getSettings, isZoomOut } = unlock$5((0, _wordpress_data.useSelect)(_wordpress_block_editor.store));
-		const { resetZoomLevel } = unlock$5((0, _wordpress_data.useDispatch)(_wordpress_block_editor.store));
+		const { getSettings, isZoomOut } = unlock$4((0, _wordpress_data.useSelect)(_wordpress_block_editor.store));
+		const { resetZoomLevel } = unlock$4((0, _wordpress_data.useDispatch)(_wordpress_block_editor.store));
 		return (0, _wordpress_compose.useRefEffect)((node) => {
 			function onDoubleClick(event) {
 				if (!isZoomOut()) return;
@@ -111475,8 +111458,8 @@ ${Array.from({ length: 3 }, (_, index) => `.collaborators-overlay-block-label-it
 	* edited blocks.
 	*/
 	function useEditContentOnlySectionExit() {
-		const { getEditedContentOnlySection } = unlock$5((0, _wordpress_data.useSelect)(_wordpress_block_editor.store));
-		const { stopEditingContentOnlySection } = unlock$5((0, _wordpress_data.useDispatch)(_wordpress_block_editor.store));
+		const { getEditedContentOnlySection } = unlock$4((0, _wordpress_data.useSelect)(_wordpress_block_editor.store));
+		const { stopEditingContentOnlySection } = unlock$4((0, _wordpress_data.useDispatch)(_wordpress_block_editor.store));
 		return (0, _wordpress_compose.useRefEffect)((node) => {
 			function onClick(event) {
 				const editedContentOnlySection = getEditedContentOnlySection();
@@ -111535,8 +111518,8 @@ ${Array.from({ length: 3 }, (_, index) => `.collaborators-overlay-block-label-it
 	}
 
 // packages/editor/build-module/components/sync-connection-error-modal/index.mjs
-	const { BlockCanvasCover } = unlock$5(_wordpress_block_editor.privateApis);
-	const { retrySyncConnection } = unlock$5(_wordpress_core_data.privateApis);
+	const { BlockCanvasCover } = unlock$4(_wordpress_block_editor.privateApis);
+	const { retrySyncConnection } = unlock$4(_wordpress_core_data.privateApis);
 	const INITIAL_DISCONNECTED_DEBOUNCE_MS = 2e4;
 	/**
 	* Sync connection modal that displays when any entity reports a disconnection.
@@ -111549,8 +111532,8 @@ ${Array.from({ length: 3 }, (_, index) => `.collaborators-overlay-block-label-it
 		const [showModal, setShowModal] = (0, _wordpress_element.useState)(false);
 		const [isManualRetryAvailable, setIsManualRetryAvailable] = (0, _wordpress_element.useState)(false);
 		const { connectionStatus, isCollaborationEnabled, postType } = (0, _wordpress_data.useSelect)((selectFn) => {
-			const { getSyncConnectionStatus, getPostType } = unlock$5(selectFn(_wordpress_core_data.store));
-			const { getCurrentPostType, isCollaborationEnabledForCurrentPost } = unlock$5(selectFn(store));
+			const { getSyncConnectionStatus, getPostType } = unlock$4(selectFn(_wordpress_core_data.store));
+			const { getCurrentPostType, isCollaborationEnabledForCurrentPost } = unlock$4(selectFn(store));
 			const currentPostType = getCurrentPostType();
 			return {
 				connectionStatus: getSyncConnectionStatus() || null,
@@ -111657,7 +111640,7 @@ ${Array.from({ length: 3 }, (_, index) => `.collaborators-overlay-block-label-it
 	}
 
 // packages/editor/build-module/components/visual-editor/index.mjs
-	const { LayoutStyle, useLayoutClasses, useLayoutStyles, ExperimentalBlockCanvas: BlockCanvas, useFlashEditableBlocks } = unlock$5(_wordpress_block_editor.privateApis);
+	const { LayoutStyle, useLayoutClasses, useLayoutStyles, ExperimentalBlockCanvas: BlockCanvas, useFlashEditableBlocks } = unlock$4(_wordpress_block_editor.privateApis);
 	/**
 	* These post types have a special editor where they don't allow you to fill the title
 	* and they don't apply the layout styles.
@@ -111703,7 +111686,7 @@ ${Array.from({ length: 3 }, (_, index) => `.collaborators-overlay-block-label-it
 	function VisualEditor({ autoFocus, iframeProps, contentRef, className }) {
 		const isMobileViewport = (0, _wordpress_compose.useViewportMatch)("small", "<");
 		const { renderingMode, postContentAttributes, editedPostTemplate = {}, wrapperBlockName, wrapperUniqueId, deviceType, isFocusedEntity, isDesignPostType, postType, isPreview, styles, hasCanvasWidth, canvasWidth, areNotesMinimized } = (0, _wordpress_data.useSelect)((select) => {
-			const { getCurrentPostId, getCurrentPostType, getCurrentTemplateId, getEditorSettings, getRenderingMode, getDeviceType, getCanvasWidth } = unlock$5(select(store));
+			const { getCurrentPostId, getCurrentPostType, getCurrentTemplateId, getEditorSettings, getRenderingMode, getDeviceType, getCanvasWidth } = unlock$4(select(store));
 			const { getPostType, getEditedEntityRecord } = select(_wordpress_core_data.store);
 			const postTypeSlug = getCurrentPostType();
 			const _renderingMode = getRenderingMode();
@@ -111735,7 +111718,7 @@ ${Array.from({ length: 3 }, (_, index) => `.collaborators-overlay-block-label-it
 		}, []);
 		const { isCleanNewPost } = (0, _wordpress_data.useSelect)(store);
 		const { hasRootPaddingAwareAlignments, themeHasDisabledLayoutStyles, themeSupportsLayout, isZoomedOut } = (0, _wordpress_data.useSelect)((select) => {
-			const { getSettings, isZoomOut: _isZoomOut } = unlock$5(select(_wordpress_block_editor.store));
+			const { getSettings, isZoomOut: _isZoomOut } = unlock$4(select(_wordpress_block_editor.store));
 			const _settings = getSettings();
 			return {
 				themeHasDisabledLayoutStyles: _settings.disableLayoutStyles,
@@ -111825,7 +111808,7 @@ ${Array.from({ length: 3 }, (_, index) => `.collaborators-overlay-block-label-it
 		const [paddingAppenderRef, paddingStyle] = usePaddingAppender(!isPreview && renderingMode === "post-only" && !isDesignPostType);
 		const canvasHeight = enableResizing && canvasWidth && containerSize?.height > 0 && containerSize?.width > CANVAS_MIN_WIDTH ? getCanvasHeight(canvasWidth, containerSize) : "100%";
 		const publishedCanvasHeight = typeof canvasHeight === "number" && !isResizablePostType ? canvasHeight : void 0;
-		const { setCanvasHeight } = unlock$5((0, _wordpress_data.useDispatch)(store));
+		const { setCanvasHeight } = unlock$4((0, _wordpress_data.useDispatch)(store));
 		(0, _wordpress_element.useEffect)(() => {
 			setCanvasHeight(publishedCanvasHeight);
 		}, [publishedCanvasHeight, setCanvasHeight]);
@@ -111921,7 +111904,7 @@ ${Array.from({ length: 3 }, (_, index) => `.collaborators-overlay-block-label-it
 	}
 
 // packages/editor/build-module/components/post-revisions-preview/diff-markers.mjs
-	const { useBlockElementRef } = unlock$5(_wordpress_block_editor.privateApis);
+	const { useBlockElementRef } = unlock$4(_wordpress_block_editor.privateApis);
 	/**
 	* Recursively collect blocks with diff status.
 	*
@@ -112027,7 +112010,7 @@ ${Array.from({ length: 3 }, (_, index) => `.collaborators-overlay-block-label-it
 	}
 
 // packages/editor/build-module/components/post-revisions-preview/revisions-canvas.mjs
-	const { usePrivateStyleOverride, PrivateBlockContext } = unlock$5(_wordpress_block_editor.privateApis);
+	const { usePrivateStyleOverride, PrivateBlockContext } = unlock$4(_wordpress_block_editor.privateApis);
 	const REVISION_REMOVED_FILTER_SVG = `
 <svg
 	xmlns="http://www.w3.org/2000/svg"
@@ -112253,7 +112236,7 @@ ${Array.from({ length: 3 }, (_, index) => `.collaborators-overlay-block-label-it
 			};
 		}, []);
 		const { revision, showDiff } = (0, _wordpress_data.useSelect)((select) => {
-			const { getShownVersion, isShowingRevisionDiff } = unlock$5(select(store));
+			const { getShownVersion, isShowingRevisionDiff } = unlock$4(select(store));
 			return {
 				revision: getShownVersion(),
 				showDiff: isShowingRevisionDiff()
@@ -112269,7 +112252,7 @@ ${Array.from({ length: 3 }, (_, index) => `.collaborators-overlay-block-label-it
 	}
 
 // packages/editor/build-module/components/collaborators-presence/use-collaborator-notifications.mjs
-	const { useOnCollaboratorJoin, useOnCollaboratorLeave, useOnPostSave } = unlock$5(_wordpress_core_data.privateApis);
+	const { useOnCollaboratorJoin, useOnCollaboratorLeave, useOnPostSave } = unlock$4(_wordpress_core_data.privateApis);
 	/**
 	* Notice IDs for each notification type. Using stable IDs prevents duplicate
 	* notices if the same event is processed more than once.
@@ -112356,7 +112339,7 @@ ${Array.from({ length: 3 }, (_, index) => `.collaborators-overlay-block-label-it
 	*/
 	function useCollaboratorNotifications(postId, postType) {
 		const { postStatus, postTypeLabels, isCollaborationEnabled, showJoinNotifications, showLeaveNotifications, showPostSaveNotifications } = (0, _wordpress_data.useSelect)((select) => {
-			const { getCurrentPostAttribute, isCollaborationEnabledForCurrentPost } = unlock$5(select(store));
+			const { getCurrentPostAttribute, isCollaborationEnabledForCurrentPost } = unlock$4(select(store));
 			const getNotificationPreference = (name) => select(_wordpress_preferences.store).get("core", name) ?? true;
 			return {
 				postStatus: getCurrentPostAttribute("status"),
@@ -112447,7 +112430,7 @@ ${Array.from({ length: 3 }, (_, index) => `.collaborators-overlay-block-label-it
 
 // packages/editor/build-module/components/save-publish-panels/index.mjs
 	const { Fill, Slot } = (0, _wordpress_components.createSlotFill)("ActionsPanel");
-	const { EntitiesSavedStates: EntitiesSavedStates$1 } = unlock$5(_wordpress_core_data.privateApis);
+	const { EntitiesSavedStates: EntitiesSavedStates$1 } = unlock$4(_wordpress_core_data.privateApis);
 	function SavePublishPanels({ setEntitiesSavedStatesCallback, closeEntitiesSavedStates, isEntitiesSavedStatesOpen, forceIsDirtyPublishPanel }) {
 		const { closePublishSidebar, togglePublishSidebar } = (0, _wordpress_data.useDispatch)(store);
 		const { publishSidebarOpened, isPublishable, isDirty, hasOtherEntitiesChanges } = (0, _wordpress_data.useSelect)((select) => {
@@ -112539,13 +112522,13 @@ ${Array.from({ length: 3 }, (_, index) => `.collaborators-overlay-block-label-it
 /** Reports the width-constrained viewport and responsive editing state in the footer. */
 	function ViewportStatus() {
 		const { deviceType, canvasWidth, canvasHeight, physicalCanvasWidth, isResponsiveEditing } = (0, _wordpress_data.useSelect)((select) => {
-			const { getDeviceType, getCanvasWidth, getCanvasHeight, getPhysicalCanvasWidth } = unlock$5(select(store));
+			const { getDeviceType, getCanvasWidth, getCanvasHeight, getPhysicalCanvasWidth } = unlock$4(select(store));
 			return {
 				deviceType: getDeviceType(),
 				canvasWidth: getCanvasWidth(),
 				canvasHeight: getCanvasHeight(),
 				physicalCanvasWidth: getPhysicalCanvasWidth(),
-				isResponsiveEditing: unlock$5(select(_wordpress_block_editor.store)).isResponsiveEditing()
+				isResponsiveEditing: unlock$4(select(_wordpress_block_editor.store)).isResponsiveEditing()
 			};
 		}, []);
 		if (canvasWidth === void 0) return null;
@@ -112589,7 +112572,7 @@ ${Array.from({ length: 3 }, (_, index) => `.collaborators-overlay-block-label-it
 	}
 
 // packages/editor/build-module/components/editor-interface/index.mjs
-	const { blockToolbarShowPlaceholderKey } = unlock$5(_wordpress_block_editor.privateApis);
+	const { blockToolbarShowPlaceholderKey } = unlock$4(_wordpress_block_editor.privateApis);
 	const interfaceLabels = {
 		header: (0, _wordpress_i18n.__)(
 			/** translators: accessibility text for the editor top bar landmark region. */
@@ -112630,7 +112613,7 @@ ${Array.from({ length: 3 }, (_, index) => `.collaborators-overlay-block-label-it
 		const { mode, postId, postType, isInserterOpened, isListViewOpened, isDistractionFree, isPreviewMode, showBlockBreadcrumbs, hasCanvasWidth, postTypeLabel, stylesPath, showStylebook, isRevisionsMode, showDiff } = (0, _wordpress_data.useSelect)((select) => {
 			const { get } = select(_wordpress_preferences.store);
 			const { getEditorSettings, getPostTypeLabel, getCurrentPostType, getCurrentPostId } = select(store);
-			const { getStylesPath, getShowStylebook, isRevisionsMode: _isRevisionsMode, isShowingRevisionDiff, getCanvasWidth } = unlock$5(select(store));
+			const { getStylesPath, getShowStylebook, isRevisionsMode: _isRevisionsMode, isShowingRevisionDiff, getCanvasWidth } = unlock$4(select(store));
 			const editorSettings = getEditorSettings();
 			let _mode = select(store).getEditorMode();
 			if (!editorSettings.richEditingEnabled && _mode === "visual") _mode = "text";
@@ -112652,7 +112635,7 @@ ${Array.from({ length: 3 }, (_, index) => `.collaborators-overlay-block-label-it
 				showDiff: isShowingRevisionDiff()
 			};
 		}, []);
-		const { setShowRevisionDiff } = unlock$5((0, _wordpress_data.useDispatch)(store));
+		const { setShowRevisionDiff } = unlock$4((0, _wordpress_data.useDispatch)(store));
 		const { setIsListViewOpened } = (0, _wordpress_data.useDispatch)(store);
 		const registry = (0, _wordpress_data.useRegistry)();
 		(0, _wordpress_element.useLayoutEffect)(() => {
@@ -112743,7 +112726,7 @@ ${Array.from({ length: 3 }, (_, index) => `.collaborators-overlay-block-label-it
 	}
 
 // packages/editor/build-module/components/pattern-overrides-panel/index.mjs
-	const { OverridesPanel } = unlock$5(_wordpress_patterns.privateApis);
+	const { OverridesPanel } = unlock$4(_wordpress_patterns.privateApis);
 	function PatternOverridesPanel() {
 		if (!(0, _wordpress_data.useSelect)((select) => select(store).getCurrentPostType() === "wp_block", [])) return null;
 		return /* @__PURE__ */ (0, react_jsx_runtime.jsx)(OverridesPanel, {});
@@ -112856,7 +112839,7 @@ ${Array.from({ length: 3 }, (_, index) => `.collaborators-overlay-block-label-it
 	*/
 	function useEntityActions({ kind, name }) {
 		const { config, error } = (0, _wordpress_data.useSelect)((select) => {
-			const { getEntityActionsConfig, getResolutionError } = unlock$5(select(_wordpress_core_data.store));
+			const { getEntityActionsConfig, getResolutionError } = unlock$4(select(_wordpress_core_data.store));
 			return {
 				config: getEntityActionsConfig(kind, name),
 				error: getResolutionError("getEntityActionsConfig", [kind, name])
@@ -112954,7 +112937,7 @@ ${Array.from({ length: 3 }, (_, index) => `.collaborators-overlay-block-label-it
 	function PostActions({ postType, postId, onActionPerformed }) {
 		const [activeModalAction, setActiveModalAction] = (0, _wordpress_element.useState)(null);
 		const { item, permissions } = (0, _wordpress_data.useSelect)((select) => {
-			const { getEditedEntityRecord, getEntityRecordPermissions } = unlock$5(select(_wordpress_core_data.store));
+			const { getEditedEntityRecord, getEntityRecordPermissions } = unlock$4(select(_wordpress_core_data.store));
 			return {
 				item: getEditedEntityRecord("postType", postType, postId),
 				permissions: getEntityRecordPermissions("postType", postType, postId)
@@ -113045,7 +113028,7 @@ ${Array.from({ length: 3 }, (_, index) => `.collaborators-overlay-block-label-it
 	}
 
 // packages/editor/build-module/components/post-card-panel/index.mjs
-	const { getTemplateInfo } = unlock$5(_wordpress_core_data.privateApis);
+	const { getTemplateInfo } = unlock$4(_wordpress_core_data.privateApis);
 	/**
 	* Renders a title of the post type and the available quick actions available within a 3-dot dropdown.
 	*
@@ -113061,7 +113044,7 @@ ${Array.from({ length: 3 }, (_, index) => `.collaborators-overlay-block-label-it
 		const postIds = (0, _wordpress_element.useMemo)(() => Array.isArray(postId) ? postId : [postId], [postId]);
 		const { postTitle, icon, labels } = (0, _wordpress_data.useSelect)((select) => {
 			const { getEditedEntityRecord, getCurrentTheme, getPostType } = select(_wordpress_core_data.store);
-			const { getPostIcon, getCurrentPostType, isRevisionsMode, getShownVersion } = unlock$5(select(store));
+			const { getPostIcon, getCurrentPostType, isRevisionsMode, getShownVersion } = unlock$4(select(store));
 			let _title = "";
 			if (isRevisionsMode()) {
 				const parentPostType = getCurrentPostType();
@@ -113159,7 +113142,7 @@ ${Array.from({ length: 3 }, (_, index) => `.collaborators-overlay-block-label-it
 				disableVisualRevisions: !!getEditorSettings().disableVisualRevisions
 			};
 		}, []);
-		const { setCurrentRevisionId } = unlock$5((0, _wordpress_data.useDispatch)(store));
+		const { setCurrentRevisionId } = unlock$4((0, _wordpress_data.useDispatch)(store));
 		const buttonProps = disableVisualRevisions ? { href: (0, _wordpress_url.addQueryArgs)("revision.php", { revision: lastRevisionId }) } : { onClick: () => setCurrentRevisionId(lastRevisionId) };
 		return /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.Button, {
 			...buttonProps,
@@ -113555,11 +113538,11 @@ ${Array.from({ length: 3 }, (_, index) => `.collaborators-overlay-block-label-it
 		});
 	}
 	function PostRevisionsTimeline() {
-		const { setCurrentRevisionId } = unlock$5((0, _wordpress_data.useDispatch)(store));
+		const { setCurrentRevisionId } = unlock$4((0, _wordpress_data.useDispatch)(store));
 		const [view, setView] = (0, _wordpress_element.useState)(baseView);
 		const { revisions, revisionKey, currentRevisionId } = (0, _wordpress_data.useSelect)((select) => {
 			const { getCurrentPostType } = select(store);
-			const { getCurrentRevisionId: _getCurrentRevisionId, getRevisionPage, getPageRevisions } = unlock$5(select(store));
+			const { getCurrentRevisionId: _getCurrentRevisionId, getRevisionPage, getPageRevisions } = unlock$4(select(store));
 			const { getEntityConfig } = select(_wordpress_core_data.store);
 			const _revisionKey = getEntityConfig("postType", getCurrentPostType())?.revisionKey || "id";
 			const _currentRevisionId = _getCurrentRevisionId();
@@ -113720,7 +113703,7 @@ ${Array.from({ length: 3 }, (_, index) => `.collaborators-overlay-block-label-it
 	*/
 	function RevisionFieldsDiffPanel() {
 		const { revision, previousRevision } = (0, _wordpress_data.useSelect)((select) => {
-			const { getShownVersion, getComparedVersion } = unlock$5(select(store));
+			const { getShownVersion, getComparedVersion } = unlock$4(select(store));
 			return {
 				revision: getShownVersion(),
 				previousRevision: getComparedVersion()
@@ -113752,7 +113735,7 @@ ${Array.from({ length: 3 }, (_, index) => `.collaborators-overlay-block-label-it
 // packages/editor/build-module/components/sidebar/post-revision-summary.mjs
 	function PostRevisionSummary() {
 		const { revisionId, postId, isViewingBrowserBackup } = (0, _wordpress_data.useSelect)((select) => {
-			const editor = unlock$5(select(store));
+			const editor = unlock$4(select(store));
 			return {
 				revisionId: editor.getCurrentRevisionId(),
 				postId: editor.getCurrentPostId(),
@@ -113780,7 +113763,7 @@ ${Array.from({ length: 3 }, (_, index) => `.collaborators-overlay-block-label-it
 	}
 
 // packages/editor/build-module/components/post-transform-panel/hooks.mjs
-	const { EXCLUDED_PATTERN_SOURCES, PATTERN_TYPES } = unlock$5(_wordpress_patterns.privateApis);
+	const { EXCLUDED_PATTERN_SOURCES, PATTERN_TYPES } = unlock$4(_wordpress_patterns.privateApis);
 	function injectThemeAttributeInBlockTemplateContent(block, currentThemeStylesheet) {
 		block.innerBlocks = block.innerBlocks.map((innerBlock) => {
 			return injectThemeAttributeInBlockTemplateContent(innerBlock, currentThemeStylesheet);
@@ -113900,7 +113883,7 @@ ${Array.from({ length: 3 }, (_, index) => `.collaborators-overlay-block-label-it
 	function SidebarHeader() {
 		const { postTypeLabel, isRevisionsMode } = (0, _wordpress_data.useSelect)((select) => {
 			const { getPostTypeLabel } = select(store);
-			const { isRevisionsMode: _isRevisionsMode } = unlock$5(select(store));
+			const { isRevisionsMode: _isRevisionsMode } = unlock$4(select(store));
 			return {
 				postTypeLabel: getPostTypeLabel(),
 				isRevisionsMode: _isRevisionsMode()
@@ -114100,12 +114083,12 @@ ${Array.from({ length: 3 }, (_, index) => `.collaborators-overlay-block-label-it
 	}
 
 // packages/editor/build-module/components/template-content-panel/index.mjs
-	const { BlockQuickNavigation: BlockQuickNavigation$1 } = unlock$5(_wordpress_block_editor.privateApis);
+	const { BlockQuickNavigation: BlockQuickNavigation$1 } = unlock$4(_wordpress_block_editor.privateApis);
 	const TEMPLATE_PART_BLOCK = "core/template-part";
 	function TemplateContentPanelInner({ postType }) {
 		const postContentBlockTypes = usePostContentBlockTypes();
 		const clientIds = (0, _wordpress_data.useSelect)((select) => {
-			const { getPostBlocksByName } = unlock$5(select(store));
+			const { getPostBlocksByName } = unlock$4(select(store));
 			return getPostBlocksByName("wp_template" === postType ? TEMPLATE_PART_BLOCK : postContentBlockTypes);
 		}, [postType, postContentBlockTypes]);
 		const { enableComplementaryArea } = (0, _wordpress_data.useDispatch)(store$183);
@@ -114122,7 +114105,7 @@ ${Array.from({ length: 3 }, (_, index) => `.collaborators-overlay-block-label-it
 	}
 	function TemplateContentPanel() {
 		const { postType, renderingMode } = (0, _wordpress_data.useSelect)((select) => {
-			const { getCurrentPostType, getRenderingMode } = unlock$5(select(store));
+			const { getCurrentPostType, getRenderingMode } = unlock$4(select(store));
 			return {
 				postType: getCurrentPostType(),
 				renderingMode: getRenderingMode()
@@ -114133,7 +114116,7 @@ ${Array.from({ length: 3 }, (_, index) => `.collaborators-overlay-block-label-it
 	}
 
 // packages/editor/build-module/components/template-part-content-panel/index.mjs
-	const { BlockQuickNavigation } = unlock$5(_wordpress_block_editor.privateApis);
+	const { BlockQuickNavigation } = unlock$4(_wordpress_block_editor.privateApis);
 	function TemplatePartContentPanelInner() {
 		const blockTypes = (0, _wordpress_data.useSelect)((select) => {
 			const { getBlockTypes } = select(_wordpress_blocks.store);
@@ -114221,7 +114204,7 @@ ${Array.from({ length: 3 }, (_, index) => `.collaborators-overlay-block-label-it
 			return {
 				tabName: _tabName,
 				keyboardShortcut: shortcut,
-				isRevisionsMode: unlock$5(select(store)).isRevisionsMode()
+				isRevisionsMode: unlock$4(select(store)).isRevisionsMode()
 			};
 		}, []);
 		const { enableComplementaryArea } = (0, _wordpress_data.useDispatch)(store$183);
@@ -114431,8 +114414,8 @@ ${Array.from({ length: 3 }, (_, index) => `.collaborators-overlay-block-label-it
 	}
 
 // packages/editor/build-module/components/collab-sidebar/rich-text-control/index.mjs
-	const { ValidatedContentEditableControl: RichTextControlShell } = unlock$5(_wordpress_components.privateApis);
-	const { useRichText, KeyboardShortcutContext, InputEventContext, shortcutsListener, inputEventsListener } = unlock$5(_wordpress_rich_text.privateApis);
+	const { ValidatedContentEditableControl: RichTextControlShell } = unlock$4(_wordpress_components.privateApis);
+	const { useRichText, KeyboardShortcutContext, InputEventContext, shortcutsListener, inputEventsListener } = unlock$4(_wordpress_rich_text.privateApis);
 	const EMPTY_COMPLETERS = [];
 	/**
 	* Assembles a rich text form field by wiring `@wordpress/rich-text`
@@ -114697,7 +114680,7 @@ ${Array.from({ length: 3 }, (_, index) => `.collaborators-overlay-block-label-it
 	}
 
 // packages/editor/build-module/components/collab-sidebar/utils/dom.mjs
-	const { ownsSelection } = unlock$5(_wordpress_rich_text.privateApis);
+	const { ownsSelection } = unlock$4(_wordpress_rich_text.privateApis);
 	/**
 	* Build the CSS selector matching a note's in-content `core/note` marker in
 	* the editor canvas. The format serializes as `<mark class="wp-note">` with
@@ -115496,7 +115479,7 @@ ${Array.from({ length: 3 }, (_, index) => `.collaborators-overlay-block-label-it
 	}
 
 // packages/editor/build-module/components/collab-sidebar/hooks.mjs
-	const { cleanEmptyObject } = unlock$5(_wordpress_block_editor.privateApis);
+	const { cleanEmptyObject } = unlock$4(_wordpress_block_editor.privateApis);
 	const EMPTY_ARRAY$1 = [];
 	/**
 	* Unsent note drafts, keyed by block client ID for new notes and note ID for replies.
@@ -115862,8 +115845,8 @@ ${Array.from({ length: 3 }, (_, index) => `.collaborators-overlay-block-label-it
 	*/
 	function useNoteSelection({ notes, drafts, onDiscard }) {
 		const { getBlockAttributes, getBlockCount, getBlockName } = (0, _wordpress_data.useSelect)(_wordpress_block_editor.store);
-		const { getSelectedNote } = unlock$5((0, _wordpress_data.useSelect)(store));
-		const { selectNote } = unlock$5((0, _wordpress_data.useDispatch)(store));
+		const { getSelectedNote } = unlock$4((0, _wordpress_data.useSelect)(store));
+		const { selectNote } = unlock$4((0, _wordpress_data.useDispatch)(store));
 		useCaretChange((caret) => {
 			const selectedNoteId = getSelectedNote();
 			const [clientId] = caret.clientIds;
@@ -115891,9 +115874,9 @@ ${Array.from({ length: 3 }, (_, index) => `.collaborators-overlay-block-label-it
 	*/
 	function usePickNote({ drafts, onDiscard }) {
 		const { getSelectedBlockClientIds } = (0, _wordpress_data.useSelect)(_wordpress_block_editor.store);
-		const { getSelectedNote } = unlock$5((0, _wordpress_data.useSelect)(store));
+		const { getSelectedNote } = unlock$4((0, _wordpress_data.useSelect)(store));
 		const { selectBlock, toggleBlockHighlight } = (0, _wordpress_data.useDispatch)(_wordpress_block_editor.store);
-		const { selectNote } = unlock$5((0, _wordpress_data.useDispatch)(store));
+		const { selectNote } = unlock$4((0, _wordpress_data.useDispatch)(store));
 		return (noteId, clientId, options) => {
 			const formClientIds = getSelectedBlockClientIds();
 			if (clientId) {
@@ -115913,9 +115896,9 @@ ${Array.from({ length: 3 }, (_, index) => `.collaborators-overlay-block-label-it
 	* @param {boolean} props.isPlaced   Whether the selected thread is positioned; focusing it earlier scrolls the canvas to the top.
 	*/
 	function useNoteFocus({ sidebarRef, isPlaced }) {
-		const { selectNote } = unlock$5((0, _wordpress_data.useDispatch)(store));
+		const { selectNote } = unlock$4((0, _wordpress_data.useDispatch)(store));
 		const { selectedNote, noteFocused } = (0, _wordpress_data.useSelect)((select) => {
-			const { getSelectedNote, isNoteFocused } = unlock$5(select(store));
+			const { getSelectedNote, isNoteFocused } = unlock$4(select(store));
 			return {
 				selectedNote: getSelectedNote(),
 				noteFocused: isNoteFocused()
@@ -116110,13 +116093,13 @@ ${Array.from({ length: 3 }, (_, index) => `.collaborators-overlay-block-label-it
 	}
 
 // packages/editor/build-module/components/collab-sidebar/add-note.mjs
-	const { useBlockElement: useBlockElement$2 } = unlock$5(_wordpress_block_editor.privateApis);
+	const { useBlockElement: useBlockElement$2 } = unlock$4(_wordpress_block_editor.privateApis);
 	function AddNote({ clientIds, floating }) {
 		const [clientId] = clientIds;
 		const blockElement = useBlockElement$2(clientId);
 		const { toggleBlockHighlight } = (0, _wordpress_data.useDispatch)(_wordpress_block_editor.store);
-		const { selectNote } = unlock$5((0, _wordpress_data.useDispatch)(store));
-		const { getSelectedNote } = unlock$5((0, _wordpress_data.useSelect)(store));
+		const { selectNote } = unlock$4((0, _wordpress_data.useDispatch)(store));
+		const { getSelectedNote } = unlock$4((0, _wordpress_data.useSelect)(store));
 		const { onCreate, onDiscard } = useNoteActions();
 		const isSubmittingRef = (0, _wordpress_element.useRef)(false);
 		const { initialValue, setDraft, hasDraft } = useNoteDraft(clientId);
@@ -116640,7 +116623,7 @@ ${Array.from({ length: 3 }, (_, index) => `.collaborators-overlay-block-label-it
 	}
 
 // packages/editor/build-module/components/collab-sidebar/note-thread.mjs
-	const { useBlockElement: useBlockElement$1 } = unlock$5(_wordpress_block_editor.privateApis);
+	const { useBlockElement: useBlockElement$1 } = unlock$4(_wordpress_block_editor.privateApis);
 	function NoteReply({ note, onEditNote, onAddReply, onCancel }) {
 		const { initialValue, setDraft } = useNoteDraft(note.id);
 		return /* @__PURE__ */ (0, react_jsx_runtime.jsx)(NoteCard, {
@@ -116684,8 +116667,8 @@ ${Array.from({ length: 3 }, (_, index) => `.collaborators-overlay-block-label-it
 			drafts,
 			onDiscard
 		});
-		const { selectNote } = unlock$5((0, _wordpress_data.useDispatch)(store));
-		const { getSelectedNote } = unlock$5((0, _wordpress_data.useSelect)(store));
+		const { selectNote } = unlock$4((0, _wordpress_data.useDispatch)(store));
+		const { getSelectedNote } = unlock$4((0, _wordpress_data.useSelect)(store));
 		const relatedBlockElement = useBlockElement$1(note.blockClientId);
 		const setBlockHighlight = (0, _wordpress_compose.useEvent)((isHighlighted) => toggleBlockHighlight(note.blockClientId, isHighlighted));
 		const debouncedSetBlockHighlight = (0, _wordpress_compose.useDebounce)(setBlockHighlight, 50);
@@ -116967,11 +116950,11 @@ ${Array.from({ length: 3 }, (_, index) => `.collaborators-overlay-block-label-it
 	}
 
 // packages/editor/build-module/components/collab-sidebar/notes.mjs
-	const { useBlockElement } = unlock$5(_wordpress_block_editor.privateApis);
+	const { useBlockElement } = unlock$4(_wordpress_block_editor.privateApis);
 	function Notes({ notes, sidebarRef, isFloating = false, filters = DEFAULT_NOTES_FILTERS }) {
 		const { onDiscard } = useNoteActions();
-		const { selectNote } = unlock$5((0, _wordpress_data.useDispatch)(store));
-		const { getSelectedNote } = unlock$5((0, _wordpress_data.useSelect)(store));
+		const { selectNote } = unlock$4((0, _wordpress_data.useDispatch)(store));
+		const { getSelectedNote } = unlock$4((0, _wordpress_data.useSelect)(store));
 		const { toggleBlockHighlight } = (0, _wordpress_data.useDispatch)(_wordpress_block_editor.store);
 		const drafts = (0, _wordpress_element.useContext)(NoteDraftsContext);
 		const pickNote = usePickNote({
@@ -116986,7 +116969,7 @@ ${Array.from({ length: 3 }, (_, index) => `.collaborators-overlay-block-label-it
 			};
 		}, []);
 		const [selectedBlockClientId] = selectedBlockClientIds;
-		const selectedNote = (0, _wordpress_data.useSelect)((select) => unlock$5(select(store)).getSelectedNote(), []);
+		const selectedNote = (0, _wordpress_data.useSelect)((select) => unlock$4(select(store)).getSelectedNote(), []);
 		const relatedBlockElement = useBlockElement(selectedBlockClientId);
 		const threads = (0, _wordpress_element.useMemo)(() => {
 			if (!isFloating || selectedNote !== "new") return filterNotes(notes, filters, selectedNote);
@@ -117162,7 +117145,7 @@ ${Array.from({ length: 3 }, (_, index) => `.collaborators-overlay-block-label-it
 		const room = useCanvasMarginRoom();
 		const { isZoomedOut, isDevicePreview } = (0, _wordpress_data.useSelect)((select) => {
 			return {
-				isZoomedOut: unlock$5(select(_wordpress_block_editor.store)).isZoomOut(),
+				isZoomedOut: unlock$4(select(_wordpress_block_editor.store)).isZoomOut(),
 				isDevicePreview: select(store).getDeviceType() !== "Desktop"
 			};
 		}, []);
@@ -117243,7 +117226,7 @@ ${Array.from({ length: 3 }, (_, index) => `.collaborators-overlay-block-label-it
 	}
 
 // packages/editor/build-module/components/collab-sidebar/add-note-menu-item.mjs
-	const { NoteIconSlotFill } = unlock$5(_wordpress_block_editor.privateApis);
+	const { NoteIconSlotFill } = unlock$4(_wordpress_block_editor.privateApis);
 	function NoteMenuItem({ clientIds, onClick, isDistractionFree }) {
 		const { isValid, isClassicBlock, shortcut } = (0, _wordpress_data.useSelect)((select) => {
 			const { getBlockName, isBlockValid } = select(_wordpress_block_editor.store);
@@ -117278,7 +117261,7 @@ ${Array.from({ length: 3 }, (_, index) => `.collaborators-overlay-block-label-it
 	}
 
 // packages/editor/build-module/components/collab-sidebar/add-note-toolbar-button.mjs
-	const { NoteIconToolbarSlotFill } = unlock$5(_wordpress_block_editor.privateApis);
+	const { NoteIconToolbarSlotFill } = unlock$4(_wordpress_block_editor.privateApis);
 	function NoteToolbarButton({ clientIds, count, onClick }) {
 		const { canAddNote, shortcut } = (0, _wordpress_data.useSelect)((select) => {
 			const { getBlockName, isBlockValid } = select(_wordpress_block_editor.store);
@@ -117420,7 +117403,7 @@ ${Array.from({ length: 3 }, (_, index) => `.collaborators-overlay-block-label-it
 			const { get } = select(_wordpress_preferences.store);
 			return {
 				notesDisplayMode: get("core", "notesDisplayMode"),
-				selectedNoteId: unlock$5(select(store)).getSelectedNote(),
+				selectedNoteId: unlock$4(select(store)).getSelectedNote(),
 				isAllNotesSidebarOpen: select(store$183).getActiveComplementaryArea("core") === ALL_NOTES_SIDEBAR
 			};
 		}, []);
@@ -117519,7 +117502,7 @@ ${Array.from({ length: 3 }, (_, index) => `.collaborators-overlay-block-label-it
 	function NotesSidebarContainer() {
 		const [drafts] = (0, _wordpress_element.useState)(() => /* @__PURE__ */ new Map());
 		const { postId, editorMode, revisionsMode, isDistractionFree } = (0, _wordpress_data.useSelect)((select) => {
-			const { getCurrentPostId, getEditorMode, isRevisionsMode } = unlock$5(select(store));
+			const { getCurrentPostId, getEditorMode, isRevisionsMode } = unlock$4(select(store));
 			return {
 				postId: getCurrentPostId(),
 				editorMode: getEditorMode(),
@@ -117697,7 +117680,7 @@ ${Array.from({ length: 3 }, (_, index) => `.collaborators-overlay-block-label-it
 		const { shouldResetNavigation, stylesPath, showStylebook, showListViewByDefault, hasRevisions, activeComplementaryArea, editorSettings, styleStateViewport, isDistractionFree } = (0, _wordpress_data.useSelect)((select) => {
 			const { get } = select(_wordpress_preferences.store);
 			const { getActiveComplementaryArea } = select(store$183);
-			const { getStylesPath, getShowStylebook, getEditorMode, getEditorSettings } = unlock$5(select(store));
+			const { getStylesPath, getShowStylebook, getEditorMode, getEditorSettings } = unlock$4(select(store));
 			const _isVisualEditorMode = "visual" === getEditorMode();
 			const _showListViewByDefault = get("core", "showListViewByDefault");
 			const _isDistractionFree = get("core", "distractionFree");
@@ -117712,11 +117695,11 @@ ${Array.from({ length: 3 }, (_, index) => `.collaborators-overlay-block-label-it
 				hasRevisions: !!globalStyles?._links?.["version-history"]?.[0]?.count,
 				activeComplementaryArea: getActiveComplementaryArea("core"),
 				editorSettings: getEditorSettings(),
-				styleStateViewport: unlock$5(select(_wordpress_block_editor.store)).getStyleStateViewport(),
+				styleStateViewport: unlock$4(select(_wordpress_block_editor.store)).getStyleStateViewport(),
 				isDistractionFree: _isDistractionFree
 			};
 		}, []);
-		const { setStylesPath, setShowStylebook, resetStylesNavigation } = unlock$5((0, _wordpress_data.useDispatch)(store));
+		const { setStylesPath, setShowStylebook, resetStylesNavigation } = unlock$4((0, _wordpress_data.useDispatch)(store));
 		const isMobileViewport = (0, _wordpress_compose.useViewportMatch)("medium", "<");
 		const isRevisionsOpened = stylesPath.startsWith("/revisions") && !showStylebook;
 		const isRevisionsStyleBookOpened = stylesPath.startsWith("/revisions") && showStylebook;
@@ -117861,7 +117844,7 @@ ${Array.from({ length: 3 }, (_, index) => `.collaborators-overlay-block-label-it
 	}
 
 // packages/editor/build-module/components/preferences-modal/enable-publish-sidebar.mjs
-	const { PreferenceBaseOption } = unlock$5(_wordpress_preferences.privateApis);
+	const { PreferenceBaseOption } = unlock$4(_wordpress_preferences.privateApis);
 	function EnablePublishSidebarOption(props) {
 		const isChecked = (0, _wordpress_data.useSelect)((select) => {
 			return select(store).isPublishSidebarEnabled();
@@ -117875,10 +117858,10 @@ ${Array.from({ length: 3 }, (_, index) => `.collaborators-overlay-block-label-it
 	}
 
 // packages/editor/build-module/components/block-visibility/index.mjs
-	const { BlockManager } = unlock$5(_wordpress_block_editor.privateApis);
+	const { BlockManager } = unlock$4(_wordpress_block_editor.privateApis);
 	const EMPTY_ARRAY = [];
 	function BlockVisibility() {
-		const { showBlockTypes, hideBlockTypes } = unlock$5((0, _wordpress_data.useDispatch)(store));
+		const { showBlockTypes, hideBlockTypes } = unlock$4((0, _wordpress_data.useDispatch)(store));
 		const { blockTypes, allowedBlockTypes: _allowedBlockTypes, hiddenBlockTypes: _hiddenBlockTypes } = (0, _wordpress_data.useSelect)((select) => {
 			return {
 				blockTypes: select(_wordpress_blocks.store).getBlockTypes(),
@@ -117933,7 +117916,7 @@ ${Array.from({ length: 3 }, (_, index) => `.collaborators-overlay-block-label-it
 	}
 
 // packages/editor/build-module/components/preferences-modal/index.mjs
-	const { PreferencesModal, PreferencesModalTabs, PreferencesModalSection, PreferenceToggleControl } = unlock$5(_wordpress_preferences.privateApis);
+	const { PreferencesModal, PreferencesModalTabs, PreferencesModalSection, PreferenceToggleControl } = unlock$4(_wordpress_preferences.privateApis);
 	function EditorPreferencesModal({ extraSections = {} }) {
 		const isActive = (0, _wordpress_data.useSelect)((select) => {
 			return select(store$183).isModalActive("editor/preferences");
@@ -117948,7 +117931,7 @@ ${Array.from({ length: 3 }, (_, index) => `.collaborators-overlay-block-label-it
 	function PreferencesModalContents({ extraSections = {} }) {
 		const isLargeViewport = (0, _wordpress_compose.useViewportMatch)("medium");
 		const { showFooterOptions, showCollaborationOptions } = (0, _wordpress_data.useSelect)((select) => {
-			const { getEditorSettings, isCollaborationEnabledForCurrentPost } = unlock$5(select(store));
+			const { getEditorSettings, isCollaborationEnabledForCurrentPost } = unlock$4(select(store));
 			const { get } = select(_wordpress_preferences.store);
 			const isRichEditingEnabled = getEditorSettings().richEditingEnabled;
 			return {
@@ -118267,7 +118250,7 @@ ${Array.from({ length: 3 }, (_, index) => `.collaborators-overlay-block-label-it
 	function UploadProgressSnackbar() {
 		const { items, csmFailureCount, warnings } = (0, _wordpress_data.useSelect)((select) => {
 			const { getItems } = select(_wordpress_upload_media.store);
-			const { getFailureCount, getWarnings } = unlock$5(select(_wordpress_upload_media.store));
+			const { getFailureCount, getWarnings } = unlock$4(select(_wordpress_upload_media.store));
 			return {
 				items: getItems(),
 				csmFailureCount: getFailureCount(),
@@ -118408,7 +118391,7 @@ ${Array.from({ length: 3 }, (_, index) => `.collaborators-overlay-block-label-it
 // packages/editor/build-module/private-apis.mjs
 	const { store: interfaceStore, ...remainingInterfaceApis } = build_module_exports;
 	const privateApis = {};
-	lock$5(privateApis, {
+	lock$4(privateApis, {
 		BackButton,
 		Editor,
 		PluginPostExcerpt,

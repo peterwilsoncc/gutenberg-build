@@ -3981,10 +3981,10 @@ div.components-toolbar > div + div.has-left-divider::before {
 }
 
 .components-tooltip {
-  background: #1e1e1e;
+  background: var(--wpds-color-foreground-content-neutral, #1e1e1e);
   font-family: -apple-system, system-ui, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
   border-radius: var(--wpds-border-radius-md, 4px);
-  color: #f0f0f0;
+  color: var(--wpds-color-background-surface-neutral, #fcfcfc);
   text-align: center;
   line-height: 1.4;
   font-size: 12px;

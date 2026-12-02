@@ -42,7 +42,6 @@
 	}) : target, mod));
 
 _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
-_wordpress_theme = __toESM(_wordpress_theme, 1);
 react = __toESM(react, 1);
 react_dom = __toESM(react_dom, 1);
 _wordpress_api_fetch = __toESM(_wordpress_api_fetch, 1);
@@ -116,7 +115,7 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 	});
 
 // packages/edit-site/build-module/lock-unlock.mjs
-	const { lock: lock$4, unlock: unlock$4 } = (0, _wordpress_private_apis.__dangerousOptInToUnstableAPIsOnlyForCoreModules)("I acknowledge private features are not for use in themes or plugins and doing so will break in the next version of WordPress.", "@wordpress/edit-site");
+	const { lock: lock$3, unlock: unlock$3 } = (0, _wordpress_private_apis.__dangerousOptInToUnstableAPIsOnlyForCoreModules)("I acknowledge private features are not for use in themes or plugins and doing so will break in the next version of WordPress.", "@wordpress/edit-site");
 
 // packages/edit-site/build-module/utils/constants.mjs
 	const ATTACHMENT_POST_TYPE = "attachment";
@@ -125,7 +124,7 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 	const TEMPLATE_PART_POST_TYPE = "wp_template_part";
 	const TEMPLATE_PART_AREA_DEFAULT_CATEGORY = "uncategorized";
 	const TEMPLATE_PART_ALL_AREAS_CATEGORY = "all-parts";
-	const { PATTERN_TYPES, PATTERN_DEFAULT_CATEGORY, PATTERN_USER_CATEGORY, EXCLUDED_PATTERN_SOURCES, PATTERN_SYNC_TYPES } = unlock$4(_wordpress_patterns.privateApis);
+	const { PATTERN_TYPES, PATTERN_DEFAULT_CATEGORY, PATTERN_USER_CATEGORY, EXCLUDED_PATTERN_SOURCES, PATTERN_SYNC_TYPES } = unlock$3(_wordpress_patterns.privateApis);
 	const FOCUSABLE_ENTITIES = [
 		TEMPLATE_PART_POST_TYPE,
 		NAVIGATION_POST_TYPE,
@@ -170,7 +169,7 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 		toggleFeature: () => toggleFeature,
 		updateSettings: () => updateSettings
 	}, 1);
-	const { interfaceStore } = unlock$4(_wordpress_editor.privateApis);
+	const { interfaceStore } = unlock$3(_wordpress_editor.privateApis);
 	/**
 	* Dispatches an action that toggles a feature flag.
 	*
@@ -244,7 +243,7 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 	* @param {Object} template The template object.
 	*/
 	const removeTemplate = (template) => ({ registry }) => {
-		return unlock$4(registry.dispatch(_wordpress_editor.store)).removeTemplates([template]);
+		return unlock$3(registry.dispatch(_wordpress_editor.store)).removeTemplates([template]);
 	};
 	/**
 	* Action that sets a template part.
@@ -437,7 +436,7 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 	*                                      reverting the template. Default true.
 	*/
 	const revertTemplate = (template, options) => ({ registry }) => {
-		return unlock$4(registry.dispatch(_wordpress_editor.store)).revertTemplate(template, options);
+		return unlock$3(registry.dispatch(_wordpress_editor.store)).revertTemplate(template, options);
 	};
 	/**
 	* Action that opens an editor sidebar.
@@ -741,7 +740,7 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 			since: "6.5",
 			version: "6.7"
 		});
-		return unlock$4(select(_wordpress_editor.store)).getInserter();
+		return unlock$3(select(_wordpress_editor.store)).getInserter();
 	});
 	/**
 	* Returns true if the list view is opened.
@@ -873,8 +872,8 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 		selectors: selectors_exports
 	});
 	(0, _wordpress_data.register)(store);
-	unlock$4(store).registerPrivateSelectors(private_selectors_exports);
-	unlock$4(store).registerPrivateActions(private_actions_exports);
+	unlock$3(store).registerPrivateSelectors(private_selectors_exports);
+	unlock$3(store).registerPrivateActions(private_actions_exports);
 
 // node_modules/.store/clsx@2.1.1-XOLP1vUL9vEGfpiXm37fAw/node_modules/clsx/dist/clsx.mjs
 	function r$1(e) {
@@ -20287,10 +20286,10 @@ Icon: ButtonIcon });
 	}
 	registerStyle$39("37477070fb", "@layer wp-ui{@layer utilities, components, compositions, overrides;@layer utilities{.ccc29f9575c4c758__box-sizing{box-sizing:border-box;*,:after,:before{box-sizing:inherit}}}}");
 	var resets_module_default$12 = { "box-sizing": "ccc29f9575c4c758__box-sizing" };
-	registerStyle$39("c0a01c1cd7", "@layer wp-ui{@layer utilities, components, compositions, overrides;@layer components{._51de50fc81438bba__positioner{--_wp-ui-tooltip-shadow:var(--wpds-shadow-outer-sm,0px 1px 2px #0000000d,0px 2px 3px #0000000a,0px 6px 6px #00000008,0px 8px 8px #00000005);z-index:var(--wp-ui-tooltip-z-index,initial)}.feb6cb21aecbfd94__popup{background-color:var(--wpds-color-background-surface-neutral-strong,#fff);border-radius:var(--wpds-border-radius-md,4px);box-shadow:var(--_wp-ui-tooltip-shadow,var(--wpds-shadow-outer-sm,0 1px 2px #0000000d,0 2px 3px #0000000a,0 6px 6px #00000008,0 8px 8px #00000005));color:var(--wpds-color-foreground-content-neutral,#1e1e1e);font-family:var(--wpds-typography-font-family-body,-apple-system,system-ui,\"Segoe UI\",\"Roboto\",\"Oxygen-Sans\",\"Ubuntu\",\"Cantarell\",\"Helvetica Neue\",sans-serif);font-size:var(--wpds-typography-font-size-sm,12px);line-height:1.4;padding:var(--wpds-dimension-padding-xs,4px) var(--wpds-dimension-padding-sm,8px)}@media (forced-colors:active){.feb6cb21aecbfd94__popup{border:1px solid CanvasText}}}}");
+	registerStyle$39("da62903069", "@layer wp-ui{@layer utilities, components, compositions, overrides;@layer components{.a7a11a0a01af3f76__positioner{z-index:var(--wp-ui-tooltip-z-index,initial)}.d8179762d3a18fc8__popup{background-color:var(--wpds-color-foreground-content-neutral,#1e1e1e);border-radius:var(--wpds-border-radius-md,4px);box-shadow:var(--wpds-shadow-outer-sm,0 1px 2px #0000000d,0 2px 3px #0000000a,0 6px 6px #00000008,0 8px 8px #00000005);color:var(--wpds-color-background-surface-neutral,#fcfcfc);font-family:var(--wpds-typography-font-family-body,-apple-system,system-ui,\"Segoe UI\",\"Roboto\",\"Oxygen-Sans\",\"Ubuntu\",\"Cantarell\",\"Helvetica Neue\",sans-serif);font-size:var(--wpds-typography-font-size-sm,12px);line-height:1.4;padding:var(--wpds-dimension-padding-xs,4px) var(--wpds-dimension-padding-sm,8px)}@media (forced-colors:active){.d8179762d3a18fc8__popup{border:1px solid CanvasText}}}}");
 	var style_module_default$28 = {
-		"positioner": "_51de50fc81438bba__positioner",
-		"popup": "feb6cb21aecbfd94__popup"
+		"positioner": "a7a11a0a01af3f76__positioner",
+		"popup": "d8179762d3a18fc8__popup"
 	};
 	/**
 	* Used to apply custom positioning to `Tooltip`'s floating content.
@@ -20305,18 +20304,6 @@ Icon: ButtonIcon });
 			className: clsx(resets_module_default$12["box-sizing"], style_module_default$28.positioner, className)
 		});
 	});
-
-// packages/ui/build-module/lock-unlock.mjs
-	const { lock: lock$3, unlock: unlock$3 } = (0, _wordpress_private_apis.__dangerousOptInToUnstableAPIsOnlyForCoreModules)("I acknowledge private features are not for use in themes or plugins and doing so will break in the next version of WordPress.", "@wordpress/ui");
-
-// packages/ui/build-module/utils/theme-provider.mjs
-	function getThemeProvider() {
-		const themePackage = _wordpress_theme;
-		if (themePackage.ThemeProvider) return themePackage.ThemeProvider;
-		if (!themePackage.privateApis) throw new Error("@wordpress/ui: @wordpress/theme must expose `ThemeProvider` or `privateApis.ThemeProvider`.");
-		return unlock$3(themePackage.privateApis).ThemeProvider;
-	}
-	const ThemeProvider$1 = getThemeProvider();
 
 // packages/ui/build-module/tooltip/popup.mjs
 	const STYLE_HASH_ATTRIBUTE$38 = "data-wp-hash";
@@ -20420,21 +20407,17 @@ Icon: ButtonIcon });
 		runtime.styles.set(hash, css);
 		for (const targetDocument of runtime.documents.keys()) injectStyle$38(targetDocument, hash, css);
 	}
-	registerStyle$38("c0a01c1cd7", "@layer wp-ui{@layer utilities, components, compositions, overrides;@layer components{._51de50fc81438bba__positioner{--_wp-ui-tooltip-shadow:var(--wpds-shadow-outer-sm,0px 1px 2px #0000000d,0px 2px 3px #0000000a,0px 6px 6px #00000008,0px 8px 8px #00000005);z-index:var(--wp-ui-tooltip-z-index,initial)}.feb6cb21aecbfd94__popup{background-color:var(--wpds-color-background-surface-neutral-strong,#fff);border-radius:var(--wpds-border-radius-md,4px);box-shadow:var(--_wp-ui-tooltip-shadow,var(--wpds-shadow-outer-sm,0 1px 2px #0000000d,0 2px 3px #0000000a,0 6px 6px #00000008,0 8px 8px #00000005));color:var(--wpds-color-foreground-content-neutral,#1e1e1e);font-family:var(--wpds-typography-font-family-body,-apple-system,system-ui,\"Segoe UI\",\"Roboto\",\"Oxygen-Sans\",\"Ubuntu\",\"Cantarell\",\"Helvetica Neue\",sans-serif);font-size:var(--wpds-typography-font-size-sm,12px);line-height:1.4;padding:var(--wpds-dimension-padding-xs,4px) var(--wpds-dimension-padding-sm,8px)}@media (forced-colors:active){.feb6cb21aecbfd94__popup{border:1px solid CanvasText}}}}");
+	registerStyle$38("da62903069", "@layer wp-ui{@layer utilities, components, compositions, overrides;@layer components{.a7a11a0a01af3f76__positioner{z-index:var(--wp-ui-tooltip-z-index,initial)}.d8179762d3a18fc8__popup{background-color:var(--wpds-color-foreground-content-neutral,#1e1e1e);border-radius:var(--wpds-border-radius-md,4px);box-shadow:var(--wpds-shadow-outer-sm,0 1px 2px #0000000d,0 2px 3px #0000000a,0 6px 6px #00000008,0 8px 8px #00000005);color:var(--wpds-color-background-surface-neutral,#fcfcfc);font-family:var(--wpds-typography-font-family-body,-apple-system,system-ui,\"Segoe UI\",\"Roboto\",\"Oxygen-Sans\",\"Ubuntu\",\"Cantarell\",\"Helvetica Neue\",sans-serif);font-size:var(--wpds-typography-font-size-sm,12px);line-height:1.4;padding:var(--wpds-dimension-padding-xs,4px) var(--wpds-dimension-padding-sm,8px)}@media (forced-colors:active){.d8179762d3a18fc8__popup{border:1px solid CanvasText}}}}");
 	var style_module_default$27 = {
-		"positioner": "_51de50fc81438bba__positioner",
-		"popup": "feb6cb21aecbfd94__popup"
+		"positioner": "a7a11a0a01af3f76__positioner",
+		"popup": "d8179762d3a18fc8__popup"
 	};
-	const POPUP_COLOR = { background: "#1e1e1e" };
 	const Popup$1 = (0, _wordpress_element.forwardRef)(function TooltipPopup$1({ portal, positioner, children, className, ...props }, ref) {
-		const popupContent = /* @__PURE__ */ (0, react_jsx_runtime.jsx)(ThemeProvider$1, {
-			color: POPUP_COLOR,
-			children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(TooltipPopup, {
-				ref,
-				className: clsx(style_module_default$27.popup, className),
-				...props,
-				children
-			})
+		const popupContent = /* @__PURE__ */ (0, react_jsx_runtime.jsx)(TooltipPopup, {
+			ref,
+			className: clsx(style_module_default$27.popup, className),
+			...props,
+			children
 		});
 		const positionedPopup = renderSlotWithChildren(positioner, /* @__PURE__ */ (0, react_jsx_runtime.jsx)(Positioner$1, {}), popupContent);
 		return renderSlotWithChildren(portal, /* @__PURE__ */ (0, react_jsx_runtime.jsx)(Portal$1, {}), positionedPopup);
@@ -36569,13 +36552,13 @@ Icon: ButtonIcon });
 	}
 
 // packages/edit-site/build-module/components/site-hub/index.mjs
-	const { useLocation: useLocation$28, useHistory: useHistory$23 } = unlock$4(_wordpress_router.privateApis);
+	const { useLocation: useLocation$28, useHistory: useHistory$23 } = unlock$3(_wordpress_router.privateApis);
 	const SiteHubMobile = (0, _wordpress_element.memo)((0, _wordpress_element.forwardRef)((props, ref) => {
 		const { path } = useLocation$28();
 		const history = useHistory$23();
 		const { navigate } = (0, _wordpress_element.useContext)(SidebarNavigationContext);
 		const { dashboardLink, isBlockTheme, isClassicThemeWithStyleBookSupport } = (0, _wordpress_data.useSelect)((select) => {
-			const { getSettings } = unlock$4(select(store));
+			const { getSettings } = unlock$3(select(store));
 			const { getCurrentTheme } = select(_wordpress_core_data.store);
 			const currentTheme = getCurrentTheme();
 			const settings = getSettings();
@@ -36613,7 +36596,7 @@ Icon: ButtonIcon });
 	}));
 
 // packages/edit-site/build-module/components/resizable-frame/index.mjs
-	const { useLocation: useLocation$27, useHistory: useHistory$22 } = unlock$4(_wordpress_router.privateApis);
+	const { useLocation: useLocation$27, useHistory: useHistory$22 } = unlock$3(_wordpress_router.privateApis);
 	const HANDLE_STYLES_OVERRIDE = {
 		position: void 0,
 		userSelect: void 0,
@@ -39888,12 +39871,12 @@ Icon: ButtonIcon });
 	}
 
 // packages/edit-site/build-module/components/save-button/index.mjs
-	const { useLocation: useLocation$26 } = unlock$4(_wordpress_router.privateApis);
-	const { useEntitiesSavedStatesIsDirty: useEntitiesSavedStatesIsDirty$1 } = unlock$4(_wordpress_core_data.privateApis);
+	const { useLocation: useLocation$26 } = unlock$3(_wordpress_router.privateApis);
+	const { useEntitiesSavedStatesIsDirty: useEntitiesSavedStatesIsDirty$1 } = unlock$3(_wordpress_core_data.privateApis);
 	function SaveButton({ className = "edit-site-save-button__button", variant = "primary", showTooltip = true, showReviewMessage, icon, size, __next40pxDefaultSize = false }) {
 		const { params } = useLocation$26();
 		const { setIsSaveViewOpened } = (0, _wordpress_data.useDispatch)(store);
-		const { saveDirtyEntities } = unlock$4((0, _wordpress_data.useDispatch)(_wordpress_core_data.store));
+		const { saveDirtyEntities } = unlock$3((0, _wordpress_data.useDispatch)(_wordpress_core_data.store));
 		const { dirtyEntityRecords } = useEntitiesSavedStatesIsDirty$1();
 		const { isSaving, isSaveViewOpen, previewingThemeName } = (0, _wordpress_data.useSelect)((select) => {
 			const { isSavingEntityRecord, isResolving } = select(_wordpress_core_data.store);
@@ -39985,7 +39968,7 @@ Icon: ButtonIcon });
 	}
 
 // packages/edit-site/build-module/utils/use-activate-theme.mjs
-	const { useHistory: useHistory$21, useLocation: useLocation$25 } = unlock$4(_wordpress_router.privateApis);
+	const { useHistory: useHistory$21, useLocation: useLocation$25 } = unlock$3(_wordpress_router.privateApis);
 	/**
 	* This should be refactored to use the REST API, once the REST API can activate themes.
 	*
@@ -40021,8 +40004,8 @@ Icon: ButtonIcon });
 	}
 
 // packages/edit-site/build-module/components/save-panel/index.mjs
-	const { useLocation: useLocation$24 } = unlock$4(_wordpress_router.privateApis);
-	const { EntitiesSavedStatesExtensible, EntitiesSavedStates, useEntitiesSavedStatesIsDirty } = unlock$4(_wordpress_core_data.privateApis);
+	const { useLocation: useLocation$24 } = unlock$3(_wordpress_router.privateApis);
+	const { EntitiesSavedStatesExtensible, EntitiesSavedStates, useEntitiesSavedStatesIsDirty } = unlock$3(_wordpress_core_data.privateApis);
 	const EntitiesSavedStatesForPreview = ({ onClose, renderDialog, variant }) => {
 		const isDirtyProps = useEntitiesSavedStatesIsDirty();
 		let activateSaveLabel, successNoticeContent;
@@ -40076,7 +40059,7 @@ Icon: ButtonIcon });
 			const { __experimentalGetDirtyEntityRecords, isSavingEntityRecord, isResolving } = select(_wordpress_core_data.store);
 			const dirtyEntityRecords = __experimentalGetDirtyEntityRecords();
 			const isActivatingTheme = isResolving("activateTheme");
-			const { isSaveViewOpened } = unlock$4(select(store));
+			const { isSaveViewOpened } = unlock$3(select(store));
 			return {
 				isSaveViewOpen: isSaveViewOpened(),
 				isDirty: dirtyEntityRecords.length > 0,
@@ -40123,8 +40106,8 @@ Icon: ButtonIcon });
 	}
 
 // packages/edit-site/build-module/components/layout/index.mjs
-	const { useLocation: useLocation$23 } = unlock$4(_wordpress_router.privateApis);
-	const { useStyle: useStyle$4, UploadProgressSnackbar } = unlock$4(_wordpress_editor.privateApis);
+	const { useLocation: useLocation$23 } = unlock$3(_wordpress_router.privateApis);
+	const { useStyle: useStyle$4, UploadProgressSnackbar } = unlock$3(_wordpress_editor.privateApis);
 	const ANIMATION_DURATION = .3;
 	const CONTENT_COLOR = { background: "#fcfcfc" };
 	function Layout() {
@@ -40278,10 +40261,10 @@ Icon: ButtonIcon });
 	}
 
 // packages/edit-site/build-module/hooks/commands/use-common-commands.mjs
-	const { useHistory: useHistory$20, useLocation: useLocation$22 } = unlock$4(_wordpress_router.privateApis);
-	const { useGlobalStyles: useGlobalStyles$3 } = unlock$4(_wordpress_editor.privateApis);
+	const { useHistory: useHistory$20, useLocation: useLocation$22 } = unlock$3(_wordpress_router.privateApis);
+	const { useGlobalStyles: useGlobalStyles$3 } = unlock$3(_wordpress_editor.privateApis);
 	const getGlobalStylesToggleWelcomeGuideCommands = () => function useGlobalStylesToggleWelcomeGuideCommands() {
-		const { openGeneralSidebar } = unlock$4((0, _wordpress_data.useDispatch)(store));
+		const { openGeneralSidebar } = unlock$3((0, _wordpress_data.useDispatch)(store));
 		const { params } = useLocation$22();
 		const { canvas = "view" } = params;
 		const { set } = (0, _wordpress_data.useDispatch)(_wordpress_preferences.store);
@@ -40339,8 +40322,8 @@ Icon: ButtonIcon });
 		};
 	};
 	const getGlobalStylesOpenRevisionsCommands = () => function useGlobalStylesOpenRevisionsCommands() {
-		const { openGeneralSidebar } = unlock$4((0, _wordpress_data.useDispatch)(store));
-		const { setStylesPath } = unlock$4((0, _wordpress_data.useDispatch)(_wordpress_editor.store));
+		const { openGeneralSidebar } = unlock$3((0, _wordpress_data.useDispatch)(store));
+		const { setStylesPath } = unlock$3((0, _wordpress_data.useDispatch)(_wordpress_editor.store));
 		const { params } = useLocation$22();
 		const { canvas = "view" } = params;
 		const history = useHistory$20();
@@ -40389,8 +40372,8 @@ Icon: ButtonIcon });
 	}
 
 // packages/edit-site/build-module/hooks/commands/use-set-command-context.mjs
-	const { useCommandContext } = unlock$4(_wordpress_commands.privateApis);
-	const { useLocation: useLocation$21 } = unlock$4(_wordpress_router.privateApis);
+	const { useCommandContext } = unlock$3(_wordpress_commands.privateApis);
+	const { useLocation: useLocation$21 } = unlock$3(_wordpress_router.privateApis);
 	/**
 	* React hook used to set the correct command context based on the current state.
 	*/
@@ -40416,10 +40399,10 @@ Icon: ButtonIcon });
 	}
 
 // packages/edit-site/build-module/components/sidebar-navigation-screen/index.mjs
-	const { useHistory: useHistory$19, useLocation: useLocation$20 } = unlock$4(_wordpress_router.privateApis);
+	const { useHistory: useHistory$19, useLocation: useLocation$20 } = unlock$3(_wordpress_router.privateApis);
 	function SidebarNavigationScreen({ isRoot, title, actions, content, footer, description, backPath: backPathProp }) {
 		const { dashboardLink, dashboardLinkText, previewingThemeName } = (0, _wordpress_data.useSelect)((select) => {
-			const { getSettings } = unlock$4(select(store));
+			const { getSettings } = unlock$3(select(store));
 			const currentlyPreviewingThemeId = currentlyPreviewingTheme();
 			return {
 				dashboardLink: getSettings().__experimentalDashboardLink,
@@ -40494,7 +40477,7 @@ Icon: ButtonIcon });
 	}
 
 // packages/edit-site/build-module/components/sidebar-navigation-item/index.mjs
-	const { useHistory: useHistory$18, useLink, useLocation: useLocation$19 } = unlock$4(_wordpress_router.privateApis);
+	const { useHistory: useHistory$18, useLink, useLocation: useLocation$19 } = unlock$3(_wordpress_router.privateApis);
 	function SidebarNavigationItem({ isHidden = false, ...props }) {
 		if (isHidden) return null;
 		return /* @__PURE__ */ (0, react_jsx_runtime.jsx)(SidebarNavigationItemContent, { ...props });
@@ -40772,7 +40755,7 @@ Icon: ButtonIcon });
 	}
 
 // packages/edit-site/build-module/components/canvas-loader/index.mjs
-	const { useStyle: useStyle$3 } = unlock$4(_wordpress_editor.privateApis);
+	const { useStyle: useStyle$3 } = unlock$3(_wordpress_editor.privateApis);
 	function CanvasLoader({ id }) {
 		const textColor = useStyle$3("color.text");
 		const { elapsed, total } = (0, _wordpress_data.useSelect)((select) => {
@@ -43814,7 +43797,7 @@ Icon: ButtonIcon });
 	}
 
 // packages/edit-site/build-module/components/block-editor/use-navigate-to-entity-record.mjs
-	const { useHistory: useHistory$17, useLocation: useLocation$18 } = unlock$4(_wordpress_router.privateApis);
+	const { useHistory: useHistory$17, useLocation: useLocation$18 } = unlock$3(_wordpress_router.privateApis);
 	/**
 	* Hook to handle navigation to entity records.
 	*
@@ -43851,8 +43834,8 @@ Icon: ButtonIcon });
 	}
 
 // packages/edit-site/build-module/components/block-editor/use-site-editor-settings.mjs
-	const { useLocation: useLocation$17, useHistory: useHistory$16 } = unlock$4(_wordpress_router.privateApis);
-	const { useGlobalStyles: useGlobalStyles$2 } = unlock$4(_wordpress_editor.privateApis);
+	const { useLocation: useLocation$17, useHistory: useHistory$16 } = unlock$3(_wordpress_router.privateApis);
+	const { useGlobalStyles: useGlobalStyles$2 } = unlock$3(_wordpress_editor.privateApis);
 	function useNavigateToPreviousEntityRecord() {
 		const location = useLocation$17();
 		const previousCanvas = (0, _wordpress_compose.usePrevious)(location.query.canvas);
@@ -43926,7 +43909,7 @@ Icon: ButtonIcon });
 	PluginTemplateSettingPanel.Slot = Slot;
 
 // packages/edit-site/build-module/components/more-menu/welcome-guide-menu-item.mjs
-	const { MoreMenuItem } = unlock$4(_wordpress_editor.privateApis);
+	const { MoreMenuItem } = unlock$3(_wordpress_editor.privateApis);
 	function WelcomeGuideMenuItem() {
 		const { toggle } = (0, _wordpress_data.useDispatch)(_wordpress_preferences.store);
 		return /* @__PURE__ */ (0, react_jsx_runtime.jsx)(MoreMenuItem, {
@@ -43937,13 +43920,13 @@ Icon: ButtonIcon });
 	}
 
 // packages/edit-site/build-module/components/more-menu/index.mjs
-	const { ToolsMoreMenuGroup, PreferencesModal, SiteExport } = unlock$4(_wordpress_editor.privateApis);
+	const { ToolsMoreMenuGroup, PreferencesModal, SiteExport } = unlock$3(_wordpress_editor.privateApis);
 	function MoreMenu() {
 		return /* @__PURE__ */ (0, react_jsx_runtime.jsxs)(react_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, react_jsx_runtime.jsxs)(ToolsMoreMenuGroup, { children: [/* @__PURE__ */ (0, react_jsx_runtime.jsx)(SiteExport, {}), /* @__PURE__ */ (0, react_jsx_runtime.jsx)(WelcomeGuideMenuItem, {})] }), /* @__PURE__ */ (0, react_jsx_runtime.jsx)(PreferencesModal, {})] });
 	}
 
 // packages/edit-site/build-module/components/block-editor/use-editor-iframe-props.mjs
-	const { useLocation: useLocation$16, useHistory: useHistory$15 } = unlock$4(_wordpress_router.privateApis);
+	const { useLocation: useLocation$16, useHistory: useHistory$15 } = unlock$3(_wordpress_router.privateApis);
 	function useEditorIframeProps() {
 		const { query, path } = useLocation$16();
 		const history = useHistory$15();
@@ -43986,7 +43969,7 @@ Icon: ButtonIcon });
 	}
 
 // packages/edit-site/build-module/components/routes/use-title.mjs
-	const { useLocation: useLocation$15 } = unlock$4(_wordpress_router.privateApis);
+	const { useLocation: useLocation$15 } = unlock$3(_wordpress_router.privateApis);
 	function useTitle(title) {
 		const location = useLocation$15();
 		const siteTitle = (0, _wordpress_data.useSelect)((select) => select(_wordpress_core_data.store).getEntityRecord("root", "site")?.title, []);
@@ -44014,7 +43997,7 @@ Icon: ButtonIcon });
 	}
 
 // packages/edit-site/build-module/components/editor/use-editor-title.mjs
-	const { getTemplateInfo } = unlock$4(_wordpress_core_data.privateApis);
+	const { getTemplateInfo } = unlock$3(_wordpress_core_data.privateApis);
 	function useEditorTitle(postType, postId) {
 		const { title, isLoaded } = (0, _wordpress_data.useSelect)((select) => {
 			const { getEditedEntityRecord, getCurrentTheme, hasFinishedResolution } = select(_wordpress_core_data.store);
@@ -44046,7 +44029,7 @@ Icon: ButtonIcon });
 	}
 
 // packages/edit-site/build-module/components/editor/use-revisions-url-sync.mjs
-	const { useHistory: useHistory$14, useLocation: useLocation$14 } = unlock$4(_wordpress_router.privateApis);
+	const { useHistory: useHistory$14, useLocation: useLocation$14 } = unlock$3(_wordpress_router.privateApis);
 	/**
 	* Safari throws after more than 100 History API calls in 30 seconds.
 	*/
@@ -44059,10 +44042,10 @@ Icon: ButtonIcon });
 			return {
 				currentPostType: editor.getCurrentPostType(),
 				currentPostId: editor.getCurrentPostId(),
-				currentRevisionId: unlock$4(editor).getCurrentRevisionId()
+				currentRevisionId: unlock$3(editor).getCurrentRevisionId()
 			};
 		}, []);
-		const { openRevision, setCurrentRevisionId } = unlock$4((0, _wordpress_data.useDispatch)(_wordpress_editor.store));
+		const { openRevision, setCurrentRevisionId } = unlock$3((0, _wordpress_data.useDispatch)(_wordpress_editor.store));
 		const entityKey = postType && postId ? `${postType}:${postId}` : null;
 		const isCurrentEntity = !!entityKey && currentPostType === postType && String(currentPostId) === String(postId);
 		const handledEntityKeyRef = (0, _wordpress_element.useRef)(null);
@@ -44142,7 +44125,7 @@ Icon: ButtonIcon });
 	}
 
 // packages/edit-site/build-module/components/editor/use-resolve-edited-entity.mjs
-	const { useLocation: useLocation$13 } = unlock$4(_wordpress_router.privateApis);
+	const { useLocation: useLocation$13 } = unlock$3(_wordpress_router.privateApis);
 	const postTypesWithoutParentTemplate = [
 		ATTACHMENT_POST_TYPE,
 		TEMPLATE_POST_TYPE,
@@ -44170,7 +44153,7 @@ Icon: ButtonIcon });
 		const { selectedBlock } = query;
 		const appliedSelectionRef = (0, _wordpress_element.useRef)(null);
 		const homePage = (0, _wordpress_data.useSelect)((select) => {
-			const { getHomePage } = unlock$4(select(_wordpress_core_data.store));
+			const { getHomePage } = unlock$3(select(_wordpress_core_data.store));
 			return getHomePage();
 		}, []);
 		/**
@@ -44182,7 +44165,7 @@ Icon: ButtonIcon });
 		const resolvedTemplateId = (0, _wordpress_data.useSelect)((select) => {
 			if (postTypesWithoutParentTemplate.includes(postType) && postId) return;
 			if (postId && postId.includes(",")) return;
-			const { getTemplateId } = unlock$4(select(_wordpress_core_data.store));
+			const { getTemplateId } = unlock$3(select(_wordpress_core_data.store));
 			if (postType && postId && authorizedPostTypes.includes(postType)) return getTemplateId(postType, postId);
 			if (homePage?.postType === "page") return getTemplateId("page", homePage?.postId);
 			if (homePage?.postType === "wp_template") return homePage?.postId;
@@ -44274,8 +44257,8 @@ Icon: ButtonIcon });
 	}
 
 // packages/edit-site/build-module/components/editor/index.mjs
-	const { Editor, BackButton } = unlock$4(_wordpress_editor.privateApis);
-	const { useHistory: useHistory$13, useLocation: useLocation$12 } = unlock$4(_wordpress_router.privateApis);
+	const { Editor, BackButton } = unlock$3(_wordpress_editor.privateApis);
+	const { useHistory: useHistory$13, useLocation: useLocation$12 } = unlock$3(_wordpress_router.privateApis);
 	function getListPathForPostType(postType) {
 		switch (postType) {
 			case "navigation": return "/navigation";
@@ -44322,9 +44305,9 @@ Icon: ButtonIcon });
 		useRevisionsURLSync(isEditMode, editorPostType, editorPostId);
 		const loadingProgressId = (0, _wordpress_compose.useInstanceId)(CanvasLoader, "edit-site-editor__loading-progress");
 		const editorSettings = useSpecificEditorSettings();
-		const { resetZoomLevel } = unlock$4((0, _wordpress_data.useDispatch)(_wordpress_block_editor.store));
-		const { setCurrentRevisionId, resetStylesNavigation } = unlock$4((0, _wordpress_data.useDispatch)(_wordpress_editor.store));
-		const { getShowStylebook } = unlock$4((0, _wordpress_data.useSelect)(_wordpress_editor.store));
+		const { resetZoomLevel } = unlock$3((0, _wordpress_data.useDispatch)(_wordpress_block_editor.store));
+		const { setCurrentRevisionId, resetStylesNavigation } = unlock$3((0, _wordpress_data.useDispatch)(_wordpress_editor.store));
+		const { getShowStylebook } = unlock$3((0, _wordpress_data.useSelect)(_wordpress_editor.store));
 		const isStylesEditing = isEditMode && location.name === "styles";
 		(0, _wordpress_element.useEffect)(() => {
 			if (!isStylesEditing) resetStylesNavigation();
@@ -61514,7 +61497,7 @@ If there's a particular need for this, please submit a feature request at https:
 	}
 
 // packages/edit-site/build-module/components/sidebar-identity/index.mjs
-	const { MediaEdit } = unlock$4(_wordpress_media_utils.privateApis);
+	const { MediaEdit } = unlock$3(_wordpress_media_utils.privateApis);
 	const VIEW_CONFIG_FIELDS$4 = ["form"];
 	const fields = [
 		{
@@ -72073,13 +72056,13 @@ If there's a particular need for this, please submit a feature request at https:
 	}
 
 // packages/edit-site/build-module/components/sidebar-navigation-screen-global-styles/index.mjs
-	const { useLocation: useLocation$11, useHistory: useHistory$12 } = unlock$4(_wordpress_router.privateApis);
+	const { useLocation: useLocation$11, useHistory: useHistory$12 } = unlock$3(_wordpress_router.privateApis);
 	function SidebarNavigationScreenGlobalStyles() {
 		const history = useHistory$12();
 		const { path, query } = useLocation$11();
 		const { revisions, isLoading: isLoadingRevisions, revisionsCount } = useGlobalStylesRevisions();
 		const { openGeneralSidebar } = (0, _wordpress_data.useDispatch)(store);
-		const { setStylesPath, setShowStylebook } = unlock$4((0, _wordpress_data.useDispatch)(_wordpress_editor.store));
+		const { setStylesPath, setShowStylebook } = unlock$3((0, _wordpress_data.useDispatch)(_wordpress_editor.store));
 		const { set: setPreference } = (0, _wordpress_data.useDispatch)(_wordpress_preferences.store);
 		const openGlobalStyles = (0, _wordpress_element.useCallback)(async () => {
 			history.navigate((0, _wordpress_url.addQueryArgs)((0, _wordpress_url.removeQueryArgs)(path, "preview"), { canvas: "edit" }), { transition: "canvas-mode-edit-transition" });
@@ -72115,9 +72098,9 @@ If there's a particular need for this, please submit a feature request at https:
 	}
 
 // packages/edit-site/build-module/components/sidebar-global-styles/index.mjs
-	const { GlobalStylesUIWrapper, GlobalStylesActionMenu } = unlock$4(_wordpress_editor.privateApis);
-	const { useLocation: useLocation$10, useHistory: useHistory$11 } = unlock$4(_wordpress_router.privateApis);
-	const { ToolsPanelPopoverPropsContext } = unlock$4(_wordpress_block_editor.privateApis);
+	const { GlobalStylesUIWrapper, GlobalStylesActionMenu } = unlock$3(_wordpress_editor.privateApis);
+	const { useLocation: useLocation$10, useHistory: useHistory$11 } = unlock$3(_wordpress_router.privateApis);
+	const { ToolsPanelPopoverPropsContext } = unlock$3(_wordpress_block_editor.privateApis);
 	const TOOLS_PANEL_POPOVER_PROPS = {
 		dropdown: {
 			placement: "right-start",
@@ -72198,8 +72181,8 @@ If there's a particular need for this, please submit a feature request at https:
 	}
 
 // packages/edit-site/build-module/components/site-editor-routes/styles.mjs
-	const { useLocation: useLocation$9, useHistory: useHistory$10 } = unlock$4(_wordpress_router.privateApis);
-	const { StyleBookPreview: StyleBookPreview$1, useGlobalStyles: useGlobalStyles$1 } = unlock$4(_wordpress_editor.privateApis);
+	const { useLocation: useLocation$9, useHistory: useHistory$10 } = unlock$3(_wordpress_router.privateApis);
+	const { StyleBookPreview: StyleBookPreview$1, useGlobalStyles: useGlobalStyles$1 } = unlock$3(_wordpress_editor.privateApis);
 	function StyleBookPreviewArea({ siteData }) {
 		const { path, query } = useLocation$9();
 		const history = useHistory$10();
@@ -72302,7 +72285,7 @@ If there's a particular need for this, please submit a feature request at https:
 	}
 
 // packages/edit-site/build-module/components/sidebar-navigation-screen-navigation-menu/more-menu.mjs
-	const { useHistory: useHistory$9 } = unlock$4(_wordpress_router.privateApis);
+	const { useHistory: useHistory$9 } = unlock$3(_wordpress_router.privateApis);
 	const POPOVER_PROPS$1 = { position: "bottom right" };
 	function ScreenNavigationMoreMenu(props) {
 		const { onDelete, onSave, onDuplicate, menuTitle, menuId } = props;
@@ -72369,8 +72352,8 @@ If there's a particular need for this, please submit a feature request at https:
 		className: "block-editor-block-settings-menu__popover",
 		placement: "bottom-start"
 	};
-	const { useHistory: useHistory$8, useLocation: useLocation$8 } = unlock$4(_wordpress_router.privateApis);
-	const { AddSubmenuItem } = unlock$4(_wordpress_block_library.privateApis);
+	const { useHistory: useHistory$8, useLocation: useLocation$8 } = unlock$3(_wordpress_router.privateApis);
+	const { AddSubmenuItem } = unlock$3(_wordpress_block_library.privateApis);
 	function LeafMoreMenu({ updateExpansion, setInsertedBlockClientId, ...props }) {
 		const history = useHistory$8();
 		const { path } = useLocation$8();
@@ -72457,8 +72440,8 @@ If there's a particular need for this, please submit a feature request at https:
 	}
 
 // packages/edit-site/build-module/components/sidebar-navigation-screen-navigation-menus/navigation-menu-content.mjs
-	const { PrivateListView } = unlock$4(_wordpress_block_editor.privateApis);
-	const { NavigationLinkUI } = unlock$4(_wordpress_block_library.privateApis);
+	const { PrivateListView } = unlock$3(_wordpress_block_editor.privateApis);
+	const { NavigationLinkUI } = unlock$3(_wordpress_block_library.privateApis);
 	const ALLOWED_BLOCK_NAMES = [
 		"core/home-link",
 		"core/search",
@@ -72501,7 +72484,7 @@ If there's a particular need for this, please submit a feature request at https:
 				isLoading: !areInnerBlocksControlled(rootClientId) || isLoadingPages
 			};
 		}, [rootClientId]);
-		const { openListViewContentPanel } = unlock$4((0, _wordpress_data.useDispatch)(_wordpress_block_editor.store));
+		const { openListViewContentPanel } = unlock$3((0, _wordpress_data.useDispatch)(_wordpress_block_editor.store));
 		return /* @__PURE__ */ (0, react_jsx_runtime.jsxs)(react_jsx_runtime.Fragment, { children: [
 			!isLoading && !hasChildren && /* @__PURE__ */ (0, react_jsx_runtime.jsx)("p", {
 				className: "edit-site-sidebar-navigation-screen-navigation-menus__empty-message",
@@ -72527,7 +72510,7 @@ If there's a particular need for this, please submit a feature request at https:
 	const noop = () => {};
 	function NavigationMenuEditor({ navigationMenuId }) {
 		const { storedSettings } = (0, _wordpress_data.useSelect)((select) => {
-			const { getSettings } = unlock$4(select(store));
+			const { getSettings } = unlock$3(select(store));
 			return { storedSettings: getSettings() };
 		}, []);
 		const settings = (0, _wordpress_element.useMemo)(() => {
@@ -72589,7 +72572,7 @@ If there's a particular need for this, please submit a feature request at https:
 	}
 
 // packages/edit-site/build-module/components/sidebar-navigation-screen-navigation-menu/index.mjs
-	const { useLocation: useLocation$7 } = unlock$4(_wordpress_router.privateApis);
+	const { useLocation: useLocation$7 } = unlock$3(_wordpress_router.privateApis);
 	const postType = `wp_navigation`;
 	function SidebarNavigationScreenNavigationMenu({ backPath }) {
 		const { params: { postId } } = useLocation$7();
@@ -72625,7 +72608,7 @@ If there's a particular need for this, please submit a feature request at https:
 	}
 
 // packages/edit-site/build-module/components/sidebar-navigation-screen-navigation-menu/use-navigation-menu-handlers.mjs
-	const { useHistory: useHistory$7 } = unlock$4(_wordpress_router.privateApis);
+	const { useHistory: useHistory$7 } = unlock$3(_wordpress_router.privateApis);
 	function useDeleteNavigationMenu() {
 		const { deleteEntityRecord } = (0, _wordpress_data.useDispatch)(_wordpress_core_data.store);
 		const { createSuccessNotice, createErrorNotice } = (0, _wordpress_data.useDispatch)(_wordpress_notices.store);
@@ -72727,7 +72710,7 @@ If there's a particular need for this, please submit a feature request at https:
 	function SidebarNavigationScreenNavigationMenus({ backPath }) {
 		const { records: navigationMenus, isResolving: isResolvingNavigationMenus, hasResolved: hasResolvedNavigationMenus } = (0, _wordpress_core_data.useEntityRecords)("postType", NAVIGATION_POST_TYPE, PRELOADED_NAVIGATION_MENUS_QUERY);
 		const isLoading = isResolvingNavigationMenus && !hasResolvedNavigationMenus;
-		const { getNavigationFallbackId } = unlock$4((0, _wordpress_data.useSelect)(_wordpress_core_data.store));
+		const { getNavigationFallbackId } = unlock$3((0, _wordpress_data.useSelect)(_wordpress_core_data.store));
 		const isCreatingNavigationFallback = (0, _wordpress_data.useSelect)((select) => select(_wordpress_core_data.store).isResolving("getNavigationFallbackId"), []);
 		const firstNavigationMenu = navigationMenus?.[0];
 		if (!firstNavigationMenu && !isResolvingNavigationMenus && hasResolvedNavigationMenus && !isCreatingNavigationFallback) getNavigationFallbackId();
@@ -72833,7 +72816,7 @@ If there's a particular need for this, please submit a feature request at https:
 // packages/edit-site/build-module/components/sidebar-navigation-screen-patterns/use-default-pattern-categories.mjs
 	function useDefaultPatternCategories() {
 		const blockPatternCategories = (0, _wordpress_data.useSelect)((select) => {
-			const { getSettings } = unlock$4(select(store));
+			const { getSettings } = unlock$3(select(store));
 			const settings = getSettings();
 			return settings.__experimentalAdditionalBlockPatternCategories ?? settings.__experimentalBlockPatternCategories;
 		});
@@ -72847,7 +72830,7 @@ If there's a particular need for this, please submit a feature request at https:
 // packages/edit-site/build-module/components/sidebar-navigation-screen-patterns/use-theme-patterns.mjs
 	function useThemePatterns() {
 		const blockPatterns = (0, _wordpress_data.useSelect)((select) => {
-			const { getSettings } = unlock$4(select(store));
+			const { getSettings } = unlock$3(select(store));
 			return getSettings().__experimentalAdditionalBlockPatterns ?? getSettings().__experimentalBlockPatterns;
 		});
 		const restBlockPatterns = (0, _wordpress_data.useSelect)((select) => select(_wordpress_core_data.store).getBlockPatterns());
@@ -72855,7 +72838,7 @@ If there's a particular need for this, please submit a feature request at https:
 	}
 
 // packages/edit-site/build-module/components/page-patterns/search-items.mjs
-	const { SEARCH_RANK, searchItems: searchAndRankItems } = unlock$4(_wordpress_block_editor.privateApis);
+	const { SEARCH_RANK, searchItems: searchAndRankItems } = unlock$3(_wordpress_block_editor.privateApis);
 	const getName = (item) => {
 		if (item.type === PATTERN_TYPES.user) return item.slug;
 		if (item.type === "wp_template_part") return "";
@@ -72935,7 +72918,7 @@ If there's a particular need for this, please submit a feature request at https:
 		select(_wordpress_core_data.store).getCurrentTheme()?.default_template_part_areas
 	]);
 	const selectThemePatterns = (0, _wordpress_data.createSelector)((select) => {
-		const { getSettings } = unlock$4(select(store));
+		const { getSettings } = unlock$3(select(store));
 		const { isResolving: isResolvingSelector } = select(_wordpress_core_data.store);
 		const settings = getSettings();
 		const blockPatterns = settings.__experimentalAdditionalBlockPatterns ?? settings.__experimentalBlockPatterns;
@@ -72952,7 +72935,7 @@ If there's a particular need for this, please submit a feature request at https:
 	}, (select) => [
 		select(_wordpress_core_data.store).getBlockPatterns(),
 		select(_wordpress_core_data.store).isResolving("getBlockPatterns"),
-		unlock$4(select(store)).getSettings()
+		unlock$3(select(store)).getSettings()
 	]);
 	const selectPatterns = (0, _wordpress_data.createSelector)((select, categoryId, syncStatus, search = "") => {
 		const { patterns: themePatterns, isResolving: isResolvingThemePatterns } = selectThemePatterns(select);
@@ -73009,7 +72992,7 @@ If there's a particular need for this, please submit a feature request at https:
 	function useAugmentPatternsWithPermissions(patterns) {
 		const idsAndTypes = (0, _wordpress_element.useMemo)(() => patterns?.filter((record) => record.type !== PATTERN_TYPES.theme).map((record) => [record.type, record.id]) ?? [], [patterns]);
 		const permissions = (0, _wordpress_data.useSelect)((select) => {
-			const { getEntityRecordPermissions } = unlock$4(select(_wordpress_core_data.store));
+			const { getEntityRecordPermissions } = unlock$3(select(_wordpress_core_data.store));
 			return idsAndTypes.reduce((acc, [type, id]) => {
 				acc[id] = getEntityRecordPermissions("postType", type, id);
 				return acc;
@@ -73103,7 +73086,7 @@ If there's a particular need for this, please submit a feature request at https:
 	}
 
 // packages/edit-site/build-module/components/sidebar-navigation-screen-patterns/use-template-part-areas.mjs
-	const { NAVIGATION_OVERLAY_TEMPLATE_PART_AREA } = unlock$4(_wordpress_block_library.privateApis);
+	const { NAVIGATION_OVERLAY_TEMPLATE_PART_AREA } = unlock$3(_wordpress_block_library.privateApis);
 	const useTemplatePartsGroupedByArea = (items) => {
 		const allItems = items || [];
 		const templatePartAreas = (0, _wordpress_data.useSelect)((select) => select(_wordpress_core_data.store).getCurrentTheme()?.default_template_part_areas || [], []);
@@ -73134,8 +73117,8 @@ If there's a particular need for this, please submit a feature request at https:
 
 // packages/edit-site/build-module/components/sidebar-navigation-screen-patterns/index.mjs
 	const VIEW_CONFIG_FIELDS$3 = ["view_list"];
-	const { useLocation: useLocation$6 } = unlock$4(_wordpress_router.privateApis);
-	const { getTemplatePartIcon } = unlock$4(_wordpress_core_data.privateApis);
+	const { useLocation: useLocation$6 } = unlock$3(_wordpress_router.privateApis);
+	const { getTemplatePartIcon } = unlock$3(_wordpress_core_data.privateApis);
 	function CategoriesGroup({ templatePartViews, patternViews, templatePartCounts, patternCounts, currentCategory, currentType }) {
 		return /* @__PURE__ */ (0, react_jsx_runtime.jsxs)(_wordpress_components.__experimentalItemGroup, {
 			className: "edit-site-sidebar-navigation-screen-patterns__group",
@@ -73212,12 +73195,12 @@ If there's a particular need for this, please submit a feature request at https:
 	}
 
 // packages/edit-site/build-module/components/page-patterns/use-pattern-settings.mjs
-	const { useGlobalStyles } = unlock$4(_wordpress_editor.privateApis);
-	const { globalStylesDataKey } = unlock$4(_wordpress_block_editor.privateApis);
+	const { useGlobalStyles } = unlock$3(_wordpress_editor.privateApis);
+	const { globalStylesDataKey } = unlock$3(_wordpress_block_editor.privateApis);
 	function usePatternSettings() {
 		const { merged: mergedConfig } = useGlobalStyles();
 		const storedSettings = (0, _wordpress_data.useSelect)((select) => {
-			const { getSettings } = unlock$4(select(store));
+			const { getSettings } = unlock$3(select(store));
 			return getSettings();
 		}, []);
 		const settingsBlockPatterns = storedSettings.__experimentalAdditionalBlockPatterns ?? storedSettings.__experimentalBlockPatterns;
@@ -73247,14 +73230,14 @@ If there's a particular need for this, please submit a feature request at https:
 	}
 
 // packages/edit-site/build-module/components/add-new-pattern/index.mjs
-	const { useHistory: useHistory$6, useLocation: useLocation$5 } = unlock$4(_wordpress_router.privateApis);
-	const { CreatePatternModal, CreateTemplatePartModal, useAddPatternCategory } = unlock$4(_wordpress_patterns.privateApis);
+	const { useHistory: useHistory$6, useLocation: useLocation$5 } = unlock$3(_wordpress_router.privateApis);
+	const { CreatePatternModal, CreateTemplatePartModal, useAddPatternCategory } = unlock$3(_wordpress_patterns.privateApis);
 	function AddNewPattern() {
 		const history = useHistory$6();
 		const location = useLocation$5();
 		const [showPatternModal, setShowPatternModal] = (0, _wordpress_element.useState)(false);
 		const [showTemplatePartModal, setShowTemplatePartModal] = (0, _wordpress_element.useState)(false);
-		const { createPatternFromFile } = unlock$4((0, _wordpress_data.useDispatch)(_wordpress_patterns.store));
+		const { createPatternFromFile } = unlock$3((0, _wordpress_data.useDispatch)(_wordpress_patterns.store));
 		const { createSuccessNotice, createErrorNotice } = (0, _wordpress_data.useDispatch)(_wordpress_notices.store);
 		const patternUploadInputRef = (0, _wordpress_element.useRef)();
 		const { isBlockBasedTheme, addNewPatternLabel, addNewTemplatePartLabel, canCreatePattern, canCreateTemplatePart } = (0, _wordpress_data.useSelect)((select) => {
@@ -73367,7 +73350,7 @@ If there's a particular need for this, please submit a feature request at https:
 	}
 
 // packages/edit-site/build-module/components/page-patterns/rename-category-menu-item.mjs
-	const { RenamePatternCategoryModal } = unlock$4(_wordpress_patterns.privateApis);
+	const { RenamePatternCategoryModal } = unlock$3(_wordpress_patterns.privateApis);
 	function RenameCategoryMenuItem({ category, onClose }) {
 		const [isModalOpen, setIsModalOpen] = (0, _wordpress_element.useState)(false);
 		return /* @__PURE__ */ (0, react_jsx_runtime.jsxs)(react_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.MenuItem, {
@@ -73399,7 +73382,7 @@ If there's a particular need for this, please submit a feature request at https:
 	}
 
 // packages/edit-site/build-module/components/page-patterns/delete-category-menu-item.mjs
-	const { useHistory: useHistory$5 } = unlock$4(_wordpress_router.privateApis);
+	const { useHistory: useHistory$5 } = unlock$3(_wordpress_router.privateApis);
 	function DeleteCategoryMenuItem({ category, onClose }) {
 		const [isModalOpen, setIsModalOpen] = (0, _wordpress_element.useState)(false);
 		const history = useHistory$5();
@@ -73480,7 +73463,7 @@ If there's a particular need for this, please submit a feature request at https:
 	}
 
 // packages/edit-site/build-module/components/dataviews-actions/index.mjs
-	const { useLocation: useLocation$4, useHistory: useHistory$4 } = unlock$4(_wordpress_router.privateApis);
+	const { useLocation: useLocation$4, useHistory: useHistory$4 } = unlock$3(_wordpress_router.privateApis);
 	const useEditPostAction = () => {
 		const history = useHistory$4();
 		return (0, _wordpress_element.useMemo)(() => ({
@@ -73525,7 +73508,7 @@ If there's a particular need for this, please submit a feature request at https:
 	};
 
 // packages/edit-site/build-module/components/page-patterns/fields.mjs
-	const { useStyle: useStyle$1 } = unlock$4(_wordpress_editor.privateApis);
+	const { useStyle: useStyle$1 } = unlock$3(_wordpress_editor.privateApis);
 	function PreviewField$1({ item }) {
 		const descriptionId = (0, _wordpress_element.useId)();
 		const description = item.description || item?.excerpt?.raw;
@@ -73562,9 +73545,9 @@ If there's a particular need for this, please submit a feature request at https:
 	};
 
 // packages/edit-site/build-module/components/page-patterns/index.mjs
-	const { ExperimentalBlockEditorProvider } = unlock$4(_wordpress_block_editor.privateApis);
-	const { usePostActions: usePostActions$2, usePostFields: usePostFields$3 } = unlock$4(_wordpress_editor.privateApis);
-	const { useLocation: useLocation$3, useHistory: useHistory$3 } = unlock$4(_wordpress_router.privateApis);
+	const { ExperimentalBlockEditorProvider } = unlock$3(_wordpress_block_editor.privateApis);
+	const { usePostActions: usePostActions$2, usePostFields: usePostFields$3 } = unlock$3(_wordpress_editor.privateApis);
+	const { useLocation: useLocation$3, useHistory: useHistory$3 } = unlock$3(_wordpress_router.privateApis);
 	const EMPTY_ARRAY$2 = [];
 	const VIEW_CONFIG_FIELDS$2 = ["default_view", "default_layouts"];
 	function usePagePatternsHeader(type, categoryId) {
@@ -73730,7 +73713,7 @@ If there's a particular need for this, please submit a feature request at https:
 	};
 
 // packages/edit-site/build-module/components/sidebar-dataviews/index.mjs
-	const { useLocation: useLocation$2 } = unlock$4(_wordpress_router.privateApis);
+	const { useLocation: useLocation$2 } = unlock$3(_wordpress_router.privateApis);
 	const VIEW_CONFIG_FIELDS$1 = ["view_list"];
 	const SLUG_TO_ICON = {
 		all: pages_default,
@@ -74507,7 +74490,7 @@ If there's a particular need for this, please submit a feature request at https:
 	}
 
 // packages/edit-site/build-module/components/add-new-template/index.mjs
-	const { useHistory: useHistory$2 } = unlock$4(_wordpress_router.privateApis);
+	const { useHistory: useHistory$2 } = unlock$3(_wordpress_router.privateApis);
 	const DEFAULT_TEMPLATE_SLUGS = [
 		"front-page",
 		"home",
@@ -74730,7 +74713,7 @@ If there's a particular need for this, please submit a feature request at https:
 	var add_new_template_default = (0, _wordpress_element.memo)(NewTemplate);
 
 // packages/edit-site/build-module/components/page-templates/fields.mjs
-	const { useStyle } = unlock$4(_wordpress_editor.privateApis);
+	const { useStyle } = unlock$3(_wordpress_editor.privateApis);
 	function PreviewField({ item }) {
 		const settings = usePatternSettings();
 		const backgroundColor = useStyle("color.background") ?? "white";
@@ -74756,9 +74739,9 @@ If there's a particular need for this, please submit a feature request at https:
 	};
 
 // packages/edit-site/build-module/components/page-templates/index.mjs
-	const { usePostActions: usePostActions$1, usePostFields: usePostFields$2 } = unlock$4(_wordpress_editor.privateApis);
-	const { useHistory: useHistory$1, useLocation: useLocation$1 } = unlock$4(_wordpress_router.privateApis);
-	const { useEntityRecordsWithPermissions: useEntityRecordsWithPermissions$1 } = unlock$4(_wordpress_core_data.privateApis);
+	const { usePostActions: usePostActions$1, usePostFields: usePostFields$2 } = unlock$3(_wordpress_editor.privateApis);
+	const { useHistory: useHistory$1, useLocation: useLocation$1 } = unlock$3(_wordpress_router.privateApis);
+	const { useEntityRecordsWithPermissions: useEntityRecordsWithPermissions$1 } = unlock$3(_wordpress_core_data.privateApis);
 	const VIEW_CONFIG_FIELDS = [
 		"default_view",
 		"default_layouts",
@@ -74855,7 +74838,7 @@ If there's a particular need for this, please submit a feature request at https:
 // packages/edit-site/build-module/components/site-editor-routes/templates.mjs
 	async function isTemplateListView(query) {
 		const { activeView = "active" } = query;
-		const config = await unlock$4((0, _wordpress_data.resolveSelect)(_wordpress_core_data.store)).getViewConfig("postType", "wp_template");
+		const config = await unlock$3((0, _wordpress_data.resolveSelect)(_wordpress_core_data.store)).getViewConfig("postType", "wp_template");
 		const defaultView = config?.default_view;
 		const activeViewOverrides = config?.view_list?.find((v) => v.slug === activeView)?.view ?? {};
 		return (await loadView({
@@ -75026,7 +75009,7 @@ If there's a particular need for this, please submit a feature request at https:
 	}
 
 // packages/edit-site/build-module/components/post-list/quick-edit-modal.mjs
-	const { usePostFields: usePostFields$1, PostCardPanel } = unlock$4(_wordpress_editor.privateApis);
+	const { usePostFields: usePostFields$1, PostCardPanel } = unlock$3(_wordpress_editor.privateApis);
 	const fieldsWithBulkEditSupport = [
 		"status",
 		"date",
@@ -75134,9 +75117,9 @@ If there's a particular need for this, please submit a feature request at https:
 	}
 
 // packages/edit-site/build-module/components/post-list/index.mjs
-	const { usePostActions, usePostFields } = unlock$4(_wordpress_editor.privateApis);
-	const { useLocation, useHistory } = unlock$4(_wordpress_router.privateApis);
-	const { useEntityRecordsWithPermissions } = unlock$4(_wordpress_core_data.privateApis);
+	const { usePostActions, usePostFields } = unlock$3(_wordpress_editor.privateApis);
+	const { useLocation, useHistory } = unlock$3(_wordpress_router.privateApis);
+	const { useEntityRecordsWithPermissions } = unlock$3(_wordpress_core_data.privateApis);
 	const EMPTY_ARRAY = [];
 	const EMPTY_IDS = [];
 	const NOTES_COUNT_FIELD = "notesCount";
@@ -75334,7 +75317,7 @@ If there's a particular need for this, please submit a feature request at https:
 // packages/edit-site/build-module/components/site-editor-routes/pages.mjs
 	async function isListView(query) {
 		const { activeView = "all" } = query;
-		const config = await unlock$4((0, _wordpress_data.resolveSelect)(_wordpress_core_data.store)).getViewConfig("postType", "page");
+		const config = await unlock$3((0, _wordpress_data.resolveSelect)(_wordpress_core_data.store)).getViewConfig("postType", "page");
 		const defaultView = config?.default_view;
 		const defaultLayouts = config?.default_layouts;
 		const viewEntry = config?.view_list?.find((v) => v.slug === activeView);
@@ -75401,7 +75384,7 @@ If there's a particular need for this, please submit a feature request at https:
 	};
 
 // packages/edit-site/build-module/components/site-editor-routes/stylebook.mjs
-	const { StyleBookPreview } = unlock$4(_wordpress_editor.privateApis);
+	const { StyleBookPreview } = unlock$3(_wordpress_editor.privateApis);
 	const stylebookRoute = {
 		name: "stylebook",
 		path: "/stylebook",
@@ -75469,7 +75452,7 @@ If there's a particular need for this, please submit a feature request at https:
 	];
 	function useRegisterSiteEditorRoutes() {
 		const registry = (0, _wordpress_data.useRegistry)();
-		const { registerRoute } = unlock$4((0, _wordpress_data.useDispatch)(store));
+		const { registerRoute } = unlock$3((0, _wordpress_data.useDispatch)(store));
 		(0, _wordpress_element.useEffect)(() => {
 			registry.batch(() => {
 				routes.forEach(registerRoute);
@@ -75478,7 +75461,7 @@ If there's a particular need for this, please submit a feature request at https:
 	}
 
 // packages/edit-site/build-module/components/app/index.mjs
-	const { RouterProvider } = unlock$4(_wordpress_router.privateApis);
+	const { RouterProvider } = unlock$3(_wordpress_router.privateApis);
 	function AppLayout() {
 		useCommonCommands();
 		useSetCommandContext();
@@ -75488,7 +75471,7 @@ If there's a particular need for this, please submit a feature request at https:
 		useRegisterSiteEditorRoutes();
 		const { routes, currentTheme, editorSettings } = (0, _wordpress_data.useSelect)((select) => {
 			return {
-				routes: unlock$4(select(store)).getRoutes(),
+				routes: unlock$3(select(store)).getRoutes(),
 				currentTheme: select(_wordpress_core_data.store).getCurrentTheme(),
 				editorSettings: select(store).getSettings()
 			};

@@ -1,4 +1,4 @@
-(function(exports, _wordpress_blocks, _wordpress_element, _wordpress_data, _wordpress_compose, _wordpress_hooks, _wordpress_deprecated, _wordpress_is_shallow_equal, _wordpress_i18n, _wordpress_private_apis, _wordpress_primitives, react_jsx_runtime, _wordpress_rich_text, _wordpress_block_serialization_default_parser, _wordpress_style_engine, _wordpress_a11y, _wordpress_notices, _wordpress_components, _wordpress_warning, react, _wordpress_url, _wordpress_dom, _wordpress_blob, _wordpress_keycodes, _wordpress_preferences, _wordpress_token_list, _wordpress_upload_media, _wordpress_keyboard_shortcuts, react_dom, _wordpress_html_entities, _wordpress_priority_queue, _wordpress_escape_html, _wordpress_date, _wordpress_commands, _wordpress_theme) {
+(function(exports, _wordpress_blocks, _wordpress_element, _wordpress_data, _wordpress_compose, _wordpress_hooks, _wordpress_deprecated, _wordpress_is_shallow_equal, _wordpress_i18n, _wordpress_private_apis, _wordpress_primitives, react_jsx_runtime, _wordpress_rich_text, _wordpress_block_serialization_default_parser, _wordpress_style_engine, _wordpress_a11y, _wordpress_notices, _wordpress_components, _wordpress_warning, react, _wordpress_url, _wordpress_dom, _wordpress_blob, _wordpress_keycodes, _wordpress_preferences, _wordpress_token_list, _wordpress_upload_media, _wordpress_keyboard_shortcuts, react_dom, _wordpress_html_entities, _wordpress_priority_queue, _wordpress_escape_html, _wordpress_date, _wordpress_commands) {
 
 "use strict";
 // \0rolldown/runtime.js
@@ -47,7 +47,6 @@ let react$1 = __toESM(react, 1);
 react = __toESM(react);
 _wordpress_token_list = __toESM(_wordpress_token_list, 1);
 react_dom = __toESM(react_dom, 1);
-_wordpress_theme = __toESM(_wordpress_theme, 1);
 
 // node_modules/.store/clsx@2.1.1-XOLP1vUL9vEGfpiXm37fAw/node_modules/clsx/dist/clsx.mjs
 	function r$2(e) {
@@ -3124,10 +3123,10 @@ _wordpress_theme = __toESM(_wordpress_theme, 1);
 	const openMediaEditorModalKey = Symbol("openMediaEditorModal");
 
 // packages/block-editor/build-module/lock-unlock.mjs
-	const { lock: lock$2, unlock: unlock$2 } = (0, _wordpress_private_apis.__dangerousOptInToUnstableAPIsOnlyForCoreModules)("I acknowledge private features are not for use in themes or plugins and doing so will break in the next version of WordPress.", "@wordpress/block-editor");
+	const { lock: lock$1, unlock: unlock$1 } = (0, _wordpress_private_apis.__dangerousOptInToUnstableAPIsOnlyForCoreModules)("I acknowledge private features are not for use in themes or plugins and doing so will break in the next version of WordPress.", "@wordpress/block-editor");
 
 // packages/block-editor/build-module/store/reducer.mjs
-	const { isContentBlock: isContentBlock$3 } = unlock$2(_wordpress_blocks.privateApis);
+	const { isContentBlock: isContentBlock$3 } = unlock$1(_wordpress_blocks.privateApis);
 	const identity$1 = (x) => x;
 	/**
 	* Given an array of blocks, returns an object where each key is a nesting
@@ -7832,11 +7831,11 @@ _wordpress_theme = __toESM(_wordpress_theme, 1);
 	}
 
 // packages/global-styles-engine/build-module/lock-unlock.mjs
-	const { lock: lock$1, unlock: unlock$1 } = (0, _wordpress_private_apis.__dangerousOptInToUnstableAPIsOnlyForCoreModules)("I acknowledge private features are not for use in themes or plugins and doing so will break in the next version of WordPress.", "@wordpress/global-styles-engine");
+	const { lock, unlock } = (0, _wordpress_private_apis.__dangerousOptInToUnstableAPIsOnlyForCoreModules)("I acknowledge private features are not for use in themes or plugins and doing so will break in the next version of WordPress.", "@wordpress/global-styles-engine");
 
 // packages/global-styles-engine/build-module/private-apis.mjs
 	const privateApis$32 = {};
-	lock$1(privateApis$32, {
+	lock(privateApis$32, {
 		getResponsiveMediaQueries: getResponsiveMediaQueries$5,
 		getViewportBreakpoints: getViewportBreakpoints$4,
 		getViewportBreakpointValueInPixels,
@@ -8091,8 +8090,8 @@ _wordpress_theme = __toESM(_wordpress_theme, 1);
 		isZoomOut: () => isZoomOut,
 		shouldRenderBlockListView: () => shouldRenderBlockListView
 	}, 1);
-	const { isContentBlock: isContentBlock$2, editableRootKey: editableRootKey$1 } = unlock$2(_wordpress_blocks.privateApis);
-	const { getViewportBreakpoints: getViewportBreakpoints$3 } = unlock$2(privateApis$32);
+	const { isContentBlock: isContentBlock$2, editableRootKey: editableRootKey$1 } = unlock$1(_wordpress_blocks.privateApis);
+	const { getViewportBreakpoints: getViewportBreakpoints$3 } = unlock$1(privateApis$32);
 	/**
 	* Checks that every block permits visibility edits.
 	*
@@ -8423,19 +8422,19 @@ _wordpress_theme = __toESM(_wordpress_theme, 1);
 	const getPatternBySlug = (0, _wordpress_data.createRegistrySelector)((select) => (0, _wordpress_data.createSelector)((state, patternName) => {
 		if (patternName?.startsWith("core/block/")) {
 			const _id = parseInt(patternName.slice(11), 10);
-			const block = unlock$2(select(STORE_NAME)).getReusableBlocks().find(({ id }) => id === _id);
+			const block = unlock$1(select(STORE_NAME)).getReusableBlocks().find(({ id }) => id === _id);
 			if (!block) return null;
 			return mapUserPattern(block, state.settings[userPatternCategoriesSelectKey]?.(select) ?? state.settings.__experimentalUserPatternCategories, state.settings[currentUserIdSelectKey]?.(select));
 		}
 		return [...state.settings.__experimentalBlockPatterns ?? [], ...state.settings[selectBlockPatternsKey]?.(select) ?? []].find(({ name }) => name === patternName);
 	}, (state, patternName) => patternName?.startsWith("core/block/") ? [
-		unlock$2(select(STORE_NAME)).getReusableBlocks(),
+		unlock$1(select(STORE_NAME)).getReusableBlocks(),
 		state.settings.__experimentalReusableBlocks,
 		state.settings[currentUserIdSelectKey]?.(select)
 	] : [state.settings.__experimentalBlockPatterns, state.settings[selectBlockPatternsKey]?.(select)]));
 	const getAllPatterns = (0, _wordpress_data.createRegistrySelector)((select) => (0, _wordpress_data.createSelector)((state) => {
 		return [
-			...unlock$2(select(STORE_NAME)).getReusableBlocks().map((userPattern) => mapUserPattern(userPattern, state.settings[userPatternCategoriesSelectKey]?.(select) ?? state.settings.__experimentalUserPatternCategories, state.settings[currentUserIdSelectKey]?.(select))),
+			...unlock$1(select(STORE_NAME)).getReusableBlocks().map((userPattern) => mapUserPattern(userPattern, state.settings[userPatternCategoriesSelectKey]?.(select) ?? state.settings.__experimentalUserPatternCategories, state.settings[currentUserIdSelectKey]?.(select))),
 			...state.settings.__experimentalBlockPatterns ?? [],
 			...state.settings[selectBlockPatternsKey]?.(select) ?? []
 		].filter((x, index, arr) => index === arr.findIndex((y) => x.name === y.name));
@@ -9100,7 +9099,7 @@ _wordpress_theme = __toESM(_wordpress_theme, 1);
 			state.settings.__experimentalReusableBlocks,
 			state.settings[selectBlockPatternsKey]?.(select),
 			state.settings[currentUserIdSelectKey]?.(select),
-			unlock$2(select(STORE_NAME)).getReusableBlocks()
+			unlock$1(select(STORE_NAME)).getReusableBlocks()
 		];
 	};
 	const getInsertBlockTypeDependants = () => (state, rootClientId) => {
@@ -9308,7 +9307,7 @@ _wordpress_theme = __toESM(_wordpress_theme, 1);
 		isValidTemplate: () => isValidTemplate,
 		wasBlockJustInserted: () => wasBlockJustInserted
 	}, 1);
-	const { isContentBlock: isContentBlock$1 } = unlock$2(_wordpress_blocks.privateApis);
+	const { isContentBlock: isContentBlock$1 } = unlock$1(_wordpress_blocks.privateApis);
 	/**
 	* A block selection object.
 	*
@@ -10880,7 +10879,7 @@ _wordpress_theme = __toESM(_wordpress_theme, 1);
 			syncStatus: userPattern.syncStatus
 		};
 	};
-	const getBlockVariationsRaw = () => unlock$2((0, _wordpress_data.select)(_wordpress_blocks.store)).getBlockVariationsRaw();
+	const getBlockVariationsRaw = () => unlock$1((0, _wordpress_data.select)(_wordpress_blocks.store)).getBlockVariationsRaw();
 	/**
 	* Returns an inserter item for every registered block type that supports the
 	* inserter, variations expanded and core blocks first.
@@ -10977,7 +10976,7 @@ _wordpress_theme = __toESM(_wordpress_theme, 1);
 	* @property {number}   frecency          Heuristic that combines frequency and recency.
 	*/
 	const getInserterItems = (0, _wordpress_data.createRegistrySelector)((select) => (0, _wordpress_data.createSelector)((state, rootClientId = null, options = DEFAULT_INSERTER_OPTIONS) => {
-		const patternInserterItems = canInsertBlockTypeUnmemoized(state, "core/block", rootClientId) ? getReusableBlockInserterItems(state, unlock$2(select(STORE_NAME)).getReusableBlocks()) : [];
+		const patternInserterItems = canInsertBlockTypeUnmemoized(state, "core/block", rootClientId) ? getReusableBlockInserterItems(state, unlock$1(select(STORE_NAME)).getReusableBlocks()) : [];
 		let blockTypeInserterItems = getBlockTypeInserterItems(state);
 		if (options[isFiltered] !== false) blockTypeInserterItems = blockTypeInserterItems.filter((item) => canIncludeBlockTypeInInserter(state, item, rootClientId));
 		else {
@@ -10994,7 +10993,7 @@ _wordpress_theme = __toESM(_wordpress_theme, 1);
 		return [...blockTypeInserterItems, ...patternInserterItems];
 	}, (state, rootClientId) => [
 		getBlockTypeInserterItems(state),
-		unlock$2(select(STORE_NAME)).getReusableBlocks(),
+		unlock$1(select(STORE_NAME)).getReusableBlocks(),
 		state.blocks.order,
 		state.preferences.insertUsage,
 		...getInsertBlockTypeDependants(select)(state, rootClientId)
@@ -11114,7 +11113,7 @@ _wordpress_theme = __toESM(_wordpress_theme, 1);
 		return getDirectInsertBlock(state, rootClientId);
 	}
 	const __experimentalGetParsedPattern = (0, _wordpress_data.createRegistrySelector)((select) => (state, patternName) => {
-		const pattern = unlock$2(select(STORE_NAME)).getPatternBySlug(patternName);
+		const pattern = unlock$1(select(STORE_NAME)).getPatternBySlug(patternName);
 		return pattern ? getParsedPattern(pattern) : null;
 	});
 	const getAllowedPatternsDependants = (select) => (state, rootClientId) => [...getAllPatternsDependants(select)(state), ...getInsertBlockTypeDependants(select)(state, rootClientId)];
@@ -11142,7 +11141,7 @@ _wordpress_theme = __toESM(_wordpress_theme, 1);
 	*/
 	const __experimentalGetAllowedPatterns = (0, _wordpress_data.createRegistrySelector)((select) => {
 		return (0, _wordpress_data.createSelector)((state, rootClientId = null, options = DEFAULT_INSERTER_OPTIONS) => {
-			const { getAllPatterns } = unlock$2(select(STORE_NAME));
+			const { getAllPatterns } = unlock$1(select(STORE_NAME));
 			const patterns = getAllPatterns();
 			const { allowedBlockTypes } = getSettings$7(state);
 			return patterns.filter(({ inserter = true }) => !!inserter).map(enhancePatternWithParsedBlocks).filter((pattern) => checkAllowListRecursive(getGrammar(pattern), allowedBlockTypes)).filter((pattern) => getGrammar(pattern).every(({ blockName: name }) => options[isFiltered] !== false ? canInsertBlockType(state, name, rootClientId) : isBlockVisibleInTheInserter(state, name, rootClientId)));
@@ -11292,10 +11291,10 @@ _wordpress_theme = __toESM(_wordpress_theme, 1);
 			since: "6.6",
 			version: "6.8"
 		});
-		const reusableBlock = unlock$2(select(STORE_NAME)).getReusableBlocks().find((block) => block.id === ref);
+		const reusableBlock = unlock$1(select(STORE_NAME)).getReusableBlocks().find((block) => block.id === ref);
 		if (!reusableBlock) return null;
 		return reusableBlock.title?.raw;
-	}, () => [unlock$2(select(STORE_NAME)).getReusableBlocks()]));
+	}, () => [unlock$1(select(STORE_NAME)).getReusableBlocks()]));
 	/**
 	* Returns true if the most recent block change is be considered ignored, or
 	* false otherwise. An ignored change is one not to be committed by
@@ -11618,7 +11617,7 @@ _wordpress_theme = __toESM(_wordpress_theme, 1);
 		stopDragging: () => stopDragging,
 		stopEditingContentOnlySection: () => stopEditingContentOnlySection
 	}, 1);
-	const { isContentBlock } = unlock$2(_wordpress_blocks.privateApis);
+	const { isContentBlock } = unlock$1(_wordpress_blocks.privateApis);
 	const castArray$1 = (maybeArray) => Array.isArray(maybeArray) ? maybeArray : [maybeArray];
 	/**
 	* A list of private/experimental block editor settings that
@@ -12175,7 +12174,7 @@ _wordpress_theme = __toESM(_wordpress_theme, 1);
 		updateSettings: () => updateSettings,
 		validateBlocksToTemplate: () => validateBlocksToTemplate
 	}, 1);
-	const { editableRootKey } = unlock$2(_wordpress_blocks.privateApis);
+	const { editableRootKey } = unlock$1(_wordpress_blocks.privateApis);
 	const castArray = (maybeArray) => Array.isArray(maybeArray) ? maybeArray : [maybeArray];
 	/**
 	* Action that resets blocks state to the specified array of blocks, taking precedence
@@ -13694,10 +13693,10 @@ _wordpress_theme = __toESM(_wordpress_theme, 1);
 		...storeConfig,
 		persist: ["preferences"]
 	});
-	unlock$2(registeredStore).registerPrivateActions(private_actions_exports);
-	unlock$2(registeredStore).registerPrivateSelectors(private_selectors_exports);
-	unlock$2(store).registerPrivateActions(private_actions_exports);
-	unlock$2(store).registerPrivateSelectors(private_selectors_exports);
+	unlock$1(registeredStore).registerPrivateActions(private_actions_exports);
+	unlock$1(registeredStore).registerPrivateSelectors(private_selectors_exports);
+	unlock$1(store).registerPrivateActions(private_actions_exports);
+	unlock$1(store).registerPrivateSelectors(private_selectors_exports);
 
 // packages/block-editor/build-module/components/inserter/hooks/use-block-types-state.mjs
 	const FILTERED_OPTIONS$1 = { [isFiltered]: true };
@@ -15207,7 +15206,7 @@ _wordpress_theme = __toESM(_wordpress_theme, 1);
 	*/
 	function useSettings(...paths) {
 		const { clientId = null } = useBlockEditContext();
-		return (0, _wordpress_data.useSelect)((select) => unlock$2(select(store)).getBlockSettings(clientId, ...paths), [clientId, ...paths]);
+		return (0, _wordpress_data.useSelect)((select) => unlock$1(select(store)).getBlockSettings(clientId, ...paths), [clientId, ...paths]);
 	}
 	/**
 	* Hook that retrieves the given setting for the block instance in use.
@@ -36974,10 +36973,10 @@ Icon: ButtonIcon });
 	}
 	registerStyle$52("37477070fb", "@layer wp-ui{@layer utilities, components, compositions, overrides;@layer utilities{.ccc29f9575c4c758__box-sizing{box-sizing:border-box;*,:after,:before{box-sizing:inherit}}}}");
 	var resets_module_default$13 = { "box-sizing": "ccc29f9575c4c758__box-sizing" };
-	registerStyle$52("c0a01c1cd7", "@layer wp-ui{@layer utilities, components, compositions, overrides;@layer components{._51de50fc81438bba__positioner{--_wp-ui-tooltip-shadow:var(--wpds-shadow-outer-sm,0px 1px 2px #0000000d,0px 2px 3px #0000000a,0px 6px 6px #00000008,0px 8px 8px #00000005);z-index:var(--wp-ui-tooltip-z-index,initial)}.feb6cb21aecbfd94__popup{background-color:var(--wpds-color-background-surface-neutral-strong,#fff);border-radius:var(--wpds-border-radius-md,4px);box-shadow:var(--_wp-ui-tooltip-shadow,var(--wpds-shadow-outer-sm,0 1px 2px #0000000d,0 2px 3px #0000000a,0 6px 6px #00000008,0 8px 8px #00000005));color:var(--wpds-color-foreground-content-neutral,#1e1e1e);font-family:var(--wpds-typography-font-family-body,-apple-system,system-ui,\"Segoe UI\",\"Roboto\",\"Oxygen-Sans\",\"Ubuntu\",\"Cantarell\",\"Helvetica Neue\",sans-serif);font-size:var(--wpds-typography-font-size-sm,12px);line-height:1.4;padding:var(--wpds-dimension-padding-xs,4px) var(--wpds-dimension-padding-sm,8px)}@media (forced-colors:active){.feb6cb21aecbfd94__popup{border:1px solid CanvasText}}}}");
+	registerStyle$52("da62903069", "@layer wp-ui{@layer utilities, components, compositions, overrides;@layer components{.a7a11a0a01af3f76__positioner{z-index:var(--wp-ui-tooltip-z-index,initial)}.d8179762d3a18fc8__popup{background-color:var(--wpds-color-foreground-content-neutral,#1e1e1e);border-radius:var(--wpds-border-radius-md,4px);box-shadow:var(--wpds-shadow-outer-sm,0 1px 2px #0000000d,0 2px 3px #0000000a,0 6px 6px #00000008,0 8px 8px #00000005);color:var(--wpds-color-background-surface-neutral,#fcfcfc);font-family:var(--wpds-typography-font-family-body,-apple-system,system-ui,\"Segoe UI\",\"Roboto\",\"Oxygen-Sans\",\"Ubuntu\",\"Cantarell\",\"Helvetica Neue\",sans-serif);font-size:var(--wpds-typography-font-size-sm,12px);line-height:1.4;padding:var(--wpds-dimension-padding-xs,4px) var(--wpds-dimension-padding-sm,8px)}@media (forced-colors:active){.d8179762d3a18fc8__popup{border:1px solid CanvasText}}}}");
 	var style_module_default$40 = {
-		"positioner": "_51de50fc81438bba__positioner",
-		"popup": "feb6cb21aecbfd94__popup"
+		"positioner": "a7a11a0a01af3f76__positioner",
+		"popup": "d8179762d3a18fc8__popup"
 	};
 	/**
 	* Used to apply custom positioning to `Tooltip`'s floating content.
@@ -36992,18 +36991,6 @@ Icon: ButtonIcon });
 			className: clsx(resets_module_default$13["box-sizing"], style_module_default$40.positioner, className)
 		});
 	});
-
-// packages/ui/build-module/lock-unlock.mjs
-	const { lock, unlock } = (0, _wordpress_private_apis.__dangerousOptInToUnstableAPIsOnlyForCoreModules)("I acknowledge private features are not for use in themes or plugins and doing so will break in the next version of WordPress.", "@wordpress/ui");
-
-// packages/ui/build-module/utils/theme-provider.mjs
-	function getThemeProvider() {
-		const themePackage = _wordpress_theme;
-		if (themePackage.ThemeProvider) return themePackage.ThemeProvider;
-		if (!themePackage.privateApis) throw new Error("@wordpress/ui: @wordpress/theme must expose `ThemeProvider` or `privateApis.ThemeProvider`.");
-		return unlock(themePackage.privateApis).ThemeProvider;
-	}
-	const ThemeProvider = getThemeProvider();
 
 // packages/ui/build-module/tooltip/popup.mjs
 	const STYLE_HASH_ATTRIBUTE$51 = "data-wp-hash";
@@ -37107,21 +37094,17 @@ Icon: ButtonIcon });
 		runtime.styles.set(hash, css);
 		for (const targetDocument of runtime.documents.keys()) injectStyle$51(targetDocument, hash, css);
 	}
-	registerStyle$51("c0a01c1cd7", "@layer wp-ui{@layer utilities, components, compositions, overrides;@layer components{._51de50fc81438bba__positioner{--_wp-ui-tooltip-shadow:var(--wpds-shadow-outer-sm,0px 1px 2px #0000000d,0px 2px 3px #0000000a,0px 6px 6px #00000008,0px 8px 8px #00000005);z-index:var(--wp-ui-tooltip-z-index,initial)}.feb6cb21aecbfd94__popup{background-color:var(--wpds-color-background-surface-neutral-strong,#fff);border-radius:var(--wpds-border-radius-md,4px);box-shadow:var(--_wp-ui-tooltip-shadow,var(--wpds-shadow-outer-sm,0 1px 2px #0000000d,0 2px 3px #0000000a,0 6px 6px #00000008,0 8px 8px #00000005));color:var(--wpds-color-foreground-content-neutral,#1e1e1e);font-family:var(--wpds-typography-font-family-body,-apple-system,system-ui,\"Segoe UI\",\"Roboto\",\"Oxygen-Sans\",\"Ubuntu\",\"Cantarell\",\"Helvetica Neue\",sans-serif);font-size:var(--wpds-typography-font-size-sm,12px);line-height:1.4;padding:var(--wpds-dimension-padding-xs,4px) var(--wpds-dimension-padding-sm,8px)}@media (forced-colors:active){.feb6cb21aecbfd94__popup{border:1px solid CanvasText}}}}");
+	registerStyle$51("da62903069", "@layer wp-ui{@layer utilities, components, compositions, overrides;@layer components{.a7a11a0a01af3f76__positioner{z-index:var(--wp-ui-tooltip-z-index,initial)}.d8179762d3a18fc8__popup{background-color:var(--wpds-color-foreground-content-neutral,#1e1e1e);border-radius:var(--wpds-border-radius-md,4px);box-shadow:var(--wpds-shadow-outer-sm,0 1px 2px #0000000d,0 2px 3px #0000000a,0 6px 6px #00000008,0 8px 8px #00000005);color:var(--wpds-color-background-surface-neutral,#fcfcfc);font-family:var(--wpds-typography-font-family-body,-apple-system,system-ui,\"Segoe UI\",\"Roboto\",\"Oxygen-Sans\",\"Ubuntu\",\"Cantarell\",\"Helvetica Neue\",sans-serif);font-size:var(--wpds-typography-font-size-sm,12px);line-height:1.4;padding:var(--wpds-dimension-padding-xs,4px) var(--wpds-dimension-padding-sm,8px)}@media (forced-colors:active){.d8179762d3a18fc8__popup{border:1px solid CanvasText}}}}");
 	var style_module_default$39 = {
-		"positioner": "_51de50fc81438bba__positioner",
-		"popup": "feb6cb21aecbfd94__popup"
+		"positioner": "a7a11a0a01af3f76__positioner",
+		"popup": "d8179762d3a18fc8__popup"
 	};
-	const POPUP_COLOR = { background: "#1e1e1e" };
 	const Popup$2 = (0, _wordpress_element.forwardRef)(function TooltipPopup$1({ portal, positioner, children, className, ...props }, ref) {
-		const popupContent = /* @__PURE__ */ (0, react_jsx_runtime.jsx)(ThemeProvider, {
-			color: POPUP_COLOR,
-			children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(TooltipPopup, {
-				ref,
-				className: clsx(style_module_default$39.popup, className),
-				...props,
-				children
-			})
+		const popupContent = /* @__PURE__ */ (0, react_jsx_runtime.jsx)(TooltipPopup, {
+			ref,
+			className: clsx(style_module_default$39.popup, className),
+			...props,
+			children
 		});
 		const positionedPopup = renderSlotWithChildren(positioner, /* @__PURE__ */ (0, react_jsx_runtime.jsx)(Positioner$2, {}), popupContent);
 		return renderSlotWithChildren(portal, /* @__PURE__ */ (0, react_jsx_runtime.jsx)(Portal$2, {}), positionedPopup);
@@ -56557,7 +56540,7 @@ Icon: ButtonIcon });
 		const isMobile = (0, _wordpress_compose.useViewportMatch)("medium", "<");
 		const blockContext = (0, _wordpress_element.useContext)(Context);
 		const compatibleFields = (0, _wordpress_data.useSelect)((select) => {
-			const { getAllBlockBindingsSources, getBlockBindingsSourceFieldsList, getBlockType } = unlock$2(select(_wordpress_blocks.store));
+			const { getAllBlockBindingsSources, getBlockBindingsSourceFieldsList, getBlockType } = unlock$1(select(_wordpress_blocks.store));
 			const _attribute = getBlockType(blockName).attributes?.[attribute];
 			if (_attribute?.enum) return {};
 			const attributeType = _attribute?.type === "rich-text" ? "string" : _attribute?.type;
@@ -56845,7 +56828,7 @@ Icon: ButtonIcon });
 	function BlockBreadcrumb({ rootLabelText, className }) {
 		const { selectBlock, clearSelectedBlock } = (0, _wordpress_data.useDispatch)(store);
 		const { clientId, parents, currentTitle } = (0, _wordpress_data.useSelect)((select) => {
-			const { getSelectedBlockClientId, getSelectionStart, getEnabledBlockParents } = unlock$2(select(store));
+			const { getSelectedBlockClientId, getSelectionStart, getEnabledBlockParents } = unlock$1(select(store));
 			const selectedBlockClientId = getSelectedBlockClientId() || getSelectionStart().clientId;
 			return {
 				clientId: selectedBlockClientId,
@@ -57668,7 +57651,7 @@ Icon: ButtonIcon });
 	}
 
 // packages/block-editor/build-module/components/block-list/block-html.mjs
-	const { applyBuiltInValidationFixes } = unlock$2(_wordpress_blocks.privateApis);
+	const { applyBuiltInValidationFixes } = unlock$1(_wordpress_blocks.privateApis);
 	function BlockHTML({ clientId }) {
 		const [html, setHtml] = (0, _wordpress_element.useState)("");
 		const nativeUndoRef = useNativeUndo();
@@ -60747,7 +60730,7 @@ Icon: ButtonIcon });
 	}
 
 // packages/block-editor/build-module/utils/dom.mjs
-	const { getBorderBoxPointTransform, isStyleTransformAxisAligned } = unlock$2(_wordpress_dom.privateApis);
+	const { getBorderBoxPointTransform, isStyleTransformAxisAligned } = unlock$1(_wordpress_dom.privateApis);
 	const BLOCK_SELECTOR = ".block-editor-block-list__block";
 	const APPENDER_SELECTOR = ".block-list-appender";
 	const BLOCK_APPENDER_CLASS = ".block-editor-button-block-appender";
@@ -61126,7 +61109,7 @@ Icon: ButtonIcon });
 	*/
 	function useFocusFirstElement({ clientId, initialPosition }) {
 		const ref = (0, _wordpress_element.useRef)(null);
-		const { isBlockSelected, isMultiSelecting, isZoomOut, getSelectionStart } = unlock$2((0, _wordpress_data.useSelect)(store));
+		const { isBlockSelected, isMultiSelecting, isZoomOut, getSelectionStart } = unlock$1((0, _wordpress_data.useSelect)(store));
 		(0, _wordpress_element.useEffect)(() => {
 			if (!isBlockSelected(clientId) || isMultiSelecting() || isZoomOut()) return;
 			if (initialPosition === void 0 || initialPosition === null) return;
@@ -61160,7 +61143,7 @@ Icon: ButtonIcon });
 	}
 
 // packages/block-editor/build-module/components/block-list/use-block-props/use-is-hovered.mjs
-	const { subscribeDelegatedListener: subscribeDelegatedListener$5 } = unlock$2(_wordpress_compose.privateApis);
+	const { subscribeDelegatedListener: subscribeDelegatedListener$5 } = unlock$1(_wordpress_compose.privateApis);
 	/**
 	* Adds `is-hovered` class when the block is hovered and in navigation or
 	* outline mode.
@@ -61209,7 +61192,7 @@ Icon: ButtonIcon });
 	}
 
 // packages/block-editor/build-module/components/block-list/use-block-props/use-focus-handler.mjs
-	const { subscribeDelegatedListener: subscribeDelegatedListener$4 } = unlock$2(_wordpress_compose.privateApis);
+	const { subscribeDelegatedListener: subscribeDelegatedListener$4 } = unlock$1(_wordpress_compose.privateApis);
 	/**
 	* Selects the block if it receives focus.
 	*
@@ -61491,8 +61474,8 @@ Icon: ButtonIcon });
 	* @param options.isMultiSelected Whether the block is part of a multi selection.
 	*/
 	function useEventHandlers({ clientId, isSelected, isMultiSelected }) {
-		const { getBlockRootClientId, getSelectedBlockClientIds, canMoveBlocks, isZoomOut, hasMultiSelection, __unstableIsFullySelected, isSectionBlock, editedContentOnlySection, getBlock } = unlock$2((0, _wordpress_data.useSelect)(store));
-		const { removeBlock, resetZoomLevel, startDraggingBlocks, stopDraggingBlocks, stopDragging, hideInsertionPoint, editContentOnlySection } = unlock$2((0, _wordpress_data.useDispatch)(store));
+		const { getBlockRootClientId, getSelectedBlockClientIds, canMoveBlocks, isZoomOut, hasMultiSelection, __unstableIsFullySelected, isSectionBlock, editedContentOnlySection, getBlock } = unlock$1((0, _wordpress_data.useSelect)(store));
+		const { removeBlock, resetZoomLevel, startDraggingBlocks, stopDraggingBlocks, stopDragging, hideInsertionPoint, editContentOnlySection } = unlock$1((0, _wordpress_data.useDispatch)(store));
 		return (0, _wordpress_compose.useRefEffect)((node) => {
 			if (!isSelected && !isMultiSelected) return;
 			let endDrag;
@@ -61875,7 +61858,7 @@ Icon: ButtonIcon });
 
 // packages/block-editor/build-module/components/use-flash-editable-blocks/index.mjs
 	function useFlashEditableBlocks({ clientId = "", isEnabled = true } = {}) {
-		const { getEnabledClientIdsTree } = unlock$2((0, _wordpress_data.useSelect)(store));
+		const { getEnabledClientIdsTree } = unlock$1((0, _wordpress_data.useSelect)(store));
 		return (0, _wordpress_compose.useRefEffect)((element) => {
 			if (!isEnabled) return;
 			const flashEditableBlocks = () => {
@@ -62216,7 +62199,7 @@ Icon: ButtonIcon });
 	}
 
 // packages/block-editor/build-module/components/block-visibility/use-block-visibility.mjs
-	const { getViewportBreakpoints: getViewportBreakpoints$2 } = unlock$2(privateApis$32);
+	const { getViewportBreakpoints: getViewportBreakpoints$2 } = unlock$1(privateApis$32);
 	/**
 	* Returns the viewport the block visibility rules apply to.
 	*
@@ -62527,10 +62510,10 @@ Icon: ButtonIcon });
 			isValid: true
 		} : void 0, [ghostBlock]);
 		const selectedProps = (0, _wordpress_data.useSelect)((select) => {
-			const { isBlockSelected, getBlockMode, isSelectionEnabled, getTemplateLock, isSectionBlock: _isSectionBlock, getParentSectionBlock, getBlockWithoutAttributes, getBlockAttributes, canRemoveBlock, canMoveBlock, getSettings, getEditedContentOnlySection, getBlockEditingMode, getBlockName, isFirstMultiSelectedBlock, getMultiSelectedBlockClientIds, hasSelectedInnerBlock, getBlocksByName, getBlockIndex, isBlockMultiSelected, isBlockSubtreeDisabled, isBlockHighlighted, __unstableIsFullySelected, __unstableSelectionHasUnmergeableBlock, isBlockBeingDragged, isDragging, __unstableHasActiveBlockOverlayActive, getSelectedBlocksInitialCaretPosition } = unlock$2(select(store));
+			const { isBlockSelected, getBlockMode, isSelectionEnabled, getTemplateLock, isSectionBlock: _isSectionBlock, getParentSectionBlock, getBlockWithoutAttributes, getBlockAttributes, canRemoveBlock, canMoveBlock, getSettings, getEditedContentOnlySection, getBlockEditingMode, getBlockName, isFirstMultiSelectedBlock, getMultiSelectedBlockClientIds, hasSelectedInnerBlock, getBlocksByName, getBlockIndex, isBlockMultiSelected, isBlockSubtreeDisabled, isBlockHighlighted, __unstableIsFullySelected, __unstableSelectionHasUnmergeableBlock, isBlockBeingDragged, isDragging, __unstableHasActiveBlockOverlayActive, getSelectedBlocksInitialCaretPosition } = unlock$1(select(store));
 			const blockWithoutAttributes = getBlockWithoutAttributes(clientId) ?? (clientId === ghostBlockWithoutAttributes?.clientId ? ghostBlockWithoutAttributes : void 0);
 			if (!blockWithoutAttributes) return;
-			const { hasBlockSupport: _hasBlockSupport, getActiveBlockVariation, getAllBlockBindingsSources } = unlock$2(select(_wordpress_blocks.store));
+			const { hasBlockSupport: _hasBlockSupport, getActiveBlockVariation, getAllBlockBindingsSources } = unlock$1(select(_wordpress_blocks.store));
 			const attributes = getBlockAttributes(clientId) ?? ghostBlock?.attributes;
 			const { name: blockName, isValid } = blockWithoutAttributes;
 			const blockType = (0, _wordpress_blocks.getBlockType)(blockName);
@@ -62760,7 +62743,7 @@ Icon: ButtonIcon });
 		}
 		const { parentBlockClientId, parentBlockName } = (0, _wordpress_data.useSelect)((select) => {
 			if (parentClientId || isChild || !allowParentNavigation) return {};
-			const { getBlockParents, getBlockName, shouldRenderBlockListView } = unlock$2(select(store));
+			const { getBlockParents, getBlockName, shouldRenderBlockListView } = unlock$1(select(store));
 			const foundParentId = getBlockParents(clientId, false).find((parentId) => shouldRenderBlockListView(parentId));
 			return {
 				parentBlockClientId: foundParentId,
@@ -63335,7 +63318,7 @@ Icon: ButtonIcon });
 	* @return Declared shortcuts, each paired with the block change it makes.
 	*/
 	function useDeclaredBlockShortcuts() {
-		return (0, _wordpress_data.useSelect)((select) => unlock$2(select(_wordpress_blocks.store)).getBlockKeyboardShortcuts(), []);
+		return (0, _wordpress_data.useSelect)((select) => unlock$1(select(_wordpress_blocks.store)).getBlockKeyboardShortcuts(), []);
 	}
 	/**
 	* Returns a callback applying a block-declared shortcut to the selected block.
@@ -63690,7 +63673,7 @@ Icon: ButtonIcon });
 			isClientSideMediaEnabled,
 			isMediaUploadIntercepted
 		]);
-		const { __experimentalUpdateSettings } = unlock$2((0, _wordpress_data.useDispatch)(store));
+		const { __experimentalUpdateSettings } = unlock$1((0, _wordpress_data.useDispatch)(store));
 		(0, _wordpress_element.useEffect)(() => {
 			__experimentalUpdateSettings({
 				...settings,
@@ -63926,7 +63909,7 @@ Icon: ButtonIcon });
 	function useEditableRoot() {
 		const registry = (0, _wordpress_data.useRegistry)();
 		const enabled = (0, _wordpress_data.useSelect)((select) => {
-			const { getSelectedBlockClientId, canHostEditableRoot, isZoomOut } = unlock$2(select(store));
+			const { getSelectedBlockClientId, canHostEditableRoot, isZoomOut } = unlock$1(select(store));
 			return !isZoomOut() && canHostEditableRoot(getSelectedBlockClientId());
 		}, []);
 		return (0, _wordpress_compose.useRefEffect)((node) => {
@@ -64047,8 +64030,8 @@ Icon: ButtonIcon });
 		const focusCaptureBeforeRef = (0, _wordpress_element.useRef)(void 0);
 		const focusCaptureAfterRef = (0, _wordpress_element.useRef)(void 0);
 		const hintId = (0, _wordpress_compose.useInstanceId)(useTabNav, "block-editor-writing-flow__canvas-stop-hint");
-		const { hasMultiSelection, getSelectedBlockClientId, getBlockCount, getBlockOrder, getLastFocus, getSectionRootClientId, getEditedContentOnlySection, isZoomOut } = unlock$2((0, _wordpress_data.useSelect)(store));
-		const { setLastFocus } = unlock$2((0, _wordpress_data.useDispatch)(store));
+		const { hasMultiSelection, getSelectedBlockClientId, getBlockCount, getBlockOrder, getLastFocus, getSectionRootClientId, getEditedContentOnlySection, isZoomOut } = unlock$1((0, _wordpress_data.useSelect)(store));
+		const { setLastFocus } = unlock$1((0, _wordpress_data.useDispatch)(store));
 		const noCaptureRef = (0, _wordpress_element.useRef)(void 0);
 		function enterCanvas() {
 			containerRef.current.ownerDocument.defaultView.focus();
@@ -64507,7 +64490,7 @@ Icon: ButtonIcon });
 	}
 
 // packages/block-editor/build-module/components/writing-flow/use-selection-observer.mjs
-	const { ownsSelection: ownsSelection$3 } = unlock$2(_wordpress_rich_text.privateApis);
+	const { ownsSelection: ownsSelection$3 } = unlock$1(_wordpress_rich_text.privateApis);
 	/**
 	* Extract the selection start node from the selection. When the anchor node is
 	* not a text node, the selection offset is the index of a child node.
@@ -64557,7 +64540,7 @@ Icon: ButtonIcon });
 	*/
 	function useSelectionObserver() {
 		const { multiSelect, selectBlock, selectionChange, startMultiSelect, stopMultiSelect } = (0, _wordpress_data.useDispatch)(store);
-		const { getBlockParents, getBlockSelectionStart, isDraggingBlocks, isMultiSelecting, getSelectionStart, getSelectionEnd, canHostEditableRoot } = unlock$2((0, _wordpress_data.useSelect)(store));
+		const { getBlockParents, getBlockSelectionStart, isDraggingBlocks, isMultiSelecting, getSelectionStart, getSelectionEnd, canHostEditableRoot } = unlock$1((0, _wordpress_data.useSelect)(store));
 		return (0, _wordpress_compose.useRefEffect)((node) => {
 			const { ownerDocument } = node;
 			const { defaultView } = ownerDocument;
@@ -64793,7 +64776,7 @@ Icon: ButtonIcon });
 	}
 
 // packages/block-editor/build-module/components/writing-flow/use-prevent-focus-capture.mjs
-	const { subscribeDelegatedListener: subscribeDelegatedListener$3 } = unlock$2(_wordpress_compose.privateApis);
+	const { subscribeDelegatedListener: subscribeDelegatedListener$3 } = unlock$1(_wordpress_compose.privateApis);
 	/**
 	* Prevents focus from being captured by an editable element when clicking
 	* _outside_ around it. This may happen when the parent element is flex.
@@ -64839,7 +64822,7 @@ Icon: ButtonIcon });
 	const placesCaretOnTap = typeof window !== "undefined" && !!window.CSS?.supports?.("-webkit-touch-callout", "none");
 	function useClickSelection() {
 		const { selectBlock } = (0, _wordpress_data.useDispatch)(store);
-		const { isSelectionEnabled, getBlockSelectionStart, getSelectionStart, hasMultiSelection, isBlockMultiSelected, isAncestorMultiSelected, __unstableIsFullySelected, canMoveBlocks, getSelectedBlockClientIds, canHostEditableRoot } = unlock$2((0, _wordpress_data.useSelect)(store));
+		const { isSelectionEnabled, getBlockSelectionStart, getSelectionStart, hasMultiSelection, isBlockMultiSelected, isAncestorMultiSelected, __unstableIsFullySelected, canMoveBlocks, getSelectedBlockClientIds, canHostEditableRoot } = unlock$1((0, _wordpress_data.useSelect)(store));
 		return (0, _wordpress_compose.useRefEffect)((node) => {
 			let pointerType;
 			let isFocusedOnPointerDown = false;
@@ -65091,8 +65074,8 @@ Icon: ButtonIcon });
 	}
 
 // packages/block-editor/build-module/components/rich-text/event-listeners/drag-and-drop.mjs
-	const { subscribeDelegatedListener: subscribeDelegatedListener$2 } = unlock$2(_wordpress_compose.privateApis);
-	const { ownsSelection: ownsSelection$2 } = unlock$2(_wordpress_rich_text.privateApis);
+	const { subscribeDelegatedListener: subscribeDelegatedListener$2 } = unlock$1(_wordpress_compose.privateApis);
+	const { ownsSelection: ownsSelection$2 } = unlock$1(_wordpress_rich_text.privateApis);
 	/**
 	* The text drag started in a document, so the field it is dropped on can
 	* remove the text from where it was.
@@ -65462,7 +65445,7 @@ Icon: ButtonIcon });
 	}
 
 // packages/block-editor/build-module/components/block-controls/slot.mjs
-	const { ComponentsContext } = unlock$2(_wordpress_components.privateApis);
+	const { ComponentsContext } = unlock$1(_wordpress_components.privateApis);
 	function BlockControlsSlot({ group = "default", ...props }) {
 		const toolbarState = (0, _wordpress_element.useContext)(_wordpress_components.__experimentalToolbarContext);
 		const contextState = (0, _wordpress_element.useContext)(ComponentsContext);
@@ -65598,7 +65581,7 @@ Icon: ButtonIcon });
 	function useToolbarFocus({ toolbarRef, focusOnMount, isAccessibleToolbar, defaultIndex, onIndexChange, shouldUseKeyboardFocusShortcut, focusEditorOnEscape }) {
 		const [initialFocusOnMount] = (0, _wordpress_element.useState)(focusOnMount);
 		const [initialIndex] = (0, _wordpress_element.useState)(defaultIndex);
-		const { getLastFocus, getSelectedBlockClientId } = unlock$2((0, _wordpress_data.useSelect)(store));
+		const { getLastFocus, getSelectedBlockClientId } = unlock$1((0, _wordpress_data.useSelect)(store));
 		const { refsMap } = (0, _wordpress_element.useContext)(BlockRefs);
 		const focusToolbar = (0, _wordpress_element.useCallback)(() => {
 			focusFirstTabbableIn(toolbarRef.current);
@@ -65765,7 +65748,7 @@ Icon: ButtonIcon });
 	}
 
 // packages/block-editor/build-module/components/rich-text/multi-block-format-edit.mjs
-	const { KeyboardShortcutContext: KeyboardShortcutContext$1, InputEventContext: InputEventContext$1, useFormatTypes, shortcutsListener } = unlock$2(_wordpress_rich_text.privateApis);
+	const { KeyboardShortcutContext: KeyboardShortcutContext$1, InputEventContext: InputEventContext$1, useFormatTypes, shortcutsListener } = unlock$1(_wordpress_rich_text.privateApis);
 	const SEPARATOR = "\0";
 	const BLOCK_EDIT_CONTEXT = {
 		...DEFAULT_BLOCK_EDIT_CONTEXT,
@@ -71128,7 +71111,7 @@ Icon: ButtonIcon });
 		}, [styles, scope]);
 	}
 	function EditorStyles({ styles, scope, transformOptions }) {
-		const overrides = (0, _wordpress_data.useSelect)((select) => unlock$2(select(store)).getStyleOverrides(), []);
+		const overrides = (0, _wordpress_data.useSelect)((select) => unlock$1(select(store)).getStyleOverrides(), []);
 		const [transformedStyles, transformedSvgs] = (0, _wordpress_element.useMemo)(() => {
 			const _styles = Object.values(styles ?? []);
 			const orderedOverrides = [...overrides.filter(([, override]) => override?.__unstableType !== "custom-css"), ...overrides.filter(([, override]) => override?.__unstableType === "custom-css")];
@@ -71545,7 +71528,7 @@ Icon: ButtonIcon });
 			isPattern,
 			blockName
 		]);
-		const { startDragging, stopDragging } = unlock$2((0, _wordpress_data.useDispatch)(store));
+		const { startDragging, stopDragging } = unlock$1((0, _wordpress_data.useDispatch)(store));
 		const patternBlock = (0, _wordpress_element.useMemo)(() => {
 			return pattern?.type === INSERTER_PATTERN_TYPES.user && pattern?.syncStatus !== "unsynced" ? [(0, _wordpress_blocks.createBlock)("core/block", { ref: pattern.id })] : void 0;
 		}, [
@@ -72131,8 +72114,8 @@ Icon: ButtonIcon });
 	*/
 	function useInsertionPoint({ rootClientId = "", insertionIndex, clientId, isAppender, onSelect, shouldFocusBlock = true, selectBlockOnInsert = true }) {
 		const registry = (0, _wordpress_data.useRegistry)();
-		const { getSelectedBlock, getClosestAllowedInsertionPoint, getBlockInsertionPoint } = unlock$2((0, _wordpress_data.useSelect)(store));
-		const { destinationRootClientId } = (0, _wordpress_data.useSelect)((select) => getDestination(unlock$2(select(store)), {
+		const { getSelectedBlock, getClosestAllowedInsertionPoint, getBlockInsertionPoint } = unlock$1((0, _wordpress_data.useSelect)(store));
+		const { destinationRootClientId } = (0, _wordpress_data.useSelect)((select) => getDestination(unlock$1(select(store)), {
 			rootClientId,
 			insertionIndex,
 			clientId,
@@ -72143,13 +72126,13 @@ Icon: ButtonIcon });
 			clientId,
 			isAppender
 		]);
-		const { replaceBlocks, insertBlocks, showInsertionPoint, hideInsertionPoint, setLastFocus } = unlock$2((0, _wordpress_data.useDispatch)(store));
+		const { replaceBlocks, insertBlocks, showInsertionPoint, hideInsertionPoint, setLastFocus } = unlock$1((0, _wordpress_data.useDispatch)(store));
 		const { createErrorNotice } = (0, _wordpress_data.useDispatch)(_wordpress_notices.store);
 		return [
 			destinationRootClientId,
 			(0, _wordpress_element.useCallback)((blocks, meta, shouldForceFocusBlock = false, _rootClientId) => {
 				if (shouldForceFocusBlock || shouldFocusBlock || selectBlockOnInsert) setLastFocus(null);
-				const destination = getDestination(unlock$2(registry.select(store)), {
+				const destination = getDestination(unlock$1(registry.select(store)), {
 					rootClientId,
 					insertionIndex,
 					clientId,
@@ -72203,7 +72186,7 @@ Icon: ButtonIcon });
 			]),
 			(0, _wordpress_element.useCallback)((item) => {
 				if (item) {
-					const destination = getDestination(unlock$2(registry.select(store)), {
+					const destination = getDestination(unlock$1(registry.select(store)), {
 						rootClientId,
 						insertionIndex,
 						clientId,
@@ -72246,11 +72229,11 @@ Icon: ButtonIcon });
 	const usePatternsState = (onInsert, rootClientId, selectedCategory, isQuick) => {
 		const options = isQuick ? FILTERED_OPTIONS : UNFILTERED_OPTIONS;
 		const isWithinNavigationOverlayContext = (0, _wordpress_data.useSelect)((select) => {
-			const { getSettings } = unlock$2(select(store));
+			const { getSettings } = unlock$1(select(store));
 			return getSettings()[isNavigationOverlayContextKey] ?? false;
 		}, []);
 		const { patternCategories, patterns, userPatternCategories } = (0, _wordpress_data.useSelect)((select) => {
-			const { getSettings, __experimentalGetAllowedPatterns } = unlock$2(select(store));
+			const { getSettings, __experimentalGetAllowedPatterns } = unlock$1(select(store));
 			const settings = getSettings();
 			const userPatternCategoriesSelect = settings[userPatternCategoriesSelectKey];
 			return {
@@ -72265,7 +72248,7 @@ Icon: ButtonIcon });
 				return true;
 			});
 		}, [patterns, isWithinNavigationOverlayContext]);
-		const { getClosestAllowedInsertionPointForPattern } = unlock$2((0, _wordpress_data.useSelect)(store));
+		const { getClosestAllowedInsertionPointForPattern } = unlock$1((0, _wordpress_data.useSelect)(store));
 		const allCategories = (0, _wordpress_element.useMemo)(() => {
 			const categories = [...patternCategories];
 			userPatternCategories?.forEach((userCategory) => {
@@ -72721,7 +72704,7 @@ Icon: ButtonIcon });
 	}
 
 // packages/block-editor/build-module/components/inserter/category-tabs/index.mjs
-	const { Tabs: WCTabs$3 } = unlock$2(_wordpress_components.privateApis);
+	const { Tabs: WCTabs$3 } = unlock$1(_wordpress_components.privateApis);
 	function CategoryTabs({ categories, selectedCategory, onSelectCategory, children }) {
 		const defaultTransition = {
 			type: "tween",
@@ -72783,7 +72766,7 @@ Icon: ButtonIcon });
 		const [showPatternsExplorer, setShowPatternsExplorer] = (0, _wordpress_element.useState)(false);
 		const categories = usePatternCategories(rootClientId);
 		const isMobile = (0, _wordpress_compose.useViewportMatch)("medium", "<");
-		const isResolvingPatterns = (0, _wordpress_data.useSelect)((select) => unlock$2(select(store)).isResolvingPatterns(), []);
+		const isResolvingPatterns = (0, _wordpress_data.useSelect)((select) => unlock$1(select(store)).isResolvingPatterns(), []);
 		if (!categories.length) return isResolvingPatterns ? /* @__PURE__ */ (0, react_jsx_runtime.jsx)("div", {
 			className: "block-editor-inserter__patterns-loading",
 			children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(Spinner$20, {})
@@ -72915,7 +72898,7 @@ Icon: ButtonIcon });
 	function useMediaCategories(rootClientId) {
 		const [categories, setCategories] = (0, _wordpress_element.useState)([]);
 		const [hasResolved, setHasResolved] = (0, _wordpress_element.useState)(false);
-		const inserterMediaCategories = (0, _wordpress_data.useSelect)((select) => unlock$2(select(store)).getInserterMediaCategories(), []);
+		const inserterMediaCategories = (0, _wordpress_data.useSelect)((select) => unlock$1(select(store)).getInserterMediaCategories(), []);
 		const { canInsertImage, canInsertVideo, canInsertAudio, canInsertFile } = (0, _wordpress_data.useSelect)((select) => {
 			const { canInsertBlockType } = select(store);
 			return {
@@ -89974,7 +89957,7 @@ If there's a particular need for this, please submit a feature request at https:
 	}
 
 // packages/block-editor/build-module/components/tabbed-sidebar/index.mjs
-	const { Tabs: WCTabs$2 } = unlock$2(_wordpress_components.privateApis);
+	const { Tabs: WCTabs$2 } = unlock$1(_wordpress_components.privateApis);
 	/**
 	* A component that creates a tabbed sidebar with a close button.
 	*
@@ -90060,13 +90043,13 @@ If there's a particular need for this, please submit a feature request at https:
 	* @param enabled If we should enter into zoomOut mode or not
 	*/
 	function useZoomOut(enabled = true) {
-		const { setZoomLevel, resetZoomLevel } = unlock$2((0, _wordpress_data.useDispatch)(store));
+		const { setZoomLevel, resetZoomLevel } = unlock$1((0, _wordpress_data.useDispatch)(store));
 		/**
 		* We need access to both the value and the function. The value is to trigger a useEffect hook
 		* and the function is to check zoom out within another hook without triggering a re-render.
 		*/
 		const { isZoomedOut, isZoomOut } = (0, _wordpress_data.useSelect)((select) => {
-			const { isZoomOut: _isZoomOut } = unlock$2(select(store));
+			const { isZoomOut: _isZoomOut } = unlock$1(select(store));
 			return {
 				isZoomedOut: _isZoomOut(),
 				isZoomOut: _isZoomOut
@@ -90104,7 +90087,7 @@ If there's a particular need for this, please submit a feature request at https:
 	const NOOP = () => {};
 	function InserterMenu({ rootClientId, clientId, isAppender, __experimentalInsertionIndex, onSelect, showInserterHelpPanel, showMostUsedBlocks, __experimentalFilterValue = "", shouldFocusBlock = true, onPatternCategorySelection, onClose, __experimentalInitialTab, __experimentalInitialCategory }, ref) {
 		const { isZoomOutMode, hasSectionRootClientId, hasPatternSource, hasMediaCategories } = (0, _wordpress_data.useSelect)((select) => {
-			const { isZoomOut, getSectionRootClientId, getSettings, getInserterMediaCategories } = unlock$2(select(store));
+			const { isZoomOut, getSectionRootClientId, getSettings, getInserterMediaCategories } = unlock$1(select(store));
 			const settings = getSettings();
 			return {
 				isZoomOutMode: isZoomOut(),
@@ -90956,7 +90939,7 @@ If there's a particular need for this, please submit a feature request at https:
 	var block_popover_default = (0, _wordpress_element.forwardRef)(PublicBlockPopover);
 
 // packages/block-editor/build-module/components/block-popover/cover.mjs
-	const { getViewportVectorTransform } = unlock$2(_wordpress_dom.privateApis);
+	const { getViewportVectorTransform } = unlock$1(_wordpress_dom.privateApis);
 	function BlockPopoverCover({ clientId, bottomClientId, children, shift = false, additionalStyles, ...props }, ref) {
 		bottomClientId ??= clientId;
 		const selectedElement = useBlockElement(clientId);
@@ -91075,7 +91058,7 @@ If there's a particular need for this, please submit a feature request at https:
 		const openRef = (0, _wordpress_element.useContext)(InsertionPointOpenRef);
 		const ref = (0, _wordpress_element.useRef)(null);
 		const { orientation, previousClientId, nextClientId, rootClientId, isInserterShown, isDistractionFree, isZoomOutMode } = (0, _wordpress_data.useSelect)((select) => {
-			const { getBlockOrder, getBlockListSettings, getBlockInsertionPoint, isBlockBeingDragged, getPreviousBlockClientId, getNextBlockClientId, getSettings, isZoomOut } = unlock$2(select(store));
+			const { getBlockOrder, getBlockListSettings, getBlockInsertionPoint, isBlockBeingDragged, getPreviousBlockClientId, getNextBlockClientId, getSettings, isZoomOut } = unlock$1(select(store));
 			const insertionPoint = getBlockInsertionPoint();
 			const order = getBlockOrder(insertionPoint.rootClientId);
 			if (!order.length) return {};
@@ -91215,9 +91198,9 @@ If there's a particular need for this, please submit a feature request at https:
 		const { refsMap } = (0, _wordpress_element.useContext)(BlockRefs);
 		const isInBetweenInserterDisabled = (0, _wordpress_data.useSelect)((select) => {
 			const settings = select(store).getSettings();
-			return settings.isDistractionFree || settings.isPreviewMode || unlock$2(select(store)).isZoomOut();
+			return settings.isDistractionFree || settings.isPreviewMode || unlock$1(select(store)).isZoomOut();
 		}, []);
-		const { getBlockListSettings, getBlockIndex, getBlockOrder, isMultiSelecting, getSelectedBlockClientIds, getSettings, getTemplateLock, __unstableIsWithinBlockOverlay, getBlockEditingMode, getBlockName, getBlockAttributes, getParentSectionBlock } = unlock$2((0, _wordpress_data.useSelect)(store));
+		const { getBlockListSettings, getBlockIndex, getBlockOrder, isMultiSelecting, getSelectedBlockClientIds, getSettings, getTemplateLock, __unstableIsWithinBlockOverlay, getBlockEditingMode, getBlockName, getBlockAttributes, getParentSectionBlock } = unlock$1((0, _wordpress_data.useSelect)(store));
 		const { showInsertionPoint, hideInsertionPoint } = (0, _wordpress_data.useDispatch)(store);
 		return (0, _wordpress_compose.useRefEffect)((node) => {
 			if (isInBetweenInserterDisabled) return;
@@ -91967,7 +91950,7 @@ If there's a particular need for this, please submit a feature request at https:
 	* @return Auto-grid drop behavior callbacks.
 	*/
 	function useAutoGridDrop() {
-		const { getBlockAttributes, getBlockName, getBlockStyles, getSelectedBlockStyleState } = unlock$2((0, _wordpress_data.useSelect)(store));
+		const { getBlockAttributes, getBlockName, getBlockStyles, getSelectedBlockStyleState } = unlock$1((0, _wordpress_data.useSelect)(store));
 		const { updateBlockAttributes } = (0, _wordpress_data.useDispatch)(store);
 		return { onBlocksDrop: (0, _wordpress_element.useCallback)((sourceClientIds, sourceRootClientId) => {
 			if (!sourceRootClientId) return;
@@ -92386,8 +92369,8 @@ If there's a particular need for this, please submit a feature request at https:
 			operation: "insert"
 		});
 		const { getBlockType, getBlockVariations, getGroupingBlockName } = (0, _wordpress_data.useSelect)(_wordpress_blocks.store);
-		const { canInsertBlockType, getBlockListSettings, getBlocks, getBlockIndex, getBlockName, getDraggedBlockClientIds, getBlockNamesByClientId, getAllowedBlocks, isDragging, isGroupable, isZoomOut, getSectionRootClientId, getBlockParents } = unlock$2((0, _wordpress_data.useSelect)(store));
-		const { showInsertionPoint, hideInsertionPoint, startDragging, stopDragging } = unlock$2((0, _wordpress_data.useDispatch)(store));
+		const { canInsertBlockType, getBlockListSettings, getBlocks, getBlockIndex, getBlockName, getDraggedBlockClientIds, getBlockNamesByClientId, getAllowedBlocks, isDragging, isGroupable, isZoomOut, getSectionRootClientId, getBlockParents } = unlock$1((0, _wordpress_data.useSelect)(store));
+		const { showInsertionPoint, hideInsertionPoint, startDragging, stopDragging } = unlock$1((0, _wordpress_data.useDispatch)(store));
 		const onBlockDrop = useOnBlockDrop(dropTarget.operation === "before" || dropTarget.operation === "after" ? parentBlockClientId : targetRootClientId, dropTarget.index, {
 			operation: dropTarget.operation,
 			nearestSide: dropTarget.nearestSide,
@@ -92598,7 +92581,7 @@ If there's a particular need for this, please submit a feature request at https:
 		const { clientId, layout: contextLayout = null, __unstableLayoutClassNames: layoutClassNames = "" } = useBlockEditContext();
 		const layout = layoutOverride ?? contextLayout;
 		const { __experimentalCaptureToolbars, name, blockType, parentLock, parentClientId, isDropZoneDisabled, defaultLayout } = (0, _wordpress_data.useSelect)((select) => {
-			const { getBlockName, isZoomOut, getTemplateLock, getBlockRootClientId, getBlockEditingMode, getBlockSettings, getSectionRootClientId } = unlock$2(select(store));
+			const { getBlockName, isZoomOut, getTemplateLock, getBlockRootClientId, getBlockEditingMode, getBlockSettings, getSectionRootClientId } = unlock$1(select(store));
 			if (!clientId) {
 				const sectionRootClientId = getSectionRootClientId();
 				return { isDropZoneDisabled: isZoomOut() && sectionRootClientId !== "" };
@@ -92660,7 +92643,7 @@ If there's a particular need for this, please submit a feature request at https:
 	function ZoomOutSeparator({ clientId, rootClientId = "", position = "top" }) {
 		const [isDraggedOver, setIsDraggedOver] = (0, _wordpress_element.useState)(false);
 		const { sectionRootClientId, sectionClientIds, insertionPoint, blockInsertionPointVisible, blockInsertionPoint, blocksBeingDragged } = (0, _wordpress_data.useSelect)((select) => {
-			const { getInsertionPoint, getBlockOrder, getSectionRootClientId, isBlockInsertionPointVisible, getBlockInsertionPoint, getDraggedBlockClientIds } = unlock$2(select(store));
+			const { getInsertionPoint, getBlockOrder, getSectionRootClientId, isBlockInsertionPointVisible, getBlockInsertionPoint, getDraggedBlockClientIds } = unlock$1(select(store));
 			const root = getSectionRootClientId();
 			return {
 				sectionRootClientId: root,
@@ -92728,7 +92711,7 @@ If there's a particular need for this, please submit a feature request at https:
 	const delayedBlockVisibilityDebounceOptions = { trailing: true };
 	function Root({ className, ...settings }) {
 		const { isOutlineMode, isFocusMode, isPreviewMode, editedContentOnlySection, deviceType, viewportSettings } = (0, _wordpress_data.useSelect)((select) => {
-			const { getSettings, isTyping, getEditedContentOnlySection } = unlock$2(select(store));
+			const { getSettings, isTyping, getEditedContentOnlySection } = unlock$1(select(store));
 			const editorSettings = getSettings();
 			const { outlineMode, focusMode, isPreviewMode: _isPreviewMode } = editorSettings;
 			const _editedContentOnlySection = getEditedContentOnlySection();
@@ -92784,7 +92767,7 @@ If there's a particular need for this, please submit a feature request at https:
 		});
 	}
 	function StopEditingContentOnlySectionOnOutsideSelect({ clientId }) {
-		const { stopEditingContentOnlySection } = unlock$2((0, _wordpress_data.useDispatch)(store));
+		const { stopEditingContentOnlySection } = unlock$1((0, _wordpress_data.useDispatch)(store));
 		const isBlockOrDescendantSelected = (0, _wordpress_data.useSelect)((select) => {
 			const { isBlockSelected, hasSelectedInnerBlock, getBlockSelectionStart } = select(store);
 			return !getBlockSelectionStart() || isBlockSelected(clientId) || hasSelectedInnerBlock(clientId, true);
@@ -92806,7 +92789,7 @@ If there's a particular need for this, please submit a feature request at https:
 		const hasAppender = CustomAppender !== false;
 		const hasCustomAppender = !!CustomAppender;
 		const { order, isZoomOut, selectedBlocks, visibleBlocks, ghostBlockName, ghostBlockAttributes, shouldRenderAppender } = (0, _wordpress_data.useSelect)((select) => {
-			const { getSettings, getBlockOrder, getSelectedBlockClientIds, __unstableGetVisibleBlocks, getTemplateLock, getBlockEditingMode, isSectionBlock, isContainerInsertableToInContentOnlyMode, getBlockName, getBlockListSettings, isZoomOut: _isZoomOut, canInsertBlockType } = unlock$2(select(store));
+			const { getSettings, getBlockOrder, getSelectedBlockClientIds, __unstableGetVisibleBlocks, getTemplateLock, getBlockEditingMode, isSectionBlock, isContainerInsertableToInContentOnlyMode, getBlockName, getBlockListSettings, isZoomOut: _isZoomOut, canInsertBlockType } = unlock$1(select(store));
 			const _order = getBlockOrder(rootClientId);
 			if (getSettings().isPreviewMode) return {
 				order: _order,
@@ -92952,7 +92935,7 @@ If there's a particular need for this, please submit a feature request at https:
 		const hasFills = Boolean(fills && fills.length);
 		const { selectedClientId, isOpen } = (0, _wordpress_data.useSelect)((select) => {
 			const { getSelectedBlockClientId } = select(store);
-			const privateSelectors = unlock$2(select(store));
+			const privateSelectors = unlock$1(select(store));
 			return {
 				selectedClientId: getSelectedBlockClientId(),
 				isOpen: privateSelectors.isListViewContentPanelOpen()
@@ -92967,7 +92950,7 @@ If there's a particular need for this, please submit a feature request at https:
 			const element = listViewRef.current.querySelector(`[data-block="${selectedClientId}"]`);
 			setAnchorElement(element);
 		}, [selectedClientId, listViewRef]);
-		const { closeListViewContentPanel } = unlock$2((0, _wordpress_data.useDispatch)(store));
+		const { closeListViewContentPanel } = unlock$1((0, _wordpress_data.useDispatch)(store));
 		if (!isOpen || !hasFills || !anchorElement) return null;
 		return /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.Popover, {
 			...popoverProps ?? {},
@@ -93266,7 +93249,7 @@ If there's a particular need for this, please submit a feature request at https:
 			const blockType = getBlockType(blockName);
 			if (!blockType) return null;
 			const attributes = getBlockAttributes(clientId);
-			const { isSectionBlock } = unlock$2(blockEditorSelect);
+			const { isSectionBlock } = unlock$1(blockEditorSelect);
 			const patternName = attributes?.metadata?.patternName;
 			if (patternName && isSectionBlock(clientId)) {
 				const pattern = __experimentalGetParsedPattern(patternName);
@@ -93311,7 +93294,7 @@ If there's a particular need for this, please submit a feature request at https:
 	}
 
 // packages/block-editor/build-module/hooks/position.mjs
-	const { getResponsiveMediaQueries: getResponsiveMediaQueries$4 } = unlock$2(privateApis$32);
+	const { getResponsiveMediaQueries: getResponsiveMediaQueries$4 } = unlock$1(privateApis$32);
 	const POSITION_SUPPORT_KEY = "position";
 	const DEFAULT_OPTION = {
 		value: "__default",
@@ -93472,7 +93455,7 @@ If there's a particular need for this, please submit a feature request at https:
 		const allowSticky = hasStickyPositionSupport(blockName);
 		const { firstParentClientId, selectedState } = (0, _wordpress_data.useSelect)((select) => {
 			const { getBlockParents } = select(store);
-			const { getSelectedBlockStyleState } = unlock$2(select(store));
+			const { getSelectedBlockStyleState } = unlock$1(select(store));
 			const parents = getBlockParents(clientId);
 			return {
 				firstParentClientId: parents[parents.length - 1],
@@ -94560,7 +94543,7 @@ If there's a particular need for this, please submit a feature request at https:
 		const { refsMap } = (0, _wordpress_element.useContext)(BlockRefs);
 		const blockElement = useBlockElement(blockClientId);
 		const { blockOrder, blockStyle, styleState } = (0, _wordpress_data.useSelect)((select) => {
-			const { getBlockOrder, getBlockStyles, getSelectedBlockStyleState } = unlock$2(select(store));
+			const { getBlockOrder, getBlockStyles, getSelectedBlockStyleState } = unlock$1(select(store));
 			return {
 				blockOrder: getBlockOrder(gridClientId),
 				blockStyle: getBlockStyles([blockClientId])[blockClientId],
@@ -94876,7 +94859,7 @@ If there's a particular need for this, please submit a feature request at https:
 	function BlockParentSelector() {
 		const { selectBlock } = (0, _wordpress_data.useDispatch)(store);
 		const { parentClientId, nextSiblingClientId, showInserter } = (0, _wordpress_data.useSelect)((select) => {
-			const { getBlockParents, getSelectedBlockClientIds, getParentSectionBlock, getEnabledBlockParents, getBlockName, getBlockListSettings, getNextBlockClientId, hasInserterItems } = unlock$2(select(store));
+			const { getBlockParents, getSelectedBlockClientIds, getParentSectionBlock, getEnabledBlockParents, getBlockName, getBlockListSettings, getNextBlockClientId, hasInserterItems } = unlock$1(select(store));
 			const [selectedBlockClientId] = getSelectedBlockClientIds();
 			const parentSection = getParentSectionBlock(selectedBlockClientId);
 			const parents = getBlockParents(selectedBlockClientId);
@@ -95460,7 +95443,7 @@ If there's a particular need for this, please submit a feature request at https:
 	*/
 	function useBlockLock(clientId) {
 		return (0, _wordpress_data.useSelect)((select) => {
-			const { canLockBlockType, getBlockName, isEditLockedBlock, isMoveLockedBlock, isRemoveLockedBlock, isLockedBlock } = unlock$2(select(store));
+			const { canLockBlockType, getBlockName, isEditLockedBlock, isMoveLockedBlock, isRemoveLockedBlock, isLockedBlock } = unlock$1(select(store));
 			return {
 				isEditLocked: isEditLockedBlock(clientId),
 				isMoveLocked: isMoveLockedBlock(clientId),
@@ -95801,7 +95784,7 @@ If there's a particular need for this, please submit a feature request at https:
 	}
 
 // packages/block-editor/build-module/components/block-visibility/utils.mjs
-	const { getViewportBreakpoints: getViewportBreakpoints$1 } = unlock$2(privateApis$32);
+	const { getViewportBreakpoints: getViewportBreakpoints$1 } = unlock$1(privateApis$32);
 	function getBlockVisibilityViewportEntries(viewportSettings) {
 		const breakpoints = getViewportBreakpoints$1(viewportSettings);
 		return BLOCK_VISIBILITY_VIEWPORT_ENTRIES.filter(([viewport]) => (viewport !== BLOCK_VISIBILITY_VIEWPORTS.tablet.key || breakpoints.tablet !== void 0) && (viewport !== BLOCK_VISIBILITY_VIEWPORTS.mobile.key || breakpoints.mobile !== void 0));
@@ -95896,7 +95879,7 @@ If there's a particular need for this, please submit a feature request at https:
 		const { createSuccessNotice } = (0, _wordpress_data.useDispatch)(_wordpress_notices.store);
 		const { updateBlockAttributes } = (0, _wordpress_data.useDispatch)(store);
 		const { selectedBlocks, canEditVisibility } = (0, _wordpress_data.useSelect)((select) => {
-			const blockEditor = unlock$2(select(store));
+			const blockEditor = unlock$1(select(store));
 			return {
 				selectedBlocks: blockEditor.getBlocksByClientId(clientIds),
 				canEditVisibility: blockEditor.canEditBlocksVisibility(clientIds)
@@ -95965,7 +95948,7 @@ If there's a particular need for this, please submit a feature request at https:
 		}, [hideEverywhere, viewportChecked]);
 		const handleSubmit = (0, _wordpress_element.useCallback)((event) => {
 			event.preventDefault();
-			if (!unlock$2(registry.select(store)).canEditBlocksVisibility(clientIds)) return;
+			if (!unlock$1(registry.select(store)).canEditBlocksVisibility(clientIds)) return;
 			const newVisibility = hideEverywhere ? false : { viewport: viewportEntries.reduce((acc, [, { key }]) => {
 				if (viewportChecked[key]) acc[key] = false;
 				return acc;
@@ -96082,7 +96065,7 @@ If there's a particular need for this, please submit a feature request at https:
 	function BlockVisibilityViewportToolbar({ clientIds }) {
 		const [blockVisibility] = useSettings("blockVisibility.allowEditing");
 		const { canEditVisibility, areBlocksHiddenAnywhere } = (0, _wordpress_data.useSelect)((select) => {
-			const { canEditBlocksVisibility, isBlockHiddenAnywhere } = unlock$2(select(store));
+			const { canEditBlocksVisibility, isBlockHiddenAnywhere } = unlock$1(select(store));
 			return {
 				canEditVisibility: canEditBlocksVisibility(clientIds),
 				areBlocksHiddenAnywhere: clientIds?.every((clientId) => isBlockHiddenAnywhere(clientId))
@@ -96093,7 +96076,7 @@ If there's a particular need for this, please submit a feature request at https:
 		if (areBlocksHiddenAnywhere && !hasButtonShown) setHasButtonShown(true);
 		if (blockVisibility === false) return null;
 		if (!hasButtonShown) return null;
-		const { showViewportModal } = unlock$2(blockEditorDispatch);
+		const { showViewportModal } = unlock$1(blockEditorDispatch);
 		return /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.ToolbarGroup, {
 			className: "block-editor-block-visibility-toolbar",
 			children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.ToolbarButton, {
@@ -96110,7 +96093,7 @@ If there's a particular need for this, please submit a feature request at https:
 	function BlockVisibilityViewportMenuItem({ clientIds }) {
 		const [blockVisibility] = useSettings("blockVisibility.allowEditing");
 		const { areBlocksHiddenAnywhere, shortcut, canEditVisibility } = (0, _wordpress_data.useSelect)((select) => {
-			const { isBlockHiddenAnywhere, canEditBlocksVisibility } = unlock$2(select(store));
+			const { isBlockHiddenAnywhere, canEditBlocksVisibility } = unlock$1(select(store));
 			return {
 				canEditVisibility: canEditBlocksVisibility(clientIds),
 				areBlocksHiddenAnywhere: clientIds?.every((clientId) => isBlockHiddenAnywhere(clientId)),
@@ -96119,7 +96102,7 @@ If there's a particular need for this, please submit a feature request at https:
 		}, [clientIds]);
 		const dispatch = (0, _wordpress_data.useDispatch)(store);
 		if (blockVisibility === false || !canEditVisibility) return null;
-		const { showViewportModal } = unlock$2(dispatch);
+		const { showViewportModal } = unlock$1(dispatch);
 		return /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.MenuItem, {
 			onClick: () => showViewportModal(clientIds),
 			shortcut,
@@ -96136,7 +96119,7 @@ If there's a particular need for this, please submit a feature request at https:
 	function ViewportVisibilityInfo({ clientId }) {
 		const { currentBlockVisibility, selectedDeviceType, viewportSettings, hasParentHiddenEverywhere } = (0, _wordpress_data.useSelect)((select) => {
 			if (!clientId) return DEFAULT_VISIBILITY_STATE;
-			const { getBlockAttributes, isBlockParentHiddenEverywhere, getSettings } = unlock$2(select(store));
+			const { getBlockAttributes, isBlockParentHiddenEverywhere, getSettings } = unlock$1(select(store));
 			const settings = getSettings();
 			return {
 				currentBlockVisibility: getBlockAttributes(clientId)?.metadata?.blockVisibility,
@@ -96154,7 +96137,7 @@ If there's a particular need for this, please submit a feature request at https:
 		});
 		const isBlockParentHiddenAtViewport = (0, _wordpress_data.useSelect)((select) => {
 			if (!clientId || !currentViewport) return false;
-			return unlock$2(select(store)).isBlockParentHiddenAtViewport(clientId, currentViewport);
+			return unlock$1(select(store)).isBlockParentHiddenAtViewport(clientId, currentViewport);
 		}, [clientId, currentViewport]);
 		if (!(isBlockCurrentlyHidden || hasParentHiddenEverywhere || isBlockParentHiddenAtViewport)) return null;
 		let label;
@@ -96190,7 +96173,7 @@ If there's a particular need for this, please submit a feature request at https:
 	const { Fill: Fill$2, Slot: Slot$1 } = (0, _wordpress_components.createSlotFill)("BlockSettingsMenuControls");
 	const BlockSettingsMenuControlsSlot = ({ fillProps, clientIds = null }) => {
 		const { selectedBlocks, selectedClientIds, isContentOnly, canToggleSelectedBlocksVisibility, canEdit } = (0, _wordpress_data.useSelect)((select) => {
-			const { getBlockNamesByClientId, getSelectedBlockClientIds, getBlockEditingMode, canEditBlock, canEditBlocksVisibility } = unlock$2(select(store));
+			const { getBlockNamesByClientId, getSelectedBlockClientIds, getBlockEditingMode, canEditBlock, canEditBlocksVisibility } = unlock$1(select(store));
 			const ids = clientIds !== null ? clientIds : getSelectedBlockClientIds();
 			return {
 				selectedBlocks: getBlockNamesByClientId(ids),
@@ -96303,7 +96286,7 @@ If there's a particular need for this, please submit a feature request at https:
 		const count = clientIds.length;
 		const firstBlockClientId = clientIds[0];
 		const { firstParentClientId, parentBlockType, previousBlockClientId, selectedBlockClientIds, isContentOnly, isZoomOut, canEdit, canMove, isFirst, isLast } = (0, _wordpress_data.useSelect)((select) => {
-			const { getBlockName, getBlockRootClientId, getPreviousBlockClientId, getSelectedBlockClientIds, getBlockAttributes, getBlockEditingMode, isZoomOut: _isZoomOut, canEditBlock, canMoveBlocks, getBlockIndex, getBlockCount } = unlock$2(select(store));
+			const { getBlockName, getBlockRootClientId, getPreviousBlockClientId, getSelectedBlockClientIds, getBlockAttributes, getBlockEditingMode, isZoomOut: _isZoomOut, canEditBlock, canMoveBlocks, getBlockIndex, getBlockCount } = unlock$1(select(store));
 			const { getActiveBlockVariation } = select(_wordpress_blocks.store);
 			const _firstParentClientId = getBlockRootClientId(firstBlockClientId);
 			const parentBlockName = _firstParentClientId && getBlockName(_firstParentClientId);
@@ -96678,7 +96661,7 @@ If there's a particular need for this, please submit a feature request at https:
 	}
 
 // packages/block-editor/build-module/components/block-toolbar/switch-section-style.mjs
-	const { getVariationStyle: getVariationStyle$1 } = unlock$2(privateApis$32);
+	const { getVariationStyle: getVariationStyle$1 } = unlock$1(privateApis$32);
 	const styleIcon = /* @__PURE__ */ (0, react_jsx_runtime.jsxs)(_wordpress_components.SVG, {
 		viewBox: "0 0 24 24",
 		xmlns: "http://www.w3.org/2000/svg",
@@ -96733,7 +96716,7 @@ If there's a particular need for this, please submit a feature request at https:
 	*/
 	function useContentOnlySectionEdit(clientId) {
 		const { isSectionBlock, isWithinSection, isWithinEditedSection, isEditingContentOnlySection, editedContentOnlySection } = (0, _wordpress_data.useSelect)((select) => {
-			const { isSectionBlock: _isSectionBlock, getParentSectionBlock, getEditedContentOnlySection, isWithinEditedContentOnlySection } = unlock$2(select(store));
+			const { isSectionBlock: _isSectionBlock, getParentSectionBlock, getEditedContentOnlySection, isWithinEditedContentOnlySection } = unlock$1(select(store));
 			const editedSection = getEditedContentOnlySection();
 			return {
 				isSectionBlock: _isSectionBlock(clientId),
@@ -96744,7 +96727,7 @@ If there's a particular need for this, please submit a feature request at https:
 			};
 		}, [clientId]);
 		const blockEditorActions = (0, _wordpress_data.useDispatch)(store);
-		const { editContentOnlySection, stopEditingContentOnlySection } = unlock$2(blockEditorActions);
+		const { editContentOnlySection, stopEditingContentOnlySection } = unlock$1(blockEditorActions);
 		return {
 			isSectionBlock,
 			isWithinSection,
@@ -97422,7 +97405,7 @@ If there's a particular need for this, please submit a feature request at https:
 // packages/block-editor/build-module/components/block-toolbar/block-toolbar-icon.mjs
 	function getBlockIconVariant({ select, clientIds }) {
 		if (!clientIds.length) return "default";
-		const { getBlockName, getBlockAttributes, getBlockParentsByBlockName, canRemoveBlocks, getTemplateLock, getBlockEditingMode, canEditBlock, isSectionBlock } = unlock$2(select(store));
+		const { getBlockName, getBlockAttributes, getBlockParentsByBlockName, canRemoveBlocks, getTemplateLock, getBlockEditingMode, canEditBlock, isSectionBlock } = unlock$1(select(store));
 		const { getBlockStyles } = select(_wordpress_blocks.store);
 		const hasTemplateLock = clientIds.some((id) => getTemplateLock(id) === "contentOnly");
 		const isSingleBlock = clientIds.length === 1;
@@ -97445,7 +97428,7 @@ If there's a particular need for this, please submit a feature request at https:
 	}
 	function getBlockIcon({ select, clientIds }) {
 		if (!clientIds.length) return (0, _wordpress_blocks.getBlockType)((0, _wordpress_blocks.getDefaultBlockName)())?.icon ?? block_default_default;
-		const { getBlockName, getBlockAttributes, getBlock, isSectionBlock } = unlock$2(select(store));
+		const { getBlockName, getBlockAttributes, getBlock, isSectionBlock } = unlock$1(select(store));
 		const _isSingleBlock = clientIds.length === 1;
 		const firstClientId = clientIds[0];
 		const blockAttributes = getBlockAttributes(firstClientId);
@@ -97530,7 +97513,7 @@ If there's a particular need for this, please submit a feature request at https:
 	function PrivateBlockToolbar({ hideDragHandle, focusOnMount, __experimentalInitialIndex, __experimentalOnIndexChange, variant = "unstyled", showPlaceholder = false }) {
 		const { blockClientId, blockClientIds, isDefaultEditingMode, blockType, toolbarKey, shouldShowVisualToolbar, showParentSelector, isUsingBindings, isSectionContainer, hasContentOnlyLocking, showShuffleButton, showSlots, showGroupButtons, showLockButtons, showBlockVisibilityButton, showSwitchSectionStyleButton, showStyleStateSlot, canEdit } = (0, _wordpress_data.useSelect)((select) => {
 			const { canEditBlock } = select(store);
-			const { getBlockName, getBlockMode, getSelectedBlockClientIds, isBlockValid, getBlockEditingMode, getBlockAttributes, getTemplateLock, getParentSectionBlock, getEnabledBlockParents, isZoomOut, isSectionBlock, getSelectedBlockStyleState, isResponsiveEditing } = unlock$2(select(store));
+			const { getBlockName, getBlockMode, getSelectedBlockClientIds, isBlockValid, getBlockEditingMode, getBlockAttributes, getTemplateLock, getParentSectionBlock, getEnabledBlockParents, isZoomOut, isSectionBlock, getSelectedBlockStyleState, isResponsiveEditing } = unlock$1(select(store));
 			const selectedBlockClientIds = getSelectedBlockClientIds();
 			const selectedBlockClientId = selectedBlockClientIds[0];
 			const parentSection = getParentSectionBlock(selectedBlockClientId);
@@ -97739,7 +97722,7 @@ If there's a particular need for this, please submit a feature request at https:
 	function ZoomOutModeInserters() {
 		const [isReady, setIsReady] = (0, _wordpress_element.useState)(false);
 		const { hasSelection, blockOrder, setInserterIsOpened, sectionRootClientId, selectedBlockClientId, blockInsertionPoint, insertionPointVisible } = (0, _wordpress_data.useSelect)((select) => {
-			const { getSettings, getBlockOrder, getSelectionStart, getSelectedBlockClientId, getSectionRootClientId, getBlockInsertionPoint, isBlockInsertionPointVisible } = unlock$2(select(store));
+			const { getSettings, getBlockOrder, getSelectionStart, getSelectedBlockClientId, getSectionRootClientId, getBlockInsertionPoint, isBlockInsertionPointVisible } = unlock$1(select(store));
 			const root = getSectionRootClientId();
 			return {
 				hasSelection: !!getSelectionStart().clientId,
@@ -97751,7 +97734,7 @@ If there's a particular need for this, please submit a feature request at https:
 				insertionPointVisible: isBlockInsertionPointVisible()
 			};
 		}, []);
-		const { showInsertionPoint } = unlock$2((0, _wordpress_data.useDispatch)(store));
+		const { showInsertionPoint } = unlock$1((0, _wordpress_data.useDispatch)(store));
 		(0, _wordpress_element.useEffect)(() => {
 			const timeout = setTimeout(() => {
 				setIsReady(true);
@@ -97788,7 +97771,7 @@ If there's a particular need for this, please submit a feature request at https:
 	*/
 	function useShowBlockTools() {
 		return (0, _wordpress_data.useSelect)((select) => {
-			const { getSelectedBlockClientId, getFirstMultiSelectedBlockClientId, getBlock, getBlockMode, getSettings, isTyping, isBlockInterfaceHidden } = unlock$2(select(store));
+			const { getSelectedBlockClientId, getFirstMultiSelectedBlockClientId, getBlock, getBlockMode, getSettings, isTyping, isBlockInterfaceHidden } = unlock$1(select(store));
 			const clientId = getSelectedBlockClientId() || getFirstMultiSelectedBlockClientId();
 			const block = getBlock(clientId);
 			const hasSelectedBlock = !!clientId && !!block;
@@ -97803,7 +97786,7 @@ If there's a particular need for this, please submit a feature request at https:
 
 // packages/block-editor/build-module/components/block-tools/index.mjs
 	function selector(select) {
-		const { getSelectedBlockClientId, getFirstMultiSelectedBlockClientId, getSettings, isTyping, isDragging, isZoomOut, getViewportModalClientIds } = unlock$2(select(store));
+		const { getSelectedBlockClientId, getFirstMultiSelectedBlockClientId, getSettings, isTyping, isDragging, isZoomOut, getViewportModalClientIds } = unlock$1(select(store));
 		return {
 			clientId: getSelectedBlockClientId() || getFirstMultiSelectedBlockClientId(),
 			hasFixedToolbar: getSettings().hasFixedToolbar,
@@ -97826,13 +97809,13 @@ If there's a particular need for this, please submit a feature request at https:
 	function BlockTools({ children, __unstableContentRef, ...props }) {
 		const { clientId, hasFixedToolbar, isTyping, isZoomOutMode, isDragging, viewportModalClientIds, blockVisibilitySetting } = (0, _wordpress_data.useSelect)(selector, []);
 		const isMatch = (0, _wordpress_keyboard_shortcuts.__unstableUseShortcutEventMatch)();
-		const { getBlocksByClientId, getSelectedBlockClientIds, getBlockIndex, getBlockRootClientId, getBlockEditingMode, getBlockName, isGroupable, getEditedContentOnlySection, canEditBlock, canEditBlocksVisibility } = unlock$2((0, _wordpress_data.useSelect)(store));
+		const { getBlocksByClientId, getSelectedBlockClientIds, getBlockIndex, getBlockRootClientId, getBlockEditingMode, getBlockName, isGroupable, getEditedContentOnlySection, canEditBlock, canEditBlocksVisibility } = unlock$1((0, _wordpress_data.useSelect)(store));
 		const { getGroupingBlockName } = (0, _wordpress_data.useSelect)(_wordpress_blocks.store);
 		const { showEmptyBlockSideInserter, showBlockToolbarPopover } = useShowBlockTools();
 		const pasteStyles = usePasteStyles();
 		const [renamingBlockClientId, setRenamingBlockClientId] = (0, _wordpress_element.useState)(null);
 		const { canRename } = useBlockRename(getBlockName(getSelectedBlockClientIds()[0]));
-		const { duplicateBlocks, removeBlocks, replaceBlocks, insertAfterBlock, insertBeforeBlock, selectBlock, moveBlocksUp, moveBlocksDown, expandBlock, stopEditingContentOnlySection, showViewportModal, hideViewportModal } = unlock$2((0, _wordpress_data.useDispatch)(store));
+		const { duplicateBlocks, removeBlocks, replaceBlocks, insertAfterBlock, insertBeforeBlock, selectBlock, moveBlocksUp, moveBlocksDown, expandBlock, stopEditingContentOnlySection, showViewportModal, hideViewportModal } = unlock$1((0, _wordpress_data.useDispatch)(store));
 		function onKeyDown(event) {
 			if (event.defaultPrevented) return;
 			if (isMatch("core/block-editor/move-up", event) || isMatch("core/block-editor/move-down", event)) {
@@ -98194,7 +98177,7 @@ If there's a particular need for this, please submit a feature request at https:
 				blockVisibilitySetting: getSettings().__experimentalFeatures?.blockVisibility?.allowEditing
 			};
 		}, []);
-		const { canInsertBlockType, getBlockRootClientId, getBlocksByClientId, canRemoveBlocks, isBlockHiddenAnywhere, canEditBlocksVisibility } = unlock$2((0, _wordpress_data.useSelect)(store));
+		const { canInsertBlockType, getBlockRootClientId, getBlocksByClientId, canRemoveBlocks, isBlockHiddenAnywhere, canEditBlocksVisibility } = unlock$1((0, _wordpress_data.useSelect)(store));
 		const { getGroupingBlockName } = (0, _wordpress_data.useSelect)(_wordpress_blocks.store);
 		const blocks = getBlocksByClientId(clientIds);
 		const blockEditorDispatch = (0, _wordpress_data.useDispatch)(store);
@@ -98216,7 +98199,7 @@ If there's a particular need for this, please submit a feature request at https:
 			isLoading: false,
 			commands: []
 		};
-		const { showViewportModal } = unlock$2(blockEditorDispatch);
+		const { showViewportModal } = unlock$1(blockEditorDispatch);
 		const rootClientId = getBlockRootClientId(clientIds[0]);
 		const canDuplicate = blocks.every((block) => {
 			return !!block && (0, _wordpress_blocks.hasBlockSupport)(block.name, "multiple", true) && canInsertBlockType(block.name, rootClientId);
@@ -98327,7 +98310,7 @@ If there's a particular need for this, please submit a feature request at https:
 			localRef,
 			useTypingObserver()
 		]);
-		const zoomLevel = (0, _wordpress_data.useSelect)((select) => unlock$2(select(store)).getZoomLevel(), []);
+		const zoomLevel = (0, _wordpress_data.useSelect)((select) => unlock$1(select(store)).getZoomLevel(), []);
 		const zoomOutIframeProps = zoomLevel !== 100 && !isTabletViewport ? {
 			scale: zoomLevel,
 			frameSize: "40px"
@@ -98540,7 +98523,7 @@ If there's a particular need for this, please submit a feature request at https:
 		const insertedBlockClientId = useInsertedBlockClientId();
 		const instanceId = (0, _wordpress_compose.useInstanceId)(Appender);
 		const { directInsert, hideInserter } = (0, _wordpress_data.useSelect)((select) => {
-			const { getBlockListSettings, getTemplateLock, isZoomOut } = unlock$2(select(store));
+			const { getBlockListSettings, getTemplateLock, isZoomOut } = unlock$1(select(store));
 			const directInsertValue = getBlockListSettings(clientId)?.directInsert || false;
 			const templateLock = getTemplateLock(clientId);
 			return {
@@ -98716,7 +98699,7 @@ If there's a particular need for this, please submit a feature request at https:
 			context: "list-view"
 		});
 		const { icon, anchor, isSticky, isLocked } = (0, _wordpress_data.useSelect)((select) => {
-			const { getBlockName, getBlockAttributes, getBlock, isSectionBlock, isLockedBlock } = unlock$2(select(store));
+			const { getBlockName, getBlockAttributes, getBlock, isSectionBlock, isLockedBlock } = unlock$1(select(store));
 			const { getBlockType, getActiveBlockVariation } = select(_wordpress_blocks.store);
 			const attributes = getBlockAttributes(clientId);
 			const blockName = getBlockName(clientId);
@@ -99000,13 +98983,13 @@ If there's a particular need for this, please submit a feature request at https:
 		const [isRenameModalOpen, setIsRenameModalOpen] = (0, _wordpress_element.useState)(false);
 		const isFirstSelectedBlock = isSelected && selectedClientIds[0] === clientId;
 		const isLastSelectedBlock = isSelected && selectedClientIds[selectedClientIds.length - 1] === clientId;
-		const { toggleBlockHighlight, duplicateBlocks, multiSelect, replaceBlocks, removeBlocks, insertAfterBlock, insertBeforeBlock, showViewportModal, stopEditingContentOnlySection } = unlock$2((0, _wordpress_data.useDispatch)(store));
+		const { toggleBlockHighlight, duplicateBlocks, multiSelect, replaceBlocks, removeBlocks, insertAfterBlock, insertBeforeBlock, showViewportModal, stopEditingContentOnlySection } = unlock$1((0, _wordpress_data.useDispatch)(store));
 		const debouncedToggleBlockHighlight = (0, _wordpress_compose.useDebounce)(toggleBlockHighlight, 50);
-		const { canInsertBlockType, getSelectedBlockClientIds, getPreviousBlockClientId, getBlockRootClientId, getBlockOrder, getBlockParents, getBlockEditingMode, getBlocksByClientId, canEditBlock, canMoveBlock, canRemoveBlocks, isGroupable, canEditBlocksVisibility } = unlock$2((0, _wordpress_data.useSelect)(store));
+		const { canInsertBlockType, getSelectedBlockClientIds, getPreviousBlockClientId, getBlockRootClientId, getBlockOrder, getBlockParents, getBlockEditingMode, getBlocksByClientId, canEditBlock, canMoveBlock, canRemoveBlocks, isGroupable, canEditBlocksVisibility } = unlock$1((0, _wordpress_data.useSelect)(store));
 		const { getGroupingBlockName } = (0, _wordpress_data.useSelect)(_wordpress_blocks.store);
 		const pasteStyles = usePasteStyles();
 		const { blockName, blockVisibility, blockEditingMode, allowRightClickOverrides, editedSection, viewportSettings, blockVisibilitySetting, positionLabel, isSynced, isLocked } = (0, _wordpress_data.useSelect)((select) => {
-			const { getBlockName, getBlockAttributes, getBlockEditingMode: getBlockEditingModeForClientId, getSettings, getEditedContentOnlySection, isSyncedBlock, isLockedBlock } = unlock$2(select(store));
+			const { getBlockName, getBlockAttributes, getBlockEditingMode: getBlockEditingModeForClientId, getSettings, getEditedContentOnlySection, isSyncedBlock, isLockedBlock } = unlock$1(select(store));
 			const settings = getSettings();
 			const attributes = getBlockAttributes(clientId);
 			return {
@@ -99366,7 +99349,7 @@ If there's a particular need for this, please submit a feature request at https:
 				canParentExpand: true,
 				isParentSynced: false
 			};
-			const { canEditBlock, isSyncedBlock } = unlock$2(select(store));
+			const { canEditBlock, isSyncedBlock } = unlock$1(select(store));
 			return {
 				canParentExpand: canEditBlock(parentId),
 				isParentSynced: isSyncedBlock(parentId)
@@ -99703,7 +99686,7 @@ If there's a particular need for this, please submit a feature request at https:
 // packages/block-editor/build-module/components/list-view/use-list-view-client-ids.mjs
 	function useListViewClientIds({ blocks, rootClientId }) {
 		return (0, _wordpress_data.useSelect)((select) => {
-			const { getDraggedBlockClientIds, getSelectedBlockClientIds, getListViewClientIdsTree } = unlock$2(select(store));
+			const { getDraggedBlockClientIds, getSelectedBlockClientIds, getListViewClientIdsTree } = unlock$1(select(store));
 			return {
 				selectedClientIds: getSelectedBlockClientIds(),
 				draggedClientIds: getDraggedBlockClientIds(),
@@ -99715,7 +99698,7 @@ If there's a particular need for this, please submit a feature request at https:
 // packages/block-editor/build-module/components/list-view/use-list-view-collapse-items.mjs
 	function useListViewCollapseItems({ updateExpansion }) {
 		const { expandedBlock, getBlockParents } = (0, _wordpress_data.useSelect)((select) => {
-			const { getBlockParents: _getBlockParents, getExpandedBlock } = unlock$2(select(store));
+			const { getBlockParents: _getBlockParents, getExpandedBlock } = unlock$1(select(store));
 			return {
 				expandedBlock: getExpandedBlock(),
 				getBlockParents: _getBlockParents
@@ -100960,10 +100943,10 @@ If there's a particular need for this, please submit a feature request at https:
 		const { replaceBlocks, updateBlockAttributes } = (0, _wordpress_data.useDispatch)(store);
 		const { activeBlockVariation, variations, canEdit, isContentOnly, isSection } = (0, _wordpress_data.useSelect)((select) => {
 			const { getActiveBlockVariation, getBlockVariations } = select(_wordpress_blocks.store);
-			const { getBlockName, getBlockAttributes, getBlockEditingMode, isSectionBlock } = unlock$2(select(store));
+			const { getBlockName, getBlockAttributes, getBlockEditingMode, isSectionBlock } = unlock$1(select(store));
 			const { canEditBlock } = select(store);
 			const name = blockClientId && getBlockName(blockClientId);
-			const { hasContentRoleAttribute } = unlock$2(select(_wordpress_blocks.store));
+			const { hasContentRoleAttribute } = unlock$1(select(_wordpress_blocks.store));
 			const isContentBlock = hasContentRoleAttribute(name);
 			return {
 				activeBlockVariation: getActiveBlockVariation(name, getBlockAttributes(blockClientId), "transform"),
@@ -101776,7 +101759,7 @@ If there's a particular need for this, please submit a feature request at https:
 	var color_palette_default = with_color_context_default(_wordpress_components.ColorPalette);
 
 // packages/block-editor/build-module/components/colors-gradients/control.mjs
-	const { Tabs: WCTabs$1 } = unlock$2(_wordpress_components.privateApis);
+	const { Tabs: WCTabs$1 } = unlock$1(_wordpress_components.privateApis);
 	const colorsAndGradientKeys$1 = [
 		"colors",
 		"disableCustomColors",
@@ -107043,7 +107026,7 @@ If there's a particular need for this, please submit a feature request at https:
 	}
 
 // packages/block-editor/build-module/components/url-input/index.mjs
-	const { ValidatedInputControl: WCValidatedInputControl } = unlock$2(_wordpress_components.privateApis);
+	const { ValidatedInputControl: WCValidatedInputControl } = unlock$1(_wordpress_components.privateApis);
 	const noop$3 = () => {};
 	/**
 	* Whether the argument is a function.
@@ -107337,7 +107320,7 @@ If there's a particular need for this, please submit a feature request at https:
 	}
 
 // packages/block-editor/build-module/components/url-popover/index.mjs
-	const { __experimentalPopoverLegacyPositionToPlacement } = unlock$2(_wordpress_components.privateApis);
+	const { __experimentalPopoverLegacyPositionToPlacement } = unlock$1(_wordpress_components.privateApis);
 	const DEFAULT_PLACEMENT = "bottom";
 	const URLPopover = (0, _wordpress_element.forwardRef)(({ additionalControls, children, renderSettings, placement, focusOnMount = "firstElement", position, ...popoverProps }, ref) => {
 		if (position !== void 0) (0, _wordpress_deprecated.default)("`position` prop in wp.blockEditor.URLPopover", {
@@ -107723,7 +107706,7 @@ If there's a particular need for this, please submit a feature request at https:
 	};
 
 // packages/block-editor/build-module/components/rich-text/event-listeners/before-input-rules.mjs
-	const { subscribeOwnedListener: subscribeOwnedListener$8 } = unlock$2(_wordpress_rich_text.privateApis);
+	const { subscribeOwnedListener: subscribeOwnedListener$8 } = unlock$1(_wordpress_rich_text.privateApis);
 	/**
 	* When typing over a selection, the selection will we wrapped by a matching
 	* character pair. The second character is optional, it defaults to the first
@@ -107777,7 +107760,7 @@ If there's a particular need for this, please submit a feature request at https:
 	}
 
 // packages/block-editor/build-module/components/rich-text/event-listeners/input-rules.mjs
-	const { subscribeOwnedListener: subscribeOwnedListener$7 } = unlock$2(_wordpress_rich_text.privateApis);
+	const { subscribeOwnedListener: subscribeOwnedListener$7 } = unlock$1(_wordpress_rich_text.privateApis);
 	function findSelection(blocks) {
 		let i = blocks.length;
 		while (i--) {
@@ -107856,7 +107839,7 @@ If there's a particular need for this, please submit a feature request at https:
 	};
 
 // packages/block-editor/build-module/components/rich-text/event-listeners/insert-replacement-text.mjs
-	const { subscribeOwnedListener: subscribeOwnedListener$6 } = unlock$2(_wordpress_rich_text.privateApis);
+	const { subscribeOwnedListener: subscribeOwnedListener$6 } = unlock$1(_wordpress_rich_text.privateApis);
 	/**
 	* When the browser is about to auto correct, add an undo level so the user can
 	* revert the change.
@@ -107873,7 +107856,7 @@ If there's a particular need for this, please submit a feature request at https:
 	};
 
 // packages/block-editor/build-module/components/rich-text/event-listeners/remove-browser-shortcuts.mjs
-	const { subscribeOwnedListener: subscribeOwnedListener$5 } = unlock$2(_wordpress_rich_text.privateApis);
+	const { subscribeOwnedListener: subscribeOwnedListener$5 } = unlock$1(_wordpress_rich_text.privateApis);
 	/**
 	* Hook to prevent default behaviors for key combinations otherwise handled
 	* internally by RichText.
@@ -107886,7 +107869,7 @@ If there's a particular need for this, please submit a feature request at https:
 	};
 
 // packages/block-editor/build-module/components/rich-text/event-listeners/shortcuts.mjs
-	const { subscribeOwnedListener: subscribeOwnedListener$4 } = unlock$2(_wordpress_rich_text.privateApis);
+	const { subscribeOwnedListener: subscribeOwnedListener$4 } = unlock$1(_wordpress_rich_text.privateApis);
 	const shortcuts = (props) => (element) => {
 		const { keyboardShortcuts } = props.current;
 		function onKeyDown(event) {
@@ -107896,7 +107879,7 @@ If there's a particular need for this, please submit a feature request at https:
 	};
 
 // packages/block-editor/build-module/components/rich-text/event-listeners/input-events.mjs
-	const { subscribeOwnedListener: subscribeOwnedListener$3 } = unlock$2(_wordpress_rich_text.privateApis);
+	const { subscribeOwnedListener: subscribeOwnedListener$3 } = unlock$1(_wordpress_rich_text.privateApis);
 	const inputEventsListener = (props) => (element) => {
 		const { inputEvents } = props.current;
 		function onInput(event) {
@@ -107906,8 +107889,8 @@ If there's a particular need for this, please submit a feature request at https:
 	};
 
 // packages/block-editor/build-module/components/rich-text/event-listeners/paste-handler.mjs
-	const { subscribeDelegatedListener: subscribeDelegatedListener$1 } = unlock$2(_wordpress_compose.privateApis);
-	const { ownsSelection: ownsSelection$1 } = unlock$2(_wordpress_rich_text.privateApis);
+	const { subscribeDelegatedListener: subscribeDelegatedListener$1 } = unlock$1(_wordpress_compose.privateApis);
+	const { ownsSelection: ownsSelection$1 } = unlock$1(_wordpress_rich_text.privateApis);
 	/**
 	* Creates the paste listener of a field, which also inserts text dropped on
 	* it.
@@ -108013,7 +107996,7 @@ If there's a particular need for this, please submit a feature request at https:
 	};
 
 // packages/block-editor/build-module/components/rich-text/event-listeners/delete.mjs
-	const { subscribeOwnedListener: subscribeOwnedListener$2 } = unlock$2(_wordpress_rich_text.privateApis);
+	const { subscribeOwnedListener: subscribeOwnedListener$2 } = unlock$1(_wordpress_rich_text.privateApis);
 	const deleteListener = (props) => (element) => {
 		function onKeyDown(event) {
 			const { keyCode } = event;
@@ -108033,8 +108016,8 @@ If there's a particular need for this, please submit a feature request at https:
 	};
 
 // packages/block-editor/build-module/components/rich-text/event-listeners/enter.mjs
-	const { subscribeOwnedListener: subscribeOwnedListener$1, ownsSelection } = unlock$2(_wordpress_rich_text.privateApis);
-	const { subscribeDelegatedListener } = unlock$2(_wordpress_compose.privateApis);
+	const { subscribeOwnedListener: subscribeOwnedListener$1, ownsSelection } = unlock$1(_wordpress_rich_text.privateApis);
+	const { subscribeDelegatedListener } = unlock$1(_wordpress_compose.privateApis);
 	const enter = (props) => (element) => {
 		function onBeforeInput(event) {
 			const { inputType } = event;
@@ -108150,7 +108133,7 @@ If there's a particular need for this, please submit a feature request at https:
 	}
 
 // packages/block-editor/build-module/components/rich-text/multiline.mjs
-	const { subscribeOwnedListener } = unlock$2(_wordpress_rich_text.privateApis);
+	const { subscribeOwnedListener } = unlock$1(_wordpress_rich_text.privateApis);
 	function useEnterRef(props) {
 		const registry = (0, _wordpress_data.useRegistry)();
 		const { getSelectionStart, getSelectionEnd } = (0, _wordpress_data.useSelect)(store);
@@ -108299,7 +108282,7 @@ If there's a particular need for this, please submit a feature request at https:
 	}
 
 // packages/block-editor/build-module/components/rich-text/index.mjs
-	const { useRichText, getDomPositionKey, KeyboardShortcutContext, InputEventContext, RichTextShortcut: UntypedRichTextShortcut, RichTextInputEvent: UntypedRichTextInputEvent } = unlock$2(_wordpress_rich_text.privateApis);
+	const { useRichText, getDomPositionKey, KeyboardShortcutContext, InputEventContext, RichTextShortcut: UntypedRichTextShortcut, RichTextInputEvent: UntypedRichTextInputEvent } = unlock$1(_wordpress_rich_text.privateApis);
 	const RichTextShortcut = UntypedRichTextShortcut;
 	const RichTextInputEvent = UntypedRichTextInputEvent;
 	const instanceIdKey = Symbol("instanceId");
@@ -108383,7 +108366,7 @@ If there's a particular need for this, please submit a feature request at https:
 			};
 			const selectIsEditingHost = (disableBoundBlock) => {
 				if (readOnly || disableBoundBlock || shouldDisableForPattern || !hasDefaultEditingMode || !isBlockSelected) return false;
-				const { getSelectedBlockClientId, canHostEditableRoot } = unlock$2(select(store));
+				const { getSelectedBlockClientId, canHostEditableRoot } = unlock$1(select(store));
 				return canHostEditableRoot(getSelectedBlockClientId());
 			};
 			const bindings = selectBindings();
@@ -109617,7 +109600,7 @@ If there's a particular need for this, please submit a feature request at https:
 		const dropdownMenuProps = useToolsPanelDropdownMenuProps$1();
 		function resetPosition() {
 			if (!selectedClientIds?.length || !selectedBlocks?.length) return;
-			const { getSelectedBlockStyleState } = unlock$2(registry.select(store));
+			const { getSelectedBlockStyleState } = unlock$1(registry.select(store));
 			const attributesByClientId = Object.fromEntries(selectedBlocks?.map(({ clientId, attributes }) => {
 				const viewport = getPositionStateViewport(getSelectedBlockStyleState(clientId));
 				const style = { ...attributes?.style };
@@ -109826,7 +109809,7 @@ If there's a particular need for this, please submit a feature request at https:
 	function useSettingsForBlockElement(parentSettings, blockName, element) {
 		const { supportedStyles, supports } = (0, _wordpress_data.useSelect)((select) => {
 			return {
-				supportedStyles: unlock$2(select(_wordpress_blocks.store)).getSupportedStyles(blockName, element),
+				supportedStyles: unlock$1(select(_wordpress_blocks.store)).getSupportedStyles(blockName, element),
 				supports: select(_wordpress_blocks.store).getBlockType(blockName)?.supports
 			};
 		}, [blockName, element]);
@@ -110431,7 +110414,7 @@ If there's a particular need for this, please submit a feature request at https:
 	}
 
 // packages/block-editor/build-module/hooks/block-style-variation.mjs
-	const { getVariationStyle, transformToStylesWithTextClipBase } = unlock$2(privateApis$32);
+	const { getVariationStyle, transformToStylesWithTextClipBase } = unlock$1(privateApis$32);
 	const VARIATION_PREFIX$1 = "is-style-";
 	function getVariationMatches(className) {
 		if (!className) return [];
@@ -110472,7 +110455,7 @@ If there's a particular need for this, please submit a feature request at https:
 	* @return An array of new block variation overrides.
 	*/
 	function BlockStyleVariationOverridesWithConfig({ config }) {
-		const { overrides } = (0, _wordpress_data.useSelect)((select) => ({ overrides: unlock$2(select(store)).getStyleOverrides() }), []);
+		const { overrides } = (0, _wordpress_data.useSelect)((select) => ({ overrides: unlock$1(select(store)).getStyleOverrides() }), []);
 		const { getBlockName } = (0, _wordpress_data.useSelect)(store);
 		const overridesWithConfig = (0, _wordpress_element.useMemo)(() => {
 			if (!overrides?.length) return;
@@ -110586,7 +110569,7 @@ If there's a particular need for this, please submit a feature request at https:
 	};
 
 // packages/block-editor/build-module/components/global-styles/inherited-value-context.mjs
-	const { resolveStyle } = unlock$2(privateApis$32);
+	const { resolveStyle } = unlock$1(privateApis$32);
 	/**
 	* Reads the Global Styles payload and returns it as a `GlobalStylesConfig`
 	* (`{ styles, _links }`), the shape `resolveStyle` expects. `_links` carries
@@ -114150,7 +114133,7 @@ If there's a particular need for this, please submit a feature request at https:
 		const hasTextAlignControl = useBlockSettings(blockName)?.typography?.textAlign;
 		const blockEditingMode = useBlockEditingMode();
 		const { selectedState, isResponsiveEditing } = (0, _wordpress_data.useSelect)((select) => {
-			const { getSelectedBlockStyleState, isResponsiveEditing: getIsResponsiveEditing } = unlock$2(select(store));
+			const { getSelectedBlockStyleState, isResponsiveEditing: getIsResponsiveEditing } = unlock$1(select(store));
 			return {
 				selectedState: getSelectedBlockStyleState(clientId),
 				isResponsiveEditing: getIsResponsiveEditing()
@@ -114867,7 +114850,7 @@ If there's a particular need for this, please submit a feature request at https:
 	function BlockQuickNavigationItem({ clientId, onSelect, onSwitchToListView, hasListViewTab }) {
 		const blockInformation = useBlockDisplayInformation(clientId);
 		const { isSelected, childBlocks, shouldRenderListView, isNestedListView, blockName } = (0, _wordpress_data.useSelect)((select) => {
-			const { isBlockSelected, hasSelectedInnerBlock, getBlockOrder, getBlockName, getBlockParents, shouldRenderBlockListView } = unlock$2(select(store));
+			const { isBlockSelected, hasSelectedInnerBlock, getBlockOrder, getBlockName, getBlockParents, shouldRenderBlockListView } = unlock$1(select(store));
 			const _blockName = getBlockName(clientId);
 			return {
 				isSelected: isBlockSelected(clientId) || hasSelectedInnerBlock(clientId, true),
@@ -114930,18 +114913,18 @@ If there's a particular need for this, please submit a feature request at https:
 	};
 
 // packages/block-editor/build-module/components/inspector-controls-tabs/index.mjs
-	const { Tabs: WCTabs } = unlock$2(_wordpress_components.privateApis);
+	const { Tabs: WCTabs } = unlock$1(_wordpress_components.privateApis);
 	function InspectorControlsTabs({ blockName, clientId, hasBlockStyles, tabs, isSectionBlock, contentClientIds }) {
 		const listViewRef = (0, _wordpress_element.useRef)(null);
 		const showIconLabels = (0, _wordpress_data.useSelect)((select) => {
 			return select(_wordpress_preferences.store).get("core", "showIconLabels");
 		}, []);
-		const { requestedTab } = (0, _wordpress_data.useSelect)((select) => ({ requestedTab: unlock$2(select(store)).getRequestedInspectorTab() }));
+		const { requestedTab } = (0, _wordpress_data.useSelect)((select) => ({ requestedTab: unlock$1(select(store)).getRequestedInspectorTab() }));
 		const [selectedTabId, setSelectedTabId] = (0, _wordpress_element.useState)(() => requestedTab?.tabName ?? tabs[0]?.name);
 		const hasUserSelectionRef = (0, _wordpress_element.useRef)(false);
 		const isProgrammaticSwitchRef = (0, _wordpress_element.useRef)(false);
 		const { __unstableSetOpenListViewPanel: setOpenListViewPanel, __unstableIncrementListViewExpandRevision: incrementListViewExpandRevision, __unstableSetAllListViewPanelsOpen: setAllListViewPanelsOpen } = (0, _wordpress_data.useDispatch)(store);
-		const { clearRequestedInspectorTab } = unlock$2((0, _wordpress_data.useDispatch)(store));
+		const { clearRequestedInspectorTab } = unlock$1((0, _wordpress_data.useDispatch)(store));
 		(0, _wordpress_element.useEffect)(() => {
 			hasUserSelectionRef.current = false;
 		}, [clientId]);
@@ -115285,7 +115268,7 @@ If there's a particular need for this, please submit a feature request at https:
 	}
 
 // packages/block-editor/build-module/hooks/states.mjs
-	const { getViewportBreakpoints } = unlock$2(privateApis$32);
+	const { getViewportBreakpoints } = unlock$1(privateApis$32);
 	const PSEUDO_STATE_LABELS = {
 		":hover": (0, _wordpress_i18n._x)("Hover", "Name for the CSS pseudo-class selector"),
 		":focus": (0, _wordpress_i18n._x)("Focus", "Name for the CSS pseudo-class selector"),
@@ -115473,7 +115456,7 @@ If there's a particular need for this, please submit a feature request at https:
 	}
 	function BlockInspector() {
 		const { selectedBlockCount, renderedBlockName, renderedBlockClientId, blockType, isSectionBlock, isSectionBlockInSelection, hasBlockStyles, editedContentOnlySection, blockEditingMode, selectedBlockStyleState, showStateOnCanvas, isResponsiveEditing, blockStatesEditingEnabled } = (0, _wordpress_data.useSelect)((select) => {
-			const { getSettings, getSelectedBlockClientId, getSelectedBlockClientIds, getSelectedBlockCount, getBlockName, getParentSectionBlock, isSectionBlock: _isSectionBlock, getEditedContentOnlySection, isWithinEditedContentOnlySection, getBlockEditingMode, getSelectedBlockStyleState, isSelectedBlockStyleStateShownOnCanvas, isResponsiveEditing: _isResponsiveEditing } = unlock$2(select(store));
+			const { getSettings, getSelectedBlockClientId, getSelectedBlockClientIds, getSelectedBlockCount, getBlockName, getParentSectionBlock, isSectionBlock: _isSectionBlock, getEditedContentOnlySection, isWithinEditedContentOnlySection, getBlockEditingMode, getSelectedBlockStyleState, isSelectedBlockStyleStateShownOnCanvas, isResponsiveEditing: _isResponsiveEditing } = unlock$1(select(store));
 			const { getBlockStyles } = select(_wordpress_blocks.store);
 			const _selectedBlockClientId = getSelectedBlockClientId();
 			const _renderedBlockClientId = isWithinEditedContentOnlySection(_selectedBlockClientId) ? _selectedBlockClientId : getParentSectionBlock(_selectedBlockClientId) || _selectedBlockClientId;
@@ -115500,7 +115483,7 @@ If there's a particular need for this, please submit a feature request at https:
 		}, []);
 		const contentClientIds = (0, _wordpress_data.useSelect)((select) => {
 			if (!isSectionBlock || !renderedBlockClientId) return [];
-			const { getClientIdsOfDescendants, getBlockEditingMode, shouldRenderBlockListView } = unlock$2(select(store));
+			const { getClientIdsOfDescendants, getBlockEditingMode, shouldRenderBlockListView } = unlock$1(select(store));
 			const descendants = getClientIdsOfDescendants(renderedBlockClientId);
 			const listViewDescendants = /* @__PURE__ */ new Set();
 			descendants.forEach((clientId) => {
@@ -115586,7 +115569,7 @@ If there's a particular need for this, please submit a feature request at https:
 		const parentBlockInformation = useBlockDisplayInformation(editedContentOnlySection);
 		const blockInformation = useBlockDisplayInformation(renderedBlockClientId);
 		const isBlockSynced = blockInformation.isSynced;
-		const { setSelectedBlockStyleState, setSelectedBlockStyleStateCanvasPreview } = unlock$2((0, _wordpress_data.useDispatch)(store));
+		const { setSelectedBlockStyleState, setSelectedBlockStyleStateCanvasPreview } = unlock$1((0, _wordpress_data.useDispatch)(store));
 		const onBlockStyleStateChange = (value) => {
 			setSelectedBlockStyleState(renderedBlockClientId, value);
 		};
@@ -116138,7 +116121,7 @@ If there's a particular need for this, please submit a feature request at https:
 		});
 	}
 	function usePrivateStyleOverride({ id, css, assets, __unstableType, variation, clientId } = {}) {
-		const { setStyleOverride, deleteStyleOverride } = unlock$2((0, _wordpress_data.useDispatch)(store));
+		const { setStyleOverride, deleteStyleOverride } = unlock$1((0, _wordpress_data.useDispatch)(store));
 		const registry = (0, _wordpress_data.useRegistry)();
 		const fallbackId = (0, _wordpress_element.useId)();
 		(0, _wordpress_element.useEffect)(() => {
@@ -119569,7 +119552,7 @@ If there's a particular need for this, please submit a feature request at https:
 	const SPACING_SUPPORT_KEY = "spacing";
 	function useVisualizer() {
 		const [property, setProperty] = (0, _wordpress_element.useState)(false);
-		const { hideBlockInterface, showBlockInterface } = unlock$2((0, _wordpress_data.useDispatch)(store));
+		const { hideBlockInterface, showBlockInterface } = unlock$1((0, _wordpress_data.useDispatch)(store));
 		(0, _wordpress_element.useEffect)(() => {
 			if (!property) showBlockInterface();
 			else hideBlockInterface();
@@ -119764,7 +119747,7 @@ If there's a particular need for this, please submit a feature request at https:
 	}
 
 // packages/block-editor/build-module/hooks/style.mjs
-	const { getResponsiveMediaQueries: getResponsiveMediaQueries$3 } = unlock$2(privateApis$32);
+	const { getResponsiveMediaQueries: getResponsiveMediaQueries$3 } = unlock$1(privateApis$32);
 	const BORDER_SIDES = [
 		"Top",
 		"Right",
@@ -120380,7 +120363,7 @@ If there's a particular need for this, please submit a feature request at https:
 		const [viewportSettings] = useSettings("viewport");
 		const { globalBlockStyles, className, selectedState, showStateOnCanvas } = (0, _wordpress_data.useSelect)((select) => {
 			const blockEditorSelect = select(store);
-			const { getSelectedBlockStyleState, isSelectedBlockStyleStateShownOnCanvas } = unlock$2(blockEditorSelect);
+			const { getSelectedBlockStyleState, isSelectedBlockStyleStateShownOnCanvas } = unlock$1(blockEditorSelect);
 			return {
 				globalBlockStyles: blockEditorSelect.getSettings()?.[globalStylesDataKey]?.blocks?.[name],
 				className: blockEditorSelect.getBlockAttributes(clientId)?.className,
@@ -120563,7 +120546,7 @@ If there's a particular need for this, please submit a feature request at https:
 	(0, _wordpress_hooks.addFilter)("blocks.registerBlockType", "core/settings/addAttribute", addAttribute$1);
 
 // packages/block-editor/build-module/hooks/duotone.mjs
-	const { getDuotoneFilter: getDuotoneFilter$1, getDuotoneStylesheet, getDuotoneUnsetStylesheet } = unlock$2(privateApis$32);
+	const { getDuotoneFilter: getDuotoneFilter$1, getDuotoneStylesheet, getDuotoneUnsetStylesheet } = unlock$1(privateApis$32);
 	const EMPTY_ARRAY = [];
 	const isSafari = window?.navigator.userAgent && window.navigator.userAgent.includes("Safari") && !window.navigator.userAgent.includes("Chrome") && !window.navigator.userAgent.includes("Chromium");
 	D([e]);
@@ -120790,7 +120773,7 @@ If there's a particular need for this, please submit a feature request at https:
 	(0, _wordpress_hooks.addFilter)("blocks.registerBlockType", "core/textShadow/addAttribute", addAttributes);
 
 // packages/block-editor/build-module/hooks/custom-css.mjs
-	const { getResponsiveMediaQueries: getResponsiveMediaQueries$2 } = unlock$2(privateApis$32);
+	const { getResponsiveMediaQueries: getResponsiveMediaQueries$2 } = unlock$1(privateApis$32);
 	const CUSTOM_CSS_INSTANCE_REFERENCE = {};
 	const EMPTY_STYLE = {};
 	function hasCustomCSSString(node) {
@@ -120907,7 +120890,7 @@ If there's a particular need for this, please submit a feature request at https:
 	function CustomCSSEdit({ clientId, name, setAttributes }) {
 		const { style, canEditCSS, selectedState } = (0, _wordpress_data.useSelect)((select) => {
 			const blockEditorSelect = select(store);
-			const { getSelectedBlockStyleState } = unlock$2(blockEditorSelect);
+			const { getSelectedBlockStyleState } = unlock$1(blockEditorSelect);
 			return {
 				style: blockEditorSelect.getBlockAttributes(clientId)?.style || EMPTY_STYLE,
 				canEditCSS: blockEditorSelect.getSettings().canEditCSS,
@@ -121002,7 +120985,7 @@ If there's a particular need for this, please submit a feature request at https:
 		"rowStart",
 		"rowSpan"
 	];
-	const { getResponsiveMediaQueries: getResponsiveMediaQueries$1 } = unlock$2(privateApis$32);
+	const { getResponsiveMediaQueries: getResponsiveMediaQueries$1 } = unlock$1(privateApis$32);
 	function getDefaultLayout(layoutBlockSupport = {}, blockVariation) {
 		const defaultBlockLayout = layoutBlockSupport?.default;
 		return blockVariation?.attributes?.layout ?? defaultBlockLayout;
@@ -121152,7 +121135,7 @@ If there's a particular need for this, please submit a feature request at https:
 	function LayoutPanelPure({ layout, style, setAttributes, name: blockName, clientId }) {
 		const { layout: layoutSettings } = useBlockSettings(blockName);
 		const { themeSupportsLayout, activeBlockVariation, selectedState, isResponsiveEditing, hasMixedLayoutTypes } = (0, _wordpress_data.useSelect)((select) => {
-			const { getBlockAttributes, getMultiSelectedBlockClientIds, getSettings, getSelectedBlockStyleState, isResponsiveEditing: getIsResponsiveEditing } = unlock$2(select(store));
+			const { getBlockAttributes, getMultiSelectedBlockClientIds, getSettings, getSelectedBlockStyleState, isResponsiveEditing: getIsResponsiveEditing } = unlock$1(select(store));
 			const multiSelectedClientIds = getMultiSelectedBlockClientIds();
 			let _hasMixedLayoutTypes = false;
 			if (multiSelectedClientIds.includes(clientId)) {
@@ -121398,7 +121381,7 @@ If there's a particular need for this, please submit a feature request at https:
 			const { clientId, name, attributes } = props;
 			const layoutClasses = useLayoutClasses(attributes, name);
 			const extraProps = (0, _wordpress_data.useSelect)((select) => {
-				const { getSettings, getBlockSettings } = unlock$2(select(store));
+				const { getSettings, getBlockSettings } = unlock$1(select(store));
 				const settings = getSettings();
 				const { disableLayoutStyles } = settings;
 				if (disableLayoutStyles) return;
@@ -121861,7 +121844,7 @@ If there's a particular need for this, please submit a feature request at https:
 		const dropZoneRef = useGridVisualizerDropZone(gridClientId, gridElement, gridInfo, isDragging, setHighlightedItems);
 		const gridItemStyles = (0, _wordpress_data.useSelect)((select) => {
 			if (isDragging) return null;
-			const { getBlockOrder, getBlockStyles } = unlock$2(select(store));
+			const { getBlockOrder, getBlockStyles } = unlock$1(select(store));
 			return getBlockStyles(getBlockOrder(gridClientId));
 		}, [gridClientId, isDragging]);
 		const occupiedRects = (0, _wordpress_element.useMemo)(() => {
@@ -121937,7 +121920,7 @@ If there's a particular need for this, please submit a feature request at https:
 	function useGridVisualizerDropZone(gridClientId, gridElement, gridInfo, isDragging, setHighlightedItems) {
 		const { refsMap } = (0, _wordpress_element.useContext)(BlockRefs);
 		const tracksRef = (0, _wordpress_element.useRef)(null);
-		const { getBlockAttributes, getBlockRootClientId, canInsertBlocks, canMoveBlocks, canRemoveBlocks, getBlockParents, getDraggedBlockClientIds, getSelectedBlockStyleState } = unlock$2((0, _wordpress_data.useSelect)(store));
+		const { getBlockAttributes, getBlockRootClientId, canInsertBlocks, canMoveBlocks, canRemoveBlocks, getBlockParents, getDraggedBlockClientIds, getSelectedBlockStyleState } = unlock$1((0, _wordpress_data.useSelect)(store));
 		const dropCacheRef = (0, _wordpress_element.useRef)(null);
 		const commitDrop = useManualGridDrop(gridClientId, gridInfo.numColumns);
 		(0, _wordpress_element.useEffect)(() => {
@@ -122764,7 +122747,7 @@ If there's a particular need for this, please submit a feature request at https:
 	}
 
 // packages/block-editor/build-module/hooks/layout-child.mjs
-	const { getResponsiveMediaQueries } = unlock$2(privateApis$32);
+	const { getResponsiveMediaQueries } = unlock$1(privateApis$32);
 	const LAYOUT_CHILD_BLOCK_PROPS_REFERENCE = {};
 	const FLEX_CHILD_LAYOUT_VALUES = {
 		fit: "fit",
@@ -122943,7 +122926,7 @@ If there's a particular need for this, please submit a feature request at https:
 	function GridTools$1({ clientId, style, setAttributes, allowSizingOnChildren, isManualPlacement, parentLayout }) {
 		const isManualGrid = isManualPlacement && window.__experimentalEnableGridInteractivity;
 		const { rootClientId, isVisible, parentBlockVisibility, blockBlockVisibility, deviceType, viewportSettings, isChildBlockAGrid, selectedState, isResponsiveEditing, isDragging } = (0, _wordpress_data.useSelect)((select) => {
-			const { getBlockRootClientId, getBlockEditingMode, getTemplateLock, getBlockAttributes, getSettings, getSelectedBlockStyleState, getDraggedBlockClientIds, isDraggingBlocks, isResponsiveEditing: getIsResponsiveEditing } = unlock$2(select(store));
+			const { getBlockRootClientId, getBlockEditingMode, getTemplateLock, getBlockAttributes, getSettings, getSelectedBlockStyleState, getDraggedBlockClientIds, isDraggingBlocks, isResponsiveEditing: getIsResponsiveEditing } = unlock$1(select(store));
 			const _rootClientId = getBlockRootClientId(clientId);
 			if (getTemplateLock(_rootClientId) || getBlockEditingMode(_rootClientId) !== "default" || isManualGrid && getDraggedBlockClientIds().length > 1) return {
 				rootClientId: _rootClientId,
@@ -122976,7 +122959,7 @@ If there's a particular need for this, please submit a feature request at https:
 		});
 		const isAnyAncestorHidden = (0, _wordpress_data.useSelect)((select) => {
 			if (!rootClientId) return false;
-			const { isBlockParentHiddenAtViewport } = unlock$2(select(store));
+			const { isBlockParentHiddenAtViewport } = unlock$1(select(store));
 			return isBlockParentHiddenAtViewport(rootClientId, currentViewport);
 		}, [rootClientId, currentViewport]);
 		const { isBlockCurrentlyHidden: isBlockItselfCurrentlyHidden } = useBlockVisibility({
@@ -123236,7 +123219,7 @@ If there's a particular need for this, please submit a feature request at https:
 		const dropdownMenuProps = useToolsPanelDropdownMenuProps();
 		const { bindableAttributes, hasCompatibleFields } = (0, _wordpress_data.useSelect)((select) => {
 			const { __experimentalBlockBindingsSupportedAttributes } = select(store).getSettings();
-			const { getAllBlockBindingsSources, getBlockBindingsSourceFieldsList } = unlock$2(select(_wordpress_blocks.store));
+			const { getAllBlockBindingsSources, getBlockBindingsSourceFieldsList } = unlock$1(select(_wordpress_blocks.store));
 			return {
 				bindableAttributes: __experimentalBlockBindingsSupportedAttributes?.[blockName],
 				hasCompatibleFields: Object.values(getAllBlockBindingsSources()).some((source) => getBlockBindingsSourceFieldsList(source, blockContext)?.length > 0)
@@ -123295,7 +123278,7 @@ If there's a particular need for this, please submit a feature request at https:
 	*/
 	function useListViewPanelState(clientId) {
 		const { isOpened, expandRevision } = (0, _wordpress_data.useSelect)((select) => {
-			const { isListViewPanelOpened, getListViewExpandRevision } = unlock$2(select(store));
+			const { isListViewPanelOpened, getListViewExpandRevision } = unlock$1(select(store));
 			return {
 				isOpened: isListViewPanelOpened(clientId),
 				expandRevision: getListViewExpandRevision()
@@ -123334,9 +123317,9 @@ If there's a particular need for this, please submit a feature request at https:
 	function ListViewPanel({ clientId, name }) {
 		const { isSelectionWithinCurrentSection, isMultiSelected } = (0, _wordpress_element.useContext)(PrivateBlockContext);
 		const { isOpened, expandRevision, handleToggle } = useListViewPanelState(clientId);
-		const { openListViewContentPanel } = unlock$2((0, _wordpress_data.useDispatch)(store));
+		const { openListViewContentPanel } = unlock$1((0, _wordpress_data.useDispatch)(store));
 		const { isEnabled, hasChildren, isNestedListView } = (0, _wordpress_data.useSelect)((select) => {
-			const { getBlockCount, getBlockParents, shouldRenderBlockListView } = unlock$2(select(store));
+			const { getBlockCount, getBlockParents, shouldRenderBlockListView } = unlock$1(select(store));
 			const _isNestedListView = getBlockParents(clientId, false).find((parentId) => shouldRenderBlockListView(parentId));
 			return {
 				isEnabled: shouldRenderBlockListView(clientId),
@@ -123424,7 +123407,7 @@ If there's a particular need for this, please submit a feature request at https:
 		});
 		const isAnyAncestorHidden = (0, _wordpress_data.useSelect)((select) => {
 			if (!isVisible) return false;
-			const { isBlockParentHiddenAtViewport } = unlock$2(select(store));
+			const { isBlockParentHiddenAtViewport } = unlock$1(select(store));
 			return isBlockParentHiddenAtViewport(clientId, currentViewport);
 		}, [
 			clientId,
@@ -123530,7 +123513,7 @@ If there's a particular need for this, please submit a feature request at https:
 		const attributes = (0, _wordpress_data.useSelect)((select) => {
 			const _attributes = select(store).getBlockAttributes(clientId);
 			if (!_attributes?.metadata?.bindings) return _attributes;
-			const { getBlockBindingsSource } = unlock$2(select(_wordpress_blocks.store));
+			const { getBlockBindingsSource } = unlock$1(select(_wordpress_blocks.store));
 			return Object.entries(_attributes.metadata.bindings).reduce((acc, [attribute, binding]) => {
 				const source = getBlockBindingsSource(binding.source);
 				if (!source) return acc;
@@ -123928,8 +123911,8 @@ If there's a particular need for this, please submit a feature request at https:
 // packages/block-editor/build-module/components/block-removal-warning-modal/index.mjs
 	function BlockRemovalWarningModal({ rules }) {
 		const [confirmed, setConfirmed] = (0, _wordpress_element.useState)(false);
-		const { clientIds, selectPrevious, message } = (0, _wordpress_data.useSelect)((select) => unlock$2(select(store)).getRemovalPromptData());
-		const { clearBlockRemovalPrompt, setBlockRemovalRules, privateRemoveBlocks } = unlock$2((0, _wordpress_data.useDispatch)(store));
+		const { clientIds, selectPrevious, message } = (0, _wordpress_data.useSelect)((select) => unlock$1(select(store)).getRemovalPromptData());
+		const { clearBlockRemovalPrompt, setBlockRemovalRules, privateRemoveBlocks } = unlock$1((0, _wordpress_data.useDispatch)(store));
 		(0, _wordpress_element.useEffect)(() => {
 			setBlockRemovalRules(rules);
 			return () => {
@@ -124521,12 +124504,12 @@ If there's a particular need for this, please submit a feature request at https:
 	}
 
 // packages/block-editor/build-module/private-apis.mjs
-	const { getDuotoneFilter } = unlock$2(privateApis$32);
+	const { getDuotoneFilter } = unlock$1(privateApis$32);
 	/**
 	* Private `@wordpress/block-editor` APIs.
 	*/
 	const privateApis = {};
-	lock$2(privateApis, {
+	lock$1(privateApis, {
 		...global_styles_exports,
 		PrivateBlockInspectorEditOriginal,
 		ExperimentalBlockCanvas,
@@ -124801,5 +124784,5 @@ exports.withFontSizes = with_font_sizes_default;
 Object.defineProperty(exports, '__esModule', { value: true });
 (window.wp ||= {}).blockEditor = exports;
 return exports;
-})({}, window.wp.blocks, window.wp.element, window.wp.data, window.wp.compose, window.wp.hooks, window.wp.deprecated, window.wp.isShallowEqual, window.wp.i18n, window.wp.privateApis, window.wp.primitives, window.ReactJSXRuntime, window.wp.richText, window.wp.blockSerializationDefaultParser, window.wp.styleEngine, window.wp.a11y, window.wp.notices, window.wp.components, window.wp.warning, window.React, window.wp.url, window.wp.dom, window.wp.blob, window.wp.keycodes, window.wp.preferences, window.wp.tokenList, window.wp.uploadMedia, window.wp.keyboardShortcuts, window.ReactDOM, window.wp.htmlEntities, window.wp.priorityQueue, window.wp.escapeHtml, window.wp.date, window.wp.commands, window.wp.theme);
+})({}, window.wp.blocks, window.wp.element, window.wp.data, window.wp.compose, window.wp.hooks, window.wp.deprecated, window.wp.isShallowEqual, window.wp.i18n, window.wp.privateApis, window.wp.primitives, window.ReactJSXRuntime, window.wp.richText, window.wp.blockSerializationDefaultParser, window.wp.styleEngine, window.wp.a11y, window.wp.notices, window.wp.components, window.wp.warning, window.React, window.wp.url, window.wp.dom, window.wp.blob, window.wp.keycodes, window.wp.preferences, window.wp.tokenList, window.wp.uploadMedia, window.wp.keyboardShortcuts, window.ReactDOM, window.wp.htmlEntities, window.wp.priorityQueue, window.wp.escapeHtml, window.wp.date, window.wp.commands);
 //# sourceMappingURL=index.js.map

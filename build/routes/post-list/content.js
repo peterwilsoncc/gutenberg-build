@@ -410,7 +410,7 @@ var require_private_apis = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 // packages/views/build-module/lock-unlock.mjs
 var import_core_data = require_core_data();
 var import_private_apis = require_private_apis();
-const { lock: lock$2, unlock: unlock$2 } = (0, import_private_apis.__dangerousOptInToUnstableAPIsOnlyForCoreModules)("I acknowledge private features are not for use in themes or plugins and doing so will break in the next version of WordPress.", "@wordpress/views");
+const { lock: lock$1, unlock: unlock$1 } = (0, import_private_apis.__dangerousOptInToUnstableAPIsOnlyForCoreModules)("I acknowledge private features are not for use in themes or plugins and doing so will break in the next version of WordPress.", "@wordpress/views");
 
 // packages/views/build-module/use-view-config.mjs
 /**
@@ -432,7 +432,7 @@ function useViewConfig({ kind, name, fields }) {
 	const fieldList = Array.isArray(fields) ? fields : fields?.split(",");
 	const fieldsKey = fieldList ? fieldList.toSorted().join(",") : void 0;
 	return (0, import_data.useSelect)((select) => {
-		return unlock$2(select(import_core_data.store)).getViewConfig(kind, name, fieldsKey ? { fields: fieldsKey } : void 0);
+		return unlock$1(select(import_core_data.store)).getViewConfig(kind, name, fieldsKey ? { fields: fieldsKey } : void 0);
 	}, [
 		kind,
 		name,
@@ -19052,10 +19052,10 @@ function registerStyle$36(hash, css) {
 }
 registerStyle$36("37477070fb", "@layer wp-ui{@layer utilities, components, compositions, overrides;@layer utilities{.ccc29f9575c4c758__box-sizing{box-sizing:border-box;*,:after,:before{box-sizing:inherit}}}}");
 var resets_module_default$8 = { "box-sizing": "ccc29f9575c4c758__box-sizing" };
-registerStyle$36("c0a01c1cd7", "@layer wp-ui{@layer utilities, components, compositions, overrides;@layer components{._51de50fc81438bba__positioner{--_wp-ui-tooltip-shadow:var(--wpds-shadow-outer-sm,0px 1px 2px #0000000d,0px 2px 3px #0000000a,0px 6px 6px #00000008,0px 8px 8px #00000005);z-index:var(--wp-ui-tooltip-z-index,initial)}.feb6cb21aecbfd94__popup{background-color:var(--wpds-color-background-surface-neutral-strong,#fff);border-radius:var(--wpds-border-radius-md,4px);box-shadow:var(--_wp-ui-tooltip-shadow,var(--wpds-shadow-outer-sm,0 1px 2px #0000000d,0 2px 3px #0000000a,0 6px 6px #00000008,0 8px 8px #00000005));color:var(--wpds-color-foreground-content-neutral,#1e1e1e);font-family:var(--wpds-typography-font-family-body,-apple-system,system-ui,\"Segoe UI\",\"Roboto\",\"Oxygen-Sans\",\"Ubuntu\",\"Cantarell\",\"Helvetica Neue\",sans-serif);font-size:var(--wpds-typography-font-size-sm,12px);line-height:1.4;padding:var(--wpds-dimension-padding-xs,4px) var(--wpds-dimension-padding-sm,8px)}@media (forced-colors:active){.feb6cb21aecbfd94__popup{border:1px solid CanvasText}}}}");
+registerStyle$36("da62903069", "@layer wp-ui{@layer utilities, components, compositions, overrides;@layer components{.a7a11a0a01af3f76__positioner{z-index:var(--wp-ui-tooltip-z-index,initial)}.d8179762d3a18fc8__popup{background-color:var(--wpds-color-foreground-content-neutral,#1e1e1e);border-radius:var(--wpds-border-radius-md,4px);box-shadow:var(--wpds-shadow-outer-sm,0 1px 2px #0000000d,0 2px 3px #0000000a,0 6px 6px #00000008,0 8px 8px #00000005);color:var(--wpds-color-background-surface-neutral,#fcfcfc);font-family:var(--wpds-typography-font-family-body,-apple-system,system-ui,\"Segoe UI\",\"Roboto\",\"Oxygen-Sans\",\"Ubuntu\",\"Cantarell\",\"Helvetica Neue\",sans-serif);font-size:var(--wpds-typography-font-size-sm,12px);line-height:1.4;padding:var(--wpds-dimension-padding-xs,4px) var(--wpds-dimension-padding-sm,8px)}@media (forced-colors:active){.d8179762d3a18fc8__popup{border:1px solid CanvasText}}}}");
 var style_module_default$24 = {
-	"positioner": "_51de50fc81438bba__positioner",
-	"popup": "feb6cb21aecbfd94__popup"
+	"positioner": "a7a11a0a01af3f76__positioner",
+	"popup": "d8179762d3a18fc8__popup"
 };
 /**
 * Used to apply custom positioning to `Tooltip`'s floating content.
@@ -19070,24 +19070,6 @@ const Positioner$1 = (0, import_element.forwardRef)(function TooltipPositioner$1
 		className: clsx(resets_module_default$8["box-sizing"], style_module_default$24.positioner, className)
 	});
 });
-
-// \0wp-global:@wordpress/theme
-var require_theme = /* @__PURE__ */ __commonJSMin(((exports, module) => {
-	module.exports = window.wp.theme;
-}));
-
-// packages/ui/build-module/lock-unlock.mjs
-const { lock: lock$1, unlock: unlock$1 } = (0, import_private_apis.__dangerousOptInToUnstableAPIsOnlyForCoreModules)("I acknowledge private features are not for use in themes or plugins and doing so will break in the next version of WordPress.", "@wordpress/ui");
-
-// packages/ui/build-module/utils/theme-provider.mjs
-var import_theme = /* @__PURE__ */ __toESM(require_theme(), 1);
-function getThemeProvider() {
-	const themePackage = import_theme;
-	if (themePackage.ThemeProvider) return themePackage.ThemeProvider;
-	if (!themePackage.privateApis) throw new Error("@wordpress/ui: @wordpress/theme must expose `ThemeProvider` or `privateApis.ThemeProvider`.");
-	return unlock$1(themePackage.privateApis).ThemeProvider;
-}
-const ThemeProvider = getThemeProvider();
 
 // packages/ui/build-module/tooltip/popup.mjs
 const STYLE_HASH_ATTRIBUTE$35 = "data-wp-hash";
@@ -19191,21 +19173,17 @@ function registerStyle$35(hash, css) {
 	runtime.styles.set(hash, css);
 	for (const targetDocument of runtime.documents.keys()) injectStyle$35(targetDocument, hash, css);
 }
-registerStyle$35("c0a01c1cd7", "@layer wp-ui{@layer utilities, components, compositions, overrides;@layer components{._51de50fc81438bba__positioner{--_wp-ui-tooltip-shadow:var(--wpds-shadow-outer-sm,0px 1px 2px #0000000d,0px 2px 3px #0000000a,0px 6px 6px #00000008,0px 8px 8px #00000005);z-index:var(--wp-ui-tooltip-z-index,initial)}.feb6cb21aecbfd94__popup{background-color:var(--wpds-color-background-surface-neutral-strong,#fff);border-radius:var(--wpds-border-radius-md,4px);box-shadow:var(--_wp-ui-tooltip-shadow,var(--wpds-shadow-outer-sm,0 1px 2px #0000000d,0 2px 3px #0000000a,0 6px 6px #00000008,0 8px 8px #00000005));color:var(--wpds-color-foreground-content-neutral,#1e1e1e);font-family:var(--wpds-typography-font-family-body,-apple-system,system-ui,\"Segoe UI\",\"Roboto\",\"Oxygen-Sans\",\"Ubuntu\",\"Cantarell\",\"Helvetica Neue\",sans-serif);font-size:var(--wpds-typography-font-size-sm,12px);line-height:1.4;padding:var(--wpds-dimension-padding-xs,4px) var(--wpds-dimension-padding-sm,8px)}@media (forced-colors:active){.feb6cb21aecbfd94__popup{border:1px solid CanvasText}}}}");
+registerStyle$35("da62903069", "@layer wp-ui{@layer utilities, components, compositions, overrides;@layer components{.a7a11a0a01af3f76__positioner{z-index:var(--wp-ui-tooltip-z-index,initial)}.d8179762d3a18fc8__popup{background-color:var(--wpds-color-foreground-content-neutral,#1e1e1e);border-radius:var(--wpds-border-radius-md,4px);box-shadow:var(--wpds-shadow-outer-sm,0 1px 2px #0000000d,0 2px 3px #0000000a,0 6px 6px #00000008,0 8px 8px #00000005);color:var(--wpds-color-background-surface-neutral,#fcfcfc);font-family:var(--wpds-typography-font-family-body,-apple-system,system-ui,\"Segoe UI\",\"Roboto\",\"Oxygen-Sans\",\"Ubuntu\",\"Cantarell\",\"Helvetica Neue\",sans-serif);font-size:var(--wpds-typography-font-size-sm,12px);line-height:1.4;padding:var(--wpds-dimension-padding-xs,4px) var(--wpds-dimension-padding-sm,8px)}@media (forced-colors:active){.d8179762d3a18fc8__popup{border:1px solid CanvasText}}}}");
 var style_module_default$23 = {
-	"positioner": "_51de50fc81438bba__positioner",
-	"popup": "feb6cb21aecbfd94__popup"
+	"positioner": "a7a11a0a01af3f76__positioner",
+	"popup": "d8179762d3a18fc8__popup"
 };
-const POPUP_COLOR = { background: "#1e1e1e" };
 const Popup$1 = (0, import_element.forwardRef)(function TooltipPopup$1({ portal, positioner, children, className, ...props }, ref) {
-	const popupContent = /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ThemeProvider, {
-		color: POPUP_COLOR,
-		children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(TooltipPopup, {
-			ref,
-			className: clsx(style_module_default$23.popup, className),
-			...props,
-			children
-		})
+	const popupContent = /* @__PURE__ */ (0, import_jsx_runtime.jsx)(TooltipPopup, {
+		ref,
+		className: clsx(style_module_default$23.popup, className),
+		...props,
+		children
 	});
 	const positionedPopup = renderSlotWithChildren(positioner, /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Positioner$1, {}), popupContent);
 	return renderSlotWithChildren(portal, /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Portal$1, {}), positionedPopup);

@@ -740,11 +740,6 @@ const Text = (0, import_element.forwardRef)(function UnforwardedText({ variant =
 	});
 });
 
-// \0wp-global:@wordpress/private-apis
-var require_private_apis = /* @__PURE__ */ __commonJSMin(((exports, module) => {
-	module.exports = window.wp.privateApis;
-}));
-
 // packages/ui/build-module/link/link.mjs
 var import_i18n = require_i18n();
 const STYLE_HASH_ATTRIBUTE$7 = "data-wp-hash";
@@ -2007,6 +2002,11 @@ var require_data = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 // \0wp-global:@wordpress/core-data
 var require_core_data = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	module.exports = window.wp.coreData;
+}));
+
+// \0wp-global:@wordpress/private-apis
+var require_private_apis = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+	module.exports = window.wp.privateApis;
 }));
 
 // routes/lock-unlock/index.ts

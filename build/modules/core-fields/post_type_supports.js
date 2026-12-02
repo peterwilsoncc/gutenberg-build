@@ -12069,11 +12069,6 @@ function DirectionProvider({ children }) {
 	});
 }
 
-// \0wp-global:@wordpress/private-apis
-var require_private_apis = /* @__PURE__ */ __commonJSMin(((exports, module) => {
-	module.exports = window.wp.privateApis;
-}));
-
 // packages/ui/build-module/link/link.mjs
 const STYLE_HASH_ATTRIBUTE$37 = "data-wp-hash";
 /**
@@ -16972,6 +16967,11 @@ var require_hooks = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 // \0wp-global:@wordpress/media-utils
 var require_media_utils = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	module.exports = window.wp.mediaUtils;
+}));
+
+// \0wp-global:@wordpress/private-apis
+var require_private_apis = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+	module.exports = window.wp.privateApis;
 }));
 
 // packages/core-fields/build-module/lock-unlock.mjs

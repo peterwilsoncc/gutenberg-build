@@ -1,4 +1,4 @@
-(function(exports, _wordpress_i18n, _wordpress_blob, _wordpress_api_fetch, _wordpress_element, _wordpress_core_data, _wordpress_data, _wordpress_components, _wordpress_primitives, react_jsx_runtime, react, _wordpress_compose, _wordpress_keycodes, _wordpress_a11y, _wordpress_date, _wordpress_warning, _wordpress_preferences, _wordpress_private_apis, _wordpress_url, _wordpress_notices, _wordpress_html_entities, _wordpress_deprecated, react_dom, _wordpress_theme) {
+(function(exports, _wordpress_i18n, _wordpress_blob, _wordpress_api_fetch, _wordpress_element, _wordpress_core_data, _wordpress_data, _wordpress_components, _wordpress_primitives, react_jsx_runtime, react, _wordpress_compose, _wordpress_keycodes, _wordpress_a11y, _wordpress_date, _wordpress_warning, _wordpress_preferences, _wordpress_private_apis, _wordpress_url, _wordpress_notices, _wordpress_html_entities, _wordpress_deprecated, react_dom) {
 
 "use strict";
 // \0rolldown/runtime.js
@@ -46,7 +46,6 @@ react = __toESM(react, 1);
 _wordpress_warning = __toESM(_wordpress_warning, 1);
 _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 react_dom = __toESM(react_dom, 1);
-_wordpress_theme = __toESM(_wordpress_theme, 1);
 
 // packages/media-utils/build-module/utils/flatten-form-data.mjs
 /**
@@ -18498,10 +18497,10 @@ Icon: ButtonIcon });
 	}
 	registerStyle$26("37477070fb", "@layer wp-ui{@layer utilities, components, compositions, overrides;@layer utilities{.ccc29f9575c4c758__box-sizing{box-sizing:border-box;*,:after,:before{box-sizing:inherit}}}}");
 	var resets_module_default$7 = { "box-sizing": "ccc29f9575c4c758__box-sizing" };
-	registerStyle$26("c0a01c1cd7", "@layer wp-ui{@layer utilities, components, compositions, overrides;@layer components{._51de50fc81438bba__positioner{--_wp-ui-tooltip-shadow:var(--wpds-shadow-outer-sm,0px 1px 2px #0000000d,0px 2px 3px #0000000a,0px 6px 6px #00000008,0px 8px 8px #00000005);z-index:var(--wp-ui-tooltip-z-index,initial)}.feb6cb21aecbfd94__popup{background-color:var(--wpds-color-background-surface-neutral-strong,#fff);border-radius:var(--wpds-border-radius-md,4px);box-shadow:var(--_wp-ui-tooltip-shadow,var(--wpds-shadow-outer-sm,0 1px 2px #0000000d,0 2px 3px #0000000a,0 6px 6px #00000008,0 8px 8px #00000005));color:var(--wpds-color-foreground-content-neutral,#1e1e1e);font-family:var(--wpds-typography-font-family-body,-apple-system,system-ui,\"Segoe UI\",\"Roboto\",\"Oxygen-Sans\",\"Ubuntu\",\"Cantarell\",\"Helvetica Neue\",sans-serif);font-size:var(--wpds-typography-font-size-sm,12px);line-height:1.4;padding:var(--wpds-dimension-padding-xs,4px) var(--wpds-dimension-padding-sm,8px)}@media (forced-colors:active){.feb6cb21aecbfd94__popup{border:1px solid CanvasText}}}}");
+	registerStyle$26("da62903069", "@layer wp-ui{@layer utilities, components, compositions, overrides;@layer components{.a7a11a0a01af3f76__positioner{z-index:var(--wp-ui-tooltip-z-index,initial)}.d8179762d3a18fc8__popup{background-color:var(--wpds-color-foreground-content-neutral,#1e1e1e);border-radius:var(--wpds-border-radius-md,4px);box-shadow:var(--wpds-shadow-outer-sm,0 1px 2px #0000000d,0 2px 3px #0000000a,0 6px 6px #00000008,0 8px 8px #00000005);color:var(--wpds-color-background-surface-neutral,#fcfcfc);font-family:var(--wpds-typography-font-family-body,-apple-system,system-ui,\"Segoe UI\",\"Roboto\",\"Oxygen-Sans\",\"Ubuntu\",\"Cantarell\",\"Helvetica Neue\",sans-serif);font-size:var(--wpds-typography-font-size-sm,12px);line-height:1.4;padding:var(--wpds-dimension-padding-xs,4px) var(--wpds-dimension-padding-sm,8px)}@media (forced-colors:active){.d8179762d3a18fc8__popup{border:1px solid CanvasText}}}}");
 	var style_module_default$15 = {
-		"positioner": "_51de50fc81438bba__positioner",
-		"popup": "feb6cb21aecbfd94__popup"
+		"positioner": "a7a11a0a01af3f76__positioner",
+		"popup": "d8179762d3a18fc8__popup"
 	};
 	/**
 	* Used to apply custom positioning to `Tooltip`'s floating content.
@@ -18516,18 +18515,6 @@ Icon: ButtonIcon });
 			className: clsx(resets_module_default$7["box-sizing"], style_module_default$15.positioner, className)
 		});
 	});
-
-// packages/ui/build-module/lock-unlock.mjs
-	const { lock: lock$2, unlock: unlock$2 } = (0, _wordpress_private_apis.__dangerousOptInToUnstableAPIsOnlyForCoreModules)("I acknowledge private features are not for use in themes or plugins and doing so will break in the next version of WordPress.", "@wordpress/ui");
-
-// packages/ui/build-module/utils/theme-provider.mjs
-	function getThemeProvider() {
-		const themePackage = _wordpress_theme;
-		if (themePackage.ThemeProvider) return themePackage.ThemeProvider;
-		if (!themePackage.privateApis) throw new Error("@wordpress/ui: @wordpress/theme must expose `ThemeProvider` or `privateApis.ThemeProvider`.");
-		return unlock$2(themePackage.privateApis).ThemeProvider;
-	}
-	const ThemeProvider = getThemeProvider();
 
 // packages/ui/build-module/tooltip/popup.mjs
 	const STYLE_HASH_ATTRIBUTE$25 = "data-wp-hash";
@@ -18631,21 +18618,17 @@ Icon: ButtonIcon });
 		runtime.styles.set(hash, css);
 		for (const targetDocument of runtime.documents.keys()) injectStyle$25(targetDocument, hash, css);
 	}
-	registerStyle$25("c0a01c1cd7", "@layer wp-ui{@layer utilities, components, compositions, overrides;@layer components{._51de50fc81438bba__positioner{--_wp-ui-tooltip-shadow:var(--wpds-shadow-outer-sm,0px 1px 2px #0000000d,0px 2px 3px #0000000a,0px 6px 6px #00000008,0px 8px 8px #00000005);z-index:var(--wp-ui-tooltip-z-index,initial)}.feb6cb21aecbfd94__popup{background-color:var(--wpds-color-background-surface-neutral-strong,#fff);border-radius:var(--wpds-border-radius-md,4px);box-shadow:var(--_wp-ui-tooltip-shadow,var(--wpds-shadow-outer-sm,0 1px 2px #0000000d,0 2px 3px #0000000a,0 6px 6px #00000008,0 8px 8px #00000005));color:var(--wpds-color-foreground-content-neutral,#1e1e1e);font-family:var(--wpds-typography-font-family-body,-apple-system,system-ui,\"Segoe UI\",\"Roboto\",\"Oxygen-Sans\",\"Ubuntu\",\"Cantarell\",\"Helvetica Neue\",sans-serif);font-size:var(--wpds-typography-font-size-sm,12px);line-height:1.4;padding:var(--wpds-dimension-padding-xs,4px) var(--wpds-dimension-padding-sm,8px)}@media (forced-colors:active){.feb6cb21aecbfd94__popup{border:1px solid CanvasText}}}}");
+	registerStyle$25("da62903069", "@layer wp-ui{@layer utilities, components, compositions, overrides;@layer components{.a7a11a0a01af3f76__positioner{z-index:var(--wp-ui-tooltip-z-index,initial)}.d8179762d3a18fc8__popup{background-color:var(--wpds-color-foreground-content-neutral,#1e1e1e);border-radius:var(--wpds-border-radius-md,4px);box-shadow:var(--wpds-shadow-outer-sm,0 1px 2px #0000000d,0 2px 3px #0000000a,0 6px 6px #00000008,0 8px 8px #00000005);color:var(--wpds-color-background-surface-neutral,#fcfcfc);font-family:var(--wpds-typography-font-family-body,-apple-system,system-ui,\"Segoe UI\",\"Roboto\",\"Oxygen-Sans\",\"Ubuntu\",\"Cantarell\",\"Helvetica Neue\",sans-serif);font-size:var(--wpds-typography-font-size-sm,12px);line-height:1.4;padding:var(--wpds-dimension-padding-xs,4px) var(--wpds-dimension-padding-sm,8px)}@media (forced-colors:active){.d8179762d3a18fc8__popup{border:1px solid CanvasText}}}}");
 	var style_module_default$14 = {
-		"positioner": "_51de50fc81438bba__positioner",
-		"popup": "feb6cb21aecbfd94__popup"
+		"positioner": "a7a11a0a01af3f76__positioner",
+		"popup": "d8179762d3a18fc8__popup"
 	};
-	const POPUP_COLOR = { background: "#1e1e1e" };
 	const Popup$1 = (0, _wordpress_element.forwardRef)(function TooltipPopup$1({ portal, positioner, children, className, ...props }, ref) {
-		const popupContent = /* @__PURE__ */ (0, react_jsx_runtime.jsx)(ThemeProvider, {
-			color: POPUP_COLOR,
-			children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(TooltipPopup, {
-				ref,
-				className: clsx(style_module_default$14.popup, className),
-				...props,
-				children
-			})
+		const popupContent = /* @__PURE__ */ (0, react_jsx_runtime.jsx)(TooltipPopup, {
+			ref,
+			className: clsx(style_module_default$14.popup, className),
+			...props,
+			children
 		});
 		const positionedPopup = renderSlotWithChildren(positioner, /* @__PURE__ */ (0, react_jsx_runtime.jsx)(Positioner$1, {}), popupContent);
 		return renderSlotWithChildren(portal, /* @__PURE__ */ (0, react_jsx_runtime.jsx)(Portal$1, {}), positionedPopup);
@@ -53791,5 +53774,5 @@ exports.validateMimeTypeForUser = validateMimeTypeForUser;
 Object.defineProperty(exports, '__esModule', { value: true });
 (window.wp ||= {}).mediaUtils = exports;
 return exports;
-})({}, window.wp.i18n, window.wp.blob, window.wp.apiFetch, window.wp.element, window.wp.coreData, window.wp.data, window.wp.components, window.wp.primitives, window.ReactJSXRuntime, window.React, window.wp.compose, window.wp.keycodes, window.wp.a11y, window.wp.date, window.wp.warning, window.wp.preferences, window.wp.privateApis, window.wp.url, window.wp.notices, window.wp.htmlEntities, window.wp.deprecated, window.ReactDOM, window.wp.theme);
+})({}, window.wp.i18n, window.wp.blob, window.wp.apiFetch, window.wp.element, window.wp.coreData, window.wp.data, window.wp.components, window.wp.primitives, window.ReactJSXRuntime, window.React, window.wp.compose, window.wp.keycodes, window.wp.a11y, window.wp.date, window.wp.warning, window.wp.preferences, window.wp.privateApis, window.wp.url, window.wp.notices, window.wp.htmlEntities, window.wp.deprecated, window.ReactDOM);
 //# sourceMappingURL=index.js.map
