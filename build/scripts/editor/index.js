@@ -103947,10 +103947,21 @@ If there's a particular need for this, please submit a feature request at https:
 	*
 	* @param record Attachment record as returned by the `finalize` endpoint.
 	*/
-	function receiveFinalizedAttachment(record) {
+	async function receiveFinalizedAttachment(record) {
 		if (!record?.id) return;
-		const { receiveEntityRecords } = (0, _wordpress_data.dispatch)(_wordpress_core_data.store);
-		for (const query of ATTACHMENT_QUERIES) receiveEntityRecords("postType", "attachment", record, query);
+		const { receiveEntityRecords, __unstableAcquireStoreLock, __unstableReleaseStoreLock } = (0, _wordpress_data.dispatch)(_wordpress_core_data.store);
+		const lock = await __unstableAcquireStoreLock(_wordpress_core_data.store.name, [
+			"entities",
+			"records",
+			"postType",
+			"attachment",
+			record.id
+		], { exclusive: true });
+		try {
+			for (const query of ATTACHMENT_QUERIES) receiveEntityRecords("postType", "attachment", record, query);
+		} finally {
+			__unstableReleaseStoreLock(lock);
+		}
 		finalized.add(record.id);
 	}
 	/**
@@ -104038,7 +104049,7 @@ If there's a particular need for this, please submit a feature request at https:
 			data: { sub_sizes: subSizes }
 		});
 		if (!response) return;
-		receiveFinalizedAttachment(response);
+		await receiveFinalizedAttachment(response);
 		return (0, _wordpress_media_utils.transformAttachment)(response);
 	}
 
