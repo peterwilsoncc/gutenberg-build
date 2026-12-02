@@ -1148,12 +1148,14 @@ body.admin-color-fresh {
 .dataviews-view-grid .dataviews-view-grid__fields .dataviews-view-grid__field,
 .dataviews-view-grid-infinite-scroll .dataviews-view-grid__fields .dataviews-view-grid__field {
   min-height: var(--wpds-dimension-size-sm, 24px);
-  align-items: center;
+  align-items: flex-start;
 }
 
 .dataviews-view-grid .dataviews-view-grid__fields .dataviews-view-grid__field .dataviews-view-grid__field-name,
 .dataviews-view-grid-infinite-scroll .dataviews-view-grid__fields .dataviews-view-grid__field .dataviews-view-grid__field-name {
   width: 35%;
+  min-height: var(--wpds-dimension-size-sm, 24px);
+  align-content: center;
   color: var(--wpds-color-foreground-content-neutral-weak, #6e6e6e);
   overflow: hidden;
   text-overflow: ellipsis;
@@ -2092,11 +2094,13 @@ div.dataviews-view-list {
 
 .dataviews-view-picker-grid .dataviews-view-picker-grid__fields .dataviews-view-picker-grid__field {
   min-height: var(--wpds-dimension-size-sm, 24px);
-  align-items: center;
+  align-items: flex-start;
 }
 
 .dataviews-view-picker-grid .dataviews-view-picker-grid__fields .dataviews-view-picker-grid__field .dataviews-view-picker-grid__field-name {
   width: 35%;
+  min-height: var(--wpds-dimension-size-sm, 24px);
+  align-content: center;
   color: var(--wpds-color-foreground-content-neutral-weak, #6e6e6e);
   overflow: hidden;
   text-overflow: ellipsis;
