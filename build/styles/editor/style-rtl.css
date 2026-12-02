@@ -1416,7 +1416,7 @@ button.font-library__upload-area {
   flex-grow: 1;
   min-height: 0;
   box-sizing: border-box;
-  scroll-padding-bottom: 64px;
+  scroll-padding-block-end: 64px;
   container: dataviews-wrapper/inline-size;
   display: flex;
   flex-direction: column;
@@ -2468,7 +2468,7 @@ button.font-library__upload-area {
   font-size: var(--wpds-typography-font-size-lg, 15px);
   font-weight: var(--wpds-typography-font-weight-emphasis, 600);
   color: var(--wpds-color-foreground-content-neutral, #1e1e1e);
-  margin: 0 0 var(--wpds-dimension-gap-sm, 8px) 0;
+  margin: 0 0 var(--wpds-dimension-gap-sm, 8px);
   padding: 0 var(--wpds-dimension-padding-2xl, 24px);
   container-type: inline-size;
 }
@@ -2777,7 +2777,7 @@ div.dataviews-view-list {
   font-size: var(--wpds-typography-font-size-lg, 15px);
   font-weight: var(--wpds-typography-font-weight-emphasis, 600);
   color: var(--wpds-color-foreground-content-neutral, #1e1e1e);
-  margin: 0 0 var(--wpds-dimension-gap-lg, 16px) 0;
+  margin: 0 0 var(--wpds-dimension-gap-lg, 16px);
   padding: 0 var(--wpds-dimension-padding-2xl, 24px);
 }
 
@@ -3375,7 +3375,7 @@ div.dataviews-view-list {
   font-size: var(--wpds-typography-font-size-lg, 15px);
   font-weight: var(--wpds-typography-font-weight-emphasis, 600);
   color: var(--wpds-color-foreground-content-neutral, #1e1e1e);
-  margin: 0 0 var(--wpds-dimension-gap-sm, 8px) 0;
+  margin: 0 0 var(--wpds-dimension-gap-sm, 8px);
   padding: 0 48px;
 }
 
@@ -3423,7 +3423,7 @@ div.dataviews-view-list {
   font-size: var(--wpds-typography-font-size-lg, 15px);
   font-weight: var(--wpds-typography-font-weight-emphasis, 600);
   color: var(--wpds-color-foreground-content-neutral-weak, #6e6e6e);
-  margin: 0 0 var(--wpds-dimension-gap-sm, 8px) 0;
+  margin: 0 0 var(--wpds-dimension-gap-sm, 8px);
   padding: 0;
 }
 
@@ -3804,7 +3804,7 @@ div.dataviews-view-list {
   font-size: var(--wpds-typography-font-size-lg, 15px);
   font-weight: var(--wpds-typography-font-weight-emphasis, 600);
   color: var(--wpds-color-foreground-content-neutral-weak, #6e6e6e);
-  margin: 0 0 var(--wpds-dimension-gap-sm, 8px) 0;
+  margin: 0 0 var(--wpds-dimension-gap-sm, 8px);
   padding: 0;
   padding-inline-start: var(--wpds-dimension-padding-2xl, 24px);
 }
