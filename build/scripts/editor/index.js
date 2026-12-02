@@ -6550,10 +6550,10 @@ _wordpress_server_side_render = __toESM(_wordpress_server_side_render, 1);
 	*
 	* @see https://github.com/WordPress/wordpress-develop/blob/6dad32d2aed47e6c0cf2aee8410645f6d7aba6bd/src/wp-login.php#L103
 	*
-	* @param {string}  postId    Post ID.
-	* @param {boolean} isPostNew Whether post new.
+	* @param postId    Post ID.
+	* @param isPostNew Whether post new.
 	*
-	* @return {string} sessionStorage key
+	* @return sessionStorage key
 	*/
 	function postKey(postId, isPostNew) {
 		return `wp-autosave-block-editor-post-${isPostNew ? "auto-draft" : postId}`;
@@ -6581,10 +6581,10 @@ _wordpress_server_side_render = __toESM(_wordpress_server_side_render, 1);
 	/**
 	* Returns the CRDT snapshot recorded in a parsed local autosave backup, if any.
 	*
-	* @param {Object|null} backup Parsed local autosave backup.
+	* @param backup Parsed local autosave backup.
 	*
-	* @return {string|undefined} Base64-encoded snapshot, or undefined when the
-	*                            backup does not record one.
+	* @return Base64-encoded snapshot, or undefined when the
+	*         backup does not record one.
 	*/
 	function localAutosaveGetSnapshot(backup) {
 		return backup?.[CRDT_AUTOSAVE_SNAPSHOT_KEY];
@@ -6600,10 +6600,10 @@ _wordpress_server_side_render = __toESM(_wordpress_server_side_render, 1);
 	/**
 	* Builds the arguments for a success notification dispatch.
 	*
-	* @param {Object} data Incoming data to build the arguments from.
+	* @param data Incoming data to build the arguments from.
 	*
-	* @return {Array} Arguments for dispatch. An empty array signals no
-	*                 notification should be sent.
+	* @return Arguments for dispatch. An empty array signals no
+	*         notification should be sent.
 	*/
 	function getNotificationArgumentsForSaveSuccess(data) {
 		const { previousPost, post, postType } = data;
@@ -6652,10 +6652,10 @@ _wordpress_server_side_render = __toESM(_wordpress_server_side_render, 1);
 	/**
 	* Builds the fail notification arguments for dispatch.
 	*
-	* @param {Object} data Incoming data to build the arguments with.
+	* @param data Incoming data to build the arguments with.
 	*
-	* @return {Array} Arguments for dispatch. An empty array signals no
-	*                 notification should be sent.
+	* @return Arguments for dispatch. An empty array signals no
+	*         notification should be sent.
 	*/
 	function getNotificationArgumentsForSaveFail(data) {
 		const { post, edits, error, options } = data;
@@ -6690,9 +6690,9 @@ _wordpress_server_side_render = __toESM(_wordpress_server_side_render, 1);
 	/**
 	* Builds the trash fail notification arguments for dispatch.
 	*
-	* @param {Object} data
+	* @param data
 	*
-	* @return {Array} Arguments for dispatch.
+	* @return Arguments for dispatch.
 	*/
 	function getNotificationArgumentsForTrashFail(data) {
 		return [data.error.message && data.error.code !== "unknown_error" ? data.error.message : (0, _wordpress_i18n.__)("Trashing failed"), { id: "editor-trash-fail" }];
@@ -6719,8 +6719,8 @@ _wordpress_server_side_render = __toESM(_wordpress_server_side_render, 1);
 	/**
 	* Flattens a block tree into a list, skipping shared content.
 	*
-	* @param {Object[]} blocks Blocks to flatten.
-	* @return {Object[]} Every block that belongs to this post.
+	* @param blocks Blocks to flatten.
+	* @return Every block that belongs to this post.
 	*/
 	function flattenBlocks$1(blocks) {
 		const result = [];
@@ -6737,8 +6737,8 @@ _wordpress_server_side_render = __toESM(_wordpress_server_side_render, 1);
 	* keyed on the list exactly as given — so reordering two images would otherwise
 	* fetch a set we already have.
 	*
-	* @param {Object[]} blocks The post's blocks.
-	* @return {number[]} Image IDs, lowest first, with duplicates removed.
+	* @param blocks The post's blocks.
+	* @return Image IDs, lowest first, with duplicates removed.
 	*/
 	function getMediaIdsInBlocks(blocks) {
 		const mediaIds = /* @__PURE__ */ new Set();
@@ -6764,7 +6764,7 @@ _wordpress_server_side_render = __toESM(_wordpress_server_side_render, 1);
 	* `@wordpress/media-utils` has its own copy of this for when its modals close.
 	* Kept separate rather than shared across packages for one caller.
 	*
-	* @param {Object} registry A `@wordpress/data` registry.
+	* @param registry A `@wordpress/data` registry.
 	*/
 	function invalidateAttachmentResolutions(registry) {
 		registry.select(_wordpress_core_data.store).getCachedResolvers().getEntityRecords?.forEach((_value, args) => {
@@ -6792,7 +6792,7 @@ _wordpress_server_side_render = __toESM(_wordpress_server_side_render, 1);
 	* isn't always an `Error` — often it's a plain object — so writing it into a
 	* string would print "[object Object]".
 	*
-	* @param {*} reason Whatever the failure carried.
+	* @param reason Whatever the failure carried.
 	*/
 	function warnAttachFailed(reason) {
 		console.warn("Could not attach media to the post.", reason);
@@ -6806,15 +6806,15 @@ _wordpress_server_side_render = __toESM(_wordpress_server_side_render, 1);
 	* Given the content from before the save, only images added since are
 	* attached, so ones that were already in the post are left alone.
 	*
-	* @param {Object}   registry               A `@wordpress/data` registry.
-	* @param {Object}   post                   The post that was saved.
-	* @param {number}   post.id                Its ID.
-	* @param {string}   post.type              Its post type.
-	* @param {Object[]} post.blocks            The post's own blocks — not the ones on screen.
-	*                                          With "Show template" on, the editor shows the
-	*                                          template with the post inside it, so what's on
-	*                                          screen also includes the template's images.
-	* @param {string}   [post.previousContent] The post's content before the save.
+	* @param registry             A `@wordpress/data` registry.
+	* @param post                 The post that was saved.
+	* @param post.id              Its ID.
+	* @param post.type            Its post type.
+	* @param post.blocks          The post's own blocks — not the ones on screen.
+	*                             With "Show template" on, the editor shows the
+	*                             template with the post inside it, so what's on
+	*                             screen also includes the template's images.
+	* @param post.previousContent The post's content before the save.
 	*/
 	async function attachMediaInPost(registry, post) {
 		try {
@@ -6857,8 +6857,8 @@ _wordpress_server_side_render = __toESM(_wordpress_server_side_render, 1);
 /**
 	* Check if a template or template part is revertable to its original theme-provided file.
 	*
-	* @param {Object} templateOrTemplatePart The entity to check.
-	* @return {boolean} Whether the entity is revertable.
+	* @param templateOrTemplatePart The entity to check.
+	* @return Whether the entity is revertable.
 	*/
 	function isTemplateRevertable(templateOrTemplatePart) {
 		if (!templateOrTemplatePart) return false;
