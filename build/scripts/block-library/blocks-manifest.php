@@ -1494,7 +1494,7 @@ return array(
 	'comment-author-avatar' => array(
 		'$schema' => 'https://schemas.wp.org/trunk/block.json',
 		'apiVersion' => 3,
-		'__experimental' => 'fse',
+		'__experimental' => 'pluginOnly',
 		'name' => 'core/comment-author-avatar',
 		'title' => 'Comment Author Avatar (deprecated)',
 		'category' => 'theme',
@@ -5897,7 +5897,7 @@ return array(
 	'post-comment' => array(
 		'$schema' => 'https://schemas.wp.org/trunk/block.json',
 		'apiVersion' => 3,
-		'__experimental' => 'fse',
+		'__experimental' => 'pluginOnly',
 		'name' => 'core/post-comment',
 		'title' => 'Comment (deprecated)',
 		'category' => 'theme',
@@ -9333,7 +9333,7 @@ return array(
 	'table-of-contents' => array(
 		'$schema' => 'https://schemas.wp.org/trunk/block.json',
 		'apiVersion' => 3,
-		'__experimental' => true,
+		'__experimental' => 'pluginOnly',
 		'name' => 'core/table-of-contents',
 		'title' => 'Table of Contents',
 		'category' => 'design',

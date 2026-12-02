@@ -37333,7 +37333,7 @@ Icon: ButtonIcon });
 	var block_default$97 = {
 		$schema: "https://schemas.wp.org/trunk/block.json",
 		apiVersion: 3,
-		__experimental: "fse",
+		__experimental: "pluginOnly",
 		name: "core/comment-author-avatar",
 		title: "Comment Author Avatar (deprecated)",
 		category: "theme",
@@ -71550,7 +71550,7 @@ Icon: ButtonIcon });
 	var block_default$52 = {
 		$schema: "https://schemas.wp.org/trunk/block.json",
 		apiVersion: 3,
-		__experimental: "fse",
+		__experimental: "pluginOnly",
 		name: "core/post-comment",
 		title: "Comment (deprecated)",
 		category: "theme",
@@ -87615,7 +87615,7 @@ Icon: ButtonIcon });
 	var block_default$13 = {
 		$schema: "https://schemas.wp.org/trunk/block.json",
 		apiVersion: 3,
-		__experimental: true,
+		__experimental: "pluginOnly",
 		name: "core/table-of-contents",
 		title: "Table of Contents",
 		category: "design",
@@ -92730,14 +92730,15 @@ Icon: ButtonIcon });
 
 // packages/block-library/build-module/utils/is-block-metadata-experimental.mjs
 /**
-	* Checks if the block is experimental based on the metadata loaded
-	* from block.json.
+	* Checks whether a core block is excluded from WordPress core, based on the
+	* `__experimental` field of its `block.json` file. Both `"pluginOnly"` blocks
+	* and experimental (`true`) blocks are only available in the Gutenberg plugin.
 	*
 	* @param metadata Parsed block.json metadata.
-	* @return Is the block experimental?
+	* @return Whether the block is only available in the Gutenberg plugin.
 	*/
 	function isBlockMetadataExperimental(metadata) {
-		return metadata && "__experimental" in metadata && metadata.__experimental !== false;
+		return metadata && (metadata.__experimental === true || metadata.__experimental === "pluginOnly");
 	}
 
 // packages/block-library/build-module/private-apis.mjs
@@ -92873,7 +92874,6 @@ Icon: ButtonIcon });
 			post_author_biography_exports,
 			breadcrumbs_exports
 		];
-		if (window?.__experimentalEnableBlockExperiments) {}
 		blocks.push(freeform_exports);
 		return blocks.filter(Boolean);
 	};
@@ -92948,19 +92948,25 @@ Icon: ButtonIcon });
 		(0, _wordpress_blocks.setGroupingBlockName)(name$163);
 	};
 	/**
-	* Function to register experimental core blocks depending on editor settings.
+	* Function to register the core blocks that are only available in the
+	* Gutenberg plugin, based on the `__experimental` field of their `block.json`
+	* file:
 	*
-	* @param {boolean} enableFSEBlocks Whether to enable the full site editing blocks.
+	* - `"pluginOnly"`: Always registered.
+	* - `true`: Only registered when the "Experimental blocks" setting is enabled
+	*   on the Gutenberg > Experiments page.
+	*
+	* This function is only defined in the Gutenberg plugin.
+	*
 	* @example
 	* ```js
 	* import { __experimentalRegisterExperimentalCoreBlocks } from '@wordpress/block-library';
 	*
-	* __experimentalRegisterExperimentalCoreBlocks( settings );
+	* __experimentalRegisterExperimentalCoreBlocks();
 	* ```
 	*/
-	const __experimentalRegisterExperimentalCoreBlocks = ({ enableFSEBlocks } = {}) => {
-		const enabledExperiments = [enableFSEBlocks ? "fse" : null];
-		getAllBlocks().filter(({ metadata }) => isBlockMetadataExperimental(metadata)).filter(({ metadata: { __experimental } }) => __experimental === true || enabledExperiments.includes(__experimental)).forEach(({ init }) => init());
+	const __experimentalRegisterExperimentalCoreBlocks = () => {
+		getAllBlocks().filter(({ metadata }) => isBlockMetadataExperimental(metadata)).filter(({ metadata: { __experimental } }) => __experimental === "pluginOnly" || window?.__experimentalEnableBlockExperiments).forEach(({ init }) => init());
 	};
 
 exports.__experimentalGetCoreBlocks = __experimentalGetCoreBlocks;

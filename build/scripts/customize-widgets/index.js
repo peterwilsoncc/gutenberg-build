@@ -6196,7 +6196,6 @@ Icon: ButtonIcon });
 		"core/freeform",
 		"core/template-part"
 	];
-	const ENABLE_EXPERIMENTAL_FSE_BLOCKS = false;
 	/**
 	* Initializes the widgets block editor in the customizer.
 	*
@@ -6214,7 +6213,7 @@ Icon: ButtonIcon });
 		});
 		(0, _wordpress_block_library.registerCoreBlocks)(coreBlocks);
 		(0, _wordpress_widgets.registerLegacyWidgetBlock)();
-		(0, _wordpress_block_library.__experimentalRegisterExperimentalCoreBlocks)({ enableFSEBlocks: ENABLE_EXPERIMENTAL_FSE_BLOCKS });
+		(0, _wordpress_block_library.__experimentalRegisterExperimentalCoreBlocks)();
 		(0, _wordpress_widgets.registerLegacyWidgetVariations)(blockEditorSettings);
 		(0, _wordpress_widgets.registerWidgetGroupBlock)();
 		(0, _wordpress_blocks.setFreeformContentHandlerName)("core/html");

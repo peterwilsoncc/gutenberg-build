@@ -10358,7 +10358,7 @@ react_dom = __toESM(react_dom, 1);
 		(0, _wordpress_editor.registerCoreBlockBindingsSources)();
 		(0, _wordpress_widgets.registerLegacyWidgetBlock)({ inserter: false });
 		(0, _wordpress_widgets.registerWidgetGroupBlock)({ inserter: false });
-		(0, _wordpress_block_library.__experimentalRegisterExperimentalCoreBlocks)({ enableFSEBlocks: settings.__unstableEnableFullSiteEditingBlocks });
+		(0, _wordpress_block_library.__experimentalRegisterExperimentalCoreBlocks)();
 		if ((document.compatMode === "CSS1Compat" ? "Standards" : "Quirks") !== "Standards") console.warn("Your browser is using Quirks Mode. \nThis can cause rendering issues such as blocks overlaying meta boxes in the editor. Quirks Mode can be triggered by PHP errors or HTML code appearing before the opening <!DOCTYPE html>. Try checking the raw page source or your site's PHP error log and resolving errors there, removing any HTML before the doctype, or disabling plugins.");
 		window.addEventListener("dragover", (e) => e.preventDefault(), false);
 		window.addEventListener("drop", (e) => e.preventDefault(), false);

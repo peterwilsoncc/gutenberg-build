@@ -7650,7 +7650,7 @@ Icon: ButtonIcon });
 		(0, _wordpress_data.dispatch)(_wordpress_blocks.store).reapplyBlockTypeFilters();
 		(0, _wordpress_block_library.registerCoreBlocks)(coreBlocks);
 		(0, _wordpress_widgets.registerLegacyWidgetBlock)();
-		(0, _wordpress_block_library.__experimentalRegisterExperimentalCoreBlocks)({ enableFSEBlocks: false });
+		(0, _wordpress_block_library.__experimentalRegisterExperimentalCoreBlocks)();
 		(0, _wordpress_widgets.registerLegacyWidgetVariations)(settings);
 		registerBlock(widget_area_exports);
 		(0, _wordpress_widgets.registerWidgetGroupBlock)();

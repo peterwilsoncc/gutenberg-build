@@ -75576,7 +75576,7 @@ If there's a particular need for this, please submit a feature request at https:
 		(0, _wordpress_data.dispatch)(_wordpress_blocks.store).setFreeformFallbackBlockName("core/html");
 		(0, _wordpress_widgets.registerLegacyWidgetBlock)({ inserter: false });
 		(0, _wordpress_widgets.registerWidgetGroupBlock)({ inserter: false });
-		(0, _wordpress_block_library.__experimentalRegisterExperimentalCoreBlocks)({ enableFSEBlocks: true });
+		(0, _wordpress_block_library.__experimentalRegisterExperimentalCoreBlocks)();
 		(0, _wordpress_data.dispatch)(_wordpress_preferences.store).setDefaults("core/edit-site", {
 			welcomeGuide: true,
 			welcomeGuideStyles: true,
