@@ -3569,13 +3569,13 @@ iframe[name=editor-canvas] {
   width: 1px;
   height: 24px;
   right: -1px;
-  background: #ddd;
+  background: var(--wpds-color-stroke-surface-neutral, #dbdbdb);
 }
 
 .block-editor-url-input__button-modal {
-  box-shadow: 0 1px 1px rgba(0, 0, 0, 0.03), 0 1px 2px rgba(0, 0, 0, 0.02), 0 3px 3px rgba(0, 0, 0, 0.02), 0 4px 4px rgba(0, 0, 0, 0.01);
-  border: 1px solid #ddd;
-  background: #fff;
+  box-shadow: var(--wpds-shadow-outer-xs, 0px 1px 1px #00000008, 0px 1px 2px #00000005, 0px 3px 3px #00000005, 0px 4px 4px #00000003);
+  border: var(--wpds-border-width-xs, 1px) solid var(--wpds-color-stroke-surface-neutral, #dbdbdb);
+  background: var(--wpds-color-background-surface-neutral-strong, #fff);
 }
 
 .block-editor-url-input__button-modal-line {
