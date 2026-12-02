@@ -63838,6 +63838,19 @@ Icon: ButtonIcon });
 		event.clipboardData.setData("text/html", serialized);
 	}
 	/**
+	* Returns the blocks the files transform into, one file at a time.
+	*
+	* @param files Files to transform.
+	* @return A list of blocks.
+	*/
+	function getBlocksFromFiles(files) {
+		const fileTransforms = (0, _wordpress_blocks.getBlockTransforms)("from").filter((transform) => transform.type === "files");
+		return files.flatMap((file) => {
+			const transformation = (0, _wordpress_blocks.findTransform)(fileTransforms, (transform) => transform.isMatch([file]));
+			return transformation ? transformation.transform([file]) : [];
+		});
+	}
+	/**
 	* Returns the blocks to be pasted from the clipboard event.
 	*
 	* @param event               The clipboard event.
@@ -63846,20 +63859,12 @@ Icon: ButtonIcon });
 	*/
 	function getPasteBlocks(event) {
 		const { plainText, html, files } = getPasteEventData(event);
-		let blocks = [];
-		if (files.length) {
-			const fromTransforms = (0, _wordpress_blocks.getBlockTransforms)("from");
-			blocks = files.reduce((accumulator, file) => {
-				const transformation = (0, _wordpress_blocks.findTransform)(fromTransforms, (transform) => transform.type === "files" && transform.isMatch([file]));
-				if (transformation) accumulator.push(transformation.transform([file]));
-				return accumulator;
-			}, []).flat();
-		} else blocks = (0, _wordpress_blocks.pasteHandler)({
+		if (files.length) return getBlocksFromFiles(files);
+		return (0, _wordpress_blocks.pasteHandler)({
 			HTML: html,
 			plainText,
 			mode: "BLOCKS"
 		});
-		return blocks;
 	}
 	/**
 	* Given a string of HTML representing serialized blocks, returns the plain
@@ -65247,6 +65252,7 @@ Icon: ButtonIcon });
 		const { flashBlock, removeBlocks, replaceBlocks, __unstableDeleteSelection, __unstableExpandSelection, __unstableSplitSelection, selectionChange } = (0, _wordpress_data.useDispatch)(store);
 		const notifyCopy = useNotifyCopy();
 		return (0, _wordpress_compose.useRefEffect)((node) => {
+			const { ownerDocument } = node;
 			function moveSelectionToDropPoint(event) {
 				const point = getTextDropPoint(event);
 				if (!point || point.isOnDraggedText || !node.contains(point.element)) return false;
@@ -65264,104 +65270,103 @@ Icon: ButtonIcon });
 				const bindings = clientId ? getBlockAttributes(clientId)?.metadata?.bindings : void 0;
 				return !!(attributeKey && bindings?.[attributeKey] || bindings?.__default);
 			}
-			function handler(event) {
-				if (event.defaultPrevented) return;
-				if (event.type === "drop" && !moveSelectionToDropPoint(event)) return;
-				const selectedBlockClientIds = getSelectedBlockClientIds();
-				if (selectedBlockClientIds.length === 0) return;
-				const isWholeSingleBlockCopy = event.type === "copy" && !hasMultiSelection() && !isSelectedFieldBound() && isBlockEntirelySelected(event.target.ownerDocument, selectedBlockClientIds[0]);
-				if (!hasMultiSelection()) {
-					const { ownerDocument } = event.target;
-					if ((event.type === "copy" || event.type === "cut" ? (0, _wordpress_dom.documentHasUncollapsedSelection)(ownerDocument) : (0, _wordpress_dom.documentHasSelection)(ownerDocument) && !ownerDocument.activeElement.isContentEditable) && !isWholeSingleBlockCopy) return;
-				}
-				const { activeElement } = event.target.ownerDocument;
-				if (!node.contains(activeElement)) return;
+			function getPartiallySelectedBlocks(selectedBlockClientIds) {
+				const [head, tail] = __unstableGetSelectedBlocksWithPartialSelection();
+				return [
+					head,
+					...getBlocksByClientId(selectedBlockClientIds.slice(1, selectedBlockClientIds.length - 1)),
+					tail
+				];
+			}
+			function handleCopyCut(event, selectedBlockClientIds, isWholeSingleBlockCopy) {
 				const isSelectionMergeable = __unstableIsSelectionMergeable();
 				const shouldHandleWholeBlocks = __unstableIsSelectionCollapsed() || __unstableIsFullySelected() || isWholeSingleBlockCopy;
 				const expandSelectionIsNeeded = !shouldHandleWholeBlocks && !isSelectionMergeable;
-				if (event.type === "copy" || event.type === "cut") {
-					event.preventDefault();
-					if (selectedBlockClientIds.length === 1) flashBlock(selectedBlockClientIds[0]);
-					if (expandSelectionIsNeeded) __unstableExpandSelection();
-					else {
-						notifyCopy(event.type, selectedBlockClientIds);
-						let blocks;
-						if (shouldHandleWholeBlocks) blocks = getBlocksByClientId(selectedBlockClientIds);
-						else {
-							const [head, tail] = __unstableGetSelectedBlocksWithPartialSelection();
-							blocks = [
-								head,
-								...getBlocksByClientId(selectedBlockClientIds.slice(1, selectedBlockClientIds.length - 1)),
-								tail
-							];
-						}
-						setClipboardBlocks(event, blocks, registry);
-					}
+				event.preventDefault();
+				if (selectedBlockClientIds.length === 1) flashBlock(selectedBlockClientIds[0]);
+				if (expandSelectionIsNeeded) __unstableExpandSelection();
+				else {
+					notifyCopy(event.type, selectedBlockClientIds);
+					const blocks = shouldHandleWholeBlocks ? getBlocksByClientId(selectedBlockClientIds) : getPartiallySelectedBlocks(selectedBlockClientIds);
+					setClipboardBlocks(event, blocks, registry);
 				}
 				if (event.type === "cut") {
-					if (shouldHandleWholeBlocks && !expandSelectionIsNeeded) removeBlocks(selectedBlockClientIds);
+					if (shouldHandleWholeBlocks) removeBlocks(selectedBlockClientIds);
 					else {
-						setContentEditableWrapper(event.target.ownerDocument.activeElement, false);
+						setContentEditableWrapper(ownerDocument.activeElement, false);
 						__unstableDeleteSelection();
 					}
-				} else if (event.type === "paste" || event.type === "drop") {
-					const { mediaUpload } = getSettings();
-					const clipboardData = "dataTransfer" in event ? event.dataTransfer : event.clipboardData;
-					if (clipboardData.getData("rich-text") === "true") return;
-					const { plainText, html, files } = getPasteEventData({ clipboardData });
-					const isFullySelected = __unstableIsFullySelected();
-					let blocks = [];
-					if (files.length) {
-						if (!mediaUpload) {
-							event.preventDefault();
-							return;
-						}
-						const fromTransforms = (0, _wordpress_blocks.getBlockTransforms)("from");
-						blocks = files.reduce((accumulator, file) => {
-							const transformation = (0, _wordpress_blocks.findTransform)(fromTransforms, (transform) => transform.type === "files" && transform.isMatch([file]));
-							if (transformation) accumulator.push(transformation.transform([file]));
-							return accumulator;
-						}, []).flat();
-					} else blocks = (0, _wordpress_blocks.pasteHandler)({
-						HTML: html,
-						plainText,
-						mode: isFullySelected ? "BLOCKS" : "AUTO"
-					});
-					if (typeof blocks === "string") return;
-					if (isFullySelected) {
-						replaceBlocks(selectedBlockClientIds, blocks, blocks.length - 1, -1);
-						event.preventDefault();
-						return;
-					}
-					if (!hasMultiSelection() && !(0, _wordpress_blocks.hasBlockSupport)(getBlockName(selectedBlockClientIds[0]), "splitting", false) && !event.__deprecatedOnSplit) return;
-					if (!hasMultiSelection() && isBlockEntirelySelected(event.target.ownerDocument, selectedBlockClientIds[0])) {
-						replaceBlocks(selectedBlockClientIds, blocks, blocks.length - 1, -1);
-						event.preventDefault();
-						return;
-					}
-					const [firstSelectedClientId] = selectedBlockClientIds;
-					const rootClientId = getBlockRootClientId(firstSelectedClientId);
-					const newBlocks = [];
-					for (const block of blocks) if (canInsertBlockType(block.name, rootClientId)) newBlocks.push(block);
-					else {
-						const rootBlockName = getBlockName(rootClientId);
-						const switchedBlocks = block.name !== rootBlockName ? (0, _wordpress_blocks.switchToBlockType)(block, rootBlockName) : [block];
-						if (!switchedBlocks) return;
-						for (const switchedBlock of switchedBlocks) for (const innerBlock of switchedBlock.innerBlocks) newBlocks.push(innerBlock);
-					}
-					__unstableSplitSelection(newBlocks);
-					event.preventDefault();
 				}
 			}
-			node.ownerDocument.addEventListener("copy", handler);
-			node.ownerDocument.addEventListener("cut", handler);
-			node.ownerDocument.addEventListener("paste", handler);
-			node.ownerDocument.addEventListener("drop", handler, true);
+			function getPasteResult(event, selectedBlockClientIds) {
+				const isMultiSelection = hasMultiSelection();
+				const isEntireBlockSelected = !isMultiSelection && isBlockEntirelySelected(ownerDocument, selectedBlockClientIds[0]);
+				const isFullySelected = __unstableIsFullySelected();
+				const mode = isFullySelected ? "BLOCKS" : "AUTO";
+				const clipboardData = "dataTransfer" in event ? event.dataTransfer : event.clipboardData;
+				if (clipboardData.getData("rich-text") === "true") return { type: "native" };
+				const { plainText, html, files } = getPasteEventData({ clipboardData });
+				if (files.length && !getSettings().mediaUpload) return { type: "none" };
+				const blocks = files.length ? getBlocksFromFiles(files) : (0, _wordpress_blocks.pasteHandler)({
+					HTML: html,
+					plainText,
+					mode
+				});
+				if (typeof blocks === "string") return { type: "native" };
+				if (isFullySelected) return {
+					type: "replace",
+					blocks
+				};
+				if (!isMultiSelection && !(0, _wordpress_blocks.hasBlockSupport)(getBlockName(selectedBlockClientIds[0]), "splitting", false) && !event.__deprecatedOnSplit) return { type: "native" };
+				if (isEntireBlockSelected) return {
+					type: "replace",
+					blocks
+				};
+				const [firstSelectedClientId] = selectedBlockClientIds;
+				const rootClientId = getBlockRootClientId(firstSelectedClientId);
+				const newBlocks = [];
+				for (const block of blocks) if (canInsertBlockType(block.name, rootClientId)) newBlocks.push(block);
+				else {
+					const rootBlockName = getBlockName(rootClientId);
+					const switchedBlocks = block.name !== rootBlockName ? (0, _wordpress_blocks.switchToBlockType)(block, rootBlockName) : [block];
+					if (!switchedBlocks) return { type: "native" };
+					for (const switchedBlock of switchedBlocks) for (const innerBlock of switchedBlock.innerBlocks) newBlocks.push(innerBlock);
+				}
+				return {
+					type: "split",
+					blocks: newBlocks
+				};
+			}
+			function handlePaste(event, selectedBlockClientIds) {
+				const result = getPasteResult(event, selectedBlockClientIds);
+				if (result.type === "native") return;
+				event.preventDefault();
+				if (result.type === "replace") replaceBlocks(selectedBlockClientIds, result.blocks, result.blocks.length - 1, -1);
+				else if (result.type === "split") __unstableSplitSelection(result.blocks);
+			}
+			function handler(event) {
+				if (event.defaultPrevented) return;
+				if ("dataTransfer" in event && !moveSelectionToDropPoint(event)) return;
+				const selectedBlockClientIds = getSelectedBlockClientIds();
+				if (selectedBlockClientIds.length === 0) return;
+				const isWholeSingleBlockCopy = event.type === "copy" && !hasMultiSelection() && !isSelectedFieldBound() && isBlockEntirelySelected(ownerDocument, selectedBlockClientIds[0]);
+				const activeElement = ownerDocument.activeElement;
+				if (!hasMultiSelection()) {
+					if ((event.type === "copy" || event.type === "cut" ? (0, _wordpress_dom.documentHasUncollapsedSelection)(ownerDocument) : (0, _wordpress_dom.documentHasSelection)(ownerDocument) && !activeElement.isContentEditable) && !isWholeSingleBlockCopy) return;
+				}
+				if (!node.contains(activeElement)) return;
+				if ("dataTransfer" in event || event.type === "paste") handlePaste(event, selectedBlockClientIds);
+				else handleCopyCut(event, selectedBlockClientIds, isWholeSingleBlockCopy);
+			}
+			ownerDocument.addEventListener("copy", handler);
+			ownerDocument.addEventListener("cut", handler);
+			ownerDocument.addEventListener("paste", handler);
+			ownerDocument.addEventListener("drop", handler, true);
 			return () => {
-				node.ownerDocument.removeEventListener("copy", handler);
-				node.ownerDocument.removeEventListener("cut", handler);
-				node.ownerDocument.removeEventListener("paste", handler);
-				node.ownerDocument.removeEventListener("drop", handler, true);
+				ownerDocument.removeEventListener("copy", handler);
+				ownerDocument.removeEventListener("cut", handler);
+				ownerDocument.removeEventListener("paste", handler);
+				ownerDocument.removeEventListener("drop", handler, true);
 			};
 		}, []);
 	}
