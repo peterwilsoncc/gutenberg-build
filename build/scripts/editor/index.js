@@ -115240,15 +115240,16 @@ ${Array.from({ length: 3 }, (_, index) => `.collaborators-overlay-block-label-it
 			per_page: -1
 		}, { enabled: !!postId && typeof postId === "number" });
 		const { getBlockAttributes } = (0, _wordpress_data.useSelect)(_wordpress_block_editor.store);
-		const { clientIds } = (0, _wordpress_data.useSelect)((select) => {
-			const { getClientIdsWithDescendants } = select(_wordpress_block_editor.store);
-			return { clientIds: getClientIdsWithDescendants() };
-		}, []);
 		const hasThreads = !!threads?.length;
-		const noteIdsByBlock = (0, _wordpress_data.useSelect)((select) => {
+		const blockNotes = (0, _wordpress_data.useSelect)((select) => {
 			if (!hasThreads) return EMPTY_ARRAY$1;
 			const { getClientIdsWithDescendants, getBlockAttributes: selectBlockAttributes } = select(_wordpress_block_editor.store);
-			return getClientIdsWithDescendants().map((clientId) => selectBlockAttributes(clientId)?.metadata?.noteId);
+			const pairs = [];
+			for (const clientId of getClientIdsWithDescendants()) {
+				const noteId = selectBlockAttributes(clientId)?.metadata?.noteId;
+				if (noteId !== void 0) pairs.push(clientId, noteId);
+			}
+			return pairs;
 		}, [hasThreads]);
 		const { notes, unresolvedNotes } = (0, _wordpress_element.useMemo)(() => {
 			if (!threads || threads.length === 0) return {
@@ -115257,8 +115258,9 @@ ${Array.from({ length: 3 }, (_, index) => `.collaborators-overlay-block-label-it
 			};
 			const blocksWithNotes = {};
 			const clientIdsByNoteId = /* @__PURE__ */ new Map();
-			for (const [index, clientId] of clientIds.entries()) {
-				const noteIds = getNoteIdsFromMetadata({ noteId: noteIdsByBlock[index] });
+			for (let i = 0; i < blockNotes.length; i += 2) {
+				const clientId = blockNotes[i];
+				const noteIds = getNoteIdsFromMetadata({ noteId: blockNotes[i + 1] });
 				if (noteIds.length === 0) continue;
 				blocksWithNotes[clientId] = noteIds;
 				for (const noteId of noteIds) {
@@ -115312,8 +115314,7 @@ ${Array.from({ length: 3 }, (_, index) => `.collaborators-overlay-block-label-it
 				unresolvedNotes: unresolved
 			};
 		}, [
-			clientIds,
-			noteIdsByBlock,
+			blockNotes,
 			threads,
 			getBlockAttributes
 		]);
@@ -115793,12 +115794,16 @@ ${Array.from({ length: 3 }, (_, index) => `.collaborators-overlay-block-label-it
 			scrollbarWidth
 		]);
 	}
-	function useFloatingBoard({ threads, selectedNoteId, isFloating, sidebarRef }) {
+	function useFloatingBoard({ threads, selectedNoteId, isFloating, sidebarRef, orderedBlockIds }) {
 		const [store] = (0, _wordpress_element.useState)(createBoardStore);
 		const { heights, anchorRects, canvas, frameOffset, scrollbarWidth } = (0, _wordpress_element.useSyncExternalStore)(isFloating ? store.subscribe : subscribeNoop, store.getSnapshot);
 		(0, _wordpress_element.useLayoutEffect)(() => {
 			store.requestMeasure();
-		}, [store, threads]);
+		}, [
+			store,
+			threads,
+			orderedBlockIds
+		]);
 		const { positions: notePositions, contentHeight } = (0, _wordpress_element.useMemo)(() => getThreadLayout({
 			threads,
 			selectedNoteId,
@@ -116758,7 +116763,8 @@ ${Array.from({ length: 3 }, (_, index) => `.collaborators-overlay-block-label-it
 			threads,
 			selectedNoteId: selectedNote,
 			isFloating,
-			sidebarRef
+			sidebarRef,
+			orderedBlockIds
 		});
 		useNoteFocus({
 			sidebarRef,
