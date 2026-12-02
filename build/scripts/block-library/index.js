@@ -60958,7 +60958,7 @@ Icon: ButtonIcon });
 		];
 		const navigationMenu = getEntityRecord(...args);
 		const editedNavigationMenu = getEditedEntityRecord(...args);
-		const hasResolvedNavigationMenu = hasFinishedResolution("getEditedEntityRecord", args);
+		const hasResolvedNavigationMenu = hasFinishedResolution("getEditedEntityRecord", [...args]);
 		const isNavigationMenuPublishedOrDraft = editedNavigationMenu.status === "publish" || editedNavigationMenu.status === "draft";
 		return {
 			isNavigationMenuResolved: hasResolvedNavigationMenu,
@@ -61305,18 +61305,20 @@ Icon: ButtonIcon });
 	* Conditionally compares two candidates for deep equality.
 	* Provides an option to skip a given property of an object during comparison.
 	*
-	* @param {*}                  x          1st candidate for comparison
-	* @param {*}                  y          2nd candidate for comparison
-	* @param {Function|undefined} shouldSkip a function which can be used to skip a given property of an object.
-	* @return {boolean}                      whether the two candidates are deeply equal.
+	* @param x          1st candidate for comparison
+	* @param y          2nd candidate for comparison
+	* @param shouldSkip a function which can be used to skip a given property of an object.
+	* @return whether the two candidates are deeply equal.
 	*/
 	const isDeepEqual = (x, y, shouldSkip) => {
 		if (x === y) return true;
 		else if (typeof x === "object" && x !== null && x !== void 0 && typeof y === "object" && y !== null && y !== void 0) {
-			if (Object.keys(x).length !== Object.keys(y).length) return false;
-			for (const prop in x) if (y.hasOwnProperty(prop)) {
-				if (shouldSkip && shouldSkip(prop, x)) return true;
-				if (!isDeepEqual(x[prop], y[prop], shouldSkip)) return false;
+			const xObj = x;
+			const yObj = y;
+			if (Object.keys(xObj).length !== Object.keys(yObj).length) return false;
+			for (const prop in xObj) if (yObj.hasOwnProperty(prop)) {
+				if (shouldSkip && shouldSkip(prop, xObj)) return true;
+				if (!isDeepEqual(xObj[prop], yObj[prop], shouldSkip)) return false;
 			} else return false;
 			return true;
 		}
@@ -61391,7 +61393,7 @@ Icon: ButtonIcon });
 
 // packages/block-library/build-module/navigation/edit/use-navigation-notice.mjs
 	function useNavigationNotice({ name, message = "" } = {}) {
-		const noticeRef = (0, _wordpress_element.useRef)();
+		const noticeRef = (0, _wordpress_element.useRef)(null);
 		const { createWarningNotice, removeNotice } = (0, _wordpress_data.useDispatch)(_wordpress_notices.store);
 		return [(0, _wordpress_element.useCallback)((customMsg) => {
 			if (noticeRef.current) return;
@@ -61544,9 +61546,9 @@ Icon: ButtonIcon });
 /**
 	* Hook to create a new overlay template part.
 	*
-	* @param {Array} overlayTemplateParts Array of existing overlay template parts.
-	* @return {function(): Promise<Object>} Function to create a new overlay template part.
-	*                                      The function returns a Promise that resolves to the created template part object.
+	* @param overlayTemplateParts Array of existing overlay template parts.
+	* @return Function to create a new overlay template part.
+	*         The function returns a Promise that resolves to the created template part object.
 	*/
 	function useCreateOverlayTemplatePart(overlayTemplateParts) {
 		const { saveEntityRecord } = (0, _wordpress_data.useDispatch)(_wordpress_core_data.store);
@@ -61577,11 +61579,11 @@ Icon: ButtonIcon });
 /**
 	* Warning displayed when a selected overlay template part has been deleted.
 	*
-	* @param {Object}   props            Component props.
-	* @param {Function} props.onClear    Callback to clear the overlay selection.
-	* @param {Function} props.onCreate   Callback to create a new overlay.
-	* @param {boolean}  props.isCreating Whether a new overlay is being created.
-	* @return {React.JSX.Element} The deleted overlay warning component.
+	* @param props            Component props.
+	* @param props.onClear    Callback to clear the overlay selection.
+	* @param props.onCreate   Callback to create a new overlay.
+	* @param props.isCreating Whether a new overlay is being created.
+	* @return The deleted overlay warning component.
 	*/
 	function DeletedOverlayWarning({ onClear, onCreate, isCreating = false }) {
 		const message = (0, _wordpress_element.createInterpolateElement)((0, _wordpress_i18n.__)("The selected overlay template part is missing or has been deleted. <clearButton>Reset to default overlay</clearButton> or <createButton>create a new overlay</createButton>."), {
@@ -62127,13 +62129,6 @@ Icon: ButtonIcon });
 	}
 
 // packages/block-library/build-module/navigation/menu-items-to-blocks.mjs
-/**
-	* Convert a flat menu item structure to a nested blocks structure.
-	*
-	* @param {Object[]} menuItems An array of menu items.
-	*
-	* @return {WPBlock[]} An array of blocks.
-	*/
 	function menuItemsToBlocks(menuItems) {
 		if (!menuItems) return null;
 		const blocks = mapMenuItemsToBlocks(createDataTree(menuItems));
@@ -62142,9 +62137,9 @@ Icon: ButtonIcon });
 	/**
 	* A recursive function that maps menu item nodes to blocks.
 	*
-	* @param {WPNavMenuItem[]} menuItems An array of WPNavMenuItem items.
-	* @param {number}          level     An integer representing the nesting level.
-	* @return {Object} Object containing innerBlocks and mapping.
+	* @param menuItems An array of WPNavMenuItem items.
+	* @param level     An integer representing the nesting level.
+	* @return Object containing innerBlocks and mapping.
 	*/
 	function mapMenuItemsToBlocks(menuItems, level = 0) {
 		let mapping = {};
@@ -62170,32 +62165,16 @@ Icon: ButtonIcon });
 		};
 	}
 	/**
-	* A WP nav_menu_item object.
-	* For more documentation on the individual fields present on a menu item please see:
-	* https://core.trac.wordpress.org/browser/tags/5.7.1/src/wp-includes/nav-menu.php#L789
-	*
-	* @typedef WPNavMenuItem
-	*
-	* @property {Object} title       stores the raw and rendered versions of the title/label for this menu item.
-	* @property {Array}  xfn         the XFN relationships expressed in the link of this menu item.
-	* @property {Array}  classes     the HTML class attributes for this menu item.
-	* @property {string} attr_title  the HTML title attribute for this menu item.
-	* @property {string} object      The type of object originally represented, such as 'category', 'post', or 'attachment'.
-	* @property {string} object_id   The DB ID of the original object this menu item represents, e.g. ID for posts and term_id for categories.
-	* @property {string} description The description of this menu item.
-	* @property {string} url         The URL to which this menu item points.
-	* @property {string} type        The family of objects originally represented, such as 'post_type' or 'taxonomy'.
-	* @property {string} target      The target attribute of the link element for this menu item.
-	*/
-	/**
 	* Convert block attributes to menu item.
 	*
-	* @param {WPNavMenuItem} menuItem  the menu item to be converted to block attributes.
-	* @param {string}        blockType The block type.
-	* @param {number}        level     An integer representing the nesting level.
-	* @return {Object} the block attributes converted from the WPNavMenuItem item.
+	* @param menuItem  the menu item to be converted to block attributes.
+	* @param blockType The block type.
+	* @param level     An integer representing the nesting level.
+	* @return the block attributes converted from the WPNavMenuItem item.
 	*/
-	function menuItemToBlockAttributes({ title: menuItemTitleField, xfn, classes, attr_title, object, object_id, description, url, type: menuItemTypeField, target }, blockType, level) {
+	function menuItemToBlockAttributes(menuItem, blockType, level) {
+		let { object } = menuItem;
+		const { title: menuItemTitleField, xfn, classes, attr_title, object_id, description, url, type: menuItemTypeField, target } = menuItem;
 		if (object && object === "post_tag") object = "tag";
 		const inferredKind = menuItemTypeField?.replace("_", "-") || "custom";
 		return {
@@ -62226,24 +62205,27 @@ Icon: ButtonIcon });
 	*
 	* This is useful for building linked lists of data from flat data structures.
 	*
-	* @param {Array}  dataset  linked data to be rearranged into a hierarchical tree based on relational fields.
-	* @param {string} id       the property which uniquely identifies each entry within the array.
-	* @param {*}      relation the property which identifies how the current item is related to other items in the data (if at all).
-	* @return {Array} a nested array of parent/child relationships
+	* @param dataset  linked data to be rearranged into a hierarchical tree based on relational fields.
+	* @param id       the property which uniquely identifies each entry within the array.
+	* @param relation the property which identifies how the current item is related to other items in the data (if at all).
+	* @return a nested array of parent/child relationships
 	*/
 	function createDataTree(dataset, id = "id", relation = "parent") {
 		const hashTable = Object.create(null);
 		const dataTree = [];
 		for (const data of dataset) {
-			hashTable[data[id]] = {
+			const idKey = String(data[id]);
+			const relationVal = data[relation];
+			const relationKey = relationVal ? String(relationVal) : "";
+			hashTable[idKey] = {
 				...data,
 				children: []
 			};
-			if (data[relation]) {
-				hashTable[data[relation]] = hashTable[data[relation]] || {};
-				hashTable[data[relation]].children = hashTable[data[relation]].children || [];
-				hashTable[data[relation]].children.push(hashTable[data[id]]);
-			} else dataTree.push(hashTable[data[id]]);
+			if (relationKey) {
+				hashTable[relationKey] = hashTable[relationKey] || {};
+				hashTable[relationKey].children = hashTable[relationKey].children || [];
+				hashTable[relationKey].children.push(hashTable[idKey]);
+			} else dataTree.push(hashTable[idKey]);
 		}
 		return dataTree;
 	}
@@ -62527,11 +62509,11 @@ Icon: ButtonIcon });
 	* The menu item that adds a link inside a Navigation item, turning a link into
 	* a submenu first. It is disabled for blocks that cannot become a submenu.
 	*
-	* @param {Object}                       props
-	* @param {string}                       props.clientId                 The item's block.
-	* @param {() => void}                   props.onClose                  Closes the menu.
-	* @param {( action: Object ) => void}   props.updateExpansion          Expands or collapses List View rows.
-	* @param {( clientId: string ) => void} props.setInsertedBlockClientId Marks the new link as just inserted, which opens its Link UI.
+	* @param props
+	* @param props.clientId                 The item's block.
+	* @param props.onClose                  Closes the menu.
+	* @param props.updateExpansion          Expands or collapses List View rows.
+	* @param props.setInsertedBlockClientId Marks the new link as just inserted, which opens its Link UI.
 	*/
 	function AddSubmenuItem({ clientId, onClose, updateExpansion, setInsertedBlockClientId }) {
 		const { insertBlock, replaceBlock, replaceInnerBlocks } = (0, _wordpress_data.useDispatch)(_wordpress_block_editor.store);
@@ -63913,8 +63895,11 @@ Icon: ButtonIcon });
 // packages/block-library/build-module/navigation/edit/accessible-menu-description.mjs
 	function AccessibleMenuDescription({ id }) {
 		const [menuTitle] = (0, _wordpress_core_data.useEntityProp)("postType", "wp_navigation", "title");
-		/** translators: %s: Title of a Navigation Menu post. */
-		const description = (0, _wordpress_i18n.sprintf)((0, _wordpress_i18n.__)(`Navigation Menu: "%s"`), menuTitle);
+		const description = (0, _wordpress_i18n.sprintf)(
+			/** translators: %s: Title of a Navigation Menu post. */
+			(0, _wordpress_i18n.__)(`Navigation Menu: "%s"`),
+			menuTitle
+		);
 		return /* @__PURE__ */ (0, react_jsx_runtime.jsx)(AccessibleDescription, {
 			id,
 			children: description
@@ -63956,10 +63941,10 @@ Icon: ButtonIcon });
 	/**
 	* Adds responsive Navigation layout custom properties to the editor canvas.
 	*
-	* @param {Object} options          Options.
-	* @param {string} options.clientId Block client ID.
-	* @param {Object} options.layout   Base layout configuration.
-	* @param {Object} options.style    Block style attribute.
+	* @param options          Options.
+	* @param options.clientId Block client ID.
+	* @param options.layout   Base layout configuration.
+	* @param options.style    Block style attribute.
 	*/
 	function useLayoutCustomProperties({ clientId, layout, style }) {
 		const [viewportSettings] = (0, _wordpress_block_editor.useSettings)("viewport");
