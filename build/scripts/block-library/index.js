@@ -60986,7 +60986,7 @@ Icon: ButtonIcon });
 	function buildMenuLabel(title, id, status) {
 		if (!title)
  /** translators: %s: the index of the menu in the list of menus. */
-		return (0, _wordpress_i18n.sprintf)((0, _wordpress_i18n.__)("(no title %s)"), id);
+		return (0, _wordpress_i18n.sprintf)((0, _wordpress_i18n.__)("(no title %s)"), String(id));
 		if (status === "publish") return (0, _wordpress_html_entities.decodeEntities)(title);
 		return (0, _wordpress_i18n.sprintf)(
 			/** translators: 1: title of the menu. 2: status of the menu (draft, pending, etc.). */
@@ -61232,7 +61232,7 @@ Icon: ButtonIcon });
 			id: modalId,
 			children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)("div", {
 				className: "wp-block-navigation__responsive-close",
-				tabIndex: "-1",
+				tabIndex: -1,
 				children: /* @__PURE__ */ (0, react_jsx_runtime.jsxs)("div", {
 					...dialogProps,
 					children: [/* @__PURE__ */ (0, react_jsx_runtime.jsxs)(_wordpress_components.Button, {
@@ -61331,7 +61331,7 @@ Icon: ButtonIcon });
 // packages/block-library/build-module/navigation/edit/unsaved-inner-blocks.mjs
 	const EMPTY_OBJECT$1 = {};
 	function UnsavedInnerBlocks({ blocks, createNavigationMenu, hasSelection }) {
-		const originalBlocksRef = (0, _wordpress_element.useRef)();
+		const originalBlocksRef = (0, _wordpress_element.useRef)(void 0);
 		(0, _wordpress_element.useEffect)(() => {
 			if (!originalBlocksRef?.current) originalBlocksRef.current = blocks;
 		}, [blocks]);
@@ -61618,14 +61618,14 @@ Icon: ButtonIcon });
 /**
 	* Overlay Template Part Selector component.
 	*
-	* @param {Object}   props                          Component props.
-	* @param {string}   props.overlay                  Currently selected overlay template part ID.
-	* @param {string}   props.overlayMenu              Overlay visibility setting ('never', 'mobile', 'always').
-	* @param {Function} props.setAttributes            Function to update block attributes.
-	* @param {Function} props.onNavigateToEntityRecord Function to navigate to template part editor.
-	* @param {boolean}  props.isCreatingOverlay        Whether an overlay is being created (lifted state).
-	* @param {Function} props.setIsCreatingOverlay     Function to set creating overlay state (lifted state).
-	* @return {React.JSX.Element} The overlay template part selector component.
+	* @param props                          Component props.
+	* @param props.overlay                  Currently selected overlay template part ID.
+	* @param props.overlayMenu              Overlay visibility setting ('never', 'mobile', 'always').
+	* @param props.setAttributes            Function to update block attributes.
+	* @param props.onNavigateToEntityRecord Function to navigate to template part editor.
+	* @param props.isCreatingOverlay        Whether an overlay is being created (lifted state).
+	* @param props.setIsCreatingOverlay     Function to set creating overlay state (lifted state).
+	* @return The overlay template part selector component.
 	*/
 	function OverlayTemplatePartSelector({ overlay, overlayMenu, setAttributes, onNavigateToEntityRecord, isCreatingOverlay, setIsCreatingOverlay }) {
 		const headingId = (0, _wordpress_compose.useInstanceId)(OverlayTemplatePartSelector, "wp-block-navigation__overlay-selector-heading");
@@ -61811,10 +61811,10 @@ Icon: ButtonIcon });
 /**
 	* Overlay Visibility Control component.
 	*
-	* @param {Object}   props               Component props.
-	* @param {string}   props.overlayMenu   Overlay menu setting ('never', 'mobile', 'always').
-	* @param {Function} props.setAttributes Function to update block attributes.
-	* @return {React.JSX.Element}                 The overlay visibility control.
+	* @param props               Component props.
+	* @param props.overlayMenu   Overlay menu setting ('never', 'mobile', 'always').
+	* @param props.setAttributes Function to update block attributes.
+	* @return The overlay visibility control.
 	*/
 	function OverlayVisibilityControl({ overlayMenu, setAttributes }) {
 		return /* @__PURE__ */ (0, react_jsx_runtime.jsxs)(_wordpress_components.__experimentalToggleGroupControl, {
@@ -61846,11 +61846,11 @@ Icon: ButtonIcon });
 	* Overlay Menu Preview Controls component.
 	* Used within PanelBody context (not ToolsPanel).
 	*
-	* @param {Object}   props               Component props.
-	* @param {boolean}  props.hasIcon       Whether the overlay menu has an icon.
-	* @param {string}   props.icon          Icon type for overlay menu.
-	* @param {Function} props.setAttributes Function to update block attributes.
-	* @return {React.JSX.Element}                The overlay menu preview controls.
+	* @param props               Component props.
+	* @param props.hasIcon       Whether the overlay menu has an icon.
+	* @param props.icon          Icon type for overlay menu.
+	* @param props.setAttributes Function to update block attributes.
+	* @return The overlay menu preview controls.
 	*/
 	function OverlayMenuPreviewControls({ hasIcon, icon, setAttributes }) {
 		return /* @__PURE__ */ (0, react_jsx_runtime.jsxs)(_wordpress_components.__experimentalVStack, {
@@ -61883,17 +61883,17 @@ Icon: ButtonIcon });
 /**
 	* Overlay Menu Preview Button component.
 	*
-	* @param {Object}   props                           Component props.
-	* @param {boolean}  props.isResponsive              Whether overlay menu is responsive.
-	* @param {boolean}  props.overlayMenuPreview        Whether overlay menu preview is open.
-	* @param {Function} props.setOverlayMenuPreview     Function to toggle overlay menu preview.
-	* @param {boolean}  props.hasIcon                   Whether the overlay menu has an icon.
-	* @param {string}   props.icon                      Icon type for overlay menu.
-	* @param {Function} props.setAttributes             Function to update block attributes.
-	* @param {string}   props.overlayMenuPreviewClasses CSS classes for overlay menu preview button.
-	* @param {string}   props.overlayMenuPreviewId      ID for overlay menu preview.
-	* @param {string}   props.containerStyle            Optional style for the preview container.
-	* @return {React.JSX.Element}                       The overlay menu preview button or null if not responsive.
+	* @param props                           Component props.
+	* @param props.isResponsive              Whether overlay menu is responsive.
+	* @param props.overlayMenuPreview        Whether overlay menu preview is open.
+	* @param props.setOverlayMenuPreview     Function to toggle overlay menu preview.
+	* @param props.hasIcon                   Whether the overlay menu has an icon.
+	* @param props.icon                      Icon type for overlay menu.
+	* @param props.setAttributes             Function to update block attributes.
+	* @param props.overlayMenuPreviewClasses CSS classes for overlay menu preview button.
+	* @param props.overlayMenuPreviewId      ID for overlay menu preview.
+	* @param props.containerStyle            Optional style for the preview container.
+	* @return The overlay menu preview button or null if not responsive.
 	*/
 	function OverlayMenuPreviewButton({ isResponsive, overlayMenuPreview, setOverlayMenuPreview, hasIcon, icon, setAttributes, overlayMenuPreviewClasses, overlayMenuPreviewId, containerStyle }) {
 		if (!isResponsive) return null;
@@ -61921,10 +61921,10 @@ Icon: ButtonIcon });
 /**
 	* Component that displays a read-only visual preview of the selected overlay template part.
 	*
-	* @param {Object} props              Component props.
-	* @param {string} props.overlay      The overlay template part slug.
-	* @param {string} props.currentTheme The current theme stylesheet name.
-	* @return {React.JSX.Element} The overlay preview component or null if no overlay is selected.
+	* @param props              Component props.
+	* @param props.overlay      The overlay template part slug.
+	* @param props.currentTheme The current theme stylesheet name.
+	* @return The overlay preview component or null if no overlay is selected.
 	*/
 	function OverlayPreview({ overlay, currentTheme }) {
 		const templatePartId = (0, _wordpress_element.useMemo)(() => {
@@ -61984,21 +61984,21 @@ Icon: ButtonIcon });
 /**
 	* Overlay Panel component for Navigation block.
 	*
-	* @param {Object}   props                           Component props.
-	* @param {string}   props.overlayMenu               Overlay menu setting ('never', 'mobile', 'always').
-	* @param {string}   props.overlay                   Currently selected overlay template part ID.
-	* @param {Function} props.setAttributes             Function to update block attributes.
-	* @param {Function} props.onNavigateToEntityRecord  Function to navigate to template part editor.
-	* @param {boolean}  props.overlayMenuPreview        Whether overlay menu preview is open.
-	* @param {Function} props.setOverlayMenuPreview     Function to toggle overlay menu preview.
-	* @param {boolean}  props.hasIcon                   Whether the overlay menu has an icon.
-	* @param {string}   props.icon                      Icon type for overlay menu.
-	* @param {string}   props.overlayMenuPreviewClasses CSS classes for overlay menu preview button.
-	* @param {string}   props.overlayMenuPreviewId      ID for overlay menu preview.
-	* @param {boolean}  props.isResponsive              Whether overlay menu is responsive.
-	* @param {string}   props.currentTheme              Current theme stylesheet name.
-	* @param {boolean}  props.hasOverlays               Whether any overlay template parts exist.
-	* @return {React.JSX.Element}                       The overlay panel component or null if overlay is disabled.
+	* @param props                           Component props.
+	* @param props.overlayMenu               Overlay menu setting ('never', 'mobile', 'always').
+	* @param props.overlay                   Currently selected overlay template part ID.
+	* @param props.setAttributes             Function to update block attributes.
+	* @param props.onNavigateToEntityRecord  Function to navigate to template part editor.
+	* @param props.overlayMenuPreview        Whether overlay menu preview is open.
+	* @param props.setOverlayMenuPreview     Function to toggle overlay menu preview.
+	* @param props.hasIcon                   Whether the overlay menu has an icon.
+	* @param props.icon                      Icon type for overlay menu.
+	* @param props.overlayMenuPreviewClasses CSS classes for overlay menu preview button.
+	* @param props.overlayMenuPreviewId      ID for overlay menu preview.
+	* @param props.isResponsive              Whether overlay menu is responsive.
+	* @param props.currentTheme              Current theme stylesheet name.
+	* @param props.hasOverlays               Whether any overlay template parts exist.
+	* @return The overlay panel component or null if overlay is disabled.
 	*/
 	function OverlayPanel({ overlayMenu, overlay, setAttributes, onNavigateToEntityRecord, overlayMenuPreview, setOverlayMenuPreview, hasIcon, icon, overlayMenuPreviewClasses, overlayMenuPreviewId, isResponsive, currentTheme, hasOverlays }) {
 		const [isCreatingOverlay, setIsCreatingOverlay] = (0, _wordpress_element.useState)(false);
@@ -63983,9 +63983,9 @@ Icon: ButtonIcon });
 	/**
 	* Component that renders the Add page button for the Navigation block.
 	*
-	* @param {Object} props          Component props.
-	* @param {string} props.clientId Block client ID.
-	* @return {React.JSX.Element} The Add page button component or null if not applicable.
+	* @param props          Component props.
+	* @param props.clientId Block client ID.
+	* @return The Add page button component or null if not applicable.
 	*/
 	function NavigationAddPageButton({ clientId }) {
 		const { insertBlock } = (0, _wordpress_data.useDispatch)(_wordpress_block_editor.store);
@@ -64202,7 +64202,7 @@ Icon: ButtonIcon });
 			navigationFallbackId,
 			__unstableMarkNextChangeAsNotPersistent
 		]);
-		const navRef = (0, _wordpress_element.useRef)();
+		const navRef = (0, _wordpress_element.useRef)(null);
 		const isWithinOverlay = (0, _wordpress_data.useSelect)(() => isWithinNavigationOverlay(), []);
 		const TagName = isWithinOverlay ? "div" : "nav";
 		const isPlaceholder = !ref && !isCreatingNavigationMenu && !isConvertingClassicMenu && hasResolvedNavigationMenus && classicMenus?.length === 0 && !hasUncontrolledInnerBlocks;
@@ -64897,7 +64897,7 @@ Icon: ButtonIcon });
 		},
 		migrate: (0, _wordpress_compose.compose)(migrateIdToRef, migrateWithLayout$1, migrate_font_family_default, migrateOpenSubmenusOnClick),
 		isEligible({ style }) {
-			return style?.typography?.fontFamily;
+			return Boolean(style?.typography?.fontFamily);
 		}
 	};
 	const migrateIsResponsive = function(attributes) {
@@ -65037,7 +65037,7 @@ Icon: ButtonIcon });
 				showSubmenuIcon: { type: "boolean" }
 			},
 			isEligible(attribute) {
-				return attribute.rgbTextColor || attribute.rgbBackgroundColor;
+				return Boolean(attribute.rgbTextColor || attribute.rgbBackgroundColor);
 			},
 			supports: {
 				align: ["wide", "full"],
