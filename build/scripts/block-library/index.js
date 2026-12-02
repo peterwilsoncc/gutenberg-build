@@ -65820,22 +65820,6 @@ Icon: ButtonIcon });
 		"core/page-list",
 		"core/loginout"
 	];
-	/**
-	* @typedef {'post-type'|'custom'|'taxonomy'|'post-type-archive'} WPNavigationLinkKind
-	*/
-	/**
-	* Navigation Link Block Attributes
-	*
-	* @typedef {Object} WPNavigationLinkBlockAttributes
-	*
-	* @property {string}               [label]         Link text.
-	* @property {WPNavigationLinkKind} [kind]          Kind is used to differentiate between term and post ids to check post draft status.
-	* @property {string}               [type]          The type such as post, page, tag, category and other custom types.
-	* @property {string}               [rel]           The relationship of the linked URL.
-	* @property {number}               [id]            A post or term id.
-	* @property {boolean}              [opensInNewTab] Sets link target to _blank when true.
-	* @property {string}               [url]           Link href.
-	*/
 	function NavigationSubmenuEdit({ attributes, isSelected, setAttributes, mergeBlocks, onReplace, context, clientId }) {
 		const { label, url, description, kind, type, id } = attributes;
 		const { showSubmenuIcon, maxNestingLevel, submenuVisibility } = context;
@@ -65856,7 +65840,7 @@ Icon: ButtonIcon });
 		const listItemRef = (0, _wordpress_element.useRef)(null);
 		const isDraggingWithin = useIsDraggingWithin(listItemRef);
 		const itemLabelPlaceholder = (0, _wordpress_i18n.__)("Add text…");
-		const ref = (0, _wordpress_element.useRef)();
+		const ref = (0, _wordpress_element.useRef)(null);
 		const { parentCount, isParentOfSelectedBlock, hasChildren, selectedBlockHasChildren, onlyDescendantIsEmptyLink } = (0, _wordpress_data.useSelect)((select) => {
 			const { hasSelectedInnerBlock, getSelectedBlockClientId, getBlockParentsByBlockName, getBlock, getBlockCount, getBlockOrder } = select(_wordpress_block_editor.store);
 			let _onlyDescendantIsEmptyLink;
@@ -66046,13 +66030,13 @@ Icon: ButtonIcon });
 		{
 			type: "block",
 			blocks: ["core/navigation-link"],
-			isMatch: (attributes, block) => block?.innerBlocks?.length === 0,
+			isMatch: (_attributes, block) => block?.innerBlocks?.length === 0,
 			transform: (attributes) => (0, _wordpress_blocks.createBlock)("core/navigation-link", attributes)
 		},
 		{
 			type: "block",
 			blocks: ["core/spacer"],
-			isMatch: (attributes, block) => block?.innerBlocks?.length === 0,
+			isMatch: (_attributes, block) => block?.innerBlocks?.length === 0,
 			transform: () => {
 				return (0, _wordpress_blocks.createBlock)("core/spacer");
 			}
@@ -66060,7 +66044,7 @@ Icon: ButtonIcon });
 		{
 			type: "block",
 			blocks: ["core/site-logo"],
-			isMatch: (attributes, block) => block?.innerBlocks?.length === 0,
+			isMatch: (_attributes, block) => block?.innerBlocks?.length === 0,
 			transform: () => {
 				return (0, _wordpress_blocks.createBlock)("core/site-logo");
 			}
@@ -66068,7 +66052,7 @@ Icon: ButtonIcon });
 		{
 			type: "block",
 			blocks: ["core/home-link"],
-			isMatch: (attributes, block) => block?.innerBlocks?.length === 0,
+			isMatch: (_attributes, block) => block?.innerBlocks?.length === 0,
 			transform: () => {
 				return (0, _wordpress_blocks.createBlock)("core/home-link");
 			}
@@ -66076,7 +66060,7 @@ Icon: ButtonIcon });
 		{
 			type: "block",
 			blocks: ["core/social-links"],
-			isMatch: (attributes, block) => block?.innerBlocks?.length === 0,
+			isMatch: (_attributes, block) => block?.innerBlocks?.length === 0,
 			transform: () => {
 				return (0, _wordpress_blocks.createBlock)("core/social-links");
 			}
@@ -66084,7 +66068,7 @@ Icon: ButtonIcon });
 		{
 			type: "block",
 			blocks: ["core/search"],
-			isMatch: (attributes, block) => block?.innerBlocks?.length === 0,
+			isMatch: (_attributes, block) => block?.innerBlocks?.length === 0,
 			transform: () => {
 				return (0, _wordpress_blocks.createBlock)("core/search");
 			}
@@ -66100,10 +66084,10 @@ Icon: ButtonIcon });
 	}, 1);
 	const { name: name$129 } = block_default$64;
 	const settings$64 = {
-		icon: ({ context }) => {
+		icon: (({ context }) => {
 			if (context === "list-view") return page_default;
 			return add_submenu_default;
-		},
+		}),
 		__experimentalLabel(attributes, { context }) {
 			const { label } = attributes;
 			const customName = attributes?.metadata?.name;
