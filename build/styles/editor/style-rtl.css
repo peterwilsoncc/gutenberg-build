@@ -8564,6 +8564,7 @@ textarea.editor-post-text-editor::placeholder {
 
 .editor-upload-progress-snackbar__spinner .components-spinner {
   margin: 0;
+  color: inherit;
 }
 
 .editor-upload-progress-snackbar__check svg {

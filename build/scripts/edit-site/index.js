@@ -40117,6 +40117,7 @@ Icon: ButtonIcon });
 		const hasMobileAreas = areas.mobileSidebar || areas.mobileContent || areas.preview;
 		const isMobileViewport = (0, _wordpress_compose.useViewportMatch)("medium", "<");
 		const showCanvas = !!areas.preview && (!isMobileViewport || canvas === "edit");
+		const isMobileAdminBackground = isMobileViewport && !showCanvas && !(canvas !== "edit" && areas.mobileContent);
 		const mobileToggleRef = (0, _wordpress_element.useRef)();
 		const sidebarRegionRef = (0, _wordpress_element.useRef)();
 		const navigateRegionsProps = (0, _wordpress_components.__unstableUseNavigateRegions)();
@@ -40171,7 +40172,10 @@ Icon: ButtonIcon });
 								]
 							}) })
 						}),
-						/* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_notices.SnackbarNotices, { className: "edit-site-layout__snackbar" }),
+						/* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_theme.ThemeProvider, {
+							color: isMobileAdminBackground ? void 0 : CONTENT_COLOR,
+							children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_notices.SnackbarNotices, { className: "edit-site-layout__snackbar" })
+						}),
 						/* @__PURE__ */ (0, react_jsx_runtime.jsx)(UploadProgressSnackbar, {}),
 						isMobileViewport && hasMobileAreas && canvas !== "edit" && /* @__PURE__ */ (0, react_jsx_runtime.jsx)("div", {
 							className: "edit-site-layout__mobile",

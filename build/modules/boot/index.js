@@ -12166,6 +12166,14 @@ function useSyncBodyBackground() {
 	return layoutRef;
 }
 
+// packages/boot/build-module/components/root/content-color.mjs
+/**
+* Seeds the content surfaces, and the snackbars that float over them, with the
+* default background color instead of the admin color scheme's. Nested
+* providers inherit the admin scheme's primary color.
+*/
+const CONTENT_COLOR = { background: "#fcfcfc" };
+
 // packages/boot/build-module/components/root/index.mjs
 const STYLE_HASH_ATTRIBUTE$2 = "data-wp-hash";
 /**
@@ -12330,7 +12338,10 @@ function Root() {
 				children: [
 					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(UnsavedChangesWarning$1, {}),
 					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SavePanel, {}),
-					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_notices.SnackbarNotices, { className: style_module_default$2["notices-snackbar"] }),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_theme.ThemeProvider, {
+						color: CONTENT_COLOR,
+						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_notices.SnackbarNotices, { className: style_module_default$2["notices-snackbar"] })
+					}),
 					isMobileViewport && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Page.SidebarToggleFill, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_components.Button, {
 						icon: menu_default,
 						onClick: () => setIsMobileSidebarOpen(true),
@@ -12374,10 +12385,7 @@ function Root() {
 					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 						className: style_module_default$2.surfaces,
 						children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_theme.ThemeProvider, {
-							color: {
-								...themeColors,
-								background: "#fcfcfc"
-							},
+							color: CONTENT_COLOR,
 							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Outlet$1, {}), (canvas || canvas === null) && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 								className: clsx(style_module_default$2.canvas, { [style_module_default$2["has-mobile-drawer"]]: canvas?.isPreview && isMobileViewport }),
 								children: [canvas?.isPreview && isMobileViewport && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
@@ -12813,14 +12821,14 @@ function RootSinglePage() {
 				children: [
 					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(UnsavedChangesWarning, {}),
 					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SavePanel, {}),
-					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_notices.SnackbarNotices, { className: style_module_default["notices-snackbar"] }),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_theme.ThemeProvider, {
+						color: CONTENT_COLOR,
+						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_notices.SnackbarNotices, { className: style_module_default["notices-snackbar"] })
+					}),
 					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 						className: style_module_default.surfaces,
 						children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_theme.ThemeProvider, {
-							color: {
-								...themeColors,
-								background: "#fcfcfc"
-							},
+							color: CONTENT_COLOR,
 							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Outlet, {}), (canvas || canvas === null) && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 								className: style_module_default.canvas,
 								children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CanvasRenderer, {

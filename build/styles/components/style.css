@@ -3333,7 +3333,7 @@ body.lockscroll {
   background: rgba(0, 0, 0, 0.85);
   backdrop-filter: blur(16px) saturate(180%);
   border-radius: 4px;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05), 0 2px 3px rgba(0, 0, 0, 0.04), 0 6px 6px rgba(0, 0, 0, 0.03), 0 8px 8px rgba(0, 0, 0, 0.02);
+  box-shadow: var(--wpds-shadow-outer-sm, 0px 1px 2px #0000000d, 0px 2px 3px #0000000a, 0px 6px 6px #00000008, 0px 8px 8px #00000005);
   color: #fff;
   padding: 12px 20px;
   width: 100%;
@@ -3386,6 +3386,10 @@ body.lockscroll {
 .components-snackbar__action.components-external-link:hover {
   text-decoration: none;
   color: currentColor;
+}
+.components-snackbar__action.components-button:active,
+.components-snackbar__action.components-external-link:active {
+  color: #fff;
 }
 
 .components-snackbar__content {
