@@ -418,7 +418,8 @@
     animation: none;
   }
   .wp-lightbox-overlay.zoom.active .scrim {
-    animation: turn-on-visibility 0.4s forwards;
+    opacity: 1;
+    animation: turn-on-visibility 0.4s;
   }
   .wp-lightbox-overlay.zoom.show-closing-animation:not(.active) {
     animation: none;

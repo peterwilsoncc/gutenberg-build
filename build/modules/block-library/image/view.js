@@ -481,6 +481,8 @@ const { state, actions, callbacks } = store("core/image", {
 				containerHeight = targetMaxHeight;
 				containerWidth = containerHeight * fullSizeRatio;
 			}
+			containerWidth = Math.round(containerWidth);
+			containerHeight = Math.round(containerHeight);
 			const hasCroppedSource = naturalRatio.toFixed(2) !== fullSizeRatio.toFixed(2);
 			const sourceRatio = hasCroppedSource ? naturalRatio : fullSizeRatio;
 			const containerScale = Math.max(originalWidth / containerWidth, originalHeight / containerHeight, originalWidth / (containerHeight * sourceRatio), originalHeight * sourceRatio / containerWidth);
@@ -493,8 +495,8 @@ const { state, actions, callbacks } = store("core/image", {
 			state.overlayStyles = `
 					--wp--lightbox-initial-top-position: ${screenPosY}px;
 					--wp--lightbox-initial-left-position: ${screenPosX}px;
-					--wp--lightbox-container-width: ${containerWidth + 1}px;
-					--wp--lightbox-container-height: ${containerHeight + 1}px;
+					--wp--lightbox-container-width: ${containerWidth}px;
+					--wp--lightbox-container-height: ${containerHeight}px;
 					--wp--lightbox-image-width: ${containerWidth}px;
 					--wp--lightbox-image-height: ${containerHeight}px;
 					--wp--lightbox-initial-clip: inset(${cropY}px ${cropX}px);
