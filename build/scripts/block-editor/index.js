@@ -66640,7 +66640,7 @@ Icon: ButtonIcon });
 				event.preventDefault();
 			}
 			function interceptLinkClicks(event) {
-				if (event.target.tagName === "A" && event.target.getAttribute("href")?.startsWith("#")) {
+				if (event.target.tagName === "A" && event.target.getAttribute("href")?.startsWith("#") && !event.target.isContentEditable) {
 					event.preventDefault();
 					iFrameDocument.defaultView.location.hash = event.target.getAttribute("href").slice(1);
 				}
