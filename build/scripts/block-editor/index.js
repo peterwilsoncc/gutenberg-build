@@ -105358,6 +105358,29 @@ If there's a particular need for this, please submit a feature request at https:
 		}) });
 	}
 
+// packages/block-editor/build-module/utils/add-unavailable-image-size.mjs
+/**
+	* Adds the saved image size to the size options as a disabled item when the
+	* options don't include it, such as a size the image doesn't have, so the
+	* control shows the size the block uses instead of another one.
+	*
+	* @param options The image sizes to choose from.
+	* @param value   The saved image size slug.
+	* @return The options, starting with the saved size when it's missing.
+	*/
+	function addUnavailableImageSize(options, value) {
+		if (!value || !options.length || options.some((item) => item.value === value)) return options;
+		return [{
+			label: (0, _wordpress_i18n.sprintf)(
+				/** translators: %s: The slug of an image size, such as `large`. */
+				(0, _wordpress_i18n.__)("%s (unavailable)"),
+				value
+			),
+			value,
+			disabled: true
+		}, ...options];
+	}
+
 // packages/block-editor/build-module/components/image-size-control/use-dimension-handler.mjs
 	function useDimensionHandler(customHeight, customWidth, defaultHeight, defaultWidth, onChange) {
 		const [currentWidth, setCurrentWidth] = (0, _wordpress_element.useState)(customWidth ?? defaultWidth ?? "");
@@ -105417,6 +105440,7 @@ If there's a particular need for this, please submit a feature request at https:
 	}
 	function ImageSizeControl({ imageSizeHelp, imageWidth, imageHeight, imageSizeOptions = [], isResizable = true, slug, width, height, onChange, onChangeImage = noop$8 }) {
 		const { currentHeight, currentWidth, updateDimension, updateDimensions } = useDimensionHandler(height, width, imageHeight, imageWidth, onChange);
+		const imageSizeItems = addUnavailableImageSize(imageSizeOptions, slug);
 		/**
 		* Updates the dimensions for the given scale.
 		* Handler for toggle group control change.
@@ -105443,8 +105467,8 @@ If there's a particular need for this, please submit a feature request at https:
 			spacing: "4",
 			children: [imageSizeOptions && imageSizeOptions.length > 0 && /* @__PURE__ */ (0, react_jsx_runtime.jsx)(SelectControl$2, {
 				label: (0, _wordpress_i18n.__)("Resolution"),
-				value: imageSizeOptions.find((item) => item.value === slug) ?? imageSizeOptions.find((item) => !item.disabled) ?? null,
-				items: imageSizeOptions,
+				value: imageSizeItems.find((item) => item.value === slug) ?? imageSizeItems.find((item) => !item.disabled) ?? null,
+				items: imageSizeItems,
 				onValueChange: (item, eventDetails) => onChangeImage(item?.value ?? "", { event: eventDetails.event }),
 				description: typeof imageSizeHelp === "string" ? imageSizeHelp : void 0,
 				details: typeof imageSizeHelp !== "string" ? imageSizeHelp : void 0
@@ -124190,6 +124214,7 @@ If there's a particular need for this, please submit a feature request at https:
 	];
 	function ResolutionTool({ panelId, value, onChange, options = DEFAULT_SIZE_OPTIONS, defaultValue = DEFAULT_SIZE_OPTIONS[0].value, isShownByDefault = true, resetAllFilter }) {
 		const displayValue = value ?? defaultValue;
+		const items = addUnavailableImageSize(options, displayValue);
 		return /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.__experimentalToolsPanelItem, {
 			hasValue: () => displayValue !== defaultValue,
 			label: (0, _wordpress_i18n.__)("Resolution"),
@@ -124199,8 +124224,8 @@ If there's a particular need for this, please submit a feature request at https:
 			resetAllFilter,
 			children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(SelectControl$2, {
 				label: (0, _wordpress_i18n.__)("Resolution"),
-				value: options.find((item) => item.value === displayValue) ?? options.find((item) => !item.disabled) ?? null,
-				items: options,
+				value: items.find((item) => item.value === displayValue) ?? items.find((item) => !item.disabled) ?? null,
+				items,
 				onValueChange: (item) => onChange(item?.value ?? ""),
 				description: (0, _wordpress_i18n.__)("Select the size of the source image.")
 			})
