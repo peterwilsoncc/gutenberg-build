@@ -7528,13 +7528,8 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 		if (!isLineStart && !isLineEnd) return segmentHTMLToShortcodeBlock(HTML, lastIndex);
 		if (transformation.isMatch && !transformation.isMatch(match.shortcode.attrs)) return segmentHTMLToShortcodeBlock(HTML, previousIndex, [...excludedBlockNames, transformation.blockName]);
 		let blocks = [];
-		if (typeof transformation.transform === "function") {
-			blocks = [].concat(transformation.transform(match.shortcode.attrs, match));
-			blocks = blocks.map((block) => {
-				block.originalContent = match.shortcode.content;
-				return applyBuiltInValidationFixes(block, getBlockType(block.name));
-			});
-		} else {
+		if (typeof transformation.transform === "function") blocks = [].concat(transformation.transform(match.shortcode.attrs, match));
+		else {
 			const blockType = getBlockType(transformation.blockName);
 			if (!blockType) return [HTML];
 			const transformAttributes = transformation.attributes ?? blockType.attributes;
@@ -7543,11 +7538,9 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 				...blockType,
 				attributes: transformAttributes
 			};
-			let block = createBlock(transformation.blockName, getBlockAttributes(transformationBlockType, match.shortcode.content, attributes));
-			block.originalContent = match.shortcode.content;
-			block = applyBuiltInValidationFixes(block, transformationBlockType);
-			blocks = [block];
+			blocks = [createBlock(transformation.blockName, getBlockAttributes(transformationBlockType, match.shortcode.content, attributes))];
 		}
+		for (const block of blocks) block.originalContent = match.content;
 		if (isLineStart && isLineEnd) return [
 			...segmentHTMLToShortcodeBlock(beforeHTML.replace(beforeLineRegexp, "")),
 			...blocks,
@@ -9917,7 +9910,12 @@ Please report this to https://github.com/markedjs/marked.`, e) {
 		}
 		const pieces = segmentHTMLToShortcodeBlock(HTML);
 		const hasShortcodes = pieces.length > 1;
-		if (isPlainText && !hasShortcodes) {
+		const hasShortcodeTransforms = pieces.some((piece) => {
+			if (typeof piece === "string") return false;
+			const shortcode = piece.originalContent ?? "";
+			return getBlockInnerHTML(piece) !== shortcode || (0, _wordpress_dom.removeInvalidHTML)(shortcode, (0, _wordpress_dom.getPhrasingContentSchema)("paste"), true) !== shortcode;
+		});
+		if (isPlainText && !hasShortcodeTransforms) {
 			if (mode === "AUTO" && plainText.indexOf("\n") === -1 && plainText.indexOf("<p>") !== 0 && HTML.indexOf("<p>") === 0) mode = "INLINE";
 		}
 		if (mode === "INLINE") return filterInlineHTML(HTML);
