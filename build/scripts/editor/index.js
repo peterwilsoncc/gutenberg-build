@@ -90071,14 +90071,8 @@ If there's a particular need for this, please submit a feature request at https:
 			className: "editor-history__redo"
 		});
 	}
-	/** @typedef {React.Ref<HTMLElement>} Ref */
 	/**
 	* Renders the redo button for the editor history.
-	*
-	* @param {Object} props - Props.
-	* @param {Ref}    ref   - Forwarded ref.
-	*
-	* @return {React.ReactNode} The rendered component.
 	*/
 	var redo_default = (0, _wordpress_element.forwardRef)(EditorHistoryRedo);
 
@@ -90101,14 +90095,8 @@ If there's a particular need for this, please submit a feature request at https:
 			className: "editor-history__undo"
 		});
 	}
-	/** @typedef {React.Ref<HTMLElement>} Ref */
 	/**
 	* Renders the undo button for the editor history.
-	*
-	* @param {Object} props - Props.
-	* @param {Ref}    ref   - Forwarded ref.
-	*
-	* @return {React.ReactNode} The rendered component.
 	*/
 	var undo_default = (0, _wordpress_element.forwardRef)(EditorHistoryUndo);
 
@@ -90583,13 +90571,11 @@ If there's a particular need for this, please submit a feature request at https:
 	* A component which renders its own children only if the current editor post
 	* type supports one of the given `supportKeys` prop.
 	*
-	* @param {Object}            props             Props.
-	* @param {React.ReactNode}   props.children    Children to be rendered if post
-	*                                              type supports.
-	* @param {(string|string[])} props.supportKeys String or string array of keys
-	*                                              to test.
+	* @param props             Props.
+	* @param props.children    Children to be rendered if post type supports.
+	* @param props.supportKeys String or string array of keys to test.
 	*
-	* @return {React.ReactNode} The component to be rendered.
+	* @return The component to be rendered.
 	*/
 	function PostTypeSupportCheck({ children, supportKeys }) {
 		const postType = (0, _wordpress_data.useSelect)((select) => {
@@ -92523,13 +92509,13 @@ If there's a particular need for this, please submit a feature request at https:
 /**
 	* Checks if the current theme supports specific features and renders the children if supported.
 	*
-	* @param {Object}          props             The component props.
-	* @param {React.ReactNode} props.children    The children to render if the theme supports the specified features.
-	* @param {string|string[]} props.supportKeys The key(s) of the theme support(s) to check.
+	* @param props             The component props.
+	* @param props.children    The children to render if the theme supports the specified features.
+	* @param props.supportKeys The key(s) of the theme support(s) to check.
 	*
-	* @return {React.ReactNode} The rendered children if the theme supports the specified features, otherwise null.
+	* @return The rendered children if the theme supports the specified features, otherwise null.
 	*/
-	function ThemeSupportCheck({ children, supportKeys }) {
+	function ThemeSupportCheck({ children, supportKeys = [] }) {
 		const { postType, themeSupports } = (0, _wordpress_data.useSelect)((select) => {
 			return {
 				postType: select(store).getEditedPostAttribute("type"),
@@ -96845,7 +96831,7 @@ If there's a particular need for this, please submit a feature request at https:
 /**
 	* Renders the word count of the post content.
 	*
-	* @return {React.ReactNode} The rendered WordCount component.
+	* @return The rendered WordCount component.
 	*/
 	function WordCount() {
 		const content = (0, _wordpress_data.useSelect)((select) => select(store).getEditedPostAttribute("content"), []);
@@ -96866,14 +96852,12 @@ If there's a particular need for this, please submit a feature request at https:
 	* Average reading rate - based on average taken from
 	* https://irisreading.com/average-reading-speed-in-various-languages/
 	* (Characters/minute used for Chinese rather than words).
-	*
-	* @type {number} A rough estimate of the average reading rate across multiple languages.
 	*/
 	const AVERAGE_READING_RATE$1 = 189;
 	/**
 	* Component for showing Time To Read in Content.
 	*
-	* @return {React.ReactNode} The rendered TimeToRead component.
+	* @return The rendered TimeToRead component.
 	*/
 	function TimeToRead() {
 		const content = (0, _wordpress_data.useSelect)((select) => select(store).getEditedPostAttribute("content"), []);
@@ -96887,7 +96871,7 @@ If there's a particular need for this, please submit a feature request at https:
 		const minutesToReadString = minutesToRead === 0 ? (0, _wordpress_element.createInterpolateElement)((0, _wordpress_i18n.__)("<span>< 1</span> minute"), { span: /* @__PURE__ */ (0, react_jsx_runtime.jsx)("span", {}) }) : (0, _wordpress_element.createInterpolateElement)((0, _wordpress_i18n.sprintf)(
 			/** translators: %s: the number of minutes to read the post. */
 			(0, _wordpress_i18n._n)("<span>%s</span> minute", "<span>%s</span> minutes", minutesToRead),
-			minutesToRead
+			String(minutesToRead)
 		), { span: /* @__PURE__ */ (0, react_jsx_runtime.jsx)("span", {}) });
 		return /* @__PURE__ */ (0, react_jsx_runtime.jsx)("span", {
 			className: "time-to-read",
@@ -96899,7 +96883,7 @@ If there's a particular need for this, please submit a feature request at https:
 /**
 	* Renders the character count of the post content.
 	*
-	* @return {number} The character count.
+	* @return The character count.
 	*/
 	function CharacterCount() {
 		const content = (0, _wordpress_data.useSelect)((select) => select(store).getEditedPostAttribute("content"), []);
@@ -106967,13 +106951,14 @@ If there's a particular need for this, please submit a feature request at https:
 
 // packages/editor/build-module/components/deprecated.mjs
 	function deprecateComponent(name, Wrapped, staticsToHoist = []) {
+		const WrappedComponent = Wrapped;
 		const Component = (0, _wordpress_element.forwardRef)((props, ref) => {
 			(0, _wordpress_deprecated.default)("wp.editor." + name, {
 				since: "5.3",
 				alternative: "wp.blockEditor." + name,
 				version: "6.2"
 			});
-			return /* @__PURE__ */ (0, react_jsx_runtime.jsx)(Wrapped, {
+			return /* @__PURE__ */ (0, react_jsx_runtime.jsx)(WrappedComponent, {
 				ref,
 				...props
 			});
@@ -106984,14 +106969,14 @@ If there's a particular need for this, please submit a feature request at https:
 		return Component;
 	}
 	function deprecateFunction(name, func) {
-		return (...args) => {
+		return ((...args) => {
 			(0, _wordpress_deprecated.default)("wp.editor." + name, {
 				since: "5.3",
 				alternative: "wp.blockEditor." + name,
 				version: "6.2"
 			});
 			return func(...args);
-		};
+		});
 	}
 	/**
 	* @deprecated since 5.3, use `wp.blockEditor.RichText` instead.
