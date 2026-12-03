@@ -100636,7 +100636,10 @@ If there's a particular need for this, please submit a feature request at https:
 						})
 					})
 				}),
-				showContentPopover && /* @__PURE__ */ (0, react_jsx_runtime.jsx)(ListViewContentPopover, { listViewRef: elementRef })
+				showContentPopover && /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_data.AsyncModeProvider, {
+					value: false,
+					children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(ListViewContentPopover, { listViewRef: elementRef })
+				})
 			]
 		});
 	}
