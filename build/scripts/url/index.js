@@ -482,7 +482,7 @@
 	}
 
 // packages/url/build-module/prepend-http.mjs
-	const USABLE_HREF_REGEXP = /^(?:[a-z]+:|#|\?|\.|\/)/i;
+	const USABLE_HREF_REGEXP = /^(?:[a-z]+:|[a-z][a-z0-9+-]*:\/\/|#|\?|\.|\/)/i;
 	/**
 	* Prepends "http://" to a url, if it looks like something that is meant to be a TLD.
 	*
