@@ -63781,78 +63781,6 @@ Icon: ButtonIcon });
 		});
 	};
 
-// packages/block-editor/build-module/utils/pasting.mjs
-/**
-	* Normalizes a given string of HTML to remove the Windows-specific "Fragment"
-	* comments and any preceding and trailing content.
-	*
-	* @param html the html to be normalized
-	* @return the normalized html
-	*/
-	function removeWindowsFragments(html) {
-		const startIdx = html.indexOf("<!--StartFragment-->");
-		if (startIdx > -1) html = html.substring(startIdx + 20);
-		else return html;
-		const endIdx = html.indexOf("<!--EndFragment-->");
-		if (endIdx > -1) html = html.substring(0, endIdx);
-		return html;
-	}
-	/**
-	* Removes the charset meta tag inserted by Chromium.
-	* See:
-	* - https://github.com/WordPress/gutenberg/issues/33585
-	* - https://bugs.chromium.org/p/chromium/issues/detail?id=1264616#c4
-	*
-	* @param html the html to be stripped of the meta tag.
-	* @return the cleaned html
-	*/
-	function removeCharsetMetaTag(html) {
-		const metaTag = `<meta charset='utf-8'>`;
-		if (html.startsWith(metaTag)) return html.slice(metaTag.length);
-		return html;
-	}
-	function getPasteEventData({ clipboardData }) {
-		let plainText = "";
-		let html = "";
-		try {
-			plainText = clipboardData.getData("text/plain");
-			html = clipboardData.getData("text/html");
-		} catch {
-			return;
-		}
-		html = removeWindowsFragments(html);
-		html = removeCharsetMetaTag(html);
-		const files = (0, _wordpress_dom.getFilesFromDataTransfer)(clipboardData);
-		if (files.length && !shouldDismissPastedFiles(files, html)) return { files };
-		return {
-			html,
-			plainText,
-			files: []
-		};
-	}
-	/**
-	* Given a collection of DataTransfer files and HTML and plain text strings,
-	* determine whether the files are to be dismissed in favor of the HTML.
-	*
-	* Certain office-type programs, like Microsoft Word or Apple Numbers,
-	* will, upon copy, generate a screenshot of the content being copied and
-	* attach it to the clipboard alongside the actual rich text that the user
-	* sought to copy. In those cases, we should let Gutenberg handle the rich text
-	* content and not the screenshot, since this allows Gutenberg to insert
-	* meaningful blocks, like paragraphs, lists or even tables.
-	*
-	* @param files File objects obtained from a paste event
-	* @param html  HTML content obtained from a paste event
-	* @return      True if the files should be dismissed
-	*/
-	function shouldDismissPastedFiles(files, html) {
-		if (html && files?.length === 1 && files[0].type.indexOf("image/") === 0) {
-			if (html.match(/<\s*img\b/gi)?.length !== 1) return true;
-			if (html.match(/<\s*img\b[^>]*\bsrc="file:\/\//i)) return true;
-		}
-		return false;
-	}
-
 // packages/block-editor/build-module/components/writing-flow/utils.mjs
 	const requiresWrapperOnCopy = Symbol("requiresWrapperOnCopy");
 	/**
@@ -63889,22 +63817,6 @@ Icon: ButtonIcon });
 		return files.flatMap((file) => {
 			const transformation = (0, _wordpress_blocks.findTransform)(fileTransforms, (transform) => transform.isMatch([file]));
 			return transformation ? transformation.transform([file]) : [];
-		});
-	}
-	/**
-	* Returns the blocks to be pasted from the clipboard event.
-	*
-	* @param event               The clipboard event.
-	* @param event.clipboardData
-	* @return A list of blocks.
-	*/
-	function getPasteBlocks(event) {
-		const { plainText, html, files } = getPasteEventData(event);
-		if (files.length) return getBlocksFromFiles(files);
-		return (0, _wordpress_blocks.pasteHandler)({
-			HTML: html,
-			plainText,
-			mode: "BLOCKS"
 		});
 	}
 	/**
@@ -65129,6 +65041,78 @@ Icon: ButtonIcon });
 			getBlockName,
 			getBlockType
 		]);
+	}
+
+// packages/block-editor/build-module/utils/pasting.mjs
+/**
+	* Normalizes a given string of HTML to remove the Windows-specific "Fragment"
+	* comments and any preceding and trailing content.
+	*
+	* @param html the html to be normalized
+	* @return the normalized html
+	*/
+	function removeWindowsFragments(html) {
+		const startIdx = html.indexOf("<!--StartFragment-->");
+		if (startIdx > -1) html = html.substring(startIdx + 20);
+		else return html;
+		const endIdx = html.indexOf("<!--EndFragment-->");
+		if (endIdx > -1) html = html.substring(0, endIdx);
+		return html;
+	}
+	/**
+	* Removes the charset meta tag inserted by Chromium.
+	* See:
+	* - https://github.com/WordPress/gutenberg/issues/33585
+	* - https://bugs.chromium.org/p/chromium/issues/detail?id=1264616#c4
+	*
+	* @param html the html to be stripped of the meta tag.
+	* @return the cleaned html
+	*/
+	function removeCharsetMetaTag(html) {
+		const metaTag = `<meta charset='utf-8'>`;
+		if (html.startsWith(metaTag)) return html.slice(metaTag.length);
+		return html;
+	}
+	function getPasteEventData({ clipboardData }) {
+		let plainText = "";
+		let html = "";
+		try {
+			plainText = clipboardData.getData("text/plain");
+			html = clipboardData.getData("text/html");
+		} catch {
+			return;
+		}
+		html = removeWindowsFragments(html);
+		html = removeCharsetMetaTag(html);
+		const files = (0, _wordpress_dom.getFilesFromDataTransfer)(clipboardData);
+		if (files.length && !shouldDismissPastedFiles(files, html)) return { files };
+		return {
+			html,
+			plainText,
+			files: []
+		};
+	}
+	/**
+	* Given a collection of DataTransfer files and HTML and plain text strings,
+	* determine whether the files are to be dismissed in favor of the HTML.
+	*
+	* Certain office-type programs, like Microsoft Word or Apple Numbers,
+	* will, upon copy, generate a screenshot of the content being copied and
+	* attach it to the clipboard alongside the actual rich text that the user
+	* sought to copy. In those cases, we should let Gutenberg handle the rich text
+	* content and not the screenshot, since this allows Gutenberg to insert
+	* meaningful blocks, like paragraphs, lists or even tables.
+	*
+	* @param files File objects obtained from a paste event
+	* @param html  HTML content obtained from a paste event
+	* @return      True if the files should be dismissed
+	*/
+	function shouldDismissPastedFiles(files, html) {
+		if (html && files?.length === 1 && files[0].type.indexOf("image/") === 0) {
+			if (html.match(/<\s*img\b/gi)?.length !== 1) return true;
+			if (html.match(/<\s*img\b[^>]*\bsrc="file:\/\//i)) return true;
+		}
+		return false;
 	}
 
 // packages/block-editor/build-module/components/rich-text/event-listeners/drag-and-drop.mjs
@@ -100149,68 +100133,70 @@ If there's a particular need for this, please submit a feature request at https:
 // packages/block-editor/build-module/components/list-view/use-clipboard-handler.mjs
 	function useClipboardHandler({ selectBlock }) {
 		const registry = (0, _wordpress_data.useRegistry)();
-		const { getBlockOrder, getBlockRootClientId, getBlocksByClientId, getPreviousBlockClientId, getSelectedBlockClientIds, canInsertBlockType, canRemoveBlocks } = (0, _wordpress_data.useSelect)(store);
+		const { getBlockOrder, getBlockRootClientId, getBlocksByClientId, getPreviousBlockClientId, getSelectedBlockClientIds, canInsertBlockType, canRemoveBlocks, getSettings } = (0, _wordpress_data.useSelect)(store);
 		const { flashBlock, removeBlocks, replaceBlocks, insertBlocks } = (0, _wordpress_data.useDispatch)(store);
 		const notifyCopy = useNotifyCopy();
 		return (0, _wordpress_compose.useRefEffect)((node) => {
+			const { ownerDocument } = node;
 			function updateFocusAndSelection(focusClientId, shouldSelectBlock) {
 				if (shouldSelectBlock) selectBlock(void 0, focusClientId, null, null);
 				focusListItem(focusClientId, node);
 			}
-			function getBlocksToUpdate(clientId) {
+			function getClientIdsToUpdate(clientId) {
 				const selectedBlockClientIds = getSelectedBlockClientIds();
-				const isUpdatingSelectedBlocks = selectedBlockClientIds.includes(clientId);
-				const firstBlockClientId = isUpdatingSelectedBlocks ? selectedBlockClientIds[0] : clientId;
-				const firstBlockRootClientId = getBlockRootClientId(firstBlockClientId);
-				return {
-					blocksToUpdate: isUpdatingSelectedBlocks ? selectedBlockClientIds : [clientId],
-					firstBlockClientId,
-					firstBlockRootClientId,
-					originallySelectedBlockClientIds: selectedBlockClientIds
-				};
+				return selectedBlockClientIds.includes(clientId) ? selectedBlockClientIds : [clientId];
+			}
+			function handleCopyCut(event, selectedBlockClientIds) {
+				if (selectedBlockClientIds.length === 1) flashBlock(selectedBlockClientIds[0]);
+				notifyCopy(event.type, selectedBlockClientIds);
+				const blocks = getBlocksByClientId(selectedBlockClientIds);
+				setClipboardBlocks(event, blocks, registry);
+				if (event.type === "cut") {
+					if (!canRemoveBlocks(selectedBlockClientIds)) return;
+					const [firstBlockClientId] = selectedBlockClientIds;
+					const hadSelection = getSelectedBlockClientIds().length > 0;
+					let blockToFocus = getPreviousBlockClientId(firstBlockClientId) ?? getBlockRootClientId(firstBlockClientId);
+					removeBlocks(selectedBlockClientIds, false);
+					const shouldUpdateSelection = hadSelection && getSelectedBlockClientIds().length === 0;
+					if (!blockToFocus) blockToFocus = getBlockOrder()[0];
+					updateFocusAndSelection(blockToFocus, shouldUpdateSelection);
+				}
+			}
+			function handlePaste(event, selectedBlockClientIds) {
+				const { plainText, html, files } = getPasteEventData({ clipboardData: event.clipboardData });
+				if (files.length && !getSettings().mediaUpload) return;
+				const blocks = files.length ? getBlocksFromFiles(files) : (0, _wordpress_blocks.pasteHandler)({
+					HTML: html,
+					plainText,
+					mode: "BLOCKS"
+				});
+				const [selectedBlockClientId] = selectedBlockClientIds;
+				if (selectedBlockClientIds.length === 1 && blocks.every((block) => canInsertBlockType(block.name, selectedBlockClientId))) {
+					insertBlocks(blocks, void 0, selectedBlockClientId);
+					updateFocusAndSelection(blocks[0]?.clientId, false);
+					return;
+				}
+				replaceBlocks(selectedBlockClientIds, blocks, blocks.length - 1, -1);
+				updateFocusAndSelection(blocks[0]?.clientId, false);
 			}
 			function handler(event) {
 				if (event.defaultPrevented) return;
-				if (!node.contains(event.target.ownerDocument.activeElement)) return;
-				const clientId = (event.target.ownerDocument.activeElement?.closest("[role=row]"))?.dataset?.block;
+				const { activeElement } = ownerDocument;
+				if (!node.contains(activeElement)) return;
+				const clientId = (activeElement?.closest("[role=row]"))?.dataset?.block;
 				if (!clientId) return;
-				const { blocksToUpdate: selectedBlockClientIds, firstBlockClientId, firstBlockRootClientId, originallySelectedBlockClientIds } = getBlocksToUpdate(clientId);
-				if (selectedBlockClientIds.length === 0) return;
 				event.preventDefault();
-				if (event.type === "copy" || event.type === "cut") {
-					if (selectedBlockClientIds.length === 1) flashBlock(selectedBlockClientIds[0]);
-					notifyCopy(event.type, selectedBlockClientIds);
-					const blocks = getBlocksByClientId(selectedBlockClientIds);
-					setClipboardBlocks(event, blocks, registry);
-				}
-				if (event.type === "cut") {
-					if (!canRemoveBlocks(selectedBlockClientIds)) return;
-					let blockToFocus = getPreviousBlockClientId(firstBlockClientId) ?? firstBlockRootClientId;
-					removeBlocks(selectedBlockClientIds, false);
-					const shouldUpdateSelection = originallySelectedBlockClientIds.length > 0 && getSelectedBlockClientIds().length === 0;
-					if (!blockToFocus) blockToFocus = getBlockOrder()[0];
-					updateFocusAndSelection(blockToFocus, shouldUpdateSelection);
-				} else if (event.type === "paste") {
-					const blocks = getPasteBlocks(event);
-					if (selectedBlockClientIds.length === 1) {
-						const [selectedBlockClientId] = selectedBlockClientIds;
-						if (blocks.every((block) => canInsertBlockType(block.name, selectedBlockClientId))) {
-							insertBlocks(blocks, void 0, selectedBlockClientId);
-							updateFocusAndSelection(blocks[0]?.clientId, false);
-							return;
-						}
-					}
-					replaceBlocks(selectedBlockClientIds, blocks, blocks.length - 1, -1);
-					updateFocusAndSelection(blocks[0]?.clientId, false);
-				}
+				const selectedBlockClientIds = getClientIdsToUpdate(clientId);
+				if (event.type === "paste") handlePaste(event, selectedBlockClientIds);
+				else handleCopyCut(event, selectedBlockClientIds);
 			}
-			node.ownerDocument.addEventListener("copy", handler);
-			node.ownerDocument.addEventListener("cut", handler);
-			node.ownerDocument.addEventListener("paste", handler);
+			ownerDocument.addEventListener("copy", handler);
+			ownerDocument.addEventListener("cut", handler);
+			ownerDocument.addEventListener("paste", handler);
 			return () => {
-				node.ownerDocument.removeEventListener("copy", handler);
-				node.ownerDocument.removeEventListener("cut", handler);
-				node.ownerDocument.removeEventListener("paste", handler);
+				ownerDocument.removeEventListener("copy", handler);
+				ownerDocument.removeEventListener("cut", handler);
+				ownerDocument.removeEventListener("paste", handler);
 			};
 		}, []);
 	}
