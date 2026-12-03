@@ -216,7 +216,7 @@ body.admin-color-fresh {
   display: none;
 }
 .customize-widgets-header-toolbar .customize-widgets-header-toolbar__inserter-toggle.components-button.has-icon {
-  border-radius: 2px;
+  border-radius: var(--wpds-border-radius-sm, 2px);
   margin: 12px 0 12px auto;
 }
 @media not (prefers-reduced-motion) {

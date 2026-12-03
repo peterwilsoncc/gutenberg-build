@@ -197,7 +197,7 @@ body.admin-color-fresh {
   transform: translateX(50%);
   width: inherit;
   height: 4px;
-  border-radius: 2px;
+  border-radius: var(--wpds-border-radius-sm, 2px);
 }
 @media not (prefers-reduced-motion) {
   .edit-post-meta-boxes-main__presenter > button[role=separator]::before {

@@ -2841,10 +2841,10 @@ var require_block_editor = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 // packages/lazy-editor/build-module/components/preview/index.mjs
 var import_i18n = require_i18n();
 var import_block_editor = require_block_editor();
-if (typeof document !== "undefined" && !document.head.querySelector("style[data-wp-hash='95327475c1']")) {
+if (typeof document !== "undefined" && !document.head.querySelector("style[data-wp-hash='9e223e6fe2']")) {
 	const style = document.createElement("style");
-	style.setAttribute("data-wp-hash", "95327475c1");
-	style.appendChild(document.createTextNode(".lazy-editor-block-preview__container{align-items:center;border-radius:4px;display:flex;flex-direction:column;height:100%;justify-content:center}.dataviews-view-grid .lazy-editor-block-preview__container .block-editor-block-preview__container{height:100%}.dataviews-view-table .lazy-editor-block-preview__container{text-wrap:balance;text-wrap:pretty;flex-grow:0;width:96px}"));
+	style.setAttribute("data-wp-hash", "9e223e6fe2");
+	style.appendChild(document.createTextNode(".lazy-editor-block-preview__container{align-items:center;border-radius:var(--wpds-border-radius-md,4px);display:flex;flex-direction:column;height:100%;justify-content:center}.dataviews-view-grid .lazy-editor-block-preview__container .block-editor-block-preview__container{height:100%}.dataviews-view-table .lazy-editor-block-preview__container{text-wrap:balance;text-wrap:pretty;flex-grow:0;width:96px}"));
 	document.head.appendChild(style);
 }
 const { useStyle } = unlock(import_editor.privateApis);

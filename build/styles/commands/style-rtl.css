@@ -160,7 +160,7 @@ body.admin-color-fresh {
   border: 1px solid #949494;
   border-left: 0;
   justify-content: center;
-  border-radius: 0 2px 2px 0;
+  border-radius: 0 var(--wpds-border-radius-sm, 2px) var(--wpds-border-radius-sm, 2px) 0;
 }
 .commands-command-menu__header .components-button + [cmdk-input] {
   border-top-right-radius: 0;
@@ -208,7 +208,7 @@ body.admin-color-fresh {
   fill: #1e1e1e;
 }
 .commands-command-menu__container [cmdk-item] > div {
-  border-radius: 2px;
+  border-radius: var(--wpds-border-radius-sm, 2px);
   min-height: 32px;
   padding: 4px;
   padding-right: 40px;

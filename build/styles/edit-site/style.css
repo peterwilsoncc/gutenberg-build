@@ -3125,11 +3125,11 @@ fieldset.fields__media-edit {
 
 fieldset.fields__media-edit .fields__media-edit-compact-group {
   border: 1px dashed #949494;
-  border-radius: 4px;
+  border-radius: var(--wpds-border-radius-md, 4px);
 }
 
 fieldset.fields__media-edit .fields__media-edit-compact-group.is-single {
-  border-radius: 2px;
+  border-radius: var(--wpds-border-radius-sm, 2px);
 }
 
 fieldset.fields__media-edit .fields__media-edit-compact-group .fields__media-edit-picker-button {
@@ -3173,7 +3173,7 @@ fieldset.fields__media-edit .fields__media-edit-compact .fields__media-edit-comp
   opacity: 0;
   pointer-events: none;
   z-index: 1;
-  border-radius: 2px;
+  border-radius: var(--wpds-border-radius-sm, 2px);
   background: #fff;
 }
 
@@ -3197,7 +3197,7 @@ fieldset.fields__media-edit .fields__media-edit-picker-button {
   align-items: center;
   gap: 8px;
   border: 1px dashed #949494;
-  border-radius: 2px;
+  border-radius: var(--wpds-border-radius-sm, 2px);
   padding: 4px 8px;
   min-height: 40px;
   cursor: var(--wpds-cursor-control, pointer);
@@ -3252,7 +3252,7 @@ fieldset.fields__media-edit .fields__media-edit-thumbnail {
   width: 24px;
   aspect-ratio: 1/1;
   flex-shrink: 0;
-  border-radius: 2px;
+  border-radius: var(--wpds-border-radius-sm, 2px);
   /*rtl:begin:ignore*/
   background-image: repeating-linear-gradient(45deg, #e0e0e0 25%, transparent 25%, transparent 75%, #e0e0e0 75%, #e0e0e0), repeating-linear-gradient(45deg, #e0e0e0 25%, transparent 25%, transparent 75%, #e0e0e0 75%, #e0e0e0);
   background-position: 0 0, 4px 4px;
@@ -3279,7 +3279,7 @@ fieldset.fields__media-edit .fields__media-edit-expanded .fields__media-edit-exp
   position: relative;
   width: 100%;
   aspect-ratio: var(--fields-media-edit-expanded-multiple-aspect-ratio, 3/2);
-  border-radius: 2px;
+  border-radius: var(--wpds-border-radius-sm, 2px);
   padding: 4px;
   overflow: hidden;
   display: flex;
@@ -3310,14 +3310,14 @@ fieldset.fields__media-edit .fields__media-edit-expanded .fields__media-edit-exp
   position: absolute;
   top: 4px;
   right: 4px;
-  border-radius: 2px;
+  border-radius: var(--wpds-border-radius-sm, 2px);
   background: #fff;
 }
 
 fieldset.fields__media-edit .fields__media-edit-expanded .fields__media-edit-expanded-item {
   position: relative;
   min-width: 0;
-  border-radius: 4px;
+  border-radius: var(--wpds-border-radius-md, 4px);
 }
 
 fieldset.fields__media-edit .fields__media-edit-expanded .fields__media-edit-expanded-item:hover .fields__media-edit-expanded-overlay, fieldset.fields__media-edit .fields__media-edit-expanded .fields__media-edit-expanded-item:focus-within .fields__media-edit-expanded-overlay {
@@ -3358,11 +3358,11 @@ fieldset.fields__media-edit .fields__media-edit-expanded.is-single .fields__medi
 }
 
 fieldset.fields__media-edit .fields__media-edit-expanded .fields__media-edit-picker-button {
-  border-radius: 4px;
+  border-radius: var(--wpds-border-radius-md, 4px);
 }
 
 fieldset.fields__media-edit .fields__media-edit-expanded.is-empty .fields__media-edit-picker-button {
-  border-radius: 2px;
+  border-radius: var(--wpds-border-radius-sm, 2px);
 }
 
 fieldset.fields__media-edit .fields__media-edit-expanded.is-multiple:not(.is-empty) {
@@ -3789,7 +3789,7 @@ button.font-library__upload-area {
 }
 
 .global-styles-ui-variations_item .global-styles-ui-variations_item-preview {
-  border-radius: 2px;
+  border-radius: var(--wpds-border-radius-sm, 2px);
   outline: 1px solid rgba(0, 0, 0, 0.1);
   outline-offset: -1px;
   overflow: hidden;
@@ -4230,7 +4230,7 @@ button.font-library__upload-area {
 
 .edit-site-custom-template-modal__no-results {
   border: 1px solid #ccc;
-  border-radius: 2px;
+  border-radius: var(--wpds-border-radius-sm, 2px);
   padding: 16px;
 }
 
@@ -4347,7 +4347,7 @@ button.font-library__upload-area {
   align-items: center;
   flex-direction: column;
   height: 100%;
-  border-radius: 4px;
+  border-radius: var(--wpds-border-radius-md, 4px);
 }
 .dataviews-view-grid .page-patterns-preview-field .block-editor-block-preview__container {
   height: 100%;
@@ -4408,8 +4408,8 @@ button.font-library__upload-area {
 .dataviews-action-modal__duplicate-pattern .components-form-token-field__suggestions-list:not(:empty) {
   position: absolute;
   border: 1px solid var(--wp-admin-theme-color);
-  border-bottom-left-radius: 2px;
-  border-bottom-right-radius: 2px;
+  border-bottom-left-radius: var(--wpds-border-radius-sm, 2px);
+  border-bottom-right-radius: var(--wpds-border-radius-sm, 2px);
   box-shadow: 0 0 0.5px 0.5px var(--wp-admin-theme-color);
   box-sizing: border-box;
   z-index: 1;
@@ -4451,7 +4451,7 @@ button.font-library__upload-area {
   flex-direction: column;
   height: 100%;
   width: 100%;
-  border-radius: 4px;
+  border-radius: var(--wpds-border-radius-md, 4px);
 }
 .dataviews-view-list .page-templates-preview-field .block-editor-block-preview__container {
   height: 120px;
@@ -5142,7 +5142,7 @@ html.canvas-mode-edit-transition::view-transition-group(toggle) {
   height: calc(100% - 32px);
   max-height: calc(100% - 32px);
   max-width: 400px;
-  border-radius: 8px;
+  border-radius: var(--wpds-border-radius-lg, 8px);
   position: relative;
   animation-name: none;
 }

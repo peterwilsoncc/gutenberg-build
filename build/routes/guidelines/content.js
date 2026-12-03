@@ -34296,10 +34296,10 @@ function Page({ headingLevel, breadcrumbs, badges, visual, title, subTitle, chil
 Page.SidebarToggleFill = SidebarToggleFill;
 
 // routes/guidelines/style.scss
-if (typeof document !== "undefined" && !document.head.querySelector("style[data-wp-hash='67839b70f7']")) {
+if (typeof document !== "undefined" && !document.head.querySelector("style[data-wp-hash='99d7e9ab06']")) {
 	const style = document.createElement("style");
-	style.setAttribute("data-wp-hash", "67839b70f7");
-	style.appendChild(document.createTextNode(".guidelines__content{border-radius:8px;margin-top:0;padding:24px}.guidelines__list{display:flex;flex-direction:column;gap:16px;list-style:none;margin:0;padding:0}.guidelines__list-item{margin:0 auto;width:min(680px,100%)}.guidelines__loading{align-items:center;display:flex;justify-content:center;margin-top:16px}.guidelines__revision-history{display:flex;flex-direction:column;gap:16px;padding:24px}.guidelines__revision-history .dataviews-wrapper{margin-inline:-24px}.guidelines__revision-history-back{align-self:flex-start;color:#1e1e1e;font-weight:var(--wpds-typography-font-weight-emphasis,600);margin-left:-16px}.guidelines__error-description{margin:8px 0 0}.guidelines__revision-description{padding-left:8px}.guidelines__restore-modal-actions{margin-top:24px}"));
+	style.setAttribute("data-wp-hash", "99d7e9ab06");
+	style.appendChild(document.createTextNode(".guidelines__content{border-radius:var(--wpds-border-radius-lg,8px);margin-top:0;padding:24px}.guidelines__list{display:flex;flex-direction:column;gap:16px;list-style:none;margin:0;padding:0}.guidelines__list-item{margin:0 auto;width:min(680px,100%)}.guidelines__loading{align-items:center;display:flex;justify-content:center;margin-top:16px}.guidelines__revision-history{display:flex;flex-direction:column;gap:16px;padding:24px}.guidelines__revision-history .dataviews-wrapper{margin-inline:-24px}.guidelines__revision-history-back{align-self:flex-start;color:#1e1e1e;font-weight:var(--wpds-typography-font-weight-emphasis,600);margin-left:-16px}.guidelines__error-description{margin:8px 0 0}.guidelines__revision-description{padding-left:8px}.guidelines__restore-modal-actions{margin-top:24px}"));
 	document.head.appendChild(style);
 }
 

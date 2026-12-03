@@ -132,7 +132,7 @@ body.admin-color-fresh {
 }
 .wp-block-legacy-widget__edit-form {
   background: #fff;
-  border-radius: 2px;
+  border-radius: var(--wpds-border-radius-sm, 2px);
   border: 1px solid #1e1e1e;
   padding: 11px;
   max-height: calc(100vh - 1px - 1px);
@@ -216,7 +216,7 @@ body.admin-color-fresh {
 }
 .wp-block-legacy-widget__edit-preview:hover::after,
 .wp-block-legacy-widget__edit-no-preview:hover::after {
-  border-radius: 2px;
+  border-radius: var(--wpds-border-radius-sm, 2px);
   border: 1px solid #949494;
   bottom: 0;
   content: "";

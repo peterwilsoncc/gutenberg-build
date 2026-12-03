@@ -113,7 +113,7 @@
   height: 24px;
   margin-right: 4px;
   transform: translateY(-100%);
-  border-radius: 2px;
+  border-radius: var(--wpds-border-radius-sm, 2px);
   background: #fff;
   box-shadow: inset 0 0 0 1px #1e1e1e;
   outline: 1px solid transparent;

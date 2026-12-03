@@ -432,7 +432,7 @@ _::-webkit-full-page-media, _:future, :root [data-has-multi-selection=true] .blo
   width: 100%;
   border: none;
   outline: none;
-  border-radius: 2px;
+  border-radius: var(--wpds-border-radius-sm, 2px);
   box-sizing: border-box;
   box-shadow: inset 0 0 0 1px #1e1e1e;
   resize: none;
@@ -951,7 +951,7 @@ figcaption.block-editor-rich-text__editable [data-rich-text-placeholder]::before
 
 [data-rich-text-comment],
 [data-rich-text-format-boundary] {
-  border-radius: 2px;
+  border-radius: var(--wpds-border-radius-sm, 2px);
 }
 
 [data-rich-text-comment] {
@@ -978,7 +978,7 @@ figcaption.block-editor-rich-text__editable [data-rich-text-placeholder]::before
   font-family: var(--wpds-typography-font-family-body, -apple-system, system-ui, "Segoe UI", "Roboto", "Oxygen-Sans", "Ubuntu", "Cantarell", "Helvetica Neue", sans-serif);
   padding: 1em;
   border: 1px solid #1e1e1e;
-  border-radius: 2px;
+  border-radius: var(--wpds-border-radius-sm, 2px);
   background-color: #fff;
 }
 .block-editor-warning .block-editor-warning__message {

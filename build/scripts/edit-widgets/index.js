@@ -18477,14 +18477,14 @@ Icon: ButtonIcon });
 
 // packages/edit-widgets/build-module/components/notices/index.mjs
 	function Notices() {
-		return /* @__PURE__ */ (0, react_jsx_runtime.jsxs)(_wordpress_theme.ThemeProvider, {
+		return /* @__PURE__ */ (0, react_jsx_runtime.jsxs)(react_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_theme.ThemeProvider, {
 			cornerRadius: "none",
-			children: [/* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_notices.InlineNotices, {
+			children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_notices.InlineNotices, {
 				className: "edit-widgets-notices",
 				pinnedNoticesClassName: "edit-widgets-notices__pinned",
 				dismissibleNoticesClassName: "edit-widgets-notices__dismissible"
-			}), /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_notices.SnackbarNotices, { className: "edit-widgets-notices__snackbar" })]
-		});
+			})
+		}), /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_notices.SnackbarNotices, { className: "edit-widgets-notices__snackbar" })] });
 	}
 
 // packages/edit-widgets/build-module/components/widget-areas-block-editor-content/index.mjs
