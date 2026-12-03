@@ -86927,10 +86927,10 @@ If there's a particular need for this, please submit a feature request at https:
 /**
 	* Returns the global styles output based on the provided global styles config.
 	*
-	* @param {Object}  mergedConfig       The merged global styles config.
-	* @param {boolean} disableRootPadding Disable root padding styles.
+	* @param mergedConfig       The merged global styles config.
+	* @param disableRootPadding Disable root padding styles.
 	*
-	* @return {Array} Array of stylesheets and settings.
+	* @return Array of stylesheets and settings.
 	*/
 	function useGlobalStylesOutputWithConfig(mergedConfig = {}, disableRootPadding = false) {
 		const { disableLayoutStyles, getBlockStyles } = (0, _wordpress_data.useSelect)((select) => {
@@ -86959,9 +86959,9 @@ If there's a particular need for this, please submit a feature request at https:
 	/**
 	* Returns the global styles output based on the current state of global styles config loaded in the editor context.
 	*
-	* @param {boolean} disableRootPadding Disable root padding styles.
+	* @param disableRootPadding Disable root padding styles.
 	*
-	* @return {Array} Array of stylesheets and settings.
+	* @return Array of stylesheets and settings.
 	*/
 	function useGlobalStylesOutput(disableRootPadding = false) {
 		const { merged: mergedConfig } = useGlobalStyles();
@@ -106968,8 +106968,6 @@ If there's a particular need for this, please submit a feature request at https:
 	* The block style config (`__EXPERIMENTAL_STYLE_PROPERTY`) has no labels of its
 	* own, so they live here. A path with no entry falls back to a readable version
 	* of its last part (see `getStyleLabel`).
-	*
-	* @type {Record<string, string>}
 	*/
 	const STYLE_LABELS = {
 		"typography.fontFamily": (0, _wordpress_i18n.__)("Font family"),
@@ -107007,9 +107005,9 @@ If there's a particular need for this, please submit a feature request at https:
 	* When the path has no label of its own, it falls back to a readable version of
 	* the path's last part so nothing shows up blank.
 	*
-	* @param {string[]} path Style path, e.g. `[ 'color', 'background' ]`.
+	* @param path Style path, e.g. `[ 'color', 'background' ]`.
 	*
-	* @return {string} A readable label.
+	* @return A readable label.
 	*/
 	function getStyleLabel(path) {
 		const key = path.join(".");
@@ -107055,9 +107053,9 @@ If there's a particular need for this, please submit a feature request at https:
 	* - Objects and arrays (like a border side): turned into text, or an em dash
 	*   when there's nothing to show.
 	*
-	* @param {*} value The raw style value.
+	* @param value The raw style value.
 	*
-	* @return {string} Readable text for the value.
+	* @return Readable text for the value.
 	*/
 	function formatStyleValue(value) {
 		if (!isSet(value)) return "—";
@@ -107084,10 +107082,10 @@ If there's a particular need for this, please submit a feature request at https:
 	* Global Styles stores borders) is collapsed to its shared values first.
 	* Returns an em dash when the border has nothing set.
 	*
-	* @param {*} border A border object, e.g. `{ color, width, style }`, or a
-	*                   per-side object, e.g. `{ top: { style } }`.
+	* @param border A border object, e.g. `{ color, width, style }`, or a
+	*               per-side object, e.g. `{ top: { style } }`.
 	*
-	* @return {string} The combined border value, or an em dash.
+	* @return The combined border value, or an em dash.
 	*/
 	function formatBorderShorthand(border) {
 		if (!border || typeof border !== "object") return formatStyleValue(border);
@@ -107112,9 +107110,9 @@ If there's a particular need for this, please submit a feature request at https:
 	* CSS corner order, e.g. `1px 20px 1px 15px`. Returns an em dash when there's
 	* nothing to show.
 	*
-	* @param {*} radius A radius string or an object with a value per corner.
+	* @param radius A radius string or an object with a value per corner.
 	*
-	* @return {string} The readable radius, or an em dash.
+	* @return The readable radius, or an em dash.
 	*/
 	function formatBorderRadius(radius) {
 		if (radius && typeof radius === "object") {
@@ -107135,10 +107133,10 @@ If there's a particular need for this, please submit a feature request at https:
 	* e.g. turning `var:preset|spacing|40` into its actual size, which reads
 	* better than the preset name.
 	*
-	* @param {*}        spacing A spacing string or an object with a value per side.
-	* @param {Function} resolve Optional callback to resolve each raw value.
+	* @param spacing A spacing string or an object with a value per side.
+	* @param resolve Optional callback to resolve each raw value.
 	*
-	* @return {string} The combined spacing, or an em dash.
+	* @return The combined spacing, or an em dash.
 	*/
 	function formatSpacingShorthand(spacing, resolve = (value) => value) {
 		const format = (value) => formatStyleValue(resolve(value));
@@ -107172,10 +107170,10 @@ If there's a particular need for this, please submit a feature request at https:
 	* The optional `resolve` callback swaps a raw value for its real one first,
 	* e.g. turning `var:preset|spacing|40` into its actual size.
 	*
-	* @param {*}        gap     A gap string or an axial `{ top, left }` object.
-	* @param {Function} resolve Optional callback to resolve each raw value.
+	* @param gap     A gap string or an axial `{ top, left }` object.
+	* @param resolve Optional callback to resolve each raw value.
 	*
-	* @return {string} The readable gap, or an em dash.
+	* @return The readable gap, or an em dash.
 	*/
 	function formatBlockGap(gap, resolve = (value) => value) {
 		const format = (value) => formatStyleValue(resolve(value));
@@ -107192,12 +107190,12 @@ If there's a particular need for this, please submit a feature request at https:
 	* Turns a raw style value into readable text, using the row's `format` hint so
 	* borders and spacing show as a single CSS value instead of a raw object.
 	*
-	* @param {string}   format  Optional format hint (`border`, `borderRadius`,
-	*                           `spacing`, `blockGap`).
-	* @param {*}        value   The raw style value.
-	* @param {Function} resolve Callback to resolve preset values (used for spacing).
+	* @param format  Optional format hint (`border`, `borderRadius`,
+	*                `spacing`, `blockGap`).
+	* @param value   The raw style value.
+	* @param resolve Callback to resolve preset values (used for spacing).
 	*
-	* @return {string} Readable text for the value.
+	* @return Readable text for the value.
 	*/
 	function formatReviewValue(format, value, resolve) {
 		if (format === "border") return formatBorderShorthand(value);
@@ -107211,14 +107209,14 @@ If there's a particular need for this, please submit a feature request at https:
 	* current Global Styles value, and readable versions of the current and new
 	* values.
 	*
-	* @param {Array}    rows       Grouped rows from `useChangesToPush`.
-	* @param {Object}   merged     Merged Global Styles config.
-	* @param {string}   name       Block name.
-	* @param {string[]} [elements] Root-level element layers that paint the block,
-	*                              low to high precedence (e.g. `[ 'button' ]`).
+	* @param rows     Grouped rows from `useChangesToPush`.
+	* @param merged   Merged Global Styles config.
+	* @param name     Block name.
+	* @param elements Root-level element layers that paint the block,
+	*                 low to high precedence (e.g. `[ 'button' ]`).
 	*
-	* @return {Array} Rows with `label`, `currentValue`, `formattedCurrentValue`
-	*                 and `formattedNewValue` added.
+	* @return Rows with `label`, `currentValue`, `formattedCurrentValue`
+	*         and `formattedNewValue` added.
 	*/
 	function useReviewRows(rows, merged, name, elements) {
 		return (0, _wordpress_element.useMemo)(() => {
@@ -107256,12 +107254,12 @@ If there's a particular need for this, please submit a feature request at https:
 	* the rows that are still selected, and is turned off when none are. Closing
 	* the modal or pressing Escape leaves the block untouched.
 	*
-	* @param {Object}   props                Component props.
-	* @param {string}   props.name           Block name.
-	* @param {string[]} props.elements       Root-level element layers that paint the block.
-	* @param {Array}    props.rows           The block's changed styles, grouped into rows.
-	* @param {Function} props.onApply        Called with the selected rows to apply.
-	* @param {Function} props.onRequestClose Called to close the modal.
+	* @param props                Component props.
+	* @param props.name           Block name.
+	* @param props.elements       Root-level element layers that paint the block.
+	* @param props.rows           The block's changed styles, grouped into rows.
+	* @param props.onApply        Called with the selected rows to apply.
+	* @param props.onRequestClose Called to close the modal.
 	*/
 	function ApplyGloballyModal({ name, elements, rows, onApply, onRequestClose }) {
 		const { merged } = useGlobalStyles();
@@ -107435,18 +107433,6 @@ If there's a particular need for this, please submit a feature request at https:
 		"bottom",
 		"left"
 	];
-	/**
-	* One style change shown as a single row. It holds every `{ path, value }` pair
-	* the change covers so they all get pushed together.
-	*
-	* @typedef {Object} ChangeRow
-	* @property {string}                            id               Unique row id.
-	* @property {string[]}                          primaryPath      Path used to look up the current value.
-	* @property {Array<{path: string[], value: *}>} paths            The path/value pairs to push.
-	* @property {string[]}                          presetAttributes Preset block attributes to clear when pushed.
-	* @property {*}                                 newValue         Value shown in the "New" column.
-	* @property {string}                            [format]         How to display the value (`border`, `borderRadius`, `spacing`).
-	*/
 	function getBorderRows(supports, attributes, blockUserConfig) {
 		const rows = [];
 		const border = attributes.style?.border;
@@ -107550,11 +107536,11 @@ If there's a particular need for this, please submit a feature request at https:
 	* Works out which of the block's style changes can be pushed to Global Styles,
 	* grouped into rows (see `ChangeRow`).
 	*
-	* @param {Array}  supports        Supported style keys for the block.
-	* @param {Object} attributes      Block attributes.
-	* @param {Object} blockUserConfig The block's user Global Styles config.
+	* @param supports        Supported style keys for the block.
+	* @param attributes      Block attributes.
+	* @param blockUserConfig The block's user Global Styles config.
 	*
-	* @return {ChangeRow[]} The changes, grouped into rows.
+	* @return The changes, grouped into rows.
 	*/
 	function getChangesToPush(supports, attributes, blockUserConfig) {
 		const rows = [];
@@ -107630,14 +107616,13 @@ If there's a particular need for this, please submit a feature request at https:
 	* Works out the block attribute and user Global Styles updates for the chosen
 	* rows, without applying them. Returns `null` when there's nothing to push.
 	*
-	* @param {Object} options            Options.
-	* @param {Array}  options.rowsToPush The rows to push.
-	* @param {Object} options.attributes Current block attributes.
-	* @param {Object} options.userConfig Current user Global Styles config.
-	* @param {string} options.name       Block name.
+	* @param options            Options.
+	* @param options.rowsToPush The rows to push.
+	* @param options.attributes Current block attributes.
+	* @param options.userConfig Current user Global Styles config.
+	* @param options.name       Block name.
 	*
-	* @return {?{newBlockAttributes: Object, newUserConfig: Object}} The updates,
-	*   or `null` when no rows were chosen.
+	* @return The updates, or `null` when no rows were chosen.
 	*/
 	function getStylesUpdate({ rowsToPush, attributes, userConfig, name }) {
 		if (!rowsToPush || rowsToPush.length === 0) return null;
@@ -107743,7 +107728,7 @@ If there's a particular need for this, please submit a feature request at https:
 		if (!(blockEditingMode === "default" && supportsStyles && isBlockBasedTheme)) return null;
 		return /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_block_editor.InspectorAdvancedControls, { children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(PushChangesToGlobalStylesControl, { ...props }) });
 	}
-	const withPushChangesToGlobalStyles = (0, _wordpress_compose.createHigherOrderComponent)((BlockEdit) => (props) => /* @__PURE__ */ (0, react_jsx_runtime.jsxs)(react_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, react_jsx_runtime.jsx)(BlockEdit, { ...props }, "edit"), props.isSelected && /* @__PURE__ */ (0, react_jsx_runtime.jsx)(PushChangesToGlobalStyles, { ...props })] }));
+	const withPushChangesToGlobalStyles = (0, _wordpress_compose.createHigherOrderComponent)((BlockEdit) => (props) => /* @__PURE__ */ (0, react_jsx_runtime.jsxs)(react_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, react_jsx_runtime.jsx)(BlockEdit, { ...props }, "edit"), props.isSelected && /* @__PURE__ */ (0, react_jsx_runtime.jsx)(PushChangesToGlobalStyles, { ...props })] }), "withPushChangesToGlobalStyles");
 	(0, _wordpress_hooks.addFilter)("editor.BlockEdit", "core/editor/push-changes-to-global-styles", withPushChangesToGlobalStyles);
 
 // packages/editor/build-module/components/collab-sidebar/constants.mjs
