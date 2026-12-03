@@ -196,16 +196,6 @@ _wordpress_server_side_render = __toESM(_wordpress_server_side_render, 1);
 		return state;
 	}
 	/**
-	* Post Lock State.
-	*
-	* @typedef {Object} PostLockState
-	*
-	* @property {boolean}  isLocked       Whether the post is locked.
-	* @property {?boolean} isTakeover     Whether the post editing has been taken over.
-	* @property {?boolean} activePostLock Active post lock value.
-	* @property {?Object}  user           User that took over the post.
-	*/
-	/**
 	* Reducer returning the post lock status.
 	*
 	* @param {PostLockState} state  Current state.
@@ -5383,9 +5373,9 @@ _wordpress_server_side_render = __toESM(_wordpress_server_side_render, 1);
 	/**
 	* Returns true if content includes unsaved changes, or false otherwise.
 	*
-	* @param {Object} state Editor state.
+	* @param state Editor state.
 	*
-	* @return {boolean} Whether content includes unsaved changes.
+	* @return Whether content includes unsaved changes.
 	*/
 	function hasChangedContent(state) {
 		return "content" in getPostEdits(state);
@@ -5394,9 +5384,9 @@ _wordpress_server_side_render = __toESM(_wordpress_server_side_render, 1);
 	* Returns true if there are unsaved values for the current edit session, or
 	* false if the editing state matches the saved or new post.
 	*
-	* @param {Object} state Global application state.
+	* @param state Global application state.
 	*
-	* @return {boolean} Whether unsaved values exist.
+	* @return Whether unsaved values exist.
 	*/
 	const isEditedPostDirty = (0, _wordpress_data.createRegistrySelector)((select) => (state) => {
 		const postType = getCurrentPostType(state);
@@ -5407,9 +5397,9 @@ _wordpress_server_side_render = __toESM(_wordpress_server_side_render, 1);
 	* Returns true if there are unsaved edits for entities other than
 	* the editor's post, and false otherwise.
 	*
-	* @param {Object} state Global application state.
+	* @param state Global application state.
 	*
-	* @return {boolean} Whether there are edits or not.
+	* @return Whether there are edits or not.
 	*/
 	const hasNonPostEntityChanges = (0, _wordpress_data.createRegistrySelector)((select) => (state) => {
 		const dirtyEntityRecords = select(_wordpress_core_data.store).__experimentalGetDirtyEntityRecords();
@@ -5420,9 +5410,9 @@ _wordpress_server_side_render = __toESM(_wordpress_server_side_render, 1);
 	* Returns true if there are no unsaved values for the current edit session and
 	* if the currently edited post is new (has never been saved before).
 	*
-	* @param {Object} state Global application state.
+	* @param state Global application state.
 	*
-	* @return {boolean} Whether new post and unsaved values exist.
+	* @return Whether new post and unsaved values exist.
 	*/
 	function isCleanNewPost(state) {
 		return !isEditedPostDirty(state) && isEditedPostNew(state);
@@ -5432,9 +5422,9 @@ _wordpress_server_side_render = __toESM(_wordpress_server_side_render, 1);
 	* including unsaved edits. Returns an object containing relevant default post
 	* values if the post has not yet been saved.
 	*
-	* @param {Object} state Global application state.
+	* @param state Global application state.
 	*
-	* @return {Object} Post object.
+	* @return Post object.
 	*/
 	const getCurrentPost = (0, _wordpress_data.createRegistrySelector)((select) => (state) => {
 		const postId = getCurrentPostId(state);
@@ -5446,14 +5436,14 @@ _wordpress_server_side_render = __toESM(_wordpress_server_side_render, 1);
 	/**
 	* Returns the post type of the post currently being edited.
 	*
-	* @param {Object} state Global application state.
+	* @param state Global application state.
 	*
 	* @example
 	*
 	*```js
 	* const currentPostType = wp.data.select( 'core/editor' ).getCurrentPostType();
 	*```
-	* @return {string} Post type.
+	* @return Post type.
 	*/
 	function getCurrentPostType(state) {
 		return state.postType;
@@ -5462,9 +5452,9 @@ _wordpress_server_side_render = __toESM(_wordpress_server_side_render, 1);
 	* Returns the ID of the post currently being edited, or null if the post has
 	* not yet been saved.
 	*
-	* @param {Object} state Global application state.
+	* @param state Global application state.
 	*
-	* @return {?(number|string)} The current post ID (number) or template slug (string).
+	* @return The current post ID (number) or template slug (string).
 	*/
 	function getCurrentPostId(state) {
 		return state.postId;
@@ -5472,9 +5462,9 @@ _wordpress_server_side_render = __toESM(_wordpress_server_side_render, 1);
 	/**
 	* Returns the template ID currently being rendered/edited
 	*
-	* @param {Object} state Global application state.
+	* @param state Global application state.
 	*
-	* @return {?string} Template ID.
+	* @return Template ID.
 	*/
 	function getCurrentTemplateId(state) {
 		return state.templateId;
@@ -5482,9 +5472,9 @@ _wordpress_server_side_render = __toESM(_wordpress_server_side_render, 1);
 	/**
 	* Returns the number of revisions of the post currently being edited.
 	*
-	* @param {Object} state Global application state.
+	* @param state Global application state.
 	*
-	* @return {number} Number of revisions.
+	* @return Number of revisions.
 	*/
 	function getCurrentPostRevisionsCount(state) {
 		return getCurrentPost(state)._links?.["version-history"]?.[0]?.count ?? 0;
@@ -5493,9 +5483,9 @@ _wordpress_server_side_render = __toESM(_wordpress_server_side_render, 1);
 	* Returns the last revision ID of the post currently being edited,
 	* or null if the post has no revisions.
 	*
-	* @param {Object} state Global application state.
+	* @param state Global application state.
 	*
-	* @return {?number} ID of the last revision.
+	* @return ID of the last revision.
 	*/
 	function getCurrentPostLastRevisionId(state) {
 		return getCurrentPost(state)._links?.["predecessor-version"]?.[0]?.id ?? null;
@@ -5507,9 +5497,9 @@ _wordpress_server_side_render = __toESM(_wordpress_server_side_render, 1);
 	* `isEditedPostDirty()`; for the edits that will be saved, use
 	* `select( 'core' ).getEntityRecordNonTransientEdits()`.
 	*
-	* @param {Object} state Global application state.
+	* @param state Global application state.
 	*
-	* @return {Object} Object of key value pairs comprising the edits.
+	* @return Object of key value pairs comprising the edits.
 	*/
 	const getPostEdits = (0, _wordpress_data.createRegistrySelector)((select) => (state) => {
 		const postType = getCurrentPostType(state);
@@ -5519,10 +5509,10 @@ _wordpress_server_side_render = __toESM(_wordpress_server_side_render, 1);
 	/**
 	* Returns an attribute value of the saved post.
 	*
-	* @param {Object} state         Global application state.
-	* @param {string} attributeName Post attribute name.
+	* @param state         Global application state.
+	* @param attributeName Post attribute name.
 	*
-	* @return {*} Post attribute value.
+	* @return Post attribute value.
 	*/
 	function getCurrentPostAttribute(state, attributeName) {
 		switch (attributeName) {
@@ -5539,10 +5529,10 @@ _wordpress_server_side_render = __toESM(_wordpress_server_side_render, 1);
 	* edit if one exists, but merging with the attribute value for the last known
 	* saved state of the post (this is needed for some nested attributes like meta).
 	*
-	* @param {Object} state         Global application state.
-	* @param {string} attributeName Post attribute name.
+	* @param state         Global application state.
+	* @param attributeName Post attribute name.
 	*
-	* @return {*} Post attribute value.
+	* @return Post attribute value.
 	*/
 	const getNestedEditedPostProperty = (0, _wordpress_data.createSelector)((state, attributeName) => {
 		const edits = getPostEdits(state);
@@ -5552,36 +5542,6 @@ _wordpress_server_side_render = __toESM(_wordpress_server_side_render, 1);
 			...edits[attributeName]
 		};
 	}, (state, attributeName) => [getCurrentPostAttribute(state, attributeName), getPostEdits(state)[attributeName]]);
-	/**
-	* Returns a single attribute of the post being edited, preferring the unsaved
-	* edit if one exists, but falling back to the attribute for the last known
-	* saved state of the post.
-	*
-	* @param {Object} state         Global application state.
-	* @param {string} attributeName Post attribute name.
-	*
-	* @example
-	*
-	*```js
-	* 	// Get specific media size based on the featured media ID
-	* 	// Note: change sizes?.large for any registered size
-	* 	const getFeaturedMediaUrl = useSelect( ( select ) => {
-	* 		const getFeaturedMediaId =
-	* 			select( 'core/editor' ).getEditedPostAttribute( 'featured_media' );
-	* 		const media = select( 'core' ).getEntityRecord(
-	* 			'postType',
-	* 			'attachment',
-	* 			getFeaturedMediaId
-	* 		);
-	*
-	* 		return (
-	* 			media?.media_details?.sizes?.large?.source_url || media?.source_url || ''
-	* 		);
-	* }, [] );
-	*```
-	*
-	* @return {*} Post attribute value.
-	*/
 	function getEditedPostAttribute(state, attributeName) {
 		switch (attributeName) {
 			case "content": return getEditedPostContent(state);
@@ -5599,10 +5559,10 @@ _wordpress_server_side_render = __toESM(_wordpress_server_side_render, 1);
 	* 			   from the '@wordpress/core-data' package and access properties on the returned
 	* 			   autosave object using getPostRawValue.
 	*
-	* @param {Object} state         Global application state.
-	* @param {string} attributeName Autosave attribute name.
+	* @param      state         Global application state.
+	* @param      attributeName Autosave attribute name.
 	*
-	* @return {*} Autosave attribute value.
+	* @return Autosave attribute value.
 	*/
 	const getAutosaveAttribute = (0, _wordpress_data.createRegistrySelector)((select) => (state, attributeName) => {
 		if (!AUTOSAVE_PROPERTIES.includes(attributeName) && attributeName !== "preview_link") return;
@@ -5617,9 +5577,9 @@ _wordpress_server_side_render = __toESM(_wordpress_server_side_render, 1);
 	* unsaved value if different than the saved post. The return value is one of
 	* "private", "password", or "public".
 	*
-	* @param {Object} state Global application state.
+	* @param state Global application state.
 	*
-	* @return {string} Post visibility.
+	* @return Post visibility.
 	*/
 	function getEditedPostVisibility(state) {
 		if (getEditedPostAttribute(state, "status") === "private") return "private";
@@ -5629,9 +5589,9 @@ _wordpress_server_side_render = __toESM(_wordpress_server_side_render, 1);
 	/**
 	* Returns true if post is pending review.
 	*
-	* @param {Object} state Global application state.
+	* @param state Global application state.
 	*
-	* @return {boolean} Whether current post is pending review.
+	* @return Whether current post is pending review.
 	*/
 	function isCurrentPostPending(state) {
 		return getCurrentPost(state).status === "pending";
@@ -5639,10 +5599,10 @@ _wordpress_server_side_render = __toESM(_wordpress_server_side_render, 1);
 	/**
 	* Return true if the current post has already been published.
 	*
-	* @param {Object} state         Global application state.
-	* @param {Object} [currentPost] Explicit current post for bypassing registry selector.
+	* @param state         Global application state.
+	* @param [currentPost] Explicit current post for bypassing registry selector.
 	*
-	* @return {boolean} Whether the post has been published.
+	* @return Whether the post has been published.
 	*/
 	function isCurrentPostPublished(state, currentPost) {
 		const post = currentPost || getCurrentPost(state);
@@ -5651,9 +5611,9 @@ _wordpress_server_side_render = __toESM(_wordpress_server_side_render, 1);
 	/**
 	* Returns true if post is already scheduled.
 	*
-	* @param {Object} state Global application state.
+	* @param state Global application state.
 	*
-	* @return {boolean} Whether current post is scheduled to be posted.
+	* @return Whether current post is scheduled to be posted.
 	*/
 	function isCurrentPostScheduled(state) {
 		return getCurrentPost(state).status === "future" && !isCurrentPostPublished(state);
@@ -5661,9 +5621,9 @@ _wordpress_server_side_render = __toESM(_wordpress_server_side_render, 1);
 	/**
 	* Return true if the post being edited can be published.
 	*
-	* @param {Object} state Global application state.
+	* @param state Global application state.
 	*
-	* @return {boolean} Whether the post can been published.
+	* @return Whether the post can been published.
 	*/
 	function isEditedPostPublishable(state) {
 		const post = getCurrentPost(state);
@@ -5678,9 +5638,9 @@ _wordpress_server_side_render = __toESM(_wordpress_server_side_render, 1);
 	* Returns true if the post can be saved, or false otherwise. A post must
 	* contain a title, an excerpt, or non-empty content to be valid for save.
 	*
-	* @param {Object} state Global application state.
+	* @param state Global application state.
 	*
-	* @return {boolean} Whether the post can be saved.
+	* @return Whether the post can be saved.
 	*/
 	function isEditedPostSaveable(state) {
 		if (isSavingPost(state)) return false;
@@ -5691,9 +5651,9 @@ _wordpress_server_side_render = __toESM(_wordpress_server_side_render, 1);
 	* least one saveable block or otherwise has a non-empty content property
 	* assigned.
 	*
-	* @param {Object} state Global application state.
+	* @param state Global application state.
 	*
-	* @return {boolean} Whether post has content.
+	* @return Whether post has content.
 	*/
 	const isEditedPostEmpty = (0, _wordpress_data.createRegistrySelector)((select) => (state) => {
 		const postId = getCurrentPostId(state);
@@ -5737,9 +5697,9 @@ _wordpress_server_side_render = __toESM(_wordpress_server_side_render, 1);
 	* Return true if the post being edited is being scheduled. Preferring the
 	* unsaved status values.
 	*
-	* @param {Object} state Global application state.
+	* @param state Global application state.
 	*
-	* @return {boolean} Whether the post has been published.
+	* @return Whether the post has been published.
 	*/
 	function isEditedPostBeingScheduled(state) {
 		const date = getEditedPostAttribute(state, "date");
@@ -5755,9 +5715,9 @@ _wordpress_server_side_render = __toESM(_wordpress_server_side_render, 1);
 	* infer that a post is set to publish "Immediately" we check whether the date
 	* and modified date are the same.
 	*
-	* @param {Object} state Editor state.
+	* @param state Editor state.
 	*
-	* @return {boolean} Whether the edited post has a floating date value.
+	* @return Whether the edited post has a floating date value.
 	*/
 	function isEditedPostDateFloating(state) {
 		const date = getEditedPostAttribute(state, "date");
@@ -5769,9 +5729,9 @@ _wordpress_server_side_render = __toESM(_wordpress_server_side_render, 1);
 	/**
 	* Returns true if the post is currently being deleted, or false otherwise.
 	*
-	* @param {Object} state Editor state.
+	* @param state Editor state.
 	*
-	* @return {boolean} Whether post is being deleted.
+	* @return Whether post is being deleted.
 	*/
 	function isDeletingPost(state) {
 		return !!state.deleting.pending;
@@ -5779,9 +5739,9 @@ _wordpress_server_side_render = __toESM(_wordpress_server_side_render, 1);
 	/**
 	* Returns true if the post is currently being saved, or false otherwise.
 	*
-	* @param {Object} state Global application state.
+	* @param state Global application state.
 	*
-	* @return {boolean} Whether post is being saved.
+	* @return Whether post is being saved.
 	*/
 	function isSavingPost(state) {
 		return !!state.saving.pending;
@@ -5789,9 +5749,9 @@ _wordpress_server_side_render = __toESM(_wordpress_server_side_render, 1);
 	/**
 	* Returns true if non-post entities are currently being saved, or false otherwise.
 	*
-	* @param {Object} state Global application state.
+	* @param state Global application state.
 	*
-	* @return {boolean} Whether non-post entities are being saved.
+	* @return Whether non-post entities are being saved.
 	*/
 	const isSavingNonPostEntityChanges = (0, _wordpress_data.createRegistrySelector)((select) => (state) => {
 		const entitiesBeingSaved = select(_wordpress_core_data.store).__experimentalGetEntitiesBeingSaved();
@@ -5802,9 +5762,9 @@ _wordpress_server_side_render = __toESM(_wordpress_server_side_render, 1);
 	* Returns true if a previous post save was attempted successfully, or false
 	* otherwise.
 	*
-	* @param {Object} state Global application state.
+	* @param state Global application state.
 	*
-	* @return {boolean} Whether the post was saved successfully.
+	* @return Whether the post was saved successfully.
 	*/
 	const didPostSaveRequestSucceed = (0, _wordpress_data.createRegistrySelector)((select) => (state) => {
 		const postType = getCurrentPostType(state);
@@ -5815,9 +5775,9 @@ _wordpress_server_side_render = __toESM(_wordpress_server_side_render, 1);
 	* Returns true if a previous post save was attempted but failed, or false
 	* otherwise.
 	*
-	* @param {Object} state Global application state.
+	* @param state Global application state.
 	*
-	* @return {boolean} Whether the post save failed.
+	* @return Whether the post save failed.
 	*/
 	const didPostSaveRequestFail = (0, _wordpress_data.createRegistrySelector)((select) => (state) => {
 		const postType = getCurrentPostType(state);
@@ -5827,9 +5787,9 @@ _wordpress_server_side_render = __toESM(_wordpress_server_side_render, 1);
 	/**
 	* Returns true if the post is autosaving, or false otherwise.
 	*
-	* @param {Object} state Global application state.
+	* @param state Global application state.
 	*
-	* @return {boolean} Whether the post is autosaving.
+	* @return Whether the post is autosaving.
 	*/
 	function isAutosavingPost(state) {
 		return isSavingPost(state) && Boolean(state.saving.options?.isAutosave);
@@ -5837,9 +5797,9 @@ _wordpress_server_side_render = __toESM(_wordpress_server_side_render, 1);
 	/**
 	* Returns true if the post is being previewed, or false otherwise.
 	*
-	* @param {Object} state Global application state.
+	* @param state Global application state.
 	*
-	* @return {boolean} Whether the post is being previewed.
+	* @return Whether the post is being previewed.
 	*/
 	function isPreviewingPost(state) {
 		return isSavingPost(state) && Boolean(state.saving.options?.isPreview);
@@ -5847,9 +5807,9 @@ _wordpress_server_side_render = __toESM(_wordpress_server_side_render, 1);
 	/**
 	* Returns the post preview link
 	*
-	* @param {Object} state Global application state.
+	* @param state Global application state.
 	*
-	* @return {string | undefined} Preview Link.
+	* @return Preview Link.
 	*/
 	function getEditedPostPreviewLink(state) {
 		if (state.saving.pending || isSavingPost(state)) return;
@@ -5867,7 +5827,7 @@ _wordpress_server_side_render = __toESM(_wordpress_server_side_render, 1);
 	* is a single block within the post and it is of a type known to match a
 	* default post format. Returns null if the format cannot be determined.
 	*
-	* @return {?string} Suggested post format.
+	* @return Suggested post format.
 	*/
 	const getSuggestedPostFormat = (0, _wordpress_data.createRegistrySelector)((select) => () => {
 		const blocks = select(_wordpress_block_editor.store).getBlocks();
@@ -5895,9 +5855,9 @@ _wordpress_server_side_render = __toESM(_wordpress_server_side_render, 1);
 	/**
 	* Returns the content of the post being edited.
 	*
-	* @param {Object} state Global application state.
+	* @param state Global application state.
 	*
-	* @return {string} Post content.
+	* @return Post content.
 	*/
 	const getEditedPostContent = (0, _wordpress_data.createRegistrySelector)((select) => (state) => {
 		const postId = getCurrentPostId(state);
@@ -5913,9 +5873,9 @@ _wordpress_server_side_render = __toESM(_wordpress_server_side_render, 1);
 	/**
 	* Returns true if the post is being published, or false otherwise.
 	*
-	* @param {Object} state Global application state.
+	* @param state Global application state.
 	*
-	* @return {boolean} Whether post is being published.
+	* @return Whether post is being published.
 	*/
 	function isPublishingPost(state) {
 		return isSavingPost(state) && !isCurrentPostPublished(state) && getEditedPostAttribute(state, "status") === "publish";
@@ -5923,9 +5883,9 @@ _wordpress_server_side_render = __toESM(_wordpress_server_side_render, 1);
 	/**
 	* Returns whether the permalink is editable or not.
 	*
-	* @param {Object} state Editor state.
+	* @param state Editor state.
 	*
-	* @return {boolean} Whether or not the permalink is editable.
+	* @return Whether or not the permalink is editable.
 	*/
 	function isPermalinkEditable(state) {
 		const permalinkTemplate = getEditedPostAttribute(state, "permalink_template");
@@ -5934,9 +5894,9 @@ _wordpress_server_side_render = __toESM(_wordpress_server_side_render, 1);
 	/**
 	* Returns the permalink for the post.
 	*
-	* @param {Object} state Editor state.
+	* @param state Editor state.
 	*
-	* @return {?string} The permalink, or null if the post is not viewable.
+	* @return The permalink, or null if the post is not viewable.
 	*/
 	function getPermalink(state) {
 		const permalinkParts = getPermalinkParts(state);
@@ -5958,9 +5918,9 @@ _wordpress_server_side_render = __toESM(_wordpress_server_side_render, 1);
 	* lags behind title edits, and for a new post it comes from the `Auto Draft`
 	* placeholder.
 	*
-	* @param {Object} state Editor state.
+	* @param state Editor state.
 	*
-	* @return {string} The current slug to be displayed in the editor
+	* @return The current slug to be displayed in the editor
 	*/
 	function getEditedPostSlug(state) {
 		return getEditedPostAttribute(state, "slug") || (0, _wordpress_url.cleanForSlug)(getEditedPostAttribute(state, "title"));
@@ -5969,10 +5929,10 @@ _wordpress_server_side_render = __toESM(_wordpress_server_side_render, 1);
 	* Returns the permalink for a post, split into its three parts: the prefix,
 	* the postName, and the suffix.
 	*
-	* @param {Object} state Editor state.
+	* @param state Editor state.
 	*
-	* @return {Object} An object containing the prefix, postName, and suffix for
-	*                  the permalink, or null if the post is not viewable.
+	* @return An object containing the prefix, postName, and suffix for
+	*         the permalink, or null if the post is not viewable.
 	*/
 	function getPermalinkParts(state) {
 		const permalinkTemplate = getEditedPostAttribute(state, "permalink_template");
@@ -5988,9 +5948,9 @@ _wordpress_server_side_render = __toESM(_wordpress_server_side_render, 1);
 	/**
 	* Returns whether the post is locked.
 	*
-	* @param {Object} state Global application state.
+	* @param state Global application state.
 	*
-	* @return {boolean} Is locked.
+	* @return Is locked.
 	*/
 	function isPostLocked(state) {
 		return state.postLock.isLocked;
@@ -6028,7 +5988,7 @@ _wordpress_server_side_render = __toESM(_wordpress_server_side_render, 1);
 	/**
 	* Returns whether post autosaving is locked.
 	*
-	* @param {Object} state Global application state.
+	* @param state Global application state.
 	*
 	* @example
 	* ```jsx
@@ -6050,7 +6010,7 @@ _wordpress_server_side_render = __toESM(_wordpress_server_side_render, 1);
 	* };
 	* ```
 	*
-	* @return {boolean} Is locked.
+	* @return Is locked.
 	*/
 	function isPostAutosavingLocked(state) {
 		return Object.keys(state.postAutosavingLock).length > 0;
@@ -6058,9 +6018,9 @@ _wordpress_server_side_render = __toESM(_wordpress_server_side_render, 1);
 	/**
 	* Returns whether the edition of the post has been taken over.
 	*
-	* @param {Object} state Global application state.
+	* @param state Global application state.
 	*
-	* @return {boolean} Is post lock takeover.
+	* @return Is post lock takeover.
 	*/
 	function isPostLockTakeover(state) {
 		return state.postLock.isTakeover;
@@ -6068,9 +6028,9 @@ _wordpress_server_side_render = __toESM(_wordpress_server_side_render, 1);
 	/**
 	* Returns details about the post lock user.
 	*
-	* @param {Object} state Global application state.
+	* @param state Global application state.
 	*
-	* @return {Object} A user object.
+	* @return A user object.
 	*/
 	function getPostLockUser(state) {
 		return state.postLock.user;
@@ -6078,9 +6038,9 @@ _wordpress_server_side_render = __toESM(_wordpress_server_side_render, 1);
 	/**
 	* Returns the active post lock.
 	*
-	* @param {Object} state Global application state.
+	* @param state Global application state.
 	*
-	* @return {Object} The lock object.
+	* @return The lock object.
 	*/
 	function getActivePostLock(state) {
 		return state.postLock.activePostLock;
@@ -6088,9 +6048,9 @@ _wordpress_server_side_render = __toESM(_wordpress_server_side_render, 1);
 	/**
 	* Returns whether or not the user has the unfiltered_html capability.
 	*
-	* @param {Object} state Editor state.
+	* @param state Editor state.
 	*
-	* @return {boolean} Whether the user can or can't post unfiltered HTML.
+	* @return Whether the user can or can't post unfiltered HTML.
 	*/
 	function canUserUseUnfilteredHTML(state) {
 		return Boolean(getCurrentPost(state)._links?.hasOwnProperty("wp:action-unfiltered-html"));
@@ -6099,14 +6059,14 @@ _wordpress_server_side_render = __toESM(_wordpress_server_side_render, 1);
 	* Returns whether the pre-publish panel should be shown
 	* or skipped when the user clicks the "publish" button.
 	*
-	* @return {boolean} Whether the pre-publish panel should be shown or not.
+	* @return Whether the pre-publish panel should be shown or not.
 	*/
 	const isPublishSidebarEnabled = (0, _wordpress_data.createRegistrySelector)((select) => () => !!select(_wordpress_preferences.store).get("core", "isPublishSidebarEnabled"));
 	/**
 	* Return the current block list.
 	*
-	* @param {Object} state
-	* @return {Array} Block list.
+	* @param state
+	* @return Block list.
 	*/
 	const getEditorBlocks = (0, _wordpress_data.createSelector)((state) => {
 		return getEditedPostAttribute(state, "blocks") || (0, _wordpress_blocks.parse)(getEditedPostContent(state));
@@ -6115,10 +6075,10 @@ _wordpress_server_side_render = __toESM(_wordpress_server_side_render, 1);
 	* Returns true if the given panel was programmatically removed, or false otherwise.
 	* All panels are not removed by default.
 	*
-	* @param {Object} state     Global application state.
-	* @param {string} panelName A string that identifies the panel.
+	* @param state     Global application state.
+	* @param panelName A string that identifies the panel.
 	*
-	* @return {boolean} Whether or not the panel is removed.
+	* @return Whether or not the panel is removed.
 	*/
 	function isEditorPanelRemoved(state, panelName) {
 		return state.removedPanels.includes(panelName);
@@ -6127,10 +6087,10 @@ _wordpress_server_side_render = __toESM(_wordpress_server_side_render, 1);
 	* Returns true if the given panel is enabled, or false otherwise. Panels are
 	* enabled by default.
 	*
-	* @param {Object} state     Global application state.
-	* @param {string} panelName A string that identifies the panel.
+	* @param state     Global application state.
+	* @param panelName A string that identifies the panel.
 	*
-	* @return {boolean} Whether or not the panel is enabled.
+	* @return Whether or not the panel is enabled.
 	*/
 	const isEditorPanelEnabled = (0, _wordpress_data.createRegistrySelector)((select) => (state, panelName) => {
 		const inactivePanels = select(_wordpress_preferences.store).get("core", "inactivePanels");
@@ -6169,8 +6129,8 @@ _wordpress_server_side_render = __toESM(_wordpress_server_side_render, 1);
 	*
 	* @deprecated since Gutenberg 10.0.0.
 	*
-	* @param {Object} state
-	* @return {WPBlockSelection} The selection start.
+	* @param      state
+	* @return The selection start.
 	*/
 	function getEditorSelectionStart(state) {
 		(0, _wordpress_deprecated.default)("select('core/editor').getEditorSelectionStart", {
@@ -6184,8 +6144,8 @@ _wordpress_server_side_render = __toESM(_wordpress_server_side_render, 1);
 	*
 	* @deprecated since Gutenberg 10.0.0.
 	*
-	* @param {Object} state
-	* @return {WPBlockSelection} The selection end.
+	* @param      state
+	* @return The selection end.
 	*/
 	function getEditorSelectionEnd(state) {
 		(0, _wordpress_deprecated.default)("select('core/editor').getEditorSelectionStart", {
@@ -6197,8 +6157,8 @@ _wordpress_server_side_render = __toESM(_wordpress_server_side_render, 1);
 	/**
 	* Returns the current selection.
 	*
-	* @param {Object} state
-	* @return {WPBlockSelection} The selection end.
+	* @param state
+	* @return The selection end.
 	*/
 	function getEditorSelection(state) {
 		return getEditedPostAttribute(state, "selection");
@@ -6206,8 +6166,8 @@ _wordpress_server_side_render = __toESM(_wordpress_server_side_render, 1);
 	/**
 	* Is the editor ready
 	*
-	* @param {Object} state
-	* @return {boolean} is Ready.
+	* @param state
+	* @return is Ready.
 	*/
 	function __unstableIsEditorReady(state) {
 		return !!state.postId;
@@ -6215,9 +6175,9 @@ _wordpress_server_side_render = __toESM(_wordpress_server_side_render, 1);
 	/**
 	* Returns the post editor settings.
 	*
-	* @param {Object} state Editor state.
+	* @param state Editor state.
 	*
-	* @return {Object} The editor settings object.
+	* @return The editor settings object.
 	*/
 	function getEditorSettings(state) {
 		return state.editorSettings;
@@ -6225,9 +6185,9 @@ _wordpress_server_side_render = __toESM(_wordpress_server_side_render, 1);
 	/**
 	* Returns the post editor's rendering mode.
 	*
-	* @param {Object} state Editor state.
+	* @param state Editor state.
 	*
-	* @return {string} Rendering mode.
+	* @return Rendering mode.
 	*/
 	function getRenderingMode(state) {
 		return state.renderingMode;
@@ -6235,9 +6195,9 @@ _wordpress_server_side_render = __toESM(_wordpress_server_side_render, 1);
 	/**
 	* Returns the current editing canvas device type.
 	*
-	* @param {Object} state Global application state.
+	* @param state Global application state.
 	*
-	* @return {string} Device type.
+	* @return Device type.
 	*/
 	const getDeviceType = (0, _wordpress_data.createRegistrySelector)((select) => (state) => {
 		const blockEditorSelect = unlock$4(select(_wordpress_block_editor.store));
@@ -6249,9 +6209,9 @@ _wordpress_server_side_render = __toESM(_wordpress_server_side_render, 1);
 	/**
 	* Returns true if the list view is opened.
 	*
-	* @param {Object} state Global application state.
+	* @param state Global application state.
 	*
-	* @return {boolean} Whether the list view is opened.
+	* @return Whether the list view is opened.
 	*/
 	function isListViewOpened(state) {
 		return state.listViewPanel;
@@ -6259,9 +6219,9 @@ _wordpress_server_side_render = __toESM(_wordpress_server_side_render, 1);
 	/**
 	* Returns true if the inserter is opened.
 	*
-	* @param {Object} state Global application state.
+	* @param state Global application state.
 	*
-	* @return {boolean} Whether the inserter is opened.
+	* @return Whether the inserter is opened.
 	*/
 	function isInserterOpened(state) {
 		return !!state.blockInserterPanel;
@@ -6301,7 +6261,7 @@ _wordpress_server_side_render = __toESM(_wordpress_server_side_render, 1);
 		return false;
 	}
 	function getBlockEditorSelector(name) {
-		return (0, _wordpress_data.createRegistrySelector)((select) => (state, ...args) => {
+		return (0, _wordpress_data.createRegistrySelector)((select) => (_state, ...args) => {
 			(0, _wordpress_deprecated.default)("`wp.data.select( 'core/editor' )." + name + "`", {
 				since: "5.3",
 				alternative: "`wp.data.select( 'core/block-editor' )." + name + "`",
@@ -6543,12 +6503,12 @@ _wordpress_server_side_render = __toESM(_wordpress_server_side_render, 1);
 	/**
 	* Returns a default template type searched by slug.
 	*
-	* @param {Object} state Global application state.
-	* @param {string} slug  The template type slug.
+	* @param state Global application state.
+	* @param slug  The template type slug.
 	*
-	* @return {Object} The template type.
+	* @return The template type.
 	*/
-	const __experimentalGetDefaultTemplateType = (0, _wordpress_data.createRegistrySelector)((select) => (0, _wordpress_data.createSelector)((state, slug) => {
+	const __experimentalGetDefaultTemplateType = (0, _wordpress_data.createRegistrySelector)((select) => (0, _wordpress_data.createSelector)((_state, slug) => {
 		(0, _wordpress_deprecated.default)("select('core/editor').__experimentalGetDefaultTemplateType", { since: "6.8" });
 		const templateTypes = select(_wordpress_core_data.store).getCurrentTheme()?.default_template_types;
 		if (!templateTypes) return EMPTY_OBJECT$2;
@@ -6558,11 +6518,11 @@ _wordpress_server_side_render = __toESM(_wordpress_server_side_render, 1);
 	* Given a template entity, return information about it which is ready to be
 	* rendered, such as the title, description, and icon.
 	*
-	* @param {Object} state    Global application state.
-	* @param {Object} template The template for which we need information.
-	* @return {Object} Information about the template, including title, description, and icon.
+	* @param state    Global application state.
+	* @param template The template for which we need information.
+	* @return Information about the template, including title, description, and icon.
 	*/
-	const __experimentalGetTemplateInfo = (0, _wordpress_data.createRegistrySelector)((select) => (0, _wordpress_data.createSelector)((state, template) => {
+	const __experimentalGetTemplateInfo = (0, _wordpress_data.createRegistrySelector)((select) => (0, _wordpress_data.createSelector)((_state, template) => {
 		(0, _wordpress_deprecated.default)("select('core/editor').__experimentalGetTemplateInfo", { since: "6.8" });
 		if (!template) return EMPTY_OBJECT$2;
 		const currentTheme = select(_wordpress_core_data.store).getCurrentTheme();
@@ -6577,9 +6537,9 @@ _wordpress_server_side_render = __toESM(_wordpress_server_side_render, 1);
 	/**
 	* Returns a post type label depending on the current post.
 	*
-	* @param {Object} state Global application state.
+	* @param state Global application state.
 	*
-	* @return {string|undefined} The post type label if available, otherwise undefined.
+	* @return The post type label if available, otherwise undefined.
 	*/
 	const getPostTypeLabel = (0, _wordpress_data.createRegistrySelector)((select) => (state) => {
 		const currentPostType = getCurrentPostType(state);
@@ -6588,9 +6548,9 @@ _wordpress_server_side_render = __toESM(_wordpress_server_side_render, 1);
 	/**
 	* Returns true if the publish sidebar is opened.
 	*
-	* @param {Object} state Global application state
+	* @param state Global application state
 	*
-	* @return {boolean} Whether the publish sidebar is open.
+	* @return Whether the publish sidebar is open.
 	*/
 	function isPublishSidebarOpened(state) {
 		return state.publishSidebarActive;
@@ -7021,18 +6981,16 @@ _wordpress_server_side_render = __toESM(_wordpress_server_side_render, 1);
 		page: page_default,
 		post: verse_default
 	};
-	const getPostIcon = (0, _wordpress_data.createRegistrySelector)((select) => (state, postType, options) => {
-		{
-			if (postType === "wp_template_part" || postType === "wp_template") {
-				const areaData = (select(_wordpress_core_data.store).getCurrentTheme()?.default_template_part_areas || []).find((item) => options.area === item.area);
-				if (areaData?.icon) return getTemplatePartIcon(areaData.icon);
-				return layout_default;
-			}
-			if (CARD_ICONS[postType]) return CARD_ICONS[postType];
-			const postTypeEntity = select(_wordpress_core_data.store).getPostType(postType);
-			if (typeof postTypeEntity?.icon === "string" && postTypeEntity.icon.startsWith("dashicons-")) return postTypeEntity.icon.slice(10);
-			return page_default;
+	const getPostIcon = (0, _wordpress_data.createRegistrySelector)((select) => (_state, postType, options) => {
+		if (postType === "wp_template_part" || postType === "wp_template") {
+			const areaData = (select(_wordpress_core_data.store).getCurrentTheme()?.default_template_part_areas || []).find((item) => options.area === item.area);
+			if (areaData?.icon) return getTemplatePartIcon(areaData.icon);
+			return layout_default;
 		}
+		if (CARD_ICONS[postType]) return CARD_ICONS[postType];
+		const postTypeEntity = select(_wordpress_core_data.store).getPostType(postType);
+		if (typeof postTypeEntity?.icon === "string" && postTypeEntity.icon.startsWith("dashicons-")) return postTypeEntity.icon.slice(10);
+		return page_default;
 	});
 	function isEntityReady(state, ...args) {
 		return isEntityReady$1(state.dataviews, ...args);
@@ -7044,19 +7002,19 @@ _wordpress_server_side_render = __toESM(_wordpress_server_side_render, 1);
 	* Similar to getBlocksByName in `@wordpress/block-editor`, but only returns the top-most
 	* blocks that aren't descendants of the query block.
 	*
-	* @param {Object}       state      Global application state.
-	* @param {Array|string} blockNames Block names of the blocks to retrieve.
+	* @param state      Global application state.
+	* @param blockNames Block names of the blocks to retrieve.
 	*
-	* @return {Array} Block client IDs.
+	* @return Block client IDs.
 	*/
-	const getPostBlocksByName = (0, _wordpress_data.createRegistrySelector)((select) => (0, _wordpress_data.createSelector)((state, blockNames) => {
+	const getPostBlocksByName = (0, _wordpress_data.createRegistrySelector)((select) => (0, _wordpress_data.createSelector)((_state, blockNames) => {
 		blockNames = Array.isArray(blockNames) ? blockNames : [blockNames];
 		const { getBlocksByName, getBlockParents, getBlockName } = select(_wordpress_block_editor.store);
 		return getBlocksByName(blockNames).filter((clientId) => getBlockParents(clientId).every((parentClientId) => {
 			const parentBlockName = getBlockName(parentClientId);
 			return parentBlockName !== "core/query" && !blockNames.includes(parentBlockName);
 		}));
-	}, (state, blockNames) => {
+	}, (_state, blockNames) => {
 		blockNames = Array.isArray(blockNames) ? blockNames : [blockNames];
 		const { getBlocksByName, getBlockParents } = select(_wordpress_block_editor.store);
 		const clientIds = getBlocksByName(blockNames);
@@ -7065,10 +7023,10 @@ _wordpress_server_side_render = __toESM(_wordpress_server_side_render, 1);
 	/**
 	* Returns the default rendering mode for a post type by user preference or post type configuration.
 	*
-	* @param {Object} state    Global application state.
-	* @param {string} postType The post type.
+	* @param state    Global application state.
+	* @param postType The post type.
 	*
-	* @return {string} The default rendering mode. Returns `undefined` while resolving value.
+	* @return The default rendering mode. Returns `undefined` while resolving value.
 	*/
 	const getDefaultRenderingMode = (0, _wordpress_data.createRegistrySelector)((select) => (state, postType) => {
 		const { getPostType, getCurrentTheme, hasFinishedResolution } = select(_wordpress_core_data.store);
@@ -7087,8 +7045,8 @@ _wordpress_server_side_render = __toESM(_wordpress_server_side_render, 1);
 	/**
 	* Get the current global styles navigation path.
 	*
-	* @param {Object} state Global application state.
-	* @return {string} The current styles path.
+	* @param state Global application state.
+	* @return The current styles path.
 	*/
 	function getStylesPath(state) {
 		return state.stylesPath ?? "/";
@@ -7096,8 +7054,8 @@ _wordpress_server_side_render = __toESM(_wordpress_server_side_render, 1);
 	/**
 	* Get whether the stylebook is currently visible.
 	*
-	* @param {Object} state Global application state.
-	* @return {boolean} Whether the stylebook is visible.
+	* @param state Global application state.
+	* @return Whether the stylebook is visible.
 	*/
 	function getShowStylebook(state) {
 		return state.showStylebook ?? false;
@@ -7105,8 +7063,8 @@ _wordpress_server_side_render = __toESM(_wordpress_server_side_render, 1);
 	/**
 	* Get the canvas width.
 	*
-	* @param {Object} state Global application state.
-	* @return {number} The canvas width in pixels.
+	* @param state Global application state.
+	* @return The canvas width in pixels.
 	*/
 	const getCanvasWidth = (0, _wordpress_data.createRegistrySelector)((select) => (state) => {
 		if (unlock$4(select(_wordpress_block_editor.store)).isZoomOut()) return;
@@ -7115,8 +7073,8 @@ _wordpress_server_side_render = __toESM(_wordpress_server_side_render, 1);
 	/**
 	* Get the calculated canvas height published by the visual editor.
 	*
-	* @param {Object} state Global application state.
-	* @return {number|undefined} Canvas height in pixels, or undefined when unconstrained or zoomed out.
+	* @param state Global application state.
+	* @return Canvas height in pixels, or undefined when unconstrained or zoomed out.
 	*/
 	const getCanvasHeight$1 = (0, _wordpress_data.createRegistrySelector)((select) => (state) => {
 		if (unlock$4(select(_wordpress_block_editor.store)).isZoomOut()) return;
@@ -7125,8 +7083,8 @@ _wordpress_server_side_render = __toESM(_wordpress_server_side_render, 1);
 	/**
 	* Get the measured canvas width, independently of the requested width.
 	*
-	* @param {Object} state Global application state.
-	* @return {number|undefined} Rendered canvas width in pixels.
+	* @param state Global application state.
+	* @return Rendered canvas width in pixels.
 	*/
 	function getPhysicalCanvasWidth(state) {
 		return state.physicalCanvasWidth;
@@ -7134,8 +7092,8 @@ _wordpress_server_side_render = __toESM(_wordpress_server_side_render, 1);
 	/**
 	* Returns the current revisions page number.
 	*
-	* @param {Object} state Global application state.
-	* @return {number} The page number.
+	* @param state Global application state.
+	* @return The page number.
 	*/
 	function getRevisionPage(state) {
 		return state.revisionPage;
@@ -7143,9 +7101,9 @@ _wordpress_server_side_render = __toESM(_wordpress_server_side_render, 1);
 	/**
 	* Builds the query object for fetching a page of revisions.
 	*
-	* @param {string} revisionKey The entity's revision key.
-	* @param {number} page        The 1-based page number (page 1 = newest).
-	* @return {Object} Query object for getRevisions.
+	* @param revisionKey The entity's revision key.
+	* @param page        The 1-based page number (page 1 = newest).
+	* @return Query object for getRevisions.
 	*/
 	function buildRevisionsPageQuery(revisionKey, page) {
 		return {
@@ -7189,8 +7147,8 @@ _wordpress_server_side_render = __toESM(_wordpress_server_side_render, 1);
 	/**
 	* Returns whether the editor is in revisions preview mode.
 	*
-	* @param {Object} state Global application state.
-	* @return {boolean} Whether revisions mode is active.
+	* @param state Global application state.
+	* @return Whether revisions mode is active.
 	*/
 	function isRevisionsMode(state) {
 		return state.revisionId !== null || state.browserBackup !== null;
@@ -7198,8 +7156,8 @@ _wordpress_server_side_render = __toESM(_wordpress_server_side_render, 1);
 	/**
 	* Returns whether the revision diff highlighting is shown.
 	*
-	* @param {Object} state Global application state.
-	* @return {boolean} Whether revision diff is being shown.
+	* @param state Global application state.
+	* @return Whether revision diff is being shown.
 	*/
 	function isShowingRevisionDiff(state) {
 		return state.showRevisionDiff;
@@ -7207,8 +7165,8 @@ _wordpress_server_side_render = __toESM(_wordpress_server_side_render, 1);
 	/**
 	* Returns the current revision ID in revisions mode.
 	*
-	* @param {Object} state Global application state.
-	* @return {number|null} The revision ID, or null if not in revisions mode.
+	* @param state Global application state.
+	* @return The revision ID, or null if not in revisions mode.
 	*/
 	function getCurrentRevisionId(state) {
 		return state.revisionId;
@@ -7216,8 +7174,8 @@ _wordpress_server_side_render = __toESM(_wordpress_server_side_render, 1);
 	/**
 	* Returns whether the revisions view shows the backup kept in the browser.
 	*
-	* @param {Object} state Global application state.
-	* @return {boolean} Whether the browser backup is shown.
+	* @param state Global application state.
+	* @return Whether the browser backup is shown.
 	*/
 	function isViewingBrowserBackup(state) {
 		return state.browserBackup !== null;
@@ -7226,8 +7184,8 @@ _wordpress_server_side_render = __toESM(_wordpress_server_side_render, 1);
 	* Returns the browser backup shown in the revisions view, shaped like a
 	* revision.
 	*
-	* @param {Object} state Global application state.
-	* @return {Object|null} The backup, or null when it isn't shown.
+	* @param state Global application state.
+	* @return The backup, or null when it isn't shown.
 	*/
 	function getBrowserBackup(state) {
 		return state.browserBackup;
@@ -7235,8 +7193,8 @@ _wordpress_server_side_render = __toESM(_wordpress_server_side_render, 1);
 	/**
 	* Returns the current revision object in revisions mode.
 	*
-	* @param {Object} state Global application state.
-	* @return {Object|null|undefined} The revision object, null if loading, or undefined if not in revisions mode.
+	* @param state Global application state.
+	* @return The revision object, null if loading, or undefined if not in revisions mode.
 	*/
 	const getCurrentRevision = (0, _wordpress_data.createRegistrySelector)((select) => (state) => {
 		const revisionId = getCurrentRevisionId(state);
@@ -7254,9 +7212,9 @@ _wordpress_server_side_render = __toESM(_wordpress_server_side_render, 1);
 	/**
 	* Returns the currently selected note ID.
 	*
-	* @param {Object} state Global application state.
+	* @param state Global application state.
 	*
-	* @return {undefined|number|'new'} The selected note ID, 'new' for the new note form, or undefined if none.
+	* @return The selected note ID, 'new' for the new note form, or undefined if none.
 	*/
 	function getSelectedNote(state) {
 		return state.selectedNote?.noteId;
@@ -7264,9 +7222,9 @@ _wordpress_server_side_render = __toESM(_wordpress_server_side_render, 1);
 	/**
 	* Returns whether the selected note should be focused.
 	*
-	* @param {Object} state Global application state.
+	* @param state Global application state.
 	*
-	* @return {boolean} Whether the selected note should be focused.
+	* @return Whether the selected note should be focused.
 	*/
 	function isNoteFocused(state) {
 		return !!state.selectedNote?.options?.focus;
@@ -7275,8 +7233,8 @@ _wordpress_server_side_render = __toESM(_wordpress_server_side_render, 1);
 	* Returns the previous revision (the one before the current revision).
 	* Used for diffing between revisions.
 	*
-	* @param {Object} state Global application state.
-	* @return {Object|null|undefined} The previous revision object, null if loading or no previous revision, or undefined if not in revisions mode.
+	* @param state Global application state.
+	* @return The previous revision object, null if loading or no previous revision, or undefined if not in revisions mode.
 	*/
 	const getPreviousRevision = (0, _wordpress_data.createRegistrySelector)((select) => (state) => {
 		const currentRevisionId = getCurrentRevisionId(state);
@@ -7299,8 +7257,8 @@ _wordpress_server_side_render = __toESM(_wordpress_server_side_render, 1);
 	* Returns what the revisions view shows: the browser backup, or the current
 	* revision.
 	*
-	* @param {Object} state Global application state.
-	* @return {Object|null|undefined} The shown version, shaped like a revision.
+	* @param state Global application state.
+	* @return The shown version, shaped like a revision.
 	*/
 	const getShownVersion = (0, _wordpress_data.createRegistrySelector)((select) => (state) => state.browserBackup ?? unlock$4(select("core/editor")).getCurrentRevision());
 	/**
@@ -7308,8 +7266,8 @@ _wordpress_server_side_render = __toESM(_wordpress_server_side_render, 1);
 	* browser backup is compared with the editor's content, which restoring it
 	* replaces. A revision is compared with the previous revision.
 	*
-	* @param {Object} state Global application state.
-	* @return {Object|null|undefined} The compared version, shaped like a revision.
+	* @param state Global application state.
+	* @return The compared version, shaped like a revision.
 	*/
 	const getComparedVersion = (0, _wordpress_data.createRegistrySelector)((select) => (0, _wordpress_data.createSelector)((state) => {
 		const editor = unlock$4(select(STORE_NAME$2));
