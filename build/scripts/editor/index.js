@@ -9026,25 +9026,15 @@ _wordpress_server_side_render = __toESM(_wordpress_server_side_render, 1);
 	unlock$4(store).registerPrivateSelectors(private_selectors_exports);
 
 // packages/editor/build-module/hooks/custom-sources-backwards-compatibility.mjs
-/** @typedef {import('@wordpress/compose').WPHigherOrderComponent} WPHigherOrderComponent */
-	/** @typedef {import('@wordpress/blocks').WPBlockSettings} WPBlockSettings */
-	/**
-	* Object whose keys are the names of block attributes, where each value
-	* represents the meta key to which the block attribute is intended to save.
-	*
-	* @see https://developer.wordpress.org/reference/functions/register_meta/
-	*
-	* @typedef {Object<string,string>} WPMetaAttributeMapping
-	*/
-	/**
+/**
 	* Given a mapping of attribute names (meta source attributes) to their
 	* associated meta key, returns a higher order component that overrides its
 	* `attributes` and `setAttributes` props to sync any changes with the edited
 	* post's meta keys.
 	*
-	* @param {WPMetaAttributeMapping} metaAttributes Meta attribute mapping.
+	* @param metaAttributes Meta attribute mapping.
 	*
-	* @return {WPHigherOrderComponent} Higher-order component.
+	* @return Higher-order component.
 	*/
 	const createWithMetaAttributeSource = (metaAttributes) => (0, _wordpress_compose.createHigherOrderComponent)((BlockEdit) => ({ attributes, setAttributes, ...props }) => {
 		const postType = (0, _wordpress_data.useSelect)((select) => select(store).getCurrentPostType(), []);
@@ -9067,13 +9057,12 @@ _wordpress_server_side_render = __toESM(_wordpress_server_side_render, 1);
 	* Filters a registered block's settings to enhance a block's `edit` component
 	* to upgrade meta-sourced attributes to use the post's meta entity property.
 	*
-	* @param {WPBlockSettings} settings Registered block settings.
+	* @param settings Registered block settings.
 	*
-	* @return {WPBlockSettings} Filtered block settings.
+	* @return Filtered block settings.
 	*/
 	function shimAttributeSource(settings) {
-		/** @type {WPMetaAttributeMapping} */
-		const metaAttributes = Object.fromEntries(Object.entries(settings.attributes ?? {}).filter(([, { source }]) => source === "meta").map(([attributeKey, { meta }]) => [attributeKey, meta]));
+		const metaAttributes = Object.fromEntries(Object.entries(settings.attributes ?? {}).filter(([, { source }]) => source === "meta").map(([attributeKey, attr]) => [attributeKey, attr.meta]));
 		if (Object.entries(metaAttributes).length) settings.edit = createWithMetaAttributeSource(metaAttributes)(settings.edit);
 		return settings;
 	}
@@ -106727,7 +106716,7 @@ If there's a particular need for this, please submit a feature request at https:
 	* requested the first time the modal opens rather than wherever a media
 	* placeholder renders.
 	*
-	* @param {Object} props Props passed through to the modal.
+	* @param props Props passed through to the modal.
 	*/
 	function MediaUploadModalWithPostContext(props) {
 		const { postId, postType } = (0, _wordpress_data.useSelect)((select) => {
@@ -106798,15 +106787,14 @@ If there's a particular need for this, please submit a feature request at https:
 	});
 
 // packages/editor/build-module/hooks/pattern-overrides.mjs
-/** @typedef {import('@wordpress/blocks').WPBlockSettings} WPBlockSettings */
 	const { PatternOverridesControls, ResetOverridesControl, PATTERN_TYPES: PATTERN_TYPES$1, PATTERN_SYNC_TYPES } = unlock$4(_wordpress_patterns.privateApis);
 	/**
 	* Override the default edit UI to include a new block inspector control for
 	* assigning a partial syncing controls to supported blocks in the pattern editor.
 	*
-	* @param {Component} BlockEdit Original component.
+	* @param BlockEdit Original component.
 	*
-	* @return {Component} Wrapped component.
+	* @return Wrapped component.
 	*/
 	const withPatternOverrideControls = (0, _wordpress_compose.createHigherOrderComponent)((BlockEdit) => (props) => /* @__PURE__ */ (0, react_jsx_runtime.jsxs)(react_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, react_jsx_runtime.jsx)(BlockEdit, { ...props }, "edit"), props.isSelected && /* @__PURE__ */ (0, react_jsx_runtime.jsx)(ControlsWithStoreSubscription, { ...props })] }), "withPatternOverrideControls");
 	function ControlsWithStoreSubscription(props) {
@@ -106834,9 +106822,9 @@ If there's a particular need for this, please submit a feature request at https:
 	/**
 	* Component that renders the View button for navigation blocks.
 	*
-	* @param {Object} props            Component props.
-	* @param {Object} props.attributes Block attributes.
-	* @return {React.JSX.Element} The View button component or null if not applicable.
+	* @param props            Component props.
+	* @param props.attributes Block attributes.
+	* @return The View button component or null if not applicable.
 	*/
 	function NavigationViewButton({ attributes }) {
 		const { kind, id, type } = attributes;
@@ -106878,9 +106866,9 @@ If there's a particular need for this, please submit a feature request at https:
 	* Component that renders the "Edit navigation" button for template parts
 	* that contain navigation blocks.
 	*
-	* @param {Object} props          Component props.
-	* @param {string} props.clientId The template part block client ID.
-	* @return {React.JSX.Element} The Edit navigation button component or null if not applicable.
+	* @param props          Component props.
+	* @param props.clientId The template part block client ID.
+	* @return The Edit navigation button component or null if not applicable.
 	*/
 	function TemplatePartNavigationEditButton({ clientId }) {
 		const registry = (0, _wordpress_data.useRegistry)();
