@@ -409,6 +409,7 @@
 			let key = event.key.toLowerCase();
 			if (!character) return mods.includes(key);
 			if (event.altKey && character.length === 1) key = String.fromCharCode(event.keyCode).toLowerCase();
+			if ((event.ctrlKey || event.metaKey) && character.length === 1 && key.length === 1 && key !== character.toLowerCase() && key.charCodeAt(0) > 127 && /^[A-Z0-9]$/.test(String.fromCharCode(event.keyCode))) key = String.fromCharCode(event.keyCode).toLowerCase();
 			if (event.shiftKey && character.length === 1 && replacementWithShiftKeyMap[event.code]) key = replacementWithShiftKeyMap[event.code];
 			if (character === "del") character = "delete";
 			return key === character.toLowerCase();
