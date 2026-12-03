@@ -891,8 +891,9 @@ body.is-dragging-components-draggable .wp-block[data-type="core/widget-area"] .c
   display: none;
 }
 
-.components-popover.more-menu-dropdown__content {
-  z-index: 99998;
+.edit-widgets-more-menu__popup {
+  max-height: var(--available-height);
+  width: var(--wpds-dimension-surface-width-sm, 320px);
 }
 
 .edit-widgets-welcome-guide {

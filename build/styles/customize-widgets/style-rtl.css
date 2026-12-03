@@ -314,8 +314,9 @@ body.admin-color-fresh {
   margin-inline-end: 0;
 }
 
-.components-popover.more-menu-dropdown__content {
-  z-index: 99998;
+.customize-widgets-more-menu__popup {
+  max-height: var(--available-height);
+  width: var(--wpds-dimension-surface-width-sm, 320px);
 }
 
 .customize-widgets-header + .block-editor-block-contextual-toolbar {
