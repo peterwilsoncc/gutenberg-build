@@ -53000,7 +53000,7 @@ VisualLabel });
 		return /* @__PURE__ */ (0, react_jsx_runtime.jsxs)(react_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, react_jsx_runtime.jsx)(Popover, {
 			offset: 8,
 			focusOnMount: false,
-			placement: "top-start",
+			placement: "bottom-start",
 			className: "components-autocomplete__popover",
 			anchor: popoverAnchor,
 			ref: popoverRefs,
