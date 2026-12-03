@@ -55392,6 +55392,9 @@ Icon: ButtonIcon });
 				dimensionKeyMap: { scale: "objectFit" }
 			}));
 		};
+		const customWidth = activeWidth && activeWidth !== "auto" ? String(activeWidth) : void 0;
+		const customHeight = activeHeight && activeHeight !== "auto" ? String(activeHeight) : void 0;
+		const hasCustomSize = !!customWidth || !!customHeight;
 		const dimensionsControl = showDimensionsControls && (SIZED_LAYOUTS.includes(parentLayoutType) ? /* @__PURE__ */ (0, react_jsx_runtime.jsx)(DimensionsTool$1, {
 			panelId: clientId,
 			value: {
@@ -55628,21 +55631,41 @@ Icon: ButtonIcon });
 						}
 					});
 				},
-				children: [dimensionsControl, !hasSelectedStyleState && url && scale && /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.__experimentalToolsPanelItem, {
-					label: (0, _wordpress_i18n.__)("Focal point"),
-					isShownByDefault: true,
-					hasValue: () => !!focalPoint,
-					onDeselect: () => setAttributes({ focalPoint: void 0 }),
-					panelId: clientId,
-					children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.FocalPointPicker, {
+				children: [
+					dimensionsControl,
+					showDimensionsControls && !!parentLayoutType && SIZED_LAYOUTS.includes(parentLayoutType) && /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.__experimentalToolsPanelItem, {
+						label: (0, _wordpress_i18n.__)("Image size"),
+						isShownByDefault: true,
+						hasValue: () => hasCustomSize,
+						onDeselect: () => setDimensionAttributes({
+							width: void 0,
+							height: void 0
+						}),
+						panelId: clientId,
+						hidden: !hasCustomSize,
+						children: (0, _wordpress_i18n.sprintf)(
+							/** translators: 1: Width. 2: Height. */
+							(0, _wordpress_i18n._x)("Image size: %1$s × %2$s", "image dimensions"),
+							customWidth || (0, _wordpress_i18n.__)("Auto"),
+							customHeight || (0, _wordpress_i18n.__)("Auto")
+						)
+					}),
+					!hasSelectedStyleState && url && scale && /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.__experimentalToolsPanelItem, {
 						label: (0, _wordpress_i18n.__)("Focal point"),
-						url,
-						value: focalPoint,
-						onDragStart: imperativeFocalPointPreview,
-						onDrag: imperativeFocalPointPreview,
-						onChange: (newFocalPoint) => setAttributes({ focalPoint: newFocalPoint })
+						isShownByDefault: true,
+						hasValue: () => !!focalPoint,
+						onDeselect: () => setAttributes({ focalPoint: void 0 }),
+						panelId: clientId,
+						children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.FocalPointPicker, {
+							label: (0, _wordpress_i18n.__)("Focal point"),
+							url,
+							value: focalPoint,
+							onDragStart: imperativeFocalPointPreview,
+							onDrag: imperativeFocalPointPreview,
+							onChange: (newFocalPoint) => setAttributes({ focalPoint: newFocalPoint })
+						})
 					})
-				})]
+				]
 			}),
 			!!imageSizeOptions.length && /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_block_editor.InspectorControls, { children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.__experimentalToolsPanel, {
 				label: (0, _wordpress_i18n.__)("Settings"),
