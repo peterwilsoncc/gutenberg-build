@@ -8443,7 +8443,7 @@ react_dom = __toESM(react_dom, 1);
 			}
 		};
 	};
-	function isRTL$4(element) {
+	function isRTL$5(element) {
 		return getComputedStyle$1(element).direction === "rtl";
 	}
 	const platform = {
@@ -8456,7 +8456,7 @@ react_dom = __toESM(react_dom, 1);
 		getDimensions,
 		getScale,
 		isElement,
-		isRTL: isRTL$4
+		isRTL: isRTL$5
 	};
 	function rectsAreEqual(a, b) {
 		return a.x === b.x && a.y === b.y && a.width === b.width && a.height === b.height;
@@ -16620,7 +16620,7 @@ Icon: ButtonIcon });
 										},
 										variants: {
 											open: { x: 0 },
-											closed: { x: "-100%" }
+											closed: { x: (0, _wordpress_i18n.isRTL)() ? "100%" : "-100%" }
 										},
 										transition: defaultTransition,
 										children: secondarySidebar

@@ -17749,7 +17749,7 @@ _wordpress_server_side_render = __toESM(_wordpress_server_side_render, 1);
 			}
 		};
 	};
-	function isRTL$25(element) {
+	function isRTL$27(element) {
 		return getComputedStyle$1(element).direction === "rtl";
 	}
 	const platform = {
@@ -17762,7 +17762,7 @@ _wordpress_server_side_render = __toESM(_wordpress_server_side_render, 1);
 		getDimensions,
 		getScale: getScale$1,
 		isElement: isElement$1,
-		isRTL: isRTL$25
+		isRTL: isRTL$27
 	};
 	function rectsAreEqual(a, b) {
 		return a.x === b.x && a.y === b.y && a.width === b.width && a.height === b.height;
@@ -53829,7 +53829,7 @@ Icon: ButtonIcon });
 										},
 										variants: {
 											open: { x: 0 },
-											closed: { x: "-100%" }
+											closed: { x: (0, _wordpress_i18n.isRTL)() ? "100%" : "-100%" }
 										},
 										transition: defaultTransition,
 										children: secondarySidebar
@@ -89067,6 +89067,8 @@ If there's a particular need for this, please submit a feature request at https:
 		};
 		const pageTypeBadge = usePageTypeBadge(postId);
 		const mountedRef = (0, _wordpress_element.useRef)(false);
+		const slideFromEnd = (0, _wordpress_i18n.isRTL)() ? "translateX(-15%)" : "translateX(15%)";
+		const slideFromStart = (0, _wordpress_i18n.isRTL)() ? "translateX(15%)" : "translateX(-15%)";
 		(0, _wordpress_element.useEffect)(() => {
 			mountedRef.current = true;
 		}, []);
@@ -89080,7 +89082,7 @@ If there's a particular need for this, please submit a feature request at https:
 					size: "compact",
 					initial: mountedRef.current ? {
 						opacity: 0,
-						transform: "translateX(15%)"
+						transform: slideFromEnd
 					} : false,
 					animate: {
 						opacity: 1,
@@ -89088,7 +89090,7 @@ If there's a particular need for this, please submit a feature request at https:
 					},
 					exit: {
 						opacity: 0,
-						transform: "translateX(15%)"
+						transform: slideFromEnd
 					},
 					transition: isReducedMotion ? { duration: 0 } : void 0,
 					children: (0, _wordpress_i18n.__)("Back")
@@ -89105,7 +89107,7 @@ If there's a particular need for this, please submit a feature request at https:
 						className: "editor-document-bar__title",
 						initial: mountedRef.current ? {
 							opacity: 0,
-							transform: hasBackButton ? "translateX(15%)" : "translateX(-15%)"
+							transform: hasBackButton ? slideFromEnd : slideFromStart
 						} : false,
 						animate: {
 							opacity: 1,
@@ -108375,13 +108377,6 @@ If there's a particular need for this, please submit a feature request at https:
 		visible: { y: 0 },
 		hidden: { y: 0 }
 	};
-	const backButtonVariations = {
-		distractionFreeDisabled: { x: "-100%" },
-		distractionFreeHover: { x: 0 },
-		distractionFreeHidden: { x: "-100%" },
-		visible: { x: 0 },
-		hidden: { x: 0 }
-	};
 	/**
 	* Header skeleton component providing the common layout structure.
 	*
@@ -108394,12 +108389,19 @@ If there's a particular need for this, please submit a feature request at https:
 	*/
 	function HeaderSkeleton({ className, toolbar, center, settings }) {
 		const hasBackButton = useHasBackButton();
+		const backButtonHiddenX = (0, _wordpress_i18n.isRTL)() ? "100%" : "-100%";
 		return /* @__PURE__ */ (0, react_jsx_runtime.jsxs)("div", {
 			className: clsx("editor-header edit-post-header", className),
 			children: [
 				hasBackButton && /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.__unstableMotion.div, {
 					className: "editor-header__back-button",
-					variants: backButtonVariations,
+					variants: {
+						distractionFreeDisabled: { x: backButtonHiddenX },
+						distractionFreeHover: { x: 0 },
+						distractionFreeHidden: { x: backButtonHiddenX },
+						visible: { x: 0 },
+						hidden: { x: 0 }
+					},
 					transition: { type: "tween" },
 					children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(BackButton.Slot, {})
 				}),

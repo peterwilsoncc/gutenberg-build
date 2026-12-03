@@ -5427,7 +5427,7 @@ react_dom = __toESM(react_dom, 1);
 			}
 		};
 	};
-	function isRTL$2(element) {
+	function isRTL$3(element) {
 		return getComputedStyle$1(element).direction === "rtl";
 	}
 	const platform = {
@@ -5440,7 +5440,7 @@ react_dom = __toESM(react_dom, 1);
 		getDimensions,
 		getScale,
 		isElement,
-		isRTL: isRTL$2
+		isRTL: isRTL$3
 	};
 	function rectsAreEqual(a, b) {
 		return a.x === b.x && a.y === b.y && a.width === b.width && a.height === b.height;
@@ -8141,23 +8141,22 @@ react_dom = __toESM(react_dom, 1);
 
 // packages/edit-post/build-module/components/back-button/index.mjs
 	const { BackButton: BackButtonFill } = unlock(_wordpress_editor.privateApis);
-	const slideX = {
-		hidden: { x: "-100%" },
-		distractionFreeInactive: { x: 0 },
-		hover: {
-			x: 0,
-			transition: {
-				type: "tween",
-				delay: .2
-			}
-		}
-	};
 	function BackButton({ initialPost }) {
 		const showIconLabels = (0, _wordpress_data.useSelect)((select) => {
 			return select(_wordpress_preferences.store).get("core", "showIconLabels");
 		}, []);
 		return /* @__PURE__ */ (0, react_jsx_runtime.jsx)(BackButtonFill, { children: ({ length }) => length <= 1 && /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.__unstableMotion.div, {
-			variants: slideX,
+			variants: {
+				hidden: { x: (0, _wordpress_i18n.isRTL)() ? "100%" : "-100%" },
+				distractionFreeInactive: { x: 0 },
+				hover: {
+					x: 0,
+					transition: {
+						type: "tween",
+						delay: .2
+					}
+				}
+			},
 			transition: {
 				type: "tween",
 				delay: .8
