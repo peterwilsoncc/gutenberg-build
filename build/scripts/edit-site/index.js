@@ -74859,9 +74859,20 @@ If there's a particular need for this, please submit a feature request at https:
 			view,
 			fields
 		]);
+		const onActionPerformed = (0, _wordpress_element.useCallback)((actionId, items) => {
+			if (actionId === "delete-post" && items.some((item) => item.id === postId)) {
+				setSelection([]);
+				history.navigate((0, _wordpress_url.addQueryArgs)(path, { postId: void 0 }));
+			}
+		}, [
+			history,
+			path,
+			postId
+		]);
 		const postTypeActions = usePostActions$1({
 			postType: TEMPLATE_POST_TYPE,
-			context: "list"
+			context: "list",
+			onActionPerformed
 		});
 		const editAction = useEditPostAction();
 		const actions = (0, _wordpress_element.useMemo)(() => [editAction, ...postTypeActions], [postTypeActions, editAction]);

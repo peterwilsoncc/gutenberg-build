@@ -48879,7 +48879,7 @@ function TemplatePartListView({ activeView, defaultView, defaultLayouts, viewLis
 		postType: TEMPLATE_PART_POST_TYPE,
 		context: "list",
 		onActionPerformed: (actionId, items) => {
-			if (actionId === "move-to-trash" || actionId === "permanently-delete") cleanupDeletedPostIdsFromUrl(items);
+			if (actionId === "delete-post" || actionId === "move-to-trash" || actionId === "permanently-delete") cleanupDeletedPostIdsFromUrl(items);
 		}
 	});
 	const handleTabChange = (0, import_element.useCallback)((viewSlug) => {

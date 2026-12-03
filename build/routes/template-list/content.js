@@ -49919,7 +49919,7 @@ function TemplateListView({ activeView, defaultView, defaultLayouts, viewList, a
 		navigate
 	]);
 	const onActionPerformed = (0, import_element.useCallback)((actionId, items) => {
-		if (actionId === "move-to-trash" || actionId === "permanently-delete") cleanupDeletedPostIdsFromUrl(items);
+		if (actionId === "delete-post" || actionId === "move-to-trash" || actionId === "permanently-delete") cleanupDeletedPostIdsFromUrl(items);
 	}, [cleanupDeletedPostIdsFromUrl]);
 	const actions = usePostActions({
 		postType: TEMPLATE_POST_TYPE,
