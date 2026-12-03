@@ -3318,11 +3318,11 @@ body.lockscroll {
 .components-snackbar {
   font-family: var(--wpds-typography-font-family-body, -apple-system, system-ui, "Segoe UI", "Roboto", "Oxygen-Sans", "Ubuntu", "Cantarell", "Helvetica Neue", sans-serif);
   font-size: var(--wpds-typography-font-size-md, 13px);
-  background: rgba(0, 0, 0, 0.85);
-  backdrop-filter: blur(16px) saturate(180%);
+  background: var(--wpds-color-background-surface-neutral-strong, #fff);
+  border: var(--wpds-border-width-xs, 1px) solid var(--wpds-color-stroke-surface-neutral, #dbdbdb);
   border-radius: var(--wpds-border-radius-md, 4px);
   box-shadow: var(--wpds-shadow-outer-sm, 0px 1px 2px #0000000d, 0px 2px 3px #0000000a, 0px 6px 6px #00000008, 0px 8px 8px #00000005);
-  color: #fff;
+  color: var(--wpds-color-foreground-content-neutral, #1e1e1e);
   padding: 12px 20px;
   width: 100%;
   max-width: var(--wpds-dimension-surface-width-lg, 560px);
@@ -3359,9 +3359,7 @@ body.lockscroll {
 .components-snackbar__action.components-button,
 .components-snackbar__action.components-external-link {
   margin-right: 32px;
-  color: #fff;
   flex-shrink: 0;
-  --focus-color: #fff;
   position: relative;
 }
 .components-snackbar__action.components-button::after,
@@ -3373,11 +3371,6 @@ body.lockscroll {
 .components-snackbar__action.components-button:hover,
 .components-snackbar__action.components-external-link:hover {
   text-decoration: none;
-  color: currentColor;
-}
-.components-snackbar__action.components-button:active,
-.components-snackbar__action.components-external-link:active {
-  color: #fff;
 }
 
 .components-snackbar__content {
@@ -3985,10 +3978,11 @@ div.components-toolbar > div + div.has-left-divider::before {
 }
 
 .components-tooltip {
-  background: var(--wpds-color-foreground-content-neutral, #1e1e1e);
+  background: var(--wpds-color-background-surface-neutral-strong, #fff);
   font-family: var(--wpds-typography-font-family-body, -apple-system, system-ui, "Segoe UI", "Roboto", "Oxygen-Sans", "Ubuntu", "Cantarell", "Helvetica Neue", sans-serif);
+  border: var(--wpds-border-width-xs, 1px) solid var(--wpds-color-stroke-surface-neutral, #dbdbdb);
   border-radius: var(--wpds-border-radius-md, 4px);
-  color: var(--wpds-color-background-surface-neutral, #fcfcfc);
+  color: var(--wpds-color-foreground-content-neutral, #1e1e1e);
   text-align: center;
   line-height: 1.4;
   font-size: 12px;

@@ -844,14 +844,16 @@ iframe[name=editor-canvas] {
 }
 
 .block-editor-block-draggable-chip {
-  background-color: #1e1e1e;
+  background-color: var(--wpds-color-background-surface-neutral-strong, #fff);
+  border: var(--wpds-border-width-xs, 1px) solid var(--wpds-color-stroke-surface-neutral, #dbdbdb);
   border-radius: var(--wpds-border-radius-sm, 2px);
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05), 0 2px 3px rgba(0, 0, 0, 0.04), 0 6px 6px rgba(0, 0, 0, 0.03), 0 8px 8px rgba(0, 0, 0, 0.02);
-  color: #fff;
+  box-shadow: var(--wpds-shadow-outer-sm, 0px 1px 2px #0000000d, 0px 2px 3px #0000000a, 0px 6px 6px #00000008, 0px 8px 8px #00000005);
+  box-sizing: border-box;
+  color: var(--wpds-color-foreground-content-neutral, #1e1e1e);
   cursor: grabbing;
   display: inline-flex;
   height: 48px;
-  padding: 0 13px;
+  padding: 0 12px;
   position: relative;
   -webkit-user-select: none;
           user-select: none;
@@ -899,17 +901,22 @@ iframe[name=editor-canvas] {
 .block-editor-block-draggable-chip__disabled.block-editor-block-draggable-chip__disabled .block-editor-block-draggable-chip__disabled-icon {
   width: 20px;
   height: 20px;
-  box-shadow: inset 0 0 0 1.5px #fff;
+  box-shadow: inset 0 0 0 1.5px currentColor;
   border-radius: 50%;
   display: inline-block;
   padding: 0;
-  background: transparent linear-gradient(45deg, transparent 47.5%, #fff 47.5%, #fff 52.5%, transparent 52.5%);
+  background: transparent linear-gradient(45deg, transparent 47.5%, currentColor 47.5%, currentColor 52.5%, transparent 52.5%);
+}
+@media (forced-colors: active) {
+  .block-editor-block-draggable-chip__disabled.block-editor-block-draggable-chip__disabled .block-editor-block-draggable-chip__disabled-icon {
+    forced-color-adjust: none;
+    color: CanvasText;
+  }
 }
 
 .block-draggable-invalid-drag-token .block-editor-block-draggable-chip__disabled.block-editor-block-draggable-chip__disabled {
-  background-color: #757575;
+  background-color: var(--wpds-color-background-surface-neutral-strong, #fff);
   opacity: 1;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05), 0 2px 3px rgba(0, 0, 0, 0.04), 0 6px 6px rgba(0, 0, 0, 0.03), 0 8px 8px rgba(0, 0, 0, 0.02);
 }
 
 .block-editor-block-manager__no-results {
@@ -4787,15 +4794,16 @@ div.block-editor-bindings__panel button:hover .block-editor-bindings__item span 
   margin-inline: auto;
   width: fit-content;
   z-index: 2;
-  background: #000;
+  background: var(--wpds-color-background-surface-neutral-strong, #fff);
   font-family: var(--wpds-typography-font-family-body, -apple-system, system-ui, "Segoe UI", "Roboto", "Oxygen-Sans", "Ubuntu", "Cantarell", "Helvetica Neue", sans-serif);
+  border: var(--wpds-border-width-xs, 1px) solid var(--wpds-color-stroke-surface-neutral, #dbdbdb);
   border-radius: var(--wpds-border-radius-md, 4px);
-  color: #f0f0f0;
+  color: var(--wpds-color-foreground-content-neutral, #1e1e1e);
   text-align: center;
   line-height: 1.4;
   font-size: 12px;
   padding: 4px 8px;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05), 0 2px 3px rgba(0, 0, 0, 0.04), 0 6px 6px rgba(0, 0, 0, 0.03), 0 8px 8px rgba(0, 0, 0, 0.02);
+  box-shadow: var(--wpds-shadow-outer-sm, 0px 1px 2px #0000000d, 0px 2px 3px #0000000a, 0px 6px 6px #00000008, 0px 8px 8px #00000005);
   white-space: nowrap;
   pointer-events: none;
 }
