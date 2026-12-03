@@ -34364,6 +34364,42 @@ Icon: ButtonIcon });
 		});
 	}
 
+// packages/ui/build-module/utils/use-close-on-frame-focus.mjs
+/**
+	* Closes an open popup when focus moves into an iframe, such as the editor
+	* canvas. Presses inside an iframe never reach Base UI's outside press
+	* listeners: https://github.com/mui/base-ui/issues/5410.
+	*
+	* Spread the returned props onto the Base UI root.
+	*
+	* @param props              Root props.
+	* @param props.actionsRef   Consumer actions ref, if any.
+	* @param props.defaultOpen  Initial open state when uncontrolled.
+	* @param props.onOpenChange Consumer open change handler.
+	* @param props.open         Open state when controlled.
+	*/
+	function useCloseOnFrameFocus({ actionsRef, defaultOpen, onOpenChange, open }) {
+		const ownActionsRef = (0, _wordpress_element.useRef)(null);
+		const resolvedActionsRef = actionsRef ?? ownActionsRef;
+		const [uncontrolledOpen, setUncontrolledOpen] = (0, _wordpress_element.useState)(defaultOpen ?? false);
+		const isOpen = open ?? uncontrolledOpen;
+		(0, _wordpress_element.useEffect)(() => {
+			if (!isOpen) return;
+			function closeOnFrameFocus() {
+				if (document.hasFocus()) resolvedActionsRef.current?.close();
+			}
+			window.addEventListener("blur", closeOnFrameFocus);
+			return () => window.removeEventListener("blur", closeOnFrameFocus);
+		}, [isOpen, resolvedActionsRef]);
+		return {
+			actionsRef: resolvedActionsRef,
+			onOpenChange(nextOpen, eventDetails) {
+				onOpenChange?.(nextOpen, eventDetails);
+				if (!eventDetails.isCanceled) setUncontrolledOpen(nextOpen);
+			}
+		};
+	}
+
 // packages/ui/build-module/menu/root.mjs
 	const ROOT_CONTEXT_VALUE = { isSubmenu: false };
 	/**
@@ -34397,13 +34433,17 @@ Icon: ButtonIcon });
 			onOpenChange?.(nextOpen, eventDetails);
 			if (!nextOpen && eventDetails.reason === "item-press" && !eventDetails.isCanceled && TriggerElement && trigger instanceof TriggerElement && menuElement?.contains(activeElementBeforeOpenChange ?? null) && trigger.ownerDocument.activeElement === activeElementBeforeOpenChange) trigger.focus();
 		};
+		const frameFocusProps = useCloseOnFrameFocus({
+			...props,
+			onOpenChange: handleOpenChange
+		});
 		return /* @__PURE__ */ (0, react_jsx_runtime.jsx)(DirectionProvider, { children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(MenuContext.Provider, {
 			value: ROOT_CONTEXT_VALUE,
 			children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(MenuGroupContext.Provider, {
 				value: null,
 				children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(MenuRoot, {
 					...props,
-					onOpenChange: handleOpenChange
+					...frameFocusProps
 				})
 			})
 		}) });
@@ -39449,7 +39489,11 @@ Icon: ButtonIcon });
 	* ```
 	*/
 	function Root$6(props) {
-		return /* @__PURE__ */ (0, react_jsx_runtime.jsx)(DirectionProvider, { children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(PopoverRoot, { ...props }) });
+		const frameFocusProps = useCloseOnFrameFocus(props);
+		return /* @__PURE__ */ (0, react_jsx_runtime.jsx)(DirectionProvider, { children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(PopoverRoot, {
+			...props,
+			...frameFocusProps
+		}) });
 	}
 
 // packages/ui/build-module/popover/title.mjs
@@ -53203,7 +53247,11 @@ Icon: ButtonIcon });
 	* provide `isItemEqualToValue`.
 	*/
 	function Root$1(props) {
-		return /* @__PURE__ */ (0, react_jsx_runtime.jsx)(DirectionProvider, { children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(SelectRoot, { ...props }) });
+		const frameFocusProps = useCloseOnFrameFocus(props);
+		return /* @__PURE__ */ (0, react_jsx_runtime.jsx)(DirectionProvider, { children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(SelectRoot, {
+			...props,
+			...frameFocusProps
+		}) });
 	}
 
 // packages/ui/build-module/form/primitives/select/separator.mjs
@@ -66586,18 +66634,6 @@ Icon: ButtonIcon });
 			react: "onMouseMove"
 		},
 		{
-			native: "pointerdown",
-			react: "onPointerDown"
-		},
-		{
-			native: "mousedown",
-			react: "onMouseDown"
-		},
-		{
-			native: "click",
-			react: "onClick"
-		},
-		{
 			native: "keydown",
 			react: "onKeyDown"
 		}
@@ -66654,8 +66690,6 @@ Icon: ButtonIcon });
 	*
 	* - `dragover` and `mousemove` keep drag-and-drop and pointer tracking working
 	*   across the frame boundary.
-	* - `pointerdown`, `mousedown`, and `click` let parent-document popups treat
-	*   a canvas press as an outside press.
 	* - `keydown` lets parent shortcuts see canvas keystrokes.
 	*
 	* Pair with `getPortalBoundaryEventProps` so React ancestors do not also
