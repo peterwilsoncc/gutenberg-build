@@ -102433,20 +102433,13 @@ If there's a particular need for this, please submit a feature request at https:
 		const ownersRef = (0, _wordpress_element.useRef)(/* @__PURE__ */ new Map());
 		const register = (0, _wordpress_element.useCallback)((panel, instance) => {
 			const owner = ownersRef.current.get(panel.name);
-			if (owner && owner !== instance) {
-				(0, _wordpress_warning.default)(`A media editor panel named "${panel.name}" is already registered, so this one is not shown. Give each panel a unique name.`);
-				return;
-			}
+			if (owner && owner !== instance) throw new Error(`A media editor panel named "${panel.name}" is already registered. Give each panel a unique name.`);
 			ownersRef.current.set(panel.name, instance);
 			setPanels((current) => {
-				const entry = current[panel.name];
-				if (entry?.owner === instance && (0, import_es6.default)(entry.registration, panel)) return current;
+				if ((0, import_es6.default)(current[panel.name], panel)) return current;
 				return {
 					...current,
-					[panel.name]: {
-						registration: panel,
-						owner: instance
-					}
+					[panel.name]: panel
 				};
 			});
 		}, []);
@@ -102460,18 +102453,12 @@ If there's a particular need for this, please submit a feature request at https:
 				return next;
 			});
 		}, []);
-		const owners = (0, _wordpress_element.useMemo)(() => Object.fromEntries(Object.entries(panels).map(([name, { owner }]) => [name, owner])), [panels]);
 		const contextValue = (0, _wordpress_element.useMemo)(() => ({
 			register,
-			unregister,
-			owners
-		}), [
-			register,
-			unregister,
-			owners
-		]);
+			unregister
+		}), [register, unregister]);
 		return {
-			panels: (0, _wordpress_element.useMemo)(() => Object.values(panels).map(({ registration }) => registration), [panels]),
+			panels: (0, _wordpress_element.useMemo)(() => Object.values(panels), [panels]),
 			contextValue
 		};
 	}
@@ -102479,9 +102466,8 @@ If there's a particular need for this, please submit a feature request at https:
 	function MediaEditorPanel({ name, title, mediaTypes, children }) {
 		const context = (0, _wordpress_element.useContext)(MediaEditorPanelsContext);
 		if (!context) throw new Error("MediaEditorPanel is rendered outside the media editor.");
-		const { register, unregister, owners } = context;
+		const { register, unregister } = context;
 		const [instance] = (0, _wordpress_element.useState)(() => ({}));
-		const owner = owners[name];
 		(0, _wordpress_element.useLayoutEffect)(() => {
 			if (!PANEL_NAME_PATTERN.test(name)) (0, _wordpress_warning.default)(`The media editor panel name "${name}" should be namespaced, like "my-plugin/my-panel": lowercase letters, digits and dashes, with one slash.`);
 			mediaTypes?.forEach((type) => {
@@ -102497,7 +102483,6 @@ If there's a particular need for this, please submit a feature request at https:
 			title,
 			mediaTypes,
 			register,
-			owner,
 			instance
 		]);
 		(0, _wordpress_element.useLayoutEffect)(() => {
@@ -102507,7 +102492,6 @@ If there's a particular need for this, please submit a feature request at https:
 			unregister,
 			instance
 		]);
-		if (owner !== instance) return null;
 		return /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.Fill, {
 			name: getPanelSlotName(name),
 			children: (fillProps) => /* @__PURE__ */ (0, react_jsx_runtime.jsx)(MediaEditorPanelErrorBoundary, {
