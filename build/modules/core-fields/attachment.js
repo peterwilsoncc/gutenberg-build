@@ -9087,7 +9087,7 @@ function FileNameView({ item }) {
 * The JavaScript parts of the file name field; its data is in `field.php`.
 */
 const fieldExtensions$5 = {
-	getValue: ({ item }) => (0, import_url.getFilename)(item?.source_url || ""),
+	getValue: ({ item }) => (0, import_url.getFilename)(item?.source_url),
 	render: FileNameView
 };
 
@@ -9395,7 +9395,7 @@ function MediaThumbnailView({ item, config }) {
 	}, [item.featured_media]);
 	const featuredMedia = item.featured_media ? _featuredMedia : item;
 	if (!featuredMedia) return null;
-	const filename = (0, import_url.getFilename)(featuredMedia.source_url || "");
+	const filename = (0, import_url.getFilename)(featuredMedia.source_url);
 	if (imageError || !(featuredMedia.mime_type || "").startsWith("image/")) return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(FallbackView, {
 		item: featuredMedia,
 		filename: filename || ""

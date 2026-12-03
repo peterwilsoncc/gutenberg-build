@@ -48863,7 +48863,7 @@ If there's a particular need for this, please submit a feature request at https:
 		id: "filename",
 		type: "text",
 		label: (0, _wordpress_i18n.__)("File name"),
-		getValue: ({ item }) => (0, _wordpress_url.getFilename)(item?.source_url || ""),
+		getValue: ({ item }) => (0, _wordpress_url.getFilename)(item?.source_url),
 		render: FileNameView,
 		enableSorting: false,
 		filterBy: false,
@@ -49101,7 +49101,7 @@ If there's a particular need for this, please submit a feature request at https:
 		}, [item.featured_media]);
 		const featuredMedia = item.featured_media ? _featuredMedia : item;
 		if (!featuredMedia) return null;
-		const filename = (0, _wordpress_url.getFilename)(featuredMedia.source_url || "");
+		const filename = (0, _wordpress_url.getFilename)(featuredMedia.source_url);
 		if (imageError || getMediaTypeFromMimeType(featuredMedia.mime_type).type !== "image") return /* @__PURE__ */ (0, react_jsx_runtime.jsx)(FallbackView, {
 			item: featuredMedia,
 			filename: filename || ""
