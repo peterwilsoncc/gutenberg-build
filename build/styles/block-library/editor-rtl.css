@@ -234,6 +234,8 @@ div[data-type="core/button"] {
   /* stylelint-disable @stylistic/indentation -- Disable the stylelint rule, otherwise this selector is ugly! */
 }
 .wp-block-buttons:not(.is-content-justification-space-between,
+.is-content-justification-space-around,
+.is-content-justification-space-evenly,
 .is-content-justification-right,
 .is-content-justification-left,
 .is-content-justification-center) .wp-block[data-align=center] {
@@ -244,6 +246,8 @@ div[data-type="core/button"] {
   width: 100%;
 }
 .wp-block-buttons:not(.is-content-justification-space-between,
+.is-content-justification-space-around,
+.is-content-justification-space-evenly,
 .is-content-justification-right,
 .is-content-justification-left,
 .is-content-justification-center) .wp-block[data-align=center] .wp-block-button {
@@ -1997,11 +2001,13 @@ body.editor-styles-wrapper .wp-block-navigation__responsive-container.is-menu-op
 }
 
 .wp-block-navigation.items-justified-space-between .wp-block-page-list > div,
-.wp-block-navigation.items-justified-space-between .wp-block-page-list {
+.wp-block-navigation.items-justified-space-between .wp-block-page-list, .wp-block-navigation.items-justified-space-around .wp-block-page-list > div,
+.wp-block-navigation.items-justified-space-around .wp-block-page-list, .wp-block-navigation.items-justified-space-evenly .wp-block-page-list > div,
+.wp-block-navigation.items-justified-space-evenly .wp-block-page-list {
   display: contents;
   flex: 1;
 }
-.wp-block-navigation.items-justified-space-between.has-child-selected .wp-block-page-list > div, .wp-block-navigation.items-justified-space-between.has-child-selected .wp-block-page-list, .wp-block-navigation.items-justified-space-between.is-selected .wp-block-page-list > div, .wp-block-navigation.items-justified-space-between.is-selected .wp-block-page-list {
+.wp-block-navigation.items-justified-space-between.has-child-selected .wp-block-page-list > div, .wp-block-navigation.items-justified-space-between.has-child-selected .wp-block-page-list, .wp-block-navigation.items-justified-space-between.is-selected .wp-block-page-list > div, .wp-block-navigation.items-justified-space-between.is-selected .wp-block-page-list, .wp-block-navigation.items-justified-space-around.has-child-selected .wp-block-page-list > div, .wp-block-navigation.items-justified-space-around.has-child-selected .wp-block-page-list, .wp-block-navigation.items-justified-space-around.is-selected .wp-block-page-list > div, .wp-block-navigation.items-justified-space-around.is-selected .wp-block-page-list, .wp-block-navigation.items-justified-space-evenly.has-child-selected .wp-block-page-list > div, .wp-block-navigation.items-justified-space-evenly.has-child-selected .wp-block-page-list, .wp-block-navigation.items-justified-space-evenly.is-selected .wp-block-page-list > div, .wp-block-navigation.items-justified-space-evenly.is-selected .wp-block-page-list {
   flex: inherit;
 }
 

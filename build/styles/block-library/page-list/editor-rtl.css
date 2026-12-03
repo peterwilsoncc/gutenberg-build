@@ -44,11 +44,13 @@
  * These variables do not appear to be used anywhere else.
  */
 .wp-block-navigation.items-justified-space-between .wp-block-page-list > div,
-.wp-block-navigation.items-justified-space-between .wp-block-page-list {
+.wp-block-navigation.items-justified-space-between .wp-block-page-list, .wp-block-navigation.items-justified-space-around .wp-block-page-list > div,
+.wp-block-navigation.items-justified-space-around .wp-block-page-list, .wp-block-navigation.items-justified-space-evenly .wp-block-page-list > div,
+.wp-block-navigation.items-justified-space-evenly .wp-block-page-list {
   display: contents;
   flex: 1;
 }
-.wp-block-navigation.items-justified-space-between.has-child-selected .wp-block-page-list > div, .wp-block-navigation.items-justified-space-between.has-child-selected .wp-block-page-list, .wp-block-navigation.items-justified-space-between.is-selected .wp-block-page-list > div, .wp-block-navigation.items-justified-space-between.is-selected .wp-block-page-list {
+.wp-block-navigation.items-justified-space-between.has-child-selected .wp-block-page-list > div, .wp-block-navigation.items-justified-space-between.has-child-selected .wp-block-page-list, .wp-block-navigation.items-justified-space-between.is-selected .wp-block-page-list > div, .wp-block-navigation.items-justified-space-between.is-selected .wp-block-page-list, .wp-block-navigation.items-justified-space-around.has-child-selected .wp-block-page-list > div, .wp-block-navigation.items-justified-space-around.has-child-selected .wp-block-page-list, .wp-block-navigation.items-justified-space-around.is-selected .wp-block-page-list > div, .wp-block-navigation.items-justified-space-around.is-selected .wp-block-page-list, .wp-block-navigation.items-justified-space-evenly.has-child-selected .wp-block-page-list > div, .wp-block-navigation.items-justified-space-evenly.has-child-selected .wp-block-page-list, .wp-block-navigation.items-justified-space-evenly.is-selected .wp-block-page-list > div, .wp-block-navigation.items-justified-space-evenly.is-selected .wp-block-page-list {
   flex: inherit;
 }
 

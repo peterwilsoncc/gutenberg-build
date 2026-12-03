@@ -1,4 +1,4 @@
-(function(exports, _wordpress_blocks, _wordpress_element, _wordpress_data, _wordpress_compose, _wordpress_hooks, _wordpress_deprecated, _wordpress_is_shallow_equal, _wordpress_i18n, _wordpress_private_apis, _wordpress_primitives, react_jsx_runtime, _wordpress_rich_text, _wordpress_block_serialization_default_parser, _wordpress_style_engine, _wordpress_a11y, _wordpress_notices, _wordpress_components, _wordpress_warning, react, _wordpress_url, _wordpress_dom, _wordpress_blob, _wordpress_keycodes, _wordpress_preferences, _wordpress_token_list, _wordpress_upload_media, _wordpress_keyboard_shortcuts, react_dom, _wordpress_html_entities, _wordpress_priority_queue, _wordpress_escape_html, _wordpress_date, _wordpress_commands) {
+(function(exports, _wordpress_blocks, _wordpress_element, _wordpress_data, _wordpress_compose, _wordpress_hooks, _wordpress_deprecated, _wordpress_is_shallow_equal, _wordpress_i18n, _wordpress_private_apis, _wordpress_primitives, react_jsx_runtime, _wordpress_rich_text, _wordpress_block_serialization_default_parser, _wordpress_style_engine, _wordpress_a11y, _wordpress_notices, _wordpress_components, react, _wordpress_warning, _wordpress_url, _wordpress_dom, _wordpress_blob, _wordpress_keycodes, _wordpress_preferences, _wordpress_token_list, _wordpress_upload_media, _wordpress_keyboard_shortcuts, react_dom, _wordpress_html_entities, _wordpress_priority_queue, _wordpress_escape_html, _wordpress_date, _wordpress_commands) {
 
 "use strict";
 // \0rolldown/runtime.js
@@ -42,9 +42,9 @@
 	}) : target, mod));
 
 _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
-_wordpress_warning = __toESM(_wordpress_warning, 1);
 let react$1 = __toESM(react, 1);
 react = __toESM(react);
+_wordpress_warning = __toESM(_wordpress_warning, 1);
 _wordpress_token_list = __toESM(_wordpress_token_list, 1);
 react_dom = __toESM(react_dom, 1);
 
@@ -1036,6 +1036,35 @@ react_dom = __toESM(react_dom, 1);
 		}), /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_primitives.Path, { d: "M19.25 20V4" })]
 	});
 
+// packages/icons/build-module/library/justify-space-around.mjs
+	var justify_space_around_default = /* @__PURE__ */ (0, react_jsx_runtime.jsxs)(_wordpress_primitives.SVG, {
+		xmlns: "http://www.w3.org/2000/svg",
+		viewBox: "0 0 24 24",
+		style: { fill: "none" },
+		stroke: "currentColor",
+		strokeWidth: "1.5",
+		children: [
+			/* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_primitives.Rect, {
+				x: "6.5",
+				y: "8",
+				width: "3",
+				height: "8",
+				fill: "currentColor",
+				stroke: "none"
+			}),
+			/* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_primitives.Rect, {
+				x: "14.5",
+				y: "8",
+				width: "3",
+				height: "8",
+				fill: "currentColor",
+				stroke: "none"
+			}),
+			/* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_primitives.Path, { d: "M4.25 4V20" }),
+			/* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_primitives.Path, { d: "M19.75 4V20" })
+		]
+	});
+
 // packages/icons/build-module/library/justify-space-between-vertical.mjs
 	var justify_space_between_vertical_default = /* @__PURE__ */ (0, react_jsx_runtime.jsxs)(_wordpress_primitives.SVG, {
 		xmlns: "http://www.w3.org/2000/svg",
@@ -1076,6 +1105,35 @@ react_dom = __toESM(react_dom, 1);
 			}),
 			/* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_primitives.Rect, {
 				x: "16",
+				y: "8",
+				width: "3",
+				height: "8",
+				fill: "currentColor",
+				stroke: "none"
+			}),
+			/* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_primitives.Path, { d: "M4.25 4V20" }),
+			/* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_primitives.Path, { d: "M19.75 4V20" })
+		]
+	});
+
+// packages/icons/build-module/library/justify-space-evenly.mjs
+	var justify_space_evenly_default = /* @__PURE__ */ (0, react_jsx_runtime.jsxs)(_wordpress_primitives.SVG, {
+		xmlns: "http://www.w3.org/2000/svg",
+		viewBox: "0 0 24 24",
+		style: { fill: "none" },
+		stroke: "currentColor",
+		strokeWidth: "1.5",
+		children: [
+			/* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_primitives.Rect, {
+				x: "7.75",
+				y: "8",
+				width: "3",
+				height: "8",
+				fill: "currentColor",
+				stroke: "none"
+			}),
+			/* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_primitives.Rect, {
+				x: "13.25",
 				y: "8",
 				width: "3",
 				height: "8",
@@ -13938,2214 +13996,6 @@ react_dom = __toESM(react_dom, 1);
 		});
 	}
 
-// packages/block-editor/build-module/layouts/definitions.mjs
-	const LAYOUT_DEFINITIONS = {
-		default: {
-			name: "default",
-			slug: "flow",
-			className: "is-layout-flow",
-			baseStyles: [
-				{
-					selector: " > .alignleft",
-					rules: {
-						float: "left",
-						"margin-left": "0",
-						"margin-right": "2em"
-					}
-				},
-				{
-					selector: " > .alignright",
-					rules: {
-						float: "right",
-						"margin-left": "2em",
-						"margin-right": "0"
-					}
-				},
-				{
-					selector: " > .aligncenter",
-					rules: {
-						"margin-left": "auto !important",
-						"margin-right": "auto !important"
-					}
-				}
-			],
-			spacingStyles: [
-				{
-					selector: " > :first-child",
-					rules: { "margin-block-start": "0" }
-				},
-				{
-					selector: " > :last-child",
-					rules: { "margin-block-end": "0" }
-				},
-				{
-					selector: " > *",
-					rules: {
-						"margin-block-start": null,
-						"margin-block-end": "0"
-					}
-				}
-			]
-		},
-		constrained: {
-			name: "constrained",
-			slug: "constrained",
-			className: "is-layout-constrained",
-			baseStyles: [
-				{
-					selector: " > .alignleft",
-					rules: {
-						float: "left",
-						"margin-left": "0",
-						"margin-right": "2em"
-					}
-				},
-				{
-					selector: " > .alignright",
-					rules: {
-						float: "right",
-						"margin-left": "2em",
-						"margin-right": "0"
-					}
-				},
-				{
-					selector: " > .aligncenter",
-					rules: {
-						"margin-left": "auto !important",
-						"margin-right": "auto !important"
-					}
-				},
-				{
-					selector: " > :where(:not(.alignleft):not(.alignright):not(.alignfull))",
-					rules: {
-						"max-width": "var(--wp--style--global--content-size)",
-						"margin-left": "auto !important",
-						"margin-right": "auto !important"
-					}
-				},
-				{
-					selector: " > .alignwide",
-					rules: { "max-width": "var(--wp--style--global--wide-size)" }
-				}
-			],
-			spacingStyles: [
-				{
-					selector: " > :first-child",
-					rules: { "margin-block-start": "0" }
-				},
-				{
-					selector: " > :last-child",
-					rules: { "margin-block-end": "0" }
-				},
-				{
-					selector: " > *",
-					rules: {
-						"margin-block-start": null,
-						"margin-block-end": "0"
-					}
-				}
-			]
-		},
-		flex: {
-			name: "flex",
-			slug: "flex",
-			className: "is-layout-flex",
-			displayMode: "flex",
-			baseStyles: [{
-				selector: "",
-				rules: {
-					"flex-wrap": "wrap",
-					"align-items": "center"
-				}
-			}, {
-				selector: " > :is(*, div)",
-				rules: { margin: "0" }
-			}],
-			spacingStyles: [{
-				selector: "",
-				rules: { gap: null }
-			}]
-		},
-		grid: {
-			name: "grid",
-			slug: "grid",
-			className: "is-layout-grid",
-			displayMode: "grid",
-			baseStyles: [{
-				selector: " > :is(*, div)",
-				rules: { margin: "0" }
-			}],
-			spacingStyles: [{
-				selector: "",
-				rules: { gap: null }
-			}]
-		}
-	};
-
-// packages/block-editor/build-module/layouts/utils.mjs
-/**
-	* Returns a block's layout support settings, including the legacy support key.
-	*
-	* @param blockName The block type name.
-	* @return The layout support settings, if available.
-	*/
-	function getLayoutBlockSupport(blockName) {
-		if (!blockName) return;
-		return (0, _wordpress_blocks.getBlockSupport)(blockName, "layout") || (0, _wordpress_blocks.getBlockSupport)(blockName, "__experimentalLayout");
-	}
-	/**
-	* Utility to generate the proper CSS selector for layout styles.
-	*
-	* @param selectors CSS selector, also supports multiple comma-separated selectors.
-	* @param append    The string to append.
-	*
-	* @return - CSS selector.
-	*/
-	function appendSelectors(selectors, append = "") {
-		return selectors.split(",").map((subselector) => `${subselector}${append ? ` ${append}` : ""}`).join(",");
-	}
-	/**
-	* Get generated blockGap CSS rules based on layout definitions provided in theme.json
-	* Falsy values in the layout definition's spacingStyles rules will be swapped out
-	* with the provided `blockGapValue`.
-	*
-	* @param selector          The CSS selector to target for the generated rules.
-	* @param layoutDefinitions Layout definitions object.
-	* @param layoutType        The layout type (e.g. `default` or `flex`).
-	* @param blockGapValue     The current blockGap value to be applied.
-	* @return The generated CSS rules.
-	*/
-	function getBlockGapCSS(selector, layoutDefinitions = LAYOUT_DEFINITIONS, layoutType, blockGapValue) {
-		let output = "";
-		if (layoutDefinitions?.[layoutType]?.spacingStyles?.length && blockGapValue) layoutDefinitions[layoutType].spacingStyles.forEach((gapStyle) => {
-			output += `${appendSelectors(selector, gapStyle.selector.trim())} { `;
-			output += Object.entries(gapStyle.rules).map(([cssProperty, value]) => `${cssProperty}: ${value ? value : blockGapValue}`).join("; ");
-			output += "; }";
-		});
-		return output;
-	}
-	/**
-	* Helper method to assign contextual info to clarify
-	* alignment settings.
-	*
-	* Besides checking if `contentSize` and `wideSize` have a
-	* value, we now show this information only if their values
-	* are not a `css var`. This needs to change when parsing
-	* css variables land.
-	*
-	* @see https://github.com/WordPress/gutenberg/pull/34710#issuecomment-918000752
-	*
-	* @param layout The layout object.
-	* @return An object with contextual info per alignment.
-	*/
-	function getAlignmentsInfo(layout) {
-		const { contentSize, wideSize, type = "default" } = layout;
-		const alignmentInfo = {};
-		const sizeRegex = /^(?!0)\d+(px|em|rem|vw|vh|%|svw|lvw|dvw|svh|lvh|dvh|vi|svi|lvi|dvi|vb|svb|lvb|dvb|vmin|svmin|lvmin|dvmin|vmax|svmax|lvmax|dvmax|cqw|cqh|cqi|cqb|cqmin|cqmax)?$/i;
-		if (sizeRegex.test(contentSize) && type === "constrained")
- /** translators: %s: container size (i.e. 600px etc) */
-		alignmentInfo.none = (0, _wordpress_i18n.sprintf)((0, _wordpress_i18n.__)("Max %s wide"), contentSize);
-		if (sizeRegex.test(wideSize))
- /** translators: %s: container size (i.e. 600px etc) */
-		alignmentInfo.wide = (0, _wordpress_i18n.sprintf)((0, _wordpress_i18n.__)("Max %s wide"), wideSize);
-		return alignmentInfo;
-	}
-	/**
-	* Resolves the legacy layout shape to a typed one.
-	*
-	* Before layout types existed, a constrained layout was expressed as
-	* `inherit: true` or as bare `contentSize` / `wideSize` values with no `type`.
-	* Markup saved that way, such as a theme template's Post Content block, is
-	* still around, and consumers that read `type` alone would resolve it to the
-	* flow layout.
-	*
-	* @param layout The layout object.
-	* @return The layout, with `type: 'constrained'` set when it was
-	*         expressed in the legacy form; otherwise the same object.
-	*/
-	function normalizeLegacyLayout(layout) {
-		return layout?.inherit || layout?.contentSize || layout?.wideSize ? {
-			...layout,
-			type: "constrained"
-		} : layout;
-	}
-
-// packages/block-editor/build-module/components/preset-input-control/utils.mjs
-	const isValuePreset = (value, slug) => {
-		if (!value?.includes) return false;
-		return value === "0" || value.includes(`var:preset|${slug}|`);
-	};
-	/**
-	* Returns the slug section of the given preset string.
-	*
-	* @param value      Value to extract slug from.
-	* @param presetType Preset type slug.
-	*
-	* @return The value slug from given preset.
-	*/
-	function getPresetSlug(value, presetType) {
-		if (!value) return;
-		if (value === "0" || value === "default") return value;
-		const slug = value.match(new RegExp(`var:preset\\|${presetType}\\|(.+)`));
-		return slug ? slug[1] : void 0;
-	}
-	/**
-	* Converts preset value into a Range component value .
-	*
-	* @param presetValue Value to convert to Range value.
-	* @param presets     Array of current preset value objects.
-	* @param presetType  Preset type slug.
-	*
-	* @return The int value for use in Range control.
-	*/
-	function getSliderValueFromPreset(presetValue, presets, presetType) {
-		if (presetValue === void 0) return 0;
-		const slug = parseFloat(presetValue) === 0 ? "0" : getPresetSlug(presetValue, presetType);
-		const sliderValue = presets.findIndex((size) => {
-			return String(size.slug) === slug;
-		});
-		return sliderValue !== -1 ? sliderValue : NaN;
-	}
-	/**
-	* Converts a preset into a custom value.
-	*
-	* @param value      Value to convert
-	* @param presets    Array of the current radius preset objects
-	* @param presetType Preset type slug e.g. border-radius
-	*
-	* @return Mapping of the preset to its equivalent custom value.
-	*/
-	function getCustomValueFromPreset$1(value, presets, presetType) {
-		if (!isValuePreset(value, presetType)) return value;
-		const slug = parseFloat(value) === 0 ? "0" : getPresetSlug(value, presetType);
-		return presets.find((size) => String(size.slug) === slug)?.size;
-	}
-	/**
-	* Converts a custom value to preset value if one can be found.
-	*
-	* Returns value as-is if no match is found.
-	*
-	* @param value        Value to convert
-	* @param spacingSizes Array of the current spacing preset objects
-	* @param presetType   Preset type slug e.g. border-radius
-	*
-	* @return The preset value if it can be found.
-	*/
-	function getPresetValueFromCustomValue$1(value, spacingSizes, presetType) {
-		if (!value || isValuePreset(value, presetType) || value === "0") return value;
-		const spacingMatch = spacingSizes.find((size) => String(size.size) === String(value));
-		if (spacingMatch?.slug) return `var:preset|${presetType}|${spacingMatch.slug}`;
-		return value;
-	}
-
-// packages/block-editor/build-module/components/spacing-sizes-control/utils.mjs
-	const SPACING_PRESET_TYPE = "spacing";
-	const ALL_SIDES = [
-		"top",
-		"bottom",
-		"left",
-		"right"
-	];
-	const DEFAULT_VALUES = {
-		top: void 0,
-		right: void 0,
-		bottom: void 0,
-		left: void 0
-	};
-	const ICONS$1 = {
-		custom: sides_all_default,
-		axial: sides_all_default,
-		horizontal: sides_horizontal_default,
-		vertical: sides_vertical_default,
-		top: sides_top_default,
-		right: sides_right_default,
-		bottom: sides_bottom_default,
-		left: sides_left_default
-	};
-	const LABELS = {
-		default: (0, _wordpress_i18n.__)("Spacing control"),
-		top: (0, _wordpress_i18n.__)("Top"),
-		bottom: (0, _wordpress_i18n.__)("Bottom"),
-		left: (0, _wordpress_i18n.__)("Left"),
-		right: (0, _wordpress_i18n.__)("Right"),
-		mixed: (0, _wordpress_i18n.__)("Mixed"),
-		vertical: (0, _wordpress_i18n.__)("Vertical"),
-		horizontal: (0, _wordpress_i18n.__)("Horizontal"),
-		axial: (0, _wordpress_i18n.__)("Horizontal & vertical"),
-		custom: (0, _wordpress_i18n.__)("Custom")
-	};
-	const VIEWS = {
-		axial: "axial",
-		top: "top",
-		right: "right",
-		bottom: "bottom",
-		left: "left",
-		custom: "custom"
-	};
-	/**
-	* Checks is given value is a spacing preset.
-	*
-	* @param {string} value Value to check
-	*
-	* @return {boolean} Return true if value is string in format var:preset|spacing|.
-	*/
-	function isValueSpacingPreset(value) {
-		return isValuePreset(value, SPACING_PRESET_TYPE);
-	}
-	/**
-	* Converts a spacing preset into a custom value.
-	*
-	* @param {string} value        Value to convert
-	* @param {Array}  spacingSizes Array of the current spacing preset objects
-	*
-	* @return {string} Mapping of the spacing preset to its equivalent custom value.
-	*/
-	function getCustomValueFromPreset(value, spacingSizes) {
-		if (!isValueSpacingPreset(value)) return value;
-		const slug = getPresetSlug(value, SPACING_PRESET_TYPE);
-		return spacingSizes.find((size) => String(size.slug) === slug)?.size;
-	}
-	/**
-	* Converts a custom value to preset value if one can be found.
-	*
-	* Returns value as-is if no match is found.
-	*
-	* @param value        Value to convert
-	* @param spacingSizes Array of the current spacing preset objects
-	*
-	* @return The preset value if it can be found.
-	*/
-	function getPresetValueFromCustomValue(value, spacingSizes) {
-		if (!value || isValueSpacingPreset(value) || value === "0") return value;
-		const spacingMatch = spacingSizes.find((size) => String(size.size) === String(value));
-		if (spacingMatch?.slug) return `var:preset|spacing|${spacingMatch.slug}`;
-		return value;
-	}
-	/**
-	* Converts a spacing preset into a custom value.
-	*
-	* @param {string} value Value to convert.
-	*
-	* @return {string | undefined} CSS var string for given spacing preset value.
-	*/
-	function getSpacingPresetCssVar(value) {
-		if (!value || typeof value !== "string") return;
-		const slug = value.match(/var:preset\|spacing\|(.+)/);
-		if (!slug) return value;
-		return `var(--wp--preset--spacing--${slug[1]})`;
-	}
-	/**
-	* Determines whether a particular axis has support. If no axis is
-	* specified, this function checks if either axis is supported.
-	*
-	* @param sides Supported sides.
-	* @param axis  Which axis to check.
-	*
-	* @return Whether there is support for the specified axis or both axes.
-	*/
-	function hasAxisSupport(sides, axis) {
-		if (!sides || !sides.length) return false;
-		const hasHorizontalSupport = sides.includes("horizontal") || sides.includes("left") && sides.includes("right");
-		const hasVerticalSupport = sides.includes("vertical") || sides.includes("top") && sides.includes("bottom");
-		if (axis === "horizontal") return hasHorizontalSupport;
-		if (axis === "vertical") return hasVerticalSupport;
-		return hasHorizontalSupport || hasVerticalSupport;
-	}
-	/**
-	* Checks if the supported sides are balanced for each axis.
-	* - Horizontal - both left and right sides are supported.
-	* - Vertical - both top and bottom are supported.
-	*
-	* @param sides The supported sides which may be axes as well.
-	*
-	* @return Whether or not the supported sides are balanced.
-	*/
-	function hasBalancedSidesSupport(sides = []) {
-		const counts = {
-			top: 0,
-			right: 0,
-			bottom: 0,
-			left: 0
-		};
-		sides.forEach((side) => counts[side] += 1);
-		return (counts.top + counts.bottom) % 2 === 0 && (counts.left + counts.right) % 2 === 0;
-	}
-	/**
-	* Determines which view the SpacingSizesControl should default to on its
-	* first render; Axial, Custom, or Single side.
-	*
-	* @param values Current side values.
-	* @param sides  Supported sides.
-	*
-	* @return View to display.
-	*/
-	function getInitialView(values = {}, sides) {
-		const { top, right, bottom, left } = values;
-		const sideValues = [
-			top,
-			right,
-			bottom,
-			left
-		].filter(Boolean);
-		const hasMatchingAxialValues = top === bottom && left === right && (!!top || !!left);
-		const hasNoValuesAndBalancedSides = !sideValues.length && hasBalancedSidesSupport(sides);
-		const hasOnlyAxialSides = sides?.includes("horizontal") && sides?.includes("vertical") && sides?.length === 2;
-		if (hasAxisSupport(sides) && (hasMatchingAxialValues || hasNoValuesAndBalancedSides)) return VIEWS.axial;
-		if (hasOnlyAxialSides && sideValues.length === 1) {
-			let side;
-			Object.entries(values).some(([key, value]) => {
-				side = key;
-				return value !== void 0;
-			});
-			return side;
-		}
-		if (sides?.length === 1 && !sideValues.length) return sides[0];
-		return VIEWS.custom;
-	}
-
-// packages/block-editor/build-module/hooks/gap.mjs
-/**
-	* Returns whether the current layout can use separate row and column gaps.
-	*
-	* @param {?Object} layout        The block instance's layout attribute.
-	* @param {?Object} defaultLayout The block's default supported layout.
-	* @return {boolean} Whether axial block gap controls should be available.
-	*/
-	function isAxialBlockGapAllowed(layout, defaultLayout) {
-		const usedLayout = normalizeLegacyLayout(layout) || defaultLayout || {};
-		return ["flex", "grid"].includes(usedLayout?.type);
-	}
-	/**
-	* Returns a BoxControl object value from a given blockGap style value.
-	* The string check is for backwards compatibility before Gutenberg supported
-	* split gap values (row and column) and the value was a string n + unit.
-	*
-	* @param {?string | ?Object} blockGapValue A block gap string or axial object value, e.g., '10px' or { top: '10px', left: '10px'}.
-	* @return {Object|null}                    A value to pass to the BoxControl component.
-	*/
-	function getGapBoxControlValueFromStyle(blockGapValue) {
-		if (!blockGapValue) return null;
-		const isValueString = typeof blockGapValue === "string";
-		return {
-			top: isValueString ? blockGapValue : blockGapValue?.top,
-			left: isValueString ? blockGapValue : blockGapValue?.left
-		};
-	}
-	/**
-	* Returns a CSS value for the `gap` property from a given blockGap style.
-	*
-	* @param {?string | ?Object} blockGapValue A block gap string or axial object value, e.g., '10px' or { top: '10px', left: '10px'}.
-	* @param {?string}           defaultValue  A default gap value.
-	* @return {string|null}                    The concatenated gap value (row and column).
-	*/
-	function getGapCSSValue(blockGapValue, defaultValue = "0") {
-		const blockGapBoxControlValue = getGapBoxControlValueFromStyle(blockGapValue);
-		if (!blockGapBoxControlValue) return null;
-		const row = getSpacingPresetCssVar(blockGapBoxControlValue?.top) || defaultValue;
-		const column = getSpacingPresetCssVar(blockGapBoxControlValue?.left) || defaultValue;
-		return row === column ? row : `${row} ${column}`;
-	}
-
-// packages/block-editor/build-module/layouts/flex.mjs
-	const justifyContentMap = {
-		left: "flex-start",
-		right: "flex-end",
-		center: "center",
-		"space-between": "space-between"
-	};
-	const alignItemsMap = {
-		left: "flex-start",
-		right: "flex-end",
-		center: "center",
-		stretch: "stretch"
-	};
-	const verticalAlignmentMap = {
-		top: "flex-start",
-		center: "center",
-		bottom: "flex-end",
-		stretch: "stretch",
-		"space-between": "space-between"
-	};
-	const defaultAlignments = {
-		horizontal: "center",
-		vertical: "top"
-	};
-	const verticalAlignmentOptions = {
-		top: {
-			icon: justify_top_default,
-			label: (0, _wordpress_i18n._x)("Align top", "Block vertical alignment setting")
-		},
-		center: {
-			icon: justify_center_vertical_default,
-			label: (0, _wordpress_i18n._x)("Align middle", "Block vertical alignment setting")
-		},
-		bottom: {
-			icon: justify_bottom_default,
-			label: (0, _wordpress_i18n._x)("Align bottom", "Block vertical alignment setting")
-		},
-		stretch: {
-			icon: justify_stretch_vertical_default,
-			label: (0, _wordpress_i18n._x)("Stretch to fill", "Block vertical alignment setting")
-		},
-		"space-between": {
-			icon: justify_space_between_vertical_default,
-			label: (0, _wordpress_i18n._x)("Space between", "Block vertical alignment setting")
-		}
-	};
-	const flexWrapOptions = ["wrap", "nowrap"];
-	var flex_default = {
-		name: "flex",
-		label: (0, _wordpress_i18n.__)("Flex"),
-		hasInspectorControls(layoutBlockSupport = {}) {
-			const { allowOrientation = true, allowJustification = true, allowVerticalAlignment = true, allowWrap = true } = layoutBlockSupport;
-			return allowOrientation || allowJustification || allowVerticalAlignment || allowWrap;
-		},
-		inspectorControls: function FlexLayoutInspectorControls({ layout = {}, onChange, layoutBlockSupport = {}, resetLayout = {}, clientId }) {
-			const { allowOrientation = true, allowJustification = true, allowVerticalAlignment = true, allowWrap = true } = layoutBlockSupport;
-			const hasLayoutValue = (key, defaultValue) => (layout?.[key] ?? defaultValue) !== (resetLayout?.[key] ?? defaultValue);
-			const hasJustificationValue = () => hasLayoutValue("justifyContent", "left");
-			const hasVerticalAlignmentValue = () => hasLayoutValue("verticalAlignment", getDefaultVerticalAlignment(layout));
-			const hasOrientationValue = () => hasLayoutValue("orientation", "horizontal");
-			const hasWrapValue = () => hasLayoutValue("flexWrap", "wrap");
-			const resetJustification = () => onChange(cleanEmptyObject({
-				...layout,
-				justifyContent: resetLayout?.justifyContent
-			}));
-			const resetVerticalAlignment = () => onChange(cleanEmptyObject({
-				...layout,
-				verticalAlignment: getCompatibleVerticalAlignment(resetLayout?.verticalAlignment, layout?.orientation)
-			}));
-			const resetOrientation = () => {
-				const { verticalAlignment, justifyContent } = layout;
-				const nextOrientation = resetLayout?.orientation;
-				const isHorizontal = !nextOrientation || nextOrientation === "horizontal";
-				onChange(cleanEmptyObject({
-					...layout,
-					orientation: nextOrientation,
-					verticalAlignment: resetLayout?.verticalAlignment ?? (isHorizontal && verticalAlignment === "space-between" ? "center" : verticalAlignment),
-					justifyContent: resetLayout?.justifyContent ?? (isHorizontal && justifyContent === "stretch" ? "left" : justifyContent)
-				}));
-			};
-			const resetWrap = () => onChange(cleanEmptyObject({
-				...layout,
-				flexWrap: resetLayout?.flexWrap
-			}));
-			return /* @__PURE__ */ (0, react_jsx_runtime.jsxs)(react_jsx_runtime.Fragment, { children: [
-				(allowJustification || allowOrientation) && /* @__PURE__ */ (0, react_jsx_runtime.jsxs)(_wordpress_components.Flex, {
-					align: "flex-start",
-					className: "block-editor-hooks__flex-layout-controls",
-					gap: 4,
-					justify: "flex-start",
-					children: [allowJustification && /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.__experimentalToolsPanelItem, {
-						label: (0, _wordpress_i18n.__)("Justification"),
-						hasValue: hasJustificationValue,
-						onDeselect: resetJustification,
-						isShownByDefault: true,
-						panelId: clientId,
-						children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(FlexLayoutJustifyContentControl, {
-							layout,
-							onChange
-						})
-					}), allowOrientation && /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.__experimentalToolsPanelItem, {
-						label: (0, _wordpress_i18n.__)("Orientation"),
-						hasValue: hasOrientationValue,
-						onDeselect: resetOrientation,
-						isShownByDefault: true,
-						panelId: clientId,
-						children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(OrientationControl, {
-							layout,
-							onChange
-						})
-					})]
-				}),
-				allowVerticalAlignment && /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.__experimentalToolsPanelItem, {
-					label: (0, _wordpress_i18n.__)("Alignment"),
-					hasValue: hasVerticalAlignmentValue,
-					onDeselect: resetVerticalAlignment,
-					panelId: clientId,
-					children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(FlexLayoutVerticalAlignmentControl, {
-						layout,
-						onChange
-					})
-				}),
-				allowWrap && /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.__experimentalToolsPanelItem, {
-					label: (0, _wordpress_i18n.__)("Wrapping"),
-					hasValue: hasWrapValue,
-					onDeselect: resetWrap,
-					panelId: clientId,
-					children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(FlexWrapControl, {
-						layout,
-						onChange
-					})
-				})
-			] });
-		},
-		toolBarControls: function FlexLayoutToolbarControls({ layout = {}, onChange, layoutBlockSupport, controlsGroup = "block" }) {
-			const { allowVerticalAlignment = true, allowJustification = true } = layoutBlockSupport;
-			if (!allowJustification && !allowVerticalAlignment) return null;
-			return /* @__PURE__ */ (0, react_jsx_runtime.jsxs)(BlockControls, {
-				group: controlsGroup,
-				__experimentalShareWithChildBlocks: true,
-				children: [allowJustification && /* @__PURE__ */ (0, react_jsx_runtime.jsx)(FlexLayoutJustifyContentControl, {
-					layout,
-					onChange,
-					isToolbar: true
-				}), allowVerticalAlignment && /* @__PURE__ */ (0, react_jsx_runtime.jsx)(FlexLayoutVerticalAlignmentControl, {
-					layout,
-					onChange,
-					isToolbar: true
-				})]
-			});
-		},
-		getLayoutStyle: function getLayoutStyle({ selector, layout = {}, viewportOverrides, style, blockName, hasBlockGapSupport, globalBlockGapValue, layoutDefinitions = LAYOUT_DEFINITIONS }) {
-			const hasViewportOverrides = viewportOverrides !== void 0;
-			const effectiveLayout = hasViewportOverrides ? {
-				...layout,
-				...viewportOverrides
-			} : layout;
-			const hasViewportOverride = (key) => Object.hasOwn(viewportOverrides || {}, key);
-			const { orientation = "horizontal" } = effectiveLayout;
-			let fallbackGapValue = "0.5em";
-			if (globalBlockGapValue) {
-				const gapBox = getGapBoxControlValueFromStyle(globalBlockGapValue);
-				fallbackGapValue = getSpacingPresetCssVar(gapBox?.left) || getSpacingPresetCssVar(gapBox?.top) || "0.5em";
-			}
-			const blockGapValue = style?.spacing?.blockGap && !shouldSkipSerialization(blockName, "spacing", "blockGap") ? getGapCSSValue(style?.spacing?.blockGap, fallbackGapValue) : void 0;
-			const hasBlockGapOverride = !hasViewportOverrides || Object.hasOwn(style?.spacing || {}, "blockGap");
-			const justifyContent = justifyContentMap[effectiveLayout.justifyContent];
-			const flexWrap = flexWrapOptions.includes(effectiveLayout.flexWrap) ? effectiveLayout.flexWrap : "wrap";
-			const verticalAlignment = verticalAlignmentMap[effectiveLayout.verticalAlignment];
-			const alignItems = alignItemsMap[effectiveLayout.justifyContent] || alignItemsMap.left;
-			let output = "";
-			const rules = [];
-			const shouldOutputFlexWrap = !hasViewportOverrides || hasViewportOverride("flexWrap");
-			const shouldOutputFlexOrientation = !hasViewportOverrides || hasViewportOverride("orientation");
-			const shouldOutputFlexJustification = !hasViewportOverrides || hasViewportOverride("justifyContent") || hasViewportOverride("orientation");
-			const shouldOutputFlexAlignment = !hasViewportOverrides || hasViewportOverride("verticalAlignment") || hasViewportOverride("orientation");
-			if (shouldOutputFlexWrap && flexWrap && flexWrap !== "wrap") rules.push(`flex-wrap: ${flexWrap}`);
-			if (orientation === "horizontal") {
-				if (hasViewportOverride("orientation")) rules.push("flex-direction: row");
-				if (shouldOutputFlexAlignment && verticalAlignment) rules.push(`align-items: ${verticalAlignment}`);
-				if (shouldOutputFlexJustification && justifyContent) rules.push(`justify-content: ${justifyContent}`);
-			} else {
-				if (shouldOutputFlexAlignment && verticalAlignment) rules.push(`justify-content: ${verticalAlignment}`);
-				if (shouldOutputFlexOrientation) rules.push("flex-direction: column");
-				if (shouldOutputFlexJustification) rules.push(`align-items: ${alignItems}`);
-			}
-			if (rules.length) output = `${appendSelectors(selector)} {
-				${rules.join("; ")};
-			}`;
-			if (hasBlockGapSupport && hasBlockGapOverride && blockGapValue) output += getBlockGapCSS(selector, layoutDefinitions, "flex", blockGapValue);
-			return output;
-		},
-		getOrientation(layout) {
-			const { orientation = "horizontal" } = layout;
-			return orientation;
-		},
-		getAlignments() {
-			return [];
-		}
-	};
-	function getDefaultVerticalAlignment({ orientation = "horizontal" } = {}) {
-		return orientation === "horizontal" ? defaultAlignments.horizontal : defaultAlignments.vertical;
-	}
-	function getCompatibleVerticalAlignment(verticalAlignment, orientation) {
-		if (orientation === "horizontal" && verticalAlignment === "space-between" || orientation === "vertical" && verticalAlignment === "stretch") return;
-		return verticalAlignment;
-	}
-	function getVerticalAlignmentControls(orientation) {
-		return orientation === "horizontal" ? [
-			"top",
-			"center",
-			"bottom",
-			"stretch"
-		] : [
-			"top",
-			"center",
-			"bottom",
-			"space-between"
-		];
-	}
-	function FlexLayoutVerticalAlignmentControl({ layout, onChange, isToolbar = false }) {
-		const { orientation = "horizontal" } = layout;
-		const { verticalAlignment = getDefaultVerticalAlignment(layout) } = layout;
-		const onVerticalAlignmentChange = (value) => {
-			onChange({
-				...layout,
-				verticalAlignment: value
-			});
-		};
-		const controls = getVerticalAlignmentControls(orientation);
-		if (isToolbar) return /* @__PURE__ */ (0, react_jsx_runtime.jsx)(BlockVerticalAlignmentControl, {
-			onChange: onVerticalAlignmentChange,
-			value: verticalAlignment,
-			controls
-		});
-		return /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.__experimentalToggleGroupControl, {
-			label: (0, _wordpress_i18n.__)("Alignment"),
-			onChange: onVerticalAlignmentChange,
-			value: verticalAlignment,
-			className: "block-editor-hooks__flex-layout-alignment-controls",
-			children: controls.map((control) => {
-				const { icon, label } = verticalAlignmentOptions[control];
-				return /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.__experimentalToggleGroupControlOptionIcon, {
-					value: control,
-					icon,
-					label
-				}, control);
-			})
-		});
-	}
-	const POPOVER_PROPS$6 = { placement: "bottom-start" };
-	function FlexLayoutJustifyContentControl({ layout, onChange, isToolbar = false }) {
-		const { justifyContent = "left", orientation = "horizontal" } = layout;
-		const onJustificationChange = (value) => {
-			onChange({
-				...layout,
-				justifyContent: value
-			});
-		};
-		const allowedControls = [
-			"left",
-			"center",
-			"right"
-		];
-		if (orientation === "horizontal") allowedControls.push("space-between");
-		else allowedControls.push("stretch");
-		if (isToolbar) return /* @__PURE__ */ (0, react_jsx_runtime.jsx)(JustifyContentControl, {
-			allowedControls,
-			value: justifyContent,
-			onChange: onJustificationChange,
-			popoverProps: POPOVER_PROPS$6
-		});
-		const justificationOptions = [
-			{
-				value: "left",
-				icon: justify_left_default,
-				label: (0, _wordpress_i18n.__)("Justify items left")
-			},
-			{
-				value: "center",
-				icon: justify_center_default,
-				label: (0, _wordpress_i18n.__)("Justify items center")
-			},
-			{
-				value: "right",
-				icon: justify_right_default,
-				label: (0, _wordpress_i18n.__)("Justify items right")
-			}
-		];
-		if (orientation === "horizontal") justificationOptions.push({
-			value: "space-between",
-			icon: justify_space_between_default,
-			label: (0, _wordpress_i18n.__)("Space between items")
-		});
-		else justificationOptions.push({
-			value: "stretch",
-			icon: justify_stretch_default,
-			label: (0, _wordpress_i18n.__)("Stretch items")
-		});
-		return /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.__experimentalToggleGroupControl, {
-			label: (0, _wordpress_i18n.__)("Justification"),
-			value: justifyContent,
-			onChange: onJustificationChange,
-			className: "block-editor-hooks__flex-layout-justification-controls",
-			children: justificationOptions.map(({ value, icon, label }) => {
-				return /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.__experimentalToggleGroupControlOptionIcon, {
-					value,
-					icon,
-					label
-				}, value);
-			})
-		});
-	}
-	function FlexWrapControl({ layout, onChange }) {
-		const { flexWrap = "wrap" } = layout;
-		return /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.ToggleControl, {
-			label: (0, _wordpress_i18n.__)("Allow to wrap to multiple lines"),
-			onChange: (value) => {
-				onChange({
-					...layout,
-					flexWrap: value ? "wrap" : "nowrap"
-				});
-			},
-			checked: flexWrap === "wrap"
-		});
-	}
-	function OrientationControl({ layout, onChange }) {
-		const { orientation = "horizontal", verticalAlignment, justifyContent } = layout;
-		return /* @__PURE__ */ (0, react_jsx_runtime.jsxs)(_wordpress_components.__experimentalToggleGroupControl, {
-			className: "block-editor-hooks__flex-layout-orientation-controls",
-			label: (0, _wordpress_i18n.__)("Orientation"),
-			value: orientation,
-			onChange: (value) => {
-				let newVerticalAlignment = verticalAlignment;
-				let newJustification = justifyContent;
-				if (value === "horizontal") {
-					if (verticalAlignment === "space-between") newVerticalAlignment = "center";
-					if (justifyContent === "stretch") newJustification = "left";
-				} else {
-					if (verticalAlignment === "stretch") newVerticalAlignment = "top";
-					if (justifyContent === "space-between") newJustification = "left";
-				}
-				return onChange({
-					...layout,
-					orientation: value,
-					verticalAlignment: newVerticalAlignment,
-					justifyContent: newJustification
-				});
-			},
-			children: [/* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.__experimentalToggleGroupControlOptionIcon, {
-				icon: arrow_right_default,
-				value: "horizontal",
-				label: (0, _wordpress_i18n.__)("Horizontal")
-			}), /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.__experimentalToggleGroupControlOptionIcon, {
-				icon: arrow_down_default,
-				value: "vertical",
-				label: (0, _wordpress_i18n.__)("Vertical")
-			})]
-		});
-	}
-
-// packages/block-editor/build-module/layouts/flow.mjs
-	var flow_default = {
-		name: "default",
-		label: (0, _wordpress_i18n.__)("Flow"),
-		hasInspectorControls() {
-			return false;
-		},
-		inspectorControls: function DefaultLayoutInspectorControls() {
-			return null;
-		},
-		toolBarControls: function DefaultLayoutToolbarControls() {
-			return null;
-		},
-		getLayoutStyle: function getLayoutStyle({ selector, style, blockName, hasBlockGapSupport, layoutDefinitions = LAYOUT_DEFINITIONS }) {
-			const blockGapStyleValue = style?.spacing?.blockGap;
-			let blockGapValue = "";
-			if (!shouldSkipSerialization(blockName, "spacing", "blockGap")) {
-				if (blockGapStyleValue?.top) blockGapValue = getGapCSSValue(blockGapStyleValue?.top);
-				else if (typeof blockGapStyleValue === "string") blockGapValue = getGapCSSValue(blockGapStyleValue);
-			}
-			let output = "";
-			if (hasBlockGapSupport && blockGapValue) output += getBlockGapCSS(selector, layoutDefinitions, "default", blockGapValue);
-			return output;
-		},
-		getOrientation() {
-			return "vertical";
-		},
-		getAlignments(layout, isBlockBasedTheme) {
-			const alignmentInfo = getAlignmentsInfo(layout);
-			if (layout.alignments !== void 0) {
-				if (!layout.alignments.includes("none")) layout.alignments.unshift("none");
-				return layout.alignments.map((alignment) => ({
-					name: alignment,
-					info: alignmentInfo[alignment]
-				}));
-			}
-			const alignments = [
-				{ name: "left" },
-				{ name: "center" },
-				{ name: "right" }
-			];
-			if (!isBlockBasedTheme) {
-				const { contentSize, wideSize } = layout;
-				if (contentSize) alignments.unshift({ name: "full" });
-				if (wideSize) alignments.unshift({
-					name: "wide",
-					info: alignmentInfo.wide
-				});
-			}
-			alignments.unshift({
-				name: "none",
-				info: alignmentInfo.none
-			});
-			return alignments;
-		}
-	};
-
-// packages/block-editor/build-module/components/block-context/index.mjs
-	const Context = (0, _wordpress_element.createContext)({});
-	Context.displayName = "BlockContext";
-	/**
-	* Component which merges passed value with current consumed block context.
-	*
-	* @see https://github.com/WordPress/gutenberg/blob/HEAD/packages/block-editor/src/components/block-context/README.md
-	*
-	* @param {BlockContextProviderProps} props
-	*/
-	function BlockContextProvider({ value, children }) {
-		const context = (0, _wordpress_element.useContext)(Context);
-		const nextValue = (0, _wordpress_element.useMemo)(() => ({
-			...context,
-			...value
-		}), [context, value]);
-		return /* @__PURE__ */ (0, react_jsx_runtime.jsx)(Context.Provider, {
-			value: nextValue,
-			children
-		});
-	}
-
-// packages/block-editor/build-module/components/link-control/is-url-like.mjs
-/**
-	* Checks if a value is a hash/anchor link (e.g., #section).
-	*
-	* @param val The value to check.
-	* @return True if the value is a valid hash link.
-	*/
-	function isHashLink(val) {
-		return val?.startsWith("#") && (0, _wordpress_url.isValidFragment)(val);
-	}
-	/**
-	* Checks if a value is a relative path (e.g., /page, ./page, ../page).
-	*
-	* @param val The value to check.
-	* @return True if the value is a relative path.
-	*/
-	function isRelativePath(val) {
-		return val?.startsWith("/") || val?.startsWith("./") || val?.startsWith("../");
-	}
-	/**
-	* Determines whether a given value could be a URL or valid href value (like
-	* relative paths or hash links). Note this does not guarantee the value is a
-	* URL only that it looks like something that should be treated as direct entry
-	* rather than a search term. For example, just because a string has `www.` in
-	* it doesn't make it a URL, but it does make it highly likely that it will be
-	* so in the context of creating a link it makes sense to treat it like one.
-	*
-	* Examples of "URL-like" values:
-	* - URLs with protocols: `https://wordpress.org`, `mailto:test@example.com`
-	* - Domain-like strings: `www.wordpress.org`, `wordpress.org`
-	* - Relative paths: `/handbook`, `./page`, `../parent`
-	* - Hash links: `#section`
-	*
-	* @param val the candidate for being URL-like (or not).
-	*
-	* @return whether or not the value is potentially a URL.
-	*/
-	function isURLLike(val) {
-		if (val.includes(" ")) return false;
-		const protocol = (0, _wordpress_url.getProtocol)(val);
-		const protocolIsValid = (0, _wordpress_url.isValidProtocol)(protocol);
-		const mayBeTLD = hasPossibleTLD(val);
-		const isWWW = val?.startsWith("www.");
-		return protocolIsValid || isWWW || isHashLink(val) || mayBeTLD || isRelativePath(val);
-	}
-	/**
-	* Checks if a given URL has a valid Top-Level Domain (TLD).
-	*
-	* @param url       - The URL to check.
-	* @param maxLength - The maximum length of the TLD.
-	* @return Returns true if the URL has a valid TLD, false otherwise.
-	*/
-	function hasPossibleTLD(url, maxLength = 6) {
-		const cleanedURL = url.split(/[?#]/)[0];
-		return new RegExp(`(?<=\\S)\\.(?:[a-zA-Z_]{2,${maxLength}})(?:\\/|$)`).test(cleanedURL);
-	}
-
-// packages/block-editor/build-module/utils/block-bindings.mjs
-	const DEFAULT_ATTRIBUTE = "__default";
-	const PATTERN_OVERRIDES_SOURCE = "core/pattern-overrides";
-	const EMPTY_CONTEXT = {};
-	/**
-	* Assembles the context made available to a block's bindings sources: the
-	* entries of the surrounding block context declared by the block type's
-	* `usesContext`, plus the entries declared by the given sources' `usesContext`.
-	*
-	* Only entries present in the surrounding block context are copied — a
-	* declared key with no provider never becomes an own (undefined-valued) key
-	* of the result, so `key in context` checks stay meaningful.
-	*
-	* @param blockContext         The surrounding block context.
-	* @param blockTypeUsesContext The block type's declared context needs.
-	* @param sources              Block-bindings sources whose declared context to add.
-	*
-	* @return The context for resolving the block's bindings.
-	*/
-	function getBlockBindingsContext(blockContext, blockTypeUsesContext, sources) {
-		let context;
-		if (blockTypeUsesContext) {
-			for (const [key, value] of Object.entries(blockContext)) if (blockTypeUsesContext.includes(key)) {
-				if (context === void 0) context = {};
-				context[key] = value;
-			}
-		}
-		if (sources) for (const source of sources) source?.usesContext?.forEach((key) => {
-			if (key in blockContext) {
-				if (context === void 0) context = {};
-				context[key] = blockContext[key];
-			}
-		});
-		return context ?? EMPTY_CONTEXT;
-	}
-	/**
-	* Checks if the block has the `__default` binding for pattern overrides.
-	*
-	* @param bindings A block's bindings from the metadata attribute.
-	*
-	* @return Whether the block has the `__default` binding for pattern overrides.
-	*/
-	function hasPatternOverridesDefaultBinding(bindings) {
-		return bindings?.[DEFAULT_ATTRIBUTE]?.source === PATTERN_OVERRIDES_SOURCE;
-	}
-	/**
-	* Returns the bindings with the `__default` binding for pattern overrides
-	* replaced with the full-set of supported attributes. e.g.:
-	*
-	* - bindings passed in: `{ __default: { source: 'core/pattern-overrides' } }`
-	* - bindings returned: `{ content: { source: 'core/pattern-overrides' } }`
-	*
-	* @param bindings            A block's bindings from the metadata attribute.
-	* @param supportedAttributes The block's attributes which are supported by block bindings.
-	*
-	* @return The bindings with default replaced for pattern overrides.
-	*/
-	function replacePatternOverridesDefaultBinding(bindings, supportedAttributes) {
-		if (!hasPatternOverridesDefaultBinding(bindings)) return bindings;
-		const bindingsWithDefaults = {};
-		for (const attributeName of supportedAttributes) bindingsWithDefaults[attributeName] = bindings[attributeName] ? bindings[attributeName] : { source: PATTERN_OVERRIDES_SOURCE };
-		return bindingsWithDefaults;
-	}
-
-// packages/block-editor/build-module/components/block-list/private-block-context.mjs
-	const PrivateBlockContext = (0, _wordpress_element.createContext)({});
-	PrivateBlockContext.displayName = "PrivateBlockContext";
-
-// packages/block-editor/build-module/components/block-edit/edit.mjs
-	const Edit$1 = (props) => {
-		const { name } = props;
-		const blockType = (0, _wordpress_blocks.getBlockType)(name);
-		if (!blockType) return null;
-		const Component = blockType.edit || blockType.save;
-		return /* @__PURE__ */ (0, react_jsx_runtime.jsx)(Component, { ...props });
-	};
-	const EditWithFilters = (0, _wordpress_components.withFilters)("editor.BlockEdit")(Edit$1);
-	const NO_SOURCES = {};
-	const EditWithGeneratedProps = (props) => {
-		const { name, clientId, attributes, setAttributes } = props;
-		const registry = (0, _wordpress_data.useRegistry)();
-		const blockType = (0, _wordpress_blocks.getBlockType)(name);
-		const blockContext = (0, _wordpress_element.useContext)(Context);
-		const { bindableAttributes, blockBindingsSources: registeredSources = NO_SOURCES } = (0, _wordpress_element.useContext)(PrivateBlockContext);
-		const { blockBindings, context, hasPatternOverrides } = (0, _wordpress_element.useMemo)(() => {
-			return {
-				blockBindings: replacePatternOverridesDefaultBinding(attributes?.metadata?.bindings, bindableAttributes),
-				context: getBlockBindingsContext(blockContext, blockType?.usesContext, attributes?.metadata?.bindings ? Object.values(attributes.metadata.bindings).map((binding) => registeredSources[binding?.source]) : void 0),
-				hasPatternOverrides: hasPatternOverridesDefaultBinding(attributes?.metadata?.bindings)
-			};
-		}, [
-			blockType?.usesContext,
-			blockContext,
-			attributes?.metadata?.bindings,
-			bindableAttributes,
-			registeredSources
-		]);
-		const computedAttributes = (0, _wordpress_data.useSelect)((select) => {
-			if (!blockBindings) return attributes;
-			const attributesFromSources = {};
-			const blockBindingsBySource = /* @__PURE__ */ new Map();
-			for (const [attributeName, binding] of Object.entries(blockBindings)) {
-				const { source: sourceName, args: sourceArgs } = binding;
-				const source = registeredSources[sourceName];
-				if (!source || !bindableAttributes?.includes(attributeName)) continue;
-				blockBindingsBySource.set(source, {
-					...blockBindingsBySource.get(source),
-					[attributeName]: { args: sourceArgs }
-				});
-			}
-			if (blockBindingsBySource.size) for (const [source, bindings] of blockBindingsBySource) {
-				let values = {};
-				if (!source.getValues) Object.keys(bindings).forEach((attr) => {
-					values[attr] = source.label;
-				});
-				else values = source.getValues({
-					select,
-					context,
-					clientId,
-					bindings
-				});
-				for (const [attributeName, value] of Object.entries(values)) if (attributeName === "url" && (!value || !isURLLike(value))) attributesFromSources[attributeName] = null;
-				else attributesFromSources[attributeName] = value;
-			}
-			return {
-				...attributes,
-				...attributesFromSources
-			};
-		}, [
-			attributes,
-			bindableAttributes,
-			blockBindings,
-			clientId,
-			context,
-			registeredSources
-		]);
-		const setBoundAttributes = (0, _wordpress_element.useCallback)((nextAttributes) => {
-			if (!blockBindings) {
-				setAttributes(nextAttributes);
-				return;
-			}
-			registry.batch(() => {
-				const keptAttributes = { ...nextAttributes };
-				const blockBindingsBySource = /* @__PURE__ */ new Map();
-				for (const [attributeName, newValue] of Object.entries(keptAttributes)) {
-					if (!blockBindings[attributeName] || !bindableAttributes?.includes(attributeName)) continue;
-					const binding = blockBindings[attributeName];
-					const source = registeredSources[binding?.source];
-					if (!source?.setValues) continue;
-					blockBindingsBySource.set(source, {
-						...blockBindingsBySource.get(source),
-						[attributeName]: {
-							args: binding.args,
-							newValue
-						}
-					});
-					delete keptAttributes[attributeName];
-				}
-				if (blockBindingsBySource.size) for (const [source, bindings] of blockBindingsBySource) source.setValues({
-					select: registry.select,
-					dispatch: registry.dispatch,
-					context,
-					clientId,
-					bindings
-				});
-				const hasParentPattern = !!context["pattern/overrides"];
-				if (!(hasPatternOverrides && hasParentPattern) && Object.keys(keptAttributes).length) {
-					if (hasPatternOverrides) delete keptAttributes.href;
-					setAttributes(keptAttributes);
-				}
-			});
-		}, [
-			bindableAttributes,
-			blockBindings,
-			clientId,
-			context,
-			hasPatternOverrides,
-			setAttributes,
-			registeredSources,
-			registry
-		]);
-		if (!blockType) return null;
-		if (blockType.apiVersion > 1) return /* @__PURE__ */ (0, react_jsx_runtime.jsx)(EditWithFilters, {
-			...props,
-			attributes: computedAttributes,
-			context,
-			setAttributes: setBoundAttributes
-		});
-		const generatedClassName = (0, _wordpress_blocks.hasBlockSupport)(blockType, "className", true) ? (0, _wordpress_blocks.getBlockDefaultClassName)(name) : null;
-		const className = clsx(generatedClassName, attributes?.className, props.className);
-		return /* @__PURE__ */ (0, react_jsx_runtime.jsx)(EditWithFilters, {
-			...props,
-			attributes: computedAttributes,
-			className,
-			context,
-			setAttributes: setBoundAttributes
-		});
-	};
-
-// packages/block-editor/build-module/components/warning/index.mjs
-	function Warning({ className, actions, children, secondaryActions }) {
-		return /* @__PURE__ */ (0, react_jsx_runtime.jsx)("div", {
-			style: {
-				display: "contents",
-				all: "initial"
-			},
-			children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)("div", {
-				className: clsx(className, "block-editor-warning"),
-				children: /* @__PURE__ */ (0, react_jsx_runtime.jsxs)("div", {
-					className: "block-editor-warning__contents",
-					children: [/* @__PURE__ */ (0, react_jsx_runtime.jsx)("p", {
-						className: "block-editor-warning__message",
-						children
-					}), (actions?.length > 0 || secondaryActions) && /* @__PURE__ */ (0, react_jsx_runtime.jsxs)("div", {
-						className: "block-editor-warning__actions",
-						children: [actions?.length > 0 && actions.map((action, i) => /* @__PURE__ */ (0, react_jsx_runtime.jsx)("span", {
-							className: "block-editor-warning__action",
-							children: action
-						}, i)), secondaryActions && /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.DropdownMenu, {
-							className: "block-editor-warning__secondary",
-							icon: more_vertical_default,
-							label: (0, _wordpress_i18n.__)("More options"),
-							popoverProps: {
-								placement: "bottom-end",
-								className: "block-editor-warning__dropdown"
-							},
-							noIcons: true,
-							children: () => /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.MenuGroup, { children: secondaryActions.map((item, pos) => /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.MenuItem, {
-								onClick: item.onClick,
-								children: item.title
-							}, pos)) })
-						})]
-					})]
-				})
-			})
-		});
-	}
-
-// packages/block-editor/build-module/components/block-edit/multiple-usage-warning.mjs
-	function MultipleUsageWarning({ originalBlockClientId, name, onReplace }) {
-		const { selectBlock } = (0, _wordpress_data.useDispatch)(store);
-		const blockType = (0, _wordpress_blocks.getBlockType)(name);
-		return /* @__PURE__ */ (0, react_jsx_runtime.jsxs)(Warning, {
-			actions: [/* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.Button, {
-				__next40pxDefaultSize: true,
-				variant: "secondary",
-				onClick: () => selectBlock(originalBlockClientId),
-				children: (0, _wordpress_i18n.__)("Find original")
-			}, "find-original"), /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.Button, {
-				__next40pxDefaultSize: true,
-				variant: "secondary",
-				onClick: () => onReplace([]),
-				children: (0, _wordpress_i18n.__)("Remove")
-			}, "remove")],
-			children: [/* @__PURE__ */ (0, react_jsx_runtime.jsxs)("strong", { children: [blockType?.title, ": "] }), (0, _wordpress_i18n.__)("This block can only be used once.")]
-		});
-	}
-
-// packages/block-editor/build-module/components/block-edit/index.mjs
-	function BlockEdit({ mayDisplayControls, mayDisplayParentControls, mayDisplayPatternEditingControls, blockEditingMode, isPreviewMode, isMultiSelected, ...props }) {
-		const { name, isSelected, clientId, attributes = {}, __unstableLayoutClassNames } = props;
-		const { layout = null, metadata = {} } = attributes;
-		const { bindings } = metadata;
-		const layoutSupport = (0, _wordpress_blocks.hasBlockSupport)(name, "layout", false) || (0, _wordpress_blocks.hasBlockSupport)(name, "__experimentalLayout", false);
-		const isInListViewBlockSupportTree = !!useBlockEditContext()[isInListViewBlockSupportTreeKey] || (0, _wordpress_blocks.hasBlockSupport)(name, "listView") || name === "core/navigation";
-		const { originalBlockClientId } = (0, _wordpress_element.useContext)(PrivateBlockContext);
-		return /* @__PURE__ */ (0, react_jsx_runtime.jsxs)(Provider, {
-			value: (0, _wordpress_element.useMemo)(() => ({
-				name,
-				isSelected,
-				clientId,
-				layout: layoutSupport ? layout : null,
-				__unstableLayoutClassNames,
-				[mayDisplayControlsKey]: mayDisplayControls,
-				[mayDisplayParentControlsKey]: mayDisplayParentControls,
-				[mayDisplayPatternEditingControlsKey]: mayDisplayPatternEditingControls && blockEditingMode !== "disabled",
-				[blockEditingModeKey]: blockEditingMode,
-				[blockBindingsKey]: bindings,
-				[isPreviewModeKey]: isPreviewMode,
-				[isMultiSelectedKey]: isMultiSelected,
-				[isInListViewBlockSupportTreeKey]: isInListViewBlockSupportTree
-			}), [
-				name,
-				isSelected,
-				clientId,
-				layoutSupport,
-				layout,
-				__unstableLayoutClassNames,
-				mayDisplayControls,
-				mayDisplayParentControls,
-				mayDisplayPatternEditingControls,
-				blockEditingMode,
-				bindings,
-				isPreviewMode,
-				isMultiSelected,
-				isInListViewBlockSupportTree
-			]),
-			children: [/* @__PURE__ */ (0, react_jsx_runtime.jsx)(EditWithGeneratedProps, { ...props }), originalBlockClientId && /* @__PURE__ */ (0, react_jsx_runtime.jsx)(MultipleUsageWarning, {
-				originalBlockClientId,
-				name,
-				onReplace: props.onReplace
-			})]
-		});
-	}
-
-// packages/block-editor/build-module/components/use-settings/index.mjs
-/**
-	* Hook that retrieves the given settings for the block instance in use.
-	*
-	* It looks up the settings first in the block instance hierarchy.
-	* If none are found, it'll look them up in the block editor settings.
-	*
-	* @param {string[]} paths The paths to the settings.
-	* @return {any[]} Returns the values defined for the settings.
-	* @example
-	* ```js
-	* const [ fixed, sticky ] = useSettings( 'position.fixed', 'position.sticky' );
-	* ```
-	*/
-	function useSettings(...paths) {
-		const { clientId = null } = useBlockEditContext();
-		return (0, _wordpress_data.useSelect)((select) => unlock$1(select(store)).getBlockSettings(clientId, ...paths), [clientId, ...paths]);
-	}
-	/**
-	* Hook that retrieves the given setting for the block instance in use.
-	*
-	* It looks up the setting first in the block instance hierarchy.
-	* If none is found, it'll look it up in the block editor settings.
-	*
-	* @deprecated 6.5.0 Use useSettings instead.
-	*
-	* @param {string} path The path to the setting.
-	* @return {any} Returns the value defined for the setting.
-	* @example
-	* ```js
-	* const isEnabled = useSetting( 'typography.dropCap' );
-	* ```
-	*/
-	function useSetting(path) {
-		(0, _wordpress_deprecated.default)("wp.blockEditor.useSetting", {
-			since: "6.5",
-			alternative: "wp.blockEditor.useSettings",
-			hint: "The new useSettings function can retrieve multiple settings at once, with better performance."
-		});
-		const [value] = useSettings(path);
-		return value;
-	}
-
-// packages/block-editor/build-module/layouts/constrained.mjs
-	const GLOBAL_CONTENT_SIZE = "var(--wp--style--global--content-size, none)";
-	const GLOBAL_WIDE_SIZE = "var(--wp--style--global--wide-size, none)";
-	var constrained_default = {
-		name: "constrained",
-		label: (0, _wordpress_i18n.__)("Constrained"),
-		hasInspectorControls(layoutBlockSupport = {}) {
-			const { allowJustification = true, allowCustomContentAndWideSize = true } = layoutBlockSupport;
-			return allowJustification || allowCustomContentAndWideSize;
-		},
-		inspectorControls: function DefaultLayoutInspectorControls({ layout, onChange, layoutBlockSupport = {}, resetLayout = {}, clientId }) {
-			const { wideSize, contentSize, justifyContent = "center" } = layout;
-			const { allowJustification = true, allowCustomContentAndWideSize = true } = layoutBlockSupport;
-			const onJustificationChange = (value) => {
-				onChange({
-					...layout,
-					justifyContent: value
-				});
-			};
-			const justificationOptions = [
-				{
-					value: "left",
-					icon: justify_left_default,
-					label: (0, _wordpress_i18n.__)("Justify items left")
-				},
-				{
-					value: "center",
-					icon: justify_center_default,
-					label: (0, _wordpress_i18n.__)("Justify items center")
-				},
-				{
-					value: "right",
-					icon: justify_right_default,
-					label: (0, _wordpress_i18n.__)("Justify items right")
-				}
-			];
-			const [availableUnits] = useSettings("spacing.units");
-			const units = (0, _wordpress_components.__experimentalUseCustomUnits)({ availableUnits: availableUnits || [
-				"%",
-				"px",
-				"em",
-				"rem",
-				"vw"
-			] });
-			const hasLayoutValue = (key, defaultValue) => (layout?.[key] ?? defaultValue) !== (resetLayout?.[key] ?? defaultValue);
-			const resetContentSize = () => onChange(cleanEmptyObject({
-				...layout,
-				contentSize: resetLayout?.contentSize
-			}));
-			const resetWideSize = () => onChange(cleanEmptyObject({
-				...layout,
-				wideSize: resetLayout?.wideSize
-			}));
-			const resetJustification = () => onChange(cleanEmptyObject({
-				...layout,
-				justifyContent: resetLayout?.justifyContent
-			}));
-			const hasContentSizeValue = () => hasLayoutValue("contentSize");
-			const hasWideSizeValue = () => hasLayoutValue("wideSize");
-			const hasJustificationValue = () => hasLayoutValue("justifyContent", "center");
-			return /* @__PURE__ */ (0, react_jsx_runtime.jsxs)(react_jsx_runtime.Fragment, { children: [allowCustomContentAndWideSize && /* @__PURE__ */ (0, react_jsx_runtime.jsxs)(react_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.__experimentalToolsPanelItem, {
-				label: (0, _wordpress_i18n.__)("Content width"),
-				hasValue: hasContentSizeValue,
-				onDeselect: resetContentSize,
-				panelId: clientId,
-				children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.__experimentalUnitControl, {
-					label: (0, _wordpress_i18n.__)("Content width"),
-					labelPosition: "top",
-					value: contentSize === null ? "" : contentSize || wideSize || "",
-					onChange: (nextWidth) => {
-						nextWidth = 0 > parseFloat(nextWidth) ? "0" : nextWidth;
-						onChange({
-							...layout,
-							contentSize: nextWidth !== "" ? nextWidth : void 0
-						});
-					},
-					units,
-					prefix: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.__experimentalInputControlPrefixWrapper, {
-						variant: "icon",
-						children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(icon_default, { icon: align_none_default })
-					})
-				})
-			}), /* @__PURE__ */ (0, react_jsx_runtime.jsxs)(_wordpress_components.__experimentalToolsPanelItem, {
-				label: (0, _wordpress_i18n.__)("Wide width"),
-				hasValue: hasWideSizeValue,
-				onDeselect: resetWideSize,
-				panelId: clientId,
-				children: [/* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.__experimentalUnitControl, {
-					label: (0, _wordpress_i18n.__)("Wide width"),
-					labelPosition: "top",
-					value: wideSize === null ? "" : wideSize || contentSize || "",
-					onChange: (nextWidth) => {
-						nextWidth = 0 > parseFloat(nextWidth) ? "0" : nextWidth;
-						onChange({
-							...layout,
-							wideSize: nextWidth !== "" ? nextWidth : void 0
-						});
-					},
-					units,
-					prefix: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.__experimentalInputControlPrefixWrapper, {
-						variant: "icon",
-						children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(icon_default, { icon: stretch_wide_default })
-					})
-				}), /* @__PURE__ */ (0, react_jsx_runtime.jsx)("p", {
-					className: "block-editor-hooks__layout-constrained-helptext",
-					children: (0, _wordpress_i18n.__)("Customize the width for all elements that are assigned to the center or wide columns.")
-				})]
-			})] }), allowJustification && /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.__experimentalToolsPanelItem, {
-				label: (0, _wordpress_i18n.__)("Justification"),
-				hasValue: hasJustificationValue,
-				onDeselect: resetJustification,
-				panelId: clientId,
-				children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.__experimentalToggleGroupControl, {
-					label: (0, _wordpress_i18n.__)("Justification"),
-					value: justifyContent,
-					onChange: onJustificationChange,
-					children: justificationOptions.map(({ value, icon, label }) => {
-						return /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.__experimentalToggleGroupControlOptionIcon, {
-							value,
-							icon,
-							label
-						}, value);
-					})
-				})
-			})] });
-		},
-		toolBarControls: function DefaultLayoutToolbarControls({ layout = {}, onChange, layoutBlockSupport, controlsGroup = "block" }) {
-			const { allowJustification = true } = layoutBlockSupport;
-			if (!allowJustification) return null;
-			return /* @__PURE__ */ (0, react_jsx_runtime.jsx)(BlockControls, {
-				group: controlsGroup,
-				__experimentalShareWithChildBlocks: true,
-				children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(DefaultLayoutJustifyContentControl, {
-					layout,
-					onChange
-				})
-			});
-		},
-		getLayoutStyle: function getLayoutStyle({ selector, layout = {}, viewportOverrides, style, blockName, hasBlockGapSupport, layoutDefinitions = LAYOUT_DEFINITIONS }) {
-			const hasViewportOverrides = viewportOverrides !== void 0;
-			const effectiveLayout = hasViewportOverrides ? {
-				...layout,
-				...viewportOverrides
-			} : layout;
-			const hasViewportOverride = (key) => Object.hasOwn(viewportOverrides || {}, key);
-			const { contentSize, wideSize, justifyContent } = effectiveLayout;
-			const blockGapStyleValue = style?.spacing?.blockGap;
-			const hasBlockGapOverride = !hasViewportOverrides || Object.hasOwn(style?.spacing || {}, "blockGap");
-			const hasBlockSpacingOverride = !hasViewportOverrides || Object.hasOwn(style?.spacing || {}, "padding");
-			let blockGapValue = "";
-			if (!shouldSkipSerialization(blockName, "spacing", "blockGap")) {
-				if (blockGapStyleValue?.top) blockGapValue = getGapCSSValue(blockGapStyleValue?.top);
-				else if (typeof blockGapStyleValue === "string") blockGapValue = getGapCSSValue(blockGapStyleValue);
-			}
-			const marginLeft = justifyContent === "left" ? "0 !important" : "auto !important";
-			const marginRight = justifyContent === "right" ? "0 !important" : "auto !important";
-			const hasJustificationOverride = hasViewportOverrides && hasViewportOverride("justifyContent");
-			const hasContentSizeOverride = hasViewportOverrides && hasViewportOverride("contentSize");
-			const hasWideSizeOverride = hasViewportOverrides && hasViewportOverride("wideSize");
-			const shouldOutputConstrainedSizes = !hasViewportOverrides || hasContentSizeOverride || hasWideSizeOverride;
-			const isResettingConstrainedSizes = hasViewportOverrides && (hasContentSizeOverride && !contentSize || hasWideSizeOverride && !wideSize);
-			const contentMaxWidth = contentSize || (wideSize && !hasContentSizeOverride ? wideSize : GLOBAL_CONTENT_SIZE);
-			const wideMaxWidth = wideSize || (contentSize && !hasWideSizeOverride ? contentSize : GLOBAL_WIDE_SIZE);
-			const constrainedSizeDeclarations = [`max-width: ${contentMaxWidth}`];
-			if (!hasViewportOverrides || hasJustificationOverride) constrainedSizeDeclarations.push(`margin-left: ${marginLeft}`, `margin-right: ${marginRight}`);
-			let output = shouldOutputConstrainedSizes && (!!contentSize || !!wideSize || isResettingConstrainedSizes) ? `
-						${appendSelectors(selector, "> :where(:not(.alignleft):not(.alignright):not(.alignfull))")} {
-						${constrainedSizeDeclarations.join("; ")};
-					}
-					${appendSelectors(selector, "> .alignwide")}  {
-						max-width: ${wideMaxWidth};
-					}
-					${appendSelectors(selector, "> .alignfull")} {
-						max-width: none;
-					}
-					` : "";
-			if (hasJustificationOverride && !shouldOutputConstrainedSizes) output += `${appendSelectors(selector, "> :where(:not(.alignleft):not(.alignright):not(.alignfull))")}
-				{ margin-left: ${marginLeft}; margin-right: ${marginRight}; }`;
-			else if (!hasViewportOverrides) {
-				if (justifyContent === "left") output += `${appendSelectors(selector, "> :where(:not(.alignleft):not(.alignright):not(.alignfull))")}
-			{ margin-left: ${marginLeft}; }`;
-				else if (justifyContent === "right") output += `${appendSelectors(selector, "> :where(:not(.alignleft):not(.alignright):not(.alignfull))")}
-			{ margin-right: ${marginRight}; }`;
-			}
-			if (hasBlockSpacingOverride && style?.spacing?.padding) (0, _wordpress_style_engine.getCSSRules)(style).forEach((rule) => {
-				if (rule.key === "paddingRight") {
-					const paddingRightValue = rule.value === "0" ? "0px" : rule.value;
-					output += `
-					${appendSelectors(selector, "> .alignfull")} {
-						margin-right: calc(${paddingRightValue} * -1);
-					}
-					`;
-				} else if (rule.key === "paddingLeft") {
-					const paddingLeftValue = rule.value === "0" ? "0px" : rule.value;
-					output += `
-					${appendSelectors(selector, "> .alignfull")} {
-						margin-left: calc(${paddingLeftValue} * -1);
-					}
-					`;
-				}
-			});
-			if (hasBlockGapSupport && hasBlockGapOverride && blockGapValue) output += getBlockGapCSS(selector, layoutDefinitions, "constrained", blockGapValue);
-			return output;
-		},
-		getOrientation() {
-			return "vertical";
-		},
-		getAlignments(layout) {
-			const alignmentInfo = getAlignmentsInfo(layout);
-			if (layout.alignments !== void 0) {
-				if (!layout.alignments.includes("none")) layout.alignments.unshift("none");
-				return layout.alignments.map((alignment) => ({
-					name: alignment,
-					info: alignmentInfo[alignment]
-				}));
-			}
-			const { contentSize, wideSize } = layout;
-			const alignments = [
-				{ name: "left" },
-				{ name: "center" },
-				{ name: "right" }
-			];
-			if (contentSize) alignments.unshift({ name: "full" });
-			if (wideSize) alignments.unshift({
-				name: "wide",
-				info: alignmentInfo.wide
-			});
-			alignments.unshift({
-				name: "none",
-				info: alignmentInfo.none
-			});
-			return alignments;
-		}
-	};
-	const POPOVER_PROPS$5 = { placement: "bottom-start" };
-	function DefaultLayoutJustifyContentControl({ layout, onChange }) {
-		const { justifyContent = "center" } = layout;
-		const onJustificationChange = (value) => {
-			onChange({
-				...layout,
-				justifyContent: value
-			});
-		};
-		return /* @__PURE__ */ (0, react_jsx_runtime.jsx)(JustifyContentControl, {
-			allowedControls: [
-				"left",
-				"center",
-				"right"
-			],
-			value: justifyContent,
-			onChange: onJustificationChange,
-			popoverProps: POPOVER_PROPS$5
-		});
-	}
-
-// packages/block-editor/build-module/layouts/grid.mjs
-	const RANGE_CONTROL_MAX_VALUES = {
-		px: 600,
-		"%": 100,
-		vw: 100,
-		vh: 100,
-		em: 38,
-		rem: 38,
-		svw: 100,
-		lvw: 100,
-		dvw: 100,
-		svh: 100,
-		lvh: 100,
-		dvh: 100,
-		vi: 100,
-		svi: 100,
-		lvi: 100,
-		dvi: 100,
-		vb: 100,
-		svb: 100,
-		lvb: 100,
-		dvb: 100,
-		vmin: 100,
-		svmin: 100,
-		lvmin: 100,
-		dvmin: 100,
-		vmax: 100,
-		svmax: 100,
-		lvmax: 100,
-		dvmax: 100,
-		cqw: 100,
-		cqh: 100,
-		cqi: 100,
-		cqb: 100,
-		cqmin: 100,
-		cqmax: 100
-	};
-	const units = [
-		{
-			value: "px",
-			label: "px",
-			default: 0
-		},
-		{
-			value: "rem",
-			label: "rem",
-			default: 0
-		},
-		{
-			value: "em",
-			label: "em",
-			default: 0
-		}
-	];
-	var grid_default = {
-		name: "grid",
-		label: (0, _wordpress_i18n.__)("Grid"),
-		hasInspectorControls() {
-			return true;
-		},
-		inspectorControls: function GridLayoutInspectorControls({ layout = {}, onChange, layoutBlockSupport = {}, resetLayout = {}, clientId }) {
-			const { allowSizingOnChildren = false } = layoutBlockSupport;
-			const showMinWidthControl = !layout?.isManualPlacement || window.__experimentalEnableGridInteractivity;
-			const showFillControl = !layout?.isManualPlacement;
-			const defaultColumnCount = layout.isManualPlacement ? 3 : void 0;
-			const hasLayoutValue = (key, defaultValue) => (layout?.[key] ?? defaultValue) !== (resetLayout?.[key] ?? defaultValue);
-			const hasColumnsAndRowsValue = () => hasLayoutValue("columnCount", defaultColumnCount) || hasLayoutValue("rowCount");
-			const hasMinimumColumnWidthValue = () => hasLayoutValue("minimumColumnWidth");
-			const hasFillValue = () => hasLayoutValue("autoFit", false);
-			const resetColumnsAndRows = () => onChange(cleanEmptyObject({
-				...layout,
-				columnCount: resetLayout?.columnCount ?? defaultColumnCount,
-				rowCount: resetLayout?.rowCount
-			}));
-			const resetMinimumColumnWidth = () => onChange(cleanEmptyObject({
-				...layout,
-				minimumColumnWidth: resetLayout?.minimumColumnWidth
-			}));
-			const resetFill = () => onChange(cleanEmptyObject({
-				...layout,
-				autoFit: resetLayout?.autoFit
-			}));
-			return /* @__PURE__ */ (0, react_jsx_runtime.jsxs)(react_jsx_runtime.Fragment, { children: [
-				/* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.__experimentalToolsPanelItem, {
-					label: (0, _wordpress_i18n.__)("Columns and rows"),
-					hasValue: hasColumnsAndRowsValue,
-					onDeselect: resetColumnsAndRows,
-					isShownByDefault: true,
-					panelId: clientId,
-					children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(GridLayoutColumnsAndRowsControl, {
-						layout,
-						onChange,
-						allowSizingOnChildren
-					})
-				}),
-				showMinWidthControl && /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.__experimentalToolsPanelItem, {
-					label: (0, _wordpress_i18n.__)("Min. column width"),
-					hasValue: hasMinimumColumnWidthValue,
-					onDeselect: resetMinimumColumnWidth,
-					isShownByDefault: true,
-					panelId: clientId,
-					children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(GridLayoutMinimumWidthControl, {
-						layout,
-						onChange
-					})
-				}),
-				showFillControl && /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.__experimentalToolsPanelItem, {
-					label: (0, _wordpress_i18n.__)("Fill available space"),
-					hasValue: hasFillValue,
-					onDeselect: resetFill,
-					panelId: clientId,
-					children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(GridLayoutFillControl, {
-						layout,
-						onChange
-					})
-				})
-			] });
-		},
-		toolBarControls: function GridLayoutToolbarControls() {
-			return null;
-		},
-		getLayoutStyle: function getLayoutStyle({ selector, layout = {}, viewportOverrides, style, blockName, hasBlockGapSupport, globalBlockGapValue, layoutDefinitions = LAYOUT_DEFINITIONS }) {
-			const hasViewportOverrides = viewportOverrides !== void 0;
-			const effectiveLayout = hasViewportOverrides ? {
-				...layout,
-				...viewportOverrides
-			} : layout;
-			const hasViewportOverride = (key) => Object.hasOwn(viewportOverrides || {}, key);
-			const { minimumColumnWidth = null, columnCount = null, rowCount = null, autoFit = false } = effectiveLayout;
-			const autoPlacement = autoFit ? "auto-fit" : "auto-fill";
-			if (minimumColumnWidth && typeof minimumColumnWidth !== "string") throw new Error("minimumColumnWidth must be a string");
-			if (columnCount && typeof columnCount !== "number") throw new Error("columnCount must be a number");
-			if (rowCount && typeof rowCount !== "number") throw new Error("rowCount must be a number");
-			if (autoFit && typeof autoFit !== "boolean") throw new Error("autoFit must be a boolean");
-			let fallbackGapValue = "1.2rem";
-			if (globalBlockGapValue) {
-				const gapBox = getGapBoxControlValueFromStyle(globalBlockGapValue);
-				fallbackGapValue = getSpacingPresetCssVar(gapBox?.left) || getSpacingPresetCssVar(gapBox?.top) || "1.2rem";
-			}
-			const blockGapValue = style?.spacing?.blockGap && !shouldSkipSerialization(blockName, "spacing", "blockGap") ? getGapCSSValue(style?.spacing?.blockGap, fallbackGapValue) : void 0;
-			const hasBlockGapOverride = !hasViewportOverrides || Object.hasOwn(style?.spacing || {}, "blockGap");
-			let output = "";
-			const rules = [];
-			const shouldOutputGridColumns = !hasViewportOverrides || hasViewportOverride("minimumColumnWidth") || hasViewportOverride("columnCount") || hasViewportOverride("autoFit") || hasBlockGapOverride && minimumColumnWidth && columnCount > 0;
-			const shouldOutputGridRows = (!hasViewportOverrides || hasViewportOverride("rowCount")) && columnCount && rowCount;
-			if (shouldOutputGridColumns && minimumColumnWidth && columnCount > 0) {
-				const blockGapBoxControlValue = blockGapValue ? getGapBoxControlValueFromStyle(style.spacing.blockGap) : void 0;
-				let blockGapToUse = getSpacingPresetCssVar(blockGapBoxControlValue?.left) || fallbackGapValue;
-				if (blockGapToUse === "0" || blockGapToUse === 0) blockGapToUse = "0px";
-				const maxValue = `max(min( ${minimumColumnWidth}, 100%), ( 100% - (${blockGapToUse}*${columnCount - 1}) ) / ${columnCount})`;
-				rules.push(`grid-template-columns: repeat(${autoPlacement}, minmax(${maxValue}, 1fr))`);
-			} else if (shouldOutputGridColumns && columnCount) rules.push(`grid-template-columns: repeat(${columnCount}, minmax(0, 1fr))`);
-			else if (shouldOutputGridColumns) rules.push(`grid-template-columns: repeat(${autoPlacement}, minmax(min(${minimumColumnWidth || "12rem"}, 100%), 1fr))`);
-			if (shouldOutputGridColumns) {
-				const baseHasContainerType = !layout?.columnCount || layout?.columnCount && layout?.minimumColumnWidth;
-				if ((!columnCount || minimumColumnWidth) && (!hasViewportOverrides || !baseHasContainerType)) rules.push("container-type: inline-size");
-			}
-			if (shouldOutputGridRows) rules.push(`grid-template-rows: repeat(${rowCount}, minmax(1rem, 1fr))`, `aspect-ratio: ${columnCount} / ${rowCount}`);
-			if (rules.length) output = `${appendSelectors(selector)} { ${rules.join("; ")}; }`;
-			if (hasBlockGapSupport && hasBlockGapOverride && blockGapValue) output += getBlockGapCSS(selector, layoutDefinitions, "grid", blockGapValue);
-			return output;
-		},
-		getOrientation() {
-			return "horizontal";
-		},
-		capturesToolbars(layout) {
-			return !!layout?.isManualPlacement && !!window.__experimentalEnableGridInteractivity;
-		},
-		getAlignments() {
-			return [];
-		}
-	};
-	function GridLayoutMinimumWidthControl({ layout, onChange }) {
-		const { minimumColumnWidth, columnCount, isManualPlacement } = layout;
-		const value = minimumColumnWidth || (isManualPlacement || columnCount ? null : "12rem");
-		const [quantity, unit = "rem"] = (0, _wordpress_components.__experimentalParseQuantityAndUnitFromRawValue)(value);
-		const handleSliderChange = (next) => {
-			onChange({
-				...layout,
-				minimumColumnWidth: [next, unit].join("")
-			});
-		};
-		const handleUnitChange = (newUnit) => {
-			let newValue;
-			if (["em", "rem"].includes(newUnit) && unit === "px") newValue = (quantity / 16).toFixed(2) + newUnit;
-			else if (["em", "rem"].includes(unit) && newUnit === "px") newValue = Math.round(quantity * 16) + newUnit;
-			onChange({
-				...layout,
-				minimumColumnWidth: newValue
-			});
-		};
-		return /* @__PURE__ */ (0, react_jsx_runtime.jsxs)("fieldset", {
-			className: "block-editor-hooks__grid-layout-minimum-width-control",
-			children: [
-				/* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.BaseControl.VisualLabel, {
-					as: "legend",
-					children: (0, _wordpress_i18n.__)("Min. column width")
-				}),
-				/* @__PURE__ */ (0, react_jsx_runtime.jsxs)(_wordpress_components.Flex, {
-					gap: 4,
-					children: [/* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.FlexItem, {
-						isBlock: true,
-						children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.__experimentalUnitControl, {
-							onChange: (newValue) => {
-								onChange({
-									...layout,
-									minimumColumnWidth: newValue === "" ? void 0 : newValue
-								});
-							},
-							onUnitChange: handleUnitChange,
-							value,
-							units,
-							min: 0,
-							label: (0, _wordpress_i18n.__)("Minimum column width"),
-							hideLabelFromVision: true
-						})
-					}), /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.FlexItem, {
-						isBlock: true,
-						children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.RangeControl, {
-							onChange: handleSliderChange,
-							value: quantity || 0,
-							min: 0,
-							max: RANGE_CONTROL_MAX_VALUES[unit] || 600,
-							withInputField: false,
-							label: (0, _wordpress_i18n.__)("Minimum column width"),
-							hideLabelFromVision: true
-						})
-					})]
-				}),
-				/* @__PURE__ */ (0, react_jsx_runtime.jsx)("p", {
-					className: "components-base-control__help",
-					children: (0, _wordpress_i18n.__)("Columns will wrap to fewer per row when they can no longer maintain the minimum width.")
-				})
-			]
-		});
-	}
-	function GridLayoutColumnsAndRowsControl({ layout, onChange, allowSizingOnChildren }) {
-		const defaultColumnCount = void 0;
-		const { columnCount = defaultColumnCount, rowCount, isManualPlacement } = layout;
-		return /* @__PURE__ */ (0, react_jsx_runtime.jsx)(react_jsx_runtime.Fragment, { children: /* @__PURE__ */ (0, react_jsx_runtime.jsxs)("fieldset", {
-			className: "block-editor-hooks__grid-layout-columns-and-rows-controls",
-			children: [!isManualPlacement && /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.BaseControl.VisualLabel, {
-				as: "legend",
-				children: (0, _wordpress_i18n.__)("Max. columns")
-			}), /* @__PURE__ */ (0, react_jsx_runtime.jsxs)(_wordpress_components.Flex, {
-				gap: 4,
-				children: [/* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.FlexItem, {
-					isBlock: true,
-					children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.__experimentalNumberControl, {
-						onChange: (value) => {
-							const newColumnCount = value === "" || value === "0" ? isManualPlacement ? 1 : void 0 : parseInt(value, 10);
-							onChange({
-								...layout,
-								columnCount: newColumnCount
-							});
-						},
-						value: columnCount ?? "",
-						min: 1,
-						label: (0, _wordpress_i18n.__)("Columns"),
-						hideLabelFromVision: !isManualPlacement
-					})
-				}), /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.FlexItem, {
-					isBlock: true,
-					children: allowSizingOnChildren && isManualPlacement ? /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.__experimentalNumberControl, {
-						onChange: (value) => {
-							const newRowCount = value === "" || value === "0" ? 1 : parseInt(value, 10);
-							onChange({
-								...layout,
-								rowCount: newRowCount
-							});
-						},
-						value: rowCount,
-						min: 1,
-						label: (0, _wordpress_i18n.__)("Rows")
-					}) : /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.RangeControl, {
-						value: columnCount ?? 1,
-						onChange: (value) => onChange({
-							...layout,
-							columnCount: value === "" || value === "0" ? 1 : value
-						}),
-						min: 1,
-						max: 16,
-						withInputField: false,
-						label: (0, _wordpress_i18n.__)("Columns"),
-						hideLabelFromVision: true
-					})
-				})]
-			})]
-		}) });
-	}
-	function GridLayoutFillControl({ layout, onChange }) {
-		const { autoFit = false } = layout;
-		return /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.ToggleControl, {
-			label: (0, _wordpress_i18n.__)("Fill available space"),
-			help: (0, _wordpress_i18n.__)("Stretch columns to fill the available space, instead of leaving gaps when there are too few items to fill a row."),
-			checked: autoFit,
-			onChange: (value) => onChange({
-				...layout,
-				autoFit: value
-			})
-		});
-	}
-
-// packages/block-editor/build-module/layouts/index.mjs
-	const layoutTypes = [
-		flow_default,
-		flex_default,
-		constrained_default,
-		grid_default
-	];
-	/**
-	* Retrieves a layout type by name.
-	*
-	* @param {string} name - The name of the layout type.
-	* @return {Object} Layout type.
-	*/
-	function getLayoutType(name = "default") {
-		return layoutTypes.find((layoutType) => layoutType.name === name);
-	}
-	/**
-	* Retrieves the available layout types.
-	*
-	* @return {Array} Layout types.
-	*/
-	function getLayoutTypes() {
-		return layoutTypes;
-	}
-
-// packages/block-editor/build-module/components/block-list/layout.mjs
-	const defaultLayout = { type: "default" };
-	const Layout = (0, _wordpress_element.createContext)(defaultLayout);
-	Layout.displayName = "BlockLayoutContext";
-	/**
-	* Allows to define the layout.
-	*/
-	const LayoutProvider = Layout.Provider;
-	/**
-	* React hook used to retrieve the layout config.
-	*/
-	function useLayout() {
-		return (0, _wordpress_element.useContext)(Layout);
-	}
-	function LayoutStyle({ layout = {}, css, ...props }) {
-		const layoutType = getLayoutType(layout.type);
-		const [blockGapSupport] = useSettings("spacing.blockGap");
-		const hasBlockGapSupport = blockGapSupport !== null && blockGapSupport !== void 0;
-		if (layoutType) {
-			if (css) return /* @__PURE__ */ (0, react_jsx_runtime.jsx)("style", { children: css });
-			const layoutStyle = layoutType.getLayoutStyle?.({
-				hasBlockGapSupport,
-				layout,
-				...props
-			});
-			if (layoutStyle) return /* @__PURE__ */ (0, react_jsx_runtime.jsx)("style", { children: layoutStyle });
-		}
-		return null;
-	}
-
-// packages/block-editor/build-module/components/block-alignment-control/use-available-alignments.mjs
-	const EMPTY_ARRAY$18 = [];
-	const DEFAULT_CONTROLS$8 = [
-		"none",
-		"left",
-		"center",
-		"right",
-		"wide",
-		"full"
-	];
-	const WIDE_CONTROLS = ["wide", "full"];
-	function useAlignmentSettings(isNoneOnly) {
-		return (0, _wordpress_data.useSelect)((select) => {
-			if (isNoneOnly) return {
-				wideControlsEnabled: false,
-				themeSupportsLayout: false,
-				isBlockBasedTheme: false
-			};
-			const settings = select(store).getSettings();
-			return {
-				wideControlsEnabled: settings.alignWide ?? false,
-				themeSupportsLayout: settings.supportsLayout,
-				isBlockBasedTheme: settings.__unstableIsBlockBasedTheme
-			};
-		}, [isNoneOnly]);
-	}
-	/**
-	* Whether the layout of the current block's parent can be edited by the user.
-	* When it cannot, alignments the layout withholds are not something to offer
-	* a way out of, so they are not listed as unavailable. A parent without layout
-	* support has no layout setting to change, so the same applies.
-	*
-	* @return False when the parent lacks layout support or has `allowEditing` set to false.
-	*/
-	function useIsParentLayoutEditable() {
-		const { clientId } = useBlockEditContext();
-		return (0, _wordpress_data.useSelect)((select) => {
-			if (!clientId) return true;
-			const { getBlockRootClientId, getBlockName } = select(store);
-			const rootClientId = getBlockRootClientId(clientId);
-			const parentName = rootClientId && getBlockName(rootClientId);
-			if (!rootClientId || !parentName) return true;
-			const layoutSupport = (0, _wordpress_blocks.getBlockSupport)(parentName, "layout") || (0, _wordpress_blocks.getBlockSupport)(parentName, "__experimentalLayout");
-			if (!layoutSupport) return false;
-			const supportAllowEditing = layoutSupport.allowEditing;
-			if (typeof supportAllowEditing === "boolean") return supportAllowEditing;
-			return true;
-		}, [clientId]);
-	}
-	function useAvailableAlignments(controls = DEFAULT_CONTROLS$8) {
-		if (!controls.includes("none")) controls = ["none", ...controls];
-		const isNoneOnly = controls.length === 1 && controls[0] === "none";
-		const settings = useAlignmentSettings(isNoneOnly);
-		const layout = useLayout();
-		if (isNoneOnly) return EMPTY_ARRAY$18;
-		return getAvailableAlignments(controls, layout, settings);
-	}
-	/**
-	* The store-free part of `useAvailableAlignments`, so the same rules can be
-	* evaluated against more than one layout without a subscription for each.
-	*
-	* @param controls                     Alignments the block supports, including `none`.
-	* @param layout                       Layout to evaluate against.
-	* @param settings                     Editor settings from `useAlignmentSettings`.
-	* @param settings.wideControlsEnabled Whether the theme enables wide alignments.
-	* @param settings.themeSupportsLayout Whether the theme supports the layout config.
-	* @param settings.isBlockBasedTheme   Whether the theme is block based.
-	*
-	* @return The alignments the layout offers.
-	*/
-	function getAvailableAlignments(controls, layout, { wideControlsEnabled, themeSupportsLayout, isBlockBasedTheme }) {
-		const layoutType = getLayoutType(layout?.type);
-		if (themeSupportsLayout) {
-			const alignments = layoutType.getAlignments(layout, isBlockBasedTheme).filter((alignment) => controls.includes(alignment.name));
-			if (alignments.length === 1 && alignments[0].name === "none") return EMPTY_ARRAY$18;
-			return alignments;
-		}
-		if (layoutType.name !== "default" && layoutType.name !== "constrained") return EMPTY_ARRAY$18;
-		const alignments = controls.filter((control) => {
-			if (layout.alignments) return layout.alignments.includes(control);
-			if (!wideControlsEnabled && WIDE_CONTROLS.includes(control)) return false;
-			return DEFAULT_CONTROLS$8.includes(control);
-		}).map((name) => ({ name }));
-		if (alignments.length === 1 && alignments[0].name === "none") return EMPTY_ARRAY$18;
-		return alignments;
-	}
-	/**
-	* Returns the alignments a block supports, split into the ones the parent
-	* layout offers (`enabled`) and the wide alignments it does not (`unavailable`).
-	*
-	* An alignment is only `unavailable` when the block supports it, the theme
-	* offers it at the root, and the parent layout does not. The theme check is
-	* measured against the global layout settings, so a theme that sets no wide
-	* size, or no layout at all, is curating its own options rather than
-	* withholding them. Flex and Grid parents never offer alignments to anything,
-	* so under those both lists are empty.
-	*
-	* @param controls Alignments the block supports.
-	*
-	* @return The split alignments.
-	*/
-	function useAlignmentMenu(controls = DEFAULT_CONTROLS$8) {
-		if (!controls.includes("none")) controls = ["none", ...controls];
-		const isNoneOnly = controls.length === 1 && controls[0] === "none";
-		const settings = useAlignmentSettings(isNoneOnly);
-		const layout = useLayout();
-		const [globalLayout] = useSettings("layout");
-		const isParentLayoutEditable = useIsParentLayoutEditable();
-		if (isNoneOnly) return {
-			enabled: EMPTY_ARRAY$18,
-			unavailable: EMPTY_ARRAY$18
-		};
-		const enabled = getAvailableAlignments(controls, layout, settings);
-		if (!!!getAvailableAlignments(DEFAULT_CONTROLS$8, layout, settings).length || !isParentLayoutEditable) return {
-			enabled,
-			unavailable: EMPTY_ARRAY$18
-		};
-		const themeNames = getAvailableAlignments(DEFAULT_CONTROLS$8, {
-			...globalLayout,
-			type: "constrained"
-		}, settings).map(({ name }) => name);
-		const enabledNames = enabled.map(({ name }) => name);
-		return {
-			enabled,
-			unavailable: controls.filter((name) => WIDE_CONTROLS.includes(name) && themeNames.includes(name) && !enabledNames.includes(name))
-		};
-	}
-
-// packages/block-editor/build-module/components/block-alignment-control/constants.mjs
-	const BLOCK_ALIGNMENTS_CONTROLS$1 = {
-		none: {
-			icon: align_none_default,
-			title: (0, _wordpress_i18n._x)("None", "Alignment option")
-		},
-		left: {
-			icon: position_left_default,
-			title: (0, _wordpress_i18n.__)("Align left")
-		},
-		center: {
-			icon: position_center_default,
-			title: (0, _wordpress_i18n.__)("Align center")
-		},
-		right: {
-			icon: position_right_default,
-			title: (0, _wordpress_i18n.__)("Align right")
-		},
-		wide: {
-			icon: stretch_wide_default,
-			title: (0, _wordpress_i18n.__)("Wide width")
-		},
-		full: {
-			icon: stretch_full_width_default,
-			title: (0, _wordpress_i18n.__)("Full width")
-		}
-	};
-	const DEFAULT_CONTROL$1 = "none";
-
-// packages/block-editor/build-module/components/block-alignment-control/ui.mjs
-	function BlockAlignmentUI({ value, onChange, controls, isToolbar, isCollapsed = true, label = (0, _wordpress_i18n.__)("Align block"), description, constraint }) {
-		const { enabled: enabledControls, unavailable: unavailableControls } = useAlignmentMenu(controls);
-		if (!enabledControls.length) return null;
-		const menuControls = [...enabledControls];
-		const enabledNames = menuControls.map(({ name }) => name);
-		menuControls.splice(enabledNames.indexOf("none") + 1, 0, ...unavailableControls.map((name) => ({
-			name,
-			isUnavailable: true
-		})));
-		function onChangeAlignment(align) {
-			onChange([value, "none"].includes(align) ? void 0 : align);
-		}
-		const activeAlignmentControl = BLOCK_ALIGNMENTS_CONTROLS$1[value];
-		const defaultAlignmentControl = BLOCK_ALIGNMENTS_CONTROLS$1[DEFAULT_CONTROL$1];
-		const UIComponent = isToolbar ? _wordpress_components.ToolbarGroup : _wordpress_components.ToolbarDropdownMenu;
-		const commonProps = {
-			icon: activeAlignmentControl ? activeAlignmentControl.icon : defaultAlignmentControl.icon,
-			label
-		};
-		const extraProps = isToolbar ? {
-			isCollapsed,
-			controls: enabledControls.map(({ name: controlName }) => {
-				return {
-					...BLOCK_ALIGNMENTS_CONTROLS$1[controlName],
-					isActive: value === controlName || !value && controlName === "none",
-					role: isCollapsed ? "menuitemradio" : void 0,
-					onClick: () => onChangeAlignment(controlName)
-				};
-			})
-		} : {
-			toggleProps: description ? { description } : {},
-			children: ({ onClose }) => {
-				return /* @__PURE__ */ (0, react_jsx_runtime.jsxs)(react_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.MenuGroup, {
-					className: "block-editor-block-alignment-control__menu-group",
-					children: menuControls.map(({ name: controlName, info, isUnavailable }) => {
-						const { icon, title } = BLOCK_ALIGNMENTS_CONTROLS$1[controlName];
-						const isSelected = controlName === value || !value && controlName === "none";
-						return /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.MenuItem, {
-							icon,
-							iconPosition: "left",
-							className: clsx("components-dropdown-menu__menu-item", { "is-active": isSelected }),
-							isSelected,
-							disabled: isUnavailable,
-							onClick: () => {
-								onChangeAlignment(controlName);
-								onClose();
-							},
-							role: "menuitemradio",
-							info: isUnavailable ? (0, _wordpress_i18n.__)("Not available") : info,
-							children: title
-						}, controlName);
-					})
-				}), !!constraint && /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.MenuGroup, { children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.MenuItem, {
-					icon: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(block_icon_default, { icon: constraint.action.icon }),
-					iconPosition: "left",
-					info: constraint.description,
-					onClick: () => {
-						constraint.action.onClick();
-						onClose();
-					},
-					children: constraint.action.label
-				}) })] });
-			}
-		};
-		return /* @__PURE__ */ (0, react_jsx_runtime.jsx)(UIComponent, {
-			...commonProps,
-			...extraProps
-		});
-	}
-
-// packages/block-editor/build-module/components/block-alignment-control/index.mjs
-	const BlockAlignmentControl = (props) => {
-		return /* @__PURE__ */ (0, react_jsx_runtime.jsx)(BlockAlignmentUI, {
-			...props,
-			isToolbar: false
-		});
-	};
-	const BlockAlignmentToolbar = (props) => {
-		return /* @__PURE__ */ (0, react_jsx_runtime.jsx)(BlockAlignmentUI, {
-			...props,
-			isToolbar: true
-		});
-	};
-
 // node_modules/.store/@base-ui/utils@0.5.0--7My7Lubseca8je9LSEweA/node_modules/@base-ui/utils/useRefWithInit.mjs
 	const UNINITIALIZED = {};
 	/**
@@ -16297,7 +14147,7 @@ react_dom = __toESM(react_dom, 1);
 
 // node_modules/.store/@base-ui/utils@0.5.0--7My7Lubseca8je9LSEweA/node_modules/@base-ui/utils/empty.mjs
 	function NOOP$1() {}
-	const EMPTY_ARRAY$17 = Object.freeze([]);
+	const EMPTY_ARRAY$18 = Object.freeze([]);
 	const EMPTY_OBJECT$4 = Object.freeze({});
 
 // node_modules/.store/@base-ui/react@1.9.0-uHNeM94OdjIeOtpyYGvL0A/node_modules/@base-ui/react/internals/getStateAttributesProps.mjs
@@ -16632,7 +14482,7 @@ react_dom = __toESM(react_dom, 1);
 	* A React.useEffect equivalent that runs once, when the component is mounted.
 	*/
 	function useOnMount(fn) {
-		react$1.useEffect(fn, EMPTY_ARRAY$17);
+		react$1.useEffect(fn, EMPTY_ARRAY$18);
 	}
 
 // node_modules/.store/@base-ui/utils@0.5.0--7My7Lubseca8je9LSEweA/node_modules/@base-ui/utils/useAnimationFrame.mjs
@@ -22933,7 +20783,7 @@ react_dom = __toESM(react_dom, 1);
 			function isItemAvailable(index) {
 				const element = getElement(index);
 				if (element && !isElementVisible$1(element) || element?.matches(":disabled")) return false;
-				return disabledIndices == null || !isListIndexDisabled(EMPTY_ARRAY$17, index, disabledIndices);
+				return disabledIndices == null || !isListIndexDisabled(EMPTY_ARRAY$18, index, disabledIndices);
 			}
 			function getMatchingIndex(list, string, startIndex = 0) {
 				if (list.length === 0) return -1;
@@ -25628,7 +23478,7 @@ react_dom = __toESM(react_dom, 1);
 	*
 	* Documentation: [Base UI Button](https://base-ui.com/react/components/button)
 	*/
-	const Button$69 = /*#__PURE__*/ react$1.forwardRef(function Button(componentProps, forwardedRef) {
+	const Button$70 = /*#__PURE__*/ react$1.forwardRef(function Button(componentProps, forwardedRef) {
 		const { render, className, disabled = false, focusableWhenDisabled = false, nativeButton = true, style, ...elementProps } = componentProps;
 		const { getButtonProps, buttonRef } = useButton({
 			disabled,
@@ -25641,7 +23491,7 @@ react_dom = __toESM(react_dom, 1);
 			props: [elementProps, getButtonProps]
 		});
 	});
-	Button$69.displayName = "Button";
+	Button$70.displayName = "Button";
 
 // node_modules/.store/@base-ui/utils@0.5.0--7My7Lubseca8je9LSEweA/node_modules/@base-ui/utils/getDefaultFormSubmitter.mjs
 /**
@@ -26831,14 +24681,14 @@ react_dom = __toESM(react_dom, 1);
 		});
 	});
 	MenuGroupPlain.displayName = "MenuGroupPlain";
-	const MenuGroup$11 = /*#__PURE__*/ react$1.forwardRef(function MenuGroup(props, forwardedRef) {
+	const MenuGroup$13 = /*#__PURE__*/ react$1.forwardRef(function MenuGroup(props, forwardedRef) {
 		const Group = useMenuFilterImpl()?.Group ?? MenuGroupPlain;
 		return /*#__PURE__*/ (0, react_jsx_runtime.jsx)(Group, {
 			...props,
 			ref: forwardedRef
 		});
 	});
-	MenuGroup$11.displayName = "MenuGroup";
+	MenuGroup$13.displayName = "MenuGroup";
 
 // node_modules/.store/@base-ui/react@1.9.0-uHNeM94OdjIeOtpyYGvL0A/node_modules/@base-ui/react/menu/group-label/MenuGroupLabel.mjs
 /**
@@ -26910,7 +24760,7 @@ react_dom = __toESM(react_dom, 1);
 		});
 	});
 	MenuItemPlain.displayName = "MenuItemPlain";
-	const MenuItem$18 = /*#__PURE__*/ react$1.forwardRef(function MenuItem(props, forwardedRef) {
+	const MenuItem$20 = /*#__PURE__*/ react$1.forwardRef(function MenuItem(props, forwardedRef) {
 		const filterItem = useMenuFilterItem(props, forwardedRef);
 		if (!filterItem.visible) return null;
 		return /*#__PURE__*/ (0, react_jsx_runtime.jsx)(MenuItemPlain, {
@@ -26918,7 +24768,7 @@ react_dom = __toESM(react_dom, 1);
 			ref: filterItem.ref
 		});
 	});
-	MenuItem$18.displayName = "MenuItem";
+	MenuItem$20.displayName = "MenuItem";
 
 // node_modules/.store/@base-ui/react@1.9.0-uHNeM94OdjIeOtpyYGvL0A/node_modules/@base-ui/react/menu/link-item/MenuLinkItem.mjs
 	const MenuLinkItemPlain = /*#__PURE__*/ react$1.forwardRef(function MenuLinkItemPlain(componentProps, forwardedRef) {
@@ -28075,7 +25925,7 @@ react_dom = __toESM(react_dom, 1);
 			orientation,
 			triggerOrientation: virtualFocus ? "vertical" : orientation,
 			rtl: direction === "rtl",
-			disabledIndices: EMPTY_ARRAY$17,
+			disabledIndices: EMPTY_ARRAY$18,
 			onNavigate(nextActiveIndex, event) {
 				store.setActiveIndex(nextActiveIndex, getHighlightReason(event), event?.nativeEvent);
 			},
@@ -28293,7 +26143,7 @@ react_dom = __toESM(react_dom, 1);
 
 // node_modules/.store/@base-ui/react@1.9.0-uHNeM94OdjIeOtpyYGvL0A/node_modules/@base-ui/react/internals/composite/item/CompositeItem.mjs
 	function CompositeItem$1(componentProps) {
-		const { render, className, style, state = EMPTY_OBJECT$4, props = EMPTY_ARRAY$17, refs = EMPTY_ARRAY$17, metadata, stateAttributesMapping, tag = "div", ...elementProps } = componentProps;
+		const { render, className, style, state = EMPTY_OBJECT$4, props = EMPTY_ARRAY$18, refs = EMPTY_ARRAY$18, metadata, stateAttributesMapping, tag = "div", ...elementProps } = componentProps;
 		const { compositeProps, compositeRef } = useCompositeItem$1({ metadata });
 		return useRenderElement(tag, componentProps, {
 			state,
@@ -29445,7 +27295,7 @@ react_dom = __toESM(react_dom, 1);
 
 // node_modules/.store/@base-ui/react@1.9.0-uHNeM94OdjIeOtpyYGvL0A/node_modules/@base-ui/react/internals/composite/root/useCompositeRoot.mjs
 	function useCompositeRoot(params) {
-		const { loopFocus = true, orientation = "both", grid, onLoop, direction, highlightedIndex: externalHighlightedIndex, onHighlightedIndexChange: externalSetHighlightedIndex, rootRef: externalRef, enableHomeAndEndKeys = false, stopEventPropagation, disabledIndices, modifierKeys = EMPTY_ARRAY$17 } = params;
+		const { loopFocus = true, orientation = "both", grid, onLoop, direction, highlightedIndex: externalHighlightedIndex, onHighlightedIndexChange: externalSetHighlightedIndex, rootRef: externalRef, enableHomeAndEndKeys = false, stopEventPropagation, disabledIndices, modifierKeys = EMPTY_ARRAY$18 } = params;
 		const [internalHighlightedIndex, internalSetHighlightedIndex] = react$1.useState(0);
 		const isGrid = grid != null;
 		const rootRef = react$1.useRef(null);
@@ -29603,7 +27453,7 @@ react_dom = __toESM(react_dom, 1);
 
 // node_modules/.store/@base-ui/react@1.9.0-uHNeM94OdjIeOtpyYGvL0A/node_modules/@base-ui/react/internals/composite/root/CompositeRoot.mjs
 	function CompositeRoot(componentProps) {
-		const { render, className, style, refs = EMPTY_ARRAY$17, props = EMPTY_ARRAY$17, state = EMPTY_OBJECT$4, stateAttributesMapping, highlightedIndex: highlightedIndexProp, onHighlightedIndexChange: onHighlightedIndexChangeProp, orientation, grid, loopFocus, onLoop, enableHomeAndEndKeys, onMapChange: onMapChangeProp, stopEventPropagation = true, rootRef, disabledIndices, modifierKeys, highlightItemOnHover = false, tag = "div", ...elementProps } = componentProps;
+		const { render, className, style, refs = EMPTY_ARRAY$18, props = EMPTY_ARRAY$18, state = EMPTY_OBJECT$4, stateAttributesMapping, highlightedIndex: highlightedIndexProp, onHighlightedIndexChange: onHighlightedIndexChangeProp, orientation, grid, loopFocus, onLoop, enableHomeAndEndKeys, onMapChange: onMapChangeProp, stopEventPropagation = true, rootRef, disabledIndices, modifierKeys, highlightItemOnHover = false, tag = "div", ...elementProps } = componentProps;
 		const direction = useDirection();
 		const { props: defaultProps, highlightedIndex, onHighlightedIndexChange, elementsRef, onMapChange: onMapChangeUnwrapped, relayKeyboardEvent } = useCompositeRoot({
 			grid,
@@ -30429,7 +28279,7 @@ react_dom = __toESM(react_dom, 1);
 		const name = fieldName ?? nameProp;
 		const [value, setValueUnwrapped] = useControlled({
 			controlled: valueProp,
-			default: multiple ? defaultValue ?? EMPTY_ARRAY$17 : defaultValue,
+			default: multiple ? defaultValue ?? EMPTY_ARRAY$18 : defaultValue,
 			name: "Select",
 			state: "value"
 		});
@@ -30629,7 +28479,7 @@ react_dom = __toESM(react_dom, 1);
 			listRef,
 			activeIndex,
 			selectedIndex,
-			disabledIndices: EMPTY_ARRAY$17,
+			disabledIndices: EMPTY_ARRAY$18,
 			onNavigate(nextActiveIndex) {
 				if (nextActiveIndex === null && !open) return;
 				store.set("activeIndex", nextActiveIndex);
@@ -32726,7 +30576,7 @@ react_dom = __toESM(react_dom, 1);
 				orientation,
 				onHighlightedIndexChange: setHighlightedTabIndex,
 				onMapChange: setTabMap,
-				disabledIndices: EMPTY_ARRAY$17
+				disabledIndices: EMPTY_ARRAY$18
 			})
 		});
 	});
@@ -33508,12 +31358,12 @@ react_dom = __toESM(react_dom, 1);
 	* See the [Usage Guidelines](https://wordpress.github.io/gutenberg/?path=/docs/design-system-components-button-usage-guidelines--docs)
 	* for when to use `Button`, `IconButton`, `Link`, or `ButtonLink`.
 	*/
-	const Button$68 = (0, _wordpress_element.forwardRef)(function UnforwardedButton({ tone = "brand", variant = "solid", size = "default", className, focusableWhenDisabled = true, disabled, loading, loadingAnnouncement = (0, _wordpress_i18n.__)("Loading"), children, ...props }, ref) {
+	const Button$69 = (0, _wordpress_element.forwardRef)(function UnforwardedButton({ tone = "brand", variant = "solid", size = "default", className, focusableWhenDisabled = true, disabled, loading, loadingAnnouncement = (0, _wordpress_i18n.__)("Loading"), children, ...props }, ref) {
 		const mergedClassName = clsx(global_css_defense_module_default$19.button, resets_module_default$20["box-sizing"], focus_module_default$7["outset-ring--focus-except-active"], variant !== "unstyled" && style_module_default$58.button, style_module_default$58[`is-${tone}`], style_module_default$58[`is-${variant}`], style_module_default$58[`is-${size}`], loading && style_module_default$58["is-loading"], className);
 		(0, _wordpress_element.useEffect)(() => {
 			if (loading && loadingAnnouncement) (0, _wordpress_a11y.speak)(loadingAnnouncement);
 		}, [loading, loadingAnnouncement]);
-		return /* @__PURE__ */ (0, react_jsx_runtime.jsxs)(Button$69, {
+		return /* @__PURE__ */ (0, react_jsx_runtime.jsxs)(Button$70, {
 			ref,
 			className: mergedClassName,
 			focusableWhenDisabled,
@@ -33683,7 +31533,7 @@ react_dom = __toESM(react_dom, 1);
 	* See the [Usage Guidelines](https://wordpress.github.io/gutenberg/?path=/docs/design-system-components-button-usage-guidelines--docs)
 	* for when to use `Button`, `IconButton`, `Link`, or `ButtonLink`.
 	*/
-	const Button$67 = Object.assign(Button$68, { 
+	const Button$68 = Object.assign(Button$69, { 
 	/**
 	* An icon component specifically designed to work well when rendered inside
 	* a `Button` component.
@@ -34600,7 +32450,7 @@ Icon: ButtonIcon });
 			"aria-labelledby": ariaLabelledBy,
 			shortcut
 		});
-		return /* @__PURE__ */ (0, react_jsx_runtime.jsx)(MenuItem$18, {
+		return /* @__PURE__ */ (0, react_jsx_runtime.jsx)(MenuItem$20, {
 			ref,
 			...itemAriaProps,
 			className: clsx(global_css_defense_module_default$17.div, resets_module_default$19["box-sizing"], style_module_default$52.item, className),
@@ -34943,7 +32793,7 @@ Icon: ButtonIcon });
 		if (useMenuGroupContext() === "radio-group") throw new Error("Menu.Group: Cannot be nested inside Menu.RadioGroup. Remove Menu.Group and put Menu.GroupLabel and Menu.RadioItem directly inside Menu.RadioGroup.");
 		return /* @__PURE__ */ (0, react_jsx_runtime.jsx)(MenuGroupContext.Provider, {
 			value: "group",
-			children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(MenuGroup$11, {
+			children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(MenuGroup$13, {
 				ref,
 				className: clsx(style_module_default$50.group, className),
 				...props
@@ -37723,7 +35573,7 @@ Icon: ButtonIcon });
 		const [element, setElement] = (0, _wordpress_element.useState)(null);
 		const mergedRef = (0, _wordpress_compose.useMergeRefs)([forwardedRef, setElement]);
 		const isTruncated = useIsTruncated(element, measurementVersion);
-		const button = /* @__PURE__ */ (0, react_jsx_runtime.jsx)(Button$67, {
+		const button = /* @__PURE__ */ (0, react_jsx_runtime.jsx)(Button$68, {
 			...isMeasurement ? getMeasurementProps(props) : mergeProps$1(props, {
 				onBlur: () => onLinkBlur(itemKey),
 				onFocus: () => onLinkFocus(itemKey)
@@ -38549,7 +36399,7 @@ Icon: ButtonIcon });
 		"overflow-trigger": "_1dfa6d9754a89449__overflow-trigger"
 	};
 	const OverflowTriggerButton = (0, _wordpress_element.forwardRef)(function UnforwardedOverflowTriggerButton({ children, className, ...props }, ref) {
-		return /* @__PURE__ */ (0, react_jsx_runtime.jsx)(Button$67, {
+		return /* @__PURE__ */ (0, react_jsx_runtime.jsx)(Button$68, {
 			...props,
 			ref,
 			className: clsx(style_module_default$32["overflow-trigger"], className),
@@ -40689,7 +38539,7 @@ Icon: ButtonIcon });
 			ref,
 			...targetProps,
 			disabled: disabled && !focusableWhenDisabled,
-			render: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(Button$67, {
+			render: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(Button$68, {
 				...restProps,
 				size,
 				"aria-label": label,
@@ -56405,6 +54255,2234 @@ Icon: ButtonIcon });
 			})
 		});
 	});
+
+// packages/block-editor/build-module/layouts/definitions.mjs
+	const LAYOUT_DEFINITIONS = {
+		default: {
+			name: "default",
+			slug: "flow",
+			className: "is-layout-flow",
+			baseStyles: [
+				{
+					selector: " > .alignleft",
+					rules: {
+						float: "left",
+						"margin-left": "0",
+						"margin-right": "2em"
+					}
+				},
+				{
+					selector: " > .alignright",
+					rules: {
+						float: "right",
+						"margin-left": "2em",
+						"margin-right": "0"
+					}
+				},
+				{
+					selector: " > .aligncenter",
+					rules: {
+						"margin-left": "auto !important",
+						"margin-right": "auto !important"
+					}
+				}
+			],
+			spacingStyles: [
+				{
+					selector: " > :first-child",
+					rules: { "margin-block-start": "0" }
+				},
+				{
+					selector: " > :last-child",
+					rules: { "margin-block-end": "0" }
+				},
+				{
+					selector: " > *",
+					rules: {
+						"margin-block-start": null,
+						"margin-block-end": "0"
+					}
+				}
+			]
+		},
+		constrained: {
+			name: "constrained",
+			slug: "constrained",
+			className: "is-layout-constrained",
+			baseStyles: [
+				{
+					selector: " > .alignleft",
+					rules: {
+						float: "left",
+						"margin-left": "0",
+						"margin-right": "2em"
+					}
+				},
+				{
+					selector: " > .alignright",
+					rules: {
+						float: "right",
+						"margin-left": "2em",
+						"margin-right": "0"
+					}
+				},
+				{
+					selector: " > .aligncenter",
+					rules: {
+						"margin-left": "auto !important",
+						"margin-right": "auto !important"
+					}
+				},
+				{
+					selector: " > :where(:not(.alignleft):not(.alignright):not(.alignfull))",
+					rules: {
+						"max-width": "var(--wp--style--global--content-size)",
+						"margin-left": "auto !important",
+						"margin-right": "auto !important"
+					}
+				},
+				{
+					selector: " > .alignwide",
+					rules: { "max-width": "var(--wp--style--global--wide-size)" }
+				}
+			],
+			spacingStyles: [
+				{
+					selector: " > :first-child",
+					rules: { "margin-block-start": "0" }
+				},
+				{
+					selector: " > :last-child",
+					rules: { "margin-block-end": "0" }
+				},
+				{
+					selector: " > *",
+					rules: {
+						"margin-block-start": null,
+						"margin-block-end": "0"
+					}
+				}
+			]
+		},
+		flex: {
+			name: "flex",
+			slug: "flex",
+			className: "is-layout-flex",
+			displayMode: "flex",
+			baseStyles: [{
+				selector: "",
+				rules: {
+					"flex-wrap": "wrap",
+					"align-items": "center"
+				}
+			}, {
+				selector: " > :is(*, div)",
+				rules: { margin: "0" }
+			}],
+			spacingStyles: [{
+				selector: "",
+				rules: { gap: null }
+			}]
+		},
+		grid: {
+			name: "grid",
+			slug: "grid",
+			className: "is-layout-grid",
+			displayMode: "grid",
+			baseStyles: [{
+				selector: " > :is(*, div)",
+				rules: { margin: "0" }
+			}],
+			spacingStyles: [{
+				selector: "",
+				rules: { gap: null }
+			}]
+		}
+	};
+
+// packages/block-editor/build-module/layouts/utils.mjs
+/**
+	* Returns a block's layout support settings, including the legacy support key.
+	*
+	* @param blockName The block type name.
+	* @return The layout support settings, if available.
+	*/
+	function getLayoutBlockSupport(blockName) {
+		if (!blockName) return;
+		return (0, _wordpress_blocks.getBlockSupport)(blockName, "layout") || (0, _wordpress_blocks.getBlockSupport)(blockName, "__experimentalLayout");
+	}
+	/**
+	* Utility to generate the proper CSS selector for layout styles.
+	*
+	* @param selectors CSS selector, also supports multiple comma-separated selectors.
+	* @param append    The string to append.
+	*
+	* @return - CSS selector.
+	*/
+	function appendSelectors(selectors, append = "") {
+		return selectors.split(",").map((subselector) => `${subselector}${append ? ` ${append}` : ""}`).join(",");
+	}
+	/**
+	* Get generated blockGap CSS rules based on layout definitions provided in theme.json
+	* Falsy values in the layout definition's spacingStyles rules will be swapped out
+	* with the provided `blockGapValue`.
+	*
+	* @param selector          The CSS selector to target for the generated rules.
+	* @param layoutDefinitions Layout definitions object.
+	* @param layoutType        The layout type (e.g. `default` or `flex`).
+	* @param blockGapValue     The current blockGap value to be applied.
+	* @return The generated CSS rules.
+	*/
+	function getBlockGapCSS(selector, layoutDefinitions = LAYOUT_DEFINITIONS, layoutType, blockGapValue) {
+		let output = "";
+		if (layoutDefinitions?.[layoutType]?.spacingStyles?.length && blockGapValue) layoutDefinitions[layoutType].spacingStyles.forEach((gapStyle) => {
+			output += `${appendSelectors(selector, gapStyle.selector.trim())} { `;
+			output += Object.entries(gapStyle.rules).map(([cssProperty, value]) => `${cssProperty}: ${value ? value : blockGapValue}`).join("; ");
+			output += "; }";
+		});
+		return output;
+	}
+	/**
+	* Helper method to assign contextual info to clarify
+	* alignment settings.
+	*
+	* Besides checking if `contentSize` and `wideSize` have a
+	* value, we now show this information only if their values
+	* are not a `css var`. This needs to change when parsing
+	* css variables land.
+	*
+	* @see https://github.com/WordPress/gutenberg/pull/34710#issuecomment-918000752
+	*
+	* @param layout The layout object.
+	* @return An object with contextual info per alignment.
+	*/
+	function getAlignmentsInfo(layout) {
+		const { contentSize, wideSize, type = "default" } = layout;
+		const alignmentInfo = {};
+		const sizeRegex = /^(?!0)\d+(px|em|rem|vw|vh|%|svw|lvw|dvw|svh|lvh|dvh|vi|svi|lvi|dvi|vb|svb|lvb|dvb|vmin|svmin|lvmin|dvmin|vmax|svmax|lvmax|dvmax|cqw|cqh|cqi|cqb|cqmin|cqmax)?$/i;
+		if (sizeRegex.test(contentSize) && type === "constrained")
+ /** translators: %s: container size (i.e. 600px etc) */
+		alignmentInfo.none = (0, _wordpress_i18n.sprintf)((0, _wordpress_i18n.__)("Max %s wide"), contentSize);
+		if (sizeRegex.test(wideSize))
+ /** translators: %s: container size (i.e. 600px etc) */
+		alignmentInfo.wide = (0, _wordpress_i18n.sprintf)((0, _wordpress_i18n.__)("Max %s wide"), wideSize);
+		return alignmentInfo;
+	}
+	/**
+	* Resolves the legacy layout shape to a typed one.
+	*
+	* Before layout types existed, a constrained layout was expressed as
+	* `inherit: true` or as bare `contentSize` / `wideSize` values with no `type`.
+	* Markup saved that way, such as a theme template's Post Content block, is
+	* still around, and consumers that read `type` alone would resolve it to the
+	* flow layout.
+	*
+	* @param layout The layout object.
+	* @return The layout, with `type: 'constrained'` set when it was
+	*         expressed in the legacy form; otherwise the same object.
+	*/
+	function normalizeLegacyLayout(layout) {
+		return layout?.inherit || layout?.contentSize || layout?.wideSize ? {
+			...layout,
+			type: "constrained"
+		} : layout;
+	}
+
+// packages/block-editor/build-module/components/preset-input-control/utils.mjs
+	const isValuePreset = (value, slug) => {
+		if (!value?.includes) return false;
+		return value === "0" || value.includes(`var:preset|${slug}|`);
+	};
+	/**
+	* Returns the slug section of the given preset string.
+	*
+	* @param value      Value to extract slug from.
+	* @param presetType Preset type slug.
+	*
+	* @return The value slug from given preset.
+	*/
+	function getPresetSlug(value, presetType) {
+		if (!value) return;
+		if (value === "0" || value === "default") return value;
+		const slug = value.match(new RegExp(`var:preset\\|${presetType}\\|(.+)`));
+		return slug ? slug[1] : void 0;
+	}
+	/**
+	* Converts preset value into a Range component value .
+	*
+	* @param presetValue Value to convert to Range value.
+	* @param presets     Array of current preset value objects.
+	* @param presetType  Preset type slug.
+	*
+	* @return The int value for use in Range control.
+	*/
+	function getSliderValueFromPreset(presetValue, presets, presetType) {
+		if (presetValue === void 0) return 0;
+		const slug = parseFloat(presetValue) === 0 ? "0" : getPresetSlug(presetValue, presetType);
+		const sliderValue = presets.findIndex((size) => {
+			return String(size.slug) === slug;
+		});
+		return sliderValue !== -1 ? sliderValue : NaN;
+	}
+	/**
+	* Converts a preset into a custom value.
+	*
+	* @param value      Value to convert
+	* @param presets    Array of the current radius preset objects
+	* @param presetType Preset type slug e.g. border-radius
+	*
+	* @return Mapping of the preset to its equivalent custom value.
+	*/
+	function getCustomValueFromPreset$1(value, presets, presetType) {
+		if (!isValuePreset(value, presetType)) return value;
+		const slug = parseFloat(value) === 0 ? "0" : getPresetSlug(value, presetType);
+		return presets.find((size) => String(size.slug) === slug)?.size;
+	}
+	/**
+	* Converts a custom value to preset value if one can be found.
+	*
+	* Returns value as-is if no match is found.
+	*
+	* @param value        Value to convert
+	* @param spacingSizes Array of the current spacing preset objects
+	* @param presetType   Preset type slug e.g. border-radius
+	*
+	* @return The preset value if it can be found.
+	*/
+	function getPresetValueFromCustomValue$1(value, spacingSizes, presetType) {
+		if (!value || isValuePreset(value, presetType) || value === "0") return value;
+		const spacingMatch = spacingSizes.find((size) => String(size.size) === String(value));
+		if (spacingMatch?.slug) return `var:preset|${presetType}|${spacingMatch.slug}`;
+		return value;
+	}
+
+// packages/block-editor/build-module/components/spacing-sizes-control/utils.mjs
+	const SPACING_PRESET_TYPE = "spacing";
+	const ALL_SIDES = [
+		"top",
+		"bottom",
+		"left",
+		"right"
+	];
+	const DEFAULT_VALUES = {
+		top: void 0,
+		right: void 0,
+		bottom: void 0,
+		left: void 0
+	};
+	const ICONS$1 = {
+		custom: sides_all_default,
+		axial: sides_all_default,
+		horizontal: sides_horizontal_default,
+		vertical: sides_vertical_default,
+		top: sides_top_default,
+		right: sides_right_default,
+		bottom: sides_bottom_default,
+		left: sides_left_default
+	};
+	const LABELS = {
+		default: (0, _wordpress_i18n.__)("Spacing control"),
+		top: (0, _wordpress_i18n.__)("Top"),
+		bottom: (0, _wordpress_i18n.__)("Bottom"),
+		left: (0, _wordpress_i18n.__)("Left"),
+		right: (0, _wordpress_i18n.__)("Right"),
+		mixed: (0, _wordpress_i18n.__)("Mixed"),
+		vertical: (0, _wordpress_i18n.__)("Vertical"),
+		horizontal: (0, _wordpress_i18n.__)("Horizontal"),
+		axial: (0, _wordpress_i18n.__)("Horizontal & vertical"),
+		custom: (0, _wordpress_i18n.__)("Custom")
+	};
+	const VIEWS = {
+		axial: "axial",
+		top: "top",
+		right: "right",
+		bottom: "bottom",
+		left: "left",
+		custom: "custom"
+	};
+	/**
+	* Checks is given value is a spacing preset.
+	*
+	* @param {string} value Value to check
+	*
+	* @return {boolean} Return true if value is string in format var:preset|spacing|.
+	*/
+	function isValueSpacingPreset(value) {
+		return isValuePreset(value, SPACING_PRESET_TYPE);
+	}
+	/**
+	* Converts a spacing preset into a custom value.
+	*
+	* @param {string} value        Value to convert
+	* @param {Array}  spacingSizes Array of the current spacing preset objects
+	*
+	* @return {string} Mapping of the spacing preset to its equivalent custom value.
+	*/
+	function getCustomValueFromPreset(value, spacingSizes) {
+		if (!isValueSpacingPreset(value)) return value;
+		const slug = getPresetSlug(value, SPACING_PRESET_TYPE);
+		return spacingSizes.find((size) => String(size.slug) === slug)?.size;
+	}
+	/**
+	* Converts a custom value to preset value if one can be found.
+	*
+	* Returns value as-is if no match is found.
+	*
+	* @param value        Value to convert
+	* @param spacingSizes Array of the current spacing preset objects
+	*
+	* @return The preset value if it can be found.
+	*/
+	function getPresetValueFromCustomValue(value, spacingSizes) {
+		if (!value || isValueSpacingPreset(value) || value === "0") return value;
+		const spacingMatch = spacingSizes.find((size) => String(size.size) === String(value));
+		if (spacingMatch?.slug) return `var:preset|spacing|${spacingMatch.slug}`;
+		return value;
+	}
+	/**
+	* Converts a spacing preset into a custom value.
+	*
+	* @param {string} value Value to convert.
+	*
+	* @return {string | undefined} CSS var string for given spacing preset value.
+	*/
+	function getSpacingPresetCssVar(value) {
+		if (!value || typeof value !== "string") return;
+		const slug = value.match(/var:preset\|spacing\|(.+)/);
+		if (!slug) return value;
+		return `var(--wp--preset--spacing--${slug[1]})`;
+	}
+	/**
+	* Determines whether a particular axis has support. If no axis is
+	* specified, this function checks if either axis is supported.
+	*
+	* @param sides Supported sides.
+	* @param axis  Which axis to check.
+	*
+	* @return Whether there is support for the specified axis or both axes.
+	*/
+	function hasAxisSupport(sides, axis) {
+		if (!sides || !sides.length) return false;
+		const hasHorizontalSupport = sides.includes("horizontal") || sides.includes("left") && sides.includes("right");
+		const hasVerticalSupport = sides.includes("vertical") || sides.includes("top") && sides.includes("bottom");
+		if (axis === "horizontal") return hasHorizontalSupport;
+		if (axis === "vertical") return hasVerticalSupport;
+		return hasHorizontalSupport || hasVerticalSupport;
+	}
+	/**
+	* Checks if the supported sides are balanced for each axis.
+	* - Horizontal - both left and right sides are supported.
+	* - Vertical - both top and bottom are supported.
+	*
+	* @param sides The supported sides which may be axes as well.
+	*
+	* @return Whether or not the supported sides are balanced.
+	*/
+	function hasBalancedSidesSupport(sides = []) {
+		const counts = {
+			top: 0,
+			right: 0,
+			bottom: 0,
+			left: 0
+		};
+		sides.forEach((side) => counts[side] += 1);
+		return (counts.top + counts.bottom) % 2 === 0 && (counts.left + counts.right) % 2 === 0;
+	}
+	/**
+	* Determines which view the SpacingSizesControl should default to on its
+	* first render; Axial, Custom, or Single side.
+	*
+	* @param values Current side values.
+	* @param sides  Supported sides.
+	*
+	* @return View to display.
+	*/
+	function getInitialView(values = {}, sides) {
+		const { top, right, bottom, left } = values;
+		const sideValues = [
+			top,
+			right,
+			bottom,
+			left
+		].filter(Boolean);
+		const hasMatchingAxialValues = top === bottom && left === right && (!!top || !!left);
+		const hasNoValuesAndBalancedSides = !sideValues.length && hasBalancedSidesSupport(sides);
+		const hasOnlyAxialSides = sides?.includes("horizontal") && sides?.includes("vertical") && sides?.length === 2;
+		if (hasAxisSupport(sides) && (hasMatchingAxialValues || hasNoValuesAndBalancedSides)) return VIEWS.axial;
+		if (hasOnlyAxialSides && sideValues.length === 1) {
+			let side;
+			Object.entries(values).some(([key, value]) => {
+				side = key;
+				return value !== void 0;
+			});
+			return side;
+		}
+		if (sides?.length === 1 && !sideValues.length) return sides[0];
+		return VIEWS.custom;
+	}
+
+// packages/block-editor/build-module/hooks/gap.mjs
+/**
+	* Returns whether the current layout can use separate row and column gaps.
+	*
+	* @param {?Object} layout        The block instance's layout attribute.
+	* @param {?Object} defaultLayout The block's default supported layout.
+	* @return {boolean} Whether axial block gap controls should be available.
+	*/
+	function isAxialBlockGapAllowed(layout, defaultLayout) {
+		const usedLayout = normalizeLegacyLayout(layout) || defaultLayout || {};
+		return ["flex", "grid"].includes(usedLayout?.type);
+	}
+	/**
+	* Returns a BoxControl object value from a given blockGap style value.
+	* The string check is for backwards compatibility before Gutenberg supported
+	* split gap values (row and column) and the value was a string n + unit.
+	*
+	* @param {?string | ?Object} blockGapValue A block gap string or axial object value, e.g., '10px' or { top: '10px', left: '10px'}.
+	* @return {Object|null}                    A value to pass to the BoxControl component.
+	*/
+	function getGapBoxControlValueFromStyle(blockGapValue) {
+		if (!blockGapValue) return null;
+		const isValueString = typeof blockGapValue === "string";
+		return {
+			top: isValueString ? blockGapValue : blockGapValue?.top,
+			left: isValueString ? blockGapValue : blockGapValue?.left
+		};
+	}
+	/**
+	* Returns a CSS value for the `gap` property from a given blockGap style.
+	*
+	* @param {?string | ?Object} blockGapValue A block gap string or axial object value, e.g., '10px' or { top: '10px', left: '10px'}.
+	* @param {?string}           defaultValue  A default gap value.
+	* @return {string|null}                    The concatenated gap value (row and column).
+	*/
+	function getGapCSSValue(blockGapValue, defaultValue = "0") {
+		const blockGapBoxControlValue = getGapBoxControlValueFromStyle(blockGapValue);
+		if (!blockGapBoxControlValue) return null;
+		const row = getSpacingPresetCssVar(blockGapBoxControlValue?.top) || defaultValue;
+		const column = getSpacingPresetCssVar(blockGapBoxControlValue?.left) || defaultValue;
+		return row === column ? row : `${row} ${column}`;
+	}
+
+// packages/block-editor/build-module/layouts/flex.mjs
+	const justifyContentMap = {
+		left: "flex-start",
+		right: "flex-end",
+		center: "center",
+		"space-between": "space-between",
+		"space-around": "space-around",
+		"space-evenly": "space-evenly"
+	};
+	const alignItemsMap = {
+		left: "flex-start",
+		right: "flex-end",
+		center: "center",
+		stretch: "stretch"
+	};
+	const verticalAlignmentMap = {
+		top: "flex-start",
+		center: "center",
+		bottom: "flex-end",
+		stretch: "stretch",
+		"space-between": "space-between"
+	};
+	const defaultAlignments = {
+		horizontal: "center",
+		vertical: "top"
+	};
+	const verticalAlignmentOptions = {
+		top: {
+			icon: justify_top_default,
+			label: (0, _wordpress_i18n._x)("Align top", "Block vertical alignment setting")
+		},
+		center: {
+			icon: justify_center_vertical_default,
+			label: (0, _wordpress_i18n._x)("Align middle", "Block vertical alignment setting")
+		},
+		bottom: {
+			icon: justify_bottom_default,
+			label: (0, _wordpress_i18n._x)("Align bottom", "Block vertical alignment setting")
+		},
+		stretch: {
+			icon: justify_stretch_vertical_default,
+			label: (0, _wordpress_i18n._x)("Stretch to fill", "Block vertical alignment setting")
+		},
+		"space-between": {
+			icon: justify_space_between_vertical_default,
+			label: (0, _wordpress_i18n._x)("Space between", "Block vertical alignment setting")
+		}
+	};
+	const flexWrapOptions = ["wrap", "nowrap"];
+	var flex_default = {
+		name: "flex",
+		label: (0, _wordpress_i18n.__)("Flex"),
+		hasInspectorControls(layoutBlockSupport = {}) {
+			const { allowOrientation = true, allowJustification = true, allowVerticalAlignment = true, allowWrap = true } = layoutBlockSupport;
+			return allowOrientation || allowJustification || allowVerticalAlignment || allowWrap;
+		},
+		inspectorControls: function FlexLayoutInspectorControls({ layout = {}, onChange, layoutBlockSupport = {}, resetLayout = {}, clientId }) {
+			const { allowOrientation = true, allowJustification = true, allowVerticalAlignment = true, allowWrap = true } = layoutBlockSupport;
+			const hasLayoutValue = (key, defaultValue) => (layout?.[key] ?? defaultValue) !== (resetLayout?.[key] ?? defaultValue);
+			const hasJustificationValue = () => hasLayoutValue("justifyContent", "left");
+			const hasVerticalAlignmentValue = () => hasLayoutValue("verticalAlignment", getDefaultVerticalAlignment(layout));
+			const hasOrientationValue = () => hasLayoutValue("orientation", "horizontal");
+			const hasWrapValue = () => hasLayoutValue("flexWrap", "wrap");
+			const resetJustification = () => onChange(cleanEmptyObject({
+				...layout,
+				justifyContent: resetLayout?.justifyContent
+			}));
+			const resetVerticalAlignment = () => onChange(cleanEmptyObject({
+				...layout,
+				verticalAlignment: getCompatibleVerticalAlignment(resetLayout?.verticalAlignment, layout?.orientation)
+			}));
+			const resetOrientation = () => {
+				const { verticalAlignment, justifyContent } = layout;
+				const nextOrientation = resetLayout?.orientation;
+				const isHorizontal = !nextOrientation || nextOrientation === "horizontal";
+				onChange(cleanEmptyObject({
+					...layout,
+					orientation: nextOrientation,
+					verticalAlignment: resetLayout?.verticalAlignment ?? (isHorizontal && verticalAlignment === "space-between" ? "center" : verticalAlignment),
+					justifyContent: resetLayout?.justifyContent ?? (isHorizontal && justifyContent === "stretch" ? "left" : justifyContent)
+				}));
+			};
+			const resetWrap = () => onChange(cleanEmptyObject({
+				...layout,
+				flexWrap: resetLayout?.flexWrap
+			}));
+			return /* @__PURE__ */ (0, react_jsx_runtime.jsxs)(react_jsx_runtime.Fragment, { children: [
+				(allowJustification || allowOrientation) && /* @__PURE__ */ (0, react_jsx_runtime.jsxs)(_wordpress_components.Flex, {
+					align: "flex-start",
+					className: "block-editor-hooks__flex-layout-controls",
+					gap: 4,
+					justify: "flex-start",
+					children: [allowJustification && /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.__experimentalToolsPanelItem, {
+						className: "block-editor-hooks__flex-layout-justification-item",
+						label: (0, _wordpress_i18n.__)("Justification"),
+						hasValue: hasJustificationValue,
+						onDeselect: resetJustification,
+						isShownByDefault: true,
+						panelId: clientId,
+						children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(FlexLayoutJustifyContentControl, {
+							layout,
+							onChange
+						})
+					}), allowOrientation && /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.__experimentalToolsPanelItem, {
+						className: "block-editor-hooks__flex-layout-orientation-item",
+						label: (0, _wordpress_i18n.__)("Orientation"),
+						hasValue: hasOrientationValue,
+						onDeselect: resetOrientation,
+						isShownByDefault: true,
+						panelId: clientId,
+						children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(OrientationControl, {
+							layout,
+							onChange
+						})
+					})]
+				}),
+				allowVerticalAlignment && /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.__experimentalToolsPanelItem, {
+					label: (0, _wordpress_i18n.__)("Alignment"),
+					hasValue: hasVerticalAlignmentValue,
+					onDeselect: resetVerticalAlignment,
+					panelId: clientId,
+					children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(FlexLayoutVerticalAlignmentControl, {
+						layout,
+						onChange
+					})
+				}),
+				allowWrap && /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.__experimentalToolsPanelItem, {
+					label: (0, _wordpress_i18n.__)("Wrapping"),
+					hasValue: hasWrapValue,
+					onDeselect: resetWrap,
+					panelId: clientId,
+					children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(FlexWrapControl, {
+						layout,
+						onChange
+					})
+				})
+			] });
+		},
+		toolBarControls: function FlexLayoutToolbarControls({ layout = {}, onChange, layoutBlockSupport, controlsGroup = "block" }) {
+			const { allowVerticalAlignment = true, allowJustification = true } = layoutBlockSupport;
+			if (!allowJustification && !allowVerticalAlignment) return null;
+			return /* @__PURE__ */ (0, react_jsx_runtime.jsxs)(BlockControls, {
+				group: controlsGroup,
+				__experimentalShareWithChildBlocks: true,
+				children: [allowJustification && /* @__PURE__ */ (0, react_jsx_runtime.jsx)(FlexLayoutJustifyContentControl, {
+					layout,
+					onChange,
+					isToolbar: true
+				}), allowVerticalAlignment && /* @__PURE__ */ (0, react_jsx_runtime.jsx)(FlexLayoutVerticalAlignmentControl, {
+					layout,
+					onChange,
+					isToolbar: true
+				})]
+			});
+		},
+		getLayoutStyle: function getLayoutStyle({ selector, layout = {}, viewportOverrides, style, blockName, hasBlockGapSupport, globalBlockGapValue, layoutDefinitions = LAYOUT_DEFINITIONS }) {
+			const hasViewportOverrides = viewportOverrides !== void 0;
+			const effectiveLayout = hasViewportOverrides ? {
+				...layout,
+				...viewportOverrides
+			} : layout;
+			const hasViewportOverride = (key) => Object.hasOwn(viewportOverrides || {}, key);
+			const { orientation = "horizontal" } = effectiveLayout;
+			let fallbackGapValue = "0.5em";
+			if (globalBlockGapValue) {
+				const gapBox = getGapBoxControlValueFromStyle(globalBlockGapValue);
+				fallbackGapValue = getSpacingPresetCssVar(gapBox?.left) || getSpacingPresetCssVar(gapBox?.top) || "0.5em";
+			}
+			const blockGapValue = style?.spacing?.blockGap && !shouldSkipSerialization(blockName, "spacing", "blockGap") ? getGapCSSValue(style?.spacing?.blockGap, fallbackGapValue) : void 0;
+			const hasBlockGapOverride = !hasViewportOverrides || Object.hasOwn(style?.spacing || {}, "blockGap");
+			const justifyContent = justifyContentMap[effectiveLayout.justifyContent];
+			const flexWrap = flexWrapOptions.includes(effectiveLayout.flexWrap) ? effectiveLayout.flexWrap : "wrap";
+			const verticalAlignment = verticalAlignmentMap[effectiveLayout.verticalAlignment];
+			const alignItems = alignItemsMap[effectiveLayout.justifyContent] || alignItemsMap.left;
+			let output = "";
+			const rules = [];
+			const shouldOutputFlexWrap = !hasViewportOverrides || hasViewportOverride("flexWrap");
+			const shouldOutputFlexOrientation = !hasViewportOverrides || hasViewportOverride("orientation");
+			const shouldOutputFlexJustification = !hasViewportOverrides || hasViewportOverride("justifyContent") || hasViewportOverride("orientation");
+			const shouldOutputFlexAlignment = !hasViewportOverrides || hasViewportOverride("verticalAlignment") || hasViewportOverride("orientation");
+			if (shouldOutputFlexWrap && flexWrap && flexWrap !== "wrap") rules.push(`flex-wrap: ${flexWrap}`);
+			if (orientation === "horizontal") {
+				if (hasViewportOverride("orientation")) rules.push("flex-direction: row");
+				if (shouldOutputFlexAlignment && verticalAlignment) rules.push(`align-items: ${verticalAlignment}`);
+				if (shouldOutputFlexJustification && justifyContent) rules.push(`justify-content: ${justifyContent}`);
+			} else {
+				if (shouldOutputFlexAlignment && verticalAlignment) rules.push(`justify-content: ${verticalAlignment}`);
+				if (shouldOutputFlexOrientation) rules.push("flex-direction: column");
+				if (shouldOutputFlexJustification) rules.push(`align-items: ${alignItems}`);
+			}
+			if (rules.length) output = `${appendSelectors(selector)} {
+				${rules.join("; ")};
+			}`;
+			if (hasBlockGapSupport && hasBlockGapOverride && blockGapValue) output += getBlockGapCSS(selector, layoutDefinitions, "flex", blockGapValue);
+			return output;
+		},
+		getOrientation(layout) {
+			const { orientation = "horizontal" } = layout;
+			return orientation;
+		},
+		getAlignments() {
+			return [];
+		}
+	};
+	function getDefaultVerticalAlignment({ orientation = "horizontal" } = {}) {
+		return orientation === "horizontal" ? defaultAlignments.horizontal : defaultAlignments.vertical;
+	}
+	function getCompatibleVerticalAlignment(verticalAlignment, orientation) {
+		if (orientation === "horizontal" && verticalAlignment === "space-between" || orientation === "vertical" && verticalAlignment === "stretch") return;
+		return verticalAlignment;
+	}
+	function getVerticalAlignmentControls(orientation) {
+		return orientation === "horizontal" ? [
+			"top",
+			"center",
+			"bottom",
+			"stretch"
+		] : [
+			"top",
+			"center",
+			"bottom",
+			"space-between"
+		];
+	}
+	function FlexLayoutVerticalAlignmentControl({ layout, onChange, isToolbar = false }) {
+		const { orientation = "horizontal" } = layout;
+		const { verticalAlignment = getDefaultVerticalAlignment(layout) } = layout;
+		const onVerticalAlignmentChange = (value) => {
+			onChange({
+				...layout,
+				verticalAlignment: value
+			});
+		};
+		const controls = getVerticalAlignmentControls(orientation);
+		if (isToolbar) return /* @__PURE__ */ (0, react_jsx_runtime.jsx)(BlockVerticalAlignmentControl, {
+			onChange: onVerticalAlignmentChange,
+			value: verticalAlignment,
+			controls
+		});
+		return /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.__experimentalToggleGroupControl, {
+			label: (0, _wordpress_i18n.__)("Alignment"),
+			onChange: onVerticalAlignmentChange,
+			value: verticalAlignment,
+			className: "block-editor-hooks__flex-layout-alignment-controls",
+			children: controls.map((control) => {
+				const { icon, label } = verticalAlignmentOptions[control];
+				return /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.__experimentalToggleGroupControlOptionIcon, {
+					value: control,
+					icon,
+					label
+				}, control);
+			})
+		});
+	}
+	const POPOVER_PROPS$6 = { placement: "bottom-start" };
+	function FlexLayoutJustifyContentControl({ layout, onChange, isToolbar = false }) {
+		const { justifyContent = "left", orientation = "horizontal" } = layout;
+		const onJustificationChange = (value) => {
+			onChange({
+				...layout,
+				justifyContent: value
+			});
+		};
+		const allowedControls = [
+			"left",
+			"center",
+			"right"
+		];
+		if (orientation === "horizontal") allowedControls.push("space-between", "space-around", "space-evenly");
+		else allowedControls.push("stretch");
+		if (isToolbar) return /* @__PURE__ */ (0, react_jsx_runtime.jsx)(JustifyContentControl, {
+			allowedControls,
+			value: justifyContent,
+			onChange: onJustificationChange,
+			popoverProps: POPOVER_PROPS$6
+		});
+		const justificationOptions = [
+			{
+				value: "left",
+				label: (0, _wordpress_i18n._x)("Left", "Flex layout justification option"),
+				icon: justify_left_default
+			},
+			{
+				value: "center",
+				label: (0, _wordpress_i18n._x)("Center", "Flex layout justification option"),
+				icon: justify_center_default
+			},
+			{
+				value: "right",
+				label: (0, _wordpress_i18n._x)("Right", "Flex layout justification option"),
+				icon: justify_right_default
+			}
+		];
+		if (orientation === "horizontal") justificationOptions.push({
+			value: "space-between",
+			label: (0, _wordpress_i18n.__)("Space between"),
+			icon: justify_space_between_default
+		}, {
+			value: "space-around",
+			label: (0, _wordpress_i18n.__)("Space around"),
+			icon: justify_space_around_default
+		}, {
+			value: "space-evenly",
+			label: (0, _wordpress_i18n.__)("Space evenly"),
+			icon: justify_space_evenly_default
+		});
+		else justificationOptions.push({
+			value: "stretch",
+			label: (0, _wordpress_i18n._x)("Stretch", "Flex layout justification option"),
+			icon: justify_stretch_default
+		});
+		const selectedOption = justificationOptions.find((option) => option.value === justifyContent) ?? justificationOptions[0];
+		return /* @__PURE__ */ (0, react_jsx_runtime.jsx)(SelectControl$2, {
+			className: "block-editor-hooks__flex-layout-justification-controls",
+			label: (0, _wordpress_i18n.__)("Justification"),
+			items: justificationOptions,
+			value: selectedOption,
+			isItemEqualToValue: (item, value) => item.value === value.value,
+			onValueChange: (selectedItem) => {
+				if (selectedItem && selectedItem.value !== null) onJustificationChange(selectedItem.value);
+			},
+			children: justificationOptions.map((option) => /* @__PURE__ */ (0, react_jsx_runtime.jsx)(SelectControl$2.Item, {
+				value: option,
+				label: option.label,
+				children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(SelectControl$2.ItemLabel, { children: /* @__PURE__ */ (0, react_jsx_runtime.jsxs)(Stack, {
+					direction: "row",
+					align: "center",
+					gap: "xs",
+					children: [/* @__PURE__ */ (0, react_jsx_runtime.jsx)(Icon$13, { icon: option.icon }), option.label]
+				}) })
+			}, option.value))
+		}, orientation);
+	}
+	function FlexWrapControl({ layout, onChange }) {
+		const { flexWrap = "wrap" } = layout;
+		return /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.ToggleControl, {
+			label: (0, _wordpress_i18n.__)("Allow to wrap to multiple lines"),
+			onChange: (value) => {
+				onChange({
+					...layout,
+					flexWrap: value ? "wrap" : "nowrap"
+				});
+			},
+			checked: flexWrap === "wrap"
+		});
+	}
+	function OrientationControl({ layout, onChange }) {
+		const { orientation = "horizontal", verticalAlignment, justifyContent } = layout;
+		return /* @__PURE__ */ (0, react_jsx_runtime.jsxs)(_wordpress_components.__experimentalToggleGroupControl, {
+			className: "block-editor-hooks__flex-layout-orientation-controls",
+			label: (0, _wordpress_i18n.__)("Orientation"),
+			value: orientation,
+			onChange: (value) => {
+				let newVerticalAlignment = verticalAlignment;
+				let newJustification = justifyContent;
+				if (value === "horizontal") {
+					if (verticalAlignment === "space-between") newVerticalAlignment = "center";
+					if (justifyContent === "stretch") newJustification = "left";
+				} else {
+					if (verticalAlignment === "stretch") newVerticalAlignment = "top";
+					if (justifyContent === "space-between" || justifyContent === "space-around" || justifyContent === "space-evenly") newJustification = "left";
+				}
+				return onChange({
+					...layout,
+					orientation: value,
+					verticalAlignment: newVerticalAlignment,
+					justifyContent: newJustification
+				});
+			},
+			children: [/* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.__experimentalToggleGroupControlOptionIcon, {
+				icon: arrow_right_default,
+				value: "horizontal",
+				label: (0, _wordpress_i18n.__)("Horizontal")
+			}), /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.__experimentalToggleGroupControlOptionIcon, {
+				icon: arrow_down_default,
+				value: "vertical",
+				label: (0, _wordpress_i18n.__)("Vertical")
+			})]
+		});
+	}
+
+// packages/block-editor/build-module/layouts/flow.mjs
+	var flow_default = {
+		name: "default",
+		label: (0, _wordpress_i18n.__)("Flow"),
+		hasInspectorControls() {
+			return false;
+		},
+		inspectorControls: function DefaultLayoutInspectorControls() {
+			return null;
+		},
+		toolBarControls: function DefaultLayoutToolbarControls() {
+			return null;
+		},
+		getLayoutStyle: function getLayoutStyle({ selector, style, blockName, hasBlockGapSupport, layoutDefinitions = LAYOUT_DEFINITIONS }) {
+			const blockGapStyleValue = style?.spacing?.blockGap;
+			let blockGapValue = "";
+			if (!shouldSkipSerialization(blockName, "spacing", "blockGap")) {
+				if (blockGapStyleValue?.top) blockGapValue = getGapCSSValue(blockGapStyleValue?.top);
+				else if (typeof blockGapStyleValue === "string") blockGapValue = getGapCSSValue(blockGapStyleValue);
+			}
+			let output = "";
+			if (hasBlockGapSupport && blockGapValue) output += getBlockGapCSS(selector, layoutDefinitions, "default", blockGapValue);
+			return output;
+		},
+		getOrientation() {
+			return "vertical";
+		},
+		getAlignments(layout, isBlockBasedTheme) {
+			const alignmentInfo = getAlignmentsInfo(layout);
+			if (layout.alignments !== void 0) {
+				if (!layout.alignments.includes("none")) layout.alignments.unshift("none");
+				return layout.alignments.map((alignment) => ({
+					name: alignment,
+					info: alignmentInfo[alignment]
+				}));
+			}
+			const alignments = [
+				{ name: "left" },
+				{ name: "center" },
+				{ name: "right" }
+			];
+			if (!isBlockBasedTheme) {
+				const { contentSize, wideSize } = layout;
+				if (contentSize) alignments.unshift({ name: "full" });
+				if (wideSize) alignments.unshift({
+					name: "wide",
+					info: alignmentInfo.wide
+				});
+			}
+			alignments.unshift({
+				name: "none",
+				info: alignmentInfo.none
+			});
+			return alignments;
+		}
+	};
+
+// packages/block-editor/build-module/components/block-context/index.mjs
+	const Context = (0, _wordpress_element.createContext)({});
+	Context.displayName = "BlockContext";
+	/**
+	* Component which merges passed value with current consumed block context.
+	*
+	* @see https://github.com/WordPress/gutenberg/blob/HEAD/packages/block-editor/src/components/block-context/README.md
+	*
+	* @param {BlockContextProviderProps} props
+	*/
+	function BlockContextProvider({ value, children }) {
+		const context = (0, _wordpress_element.useContext)(Context);
+		const nextValue = (0, _wordpress_element.useMemo)(() => ({
+			...context,
+			...value
+		}), [context, value]);
+		return /* @__PURE__ */ (0, react_jsx_runtime.jsx)(Context.Provider, {
+			value: nextValue,
+			children
+		});
+	}
+
+// packages/block-editor/build-module/components/link-control/is-url-like.mjs
+/**
+	* Checks if a value is a hash/anchor link (e.g., #section).
+	*
+	* @param val The value to check.
+	* @return True if the value is a valid hash link.
+	*/
+	function isHashLink(val) {
+		return val?.startsWith("#") && (0, _wordpress_url.isValidFragment)(val);
+	}
+	/**
+	* Checks if a value is a relative path (e.g., /page, ./page, ../page).
+	*
+	* @param val The value to check.
+	* @return True if the value is a relative path.
+	*/
+	function isRelativePath(val) {
+		return val?.startsWith("/") || val?.startsWith("./") || val?.startsWith("../");
+	}
+	/**
+	* Determines whether a given value could be a URL or valid href value (like
+	* relative paths or hash links). Note this does not guarantee the value is a
+	* URL only that it looks like something that should be treated as direct entry
+	* rather than a search term. For example, just because a string has `www.` in
+	* it doesn't make it a URL, but it does make it highly likely that it will be
+	* so in the context of creating a link it makes sense to treat it like one.
+	*
+	* Examples of "URL-like" values:
+	* - URLs with protocols: `https://wordpress.org`, `mailto:test@example.com`
+	* - Domain-like strings: `www.wordpress.org`, `wordpress.org`
+	* - Relative paths: `/handbook`, `./page`, `../parent`
+	* - Hash links: `#section`
+	*
+	* @param val the candidate for being URL-like (or not).
+	*
+	* @return whether or not the value is potentially a URL.
+	*/
+	function isURLLike(val) {
+		if (val.includes(" ")) return false;
+		const protocol = (0, _wordpress_url.getProtocol)(val);
+		const protocolIsValid = (0, _wordpress_url.isValidProtocol)(protocol);
+		const mayBeTLD = hasPossibleTLD(val);
+		const isWWW = val?.startsWith("www.");
+		return protocolIsValid || isWWW || isHashLink(val) || mayBeTLD || isRelativePath(val);
+	}
+	/**
+	* Checks if a given URL has a valid Top-Level Domain (TLD).
+	*
+	* @param url       - The URL to check.
+	* @param maxLength - The maximum length of the TLD.
+	* @return Returns true if the URL has a valid TLD, false otherwise.
+	*/
+	function hasPossibleTLD(url, maxLength = 6) {
+		const cleanedURL = url.split(/[?#]/)[0];
+		return new RegExp(`(?<=\\S)\\.(?:[a-zA-Z_]{2,${maxLength}})(?:\\/|$)`).test(cleanedURL);
+	}
+
+// packages/block-editor/build-module/utils/block-bindings.mjs
+	const DEFAULT_ATTRIBUTE = "__default";
+	const PATTERN_OVERRIDES_SOURCE = "core/pattern-overrides";
+	const EMPTY_CONTEXT = {};
+	/**
+	* Assembles the context made available to a block's bindings sources: the
+	* entries of the surrounding block context declared by the block type's
+	* `usesContext`, plus the entries declared by the given sources' `usesContext`.
+	*
+	* Only entries present in the surrounding block context are copied — a
+	* declared key with no provider never becomes an own (undefined-valued) key
+	* of the result, so `key in context` checks stay meaningful.
+	*
+	* @param blockContext         The surrounding block context.
+	* @param blockTypeUsesContext The block type's declared context needs.
+	* @param sources              Block-bindings sources whose declared context to add.
+	*
+	* @return The context for resolving the block's bindings.
+	*/
+	function getBlockBindingsContext(blockContext, blockTypeUsesContext, sources) {
+		let context;
+		if (blockTypeUsesContext) {
+			for (const [key, value] of Object.entries(blockContext)) if (blockTypeUsesContext.includes(key)) {
+				if (context === void 0) context = {};
+				context[key] = value;
+			}
+		}
+		if (sources) for (const source of sources) source?.usesContext?.forEach((key) => {
+			if (key in blockContext) {
+				if (context === void 0) context = {};
+				context[key] = blockContext[key];
+			}
+		});
+		return context ?? EMPTY_CONTEXT;
+	}
+	/**
+	* Checks if the block has the `__default` binding for pattern overrides.
+	*
+	* @param bindings A block's bindings from the metadata attribute.
+	*
+	* @return Whether the block has the `__default` binding for pattern overrides.
+	*/
+	function hasPatternOverridesDefaultBinding(bindings) {
+		return bindings?.[DEFAULT_ATTRIBUTE]?.source === PATTERN_OVERRIDES_SOURCE;
+	}
+	/**
+	* Returns the bindings with the `__default` binding for pattern overrides
+	* replaced with the full-set of supported attributes. e.g.:
+	*
+	* - bindings passed in: `{ __default: { source: 'core/pattern-overrides' } }`
+	* - bindings returned: `{ content: { source: 'core/pattern-overrides' } }`
+	*
+	* @param bindings            A block's bindings from the metadata attribute.
+	* @param supportedAttributes The block's attributes which are supported by block bindings.
+	*
+	* @return The bindings with default replaced for pattern overrides.
+	*/
+	function replacePatternOverridesDefaultBinding(bindings, supportedAttributes) {
+		if (!hasPatternOverridesDefaultBinding(bindings)) return bindings;
+		const bindingsWithDefaults = {};
+		for (const attributeName of supportedAttributes) bindingsWithDefaults[attributeName] = bindings[attributeName] ? bindings[attributeName] : { source: PATTERN_OVERRIDES_SOURCE };
+		return bindingsWithDefaults;
+	}
+
+// packages/block-editor/build-module/components/block-list/private-block-context.mjs
+	const PrivateBlockContext = (0, _wordpress_element.createContext)({});
+	PrivateBlockContext.displayName = "PrivateBlockContext";
+
+// packages/block-editor/build-module/components/block-edit/edit.mjs
+	const Edit$1 = (props) => {
+		const { name } = props;
+		const blockType = (0, _wordpress_blocks.getBlockType)(name);
+		if (!blockType) return null;
+		const Component = blockType.edit || blockType.save;
+		return /* @__PURE__ */ (0, react_jsx_runtime.jsx)(Component, { ...props });
+	};
+	const EditWithFilters = (0, _wordpress_components.withFilters)("editor.BlockEdit")(Edit$1);
+	const NO_SOURCES = {};
+	const EditWithGeneratedProps = (props) => {
+		const { name, clientId, attributes, setAttributes } = props;
+		const registry = (0, _wordpress_data.useRegistry)();
+		const blockType = (0, _wordpress_blocks.getBlockType)(name);
+		const blockContext = (0, _wordpress_element.useContext)(Context);
+		const { bindableAttributes, blockBindingsSources: registeredSources = NO_SOURCES } = (0, _wordpress_element.useContext)(PrivateBlockContext);
+		const { blockBindings, context, hasPatternOverrides } = (0, _wordpress_element.useMemo)(() => {
+			return {
+				blockBindings: replacePatternOverridesDefaultBinding(attributes?.metadata?.bindings, bindableAttributes),
+				context: getBlockBindingsContext(blockContext, blockType?.usesContext, attributes?.metadata?.bindings ? Object.values(attributes.metadata.bindings).map((binding) => registeredSources[binding?.source]) : void 0),
+				hasPatternOverrides: hasPatternOverridesDefaultBinding(attributes?.metadata?.bindings)
+			};
+		}, [
+			blockType?.usesContext,
+			blockContext,
+			attributes?.metadata?.bindings,
+			bindableAttributes,
+			registeredSources
+		]);
+		const computedAttributes = (0, _wordpress_data.useSelect)((select) => {
+			if (!blockBindings) return attributes;
+			const attributesFromSources = {};
+			const blockBindingsBySource = /* @__PURE__ */ new Map();
+			for (const [attributeName, binding] of Object.entries(blockBindings)) {
+				const { source: sourceName, args: sourceArgs } = binding;
+				const source = registeredSources[sourceName];
+				if (!source || !bindableAttributes?.includes(attributeName)) continue;
+				blockBindingsBySource.set(source, {
+					...blockBindingsBySource.get(source),
+					[attributeName]: { args: sourceArgs }
+				});
+			}
+			if (blockBindingsBySource.size) for (const [source, bindings] of blockBindingsBySource) {
+				let values = {};
+				if (!source.getValues) Object.keys(bindings).forEach((attr) => {
+					values[attr] = source.label;
+				});
+				else values = source.getValues({
+					select,
+					context,
+					clientId,
+					bindings
+				});
+				for (const [attributeName, value] of Object.entries(values)) if (attributeName === "url" && (!value || !isURLLike(value))) attributesFromSources[attributeName] = null;
+				else attributesFromSources[attributeName] = value;
+			}
+			return {
+				...attributes,
+				...attributesFromSources
+			};
+		}, [
+			attributes,
+			bindableAttributes,
+			blockBindings,
+			clientId,
+			context,
+			registeredSources
+		]);
+		const setBoundAttributes = (0, _wordpress_element.useCallback)((nextAttributes) => {
+			if (!blockBindings) {
+				setAttributes(nextAttributes);
+				return;
+			}
+			registry.batch(() => {
+				const keptAttributes = { ...nextAttributes };
+				const blockBindingsBySource = /* @__PURE__ */ new Map();
+				for (const [attributeName, newValue] of Object.entries(keptAttributes)) {
+					if (!blockBindings[attributeName] || !bindableAttributes?.includes(attributeName)) continue;
+					const binding = blockBindings[attributeName];
+					const source = registeredSources[binding?.source];
+					if (!source?.setValues) continue;
+					blockBindingsBySource.set(source, {
+						...blockBindingsBySource.get(source),
+						[attributeName]: {
+							args: binding.args,
+							newValue
+						}
+					});
+					delete keptAttributes[attributeName];
+				}
+				if (blockBindingsBySource.size) for (const [source, bindings] of blockBindingsBySource) source.setValues({
+					select: registry.select,
+					dispatch: registry.dispatch,
+					context,
+					clientId,
+					bindings
+				});
+				const hasParentPattern = !!context["pattern/overrides"];
+				if (!(hasPatternOverrides && hasParentPattern) && Object.keys(keptAttributes).length) {
+					if (hasPatternOverrides) delete keptAttributes.href;
+					setAttributes(keptAttributes);
+				}
+			});
+		}, [
+			bindableAttributes,
+			blockBindings,
+			clientId,
+			context,
+			hasPatternOverrides,
+			setAttributes,
+			registeredSources,
+			registry
+		]);
+		if (!blockType) return null;
+		if (blockType.apiVersion > 1) return /* @__PURE__ */ (0, react_jsx_runtime.jsx)(EditWithFilters, {
+			...props,
+			attributes: computedAttributes,
+			context,
+			setAttributes: setBoundAttributes
+		});
+		const generatedClassName = (0, _wordpress_blocks.hasBlockSupport)(blockType, "className", true) ? (0, _wordpress_blocks.getBlockDefaultClassName)(name) : null;
+		const className = clsx(generatedClassName, attributes?.className, props.className);
+		return /* @__PURE__ */ (0, react_jsx_runtime.jsx)(EditWithFilters, {
+			...props,
+			attributes: computedAttributes,
+			className,
+			context,
+			setAttributes: setBoundAttributes
+		});
+	};
+
+// packages/block-editor/build-module/components/warning/index.mjs
+	function Warning({ className, actions, children, secondaryActions }) {
+		return /* @__PURE__ */ (0, react_jsx_runtime.jsx)("div", {
+			style: {
+				display: "contents",
+				all: "initial"
+			},
+			children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)("div", {
+				className: clsx(className, "block-editor-warning"),
+				children: /* @__PURE__ */ (0, react_jsx_runtime.jsxs)("div", {
+					className: "block-editor-warning__contents",
+					children: [/* @__PURE__ */ (0, react_jsx_runtime.jsx)("p", {
+						className: "block-editor-warning__message",
+						children
+					}), (actions?.length > 0 || secondaryActions) && /* @__PURE__ */ (0, react_jsx_runtime.jsxs)("div", {
+						className: "block-editor-warning__actions",
+						children: [actions?.length > 0 && actions.map((action, i) => /* @__PURE__ */ (0, react_jsx_runtime.jsx)("span", {
+							className: "block-editor-warning__action",
+							children: action
+						}, i)), secondaryActions && /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.DropdownMenu, {
+							className: "block-editor-warning__secondary",
+							icon: more_vertical_default,
+							label: (0, _wordpress_i18n.__)("More options"),
+							popoverProps: {
+								placement: "bottom-end",
+								className: "block-editor-warning__dropdown"
+							},
+							noIcons: true,
+							children: () => /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.MenuGroup, { children: secondaryActions.map((item, pos) => /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.MenuItem, {
+								onClick: item.onClick,
+								children: item.title
+							}, pos)) })
+						})]
+					})]
+				})
+			})
+		});
+	}
+
+// packages/block-editor/build-module/components/block-edit/multiple-usage-warning.mjs
+	function MultipleUsageWarning({ originalBlockClientId, name, onReplace }) {
+		const { selectBlock } = (0, _wordpress_data.useDispatch)(store);
+		const blockType = (0, _wordpress_blocks.getBlockType)(name);
+		return /* @__PURE__ */ (0, react_jsx_runtime.jsxs)(Warning, {
+			actions: [/* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.Button, {
+				__next40pxDefaultSize: true,
+				variant: "secondary",
+				onClick: () => selectBlock(originalBlockClientId),
+				children: (0, _wordpress_i18n.__)("Find original")
+			}, "find-original"), /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.Button, {
+				__next40pxDefaultSize: true,
+				variant: "secondary",
+				onClick: () => onReplace([]),
+				children: (0, _wordpress_i18n.__)("Remove")
+			}, "remove")],
+			children: [/* @__PURE__ */ (0, react_jsx_runtime.jsxs)("strong", { children: [blockType?.title, ": "] }), (0, _wordpress_i18n.__)("This block can only be used once.")]
+		});
+	}
+
+// packages/block-editor/build-module/components/block-edit/index.mjs
+	function BlockEdit({ mayDisplayControls, mayDisplayParentControls, mayDisplayPatternEditingControls, blockEditingMode, isPreviewMode, isMultiSelected, ...props }) {
+		const { name, isSelected, clientId, attributes = {}, __unstableLayoutClassNames } = props;
+		const { layout = null, metadata = {} } = attributes;
+		const { bindings } = metadata;
+		const layoutSupport = (0, _wordpress_blocks.hasBlockSupport)(name, "layout", false) || (0, _wordpress_blocks.hasBlockSupport)(name, "__experimentalLayout", false);
+		const isInListViewBlockSupportTree = !!useBlockEditContext()[isInListViewBlockSupportTreeKey] || (0, _wordpress_blocks.hasBlockSupport)(name, "listView") || name === "core/navigation";
+		const { originalBlockClientId } = (0, _wordpress_element.useContext)(PrivateBlockContext);
+		return /* @__PURE__ */ (0, react_jsx_runtime.jsxs)(Provider, {
+			value: (0, _wordpress_element.useMemo)(() => ({
+				name,
+				isSelected,
+				clientId,
+				layout: layoutSupport ? layout : null,
+				__unstableLayoutClassNames,
+				[mayDisplayControlsKey]: mayDisplayControls,
+				[mayDisplayParentControlsKey]: mayDisplayParentControls,
+				[mayDisplayPatternEditingControlsKey]: mayDisplayPatternEditingControls && blockEditingMode !== "disabled",
+				[blockEditingModeKey]: blockEditingMode,
+				[blockBindingsKey]: bindings,
+				[isPreviewModeKey]: isPreviewMode,
+				[isMultiSelectedKey]: isMultiSelected,
+				[isInListViewBlockSupportTreeKey]: isInListViewBlockSupportTree
+			}), [
+				name,
+				isSelected,
+				clientId,
+				layoutSupport,
+				layout,
+				__unstableLayoutClassNames,
+				mayDisplayControls,
+				mayDisplayParentControls,
+				mayDisplayPatternEditingControls,
+				blockEditingMode,
+				bindings,
+				isPreviewMode,
+				isMultiSelected,
+				isInListViewBlockSupportTree
+			]),
+			children: [/* @__PURE__ */ (0, react_jsx_runtime.jsx)(EditWithGeneratedProps, { ...props }), originalBlockClientId && /* @__PURE__ */ (0, react_jsx_runtime.jsx)(MultipleUsageWarning, {
+				originalBlockClientId,
+				name,
+				onReplace: props.onReplace
+			})]
+		});
+	}
+
+// packages/block-editor/build-module/components/use-settings/index.mjs
+/**
+	* Hook that retrieves the given settings for the block instance in use.
+	*
+	* It looks up the settings first in the block instance hierarchy.
+	* If none are found, it'll look them up in the block editor settings.
+	*
+	* @param {string[]} paths The paths to the settings.
+	* @return {any[]} Returns the values defined for the settings.
+	* @example
+	* ```js
+	* const [ fixed, sticky ] = useSettings( 'position.fixed', 'position.sticky' );
+	* ```
+	*/
+	function useSettings(...paths) {
+		const { clientId = null } = useBlockEditContext();
+		return (0, _wordpress_data.useSelect)((select) => unlock$1(select(store)).getBlockSettings(clientId, ...paths), [clientId, ...paths]);
+	}
+	/**
+	* Hook that retrieves the given setting for the block instance in use.
+	*
+	* It looks up the setting first in the block instance hierarchy.
+	* If none is found, it'll look it up in the block editor settings.
+	*
+	* @deprecated 6.5.0 Use useSettings instead.
+	*
+	* @param {string} path The path to the setting.
+	* @return {any} Returns the value defined for the setting.
+	* @example
+	* ```js
+	* const isEnabled = useSetting( 'typography.dropCap' );
+	* ```
+	*/
+	function useSetting(path) {
+		(0, _wordpress_deprecated.default)("wp.blockEditor.useSetting", {
+			since: "6.5",
+			alternative: "wp.blockEditor.useSettings",
+			hint: "The new useSettings function can retrieve multiple settings at once, with better performance."
+		});
+		const [value] = useSettings(path);
+		return value;
+	}
+
+// packages/block-editor/build-module/layouts/constrained.mjs
+	const GLOBAL_CONTENT_SIZE = "var(--wp--style--global--content-size, none)";
+	const GLOBAL_WIDE_SIZE = "var(--wp--style--global--wide-size, none)";
+	var constrained_default = {
+		name: "constrained",
+		label: (0, _wordpress_i18n.__)("Constrained"),
+		hasInspectorControls(layoutBlockSupport = {}) {
+			const { allowJustification = true, allowCustomContentAndWideSize = true } = layoutBlockSupport;
+			return allowJustification || allowCustomContentAndWideSize;
+		},
+		inspectorControls: function DefaultLayoutInspectorControls({ layout, onChange, layoutBlockSupport = {}, resetLayout = {}, clientId }) {
+			const { wideSize, contentSize, justifyContent = "center" } = layout;
+			const { allowJustification = true, allowCustomContentAndWideSize = true } = layoutBlockSupport;
+			const onJustificationChange = (value) => {
+				onChange({
+					...layout,
+					justifyContent: value
+				});
+			};
+			const justificationOptions = [
+				{
+					value: "left",
+					icon: justify_left_default,
+					label: (0, _wordpress_i18n._x)("Left", "Flex layout justification option")
+				},
+				{
+					value: "center",
+					icon: justify_center_default,
+					label: (0, _wordpress_i18n._x)("Center", "Flex layout justification option")
+				},
+				{
+					value: "right",
+					icon: justify_right_default,
+					label: (0, _wordpress_i18n._x)("Right", "Flex layout justification option")
+				}
+			];
+			const [availableUnits] = useSettings("spacing.units");
+			const units = (0, _wordpress_components.__experimentalUseCustomUnits)({ availableUnits: availableUnits || [
+				"%",
+				"px",
+				"em",
+				"rem",
+				"vw"
+			] });
+			const hasLayoutValue = (key, defaultValue) => (layout?.[key] ?? defaultValue) !== (resetLayout?.[key] ?? defaultValue);
+			const resetContentSize = () => onChange(cleanEmptyObject({
+				...layout,
+				contentSize: resetLayout?.contentSize
+			}));
+			const resetWideSize = () => onChange(cleanEmptyObject({
+				...layout,
+				wideSize: resetLayout?.wideSize
+			}));
+			const resetJustification = () => onChange(cleanEmptyObject({
+				...layout,
+				justifyContent: resetLayout?.justifyContent
+			}));
+			const hasContentSizeValue = () => hasLayoutValue("contentSize");
+			const hasWideSizeValue = () => hasLayoutValue("wideSize");
+			const hasJustificationValue = () => hasLayoutValue("justifyContent", "center");
+			return /* @__PURE__ */ (0, react_jsx_runtime.jsxs)(react_jsx_runtime.Fragment, { children: [allowCustomContentAndWideSize && /* @__PURE__ */ (0, react_jsx_runtime.jsxs)(react_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.__experimentalToolsPanelItem, {
+				label: (0, _wordpress_i18n.__)("Content width"),
+				hasValue: hasContentSizeValue,
+				onDeselect: resetContentSize,
+				panelId: clientId,
+				children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.__experimentalUnitControl, {
+					label: (0, _wordpress_i18n.__)("Content width"),
+					labelPosition: "top",
+					value: contentSize === null ? "" : contentSize || wideSize || "",
+					onChange: (nextWidth) => {
+						nextWidth = 0 > parseFloat(nextWidth) ? "0" : nextWidth;
+						onChange({
+							...layout,
+							contentSize: nextWidth !== "" ? nextWidth : void 0
+						});
+					},
+					units,
+					prefix: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.__experimentalInputControlPrefixWrapper, {
+						variant: "icon",
+						children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(icon_default, { icon: align_none_default })
+					})
+				})
+			}), /* @__PURE__ */ (0, react_jsx_runtime.jsxs)(_wordpress_components.__experimentalToolsPanelItem, {
+				label: (0, _wordpress_i18n.__)("Wide width"),
+				hasValue: hasWideSizeValue,
+				onDeselect: resetWideSize,
+				panelId: clientId,
+				children: [/* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.__experimentalUnitControl, {
+					label: (0, _wordpress_i18n.__)("Wide width"),
+					labelPosition: "top",
+					value: wideSize === null ? "" : wideSize || contentSize || "",
+					onChange: (nextWidth) => {
+						nextWidth = 0 > parseFloat(nextWidth) ? "0" : nextWidth;
+						onChange({
+							...layout,
+							wideSize: nextWidth !== "" ? nextWidth : void 0
+						});
+					},
+					units,
+					prefix: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.__experimentalInputControlPrefixWrapper, {
+						variant: "icon",
+						children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(icon_default, { icon: stretch_wide_default })
+					})
+				}), /* @__PURE__ */ (0, react_jsx_runtime.jsx)("p", {
+					className: "block-editor-hooks__layout-constrained-helptext",
+					children: (0, _wordpress_i18n.__)("Customize the width for all elements that are assigned to the center or wide columns.")
+				})]
+			})] }), allowJustification && /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.__experimentalToolsPanelItem, {
+				label: (0, _wordpress_i18n.__)("Justification"),
+				hasValue: hasJustificationValue,
+				onDeselect: resetJustification,
+				panelId: clientId,
+				children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.__experimentalToggleGroupControl, {
+					label: (0, _wordpress_i18n.__)("Justification"),
+					value: justifyContent,
+					onChange: onJustificationChange,
+					children: justificationOptions.map(({ value, icon, label }) => {
+						return /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.__experimentalToggleGroupControlOptionIcon, {
+							value,
+							icon,
+							label
+						}, value);
+					})
+				})
+			})] });
+		},
+		toolBarControls: function DefaultLayoutToolbarControls({ layout = {}, onChange, layoutBlockSupport, controlsGroup = "block" }) {
+			const { allowJustification = true } = layoutBlockSupport;
+			if (!allowJustification) return null;
+			return /* @__PURE__ */ (0, react_jsx_runtime.jsx)(BlockControls, {
+				group: controlsGroup,
+				__experimentalShareWithChildBlocks: true,
+				children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(DefaultLayoutJustifyContentControl, {
+					layout,
+					onChange
+				})
+			});
+		},
+		getLayoutStyle: function getLayoutStyle({ selector, layout = {}, viewportOverrides, style, blockName, hasBlockGapSupport, layoutDefinitions = LAYOUT_DEFINITIONS }) {
+			const hasViewportOverrides = viewportOverrides !== void 0;
+			const effectiveLayout = hasViewportOverrides ? {
+				...layout,
+				...viewportOverrides
+			} : layout;
+			const hasViewportOverride = (key) => Object.hasOwn(viewportOverrides || {}, key);
+			const { contentSize, wideSize, justifyContent } = effectiveLayout;
+			const blockGapStyleValue = style?.spacing?.blockGap;
+			const hasBlockGapOverride = !hasViewportOverrides || Object.hasOwn(style?.spacing || {}, "blockGap");
+			const hasBlockSpacingOverride = !hasViewportOverrides || Object.hasOwn(style?.spacing || {}, "padding");
+			let blockGapValue = "";
+			if (!shouldSkipSerialization(blockName, "spacing", "blockGap")) {
+				if (blockGapStyleValue?.top) blockGapValue = getGapCSSValue(blockGapStyleValue?.top);
+				else if (typeof blockGapStyleValue === "string") blockGapValue = getGapCSSValue(blockGapStyleValue);
+			}
+			const marginLeft = justifyContent === "left" ? "0 !important" : "auto !important";
+			const marginRight = justifyContent === "right" ? "0 !important" : "auto !important";
+			const hasJustificationOverride = hasViewportOverrides && hasViewportOverride("justifyContent");
+			const hasContentSizeOverride = hasViewportOverrides && hasViewportOverride("contentSize");
+			const hasWideSizeOverride = hasViewportOverrides && hasViewportOverride("wideSize");
+			const shouldOutputConstrainedSizes = !hasViewportOverrides || hasContentSizeOverride || hasWideSizeOverride;
+			const isResettingConstrainedSizes = hasViewportOverrides && (hasContentSizeOverride && !contentSize || hasWideSizeOverride && !wideSize);
+			const contentMaxWidth = contentSize || (wideSize && !hasContentSizeOverride ? wideSize : GLOBAL_CONTENT_SIZE);
+			const wideMaxWidth = wideSize || (contentSize && !hasWideSizeOverride ? contentSize : GLOBAL_WIDE_SIZE);
+			const constrainedSizeDeclarations = [`max-width: ${contentMaxWidth}`];
+			if (!hasViewportOverrides || hasJustificationOverride) constrainedSizeDeclarations.push(`margin-left: ${marginLeft}`, `margin-right: ${marginRight}`);
+			let output = shouldOutputConstrainedSizes && (!!contentSize || !!wideSize || isResettingConstrainedSizes) ? `
+						${appendSelectors(selector, "> :where(:not(.alignleft):not(.alignright):not(.alignfull))")} {
+						${constrainedSizeDeclarations.join("; ")};
+					}
+					${appendSelectors(selector, "> .alignwide")}  {
+						max-width: ${wideMaxWidth};
+					}
+					${appendSelectors(selector, "> .alignfull")} {
+						max-width: none;
+					}
+					` : "";
+			if (hasJustificationOverride && !shouldOutputConstrainedSizes) output += `${appendSelectors(selector, "> :where(:not(.alignleft):not(.alignright):not(.alignfull))")}
+				{ margin-left: ${marginLeft}; margin-right: ${marginRight}; }`;
+			else if (!hasViewportOverrides) {
+				if (justifyContent === "left") output += `${appendSelectors(selector, "> :where(:not(.alignleft):not(.alignright):not(.alignfull))")}
+			{ margin-left: ${marginLeft}; }`;
+				else if (justifyContent === "right") output += `${appendSelectors(selector, "> :where(:not(.alignleft):not(.alignright):not(.alignfull))")}
+			{ margin-right: ${marginRight}; }`;
+			}
+			if (hasBlockSpacingOverride && style?.spacing?.padding) (0, _wordpress_style_engine.getCSSRules)(style).forEach((rule) => {
+				if (rule.key === "paddingRight") {
+					const paddingRightValue = rule.value === "0" ? "0px" : rule.value;
+					output += `
+					${appendSelectors(selector, "> .alignfull")} {
+						margin-right: calc(${paddingRightValue} * -1);
+					}
+					`;
+				} else if (rule.key === "paddingLeft") {
+					const paddingLeftValue = rule.value === "0" ? "0px" : rule.value;
+					output += `
+					${appendSelectors(selector, "> .alignfull")} {
+						margin-left: calc(${paddingLeftValue} * -1);
+					}
+					`;
+				}
+			});
+			if (hasBlockGapSupport && hasBlockGapOverride && blockGapValue) output += getBlockGapCSS(selector, layoutDefinitions, "constrained", blockGapValue);
+			return output;
+		},
+		getOrientation() {
+			return "vertical";
+		},
+		getAlignments(layout) {
+			const alignmentInfo = getAlignmentsInfo(layout);
+			if (layout.alignments !== void 0) {
+				if (!layout.alignments.includes("none")) layout.alignments.unshift("none");
+				return layout.alignments.map((alignment) => ({
+					name: alignment,
+					info: alignmentInfo[alignment]
+				}));
+			}
+			const { contentSize, wideSize } = layout;
+			const alignments = [
+				{ name: "left" },
+				{ name: "center" },
+				{ name: "right" }
+			];
+			if (contentSize) alignments.unshift({ name: "full" });
+			if (wideSize) alignments.unshift({
+				name: "wide",
+				info: alignmentInfo.wide
+			});
+			alignments.unshift({
+				name: "none",
+				info: alignmentInfo.none
+			});
+			return alignments;
+		}
+	};
+	const POPOVER_PROPS$5 = { placement: "bottom-start" };
+	function DefaultLayoutJustifyContentControl({ layout, onChange }) {
+		const { justifyContent = "center" } = layout;
+		const onJustificationChange = (value) => {
+			onChange({
+				...layout,
+				justifyContent: value
+			});
+		};
+		return /* @__PURE__ */ (0, react_jsx_runtime.jsx)(JustifyContentControl, {
+			allowedControls: [
+				"left",
+				"center",
+				"right"
+			],
+			value: justifyContent,
+			onChange: onJustificationChange,
+			popoverProps: POPOVER_PROPS$5
+		});
+	}
+
+// packages/block-editor/build-module/layouts/grid.mjs
+	const RANGE_CONTROL_MAX_VALUES = {
+		px: 600,
+		"%": 100,
+		vw: 100,
+		vh: 100,
+		em: 38,
+		rem: 38,
+		svw: 100,
+		lvw: 100,
+		dvw: 100,
+		svh: 100,
+		lvh: 100,
+		dvh: 100,
+		vi: 100,
+		svi: 100,
+		lvi: 100,
+		dvi: 100,
+		vb: 100,
+		svb: 100,
+		lvb: 100,
+		dvb: 100,
+		vmin: 100,
+		svmin: 100,
+		lvmin: 100,
+		dvmin: 100,
+		vmax: 100,
+		svmax: 100,
+		lvmax: 100,
+		dvmax: 100,
+		cqw: 100,
+		cqh: 100,
+		cqi: 100,
+		cqb: 100,
+		cqmin: 100,
+		cqmax: 100
+	};
+	const units = [
+		{
+			value: "px",
+			label: "px",
+			default: 0
+		},
+		{
+			value: "rem",
+			label: "rem",
+			default: 0
+		},
+		{
+			value: "em",
+			label: "em",
+			default: 0
+		}
+	];
+	var grid_default = {
+		name: "grid",
+		label: (0, _wordpress_i18n.__)("Grid"),
+		hasInspectorControls() {
+			return true;
+		},
+		inspectorControls: function GridLayoutInspectorControls({ layout = {}, onChange, layoutBlockSupport = {}, resetLayout = {}, clientId }) {
+			const { allowSizingOnChildren = false } = layoutBlockSupport;
+			const showMinWidthControl = !layout?.isManualPlacement || window.__experimentalEnableGridInteractivity;
+			const showFillControl = !layout?.isManualPlacement;
+			const defaultColumnCount = layout.isManualPlacement ? 3 : void 0;
+			const hasLayoutValue = (key, defaultValue) => (layout?.[key] ?? defaultValue) !== (resetLayout?.[key] ?? defaultValue);
+			const hasColumnsAndRowsValue = () => hasLayoutValue("columnCount", defaultColumnCount) || hasLayoutValue("rowCount");
+			const hasMinimumColumnWidthValue = () => hasLayoutValue("minimumColumnWidth");
+			const hasFillValue = () => hasLayoutValue("autoFit", false);
+			const resetColumnsAndRows = () => onChange(cleanEmptyObject({
+				...layout,
+				columnCount: resetLayout?.columnCount ?? defaultColumnCount,
+				rowCount: resetLayout?.rowCount
+			}));
+			const resetMinimumColumnWidth = () => onChange(cleanEmptyObject({
+				...layout,
+				minimumColumnWidth: resetLayout?.minimumColumnWidth
+			}));
+			const resetFill = () => onChange(cleanEmptyObject({
+				...layout,
+				autoFit: resetLayout?.autoFit
+			}));
+			return /* @__PURE__ */ (0, react_jsx_runtime.jsxs)(react_jsx_runtime.Fragment, { children: [
+				/* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.__experimentalToolsPanelItem, {
+					label: (0, _wordpress_i18n.__)("Columns and rows"),
+					hasValue: hasColumnsAndRowsValue,
+					onDeselect: resetColumnsAndRows,
+					isShownByDefault: true,
+					panelId: clientId,
+					children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(GridLayoutColumnsAndRowsControl, {
+						layout,
+						onChange,
+						allowSizingOnChildren
+					})
+				}),
+				showMinWidthControl && /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.__experimentalToolsPanelItem, {
+					label: (0, _wordpress_i18n.__)("Min. column width"),
+					hasValue: hasMinimumColumnWidthValue,
+					onDeselect: resetMinimumColumnWidth,
+					isShownByDefault: true,
+					panelId: clientId,
+					children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(GridLayoutMinimumWidthControl, {
+						layout,
+						onChange
+					})
+				}),
+				showFillControl && /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.__experimentalToolsPanelItem, {
+					label: (0, _wordpress_i18n.__)("Fill available space"),
+					hasValue: hasFillValue,
+					onDeselect: resetFill,
+					panelId: clientId,
+					children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(GridLayoutFillControl, {
+						layout,
+						onChange
+					})
+				})
+			] });
+		},
+		toolBarControls: function GridLayoutToolbarControls() {
+			return null;
+		},
+		getLayoutStyle: function getLayoutStyle({ selector, layout = {}, viewportOverrides, style, blockName, hasBlockGapSupport, globalBlockGapValue, layoutDefinitions = LAYOUT_DEFINITIONS }) {
+			const hasViewportOverrides = viewportOverrides !== void 0;
+			const effectiveLayout = hasViewportOverrides ? {
+				...layout,
+				...viewportOverrides
+			} : layout;
+			const hasViewportOverride = (key) => Object.hasOwn(viewportOverrides || {}, key);
+			const { minimumColumnWidth = null, columnCount = null, rowCount = null, autoFit = false } = effectiveLayout;
+			const autoPlacement = autoFit ? "auto-fit" : "auto-fill";
+			if (minimumColumnWidth && typeof minimumColumnWidth !== "string") throw new Error("minimumColumnWidth must be a string");
+			if (columnCount && typeof columnCount !== "number") throw new Error("columnCount must be a number");
+			if (rowCount && typeof rowCount !== "number") throw new Error("rowCount must be a number");
+			if (autoFit && typeof autoFit !== "boolean") throw new Error("autoFit must be a boolean");
+			let fallbackGapValue = "1.2rem";
+			if (globalBlockGapValue) {
+				const gapBox = getGapBoxControlValueFromStyle(globalBlockGapValue);
+				fallbackGapValue = getSpacingPresetCssVar(gapBox?.left) || getSpacingPresetCssVar(gapBox?.top) || "1.2rem";
+			}
+			const blockGapValue = style?.spacing?.blockGap && !shouldSkipSerialization(blockName, "spacing", "blockGap") ? getGapCSSValue(style?.spacing?.blockGap, fallbackGapValue) : void 0;
+			const hasBlockGapOverride = !hasViewportOverrides || Object.hasOwn(style?.spacing || {}, "blockGap");
+			let output = "";
+			const rules = [];
+			const shouldOutputGridColumns = !hasViewportOverrides || hasViewportOverride("minimumColumnWidth") || hasViewportOverride("columnCount") || hasViewportOverride("autoFit") || hasBlockGapOverride && minimumColumnWidth && columnCount > 0;
+			const shouldOutputGridRows = (!hasViewportOverrides || hasViewportOverride("rowCount")) && columnCount && rowCount;
+			if (shouldOutputGridColumns && minimumColumnWidth && columnCount > 0) {
+				const blockGapBoxControlValue = blockGapValue ? getGapBoxControlValueFromStyle(style.spacing.blockGap) : void 0;
+				let blockGapToUse = getSpacingPresetCssVar(blockGapBoxControlValue?.left) || fallbackGapValue;
+				if (blockGapToUse === "0" || blockGapToUse === 0) blockGapToUse = "0px";
+				const maxValue = `max(min( ${minimumColumnWidth}, 100%), ( 100% - (${blockGapToUse}*${columnCount - 1}) ) / ${columnCount})`;
+				rules.push(`grid-template-columns: repeat(${autoPlacement}, minmax(${maxValue}, 1fr))`);
+			} else if (shouldOutputGridColumns && columnCount) rules.push(`grid-template-columns: repeat(${columnCount}, minmax(0, 1fr))`);
+			else if (shouldOutputGridColumns) rules.push(`grid-template-columns: repeat(${autoPlacement}, minmax(min(${minimumColumnWidth || "12rem"}, 100%), 1fr))`);
+			if (shouldOutputGridColumns) {
+				const baseHasContainerType = !layout?.columnCount || layout?.columnCount && layout?.minimumColumnWidth;
+				if ((!columnCount || minimumColumnWidth) && (!hasViewportOverrides || !baseHasContainerType)) rules.push("container-type: inline-size");
+			}
+			if (shouldOutputGridRows) rules.push(`grid-template-rows: repeat(${rowCount}, minmax(1rem, 1fr))`, `aspect-ratio: ${columnCount} / ${rowCount}`);
+			if (rules.length) output = `${appendSelectors(selector)} { ${rules.join("; ")}; }`;
+			if (hasBlockGapSupport && hasBlockGapOverride && blockGapValue) output += getBlockGapCSS(selector, layoutDefinitions, "grid", blockGapValue);
+			return output;
+		},
+		getOrientation() {
+			return "horizontal";
+		},
+		capturesToolbars(layout) {
+			return !!layout?.isManualPlacement && !!window.__experimentalEnableGridInteractivity;
+		},
+		getAlignments() {
+			return [];
+		}
+	};
+	function GridLayoutMinimumWidthControl({ layout, onChange }) {
+		const { minimumColumnWidth, columnCount, isManualPlacement } = layout;
+		const value = minimumColumnWidth || (isManualPlacement || columnCount ? null : "12rem");
+		const [quantity, unit = "rem"] = (0, _wordpress_components.__experimentalParseQuantityAndUnitFromRawValue)(value);
+		const handleSliderChange = (next) => {
+			onChange({
+				...layout,
+				minimumColumnWidth: [next, unit].join("")
+			});
+		};
+		const handleUnitChange = (newUnit) => {
+			let newValue;
+			if (["em", "rem"].includes(newUnit) && unit === "px") newValue = (quantity / 16).toFixed(2) + newUnit;
+			else if (["em", "rem"].includes(unit) && newUnit === "px") newValue = Math.round(quantity * 16) + newUnit;
+			onChange({
+				...layout,
+				minimumColumnWidth: newValue
+			});
+		};
+		return /* @__PURE__ */ (0, react_jsx_runtime.jsxs)("fieldset", {
+			className: "block-editor-hooks__grid-layout-minimum-width-control",
+			children: [
+				/* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.BaseControl.VisualLabel, {
+					as: "legend",
+					children: (0, _wordpress_i18n.__)("Min. column width")
+				}),
+				/* @__PURE__ */ (0, react_jsx_runtime.jsxs)(_wordpress_components.Flex, {
+					gap: 4,
+					children: [/* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.FlexItem, {
+						isBlock: true,
+						children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.__experimentalUnitControl, {
+							onChange: (newValue) => {
+								onChange({
+									...layout,
+									minimumColumnWidth: newValue === "" ? void 0 : newValue
+								});
+							},
+							onUnitChange: handleUnitChange,
+							value,
+							units,
+							min: 0,
+							label: (0, _wordpress_i18n.__)("Minimum column width"),
+							hideLabelFromVision: true
+						})
+					}), /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.FlexItem, {
+						isBlock: true,
+						children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.RangeControl, {
+							onChange: handleSliderChange,
+							value: quantity || 0,
+							min: 0,
+							max: RANGE_CONTROL_MAX_VALUES[unit] || 600,
+							withInputField: false,
+							label: (0, _wordpress_i18n.__)("Minimum column width"),
+							hideLabelFromVision: true
+						})
+					})]
+				}),
+				/* @__PURE__ */ (0, react_jsx_runtime.jsx)("p", {
+					className: "components-base-control__help",
+					children: (0, _wordpress_i18n.__)("Columns will wrap to fewer per row when they can no longer maintain the minimum width.")
+				})
+			]
+		});
+	}
+	function GridLayoutColumnsAndRowsControl({ layout, onChange, allowSizingOnChildren }) {
+		const defaultColumnCount = void 0;
+		const { columnCount = defaultColumnCount, rowCount, isManualPlacement } = layout;
+		return /* @__PURE__ */ (0, react_jsx_runtime.jsx)(react_jsx_runtime.Fragment, { children: /* @__PURE__ */ (0, react_jsx_runtime.jsxs)("fieldset", {
+			className: "block-editor-hooks__grid-layout-columns-and-rows-controls",
+			children: [!isManualPlacement && /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.BaseControl.VisualLabel, {
+				as: "legend",
+				children: (0, _wordpress_i18n.__)("Max. columns")
+			}), /* @__PURE__ */ (0, react_jsx_runtime.jsxs)(_wordpress_components.Flex, {
+				gap: 4,
+				children: [/* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.FlexItem, {
+					isBlock: true,
+					children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.__experimentalNumberControl, {
+						onChange: (value) => {
+							const newColumnCount = value === "" || value === "0" ? isManualPlacement ? 1 : void 0 : parseInt(value, 10);
+							onChange({
+								...layout,
+								columnCount: newColumnCount
+							});
+						},
+						value: columnCount ?? "",
+						min: 1,
+						label: (0, _wordpress_i18n.__)("Columns"),
+						hideLabelFromVision: !isManualPlacement
+					})
+				}), /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.FlexItem, {
+					isBlock: true,
+					children: allowSizingOnChildren && isManualPlacement ? /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.__experimentalNumberControl, {
+						onChange: (value) => {
+							const newRowCount = value === "" || value === "0" ? 1 : parseInt(value, 10);
+							onChange({
+								...layout,
+								rowCount: newRowCount
+							});
+						},
+						value: rowCount,
+						min: 1,
+						label: (0, _wordpress_i18n.__)("Rows")
+					}) : /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.RangeControl, {
+						value: columnCount ?? 1,
+						onChange: (value) => onChange({
+							...layout,
+							columnCount: value === "" || value === "0" ? 1 : value
+						}),
+						min: 1,
+						max: 16,
+						withInputField: false,
+						label: (0, _wordpress_i18n.__)("Columns"),
+						hideLabelFromVision: true
+					})
+				})]
+			})]
+		}) });
+	}
+	function GridLayoutFillControl({ layout, onChange }) {
+		const { autoFit = false } = layout;
+		return /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.ToggleControl, {
+			label: (0, _wordpress_i18n.__)("Fill available space"),
+			help: (0, _wordpress_i18n.__)("Stretch columns to fill the available space, instead of leaving gaps when there are too few items to fill a row."),
+			checked: autoFit,
+			onChange: (value) => onChange({
+				...layout,
+				autoFit: value
+			})
+		});
+	}
+
+// packages/block-editor/build-module/layouts/index.mjs
+	const layoutTypes = [
+		flow_default,
+		flex_default,
+		constrained_default,
+		grid_default
+	];
+	/**
+	* Retrieves a layout type by name.
+	*
+	* @param {string} name - The name of the layout type.
+	* @return {Object} Layout type.
+	*/
+	function getLayoutType(name = "default") {
+		return layoutTypes.find((layoutType) => layoutType.name === name);
+	}
+	/**
+	* Retrieves the available layout types.
+	*
+	* @return {Array} Layout types.
+	*/
+	function getLayoutTypes() {
+		return layoutTypes;
+	}
+
+// packages/block-editor/build-module/components/block-list/layout.mjs
+	const defaultLayout = { type: "default" };
+	const Layout = (0, _wordpress_element.createContext)(defaultLayout);
+	Layout.displayName = "BlockLayoutContext";
+	/**
+	* Allows to define the layout.
+	*/
+	const LayoutProvider = Layout.Provider;
+	/**
+	* React hook used to retrieve the layout config.
+	*/
+	function useLayout() {
+		return (0, _wordpress_element.useContext)(Layout);
+	}
+	function LayoutStyle({ layout = {}, css, ...props }) {
+		const layoutType = getLayoutType(layout.type);
+		const [blockGapSupport] = useSettings("spacing.blockGap");
+		const hasBlockGapSupport = blockGapSupport !== null && blockGapSupport !== void 0;
+		if (layoutType) {
+			if (css) return /* @__PURE__ */ (0, react_jsx_runtime.jsx)("style", { children: css });
+			const layoutStyle = layoutType.getLayoutStyle?.({
+				hasBlockGapSupport,
+				layout,
+				...props
+			});
+			if (layoutStyle) return /* @__PURE__ */ (0, react_jsx_runtime.jsx)("style", { children: layoutStyle });
+		}
+		return null;
+	}
+
+// packages/block-editor/build-module/components/block-alignment-control/use-available-alignments.mjs
+	const EMPTY_ARRAY$17 = [];
+	const DEFAULT_CONTROLS$8 = [
+		"none",
+		"left",
+		"center",
+		"right",
+		"wide",
+		"full"
+	];
+	const WIDE_CONTROLS = ["wide", "full"];
+	function useAlignmentSettings(isNoneOnly) {
+		return (0, _wordpress_data.useSelect)((select) => {
+			if (isNoneOnly) return {
+				wideControlsEnabled: false,
+				themeSupportsLayout: false,
+				isBlockBasedTheme: false
+			};
+			const settings = select(store).getSettings();
+			return {
+				wideControlsEnabled: settings.alignWide ?? false,
+				themeSupportsLayout: settings.supportsLayout,
+				isBlockBasedTheme: settings.__unstableIsBlockBasedTheme
+			};
+		}, [isNoneOnly]);
+	}
+	/**
+	* Whether the layout of the current block's parent can be edited by the user.
+	* When it cannot, alignments the layout withholds are not something to offer
+	* a way out of, so they are not listed as unavailable. A parent without layout
+	* support has no layout setting to change, so the same applies.
+	*
+	* @return False when the parent lacks layout support or has `allowEditing` set to false.
+	*/
+	function useIsParentLayoutEditable() {
+		const { clientId } = useBlockEditContext();
+		return (0, _wordpress_data.useSelect)((select) => {
+			if (!clientId) return true;
+			const { getBlockRootClientId, getBlockName } = select(store);
+			const rootClientId = getBlockRootClientId(clientId);
+			const parentName = rootClientId && getBlockName(rootClientId);
+			if (!rootClientId || !parentName) return true;
+			const layoutSupport = (0, _wordpress_blocks.getBlockSupport)(parentName, "layout") || (0, _wordpress_blocks.getBlockSupport)(parentName, "__experimentalLayout");
+			if (!layoutSupport) return false;
+			const supportAllowEditing = layoutSupport.allowEditing;
+			if (typeof supportAllowEditing === "boolean") return supportAllowEditing;
+			return true;
+		}, [clientId]);
+	}
+	function useAvailableAlignments(controls = DEFAULT_CONTROLS$8) {
+		if (!controls.includes("none")) controls = ["none", ...controls];
+		const isNoneOnly = controls.length === 1 && controls[0] === "none";
+		const settings = useAlignmentSettings(isNoneOnly);
+		const layout = useLayout();
+		if (isNoneOnly) return EMPTY_ARRAY$17;
+		return getAvailableAlignments(controls, layout, settings);
+	}
+	/**
+	* The store-free part of `useAvailableAlignments`, so the same rules can be
+	* evaluated against more than one layout without a subscription for each.
+	*
+	* @param controls                     Alignments the block supports, including `none`.
+	* @param layout                       Layout to evaluate against.
+	* @param settings                     Editor settings from `useAlignmentSettings`.
+	* @param settings.wideControlsEnabled Whether the theme enables wide alignments.
+	* @param settings.themeSupportsLayout Whether the theme supports the layout config.
+	* @param settings.isBlockBasedTheme   Whether the theme is block based.
+	*
+	* @return The alignments the layout offers.
+	*/
+	function getAvailableAlignments(controls, layout, { wideControlsEnabled, themeSupportsLayout, isBlockBasedTheme }) {
+		const layoutType = getLayoutType(layout?.type);
+		if (themeSupportsLayout) {
+			const alignments = layoutType.getAlignments(layout, isBlockBasedTheme).filter((alignment) => controls.includes(alignment.name));
+			if (alignments.length === 1 && alignments[0].name === "none") return EMPTY_ARRAY$17;
+			return alignments;
+		}
+		if (layoutType.name !== "default" && layoutType.name !== "constrained") return EMPTY_ARRAY$17;
+		const alignments = controls.filter((control) => {
+			if (layout.alignments) return layout.alignments.includes(control);
+			if (!wideControlsEnabled && WIDE_CONTROLS.includes(control)) return false;
+			return DEFAULT_CONTROLS$8.includes(control);
+		}).map((name) => ({ name }));
+		if (alignments.length === 1 && alignments[0].name === "none") return EMPTY_ARRAY$17;
+		return alignments;
+	}
+	/**
+	* Returns the alignments a block supports, split into the ones the parent
+	* layout offers (`enabled`) and the wide alignments it does not (`unavailable`).
+	*
+	* An alignment is only `unavailable` when the block supports it, the theme
+	* offers it at the root, and the parent layout does not. The theme check is
+	* measured against the global layout settings, so a theme that sets no wide
+	* size, or no layout at all, is curating its own options rather than
+	* withholding them. Flex and Grid parents never offer alignments to anything,
+	* so under those both lists are empty.
+	*
+	* @param controls Alignments the block supports.
+	*
+	* @return The split alignments.
+	*/
+	function useAlignmentMenu(controls = DEFAULT_CONTROLS$8) {
+		if (!controls.includes("none")) controls = ["none", ...controls];
+		const isNoneOnly = controls.length === 1 && controls[0] === "none";
+		const settings = useAlignmentSettings(isNoneOnly);
+		const layout = useLayout();
+		const [globalLayout] = useSettings("layout");
+		const isParentLayoutEditable = useIsParentLayoutEditable();
+		if (isNoneOnly) return {
+			enabled: EMPTY_ARRAY$17,
+			unavailable: EMPTY_ARRAY$17
+		};
+		const enabled = getAvailableAlignments(controls, layout, settings);
+		if (!!!getAvailableAlignments(DEFAULT_CONTROLS$8, layout, settings).length || !isParentLayoutEditable) return {
+			enabled,
+			unavailable: EMPTY_ARRAY$17
+		};
+		const themeNames = getAvailableAlignments(DEFAULT_CONTROLS$8, {
+			...globalLayout,
+			type: "constrained"
+		}, settings).map(({ name }) => name);
+		const enabledNames = enabled.map(({ name }) => name);
+		return {
+			enabled,
+			unavailable: controls.filter((name) => WIDE_CONTROLS.includes(name) && themeNames.includes(name) && !enabledNames.includes(name))
+		};
+	}
+
+// packages/block-editor/build-module/components/block-alignment-control/constants.mjs
+	const BLOCK_ALIGNMENTS_CONTROLS$1 = {
+		none: {
+			icon: align_none_default,
+			title: (0, _wordpress_i18n._x)("None", "Alignment option")
+		},
+		left: {
+			icon: position_left_default,
+			title: (0, _wordpress_i18n.__)("Align left")
+		},
+		center: {
+			icon: position_center_default,
+			title: (0, _wordpress_i18n.__)("Align center")
+		},
+		right: {
+			icon: position_right_default,
+			title: (0, _wordpress_i18n.__)("Align right")
+		},
+		wide: {
+			icon: stretch_wide_default,
+			title: (0, _wordpress_i18n.__)("Wide width")
+		},
+		full: {
+			icon: stretch_full_width_default,
+			title: (0, _wordpress_i18n.__)("Full width")
+		}
+	};
+	const DEFAULT_CONTROL$1 = "none";
+
+// packages/block-editor/build-module/components/block-alignment-control/ui.mjs
+	function BlockAlignmentUI({ value, onChange, controls, isToolbar, isCollapsed = true, label = (0, _wordpress_i18n.__)("Align block"), description, constraint }) {
+		const { enabled: enabledControls, unavailable: unavailableControls } = useAlignmentMenu(controls);
+		if (!enabledControls.length) return null;
+		const menuControls = [...enabledControls];
+		const enabledNames = menuControls.map(({ name }) => name);
+		menuControls.splice(enabledNames.indexOf("none") + 1, 0, ...unavailableControls.map((name) => ({
+			name,
+			isUnavailable: true
+		})));
+		function onChangeAlignment(align) {
+			onChange([value, "none"].includes(align) ? void 0 : align);
+		}
+		const activeAlignmentControl = BLOCK_ALIGNMENTS_CONTROLS$1[value];
+		const defaultAlignmentControl = BLOCK_ALIGNMENTS_CONTROLS$1[DEFAULT_CONTROL$1];
+		const UIComponent = isToolbar ? _wordpress_components.ToolbarGroup : _wordpress_components.ToolbarDropdownMenu;
+		const commonProps = {
+			icon: activeAlignmentControl ? activeAlignmentControl.icon : defaultAlignmentControl.icon,
+			label
+		};
+		const extraProps = isToolbar ? {
+			isCollapsed,
+			controls: enabledControls.map(({ name: controlName }) => {
+				return {
+					...BLOCK_ALIGNMENTS_CONTROLS$1[controlName],
+					isActive: value === controlName || !value && controlName === "none",
+					role: isCollapsed ? "menuitemradio" : void 0,
+					onClick: () => onChangeAlignment(controlName)
+				};
+			})
+		} : {
+			toggleProps: description ? { description } : {},
+			children: ({ onClose }) => {
+				return /* @__PURE__ */ (0, react_jsx_runtime.jsxs)(react_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.MenuGroup, {
+					className: "block-editor-block-alignment-control__menu-group",
+					children: menuControls.map(({ name: controlName, info, isUnavailable }) => {
+						const { icon, title } = BLOCK_ALIGNMENTS_CONTROLS$1[controlName];
+						const isSelected = controlName === value || !value && controlName === "none";
+						return /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.MenuItem, {
+							icon,
+							iconPosition: "left",
+							className: clsx("components-dropdown-menu__menu-item", { "is-active": isSelected }),
+							isSelected,
+							disabled: isUnavailable,
+							onClick: () => {
+								onChangeAlignment(controlName);
+								onClose();
+							},
+							role: "menuitemradio",
+							info: isUnavailable ? (0, _wordpress_i18n.__)("Not available") : info,
+							children: title
+						}, controlName);
+					})
+				}), !!constraint && /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.MenuGroup, { children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.MenuItem, {
+					icon: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(block_icon_default, { icon: constraint.action.icon }),
+					iconPosition: "left",
+					info: constraint.description,
+					onClick: () => {
+						constraint.action.onClick();
+						onClose();
+					},
+					children: constraint.action.label
+				}) })] });
+			}
+		};
+		return /* @__PURE__ */ (0, react_jsx_runtime.jsx)(UIComponent, {
+			...commonProps,
+			...extraProps
+		});
+	}
+
+// packages/block-editor/build-module/components/block-alignment-control/index.mjs
+	const BlockAlignmentControl = (props) => {
+		return /* @__PURE__ */ (0, react_jsx_runtime.jsx)(BlockAlignmentUI, {
+			...props,
+			isToolbar: false
+		});
+	};
+	const BlockAlignmentToolbar = (props) => {
+		return /* @__PURE__ */ (0, react_jsx_runtime.jsx)(BlockAlignmentUI, {
+			...props,
+			isToolbar: true
+		});
+	};
 
 // packages/block-editor/build-module/components/block-bindings/use-block-bindings-utils.mjs
 /**
@@ -73459,7 +73537,7 @@ Icon: ButtonIcon });
 	}
 	function ActionTrigger({ action, onClick, isBusy, items }) {
 		const label = getActionLabel(action, items);
-		return /* @__PURE__ */ (0, react_jsx_runtime.jsx)(Button$67, {
+		return /* @__PURE__ */ (0, react_jsx_runtime.jsx)(Button$68, {
 			variant: "outline",
 			tone: "neutral",
 			size: "compact",
@@ -73550,12 +73628,12 @@ Icon: ButtonIcon });
 					justify: "start",
 					children: isMobile ? actionsToShow.length > 0 && /* @__PURE__ */ (0, react_jsx_runtime.jsxs)(Root$13, { children: [/* @__PURE__ */ (0, react_jsx_runtime.jsx)(Trigger$5, {
 						disabled: !!actionInProgress,
-						render: /* @__PURE__ */ (0, react_jsx_runtime.jsxs)(Button$67, {
+						render: /* @__PURE__ */ (0, react_jsx_runtime.jsxs)(Button$68, {
 							variant: "outline",
 							tone: "neutral",
 							size: "compact",
 							loading: !!actionInProgress,
-							children: [(0, _wordpress_i18n.__)("Actions"), /* @__PURE__ */ (0, react_jsx_runtime.jsx)(Button$67.Icon, { icon: chevron_down_default })]
+							children: [(0, _wordpress_i18n.__)("Actions"), /* @__PURE__ */ (0, react_jsx_runtime.jsx)(Button$68.Icon, { icon: chevron_down_default })]
 						})
 					}), /* @__PURE__ */ (0, react_jsx_runtime.jsx)(Popup$3, { children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(Group$1, { children: renderActions(true) }) })] }) : renderActions()
 				}),
@@ -100570,7 +100648,7 @@ If there's a particular need for this, please submit a feature request at https:
 							className: "block-editor-block-styles__row",
 							children: row.map((style) => /* @__PURE__ */ (0, react_jsx_runtime.jsxs)(Root$12, { children: [/* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.Composite.Item, {
 								id: getCompositeItemId(instanceId, style),
-								render: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(Trigger$4, { render: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(Button$67, {
+								render: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(Trigger$4, { render: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(Button$68, {
 									className: "block-editor-block-styles__item",
 									tone: "neutral",
 									variant: activeStyle.name === style.name ? "solid" : "outline"
@@ -105533,6 +105611,8 @@ If there's a particular need for this, please submit a feature request at https:
 		center: justify_center_default,
 		right: justify_right_default,
 		"space-between": justify_space_between_default,
+		"space-around": justify_space_around_default,
+		"space-evenly": justify_space_evenly_default,
 		stretch: justify_stretch_default
 	};
 	function JustifyContentUI({ allowedControls = [
@@ -105550,35 +105630,49 @@ If there's a particular need for this, please submit a feature request at https:
 			{
 				name: "left",
 				icon: justify_left_default,
-				title: (0, _wordpress_i18n.__)("Justify items left"),
+				title: (0, _wordpress_i18n._x)("Left", "Flex layout justification option"),
 				isActive: "left" === value,
 				onClick: () => handleClick("left")
 			},
 			{
 				name: "center",
 				icon: justify_center_default,
-				title: (0, _wordpress_i18n.__)("Justify items center"),
+				title: (0, _wordpress_i18n._x)("Center", "Flex layout justification option"),
 				isActive: "center" === value,
 				onClick: () => handleClick("center")
 			},
 			{
 				name: "right",
 				icon: justify_right_default,
-				title: (0, _wordpress_i18n.__)("Justify items right"),
+				title: (0, _wordpress_i18n._x)("Right", "Flex layout justification option"),
 				isActive: "right" === value,
 				onClick: () => handleClick("right")
 			},
 			{
 				name: "space-between",
 				icon: justify_space_between_default,
-				title: (0, _wordpress_i18n.__)("Space between items"),
+				title: (0, _wordpress_i18n.__)("Space between"),
 				isActive: "space-between" === value,
 				onClick: () => handleClick("space-between")
 			},
 			{
+				name: "space-around",
+				icon: justify_space_around_default,
+				title: (0, _wordpress_i18n.__)("Space around"),
+				isActive: "space-around" === value,
+				onClick: () => handleClick("space-around")
+			},
+			{
+				name: "space-evenly",
+				icon: justify_space_evenly_default,
+				title: (0, _wordpress_i18n.__)("Space evenly"),
+				isActive: "space-evenly" === value,
+				onClick: () => handleClick("space-evenly")
+			},
+			{
 				name: "stretch",
 				icon: justify_stretch_default,
-				title: (0, _wordpress_i18n.__)("Stretch items"),
+				title: (0, _wordpress_i18n._x)("Stretch", "Flex layout justification option"),
 				isActive: "stretch" === value,
 				onClick: () => handleClick("stretch")
 			}
@@ -124866,5 +124960,5 @@ exports.withFontSizes = with_font_sizes_default;
 Object.defineProperty(exports, '__esModule', { value: true });
 (window.wp ||= {}).blockEditor = exports;
 return exports;
-})({}, window.wp.blocks, window.wp.element, window.wp.data, window.wp.compose, window.wp.hooks, window.wp.deprecated, window.wp.isShallowEqual, window.wp.i18n, window.wp.privateApis, window.wp.primitives, window.ReactJSXRuntime, window.wp.richText, window.wp.blockSerializationDefaultParser, window.wp.styleEngine, window.wp.a11y, window.wp.notices, window.wp.components, window.wp.warning, window.React, window.wp.url, window.wp.dom, window.wp.blob, window.wp.keycodes, window.wp.preferences, window.wp.tokenList, window.wp.uploadMedia, window.wp.keyboardShortcuts, window.ReactDOM, window.wp.htmlEntities, window.wp.priorityQueue, window.wp.escapeHtml, window.wp.date, window.wp.commands);
+})({}, window.wp.blocks, window.wp.element, window.wp.data, window.wp.compose, window.wp.hooks, window.wp.deprecated, window.wp.isShallowEqual, window.wp.i18n, window.wp.privateApis, window.wp.primitives, window.ReactJSXRuntime, window.wp.richText, window.wp.blockSerializationDefaultParser, window.wp.styleEngine, window.wp.a11y, window.wp.notices, window.wp.components, window.React, window.wp.warning, window.wp.url, window.wp.dom, window.wp.blob, window.wp.keycodes, window.wp.preferences, window.wp.tokenList, window.wp.uploadMedia, window.wp.keyboardShortcuts, window.ReactDOM, window.wp.htmlEntities, window.wp.priorityQueue, window.wp.escapeHtml, window.wp.date, window.wp.commands);
 //# sourceMappingURL=index.js.map

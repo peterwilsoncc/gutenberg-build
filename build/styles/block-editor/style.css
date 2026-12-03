@@ -2331,6 +2331,14 @@ iframe[name=editor-canvas] {
   justify-content: space-between;
 }
 
+.items-justified-space-around {
+  justify-content: space-around;
+}
+
+.items-justified-space-evenly {
+  justify-content: space-evenly;
+}
+
 @keyframes loadingpulse {
   0% {
     opacity: 1;
@@ -3747,6 +3755,15 @@ div.block-editor-bindings__panel button:hover .block-editor-bindings__item span 
 
 .layout-block-support-panel .block-editor-hooks__flex-layout-controls {
   grid-column: 1/-1;
+}
+.layout-block-support-panel .block-editor-hooks__flex-layout-controls > * {
+  min-width: 0;
+}
+.layout-block-support-panel .block-editor-hooks__flex-layout-controls .block-editor-hooks__flex-layout-justification-item {
+  flex: 1;
+}
+.layout-block-support-panel .block-editor-hooks__flex-layout-controls .block-editor-hooks__flex-layout-orientation-item {
+  flex: none;
 }
 
 .block-editor-hooks__flex-layout-justification-controls,

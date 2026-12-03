@@ -18,6 +18,8 @@
   /* stylelint-disable @stylistic/indentation -- Disable the stylelint rule, otherwise this selector is ugly! */
 }
 .wp-block-buttons:not(.is-content-justification-space-between,
+.is-content-justification-space-around,
+.is-content-justification-space-evenly,
 .is-content-justification-right,
 .is-content-justification-left,
 .is-content-justification-center) .wp-block[data-align=center] {
@@ -28,6 +30,8 @@
   width: 100%;
 }
 .wp-block-buttons:not(.is-content-justification-space-between,
+.is-content-justification-space-around,
+.is-content-justification-space-evenly,
 .is-content-justification-right,
 .is-content-justification-left,
 .is-content-justification-center) .wp-block[data-align=center] .wp-block-button {

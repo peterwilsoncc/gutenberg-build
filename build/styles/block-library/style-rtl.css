@@ -343,6 +343,12 @@
 .wp-block-buttons.is-content-justification-space-between {
   justify-content: space-between;
 }
+.wp-block-buttons.is-content-justification-space-around {
+  justify-content: space-around;
+}
+.wp-block-buttons.is-content-justification-space-evenly {
+  justify-content: space-evenly;
+}
 .wp-block-buttons.aligncenter {
   text-align: center;
 }
@@ -350,6 +356,8 @@
   /* stylelint-disable @stylistic/indentation -- Disable the stylelint rule, otherwise this selector is ugly! */
 }
 .wp-block-buttons:not(.is-content-justification-space-between,
+.is-content-justification-space-around,
+.is-content-justification-space-evenly,
 .is-content-justification-right,
 .is-content-justification-left,
 .is-content-justification-center) .wp-block-button.aligncenter {
@@ -2612,6 +2620,14 @@ ul {
   --navigation-layout-justification-setting: space-between;
   --navigation-layout-justify: space-between;
 }
+.wp-block-navigation.items-justified-space-around {
+  --navigation-layout-justification-setting: space-around;
+  --navigation-layout-justify: space-around;
+}
+.wp-block-navigation.items-justified-space-evenly {
+  --navigation-layout-justification-setting: space-evenly;
+  --navigation-layout-justify: space-evenly;
+}
 
 :where(.wp-block-navigation) ul li {
   padding: 0;
@@ -2824,6 +2840,10 @@ button.wp-block-navigation-item__content {
  */
 .wp-block-navigation.items-justified-space-between .wp-block-page-list > .has-child:last-child .wp-block-navigation__submenu-container,
 .wp-block-navigation.items-justified-space-between > .wp-block-navigation__container > .has-child:last-child .wp-block-navigation__submenu-container,
+.wp-block-navigation.items-justified-space-around .wp-block-page-list > .has-child:last-child .wp-block-navigation__submenu-container,
+.wp-block-navigation.items-justified-space-around > .wp-block-navigation__container > .has-child:last-child .wp-block-navigation__submenu-container,
+.wp-block-navigation.items-justified-space-evenly .wp-block-page-list > .has-child:last-child .wp-block-navigation__submenu-container,
+.wp-block-navigation.items-justified-space-evenly > .wp-block-navigation__container > .has-child:last-child .wp-block-navigation__submenu-container,
 .wp-block-navigation.items-justified-right .wp-block-page-list > .has-child .wp-block-navigation__submenu-container,
 .wp-block-navigation.items-justified-right .wp-block-navigation__container .has-child .wp-block-navigation__submenu-container {
   right: auto;
@@ -2831,6 +2851,10 @@ button.wp-block-navigation-item__content {
 }
 .wp-block-navigation.items-justified-space-between .wp-block-page-list > .has-child:last-child .wp-block-navigation__submenu-container .wp-block-navigation__submenu-container,
 .wp-block-navigation.items-justified-space-between > .wp-block-navigation__container > .has-child:last-child .wp-block-navigation__submenu-container .wp-block-navigation__submenu-container,
+.wp-block-navigation.items-justified-space-around .wp-block-page-list > .has-child:last-child .wp-block-navigation__submenu-container .wp-block-navigation__submenu-container,
+.wp-block-navigation.items-justified-space-around > .wp-block-navigation__container > .has-child:last-child .wp-block-navigation__submenu-container .wp-block-navigation__submenu-container,
+.wp-block-navigation.items-justified-space-evenly .wp-block-page-list > .has-child:last-child .wp-block-navigation__submenu-container .wp-block-navigation__submenu-container,
+.wp-block-navigation.items-justified-space-evenly > .wp-block-navigation__container > .has-child:last-child .wp-block-navigation__submenu-container .wp-block-navigation__submenu-container,
 .wp-block-navigation.items-justified-right .wp-block-page-list > .has-child .wp-block-navigation__submenu-container .wp-block-navigation__submenu-container,
 .wp-block-navigation.items-justified-right .wp-block-navigation__container .has-child .wp-block-navigation__submenu-container .wp-block-navigation__submenu-container {
   right: -1px;
@@ -2839,6 +2863,10 @@ button.wp-block-navigation-item__content {
 @media (min-width: 782px) {
   .wp-block-navigation.items-justified-space-between .wp-block-page-list > .has-child:last-child .wp-block-navigation__submenu-container .wp-block-navigation__submenu-container,
   .wp-block-navigation.items-justified-space-between > .wp-block-navigation__container > .has-child:last-child .wp-block-navigation__submenu-container .wp-block-navigation__submenu-container,
+  .wp-block-navigation.items-justified-space-around .wp-block-page-list > .has-child:last-child .wp-block-navigation__submenu-container .wp-block-navigation__submenu-container,
+  .wp-block-navigation.items-justified-space-around > .wp-block-navigation__container > .has-child:last-child .wp-block-navigation__submenu-container .wp-block-navigation__submenu-container,
+  .wp-block-navigation.items-justified-space-evenly .wp-block-page-list > .has-child:last-child .wp-block-navigation__submenu-container .wp-block-navigation__submenu-container,
+  .wp-block-navigation.items-justified-space-evenly > .wp-block-navigation__container > .has-child:last-child .wp-block-navigation__submenu-container .wp-block-navigation__submenu-container,
   .wp-block-navigation.items-justified-right .wp-block-page-list > .has-child .wp-block-navigation__submenu-container .wp-block-navigation__submenu-container,
   .wp-block-navigation.items-justified-right .wp-block-navigation__container .has-child .wp-block-navigation__submenu-container .wp-block-navigation__submenu-container {
     right: auto;
@@ -5534,6 +5562,14 @@ body.admin-color-fresh {
 
 .items-justified-space-between {
   justify-content: space-between;
+}
+
+.items-justified-space-around {
+  justify-content: space-around;
+}
+
+.items-justified-space-evenly {
+  justify-content: space-evenly;
 }
 
 .screen-reader-text {

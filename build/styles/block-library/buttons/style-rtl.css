@@ -32,6 +32,12 @@
 .wp-block-buttons.is-content-justification-space-between {
   justify-content: space-between;
 }
+.wp-block-buttons.is-content-justification-space-around {
+  justify-content: space-around;
+}
+.wp-block-buttons.is-content-justification-space-evenly {
+  justify-content: space-evenly;
+}
 .wp-block-buttons.aligncenter {
   text-align: center;
 }
@@ -39,6 +45,8 @@
   /* stylelint-disable @stylistic/indentation -- Disable the stylelint rule, otherwise this selector is ugly! */
 }
 .wp-block-buttons:not(.is-content-justification-space-between,
+.is-content-justification-space-around,
+.is-content-justification-space-evenly,
 .is-content-justification-right,
 .is-content-justification-left,
 .is-content-justification-center) .wp-block-button.aligncenter {
