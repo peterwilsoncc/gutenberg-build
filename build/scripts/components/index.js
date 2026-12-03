@@ -23664,7 +23664,7 @@ Icon: ButtonIcon });
 	* Props holding `undefined` are dropped, so passing one behaves the same as
 	* omitting it and the component keeps the value it computes for itself.
 	*/
-	function forwardRef$96(render) {
+	function forwardRef$97(render) {
 		const Role = react$1.forwardRef((props, ref) => render(removeUndefinedValues({
 			...props,
 			ref
@@ -24561,7 +24561,7 @@ If there's a particular need for this, please submit a feature request at https:
 	* <CollectionItem store={store}>Item 3</CollectionItem>
 	* ```
 	*/
-	const CollectionItem = forwardRef$96(function CollectionItem(props) {
+	const CollectionItem = forwardRef$97(function CollectionItem(props) {
 		const htmlProps = useCollectionItem(props);
 		return createElement$5(TagName$55, htmlProps);
 	});
@@ -24924,7 +24924,7 @@ If there's a particular need for this, please submit a feature request at https:
 	* <Focusable>Focusable</Focusable>
 	* ```
 	*/
-	const Focusable = forwardRef$96(function Focusable(props) {
+	const Focusable = forwardRef$97(function Focusable(props) {
 		const htmlProps = useFocusable(props);
 		return createElement$5(TagName$54, htmlProps);
 	});
@@ -25064,7 +25064,7 @@ If there's a particular need for this, please submit a feature request at https:
 	* <Command>Button</Command>
 	* ```
 	*/
-	const Command = forwardRef$96(function Command(props) {
+	const Command = forwardRef$97(function Command(props) {
 		const htmlProps = useCommand(withDefaultButtonType(props));
 		return createElement$5(TagName$53, htmlProps);
 	});
@@ -26243,7 +26243,7 @@ If there's a particular need for this, please submit a feature request at https:
 	* </CompositeProvider>
 	* ```
 	*/
-	const CompositeItem$2 = memo$4(forwardRef$96(function CompositeItem(props) {
+	const CompositeItem$2 = memo$4(forwardRef$97(function CompositeItem(props) {
 		const htmlProps = useCompositeItem(withDefaultButtonType(props));
 		return createElement$5(TagName$52, htmlProps);
 	}));
@@ -26377,7 +26377,7 @@ If there's a particular need for this, please submit a feature request at https:
 	* </TabProvider>
 	* ```
 	*/
-	const Tab$1 = memo$4(forwardRef$96(function Tab(props) {
+	const Tab$1 = memo$4(forwardRef$97(function Tab(props) {
 		const htmlProps = useTab(withDefaultButtonType(props));
 		return createElement$5(TagName$51, htmlProps);
 	}));
@@ -26813,7 +26813,7 @@ If there's a particular need for this, please submit a feature request at https:
 	* </Composite>
 	* ```
 	*/
-	const Composite$1 = forwardRef$96(function Composite(props) {
+	const Composite$1 = forwardRef$97(function Composite(props) {
 		const htmlProps = useComposite(props);
 		return createElement$5(TagName$50, htmlProps);
 	});
@@ -26875,7 +26875,7 @@ If there's a particular need for this, please submit a feature request at https:
 	* </TabProvider>
 	* ```
 	*/
-	const TabList$1 = forwardRef$96(function TabList(props) {
+	const TabList$1 = forwardRef$97(function TabList(props) {
 		const htmlProps = useTabList(props);
 		return createElement$5(TagName$49, htmlProps);
 	});
@@ -27076,7 +27076,7 @@ If there's a particular need for this, please submit a feature request at https:
 		};
 		return removeUndefinedValues(props);
 	});
-	const DisclosureContentImpl = forwardRef$96(function DisclosureContentImpl(props) {
+	const DisclosureContentImpl = forwardRef$97(function DisclosureContentImpl(props) {
 		const htmlProps = useDisclosureContent(props);
 		return createElement$5(TagName$48, htmlProps);
 	});
@@ -27092,7 +27092,7 @@ If there's a particular need for this, please submit a feature request at https:
 	* </DisclosureProvider>
 	* ```
 	*/
-	const DisclosureContent$1 = forwardRef$96(function DisclosureContent({ unmountOnHide, ...props }) {
+	const DisclosureContent$1 = forwardRef$97(function DisclosureContent({ unmountOnHide, ...props }) {
 		const context = useDisclosureProviderContext();
 		const store = props.store || context;
 		if (useStoreState(store, ["mounted"], (state) => !unmountOnHide || state?.mounted) === false) return null;
@@ -27379,7 +27379,7 @@ If there's a particular need for this, please submit a feature request at https:
 	* </TabProvider>
 	* ```
 	*/
-	const TabPanel$1 = forwardRef$96(function TabPanel(props) {
+	const TabPanel$1 = forwardRef$97(function TabPanel(props) {
 		const htmlProps = useTabPanel(props);
 		return createElement$5(TagName$47, htmlProps);
 	});
@@ -27825,7 +27825,7 @@ If there's a particular need for this, please submit a feature request at https:
 	* </Toolbar>
 	* ```
 	*/
-	const Toolbar$1 = forwardRef$96(function Toolbar(props) {
+	const Toolbar$1 = forwardRef$97(function Toolbar(props) {
 		const htmlProps = useToolbar(props);
 		return createElement$5(TagName$46, htmlProps);
 	});
@@ -27864,7 +27864,7 @@ If there's a particular need for this, please submit a feature request at https:
 	* </Toolbar>
 	* ```
 	*/
-	const ToolbarItem$1 = memo$4(forwardRef$96(function ToolbarItem(props) {
+	const ToolbarItem$1 = memo$4(forwardRef$97(function ToolbarItem(props) {
 		const htmlProps = useToolbarItem(withDefaultButtonType(props));
 		return createElement$5(TagName$45, htmlProps);
 	}));
@@ -27896,7 +27896,7 @@ If there's a particular need for this, please submit a feature request at https:
 	* <Separator orientation="horizontal" />
 	* ```
 	*/
-	const Separator$1 = forwardRef$96(function Separator(props) {
+	const Separator$1 = forwardRef$97(function Separator(props) {
 		const htmlProps = useSeparator(props);
 		return createElement$5(TagName$44, htmlProps);
 	});
@@ -27943,7 +27943,7 @@ If there's a particular need for this, please submit a feature request at https:
 	* </CompositeProvider>
 	* ```
 	*/
-	const CompositeSeparator = forwardRef$96(function CompositeSeparator(props) {
+	const CompositeSeparator = forwardRef$97(function CompositeSeparator(props) {
 		const htmlProps = useCompositeSeparator(props);
 		return createElement$5(TagName$43, htmlProps);
 	});
@@ -27978,7 +27978,7 @@ If there's a particular need for this, please submit a feature request at https:
 	* </FocusableContainer>
 	* ```
 	*/
-	const FocusableContainer = forwardRef$96(function FocusableContainer(props) {
+	const FocusableContainer = forwardRef$97(function FocusableContainer(props) {
 		const htmlProps = useFocusableContainer(props);
 		return createElement$5(TagName$42, htmlProps);
 	});
@@ -28063,7 +28063,7 @@ If there's a particular need for this, please submit a feature request at https:
 	* </a>
 	* ```
 	*/
-	const VisuallyHidden$1 = forwardRef$96(function VisuallyHidden(props) {
+	const VisuallyHidden$1 = forwardRef$97(function VisuallyHidden(props) {
 		const htmlProps = useVisuallyHidden(props);
 		return createElement$5(TagName$41, htmlProps);
 	});
@@ -28103,7 +28103,7 @@ If there's a particular need for this, please submit a feature request at https:
 	* <FocusTrap onFocus={focusSomethingElse} />
 	* ```
 	*/
-	const FocusTrap = forwardRef$96(function FocusTrap(props) {
+	const FocusTrap = forwardRef$97(function FocusTrap(props) {
 		const htmlProps = useFocusTrap(props);
 		return createElement$5(TagName$40, htmlProps);
 	});
@@ -28415,7 +28415,7 @@ If there's a particular need for this, please submit a feature request at https:
 	* <Portal>Content</Portal>
 	* ```
 	*/
-	const Portal = forwardRef$96(function Portal(props) {
+	const Portal = forwardRef$97(function Portal(props) {
 		const htmlProps = usePortal(props);
 		return createElement$5(TagName$39, htmlProps);
 	});
@@ -28564,11 +28564,11 @@ If there's a particular need for this, please submit a feature request at https:
 	* <Role render={<div />} />
 	* ```
 	*/
-	const Role = forwardRef$96(function Role(props) {
+	const Role = forwardRef$97(function Role(props) {
 		return createElement$5(TagName$38, props);
 	});
 	Object.assign(Role, elements.reduce((acc, element) => {
-		acc[element] = forwardRef$96(function Role(props) {
+		acc[element] = forwardRef$97(function Role(props) {
 			return createElement$5(element, props);
 		});
 		return acc;
@@ -30254,18 +30254,18 @@ If there's a particular need for this, please submit a feature request at https:
 		return props;
 	});
 	function createDialogComponent(Component, useProviderContext = useDialogProviderContext) {
-		return forwardRef$96(function DialogComponent(props) {
+		return forwardRef$97(function DialogComponent(props) {
 			const context = useProviderContext();
 			const store = props.store || context;
 			if (!useStoreState(store, ["mounted"], (state) => !props.unmountOnHide || state?.mounted || !!props.open)) return null;
 			return /* @__PURE__ */ (0, react_jsx_runtime.jsx)(Component, { ...props });
 		});
 	}
-	const DialogWithStore = createDialogComponent(forwardRef$96(function DialogImpl(props) {
+	const DialogWithStore = createDialogComponent(forwardRef$97(function DialogImpl(props) {
 		const htmlProps = useDialog(props);
 		return createElement$5(TagName$37, htmlProps);
 	}), useDialogProviderContext);
-	const DialogWithInternalStore = forwardRef$96(function DialogWithInternalStore(props) {
+	const DialogWithInternalStore = forwardRef$97(function DialogWithInternalStore(props) {
 		const store = useDialogStore({ open: props.open });
 		return /* @__PURE__ */ (0, react_jsx_runtime.jsx)(DialogWithStore, {
 			...props,
@@ -30292,7 +30292,7 @@ If there's a particular need for this, please submit a feature request at https:
 	* </Dialog>
 	* ```
 	*/
-	const Dialog = forwardRef$96(function Dialog(props) {
+	const Dialog = forwardRef$97(function Dialog(props) {
 		const context = useDialogProviderContext();
 		if (props.store || context || !props.unmountOnHide) return /* @__PURE__ */ (0, react_jsx_runtime.jsx)(DialogWithStore, { ...props });
 		return /* @__PURE__ */ (0, react_jsx_runtime.jsx)(DialogWithInternalStore, { ...props });
@@ -30770,7 +30770,7 @@ If there's a particular need for this, please submit a feature request at https:
 	* </PopoverProvider>
 	* ```
 	*/
-	const Popover$2 = createDialogComponent(forwardRef$96(function Popover(props) {
+	const Popover$2 = createDialogComponent(forwardRef$97(function Popover(props) {
 		const htmlProps = usePopover(props);
 		return createElement$5(TagName$36, htmlProps);
 	}), usePopoverProviderContext);
@@ -31457,7 +31457,7 @@ If there's a particular need for this, please submit a feature request at https:
 	* </HovercardProvider>
 	* ```
 	*/
-	const Hovercard = createDialogComponent(forwardRef$96(function Hovercard(props) {
+	const Hovercard = createDialogComponent(forwardRef$97(function Hovercard(props) {
 		const htmlProps = useHovercard(props);
 		return createElement$5(TagName$35, htmlProps);
 	}), useHovercardProviderContext);
@@ -31589,7 +31589,7 @@ If there's a particular need for this, please submit a feature request at https:
 	* </TooltipProvider>
 	* ```
 	*/
-	const Tooltip$1 = createDialogComponent(forwardRef$96(function Tooltip(props) {
+	const Tooltip$1 = createDialogComponent(forwardRef$97(function Tooltip(props) {
 		const htmlProps = useTooltip(props);
 		return createElement$5(TagName$34, htmlProps);
 	}), useTooltipProviderContext);
@@ -31916,7 +31916,7 @@ If there's a particular need for this, please submit a feature request at https:
 	* </TooltipProvider>
 	* ```
 	*/
-	const TooltipAnchor = forwardRef$96(function TooltipAnchor(props) {
+	const TooltipAnchor = forwardRef$97(function TooltipAnchor(props) {
 		const htmlProps = useTooltipAnchor(props);
 		return createElement$5(TagName$33, htmlProps);
 	});
@@ -32122,7 +32122,7 @@ If there's a particular need for this, please submit a feature request at https:
 	* <Button>Button</Button>
 	* ```
 	*/
-	const Button$1 = forwardRef$96(function Button(props) {
+	const Button$1 = forwardRef$97(function Button(props) {
 		const htmlProps = useButton(withDefaultButtonType(props));
 		return createElement$5(TagName$32, htmlProps);
 	});
@@ -32214,7 +32214,7 @@ If there's a particular need for this, please submit a feature request at https:
 	* </DisclosureProvider>
 	* ```
 	*/
-	const Disclosure = forwardRef$96(function Disclosure(props) {
+	const Disclosure = forwardRef$97(function Disclosure(props) {
 		const htmlProps = useDisclosure(withDefaultButtonType(props));
 		return createElement$5(TagName$31, htmlProps);
 	});
@@ -32259,7 +32259,7 @@ If there's a particular need for this, please submit a feature request at https:
 	* </DialogProvider>
 	* ```
 	*/
-	const DialogDisclosure = forwardRef$96(function DialogDisclosure(props) {
+	const DialogDisclosure = forwardRef$97(function DialogDisclosure(props) {
 		const htmlProps = useDialogDisclosure(withDefaultButtonType(props));
 		return createElement$5(TagName$30, htmlProps);
 	});
@@ -32303,7 +32303,7 @@ If there's a particular need for this, please submit a feature request at https:
 	* </PopoverProvider>
 	* ```
 	*/
-	const PopoverDisclosure = forwardRef$96(function PopoverDisclosure(props) {
+	const PopoverDisclosure = forwardRef$97(function PopoverDisclosure(props) {
 		const htmlProps = usePopoverDisclosure(withDefaultButtonType(props));
 		return createElement$5(TagName$29, htmlProps);
 	});
@@ -32377,7 +32377,7 @@ If there's a particular need for this, please submit a feature request at https:
 	* </PopoverProvider>
 	* ```
 	*/
-	const PopoverDisclosureArrow = forwardRef$96(function PopoverDisclosureArrow(props) {
+	const PopoverDisclosureArrow = forwardRef$97(function PopoverDisclosureArrow(props) {
 		const htmlProps = usePopoverDisclosureArrow(props);
 		return createElement$5(TagName$28, htmlProps);
 	});
@@ -32537,7 +32537,7 @@ If there's a particular need for this, please submit a feature request at https:
 	* </RadioProvider>
 	* ```
 	*/
-	const Radio$1 = memo$4(forwardRef$96(function Radio(props) {
+	const Radio$1 = memo$4(forwardRef$97(function Radio(props) {
 		const htmlProps = useRadio(props);
 		return createElement$5(TagName$27, htmlProps);
 	}));
@@ -32579,7 +32579,7 @@ If there's a particular need for this, please submit a feature request at https:
 	* <Group>Group</Group>
 	* ```
 	*/
-	const Group$1 = forwardRef$96(function Group(props) {
+	const Group$1 = forwardRef$97(function Group(props) {
 		const htmlProps = useGroup(props);
 		return createElement$5(TagName$26, htmlProps);
 	});
@@ -32665,7 +32665,7 @@ If there's a particular need for this, please submit a feature request at https:
 	* </RadioProvider>
 	* ```
 	*/
-	const RadioGroup$1 = forwardRef$96(function RadioGroup(props) {
+	const RadioGroup$1 = forwardRef$97(function RadioGroup(props) {
 		const htmlProps = useRadioGroup(props);
 		return createElement$5(TagName$25, htmlProps);
 	});
@@ -32710,7 +32710,7 @@ If there's a particular need for this, please submit a feature request at https:
 	* </Group>
 	* ```
 	*/
-	const GroupLabel$1 = forwardRef$96(function GroupLabel(props) {
+	const GroupLabel$1 = forwardRef$97(function GroupLabel(props) {
 		const htmlProps = useGroupLabel(props);
 		return createElement$5(TagName$24, htmlProps);
 	});
@@ -32881,7 +32881,7 @@ If there's a particular need for this, please submit a feature request at https:
 	* </CompositeProvider>
 	* ```
 	*/
-	const CompositeTypeahead$1 = forwardRef$96(function CompositeTypeahead(props) {
+	const CompositeTypeahead$1 = forwardRef$97(function CompositeTypeahead(props) {
 		const htmlProps = useCompositeTypeahead(props);
 		return createElement$5(TagName$23, htmlProps);
 	});
@@ -32937,7 +32937,7 @@ If there's a particular need for this, please submit a feature request at https:
 	* </SelectProvider>
 	* ```
 	*/
-	const SelectArrow = forwardRef$96(function SelectArrow(props) {
+	const SelectArrow = forwardRef$97(function SelectArrow(props) {
 		const htmlProps = useSelectArrow(props);
 		return createElement$5(TagName$22, htmlProps);
 	});
@@ -33129,7 +33129,7 @@ If there's a particular need for this, please submit a feature request at https:
 	* </SelectProvider>
 	* ```
 	*/
-	const Select = forwardRef$96(function Select(props) {
+	const Select = forwardRef$97(function Select(props) {
 		const htmlProps = useSelect(withDefaultButtonType(props));
 		return createElement$5(TagName$21, htmlProps);
 	});
@@ -33175,7 +33175,7 @@ If there's a particular need for this, please submit a feature request at https:
 	* </CompositeProvider>
 	* ```
 	*/
-	const CompositeGroup$2 = forwardRef$96(function CompositeGroup(props) {
+	const CompositeGroup$2 = forwardRef$97(function CompositeGroup(props) {
 		const htmlProps = useCompositeGroup(props);
 		return createElement$5(TagName$20, htmlProps);
 	});
@@ -33216,7 +33216,7 @@ If there's a particular need for this, please submit a feature request at https:
 	* </CompositeProvider>
 	* ```
 	*/
-	const CompositeGroupLabel$1 = forwardRef$96(function CompositeGroupLabel(props) {
+	const CompositeGroupLabel$1 = forwardRef$97(function CompositeGroupLabel(props) {
 		const htmlProps = useCompositeGroupLabel(props);
 		return createElement$5(TagName$19, htmlProps);
 	});
@@ -33319,7 +33319,7 @@ If there's a particular need for this, please submit a feature request at https:
 	* </CompositeProvider>
 	* ```
 	*/
-	const CompositeHover$1 = memo$4(forwardRef$96(function CompositeHover(props) {
+	const CompositeHover$1 = memo$4(forwardRef$97(function CompositeHover(props) {
 		const htmlProps = useCompositeHover(props);
 		return createElement$5(TagName$18, htmlProps);
 	}));
@@ -33459,7 +33459,7 @@ If there's a particular need for this, please submit a feature request at https:
 	* </SelectProvider>
 	* ```
 	*/
-	const SelectItem = memo$4(forwardRef$96(function SelectItem(props) {
+	const SelectItem = memo$4(forwardRef$97(function SelectItem(props) {
 		const htmlProps = useSelectItem(props);
 		return createElement$5(TagName$17, htmlProps);
 	}));
@@ -33530,7 +33530,7 @@ If there's a particular need for this, please submit a feature request at https:
 	* <CheckboxCheck checked />
 	* ```
 	*/
-	const CheckboxCheck = forwardRef$96(function CheckboxCheck(props) {
+	const CheckboxCheck = forwardRef$97(function CheckboxCheck(props) {
 		const htmlProps = useCheckboxCheck(props);
 		return createElement$5(TagName$16, htmlProps);
 	});
@@ -33588,7 +33588,7 @@ If there's a particular need for this, please submit a feature request at https:
 	* </SelectProvider>
 	* ```
 	*/
-	const SelectItemCheck = forwardRef$96(function SelectItemCheck(props) {
+	const SelectItemCheck = forwardRef$97(function SelectItemCheck(props) {
 		const htmlProps = useSelectItemCheck(props);
 		return createElement$5(TagName$15, htmlProps);
 	});
@@ -33656,7 +33656,7 @@ If there's a particular need for this, please submit a feature request at https:
 	* </SelectProvider>
 	* ```
 	*/
-	const SelectLabel = memo$4(forwardRef$96(function SelectLabel(props) {
+	const SelectLabel = memo$4(forwardRef$97(function SelectLabel(props) {
 		const htmlProps = useSelectLabel(props);
 		return createElement$5(TagName$14, htmlProps);
 	}));
@@ -33790,7 +33790,7 @@ If there's a particular need for this, please submit a feature request at https:
 	* </SelectProvider>
 	* ```
 	*/
-	const SelectList = forwardRef$96(function SelectList(props) {
+	const SelectList = forwardRef$97(function SelectList(props) {
 		const htmlProps = useSelectList(props);
 		return createElement$5(TagName$13, htmlProps);
 	});
@@ -33845,7 +33845,7 @@ If there's a particular need for this, please submit a feature request at https:
 	* </SelectProvider>
 	* ```
 	*/
-	const SelectPopover = createDialogComponent(forwardRef$96(function SelectPopover(props) {
+	const SelectPopover = createDialogComponent(forwardRef$97(function SelectPopover(props) {
 		const htmlProps = useSelectPopover(props);
 		return createElement$5(TagName$12, htmlProps);
 	}), useSelectProviderContext);
@@ -34040,7 +34040,7 @@ If there's a particular need for this, please submit a feature request at https:
 	* </CompositeProvider>
 	* ```
 	*/
-	const CompositeRow$1 = forwardRef$96(function CompositeRow(props) {
+	const CompositeRow$1 = forwardRef$97(function CompositeRow(props) {
 		const htmlProps = useCompositeRow(props);
 		return createElement$5(TagName$11, htmlProps);
 	});
@@ -34221,7 +34221,7 @@ If there's a particular need for this, please submit a feature request at https:
 	* <Checkbox render={<div />}>Accessible checkbox</Checkbox>
 	* ```
 	*/
-	const Checkbox = forwardRef$96(function Checkbox(props) {
+	const Checkbox = forwardRef$97(function Checkbox(props) {
 		const htmlProps = useCheckbox(props);
 		return createElement$5(TagName$10, htmlProps);
 	});
@@ -34416,7 +34416,7 @@ If there's a particular need for this, please submit a feature request at https:
 	* </MenuProvider>
 	* ```
 	*/
-	const MenuList = forwardRef$96(function MenuList(props) {
+	const MenuList = forwardRef$97(function MenuList(props) {
 		const htmlProps = useMenuList(props);
 		return createElement$5(TagName$9, htmlProps);
 	});
@@ -34623,7 +34623,7 @@ If there's a particular need for this, please submit a feature request at https:
 	* </MenuProvider>
 	* ```
 	*/
-	const Menu$1 = createDialogComponent(forwardRef$96(function Menu(props) {
+	const Menu$1 = createDialogComponent(forwardRef$97(function Menu(props) {
 		const htmlProps = useMenu(props);
 		return createElement$5(TagName$8, htmlProps);
 	}), useMenuProviderContext);
@@ -34798,7 +34798,7 @@ If there's a particular need for this, please submit a feature request at https:
 	* </MenuProvider>
 	* ```
 	*/
-	const MenuButton = forwardRef$96(function MenuButton(props) {
+	const MenuButton = forwardRef$97(function MenuButton(props) {
 		const htmlProps = useMenuButton(props);
 		return createElement$5(TagName$7, withDefaultButtonType(htmlProps));
 	});
@@ -34846,7 +34846,7 @@ If there's a particular need for this, please submit a feature request at https:
 	* </MenuProvider>
 	* ```
 	*/
-	const MenuGroup$1 = forwardRef$96(function MenuGroup(props) {
+	const MenuGroup$1 = forwardRef$97(function MenuGroup(props) {
 		const htmlProps = useMenuGroup(props);
 		return createElement$5(TagName$6, htmlProps);
 	});
@@ -34888,7 +34888,7 @@ If there's a particular need for this, please submit a feature request at https:
 	* </MenuProvider>
 	* ```
 	*/
-	const MenuGroupLabel = forwardRef$96(function MenuGroupLabel(props) {
+	const MenuGroupLabel = forwardRef$97(function MenuGroupLabel(props) {
 		const htmlProps = useMenuGroupLabel(props);
 		return createElement$5(TagName$5, htmlProps);
 	});
@@ -35002,7 +35002,7 @@ If there's a particular need for this, please submit a feature request at https:
 	* </MenuProvider>
 	* ```
 	*/
-	const MenuItem$1 = memo$4(forwardRef$96(function MenuItem(props) {
+	const MenuItem$1 = memo$4(forwardRef$97(function MenuItem(props) {
 		const htmlProps = useMenuItem(props);
 		return createElement$5(TagName$4, htmlProps);
 	}));
@@ -35055,7 +35055,7 @@ If there's a particular need for this, please submit a feature request at https:
 	* </MenuProvider>
 	* ```
 	*/
-	const MenuItemCheck = forwardRef$96(function MenuItemCheck(props) {
+	const MenuItemCheck = forwardRef$97(function MenuItemCheck(props) {
 		const htmlProps = useMenuItemCheck(props);
 		return createElement$5(TagName$3, htmlProps);
 	});
@@ -35191,7 +35191,7 @@ If there's a particular need for this, please submit a feature request at https:
 	* </MenuProvider>
 	* ```
 	*/
-	const MenuItemCheckbox = memo$4(forwardRef$96(function MenuItemCheckbox(props) {
+	const MenuItemCheckbox = memo$4(forwardRef$97(function MenuItemCheckbox(props) {
 		const htmlProps = useMenuItemCheckbox(props);
 		return createElement$5(TagName$2, htmlProps);
 	}));
@@ -35301,7 +35301,7 @@ If there's a particular need for this, please submit a feature request at https:
 	* </MenuProvider>
 	* ```
 	*/
-	const MenuItemRadio = memo$4(forwardRef$96(function MenuItemRadio(props) {
+	const MenuItemRadio = memo$4(forwardRef$97(function MenuItemRadio(props) {
 		const htmlProps = useMenuItemRadio(props);
 		return createElement$5(TagName$1, htmlProps);
 	}));
@@ -35451,7 +35451,7 @@ If there's a particular need for this, please submit a feature request at https:
 	* </MenuProvider>
 	* ```
 	*/
-	const MenuSeparator = forwardRef$96(function MenuSeparator(props) {
+	const MenuSeparator = forwardRef$97(function MenuSeparator(props) {
 		const htmlProps = useMenuSeparator(props);
 		return createElement$5(TagName, htmlProps);
 	});
@@ -37229,7 +37229,7 @@ Icon: Object.assign(AlignmentMatrixControlIcon, { displayName: "AlignmentMatrixC
 	const isBrowser$1 = typeof window !== "undefined";
 
 // node_modules/.store/framer-motion@11.18.2-c6uTn1GdwNuTiEI_ZcwZaQ/node_modules/framer-motion/dist/es/utils/use-isomorphic-effect.mjs
-	const useIsomorphicLayoutEffect$4 = isBrowser$1 ? react$1.useLayoutEffect : react$1.useEffect;
+	const useIsomorphicLayoutEffect$5 = isBrowser$1 ? react$1.useLayoutEffect : react$1.useEffect;
 
 // node_modules/.store/framer-motion@11.18.2-c6uTn1GdwNuTiEI_ZcwZaQ/node_modules/framer-motion/dist/es/components/AnimatePresence/index.mjs
 /**
@@ -37297,7 +37297,7 @@ Icon: Object.assign(AlignmentMatrixControlIcon, { displayName: "AlignmentMatrixC
 		*/
 		const [diffedChildren, setDiffedChildren] = (0, react$1.useState)(presentChildren);
 		const [renderedChildren, setRenderedChildren] = (0, react$1.useState)(presentChildren);
-		useIsomorphicLayoutEffect$4(() => {
+		useIsomorphicLayoutEffect$5(() => {
 			isInitialRender.current = false;
 			pendingPresentChildren.current = presentChildren;
 			/**
@@ -37906,7 +37906,7 @@ get: (_target, key) => {
 		*/
 		const optimisedAppearId = props[optimizedAppearDataAttribute];
 		const wantsHandoff = (0, react$1.useRef)(Boolean(optimisedAppearId) && !((_a = window.MotionHandoffIsComplete) === null || _a === void 0 ? void 0 : _a.call(window, optimisedAppearId)) && ((_b = window.MotionHasOptimisedAnimation) === null || _b === void 0 ? void 0 : _b.call(window, optimisedAppearId)));
-		useIsomorphicLayoutEffect$4(() => {
+		useIsomorphicLayoutEffect$5(() => {
 			if (!visualElement) return;
 			isMounted.current = true;
 			window.MotionIsMounted = true;
@@ -63880,9 +63880,10 @@ VisualLabel });
 	}
 
 // packages/components/build-module/custom-gradient-picker/gradient-bar/control-points.mjs
-	function ControlPointButton({ isOpen, position, color, disablePositioning, ...additionalProps }) {
-		const descriptionId = `components-custom-gradient-picker__control-point-button-description-${(0, _wordpress_compose.useInstanceId)(ControlPointButton)}`;
+	function UnforwardedControlPointButton({ isOpen, position, color, disablePositioning, ...additionalProps }, ref) {
+		const descriptionId = `components-custom-gradient-picker__control-point-button-description-${(0, _wordpress_compose.useInstanceId)(UnforwardedControlPointButton)}`;
 		return /* @__PURE__ */ (0, react_jsx_runtime.jsxs)(react_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, react_jsx_runtime.jsx)(Button, {
+			ref,
 			"aria-label": (0, _wordpress_i18n.sprintf)(
 				/** translators: 1: gradient position e.g: 70. 2: gradient color code e.g: rgb(52,121,151). */
 				(0, _wordpress_i18n.__)("Gradient control point at position %1$d%% with color code %2$s."),
@@ -63900,6 +63901,7 @@ VisualLabel });
 			children: disablePositioning ? (0, _wordpress_i18n.__)("Press the button to change the color.") : (0, _wordpress_i18n.__)("Use your left or right arrow keys or drag and drop with the mouse to change the gradient position. Press the button to change the color or remove the control point.")
 		})] });
 	}
+	const ControlPointButton = (0, _wordpress_element.forwardRef)(UnforwardedControlPointButton);
 	function GradientColorPickerDropdown({ isRenderedInSidebar, className, ...props }) {
 		const popoverProps = (0, _wordpress_element.useMemo)(() => ({
 			placement: "bottom",
@@ -63937,12 +63939,32 @@ VisualLabel });
 				cleanEventListenersRef.current?.();
 			};
 		}, []);
+		const buttonsRef = (0, _wordpress_element.useRef)([]);
+		const keyboardMoveRef = (0, _wordpress_element.useRef)(void 0);
+		const moveControlPointWithKeyboard = (button, index, position) => {
+			const newControlPoints = updateControlPointPosition(controlPoints, index, position);
+			const newIndex = controlPoints.filter((point, otherIndex) => otherIndex !== index && (point.position < position || point.position === position && otherIndex < index)).length;
+			if (newControlPoints !== controlPoints && newIndex !== index) keyboardMoveRef.current = {
+				button,
+				index: newIndex,
+				position
+			};
+			onChange(newControlPoints);
+		};
+		(0, _wordpress_compose.useIsomorphicLayoutEffect)(() => {
+			const move = keyboardMoveRef.current;
+			keyboardMoveRef.current = void 0;
+			if (move && controlPoints[move.index]?.position === move.position && move.button.matches(":focus")) buttonsRef.current[move.index]?.focus();
+		}, [controlPoints]);
 		return /* @__PURE__ */ (0, react_jsx_runtime.jsx)(react_jsx_runtime.Fragment, { children: controlPoints.map((point, index) => {
 			const initialPosition = point?.position;
 			return ignoreMarkerPosition !== initialPosition && /* @__PURE__ */ (0, react_jsx_runtime.jsx)(GradientColorPickerDropdown, {
 				isRenderedInSidebar: __experimentalIsRenderedInSidebar,
 				onClose: onStopControlPointChange,
 				renderToggle: ({ isOpen, onToggle }) => /* @__PURE__ */ (0, react_jsx_runtime.jsx)(ControlPointButton, {
+					ref: (button) => {
+						buttonsRef.current[index] = button;
+					},
 					onClick: () => {
 						if (controlPointMoveStateRef.current && controlPointMoveStateRef.current.significantMoveHappened) return;
 						if (isOpen) onStopControlPointChange();
@@ -63972,10 +63994,10 @@ VisualLabel });
 						}
 						if (event.code === "ArrowLeft") {
 							event.stopPropagation();
-							onChange(updateControlPointPosition(controlPoints, index, clampPercent(point.position - 10)));
+							moveControlPointWithKeyboard(event.currentTarget, index, clampPercent(point.position - 10));
 						} else if (event.code === "ArrowRight") {
 							event.stopPropagation();
-							onChange(updateControlPointPosition(controlPoints, index, clampPercent(point.position + 10)));
+							moveControlPointWithKeyboard(event.currentTarget, index, clampPercent(point.position + 10));
 						}
 					},
 					isOpen,
