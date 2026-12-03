@@ -7369,9 +7369,9 @@ _wordpress_server_side_render = __toESM(_wordpress_server_side_render, 1);
 	/**
 	* Returns an action object used to set which template is currently being used/edited.
 	*
-	* @param {string} id Template Id.
+	* @param id Template Id.
 	*
-	* @return {Object} Action object.
+	* @return Action object.
 	*/
 	function setCurrentTemplateId(id) {
 		return {
@@ -7382,7 +7382,7 @@ _wordpress_server_side_render = __toESM(_wordpress_server_side_render, 1);
 	/**
 	* Create a block based template.
 	*
-	* @param {?Object} template Template to create and assign.
+	* @param template Template to create and assign.
 	*/
 	const createTemplate = (template) => async ({ select, dispatch, registry }) => {
 		const savedTemplate = await registry.dispatch(_wordpress_core_data.store).saveEntityRecord("postType", "wp_template", template);
@@ -7400,7 +7400,7 @@ _wordpress_server_side_render = __toESM(_wordpress_server_side_render, 1);
 	/**
 	* Update the provided block types to be visible.
 	*
-	* @param {string[]} blockNames Names of block types to show.
+	* @param blockNames Names of block types to show.
 	*/
 	const showBlockTypes = (blockNames) => ({ registry }) => {
 		const newBlockNames = (registry.select(_wordpress_preferences.store).get("core", "hiddenBlockTypes") ?? []).filter((type) => !(Array.isArray(blockNames) ? blockNames : [blockNames]).includes(type));
@@ -7409,7 +7409,7 @@ _wordpress_server_side_render = __toESM(_wordpress_server_side_render, 1);
 	/**
 	* Update the provided block types to be hidden.
 	*
-	* @param {string[]} blockNames Names of block types to hide.
+	* @param blockNames Names of block types to hide.
 	*/
 	const hideBlockTypes = (blockNames) => ({ registry }) => {
 		const existingBlockNames = registry.select(_wordpress_preferences.store).get("core", "hiddenBlockTypes") ?? [];
@@ -7419,10 +7419,10 @@ _wordpress_server_side_render = __toESM(_wordpress_server_side_render, 1);
 	/**
 	* Reverts a template to its original theme-provided file.
 	*
-	* @param {Object}  template            The template to revert.
-	* @param {Object}  [options]
-	* @param {boolean} [options.allowUndo] Whether to allow the user to undo
-	*                                      reverting the template. Default true.
+	* @param template            The template to revert.
+	* @param [options]
+	* @param [options.allowUndo] Whether to allow the user to undo
+	*                            reverting the template. Default true.
 	*/
 	const revertTemplate = (template, { allowUndo = true } = {}) => async ({ registry }) => {
 		const noticeId = "edit-site-template-reverted";
@@ -7453,7 +7453,7 @@ _wordpress_server_side_render = __toESM(_wordpress_server_side_render, 1);
 				blocks: edited.blocks,
 				source: "custom"
 			}, { undoIgnore: true });
-			const blocks = (0, _wordpress_blocks.parse)(fileTemplate?.content?.raw);
+			const blocks = (0, _wordpress_blocks.parse)((fileTemplate?.content)?.raw);
 			registry.dispatch(_wordpress_core_data.store).editEntityRecord("postType", template.type, fileTemplate.id, {
 				content: serializeBlocks,
 				blocks,
@@ -7484,7 +7484,7 @@ _wordpress_server_side_render = __toESM(_wordpress_server_side_render, 1);
 	/**
 	* Action that removes an array of templates, template parts or patterns.
 	*
-	* @param {Array} items An array of template,template part or pattern objects to remove.
+	* @param items An array of template,template part or pattern objects to remove.
 	*/
 	const removeTemplates = (items) => async ({ registry }) => {
 		const isResetting = items.every((item) => item?.has_theme_file);
@@ -7496,8 +7496,8 @@ _wordpress_server_side_render = __toESM(_wordpress_server_side_render, 1);
 			if (items.length === 1) {
 				let title;
 				if (typeof items[0].title === "string") title = items[0].title;
-				else if (typeof items[0].title?.rendered === "string") title = items[0].title?.rendered;
-				else if (typeof items[0].title?.raw === "string") title = items[0].title?.raw;
+				else if (typeof items[0].title?.rendered === "string") title = items[0].title.rendered;
+				else if (typeof items[0].title?.raw === "string") title = items[0].title.raw;
 				successMessage = isResetting ? (0, _wordpress_i18n.sprintf)(
 					/** translators: %s: The template/part's name. */
 					(0, _wordpress_i18n.__)("\"%s\" reset."),
@@ -7519,7 +7519,7 @@ _wordpress_server_side_render = __toESM(_wordpress_server_side_render, 1);
 				else errorMessage = isResetting ? (0, _wordpress_i18n.__)("An error occurred while reverting the item.") : (0, _wordpress_i18n.__)("An error occurred while deleting the item.");
 			} else {
 				const errorMessages = /* @__PURE__ */ new Set();
-				const failedPromises = promiseResult.filter(({ status }) => status === "rejected");
+				const failedPromises = promiseResult.filter((result) => result.status === "rejected");
 				for (const failedPromise of failedPromises) if (failedPromise.reason?.message) errorMessages.add(failedPromise.reason.message);
 				if (errorMessages.size === 0) errorMessage = (0, _wordpress_i18n.__)("An error occurred while deleting the items.");
 				else if (errorMessages.size === 1) errorMessage = isResetting ? (0, _wordpress_i18n.sprintf)(
@@ -7563,8 +7563,8 @@ _wordpress_server_side_render = __toESM(_wordpress_server_side_render, 1);
 	/**
 	* Set the current global styles navigation path.
 	*
-	* @param {string} path The navigation path.
-	* @return {Object} Action object.
+	* @param path The navigation path.
+	* @return Action object.
 	*/
 	function setStylesPath(path) {
 		return {
@@ -7575,8 +7575,8 @@ _wordpress_server_side_render = __toESM(_wordpress_server_side_render, 1);
 	/**
 	* Set whether the stylebook is visible.
 	*
-	* @param {boolean} show Whether to show the stylebook.
-	* @return {Object} Action object.
+	* @param show Whether to show the stylebook.
+	* @return Action object.
 	*/
 	function setShowStylebook(show) {
 		return {
@@ -7587,7 +7587,7 @@ _wordpress_server_side_render = __toESM(_wordpress_server_side_render, 1);
 	/**
 	* Reset the global styles navigation to initial state.
 	*
-	* @return {Object} Action object.
+	* @return Action object.
 	*/
 	function resetStylesNavigation() {
 		return { type: "RESET_STYLES_NAVIGATION" };
@@ -7595,7 +7595,7 @@ _wordpress_server_side_render = __toESM(_wordpress_server_side_render, 1);
 	/**
 	* Set the width of the canvas.
 	*
-	* @param {number} width The width of the canvas in pixels.
+	* @param width The width of the canvas in pixels.
 	*/
 	function setCanvasWidth(width) {
 		return ({ dispatch, registry }) => {
@@ -7614,8 +7614,8 @@ _wordpress_server_side_render = __toESM(_wordpress_server_side_render, 1);
 	/**
 	* Set the calculated canvas height for the footer viewport status.
 	*
-	* @param {number|undefined} height Canvas height in pixels, or undefined when unconstrained.
-	* @return {Object} Action object.
+	* @param height Canvas height in pixels, or undefined when unconstrained.
+	* @return Action object.
 	*/
 	function setCanvasHeight(height) {
 		return {
@@ -7626,8 +7626,8 @@ _wordpress_server_side_render = __toESM(_wordpress_server_side_render, 1);
 	/**
 	* Set the measured canvas width without changing the requested width.
 	*
-	* @param {number|undefined} width Rendered canvas width in pixels.
-	* @return {Object} Action object.
+	* @param width Rendered canvas width in pixels.
+	* @return Action object.
 	*/
 	function setPhysicalCanvasWidth(width) {
 		return {
@@ -7639,8 +7639,8 @@ _wordpress_server_side_render = __toESM(_wordpress_server_side_render, 1);
 	* Set the current revision ID for revisions preview mode.
 	* Pass a revision ID to enter revisions mode, or null to exit.
 	*
-	* @param {number|null} revisionId The revision ID, or null to exit revisions mode.
-	* @return {Object} Action object.
+	* @param revisionId The revision ID, or null to exit revisions mode.
+	* @return Action object.
 	*/
 	function setCurrentRevisionId(revisionId) {
 		return {
@@ -7652,7 +7652,7 @@ _wordpress_server_side_render = __toESM(_wordpress_server_side_render, 1);
 	* Set the current revisions page number and select the newest
 	* revision on that page once it loads.
 	*
-	* @param {number} page The page number.
+	* @param page The page number.
 	*/
 	const setRevisionPage = (page) => async ({ dispatch, select, registry }) => {
 		const postType = select.getCurrentPostType();
@@ -7676,7 +7676,7 @@ _wordpress_server_side_render = __toESM(_wordpress_server_side_render, 1);
 	/**
 	* Open a revision from a shared URL and select the page that contains it.
 	*
-	* @param {number} revisionId The revision ID to open.
+	* @param revisionId The revision ID to open.
 	*/
 	const openRevision = (revisionId) => async ({ dispatch, select, registry }) => {
 		dispatch.setCurrentRevisionId(revisionId);
@@ -7744,12 +7744,12 @@ _wordpress_server_side_render = __toESM(_wordpress_server_side_render, 1);
 	* Opens the revisions view on the backup kept in the browser, compared with
 	* what the editor shows. Nothing is saved.
 	*
-	* @param {Object} backup         The backup.
-	* @param {string} backup.title   The backed up title.
-	* @param {string} backup.content The backed up content.
-	* @param {string} backup.excerpt The backed up excerpt.
-	* @param {number} [backup.time]  When the backup was made, in milliseconds.
-	* @return {Object} Action object.
+	* @param backup         The backup.
+	* @param backup.title   The backed up title.
+	* @param backup.content The backed up content.
+	* @param backup.excerpt The backed up excerpt.
+	* @param backup.time    When the backup was made, in milliseconds.
+	* @return Action object.
 	*/
 	function viewBrowserBackup({ title, content, excerpt, time }) {
 		return {
@@ -7832,13 +7832,13 @@ _wordpress_server_side_render = __toESM(_wordpress_server_side_render, 1);
 	* Returns whether the given post fields differ from the edits a restore would
 	* apply.
 	*
-	* @param {Object} fields         The post's title, content, excerpt, and meta.
-	* @param {string} fields.title   The post title.
-	* @param {string} fields.content The post content.
-	* @param {string} fields.excerpt The post excerpt.
-	* @param {Object} fields.meta    The post meta.
-	* @param {Object} edits          The edits the restore would apply.
-	* @return {boolean} Whether restoring would replace different content.
+	* @param fields         The post's title, content, excerpt, and meta.
+	* @param fields.title   The post title.
+	* @param fields.content The post content.
+	* @param fields.excerpt The post excerpt.
+	* @param fields.meta    The post meta.
+	* @param edits          The edits the restore would apply.
+	* @return Whether restoring would replace different content.
 	*/
 	function hasContentToReplace(fields, edits) {
 		const hasDifferentFields = [
@@ -7854,8 +7854,8 @@ _wordpress_server_side_render = __toESM(_wordpress_server_side_render, 1);
 	* stopped before the request, such as by an `editor.preSavePost` filter, does
 	* not record a save error, so a post that is still dirty is treated as failed.
 	*
-	* @param {Object} select The editor store selectors.
-	* @return {boolean} Whether the save failed.
+	* @param select The editor store selectors.
+	* @return Whether the save failed.
 	*/
 	function didSaveFail(select) {
 		return select.didPostSaveRequestFail() || select.isEditedPostDirty();
@@ -7865,9 +7865,9 @@ _wordpress_server_side_render = __toESM(_wordpress_server_side_render, 1);
 	* replaces it: the post is saveable, neither its saved nor its edited status
 	* is public, and the restore would change it.
 	*
-	* @param {Object} select The editor store selectors.
-	* @param {Object} edits  The edits the restore would apply.
-	* @return {boolean} Whether to save first.
+	* @param select The editor store selectors.
+	* @param edits  The edits the restore would apply.
+	* @return Whether to save first.
 	*/
 	function shouldSaveBeforeRestore(select, edits) {
 		return select.isEditedPostSaveable() && UNPUBLISHED_POST_STATUSES.includes(select.getCurrentPostAttribute("status")) && UNPUBLISHED_POST_STATUSES.includes(select.getEditedPostAttribute("status")) && hasContentToReplace({
@@ -7885,7 +7885,7 @@ _wordpress_server_side_render = __toESM(_wordpress_server_side_render, 1);
 	* as a revision. Otherwise content that only exists in the editor or in an
 	* autosave could be lost when the restored revision is saved.
 	*
-	* @param {number} revisionId The revision ID to restore.
+	* @param revisionId The revision ID to restore.
 	*/
 	const restoreRevision = (revisionId) => async ({ select, dispatch, registry }) => {
 		const postType = select.getCurrentPostType();
@@ -8104,9 +8104,9 @@ _wordpress_server_side_render = __toESM(_wordpress_server_side_render, 1);
 	* Returns an action generator used in signalling that editor has initialized with
 	* the specified post object and editor settings.
 	*
-	* @param {Object} post       Post object.
-	* @param {Object} edits      Initial edited attributes object.
-	* @param {Array}  [template] Block Template.
+	* @param post     Post object.
+	* @param edits    Initial edited attributes object.
+	* @param template Block Template.
 	*/
 	const setupEditor = (post, edits, template) => ({ dispatch }) => {
 		dispatch.setEditedPost(post.type, post.id);
@@ -8118,7 +8118,9 @@ _wordpress_server_side_render = __toESM(_wordpress_server_side_render, 1);
 			blocks = (0, _wordpress_blocks.synchronizeBlocksWithTemplate)(blocks, template);
 			dispatch.resetEditorBlocks(blocks, { __unstableShouldCreateUndoLevel: false });
 		}
-		if (edits && Object.entries(edits).some(([key, edit]) => edit !== (post[key]?.raw ?? post[key]))) dispatch.editPost(edits);
+		if (edits && Object.entries(edits).some(([key, edit]) => {
+			return edit !== (post[key]?.raw ?? post[key]);
+		})) dispatch.editPost(edits);
 	};
 	/**
 	* Returns an action object signalling that the editor is being destroyed and
@@ -8177,10 +8179,10 @@ _wordpress_server_side_render = __toESM(_wordpress_server_side_render, 1);
 	/**
 	* Returns an action that sets the current post Type and post ID.
 	*
-	* @param {string} postType Post Type.
-	* @param {string} postId   Post ID.
+	* @param postType Post Type.
+	* @param postId   Post ID.
 	*
-	* @return {Object} Action object.
+	* @return Action object.
 	*/
 	function setEditedPost(postType, postId) {
 		return {
@@ -8193,8 +8195,8 @@ _wordpress_server_side_render = __toESM(_wordpress_server_side_render, 1);
 	* Returns an action object used in signalling that attributes of the post have
 	* been edited.
 	*
-	* @param {Object} edits     Post attributes to edit.
-	* @param {Object} [options] Options for the edit.
+	* @param edits     Post attributes to edit.
+	* @param [options] Options for the edit.
 	*
 	* @example
 	* ```js
@@ -8202,7 +8204,7 @@ _wordpress_server_side_render = __toESM(_wordpress_server_side_render, 1);
 	* wp.data.dispatch( 'core/editor' ).editPost( { title: `${ newTitle }` } );
 	* ```
 	*
-	* @return {Object} Action object
+	* @return Action object
 	*/
 	const editPost = (edits, options) => ({ select, registry }) => {
 		const { id, type } = select.getCurrentPost();
@@ -8211,7 +8213,7 @@ _wordpress_server_side_render = __toESM(_wordpress_server_side_render, 1);
 	/**
 	* Action for saving the current post in the editor.
 	*
-	* @param {Object} [options]
+	* @param [options]
 	*/
 	const savePost = (options = {}) => async ({ select, dispatch, registry }) => {
 		if (!select.isEditedPostSaveable()) return;
@@ -8237,7 +8239,8 @@ _wordpress_server_side_render = __toESM(_wordpress_server_side_render, 1);
 		if (!error) try {
 			await registry.dispatch(_wordpress_core_data.store).saveEntityRecord("postType", previousRecord.type, edits, options);
 		} catch (err) {
-			error = err.message && err.code !== "unknown_error" ? err.message : (0, _wordpress_i18n.__)("An error occurred while updating.");
+			const errObj = err;
+			error = errObj.message && errObj.code !== "unknown_error" ? errObj.message : (0, _wordpress_i18n.__)("An error occurred while updating.");
 		}
 		if (!error) error = registry.select(_wordpress_core_data.store).getLastEntitySaveError("postType", previousRecord.type, previousRecord.id);
 		if (!error) try {
@@ -8300,10 +8303,11 @@ _wordpress_server_side_render = __toESM(_wordpress_server_side_render, 1);
 			}
 		} else {
 			const updatedRecord = select.getCurrentPost();
+			const postType = await registry.resolveSelect(_wordpress_core_data.store).getPostType(updatedRecord.type);
 			const args = getNotificationArgumentsForSaveSuccess({
 				previousPost: previousRecord,
 				post: updatedRecord,
-				postType: await registry.resolveSelect(_wordpress_core_data.store).getPostType(updatedRecord.type),
+				postType,
 				options
 			});
 			if (args.length) registry.dispatch(_wordpress_notices.store).createSuccessNotice(...args);
@@ -8352,8 +8356,8 @@ _wordpress_server_side_render = __toESM(_wordpress_server_side_render, 1);
 	* autosaving (e.g. on the Web, the post might be committed to Session
 	* Storage).
 	*
-	* @param {Object}  [options]       Extra flags to identify the autosave.
-	* @param {boolean} [options.local] Whether to perform a local autosave.
+	* @param [options]       Extra flags to identify the autosave.
+	* @param [options.local] Whether to perform a local autosave.
 	*/
 	const autosave = ({ local = false, ...options } = {}) => async ({ select, dispatch }) => {
 		const post = select.getCurrentPost();
@@ -8372,10 +8376,10 @@ _wordpress_server_side_render = __toESM(_wordpress_server_side_render, 1);
 	/**
 	* Save for preview.
 	*
-	* @param {Object}  [options]                     Options object.
-	* @param {boolean} [options.forceIsAutosaveable] Whether to force the post to be autosaveable.
+	* @param [options]                     Options object.
+	* @param [options.forceIsAutosaveable] Whether to force the post to be autosaveable.
 	*
-	* @return {Function} Thunk that saves for preview and returns the preview link.
+	* @return Thunk that saves for preview and returns the preview link.
 	*/
 	const __unstableSaveForPreview = ({ forceIsAutosaveable } = {}) => async ({ select, dispatch }) => {
 		if ((forceIsAutosaveable || select.isEditedPostAutosaveable()) && !select.isPostLocked()) {
@@ -8412,8 +8416,8 @@ _wordpress_server_side_render = __toESM(_wordpress_server_side_render, 1);
 	/**
 	* Action that locks the editor.
 	*
-	* @param {Object} lock Details about the post lock status, user, and nonce.
-	* @return {Object} Action object.
+	* @param lock Details about the post lock status, user, and nonce.
+	* @return Action object.
 	*/
 	function updatePostLock(lock) {
 		return {
@@ -8485,7 +8489,7 @@ _wordpress_server_side_render = __toESM(_wordpress_server_side_render, 1);
 	/**
 	* Action that unlocks post saving.
 	*
-	* @param {string} lockName The lock name.
+	* @param lockName The lock name.
 	*
 	* @example
 	* ```
@@ -8493,7 +8497,7 @@ _wordpress_server_side_render = __toESM(_wordpress_server_side_render, 1);
 	* wp.data.dispatch( 'core/editor' ).unlockPostSaving( 'mylock' );
 	* ```
 	*
-	* @return {Object} Action object
+	* @return Action object
 	*/
 	function unlockPostSaving(lockName) {
 		return {
@@ -8504,7 +8508,7 @@ _wordpress_server_side_render = __toESM(_wordpress_server_side_render, 1);
 	/**
 	* Action that locks post autosaving.
 	*
-	* @param {string} lockName The lock name.
+	* @param lockName The lock name.
 	*
 	* @example
 	* ```
@@ -8512,7 +8516,7 @@ _wordpress_server_side_render = __toESM(_wordpress_server_side_render, 1);
 	* wp.data.dispatch( 'core/editor' ).lockPostAutosaving( 'mylock' );
 	* ```
 	*
-	* @return {Object} Action object
+	* @return Action object
 	*/
 	function lockPostAutosaving(lockName) {
 		return {
@@ -8523,7 +8527,7 @@ _wordpress_server_side_render = __toESM(_wordpress_server_side_render, 1);
 	/**
 	* Action that unlocks post autosaving.
 	*
-	* @param {string} lockName The lock name.
+	* @param lockName The lock name.
 	*
 	* @example
 	* ```
@@ -8531,7 +8535,7 @@ _wordpress_server_side_render = __toESM(_wordpress_server_side_render, 1);
 	* wp.data.dispatch( 'core/editor' ).unlockPostAutosaving( 'mylock' );
 	* ```
 	*
-	* @return {Object} Action object
+	* @return Action object
 	*/
 	function unlockPostAutosaving(lockName) {
 		return {
@@ -8542,8 +8546,10 @@ _wordpress_server_side_render = __toESM(_wordpress_server_side_render, 1);
 	/**
 	* Returns an action object used to signal that the blocks have been updated.
 	*
-	* @param {Array}  blocks    Block Array.
-	* @param {Object} [options] Optional options.
+	* @param blocks                                    Block Array.
+	* @param [options]                                 Optional options.
+	* @param [options.__unstableShouldCreateUndoLevel] Whether to create an undo level.
+	* @param [options.selection]                       Selection to apply.
 	*/
 	const resetEditorBlocks = (blocks, options = {}) => ({ select, dispatch, registry }) => {
 		const { __unstableShouldCreateUndoLevel, selection } = options;
@@ -8553,7 +8559,7 @@ _wordpress_server_side_render = __toESM(_wordpress_server_side_render, 1);
 		};
 		if (__unstableShouldCreateUndoLevel !== false) {
 			const { id, type } = select.getCurrentPost();
-			if (registry.select(_wordpress_core_data.store).getEditedEntityRecord("postType", type, id).blocks === edits.blocks) {
+			if (registry.select(_wordpress_core_data.store).getEditedEntityRecord("postType", type, id)?.blocks === edits.blocks) {
 				registry.dispatch(_wordpress_core_data.store).__unstableCreateUndoLevel("postType", type, id);
 				return;
 			}
@@ -8573,7 +8579,7 @@ _wordpress_server_side_render = __toESM(_wordpress_server_side_render, 1);
 	* -   `post-only`: This mode extracts the post blocks from the template and renders only those. The idea is to allow the user to edit the post/page in isolation without the wrapping template.
 	* -   `template-locked`: This mode renders both the template and the post blocks but the template blocks are locked and can't be edited. The post blocks are editable.
 	*
-	* @param {string} mode Mode (one of 'post-only' or 'template-locked').
+	* @param mode Mode (one of 'post-only' or 'template-locked').
 	*/
 	const setRenderingMode = (mode) => ({ dispatch, registry, select }) => {
 		const settings = select.getEditorSettings();
@@ -8590,9 +8596,9 @@ _wordpress_server_side_render = __toESM(_wordpress_server_side_render, 1);
 	/**
 	* Action that changes the width of the editing canvas.
 	*
-	* @param {string} deviceType
+	* @param deviceType
 	*
-	* @return {Object} Action object.
+	* @return Action object.
 	*/
 	function setDeviceType(deviceType) {
 		return ({ dispatch, registry }) => {
@@ -8604,9 +8610,9 @@ _wordpress_server_side_render = __toESM(_wordpress_server_side_render, 1);
 	/**
 	* Returns an action object used to enable or disable a panel in the editor.
 	*
-	* @param {string} panelName A string that identifies the panel to enable or disable.
+	* @param panelName A string that identifies the panel to enable or disable.
 	*
-	* @return {Object} Action object.
+	* @return Action object.
 	*/
 	const toggleEditorPanelEnabled = (panelName) => ({ registry }) => {
 		const inactivePanels = registry.select(_wordpress_preferences.store).get("core", "inactivePanels") ?? [];
@@ -8619,7 +8625,7 @@ _wordpress_server_side_render = __toESM(_wordpress_server_side_render, 1);
 	/**
 	* Opens a closed panel and closes an open panel.
 	*
-	* @param {string} panelName A string that identifies the panel to open or close.
+	* @param panelName A string that identifies the panel to open or close.
 	*/
 	const toggleEditorPanelOpened = (panelName) => ({ registry }) => {
 		const openPanels = registry.select(_wordpress_preferences.store).get("core", "openPanels") ?? [];
@@ -8632,9 +8638,9 @@ _wordpress_server_side_render = __toESM(_wordpress_server_side_render, 1);
 	/**
 	* Returns an action object used to remove a panel from the editor.
 	*
-	* @param {string} panelName A string that identifies the panel to remove.
+	* @param panelName A string that identifies the panel to remove.
 	*
-	* @return {Object} Action object.
+	* @return Action object.
 	*/
 	function removeEditorPanel(panelName) {
 		return {
@@ -8645,18 +8651,18 @@ _wordpress_server_side_render = __toESM(_wordpress_server_side_render, 1);
 	/**
 	* Returns an action object used to open/close the inserter.
 	*
-	* @param {boolean|Object} value                Whether the inserter should be
-	*                                              opened (true) or closed (false).
-	*                                              To specify an insertion point,
-	*                                              use an object.
-	* @param {string}         value.rootClientId   The root client ID to insert at.
-	* @param {number}         value.insertionIndex The index to insert at.
-	* @param {string}         value.filterValue    A query to filter the inserter results.
-	* @param {Function}       value.onSelect       A callback when an item is selected.
-	* @param {string}         value.tab            The tab to open in the inserter.
-	* @param {string}         value.category       The category to initialize in the inserter.
+	* @param value                Whether the inserter should be
+	*                             opened (true) or closed (false).
+	*                             To specify an insertion point,
+	*                             use an object.
+	* @param value.rootClientId   The root client ID to insert at.
+	* @param value.insertionIndex The index to insert at.
+	* @param value.filterValue    A query to filter the inserter results.
+	* @param value.onSelect       A callback when an item is selected.
+	* @param value.tab            The tab to open in the inserter.
+	* @param value.category       The category to initialize in the inserter.
 	*
-	* @return {Object} Action object.
+	* @return Action object.
 	*/
 	const setIsInserterOpened = (value) => ({ dispatch, registry }) => {
 		if (typeof value === "object" && value.hasOwnProperty("rootClientId") && value.hasOwnProperty("insertionIndex")) unlock$4(registry.dispatch(_wordpress_block_editor.store)).setInsertionPoint({
@@ -8671,8 +8677,8 @@ _wordpress_server_side_render = __toESM(_wordpress_server_side_render, 1);
 	/**
 	* Returns an action object used to open/close the list view.
 	*
-	* @param {boolean} isOpen A boolean representing whether the list view should be opened or closed.
-	* @return {Object} Action object.
+	* @param isOpen A boolean representing whether the list view should be opened or closed.
+	* @return Action object.
 	*/
 	function setIsListViewOpened(isOpen) {
 		return {
@@ -8685,8 +8691,8 @@ _wordpress_server_side_render = __toESM(_wordpress_server_side_render, 1);
 	* Distraction free mode expects there are no sidebars, as due to the
 	* z-index values set, you can't close sidebars.
 	*
-	* @param {Object}  [options={}]                Optional configuration object
-	* @param {boolean} [options.createNotice=true] Whether to create a notice
+	* @param [options={}]                Optional configuration object
+	* @param [options.createNotice=true] Whether to create a notice
 	*/
 	const toggleDistractionFree = ({ createNotice = true } = {}) => ({ dispatch, registry }) => {
 		const isDistractionFree = registry.select(_wordpress_preferences.store).get("core", "distractionFree");
