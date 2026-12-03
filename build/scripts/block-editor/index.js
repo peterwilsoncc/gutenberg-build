@@ -3331,6 +3331,20 @@ react_dom = __toESM(react_dom, 1);
 		}
 		return updates;
 	}
+	/**
+	* Returns true if the blocks that the last action updated are unchanged
+	* between the two states, or false otherwise. Only attribute updates are
+	* considered.
+	*
+	* @param state      Previous state.
+	* @param nextState  Next state.
+	* @param lastAction Previously dispatched action.
+	*
+	* @return Whether the blocks the last action updated are unchanged.
+	*/
+	function areLastUpdatedBlocksUnchanged(state, nextState, lastAction) {
+		return lastAction?.type === "UPDATE_BLOCK_ATTRIBUTES" && lastAction.clientIds.every((clientId) => nextState.byClientId.get(clientId) === state?.byClientId.get(clientId) && nextState.attributes.get(clientId) === state?.attributes.get(clientId));
+	}
 	function updateBlockTreeForBlocks(state, blocks) {
 		const treeToUpdate = state.tree;
 		const stack = [...blocks];
@@ -3474,7 +3488,7 @@ react_dom = __toESM(react_dom, 1);
 				};
 			}
 			const isPersistentChange = isExplicitPersistentChange ? !pendingHistoryMode : !isUpdatingSameBlockAttribute(action, lastAction);
-			lastAction = action;
+			if (pendingHistoryMode !== "ignore" || !areLastUpdatedBlocksUnchanged(state, nextState, lastAction)) lastAction = action;
 			if (pendingHistoryMode === "ignore") return {
 				...nextState,
 				isPersistentChange,
@@ -5105,7 +5119,7 @@ react_dom = __toESM(react_dom, 1);
 					const removedClientIds = [];
 					const updates = getAttributeUpdates(state.blocks.attributes, action);
 					for (const [clientId, attributes] of updates) if (attributes.metadata?.patternName && !state.blocks.attributes.get(clientId)?.metadata?.patternName) addedBlocks.push(nextState.blocks.tree.get(clientId));
-					else if (attributes.metadata && !attributes.metadata?.patternName && state.blocks.attributes.get(clientId)?.metadata?.patternName) removedClientIds.push(clientId);
+					else if (Object.hasOwn(attributes, "metadata") && !attributes.metadata?.patternName && state.blocks.attributes.get(clientId)?.metadata?.patternName) removedClientIds.push(clientId);
 					if (!addedBlocks?.length && !removedClientIds?.length) break;
 					const nextDerivedBlockEditingModes = getDerivedBlockEditingModesUpdates({
 						prevState: state,
@@ -63112,6 +63126,34 @@ Icon: ButtonIcon });
 		};
 	}
 	/**
+	* Returns whether two blocks are equal in every field other than their client
+	* ID, attributes and inner blocks. Only attributes are updated in place, so a
+	* change to any other field, such as the `innerContent` that the Custom HTML
+	* block edits, needs the blocks to be cloned again.
+	*
+	* @param block The block from the controlled value.
+	* @param clone Its clone in the block-editor store.
+	* @return Whether the blocks have equal fields.
+	*/
+	function areBlockFieldsEqual(block, clone) {
+		for (const key of /* @__PURE__ */ new Set([...Object.keys(block), ...Object.keys(clone)])) if (key !== "clientId" && key !== "attributes" && key !== "innerBlocks" && block[key] !== clone[key]) return false;
+		return true;
+	}
+	/**
+	* Returns whether a block no longer has an attribute that its clone has.
+	* Removing an attribute can change more than the attribute: a Navigation block
+	* without a `ref` no longer controls its inner blocks, so they have to come
+	* from the controlled value, and an update in place leaves the inner blocks of
+	* a controller alone. A removed attribute needs the blocks to be cloned again.
+	*
+	* @param block The block from the controlled value.
+	* @param clone Its clone in the block-editor store.
+	* @return Whether an attribute was removed.
+	*/
+	function hasRemovedAttribute(block, clone) {
+		return Object.keys(clone.attributes).some((key) => block.attributes[key] === void 0 && clone.attributes[key] !== void 0);
+	}
+	/**
 	* useBlockSync is a side effect which handles bidirectional sync between the
 	* block-editor store and a controlling data source which provides blocks. This
 	* is most commonly used by the BlockEditorProvider to synchronize the contents
@@ -63154,8 +63196,8 @@ Icon: ButtonIcon });
 	function useBlockSync({ clientId = null, value: controlledBlocks, onChange = noop$16, onInput = noop$16 }) {
 		const registry = (0, _wordpress_data.useRegistry)();
 		const { getSelection, onChangeSelection } = (0, _wordpress_element.useContext)(SelectionContext);
-		const { resetBlocks, resetSelection, replaceInnerBlocks, setHasControlledInnerBlocks, __unstableMarkNextChangeAsNotPersistent } = registry.dispatch(store);
-		const { getBlockName, getBlocks, getSelectionStart, getSelectionEnd } = registry.select(store);
+		const { resetBlocks, resetSelection, replaceInnerBlocks, setHasControlledInnerBlocks, updateBlockAttributes, __unstableMarkNextChangeAsNotPersistent } = registry.dispatch(store);
+		const { getBlockName, getBlocks, getSelectionStart, getSelectionEnd, getBlockParents, areInnerBlocksControlled } = registry.select(store);
 		const pendingChangesRef = (0, _wordpress_element.useRef)({
 			incoming: null,
 			outgoing: []
@@ -63185,20 +63227,60 @@ Icon: ButtonIcon });
 				isRestoringSelectionRef.current = false;
 			}
 		};
+		const isSelectionHeldByAnotherController = () => {
+			if (clientId === null) return false;
+			const currentStartClientId = getSelectionStart()?.clientId;
+			if (!currentStartClientId) return false;
+			if (idMappingRef.current.internalToExternal.has(currentStartClientId)) return false;
+			const holders = [...getBlockParents(currentStartClientId), currentStartClientId];
+			const blockName = getBlockName(clientId);
+			return !holders.includes(clientId) && holders.some((holderId) => areInnerBlocksControlled(holderId) && getBlockName(holderId) === blockName);
+		};
+		const hasSameStructure = (blocks, clones) => blocks.length === clones.length && blocks.every((block, index) => {
+			const clone = clones[index];
+			return idMappingRef.current.internalToExternal.get(clone.clientId) === block.clientId && areBlockFieldsEqual(block, clone) && !hasRemovedAttribute(block, clone) && (areInnerBlocksControlled(clone.clientId) || hasSameStructure(block.innerBlocks, clone.innerBlocks));
+		});
+		const collectAttributeChanges = (blocks, clones, changes = {}) => {
+			blocks.forEach((block, index) => {
+				const clone = clones[index];
+				const changed = {};
+				let hasChanged = false;
+				for (const key of /* @__PURE__ */ new Set([...Object.keys(block.attributes), ...Object.keys(clone.attributes)])) if (block.attributes[key] !== clone.attributes[key]) {
+					changed[key] = block.attributes[key];
+					hasChanged = true;
+				}
+				if (hasChanged) changes[clone.clientId] = changed;
+				if (!areInnerBlocksControlled(clone.clientId)) collectAttributeChanges(block.innerBlocks, clone.innerBlocks, changes);
+			});
+			return changes;
+		};
 		const setControlledBlocks = () => {
 			if (!controlledBlocks) return;
-			if (clientId) registry.batch(() => {
-				idMappingRef.current.externalToInternal.clear();
-				idMappingRef.current.internalToExternal.clear();
-				const storeBlocks = controlledBlocks.map((block) => cloneBlockWithMapping(block, idMappingRef.current));
-				__unstableMarkNextChangeAsNotPersistent({ history: "ignore" });
-				setHasControlledInnerBlocks(clientId, true);
-				if (subscribedRef.current) pendingChangesRef.current.incoming = storeBlocks;
-				__unstableMarkNextChangeAsNotPersistent({ history: "ignore" });
-				replaceInnerBlocks(clientId, storeBlocks);
-				appliedSelectionRef.current = null;
-			});
-			else {
+			if (clientId) {
+				const clones = getBlocks(clientId);
+				if (areInnerBlocksControlled(clientId) && hasSameStructure(controlledBlocks, clones)) {
+					const changes = collectAttributeChanges(controlledBlocks, clones);
+					const changedClientIds = Object.keys(changes);
+					if (changedClientIds.length) {
+						if (subscribedRef.current) pendingChangesRef.current.incoming = clones;
+						__unstableMarkNextChangeAsNotPersistent({ history: "ignore" });
+						updateBlockAttributes(changedClientIds, changes, { uniqueByBlock: true });
+						appliedSelectionRef.current = null;
+					}
+					return;
+				}
+				registry.batch(() => {
+					idMappingRef.current.externalToInternal.clear();
+					idMappingRef.current.internalToExternal.clear();
+					const storeBlocks = controlledBlocks.map((block) => cloneBlockWithMapping(block, idMappingRef.current));
+					__unstableMarkNextChangeAsNotPersistent({ history: "ignore" });
+					setHasControlledInnerBlocks(clientId, true);
+					if (subscribedRef.current) pendingChangesRef.current.incoming = storeBlocks;
+					__unstableMarkNextChangeAsNotPersistent({ history: "ignore" });
+					replaceInnerBlocks(clientId, storeBlocks);
+					appliedSelectionRef.current = null;
+				});
+			} else {
 				if (subscribedRef.current) pendingChangesRef.current.incoming = controlledBlocks;
 				__unstableMarkNextChangeAsNotPersistent({ history: "ignore" });
 				resetBlocks(controlledBlocks);
@@ -63229,11 +63311,11 @@ Icon: ButtonIcon });
 			} else if (!storeMatch) {
 				pendingChangesRef.current.outgoing = [];
 				setControlledBlocks();
-				restoreSelection();
+				if (!isSelectionHeldByAnotherController()) restoreSelection();
 			}
 		}, [controlledBlocks, clientId]);
 		(0, _wordpress_element.useEffect)(() => {
-			const { getSelectedBlocksInitialCaretPosition, isLastBlockChangePersistent, __unstableGetLastBlockChangeHistoryMode, __unstableIsLastBlockChangeIgnored, areInnerBlocksControlled, getBlockParents } = registry.select(store);
+			const { getSelectedBlocksInitialCaretPosition, isLastBlockChangePersistent, __unstableGetLastBlockChangeHistoryMode, __unstableIsLastBlockChangeIgnored } = registry.select(store);
 			let blocks = getBlocks(clientId);
 			let isPersistent = isLastBlockChangePersistent();
 			let blockHistoryMode = __unstableGetLastBlockChangeHistoryMode();
