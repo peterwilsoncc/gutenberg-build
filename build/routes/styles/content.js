@@ -10574,6 +10574,19 @@ function getResponsiveMediaQueries(configOrSettings) {
 	return mediaQueries;
 }
 
+// packages/global-styles-engine/build-module/utils/transform.mjs
+const ZERO_ANGLE_PATTERN = /^[+-]?(?:0+(?:\.0+)?|\.0+)(?:deg|grad|rad|turn)?$/i;
+/**
+* Checks whether a rotation is a zero angle, such as `0`, `0deg` or `-0turn`,
+* which turns nothing.
+*
+* @param rotate Rotation value.
+* @return Whether the rotation is a zero angle.
+*/
+function isZeroRotation(rotate) {
+	return typeof rotate === "string" && ZERO_ANGLE_PATTERN.test(rotate);
+}
+
 // packages/global-styles-engine/build-module/core/render.mjs
 var import_blocks = require_blocks();
 const ELEMENT_CLASS_NAMES = {
@@ -11185,6 +11198,48 @@ const getNodesWithSettings = (tree, blockSelectors) => {
 	});
 	return nodes;
 };
+const FIT_CONTENT_EXCLUSIONS = ":not(.alignwide):not(.alignfull):not(.is-layout-flex > *):not(.is-layout-grid > *):not(.has-fit-text):where(.is-layout-flow > *, .wp-site-blocks > *, .wp-block-media-text__content > *)";
+const TEXT_ALIGN_MARGINS = {
+	center: "margin-left: auto !important;margin-right: auto !important;",
+	right: "margin-left: auto !important;",
+	left: "margin-right: auto !important;"
+};
+/**
+* Returns a ruleset that fits a rotated block to its content, like the
+* `.has-rotation` rule in the block library common styles. Only children
+* of a flow layout fit, since other layouts and classic themes set margins
+* that would move the narrower box. A block with its own rotation is
+* skipped: `.has-rotation` fits it, and `0deg` keeps its full width.
+* The fitted box moves to where its text alignment puts the text.
+* Mirror of `get_rotation_fit_content_ruleset()` in PHP.
+*
+* @param selector     Block or block style variation selector.
+* @param declarations The node's declarations.
+* @param nodes        The node and the nodes it layers over, nearest first.
+* @param blockName    Block name, whose `transform.fitContent` support opts in.
+* @return The ruleset, or an empty string.
+*/
+function getRotationFitContentRuleset(selector, declarations, nodes, blockName) {
+	const getDeclaration = (property) => declarations.find((declaration) => declaration.startsWith(`${property}:`))?.slice(property.length + 1).trim();
+	const rotate = getDeclaration("rotate");
+	if (!rotate && !getDeclaration("text-align") || nodes.some((node) => node?.dimensions?.width !== void 0) || !(0, import_blocks.getBlockSupport)(blockName, "transform.fitContent", false)) return "";
+	let ruleset = "";
+	if (rotate && !isZeroRotation(rotate)) {
+		const fitSelector = `:root :where(${appendToSelector(selector, `${FIT_CONTENT_EXCLUSIONS}:not([style*="rotate:"])`)})`;
+		ruleset += `${fitSelector}{width: fit-content;}`;
+		Object.entries(TEXT_ALIGN_MARGINS).forEach(([textAlign, margins]) => {
+			ruleset += `${fitSelector}:where(.has-text-align-${textAlign}){${margins}}`;
+		});
+	}
+	const findNearest = (getValue) => nodes.map(getValue).find((value) => value !== void 0);
+	const textAlign = findNearest((node) => node?.typography?.textAlign);
+	if (typeof textAlign === "string" && Object.hasOwn(TEXT_ALIGN_MARGINS, textAlign)) {
+		const nearestRotate = rotate ?? findNearest((node) => node?.transform?.rotate);
+		const rotated = nearestRotate !== void 0 && !isZeroRotation(nearestRotate) ? ":where(.has-rotation, :not([style*=\"rotate:\"]))" : ".has-rotation";
+		ruleset += `:root :where(${appendToSelector(selector, `${FIT_CONTENT_EXCLUSIONS}:not(.has-text-align-left):not(.has-text-align-center):not(.has-text-align-right)${rotated}`)}){${TEXT_ALIGN_MARGINS[textAlign]}}`;
+	}
+	return ruleset;
+}
 /**
 * Renders CSS rules for a single style node.
 *
@@ -11203,7 +11258,7 @@ const getNodesWithSettings = (tree, blockSelectors) => {
 * @return Rendered CSS rules for the node.
 */
 function renderStylesNode(node, { tree, useRootPaddingAlign, disableLayoutStyles, hasBlockGapSupport, hasFallbackGapSupport, disableRootPadding }) {
-	const { selector, selectorSuffix, mediaQuery, duotoneSelector, styles, baseStyles, sourceStyles, fallbackGapValue, hasLayoutSupport, featureSelectors, layoutSelector, layoutHasBlockGapSupport, skipSelectorWrapper, name, variationName } = node;
+	const { selector, selectorSuffix, mediaQuery, duotoneSelector, styles, baseStyles, sourceStyles, fallbackGapValue, hasLayoutSupport, featureSelectors, layoutSelector, layoutHasBlockGapSupport, skipSelectorWrapper, name, elementName, variationName } = node;
 	let ruleset = "";
 	const effectiveSelector = selectorSuffix ? appendToSelector(selector, selectorSuffix) : selector;
 	const textClipEscapes = getStateTextClipEscapes(sourceStyles ?? styles, baseStyles);
@@ -11248,13 +11303,15 @@ function renderStylesNode(node, { tree, useRootPaddingAlign, disableLayoutStyles
 		hasFallbackGapSupport,
 		fallbackGapValue
 	});
-	const styleDeclarations = [...getStylesDeclarations(styles, effectiveSelector, useRootPaddingAlign, tree, disableRootPadding), ...ownTextClipEscapes];
+	const declarations = getStylesDeclarations(styles, effectiveSelector, useRootPaddingAlign, tree, disableRootPadding);
+	const styleDeclarations = [...declarations, ...ownTextClipEscapes];
 	if (styleDeclarations?.length) {
 		let generalSelector = `:root :where(${effectiveSelector})`;
 		if (skipSelectorWrapper) generalSelector = effectiveSelector;
 		else if (selectorSuffix) generalSelector = getPseudoRuleSelector(selector, selectorSuffix);
 		ruleset += `${generalSelector}{${styleDeclarations.join(";")};}`;
 	}
+	if (name && !elementName && !selectorSuffix) ruleset += getRotationFitContentRuleset(effectiveSelector, declarations, [sourceStyles ?? styles, ...baseStyles ?? []], name);
 	if (styles?.css) {
 		const cssFeatureSelector = featureSelectors && typeof featureSelectors === "object" ? featureSelectors.css : void 0;
 		let resolvedCssSelector;
@@ -11697,7 +11754,8 @@ lock$1(privateApis$11, {
 	getDuotoneUnsetStylesheet,
 	resolveStyle: resolveStyle$1,
 	getVariationStyle,
-	transformToStylesWithTextClipBase
+	transformToStylesWithTextClipBase,
+	isZeroRotation
 });
 
 // packages/global-styles-ui/build-module/context.mjs
