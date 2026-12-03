@@ -12576,7 +12576,7 @@ function createRouteFromDefinition(route, parentRoute) {
 				search: opts.deps || {}
 			};
 			const [, loaderData, canvasData, titleData] = await Promise.all([
-				(0, import_data.resolveSelect)(import_core_data.store).getEntityRecord("root", "__unstableBase"),
+				(0, import_data.resolveSelect)(import_core_data.store).getEntityRecord("root", "__unstableBase").catch(() => void 0),
 				routeConfig.loader ? routeConfig.loader(context) : Promise.resolve(void 0),
 				routeConfig.canvas ? routeConfig.canvas(context) : Promise.resolve(void 0),
 				routeConfig.title ? routeConfig.title(context) : Promise.resolve(void 0)
