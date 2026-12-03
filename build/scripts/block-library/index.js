@@ -43430,7 +43430,7 @@ Icon: ButtonIcon });
 			"filter": { "duotone": true },
 			"allowedBlocks": true
 		},
-		selectors: { "filter": { "duotone": ".wp-block-cover > .wp-block-cover__image-background, .wp-block-cover > .wp-block-cover__video-background" } },
+		selectors: { "filter": { "duotone": ".wp-block-cover > .wp-block-cover__image-background, .wp-block-cover > picture > .wp-block-cover__image-background, .wp-block-cover > .wp-block-cover__video-background" } },
 		editorStyle: "wp-block-cover-editor",
 		style: "wp-block-cover"
 	};
