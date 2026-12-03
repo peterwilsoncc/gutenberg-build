@@ -22832,6 +22832,7 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 	*              fields, fields must always include the ID.
 	*/
 	const getEntityRecord = (kind, name, key = "", query) => async ({ select, dispatch, registry, resolveSelect }) => {
+		if (!name) return;
 		const entityConfig = await resolveSelect.getEntityConfig(kind, name);
 		if (!entityConfig) return;
 		if (!isSafeEntityKey(key)) return;
