@@ -472,7 +472,7 @@ _::-webkit-full-page-media, _:future, :root [data-has-multi-selection=true] .blo
   justify-content: center;
   overflow: hidden;
   font-size: var(--wpds-typography-font-size-md, 13px);
-  font-family: -apple-system, system-ui, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
+  font-family: var(--wpds-typography-font-family-body, -apple-system, system-ui, "Segoe UI", "Roboto", "Oxygen-Sans", "Ubuntu", "Cantarell", "Helvetica Neue", sans-serif);
   color: #000;
   font-weight: 400;
 }
@@ -524,7 +524,7 @@ _::-webkit-full-page-media, _:future, :root [data-has-multi-selection=true] .blo
   border-radius: 12px;
   background: var(--wp-admin-theme-color);
   color: #fff;
-  font-family: -apple-system, system-ui, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
+  font-family: var(--wpds-typography-font-family-body, -apple-system, system-ui, "Segoe UI", "Roboto", "Oxygen-Sans", "Ubuntu", "Cantarell", "Helvetica Neue", sans-serif);
   font-size: 12px;
   font-weight: 500;
 }
@@ -974,7 +974,7 @@ figcaption.block-editor-rich-text__editable [data-rich-text-placeholder]::before
   align-items: center;
   display: flex;
   flex-wrap: wrap;
-  font-family: -apple-system, system-ui, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
+  font-family: var(--wpds-typography-font-family-body, -apple-system, system-ui, "Segoe UI", "Roboto", "Oxygen-Sans", "Ubuntu", "Cantarell", "Helvetica Neue", sans-serif);
   padding: 1em;
   border: 1px solid #1e1e1e;
   border-radius: 2px;
@@ -982,7 +982,7 @@ figcaption.block-editor-rich-text__editable [data-rich-text-placeholder]::before
 }
 .block-editor-warning .block-editor-warning__message {
   line-height: 1.4;
-  font-family: -apple-system, system-ui, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
+  font-family: var(--wpds-typography-font-family-body, -apple-system, system-ui, "Segoe UI", "Roboto", "Oxygen-Sans", "Ubuntu", "Cantarell", "Helvetica Neue", sans-serif);
   font-size: var(--wpds-typography-font-size-md, 13px);
   color: #1e1e1e;
   margin: 0;

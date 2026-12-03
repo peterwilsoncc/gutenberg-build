@@ -554,7 +554,7 @@ body.is-fullscreen-mode .interface-interface-skeleton {
   margin-left: auto;
 }
 .wp-block[data-type="core/widget-area"] .components-panel__body > .components-panel__body-title {
-  font-family: -apple-system, system-ui, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
+  font-family: var(--wpds-typography-font-family-body, -apple-system, system-ui, "Segoe UI", "Roboto", "Oxygen-Sans", "Ubuntu", "Cantarell", "Helvetica Neue", sans-serif);
   margin: 0;
   height: 48px;
   position: relative;
@@ -909,7 +909,7 @@ body.is-dragging-components-draggable .wp-block[data-type="core/widget-area"] .c
   object-fit: cover;
 }
 .edit-widgets-welcome-guide__heading {
-  font-family: -apple-system, system-ui, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
+  font-family: var(--wpds-typography-font-family-body, -apple-system, system-ui, "Segoe UI", "Roboto", "Oxygen-Sans", "Ubuntu", "Cantarell", "Helvetica Neue", sans-serif);
   font-size: 24px;
   line-height: 1.4;
   margin: 16px 0 16px 0;
@@ -931,7 +931,7 @@ body.is-dragging-components-draggable .wp-block[data-type="core/widget-area"] .c
 
 .edit-widgets-block-editor {
   position: relative;
-  font-family: -apple-system, system-ui, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
+  font-family: var(--wpds-typography-font-family-body, -apple-system, system-ui, "Segoe UI", "Roboto", "Oxygen-Sans", "Ubuntu", "Cantarell", "Helvetica Neue", sans-serif);
   display: flex;
   flex-direction: column;
   flex-grow: 1;
@@ -946,7 +946,7 @@ body.is-dragging-components-draggable .wp-block[data-type="core/widget-area"] .c
   height: 100%;
 }
 .edit-widgets-block-editor .components-button {
-  font-family: -apple-system, system-ui, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
+  font-family: var(--wpds-typography-font-family-body, -apple-system, system-ui, "Segoe UI", "Roboto", "Oxygen-Sans", "Ubuntu", "Cantarell", "Helvetica Neue", sans-serif);
   font-size: var(--wpds-typography-font-size-md, 13px);
 }
 .edit-widgets-block-editor .components-button.is-tertiary, .edit-widgets-block-editor .components-button.has-icon {

@@ -1244,7 +1244,7 @@ figure.wp-block-image:not(.wp-block) {
   font-size: var(--wpds-typography-font-size-md, 13px);
   text-transform: uppercase;
   font-weight: var(--wpds-typography-font-weight-emphasis, 600);
-  font-family: -apple-system, system-ui, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
+  font-family: var(--wpds-typography-font-family-body, -apple-system, system-ui, "Segoe UI", "Roboto", "Oxygen-Sans", "Ubuntu", "Cantarell", "Helvetica Neue", sans-serif);
   color: #757575;
   display: inline-flex;
   white-space: nowrap;
@@ -1438,7 +1438,7 @@ figure.wp-block-image:not(.wp-block) {
   align-items: center;
   min-width: 96px;
   font-size: var(--wpds-typography-font-size-md, 13px);
-  font-family: -apple-system, system-ui, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
+  font-family: var(--wpds-typography-font-family-body, -apple-system, system-ui, "Segoe UI", "Roboto", "Oxygen-Sans", "Ubuntu", "Cantarell", "Helvetica Neue", sans-serif);
 }
 .wp-block-navigation.is-selected .wp-block-navigation-placeholder__preview {
   display: none;
@@ -1532,7 +1532,7 @@ figure.wp-block-image:not(.wp-block) {
 .wp-block-navigation-placeholder__actions {
   display: flex;
   font-size: var(--wpds-typography-font-size-md, 13px);
-  font-family: -apple-system, system-ui, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
+  font-family: var(--wpds-typography-font-family-body, -apple-system, system-ui, "Segoe UI", "Roboto", "Oxygen-Sans", "Ubuntu", "Cantarell", "Helvetica Neue", sans-serif);
   gap: 6px;
   align-items: center;
 }
@@ -1988,7 +1988,7 @@ body.editor-styles-wrapper .wp-block-navigation__responsive-container.is-menu-op
   position: relative;
   text-transform: uppercase;
   font-weight: var(--wpds-typography-font-weight-emphasis, 600);
-  font-family: -apple-system, system-ui, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
+  font-family: var(--wpds-typography-font-family-body, -apple-system, system-ui, "Segoe UI", "Roboto", "Oxygen-Sans", "Ubuntu", "Cantarell", "Helvetica Neue", sans-serif);
   color: #757575;
   border-radius: 4px;
   background: #fff;
