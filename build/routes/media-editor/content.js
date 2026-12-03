@@ -48041,7 +48041,7 @@ const MediaEditorFrameContext = (0, import_element.createContext)(null);
 *
 * Must be used within a MediaEditor component.
 *
-* @return MediaEditorFrameContextValue the action clusters render from.
+* @return MediaEditorFrameContextValue the values those sub-components read.
 */
 function useMediaEditorFrameContext() {
 	const context = (0, import_element.useContext)(MediaEditorFrameContext);

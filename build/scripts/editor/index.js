@@ -102803,7 +102803,7 @@ If there's a particular need for this, please submit a feature request at https:
 	*
 	* Must be used within a MediaEditor component.
 	*
-	* @return MediaEditorFrameContextValue the action clusters render from.
+	* @return MediaEditorFrameContextValue the values those sub-components read.
 	*/
 	function useMediaEditorFrameContext() {
 		const context = (0, _wordpress_element.useContext)(MediaEditorFrameContext);
