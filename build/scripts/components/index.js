@@ -20051,16 +20051,16 @@ Icon: ButtonIcon });
 		gap: "sm"
 	});
 	function appendRequiredIndicator(label, required, markWhenOptional) {
-		let suffix;
-		if (required && !markWhenOptional) suffix = `(${(0, _wordpress_i18n.__)("Required")})`;
-		else if (!required && markWhenOptional) suffix = `(${(0, _wordpress_i18n.__)("Optional")})`;
-		if (!suffix) return label;
-		if (typeof label === "string") return `${label} ${suffix}`;
-		return /* @__PURE__ */ (0, react_jsx_runtime.jsxs)(react_jsx_runtime.Fragment, { children: [
-			label,
-			" ",
-			suffix
-		] });
+		let format;
+		if (required && !markWhenOptional)
+ /** translators: %s: Field label. */
+		format = (0, _wordpress_i18n.__)("%s (Required)");
+		else if (!required && markWhenOptional)
+ /** translators: %s: Field label. */
+		format = (0, _wordpress_i18n.__)("%s (Optional)");
+		if (!format) return label;
+		if (typeof label === "string") return (0, _wordpress_i18n.sprintf)(format, label);
+		return (0, _wordpress_element.createInterpolateElement)((0, _wordpress_i18n.sprintf)(format, "<Label />"), { Label: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(react_jsx_runtime.Fragment, { children: label }) });
 	}
 	const VALIDITY_VISIBLE_ATTRIBUTE = "data-validity-visible";
 	function getValidity(customValidity, validityTarget) {
@@ -68891,7 +68891,7 @@ VisualLabel });
 			render: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(Button$2, { variant: "unstyled" }),
 			className: clsx("components-datetime__timezone", style_module_default$41["time-zone-trigger"]),
 			"aria-label": (0, _wordpress_i18n.sprintf)(
-				/** translators: %s: timezone abbreviation, e.g. "CEST" or "UTC+3". */
+				/** translators: %s: timezone detail, e.g. "CEST", "(CEST) Europe/Madrid" or "UTC+3". */
 				(0, _wordpress_i18n.__)("Timezone: %s"),
 				zoneAbbr
 			),
@@ -72985,7 +72985,7 @@ VisualLabel });
 					size: "small",
 					icon: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(PageControlIcon, {}),
 					"aria-label": (0, _wordpress_i18n.sprintf)(
-						/** translators: 1: current page number 2: total number of pages */
+						/** translators: 1: current page number. 2: total number of pages. */
 						(0, _wordpress_i18n.__)("Page %1$d of %2$d"),
 						page + 1,
 						numberOfPages
@@ -75577,14 +75577,14 @@ The screen with id ${screen.id} will not be added.`);
 		},
 		{
 			label: (0, _wordpress_i18n.__)(
-				/** translators: Label for ordering posts by title in ascending order. */
+				/** translators: Label for ordering by title in ascending order. */
 				"A → Z"
 			),
 			value: "title/asc"
 		},
 		{
 			label: (0, _wordpress_i18n.__)(
-				/** translators: Label for ordering posts by title in descending order. */
+				/** translators: Label for ordering by title in descending order. */
 				"Z → A"
 			),
 			value: "title/desc"

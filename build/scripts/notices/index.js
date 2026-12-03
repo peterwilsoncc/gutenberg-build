@@ -9673,7 +9673,7 @@ Icon: ButtonIcon });
 					className: style_module_default$9["link-icon"],
 					role: "img",
 					"aria-label": 
-					/** translators: accessibility text appended to link text */
+					/** translators: accessibility text */
 					(0, _wordpress_i18n.__)("(opens in a new tab)")
 				})] })
 			})

@@ -821,7 +821,7 @@ const Link = (0, import_element.forwardRef)(function UnforwardedLink({ children,
 				className: style_module_default$2["link-icon"],
 				role: "img",
 				"aria-label": 
-				/** translators: accessibility text appended to link text */
+				/** translators: accessibility text */
 				(0, import_i18n.__)("(opens in a new tab)")
 			})] })
 		})

@@ -341,7 +341,7 @@ const duplicatePost = {
 			try {
 				const newItem = await saveEntityRecord("postType", item.type, newItemObject, { throwOnError: true });
 				createSuccessNotice((0, import_i18n.sprintf)(
-					/** translators: %s: Title of the created post, e.g: "Hello world". */
+					/** translators: %s: Title of the created post or template, e.g: "Hello world". */
 					(0, import_i18n.__)("\"%s\" successfully created."),
 					getItemTitle(newItem)
 				), {
@@ -594,7 +594,7 @@ const permanentlyDeletePost = {
 				(0, import_i18n._n)("Are you sure you want to permanently delete %d item?", "Are you sure you want to permanently delete %d items?", items.length),
 				items.length
 			) : (0, import_i18n.sprintf)(
-				/** translators: %s: The post's title */
+				/** translators: %s: The item's title. */
 				(0, import_i18n.__)("Are you sure you want to permanently delete \"%s\"?"),
 				(0, import_html_entities.decodeEntities)(getItemTitle(items[0]))
 			) }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_components.__experimentalHStack, {

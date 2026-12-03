@@ -16024,7 +16024,7 @@ const Link = (0, import_element.forwardRef)(function UnforwardedLink({ children,
 				className: style_module_default$12["link-icon"],
 				role: "img",
 				"aria-label": 
-				/** translators: accessibility text appended to link text */
+				/** translators: accessibility text */
 				(0, import_i18n.__)("(opens in a new tab)")
 			})] })
 		})
@@ -24611,7 +24611,11 @@ function ConfirmDeleteDialog({ font, isOpen, setIsOpen, setNotice, uninstallFont
 		} catch (error) {
 			setNotice({
 				type: "error",
-				message: (0, import_i18n.__)("There was an error uninstalling the font family.") + error.message
+				message: (0, import_i18n.sprintf)(
+					/** translators: %s: Error message. */
+					(0, import_i18n.__)("There was an error uninstalling the font family. %s"),
+					error.message
+				)
 			});
 		}
 	};

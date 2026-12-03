@@ -10892,7 +10892,7 @@ react_dom = __toESM(react_dom, 1);
 					className: style_module_default$8["link-icon"],
 					role: "img",
 					"aria-label": 
-					/** translators: accessibility text appended to link text */
+					/** translators: accessibility text */
 					(0, _wordpress_i18n.__)("(opens in a new tab)")
 				})] })
 			})
@@ -11678,16 +11678,16 @@ react_dom = __toESM(react_dom, 1);
 		gap: "sm"
 	});
 	function appendRequiredIndicator(label, required, markWhenOptional) {
-		let suffix;
-		if (required && !markWhenOptional) suffix = `(${(0, _wordpress_i18n.__)("Required")})`;
-		else if (!required && markWhenOptional) suffix = `(${(0, _wordpress_i18n.__)("Optional")})`;
-		if (!suffix) return label;
-		if (typeof label === "string") return `${label} ${suffix}`;
-		return /* @__PURE__ */ (0, react_jsx_runtime.jsxs)(react_jsx_runtime.Fragment, { children: [
-			label,
-			" ",
-			suffix
-		] });
+		let format;
+		if (required && !markWhenOptional)
+ /** translators: %s: Field label. */
+		format = (0, _wordpress_i18n.__)("%s (Required)");
+		else if (!required && markWhenOptional)
+ /** translators: %s: Field label. */
+		format = (0, _wordpress_i18n.__)("%s (Optional)");
+		if (!format) return label;
+		if (typeof label === "string") return (0, _wordpress_i18n.sprintf)(format, label);
+		return (0, _wordpress_element.createInterpolateElement)((0, _wordpress_i18n.sprintf)(format, "<Label />"), { Label: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(react_jsx_runtime.Fragment, { children: label }) });
 	}
 	const VALIDITY_VISIBLE_ATTRIBUTE = "data-validity-visible";
 	function getValidity(customValidity, validityTarget) {

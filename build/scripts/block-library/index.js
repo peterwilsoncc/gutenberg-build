@@ -23381,7 +23381,7 @@ Icon: ButtonIcon });
 					className: style_module_default$18["link-icon"],
 					role: "img",
 					"aria-label": 
-					/** translators: accessibility text appended to link text */
+					/** translators: accessibility text */
 					(0, _wordpress_i18n.__)("(opens in a new tab)")
 				})] })
 			})
@@ -25391,16 +25391,16 @@ Icon: ButtonIcon });
 		gap: "sm"
 	});
 	function appendRequiredIndicator(label, required, markWhenOptional) {
-		let suffix;
-		if (required && !markWhenOptional) suffix = `(${(0, _wordpress_i18n.__)("Required")})`;
-		else if (!required && markWhenOptional) suffix = `(${(0, _wordpress_i18n.__)("Optional")})`;
-		if (!suffix) return label;
-		if (typeof label === "string") return `${label} ${suffix}`;
-		return /* @__PURE__ */ (0, react_jsx_runtime.jsxs)(react_jsx_runtime.Fragment, { children: [
-			label,
-			" ",
-			suffix
-		] });
+		let format;
+		if (required && !markWhenOptional)
+ /** translators: %s: Field label. */
+		format = (0, _wordpress_i18n.__)("%s (Required)");
+		else if (!required && markWhenOptional)
+ /** translators: %s: Field label. */
+		format = (0, _wordpress_i18n.__)("%s (Optional)");
+		if (!format) return label;
+		if (typeof label === "string") return (0, _wordpress_i18n.sprintf)(format, label);
+		return (0, _wordpress_element.createInterpolateElement)((0, _wordpress_i18n.sprintf)(format, "<Label />"), { Label: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(react_jsx_runtime.Fragment, { children: label }) });
 	}
 	const VALIDITY_VISIBLE_ATTRIBUTE = "data-validity-visible";
 	function getValidity(customValidity, validityTarget) {
@@ -30705,7 +30705,7 @@ Icon: ButtonIcon });
 			status === "error" && /* @__PURE__ */ (0, react_jsx_runtime.jsx)("div", {
 				...blockProps,
 				children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)("p", { children: (0, _wordpress_i18n.sprintf)(
-					/** translators: %s: error message returned when rendering the block. */
+					/** translators: %s: Error message. */
 					(0, _wordpress_i18n.__)("Error: %s"),
 					error
 				) })
@@ -32554,7 +32554,7 @@ Icon: ButtonIcon });
 			status === "error" && /* @__PURE__ */ (0, react_jsx_runtime.jsx)("div", {
 				...blockProps,
 				children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)("p", { children: (0, _wordpress_i18n.sprintf)(
-					/** translators: %s: error message returned when rendering the block. */
+					/** translators: %s: Error message. */
 					(0, _wordpress_i18n.__)("Error: %s"),
 					error
 				) })
@@ -35193,7 +35193,7 @@ Icon: ButtonIcon });
 			status === "error" && /* @__PURE__ */ (0, react_jsx_runtime.jsx)("div", {
 				...blockProps,
 				children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)("p", { children: (0, _wordpress_i18n.sprintf)(
-					/** translators: %s: error message returned when rendering the block. */
+					/** translators: %s: Error message. */
 					(0, _wordpress_i18n.__)("Error: %s"),
 					error
 				) })
@@ -37248,13 +37248,19 @@ Icon: ButtonIcon });
 						className: "alignleft",
 						children: /* @__PURE__ */ (0, react_jsx_runtime.jsxs)("a", {
 							href: "#top",
-							children: ["« ", (0, _wordpress_i18n.__)("Older Comments")]
+							children: [/* @__PURE__ */ (0, react_jsx_runtime.jsx)("span", {
+								"aria-hidden": "true",
+								children: "« "
+							}), (0, _wordpress_i18n.__)("Older Comments")]
 						})
 					}), /* @__PURE__ */ (0, react_jsx_runtime.jsx)("div", {
 						className: "alignright",
 						children: /* @__PURE__ */ (0, react_jsx_runtime.jsxs)("a", {
 							href: "#top",
-							children: [(0, _wordpress_i18n.__)("Newer Comments"), " »"]
+							children: [(0, _wordpress_i18n.__)("Newer Comments"), /* @__PURE__ */ (0, react_jsx_runtime.jsx)("span", {
+								"aria-hidden": "true",
+								children: " »"
+							})]
 						})
 					})]
 				}),
@@ -37287,9 +37293,9 @@ Icon: ButtonIcon });
 												})
 											}),
 											" ",
-											/* @__PURE__ */ (0, react_jsx_runtime.jsxs)("span", {
+											/* @__PURE__ */ (0, react_jsx_runtime.jsx)("span", {
 												className: "says",
-												children: [(0, _wordpress_i18n.__)("says"), ":"]
+												children: (0, _wordpress_i18n.__)("says:")
 											})
 										]
 									}), /* @__PURE__ */ (0, react_jsx_runtime.jsxs)("div", {
@@ -37347,13 +37353,19 @@ Icon: ButtonIcon });
 						className: "alignleft",
 						children: /* @__PURE__ */ (0, react_jsx_runtime.jsxs)("a", {
 							href: "#top",
-							children: ["« ", (0, _wordpress_i18n.__)("Older Comments")]
+							children: [/* @__PURE__ */ (0, react_jsx_runtime.jsx)("span", {
+								"aria-hidden": "true",
+								children: "« "
+							}), (0, _wordpress_i18n.__)("Older Comments")]
 						})
 					}), /* @__PURE__ */ (0, react_jsx_runtime.jsx)("div", {
 						className: "alignright",
 						children: /* @__PURE__ */ (0, react_jsx_runtime.jsxs)("a", {
 							href: "#top",
-							children: [(0, _wordpress_i18n.__)("Newer Comments"), " »"]
+							children: [(0, _wordpress_i18n.__)("Newer Comments"), /* @__PURE__ */ (0, react_jsx_runtime.jsx)("span", {
+								"aria-hidden": "true",
+								children: " »"
+							})]
 						})
 					})]
 				}),
@@ -37578,7 +37590,11 @@ Icon: ButtonIcon });
 			maxWidth: maxSizeBuffer,
 			children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)("img", {
 				src: avatarUrls ? avatarUrls[avatarUrls.length - 1] : avatarURL,
-				alt: `${authorName} ${(0, _wordpress_i18n.__)("Avatar")}`,
+				alt: (0, _wordpress_i18n.sprintf)(
+					/** translators: %s: Comment author name. */
+					(0, _wordpress_i18n.__)("%s Avatar"),
+					authorName ?? ""
+				),
 				...blockProps
 			})
 		});
@@ -49607,14 +49623,14 @@ Icon: ButtonIcon });
 		},
 		{
 			label: (0, _wordpress_i18n.__)(
-				/** translators: Label for ordering images by title in ascending order. */
+				/** translators: Label for ordering by title in ascending order. */
 				"A → Z"
 			),
 			value: "title/asc"
 		},
 		{
 			label: (0, _wordpress_i18n.__)(
-				/** translators: Label for ordering images by title in descending order. */
+				/** translators: Label for ordering by title in descending order. */
 				"Z → A"
 			),
 			value: "title/desc"
@@ -56922,7 +56938,7 @@ Icon: ButtonIcon });
 			status === "error" && /* @__PURE__ */ (0, react_jsx_runtime.jsx)("div", {
 				...blockProps,
 				children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)("p", { children: (0, _wordpress_i18n.sprintf)(
-					/** translators: %s: error message returned when rendering the block. */
+					/** translators: %s: Error message. */
 					(0, _wordpress_i18n.__)("Error: %s"),
 					error
 				) })
@@ -75124,7 +75140,7 @@ Icon: ButtonIcon });
 					let maxMinutes = Math.max(1, Math.round(totalWords / readingSpeed * 1.2));
 					const minMinutes = Math.max(1, Math.round(totalWords / readingSpeed * .8));
 					if (minMinutes === maxMinutes) maxMinutes = maxMinutes + 1;
-					/** translators: %1$s: minimum minutes, %2$s: maximum minutes to read the post. */
+					/** translators: 1: minimum minutes, 2: maximum minutes to read the post. */
 					const rangeLabel = (0, _wordpress_i18n._x)("%1$s–%2$s minutes", "Range of minutes to read");
 					return (0, _wordpress_i18n.sprintf)(rangeLabel, String(minMinutes), String(maxMinutes));
 				}
@@ -76700,14 +76716,14 @@ Icon: ButtonIcon });
 				},
 				{
 					label: (0, _wordpress_i18n.__)(
-						/** translators: Label for ordering posts by title in ascending order. */
+						/** translators: Label for ordering by title in ascending order. */
 						"A → Z"
 					),
 					value: "title/asc"
 				},
 				{
 					label: (0, _wordpress_i18n.__)(
-						/** translators: Label for ordering posts by title in descending order. */
+						/** translators: Label for ordering by title in descending order. */
 						"Z → A"
 					),
 					value: "title/desc"
@@ -77117,7 +77133,7 @@ Icon: ButtonIcon });
 		const count = SearchableChipSelectControl.useFilteredItems().length;
 		if (!count) return null;
 		return /* @__PURE__ */ (0, react_jsx_runtime.jsx)(VisuallyHidden, { children: (0, _wordpress_i18n.sprintf)(
-			/** translators: %d: number of terms found. */
+			/** translators: %d: number of results. */
 			(0, _wordpress_i18n._n)("%d result found.", "%d results found.", count),
 			count
 		) });
@@ -81318,7 +81334,7 @@ Icon: ButtonIcon });
 			status === "error" && /* @__PURE__ */ (0, react_jsx_runtime.jsx)("div", {
 				...blockProps,
 				children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)("p", { children: (0, _wordpress_i18n.sprintf)(
-					/** translators: %s: error message returned when rendering the block. */
+					/** translators: %s: Error message. */
 					(0, _wordpress_i18n.__)("Error: %s"),
 					error
 				) })
@@ -88994,7 +89010,7 @@ Icon: ButtonIcon });
 			status === "error" && /* @__PURE__ */ (0, react_jsx_runtime.jsx)("div", {
 				...blockProps,
 				children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)("p", { children: (0, _wordpress_i18n.sprintf)(
-					/** translators: %s: error message returned when rendering the block. */
+					/** translators: %s: Error message. */
 					(0, _wordpress_i18n.__)("Error: %s"),
 					error
 				) })
@@ -92172,11 +92188,11 @@ Icon: ButtonIcon });
 					className: "block-library-video-tracks-editor__single-track-editor-edit-track-label",
 					children: (0, _wordpress_i18n.__)("Edit track")
 				}),
-				/* @__PURE__ */ (0, react_jsx_runtime.jsxs)("span", { children: [
-					(0, _wordpress_i18n.__)("File"),
-					": ",
-					/* @__PURE__ */ (0, react_jsx_runtime.jsx)("b", { children: fileName })
-				] }),
+				/* @__PURE__ */ (0, react_jsx_runtime.jsx)("span", { children: (0, _wordpress_element.createInterpolateElement)(
+					/** translators: <Filename /> is the name of the text track file. */
+					(0, _wordpress_i18n.__)("File: <Filename />"),
+					{ Filename: /* @__PURE__ */ (0, react_jsx_runtime.jsx)("b", { children: fileName }) }
+				) }),
 				/* @__PURE__ */ (0, react_jsx_runtime.jsxs)(_wordpress_components.__experimentalGrid, {
 					columns: 2,
 					gap: 4,

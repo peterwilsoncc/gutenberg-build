@@ -8595,7 +8595,7 @@ react_dom = __toESM(react_dom, 1);
 					className: style_module_default$4["link-icon"],
 					role: "img",
 					"aria-label": 
-					/** translators: accessibility text appended to link text */
+					/** translators: accessibility text */
 					(0, _wordpress_i18n.__)("(opens in a new tab)")
 				})] })
 			})
@@ -9383,10 +9383,10 @@ react_dom = __toESM(react_dom, 1);
 			children: /* @__PURE__ */ (0, react_jsx_runtime.jsxs)(Root, {
 				intent: "info",
 				icon: tip_default,
-				children: [/* @__PURE__ */ (0, react_jsx_runtime.jsx)(Description, { children: (0, _wordpress_i18n.__)("Interested in creating your own block?") }), /* @__PURE__ */ (0, react_jsx_runtime.jsx)(Actions, { children: /* @__PURE__ */ (0, react_jsx_runtime.jsxs)(ActionLink, {
+				children: [/* @__PURE__ */ (0, react_jsx_runtime.jsx)(Description, { children: (0, _wordpress_i18n.__)("Interested in creating your own block?") }), /* @__PURE__ */ (0, react_jsx_runtime.jsx)(Actions, { children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(ActionLink, {
 					href: "https://developer.wordpress.org/block-editor/",
 					openInNewTab: true,
-					children: [(0, _wordpress_i18n.__)("Get started here"), "."]
+					children: (0, _wordpress_i18n.__)("Get started here.")
 				}) })]
 			})
 		})] });

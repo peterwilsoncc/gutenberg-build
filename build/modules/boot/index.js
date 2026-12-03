@@ -8248,7 +8248,7 @@ const Link = (0, import_element.forwardRef)(function UnforwardedLink({ children,
 				className: style_module_default$23["link-icon"],
 				role: "img",
 				"aria-label": 
-				/** translators: accessibility text appended to link text */
+				/** translators: accessibility text */
 				(0, import_i18n.__)("(opens in a new tab)")
 			})] })
 		})
@@ -11589,7 +11589,7 @@ function useActionPerformed(postType) {
 				if (!to) break;
 				const title = typeof newItem.title === "string" ? newItem.title : newItem.title?.rendered;
 				createSuccessNotice((0, import_i18n.sprintf)(
-					/** translators: %s: Title of the created post, e.g: "Hello world". */
+					/** translators: %s: Title of the created post or template, e.g: "Hello world". */
 					(0, import_i18n.__)("\"%s\" successfully created."),
 					(0, import_html_entities.decodeEntities)(title ?? "") || (0, import_i18n.__)("(no title)")
 				), {

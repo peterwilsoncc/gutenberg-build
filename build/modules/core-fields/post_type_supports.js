@@ -12227,7 +12227,7 @@ const Link = (0, import_element.forwardRef)(function UnforwardedLink({ children,
 				className: style_module_default$26["link-icon"],
 				role: "img",
 				"aria-label": 
-				/** translators: accessibility text appended to link text */
+				/** translators: accessibility text */
 				(0, import_i18n.__)("(opens in a new tab)")
 			})] })
 		})
@@ -16771,39 +16771,27 @@ function DateEdit({ data, field, onChange, hideLabelFromVision, operator }) {
 // packages/core-fields/build-module/post_type_supports/date/view.mjs
 const getFormattedDate = (dateToDisplay) => (0, import_date.dateI18n)((0, import_date.getSettings)().formats.datetimeAbbreviated, (0, import_date.getDate)(dateToDisplay));
 const DateView = ({ item }) => {
-	if (["draft", "private"].includes(item.status ?? "")) return (0, import_element.createInterpolateElement)((0, import_i18n.sprintf)(
+	if (["draft", "private"].includes(item.status ?? "")) return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: (0, import_element.createInterpolateElement)((0, import_i18n.sprintf)(
 		/** translators: %s: page creation or modification date. */
-		(0, import_i18n.__)("<span>Modified: <time>%s</time></span>"),
+		(0, import_i18n.__)("Modified: <time>%s</time>"),
 		getFormattedDate(item.date ?? null)
-	), {
-		span: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {}),
-		time: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("time", {})
-	});
-	if (item.status === "future") return (0, import_element.createInterpolateElement)((0, import_i18n.sprintf)(
+	), { time: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("time", {}) }) });
+	if (item.status === "future") return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: (0, import_element.createInterpolateElement)((0, import_i18n.sprintf)(
 		/** translators: %s: page creation date */
-		(0, import_i18n.__)("<span>Scheduled: <time>%s</time></span>"),
+		(0, import_i18n.__)("Scheduled: <time>%s</time>"),
 		getFormattedDate(item.date ?? null)
-	), {
-		span: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {}),
-		time: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("time", {})
-	});
-	if (item.status === "publish") return (0, import_element.createInterpolateElement)((0, import_i18n.sprintf)(
+	), { time: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("time", {}) }) });
+	if (item.status === "publish") return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: (0, import_element.createInterpolateElement)((0, import_i18n.sprintf)(
 		/** translators: %s: page creation time */
-		(0, import_i18n.__)("<span>Published: <time>%s</time></span>"),
+		(0, import_i18n.__)("Published: <time>%s</time>"),
 		getFormattedDate(item.date ?? null)
-	), {
-		span: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {}),
-		time: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("time", {})
-	});
+	), { time: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("time", {}) }) });
 	const dateToDisplay = (0, import_date.getDate)(item.modified ?? null) > (0, import_date.getDate)(item.date ?? null) ? item.modified : item.date;
-	if (item.status === "pending") return (0, import_element.createInterpolateElement)((0, import_i18n.sprintf)(
+	if (item.status === "pending") return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: (0, import_element.createInterpolateElement)((0, import_i18n.sprintf)(
 		/** translators: %s: page creation or modification date. */
-		(0, import_i18n.__)("<span>Modified: <time>%s</time></span>"),
+		(0, import_i18n.__)("Modified: <time>%s</time>"),
 		getFormattedDate(dateToDisplay ?? null)
-	), {
-		span: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {}),
-		time: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("time", {})
-	});
+	), { time: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("time", {}) }) });
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("time", { children: getFormattedDate(item.date ?? null) });
 };
 
@@ -17722,7 +17710,11 @@ var import_url = require_url();
 * @return The decoded title of the post, or its id when it has none.
 */
 function getTitleWithFallbackName(post) {
-	return typeof post.title === "object" && "rendered" in post.title && post.title.rendered ? (0, import_html_entities.decodeEntities)(post.title.rendered) : `#${post?.id} (${(0, import_i18n.__)("no title")})`;
+	return typeof post.title === "object" && "rendered" in post.title && post.title.rendered ? (0, import_html_entities.decodeEntities)(post.title.rendered) : (0, import_i18n.sprintf)(
+		/** translators: %d: Post ID. */
+		(0, import_i18n.__)("#%d (no title)"),
+		post.id
+	);
 }
 
 // packages/core-fields/build-module/post_type_supports/parent/edit.mjs

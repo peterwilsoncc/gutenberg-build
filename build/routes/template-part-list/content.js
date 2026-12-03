@@ -18798,7 +18798,7 @@ const Link = (0, import_element.forwardRef)(function UnforwardedLink({ children,
 				className: style_module_default$16["link-icon"],
 				role: "img",
 				"aria-label": 
-				/** translators: accessibility text appended to link text */
+				/** translators: accessibility text */
 				(0, import_i18n.__)("(opens in a new tab)")
 			})] })
 		})
@@ -30124,16 +30124,16 @@ const DEFAULT_RENDER$1 = (props) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(
 	gap: "sm"
 });
 function appendRequiredIndicator(label, required, markWhenOptional) {
-	let suffix;
-	if (required && !markWhenOptional) suffix = `(${(0, import_i18n.__)("Required")})`;
-	else if (!required && markWhenOptional) suffix = `(${(0, import_i18n.__)("Optional")})`;
-	if (!suffix) return label;
-	if (typeof label === "string") return `${label} ${suffix}`;
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
-		label,
-		" ",
-		suffix
-	] });
+	let format;
+	if (required && !markWhenOptional)
+ /** translators: %s: Field label. */
+	format = (0, import_i18n.__)("%s (Required)");
+	else if (!required && markWhenOptional)
+ /** translators: %s: Field label. */
+	format = (0, import_i18n.__)("%s (Optional)");
+	if (!format) return label;
+	if (typeof label === "string") return (0, import_i18n.sprintf)(format, label);
+	return (0, import_element.createInterpolateElement)((0, import_i18n.sprintf)(format, "<Label />"), { Label: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_jsx_runtime.Fragment, { children: label }) });
 }
 const VALIDITY_VISIBLE_ATTRIBUTE = "data-validity-visible";
 function getValidity(customValidity, validityTarget) {
@@ -43713,7 +43713,7 @@ const OPERATORS = [
 			"On"
 		),
 		filterText: (filter, activeElements) => (0, import_element.createInterpolateElement)((0, import_i18n.sprintf)(
-			/** translators: 1: Filter name (e.g. "Date"). 2: Filter value (e.g. "2024-01-01"): "Date is: 2024-01-01". */
+			/** translators: 1: Filter name (e.g. "Author"). 2: Filter value (e.g. "Admin"): "Author is: Admin". */
 			(0, import_i18n.__)("<Name>%1$s is: </Name><Value>%2$s</Value>"),
 			filter.name,
 			activeElements[0].label
@@ -43732,7 +43732,7 @@ const OPERATORS = [
 			"Not on"
 		),
 		filterText: (filter, activeElements) => (0, import_element.createInterpolateElement)((0, import_i18n.sprintf)(
-			/** translators: 1: Filter name (e.g. "Date"). 2: Filter value (e.g. "2024-01-01"): "Date is not: 2024-01-01". */
+			/** translators: 1: Filter name (e.g. "Author"). 2: Filter value (e.g. "Admin"): "Author is not: Admin". */
 			(0, import_i18n.__)("<Name>%1$s is not: </Name><Value>%2$s</Value>"),
 			filter.name,
 			activeElements[0].label
@@ -44934,7 +44934,7 @@ function getTimezoneDescription() {
 	if ("UTC" === timezone.string) timezoneDetail = (0, import_i18n.__)("Coordinated Universal Time");
 	else if (prettyTimezoneString.trim().length > 0) timezoneDetail = `(${zoneAbbr}) ${prettyTimezoneString}`;
 	return (0, import_i18n.sprintf)(
-		/** translators: %s: timezone detail, e.g. "(CEST) Europe/Madrid" or "UTC+3". */
+		/** translators: %s: timezone detail, e.g. "CEST", "(CEST) Europe/Madrid" or "UTC+3". */
 		(0, import_i18n.__)("Timezone: %s"),
 		timezoneDetail
 	);
@@ -45015,8 +45015,16 @@ function CalendarDateTimeControl({ data, field, onChange, hideLabelFromVision, m
 	const weekStartsOn = fieldFormat.weekStartsOn ?? (0, import_date.getSettings)().l10n.startOfWeek;
 	const locale = getCalendarLocale((0, import_date.getSettings)().l10n.locale);
 	let displayLabel = label;
-	if (isValid?.required && !markWhenOptional && !hideLabelFromVision) displayLabel = `${label} (${(0, import_i18n.__)("Required")})`;
-	else if (!isValid?.required && markWhenOptional && !hideLabelFromVision) displayLabel = `${label} (${(0, import_i18n.__)("Optional")})`;
+	if (isValid?.required && !markWhenOptional && !hideLabelFromVision) displayLabel = (0, import_i18n.sprintf)(
+		/** translators: %s: Field label. */
+		(0, import_i18n.__)("%s (Required)"),
+		label
+	);
+	else if (!isValid?.required && markWhenOptional && !hideLabelFromVision) displayLabel = (0, import_i18n.sprintf)(
+		/** translators: %s: Field label. */
+		(0, import_i18n.__)("%s (Optional)"),
+		label
+	);
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_components.BaseControl, {
 		id,
 		label: displayLabel,
@@ -45277,8 +45285,16 @@ function CalendarDateControl({ data, field, onChange, hideLabelFromVision, markW
 		setIsTouched(true);
 	}, [onChangeCallback]);
 	let displayLabel = label;
-	if (isValid?.required && !markWhenOptional) displayLabel = `${label} (${(0, import_i18n.__)("Required")})`;
-	else if (!isValid?.required && markWhenOptional) displayLabel = `${label} (${(0, import_i18n.__)("Optional")})`;
+	if (isValid?.required && !markWhenOptional) displayLabel = (0, import_i18n.sprintf)(
+		/** translators: %s: Field label. */
+		(0, import_i18n.__)("%s (Required)"),
+		label
+	);
+	else if (!isValid?.required && markWhenOptional) displayLabel = (0, import_i18n.sprintf)(
+		/** translators: %s: Field label. */
+		(0, import_i18n.__)("%s (Optional)"),
+		label
+	);
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ValidatedDateControl, {
 		field,
 		validity,
@@ -45434,8 +45450,16 @@ function CalendarDateRangeControl({ data, field, onChange, hideLabelFromVision, 
 		setIsTouched(true);
 	}, [value, updateDateRange]);
 	let displayLabel = label;
-	if (field.isValid?.required && !markWhenOptional) displayLabel = `${label} (${(0, import_i18n.__)("Required")})`;
-	else if (!field.isValid?.required && markWhenOptional) displayLabel = `${label} (${(0, import_i18n.__)("Optional")})`;
+	if (field.isValid?.required && !markWhenOptional) displayLabel = (0, import_i18n.sprintf)(
+		/** translators: %s: Field label. */
+		(0, import_i18n.__)("%s (Required)"),
+		label
+	);
+	else if (!field.isValid?.required && markWhenOptional) displayLabel = (0, import_i18n.sprintf)(
+		/** translators: %s: Field label. */
+		(0, import_i18n.__)("%s (Optional)"),
+		label
+	);
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ValidatedDateControl, {
 		field,
 		validity,

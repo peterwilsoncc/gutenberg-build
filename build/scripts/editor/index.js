@@ -30982,7 +30982,7 @@ Icon: ButtonIcon });
 			className: style_module_default$52["external-link-indicator"],
 			role: "img",
 			"aria-label": 
-			/** translators: accessibility text appended to link text */
+			/** translators: accessibility text */
 			(0, _wordpress_i18n.__)("(opens in a new tab)")
 		}) : null;
 		const { contentChildren, contentContextValue, itemAriaProps, shortcutDescriptionId } = useItemContent(children, {
@@ -33084,7 +33084,7 @@ Icon: ButtonIcon });
 					className: style_module_default$42["link-icon"],
 					role: "img",
 					"aria-label": 
-					/** translators: accessibility text appended to link text */
+					/** translators: accessibility text */
 					(0, _wordpress_i18n.__)("(opens in a new tab)")
 				})] })
 			})
@@ -47962,16 +47962,16 @@ Icon: ButtonIcon });
 		gap: "sm"
 	});
 	function appendRequiredIndicator(label, required, markWhenOptional) {
-		let suffix;
-		if (required && !markWhenOptional) suffix = `(${(0, _wordpress_i18n.__)("Required")})`;
-		else if (!required && markWhenOptional) suffix = `(${(0, _wordpress_i18n.__)("Optional")})`;
-		if (!suffix) return label;
-		if (typeof label === "string") return `${label} ${suffix}`;
-		return /* @__PURE__ */ (0, react_jsx_runtime.jsxs)(react_jsx_runtime.Fragment, { children: [
-			label,
-			" ",
-			suffix
-		] });
+		let format;
+		if (required && !markWhenOptional)
+ /** translators: %s: Field label. */
+		format = (0, _wordpress_i18n.__)("%s (Required)");
+		else if (!required && markWhenOptional)
+ /** translators: %s: Field label. */
+		format = (0, _wordpress_i18n.__)("%s (Optional)");
+		if (!format) return label;
+		if (typeof label === "string") return (0, _wordpress_i18n.sprintf)(format, label);
+		return (0, _wordpress_element.createInterpolateElement)((0, _wordpress_i18n.sprintf)(format, "<Label />"), { Label: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(react_jsx_runtime.Fragment, { children: label }) });
 	}
 	const VALIDITY_VISIBLE_ATTRIBUTE = "data-validity-visible";
 	function getValidity(customValidity, validityTarget) {
@@ -57364,7 +57364,11 @@ Icon: ButtonIcon });
 			} catch (error) {
 				setNotice({
 					type: "error",
-					message: (0, _wordpress_i18n.__)("There was an error uninstalling the font family.") + error.message
+					message: (0, _wordpress_i18n.sprintf)(
+						/** translators: %s: Error message. */
+						(0, _wordpress_i18n.__)("There was an error uninstalling the font family. %s"),
+						error.message
+					)
 				});
 			}
 		};
@@ -79799,7 +79803,7 @@ If there's a particular need for this, please submit a feature request at https:
 				"On"
 			),
 			filterText: (filter, activeElements) => (0, _wordpress_element.createInterpolateElement)((0, _wordpress_i18n.sprintf)(
-				/** translators: 1: Filter name (e.g. "Date"). 2: Filter value (e.g. "2024-01-01"): "Date is: 2024-01-01". */
+				/** translators: 1: Filter name (e.g. "Author"). 2: Filter value (e.g. "Admin"): "Author is: Admin". */
 				(0, _wordpress_i18n.__)("<Name>%1$s is: </Name><Value>%2$s</Value>"),
 				filter.name,
 				activeElements[0].label
@@ -79818,7 +79822,7 @@ If there's a particular need for this, please submit a feature request at https:
 				"Not on"
 			),
 			filterText: (filter, activeElements) => (0, _wordpress_element.createInterpolateElement)((0, _wordpress_i18n.sprintf)(
-				/** translators: 1: Filter name (e.g. "Date"). 2: Filter value (e.g. "2024-01-01"): "Date is not: 2024-01-01". */
+				/** translators: 1: Filter name (e.g. "Author"). 2: Filter value (e.g. "Admin"): "Author is not: Admin". */
 				(0, _wordpress_i18n.__)("<Name>%1$s is not: </Name><Value>%2$s</Value>"),
 				filter.name,
 				activeElements[0].label
@@ -80985,7 +80989,7 @@ If there's a particular need for this, please submit a feature request at https:
 		if ("UTC" === timezone.string) timezoneDetail = (0, _wordpress_i18n.__)("Coordinated Universal Time");
 		else if (prettyTimezoneString.trim().length > 0) timezoneDetail = `(${zoneAbbr}) ${prettyTimezoneString}`;
 		return (0, _wordpress_i18n.sprintf)(
-			/** translators: %s: timezone detail, e.g. "(CEST) Europe/Madrid" or "UTC+3". */
+			/** translators: %s: timezone detail, e.g. "CEST", "(CEST) Europe/Madrid" or "UTC+3". */
 			(0, _wordpress_i18n.__)("Timezone: %s"),
 			timezoneDetail
 		);
@@ -81066,8 +81070,16 @@ If there's a particular need for this, please submit a feature request at https:
 		const weekStartsOn = fieldFormat.weekStartsOn ?? (0, _wordpress_date.getSettings)().l10n.startOfWeek;
 		const locale = getCalendarLocale((0, _wordpress_date.getSettings)().l10n.locale);
 		let displayLabel = label;
-		if (isValid?.required && !markWhenOptional && !hideLabelFromVision) displayLabel = `${label} (${(0, _wordpress_i18n.__)("Required")})`;
-		else if (!isValid?.required && markWhenOptional && !hideLabelFromVision) displayLabel = `${label} (${(0, _wordpress_i18n.__)("Optional")})`;
+		if (isValid?.required && !markWhenOptional && !hideLabelFromVision) displayLabel = (0, _wordpress_i18n.sprintf)(
+			/** translators: %s: Field label. */
+			(0, _wordpress_i18n.__)("%s (Required)"),
+			label
+		);
+		else if (!isValid?.required && markWhenOptional && !hideLabelFromVision) displayLabel = (0, _wordpress_i18n.sprintf)(
+			/** translators: %s: Field label. */
+			(0, _wordpress_i18n.__)("%s (Optional)"),
+			label
+		);
 		return /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.BaseControl, {
 			id,
 			label: displayLabel,
@@ -81328,8 +81340,16 @@ If there's a particular need for this, please submit a feature request at https:
 			setIsTouched(true);
 		}, [onChangeCallback]);
 		let displayLabel = label;
-		if (isValid?.required && !markWhenOptional) displayLabel = `${label} (${(0, _wordpress_i18n.__)("Required")})`;
-		else if (!isValid?.required && markWhenOptional) displayLabel = `${label} (${(0, _wordpress_i18n.__)("Optional")})`;
+		if (isValid?.required && !markWhenOptional) displayLabel = (0, _wordpress_i18n.sprintf)(
+			/** translators: %s: Field label. */
+			(0, _wordpress_i18n.__)("%s (Required)"),
+			label
+		);
+		else if (!isValid?.required && markWhenOptional) displayLabel = (0, _wordpress_i18n.sprintf)(
+			/** translators: %s: Field label. */
+			(0, _wordpress_i18n.__)("%s (Optional)"),
+			label
+		);
 		return /* @__PURE__ */ (0, react_jsx_runtime.jsx)(ValidatedDateControl, {
 			field,
 			validity,
@@ -81485,8 +81505,16 @@ If there's a particular need for this, please submit a feature request at https:
 			setIsTouched(true);
 		}, [value, updateDateRange]);
 		let displayLabel = label;
-		if (field.isValid?.required && !markWhenOptional) displayLabel = `${label} (${(0, _wordpress_i18n.__)("Required")})`;
-		else if (!field.isValid?.required && markWhenOptional) displayLabel = `${label} (${(0, _wordpress_i18n.__)("Optional")})`;
+		if (field.isValid?.required && !markWhenOptional) displayLabel = (0, _wordpress_i18n.sprintf)(
+			/** translators: %s: Field label. */
+			(0, _wordpress_i18n.__)("%s (Required)"),
+			label
+		);
+		else if (!field.isValid?.required && markWhenOptional) displayLabel = (0, _wordpress_i18n.sprintf)(
+			/** translators: %s: Field label. */
+			(0, _wordpress_i18n.__)("%s (Optional)"),
+			label
+		);
 		return /* @__PURE__ */ (0, react_jsx_runtime.jsx)(ValidatedDateControl, {
 			field,
 			validity,
@@ -89118,17 +89146,38 @@ If there's a particular need for this, please submit a feature request at https:
 									className: "editor-document-bar__post-title",
 									children: title ? (0, _wordpress_dom.__unstableStripHTML)(title) : (0, _wordpress_i18n.__)("No title")
 								}),
-								unlockedPatternInfo && /* @__PURE__ */ (0, react_jsx_runtime.jsx)("span", {
+								unlockedPatternInfo && /* @__PURE__ */ (0, react_jsx_runtime.jsxs)("span", {
 									className: "editor-document-bar__post-type-label",
-									children: unlockedPatternInfo.type === "template-part" ? `· ${(0, _wordpress_i18n.__)("Template Part")}` : `· ${(0, _wordpress_i18n.__)("Pattern")}`
+									children: [
+										/* @__PURE__ */ (0, react_jsx_runtime.jsx)("span", {
+											"aria-hidden": "true",
+											children: "·"
+										}),
+										" ",
+										unlockedPatternInfo.type === "template-part" ? (0, _wordpress_i18n.__)("Template Part") : (0, _wordpress_i18n.__)("Pattern")
+									]
 								}),
-								!unlockedPatternInfo && pageTypeBadge && /* @__PURE__ */ (0, react_jsx_runtime.jsx)("span", {
+								!unlockedPatternInfo && pageTypeBadge && /* @__PURE__ */ (0, react_jsx_runtime.jsxs)("span", {
 									className: "editor-document-bar__post-type-label",
-									children: `· ${pageTypeBadge}`
+									children: [
+										/* @__PURE__ */ (0, react_jsx_runtime.jsx)("span", {
+											"aria-hidden": "true",
+											children: "·"
+										}),
+										" ",
+										pageTypeBadge
+									]
 								}),
-								!unlockedPatternInfo && postTypeLabel && !props.title && !pageTypeBadge && /* @__PURE__ */ (0, react_jsx_runtime.jsx)("span", {
+								!unlockedPatternInfo && postTypeLabel && !props.title && !pageTypeBadge && /* @__PURE__ */ (0, react_jsx_runtime.jsxs)("span", {
 									className: "editor-document-bar__post-type-label",
-									children: `· ${(0, _wordpress_html_entities.decodeEntities)(postTypeLabel)}`
+									children: [
+										/* @__PURE__ */ (0, react_jsx_runtime.jsx)("span", {
+											"aria-hidden": "true",
+											children: "·"
+										}),
+										" ",
+										(0, _wordpress_html_entities.decodeEntities)(postTypeLabel)
+									]
 								})
 							]
 						})]
@@ -90181,7 +90230,11 @@ If there's a particular need for this, please submit a feature request at https:
 
 // packages/editor/build-module/components/page-attributes/parent.mjs
 	function getTitle(post) {
-		return post?.title?.rendered ? (0, _wordpress_html_entities.decodeEntities)(post.title.rendered) : `#${post.id} (${(0, _wordpress_i18n.__)("no title")})`;
+		return post?.title?.rendered ? (0, _wordpress_html_entities.decodeEntities)(post.title.rendered) : (0, _wordpress_i18n.sprintf)(
+			/** translators: %d: Post ID. */
+			(0, _wordpress_i18n.__)("#%d (no title)"),
+			post.id
+		);
 	}
 	const getItemPriority = (name, searchValue) => {
 		const normalizedName = (0, import_remove_accents.default)(name || "").toLowerCase();
@@ -93368,7 +93421,7 @@ If there's a particular need for this, please submit a feature request at https:
 		const onUpdateDate = (date) => {
 			editPost({ date });
 			(0, _wordpress_a11y.speak)(date ? (0, _wordpress_i18n.sprintf)(
-				/** translators: %s: The new publish date and time, e.g. "June 3, 2025 12:00 pm UTC+0". */
+				/** translators: %s: The new publish date and time, e.g. "June 3, 2025 12:00 pm". */
 				(0, _wordpress_i18n.__)("Publish date set to %s."),
 				getFullPostScheduleLabel(date)
 			) : (0, _wordpress_i18n.__)("Publish date set to now."), "assertive");
