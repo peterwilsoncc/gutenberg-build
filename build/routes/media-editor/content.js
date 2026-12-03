@@ -48088,19 +48088,19 @@ function MediaActionModal({ action, items, closeModal }) {
 	});
 }
 function MoreMenu({ actions = [], item }) {
-	const { isImage, isSaving } = useMediaEditorFrameContext();
+	const { mediaType, isSaving } = useMediaEditorFrameContext();
 	const registry = (0, import_data.useRegistry)();
 	const [isShortcutsModalOpen, setIsShortcutsModalOpen] = (0, import_element.useState)(false);
 	const [activeModalAction, setActiveModalAction] = (0, import_element.useState)(null);
 	const items = item ? [item] : [];
 	const eligibleActions = (0, import_element.useMemo)(() => item ? actions.filter((action) => !action.isEligible || action.isEligible(item)) : [], [actions, item]);
-	if (!isImage && !eligibleActions.length) return null;
+	if (mediaType !== "image" && !eligibleActions.length) return null;
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
 		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_components.DropdownMenu, {
 			icon: more_vertical_default,
 			label: (0, import_i18n.__)("More options"),
 			toggleProps: { size: "compact" },
-			children: ({ onClose: closeMenu }) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [isImage && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_components.MenuGroup, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_components.MenuItem, {
+			children: ({ onClose: closeMenu }) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [mediaType === "image" && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_components.MenuGroup, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_components.MenuItem, {
 				icon: keyboard_default,
 				iconPosition: "left",
 				onClick: () => {
@@ -48158,9 +48158,9 @@ function HeaderActions({ showCloseButton = false }) {
 	});
 }
 function HistoryActions() {
-	const { isImage, isSaving, isUndoRedoDisabled, isWide, activePanel, canRestoreOriginal, isSourceReplaced, opensOriginal, onRestoreOriginal } = useMediaEditorFrameContext();
+	const { mediaType, isSaving, isUndoRedoDisabled, isWide, activePanel, canRestoreOriginal, isSourceReplaced, opensOriginal, onRestoreOriginal } = useMediaEditorFrameContext();
 	const { reset, isDirty, hasUndo, hasRedo, undo: undoCrop, redo: redoCrop } = useMediaEditor();
-	if (!isImage || !isWide && !!activePanel) return null;
+	if (mediaType !== "image" || !isWide && !!activePanel) return null;
 	const handleUndo = () => {
 		if (isUndoRedoDisabled) return;
 		undoCrop();
@@ -48499,7 +48499,7 @@ function MediaEditorContent({ fields = [], form, id, aspectRatioPresets, onClose
 		noticesPortalElement ? (0, import_element.createPortal)(snackbar, noticesPortalElement) : snackbar
 	] });
 	const contextValue = {
-		isImage,
+		mediaType: media ? mediaType : null,
 		isSaving,
 		hasMedia: !!media,
 		hasChanges,
@@ -48550,7 +48550,7 @@ function MediaEditorContent({ fields = [], form, id, aspectRatioPresets, onClose
 					]
 				}) })
 			}),
-			isImage,
+			mediaType: media ? mediaType : null,
 			layout,
 			onRequestClose: handleRequestClose,
 			onKeyDown: handleKeyDown,
@@ -48899,7 +48899,7 @@ function MediaEditorRoute() {
 			if (savedId !== attachmentId) openAttachment(savedId);
 		},
 		onEditOriginal: openAttachment,
-		renderFrame: ({ children, isImage, layout, onKeyDown }) => {
+		renderFrame: ({ children, mediaType, layout, onKeyDown }) => {
 			const isNarrow = layout === "narrow";
 			return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 				className: "media-editor-route__shortcut-scope",
@@ -48928,7 +48928,7 @@ function MediaEditorRoute() {
 					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 						className: "media-editor-route__content",
 						children
-					}), isNarrow && isImage && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+					}), isNarrow && mediaType === "image" && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 						className: "media-editor-route__toolbar",
 						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(MediaEditor.HistoryActions, {})
 					})]

@@ -102850,19 +102850,19 @@ If there's a particular need for this, please submit a feature request at https:
 		});
 	}
 	function MoreMenu$1({ actions = [], item }) {
-		const { isImage, isSaving } = useMediaEditorFrameContext();
+		const { mediaType, isSaving } = useMediaEditorFrameContext();
 		const registry = (0, _wordpress_data.useRegistry)();
 		const [isShortcutsModalOpen, setIsShortcutsModalOpen] = (0, _wordpress_element.useState)(false);
 		const [activeModalAction, setActiveModalAction] = (0, _wordpress_element.useState)(null);
 		const items = item ? [item] : [];
 		const eligibleActions = (0, _wordpress_element.useMemo)(() => item ? actions.filter((action) => !action.isEligible || action.isEligible(item)) : [], [actions, item]);
-		if (!isImage && !eligibleActions.length) return null;
+		if (mediaType !== "image" && !eligibleActions.length) return null;
 		return /* @__PURE__ */ (0, react_jsx_runtime.jsxs)(react_jsx_runtime.Fragment, { children: [
 			/* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.DropdownMenu, {
 				icon: more_vertical_default,
 				label: (0, _wordpress_i18n.__)("More options"),
 				toggleProps: { size: "compact" },
-				children: ({ onClose: closeMenu }) => /* @__PURE__ */ (0, react_jsx_runtime.jsxs)(react_jsx_runtime.Fragment, { children: [isImage && /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.MenuGroup, { children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.MenuItem, {
+				children: ({ onClose: closeMenu }) => /* @__PURE__ */ (0, react_jsx_runtime.jsxs)(react_jsx_runtime.Fragment, { children: [mediaType === "image" && /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.MenuGroup, { children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.MenuItem, {
 					icon: keyboard_default,
 					iconPosition: "left",
 					onClick: () => {
@@ -102920,9 +102920,9 @@ If there's a particular need for this, please submit a feature request at https:
 		});
 	}
 	function HistoryActions() {
-		const { isImage, isSaving, isUndoRedoDisabled, isWide, activePanel, canRestoreOriginal, isSourceReplaced, opensOriginal, onRestoreOriginal } = useMediaEditorFrameContext();
+		const { mediaType, isSaving, isUndoRedoDisabled, isWide, activePanel, canRestoreOriginal, isSourceReplaced, opensOriginal, onRestoreOriginal } = useMediaEditorFrameContext();
 		const { reset, isDirty, hasUndo, hasRedo, undo: undoCrop, redo: redoCrop } = useMediaEditor();
-		if (!isImage || !isWide && !!activePanel) return null;
+		if (mediaType !== "image" || !isWide && !!activePanel) return null;
 		const handleUndo = () => {
 			if (isUndoRedoDisabled) return;
 			undoCrop();
@@ -103261,7 +103261,7 @@ If there's a particular need for this, please submit a feature request at https:
 			noticesPortalElement ? (0, _wordpress_element.createPortal)(snackbar, noticesPortalElement) : snackbar
 		] });
 		const contextValue = {
-			isImage,
+			mediaType: media ? mediaType : null,
 			isSaving,
 			hasMedia: !!media,
 			hasChanges,
@@ -103312,7 +103312,7 @@ If there's a particular need for this, please submit a feature request at https:
 						]
 					}) })
 				}),
-				isImage,
+				mediaType: media ? mediaType : null,
 				layout,
 				onRequestClose: handleRequestClose,
 				onKeyDown: handleKeyDown,
