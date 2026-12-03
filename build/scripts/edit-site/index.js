@@ -36518,6 +36518,13 @@ Icon: ButtonIcon });
 		}]
 	]);
 	/**
+	* Background color that seeds a `ThemeProvider` (`color.background`) for the
+	* light content area of an admin app, and for UI that belongs to it, such as
+	* portaled popovers and modals. It matches the `ThemeProvider` default
+	* background seed.
+	*/
+	const ADMIN_CONTENT_BACKGROUND = "#fcfcfc";
+	/**
 	* Reads the active WordPress admin color scheme from the `admin-color-*` body
 	* class and returns its primary and background colors. Intended to seed a
 	* `ThemeProvider` (`color` prop) so the design system matches the user's chosen
@@ -40153,7 +40160,7 @@ Icon: ButtonIcon });
 	const { useLocation: useLocation$23 } = unlock$3(_wordpress_router.privateApis);
 	const { useStyle: useStyle$4, UploadProgressSnackbar } = unlock$3(_wordpress_editor.privateApis);
 	const ANIMATION_DURATION = .3;
-	const CONTENT_COLOR = { background: "#fcfcfc" };
+	const CONTENT_COLOR = { background: ADMIN_CONTENT_BACKGROUND };
 	function Layout() {
 		const { query, name: routeKey, areas, widths } = useLocation$23();
 		const canvas = routeKey === "notfound" ? "view" : query?.canvas ?? "view";
