@@ -107918,9 +107918,6 @@ If there's a particular need for this, please submit a feature request at https:
 
 // packages/editor/build-module/bindings/pattern-overrides.mjs
 	const CONTENT = "content";
-	/**
-	* @type {WPBlockBindingsSource}
-	*/
 	var pattern_overrides_default = {
 		name: "core/pattern-overrides",
 		getValues({ select, clientId, context, bindings }) {
@@ -107990,10 +107987,7 @@ If there's a particular need for this, please submit a feature request at https:
 			type: "string"
 		}
 	];
-	/**
-	* @type {WPBlockBindingsSource}
-	*/
-	var post_data_default = {
+	const postData = {
 		name: "core/post-data",
 		getValues({ select, context, bindings, clientId }) {
 			const { getBlockAttributes, getBlockName } = select(_wordpress_block_editor.store);
@@ -108056,9 +108050,9 @@ If there's a particular need for this, please submit a feature request at https:
 	* If the value is not available based on context, like in templates,
 	* it falls back to the default value, label, or key.
 	*
-	* @param {Object} select  The select function from the data store.
-	* @param {Object} context The context provided.
-	* @return {Object} List of post meta fields with their value and label.
+	* @param select  The select function from the data store.
+	* @param context The context provided.
+	* @return List of post meta fields with their value and label.
 	*
 	* @example
 	* ```js
@@ -108097,10 +108091,7 @@ If there's a particular need for this, please submit a feature request at https:
 		const { getEditedEntityRecord } = select(_wordpress_core_data.store);
 		return getEditedEntityRecord("postType", context?.postType, context?.postId).meta?.[args.key] ?? metaField?.label ?? args.key;
 	}
-	/**
-	* @type {WPBlockBindingsSource}
-	*/
-	var post_meta_default = {
+	const postMeta = {
 		name: "core/post-meta",
 		getValues({ select, context, bindings }) {
 			const newValues = {};
@@ -108174,10 +108165,7 @@ If there's a particular need for this, please submit a feature request at https:
 			type: "string"
 		}
 	];
-	/**
-	* @type {WPBlockBindingsSource}
-	*/
-	var term_data_default = {
+	const termData = {
 		name: "core/term-data",
 		usesContext: [
 			"taxonomy",
@@ -108245,9 +108233,9 @@ If there's a particular need for this, please submit a feature request at https:
 	*/
 	function registerCoreBlockBindingsSources() {
 		(0, _wordpress_blocks.registerBlockBindingsSource)(pattern_overrides_default);
-		(0, _wordpress_blocks.registerBlockBindingsSource)(post_data_default);
-		(0, _wordpress_blocks.registerBlockBindingsSource)(post_meta_default);
-		(0, _wordpress_blocks.registerBlockBindingsSource)(term_data_default);
+		(0, _wordpress_blocks.registerBlockBindingsSource)(postData);
+		(0, _wordpress_blocks.registerBlockBindingsSource)(postMeta);
+		(0, _wordpress_blocks.registerBlockBindingsSource)(termData);
 	}
 
 // packages/editor/build-module/components/header/back-button.mjs
@@ -118214,10 +118202,6 @@ If there's a particular need for this, please submit a feature request at https:
 
 // packages/editor/build-module/dataviews/api.mjs
 /**
-	* @typedef {import('@wordpress/dataviews').Action} Action
-	* @typedef {import('@wordpress/dataviews').Field} Field
-	*/
-	/**
 	* Has no effect: every action of an entity is registered on the server.
 	*
 	* Register the action in PHP on the `wp_entity_actions_api_init` action instead,
@@ -118228,9 +118212,9 @@ If there's a particular need for this, please submit a feature request at https:
 	*             `wp_entity_actions_api_init` action instead, with a script module for
 	*             its JavaScript parts.
 	*
-	* @param {string} kind   Entity kind.
-	* @param {string} name   Entity name.
-	* @param {Action} config Action configuration.
+	* @param      kind   Entity kind.
+	* @param      name   Entity name.
+	* @param      config Action configuration.
 	*/
 	function registerEntityAction(kind, name, config) {
 		(0, _wordpress_deprecated.default)("wp.editor.registerEntityAction", {
@@ -118247,9 +118231,9 @@ If there's a particular need for this, please submit a feature request at https:
 	* @deprecated since Gutenberg 24.3. Unregister the action in PHP on the
 	*             `wp_entity_actions_api_init` action instead.
 	*
-	* @param {string} kind     Entity kind.
-	* @param {string} name     Entity name.
-	* @param {string} actionId Action ID.
+	* @param      kind     Entity kind.
+	* @param      name     Entity name.
+	* @param      actionId Action ID.
 	*/
 	function unregisterEntityAction(kind, name, actionId) {
 		(0, _wordpress_deprecated.default)("wp.editor.unregisterEntityAction", {
@@ -118268,9 +118252,9 @@ If there's a particular need for this, please submit a feature request at https:
 	* @deprecated since Gutenberg 24.3. Register the field in PHP with
 	*             `wp_register_entity_fields()` instead.
 	*
-	* @param {string} kind   Entity kind.
-	* @param {string} name   Entity name.
-	* @param {Field}  config Field configuration.
+	* @param      kind   Entity kind.
+	* @param      name   Entity name.
+	* @param      config Field configuration.
 	*/
 	function registerEntityField(kind, name, config) {
 		(0, _wordpress_deprecated.default)("wp.editor.registerEntityField", {
@@ -118288,9 +118272,9 @@ If there's a particular need for this, please submit a feature request at https:
 	* @deprecated since Gutenberg 24.3. Unregister the field in PHP with
 	*             `wp_unregister_entity_fields()` instead.
 	*
-	* @param {string} kind    Entity kind.
-	* @param {string} name    Entity name.
-	* @param {string} fieldId Field ID.
+	* @param      kind    Entity kind.
+	* @param      name    Entity name.
+	* @param      fieldId Field ID.
 	*/
 	function unregisterEntityField(kind, name, fieldId) {
 		(0, _wordpress_deprecated.default)("wp.editor.unregisterEntityField", {
