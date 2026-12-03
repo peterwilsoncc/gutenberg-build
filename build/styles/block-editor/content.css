@@ -441,6 +441,7 @@ _::-webkit-full-page-media, _:future, :root [data-has-multi-selection=true] .blo
   font-family: Menlo, Consolas, monaco, monospace;
   font-size: 15px;
   line-height: 1.5;
+  -webkit-text-fill-color: currentColor;
   /*rtl:ignore*/
   direction: ltr;
 }
