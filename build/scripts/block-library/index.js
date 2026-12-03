@@ -88405,6 +88405,7 @@ Icon: ButtonIcon });
 				"lineHeight": true,
 				"__experimentalFontFamily": true,
 				"__experimentalFontWeight": true,
+				"__experimentalFontStyle": true,
 				"__experimentalTextTransform": true,
 				"__experimentalLetterSpacing": true
 			},
