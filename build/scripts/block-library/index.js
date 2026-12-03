@@ -31749,6 +31749,150 @@ Icon: ButtonIcon });
 		})] });
 	}
 
+// packages/block-library/build-module/utils/media-control.mjs
+	const MEDIA_TYPE_ICONS = {
+		audio: audio_default,
+		video: video_default
+	};
+	/**
+	* Focuses the toggle button.
+	*
+	* @param containerRef - ref object containing current element
+	*/
+	const focusToggleButton = (containerRef) => {
+		window.requestAnimationFrame(() => {
+			const [toggleButton] = _wordpress_dom.focus.tabbable.find(containerRef.current);
+			if (!toggleButton) return;
+			toggleButton.focus();
+		});
+	};
+	/**
+	* MediaControlIndicator - The slot left of the label: a `+` when no media is
+	* set, a thumbnail for an image, and an icon for any other media type.
+	*
+	* @param props
+	* @param props.url       Media URL
+	* @param props.mediaType Media type
+	* @return Indicator component
+	*/
+	function MediaControlIndicator({ url, mediaType }) {
+		if (url && mediaType === "image") return /* @__PURE__ */ (0, react_jsx_runtime.jsx)("span", {
+			className: "block-library-utils__media-control__inspector-image-indicator",
+			style: { backgroundImage: `url(${url})` }
+		});
+		const typeIcon = MEDIA_TYPE_ICONS[mediaType] ?? file_default;
+		return /* @__PURE__ */ (0, react_jsx_runtime.jsx)("span", {
+			className: "block-library-utils__media-control__inspector-icon-indicator",
+			children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(icon_default$2, { icon: url ? typeIcon : plus_default })
+		});
+	}
+	/**
+	* MediaControlPreview - Preview component showing media thumbnail and filename
+	*
+	* @param props
+	* @param props.url            Media URL for thumbnail
+	* @param props.mediaType      Media type: 'image', 'video', 'audio', or any other type for a generic file (default: 'image')
+	* @param props.filename       Filename to display
+	* @param props.itemGroupProps Optional props to pass to ItemGroup
+	* @param props.className      Optional className for Truncate
+	* @param props.label          Optional label for accessibility
+	* @return Preview component
+	*/
+	function MediaControlPreview({ url, mediaType = "image", filename, itemGroupProps, className, label }) {
+		return /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.__experimentalItemGroup, {
+			...itemGroupProps,
+			as: "span",
+			children: /* @__PURE__ */ (0, react_jsx_runtime.jsxs)(_wordpress_components.__experimentalHStack, {
+				justify: "flex-start",
+				children: [/* @__PURE__ */ (0, react_jsx_runtime.jsx)(MediaControlIndicator, {
+					url,
+					mediaType
+				}), /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.FlexBlock, { children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.__experimentalTruncate, {
+					numberOfLines: 1,
+					className,
+					children: filename ?? label
+				}) })]
+			})
+		});
+	}
+	/**
+	* MediaControl - Complete media selection control for inspector panels
+	*
+	* @param props
+	* @param props.mediaId               Media attachment ID
+	* @param props.mediaUrl              Media URL
+	* @param props.mediaType             Media type: 'image', 'video', 'audio', or any other type for a generic file (default: 'image')
+	* @param props.filename              Filename to display
+	* @param props.allowedTypes          Allowed media types
+	* @param props.onSelect              Callback when media selected
+	* @param props.onSelectURL           Callback when URL entered
+	* @param props.onError               Error callback
+	* @param props.onReset               Reset/remove callback
+	* @param props.isUploading           Whether upload in progress
+	* @param props.emptyLabel            Label when no media (default: 'Add media')
+	* @param props.useFeaturedImage      Whether the featured image is in use
+	* @param props.onToggleFeaturedImage Callback toggling the featured image
+	* @return Media control component
+	*/
+	function MediaControl({ mediaId, mediaUrl, mediaType, filename, allowedTypes, onSelect, onSelectURL, onError, onReset, isUploading = false, emptyLabel = (0, _wordpress_i18n.__)("Media"), useFeaturedImage, onToggleFeaturedImage }) {
+		const { getSettings } = (0, _wordpress_data.useSelect)(_wordpress_block_editor.store);
+		const onFilesDrop = (filesList) => {
+			const mediaUpload = getSettings().mediaUpload;
+			if (!mediaUpload) return;
+			mediaUpload({
+				allowedTypes,
+				filesList,
+				onFileChange([media]) {
+					onSelect(media);
+				},
+				onError,
+				multiple: false
+			});
+		};
+		const containerRef = (0, _wordpress_element.useRef)(null);
+		return /* @__PURE__ */ (0, react_jsx_runtime.jsxs)("div", {
+			ref: containerRef,
+			className: "block-library-utils__media-control",
+			children: [
+				/* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_block_editor.MediaReplaceFlow, {
+					className: "block-library-utils__media-control__replace-flow",
+					mediaId,
+					mediaURL: mediaUrl,
+					allowedTypes,
+					onSelect,
+					onSelectURL,
+					onError,
+					useFeaturedImage,
+					onToggleFeaturedImage,
+					name: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(MediaControlPreview, {
+						url: mediaUrl,
+						mediaType,
+						filename,
+						className: "block-library-utils__media-control__inspector-media-replace-title",
+						label: mediaUrl ? (0, _wordpress_url.getFilename)(filename) || emptyLabel : emptyLabel
+					}),
+					renderToggle: (props) => /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.Button, {
+						...props,
+						__next40pxDefaultSize: true,
+						children: isUploading ? /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.Spinner, {}) : props.children
+					}),
+					onReset
+				}),
+				mediaUrl && onReset && /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.Button, {
+					label: (0, _wordpress_i18n.__)("Reset"),
+					className: "block-library-utils__media-control__reset",
+					size: "small",
+					icon: reset_default,
+					onClick: () => {
+						onReset();
+						focusToggleButton(containerRef);
+					}
+				}),
+				/* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.DropZone, { onFilesDrop })
+			]
+		});
+	}
+
 // packages/block-library/build-module/audio/edit.mjs
 	const ALLOWED_MEDIA_TYPES$9 = ["audio"];
 	const PRELOAD_ITEMS = [
@@ -31846,33 +31990,67 @@ Icon: ButtonIcon });
 		const classes = clsx(className, { "is-transient": !!temporaryURL });
 		const blockProps = (0, _wordpress_block_editor.useBlockProps)({ className: classes });
 		const dropdownMenuProps = useToolsPanelDropdownMenuProps();
-		if (!src && !temporaryURL) return /* @__PURE__ */ (0, react_jsx_runtime.jsx)("div", {
-			...blockProps,
-			children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_block_editor.MediaPlaceholder, {
-				icon: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_block_editor.BlockIcon, { icon: audio_default }),
+		const mediaToolbar = isSingleSelected && /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_block_editor.BlockControls, {
+			group: "other",
+			children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_block_editor.MediaReplaceFlow, {
+				mediaId: id,
+				mediaURL: src,
+				allowedTypes: ALLOWED_MEDIA_TYPES$9,
+				accept: "audio/*",
 				onSelect: onSelectAudio,
 				onSelectURL,
-				accept: "audio/*",
-				allowedTypes: ALLOWED_MEDIA_TYPES$9,
-				value: attributes,
-				onError: onUploadError
+				onError: onUploadError,
+				onReset: onResetAudio,
+				name: src ? (0, _wordpress_i18n.__)("Replace") : (0, _wordpress_i18n.__)("Add audio"),
+				variant: "toolbar"
 			})
 		});
-		return /* @__PURE__ */ (0, react_jsx_runtime.jsxs)(react_jsx_runtime.Fragment, { children: [
-			isSingleSelected && /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_block_editor.BlockControls, {
-				group: "other",
-				children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_block_editor.MediaReplaceFlow, {
-					mediaId: id,
-					mediaURL: src,
-					allowedTypes: ALLOWED_MEDIA_TYPES$9,
-					accept: "audio/*",
+		const mediaInspectorPanel = isSingleSelected && /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_block_editor.InspectorControls, {
+			group: "content",
+			children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.__experimentalToolsPanel, {
+				label: (0, _wordpress_i18n.__)("Media"),
+				resetAll: onResetAudio,
+				dropdownMenuProps,
+				children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.__experimentalToolsPanelItem, {
+					label: (0, _wordpress_i18n.__)("Audio"),
+					hasValue: () => !!src,
+					onDeselect: onResetAudio,
+					isShownByDefault: true,
+					children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(MediaControl, {
+						mediaId: id,
+						mediaUrl: src,
+						mediaType: "audio",
+						filename: (0, _wordpress_url.getFilename)(src),
+						allowedTypes: ALLOWED_MEDIA_TYPES$9,
+						onSelect: onSelectAudio,
+						onSelectURL,
+						onError: onUploadError,
+						onReset: onResetAudio,
+						isUploading: !!temporaryURL,
+						emptyLabel: (0, _wordpress_i18n.__)("Add audio")
+					})
+				})
+			})
+		});
+		if (!src && !temporaryURL) return /* @__PURE__ */ (0, react_jsx_runtime.jsxs)(react_jsx_runtime.Fragment, { children: [
+			mediaToolbar,
+			mediaInspectorPanel,
+			/* @__PURE__ */ (0, react_jsx_runtime.jsx)("div", {
+				...blockProps,
+				children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_block_editor.MediaPlaceholder, {
+					icon: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_block_editor.BlockIcon, { icon: audio_default }),
 					onSelect: onSelectAudio,
 					onSelectURL,
-					onError: onUploadError,
-					onReset: onResetAudio,
-					variant: "toolbar"
+					accept: "audio/*",
+					allowedTypes: ALLOWED_MEDIA_TYPES$9,
+					value: attributes,
+					onError: onUploadError
 				})
-			}),
+			})
+		] });
+		return /* @__PURE__ */ (0, react_jsx_runtime.jsxs)(react_jsx_runtime.Fragment, { children: [
+			mediaToolbar,
+			mediaInspectorPanel,
 			/* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_block_editor.InspectorControls, { children: /* @__PURE__ */ (0, react_jsx_runtime.jsxs)(_wordpress_components.__experimentalToolsPanel, {
 				label: (0, _wordpress_i18n.__)("Settings"),
 				resetAll: () => {
@@ -41031,150 +41209,6 @@ Icon: ButtonIcon });
 				})
 			})]
 		}) });
-	}
-
-// packages/block-library/build-module/utils/media-control.mjs
-	const MEDIA_TYPE_ICONS = {
-		audio: audio_default,
-		video: video_default
-	};
-	/**
-	* Focuses the toggle button.
-	*
-	* @param containerRef - ref object containing current element
-	*/
-	const focusToggleButton = (containerRef) => {
-		window.requestAnimationFrame(() => {
-			const [toggleButton] = _wordpress_dom.focus.tabbable.find(containerRef.current);
-			if (!toggleButton) return;
-			toggleButton.focus();
-		});
-	};
-	/**
-	* MediaControlIndicator - The slot left of the label: a `+` when no media is
-	* set, a thumbnail for an image, and an icon for any other media type.
-	*
-	* @param props
-	* @param props.url       Media URL
-	* @param props.mediaType Media type
-	* @return Indicator component
-	*/
-	function MediaControlIndicator({ url, mediaType }) {
-		if (url && mediaType === "image") return /* @__PURE__ */ (0, react_jsx_runtime.jsx)("span", {
-			className: "block-library-utils__media-control__inspector-image-indicator",
-			style: { backgroundImage: `url(${url})` }
-		});
-		const typeIcon = MEDIA_TYPE_ICONS[mediaType] ?? file_default;
-		return /* @__PURE__ */ (0, react_jsx_runtime.jsx)("span", {
-			className: "block-library-utils__media-control__inspector-icon-indicator",
-			children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(icon_default$2, { icon: url ? typeIcon : plus_default })
-		});
-	}
-	/**
-	* MediaControlPreview - Preview component showing media thumbnail and filename
-	*
-	* @param props
-	* @param props.url            Media URL for thumbnail
-	* @param props.mediaType      Media type: 'image', 'video', 'audio', or any other type for a generic file (default: 'image')
-	* @param props.filename       Filename to display
-	* @param props.itemGroupProps Optional props to pass to ItemGroup
-	* @param props.className      Optional className for Truncate
-	* @param props.label          Optional label for accessibility
-	* @return Preview component
-	*/
-	function MediaControlPreview({ url, mediaType = "image", filename, itemGroupProps, className, label }) {
-		return /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.__experimentalItemGroup, {
-			...itemGroupProps,
-			as: "span",
-			children: /* @__PURE__ */ (0, react_jsx_runtime.jsxs)(_wordpress_components.__experimentalHStack, {
-				justify: "flex-start",
-				children: [/* @__PURE__ */ (0, react_jsx_runtime.jsx)(MediaControlIndicator, {
-					url,
-					mediaType
-				}), /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.FlexBlock, { children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.__experimentalTruncate, {
-					numberOfLines: 1,
-					className,
-					children: filename ?? label
-				}) })]
-			})
-		});
-	}
-	/**
-	* MediaControl - Complete media selection control for inspector panels
-	*
-	* @param props
-	* @param props.mediaId               Media attachment ID
-	* @param props.mediaUrl              Media URL
-	* @param props.mediaType             Media type: 'image', 'video', 'audio', or any other type for a generic file (default: 'image')
-	* @param props.filename              Filename to display
-	* @param props.allowedTypes          Allowed media types
-	* @param props.onSelect              Callback when media selected
-	* @param props.onSelectURL           Callback when URL entered
-	* @param props.onError               Error callback
-	* @param props.onReset               Reset/remove callback
-	* @param props.isUploading           Whether upload in progress
-	* @param props.emptyLabel            Label when no media (default: 'Add media')
-	* @param props.useFeaturedImage      Whether the featured image is in use
-	* @param props.onToggleFeaturedImage Callback toggling the featured image
-	* @return Media control component
-	*/
-	function MediaControl({ mediaId, mediaUrl, mediaType, filename, allowedTypes, onSelect, onSelectURL, onError, onReset, isUploading = false, emptyLabel = (0, _wordpress_i18n.__)("Media"), useFeaturedImage, onToggleFeaturedImage }) {
-		const { getSettings } = (0, _wordpress_data.useSelect)(_wordpress_block_editor.store);
-		const onFilesDrop = (filesList) => {
-			const mediaUpload = getSettings().mediaUpload;
-			if (!mediaUpload) return;
-			mediaUpload({
-				allowedTypes,
-				filesList,
-				onFileChange([media]) {
-					onSelect(media);
-				},
-				onError,
-				multiple: false
-			});
-		};
-		const containerRef = (0, _wordpress_element.useRef)(null);
-		return /* @__PURE__ */ (0, react_jsx_runtime.jsxs)("div", {
-			ref: containerRef,
-			className: "block-library-utils__media-control",
-			children: [
-				/* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_block_editor.MediaReplaceFlow, {
-					className: "block-library-utils__media-control__replace-flow",
-					mediaId,
-					mediaURL: mediaUrl,
-					allowedTypes,
-					onSelect,
-					onSelectURL,
-					onError,
-					useFeaturedImage,
-					onToggleFeaturedImage,
-					name: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(MediaControlPreview, {
-						url: mediaUrl,
-						mediaType,
-						filename,
-						className: "block-library-utils__media-control__inspector-media-replace-title",
-						label: mediaUrl ? (0, _wordpress_url.getFilename)(filename) || emptyLabel : emptyLabel
-					}),
-					renderToggle: (props) => /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.Button, {
-						...props,
-						__next40pxDefaultSize: true,
-						children: isUploading ? /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.Spinner, {}) : props.children
-					}),
-					onReset
-				}),
-				mediaUrl && onReset && /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.Button, {
-					label: (0, _wordpress_i18n.__)("Reset"),
-					className: "block-library-utils__media-control__reset",
-					size: "small",
-					icon: reset_default,
-					onClick: () => {
-						onReset();
-						focusToggleButton(containerRef);
-					}
-				}),
-				/* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.DropZone, { onFilesDrop })
-			]
-		});
 	}
 
 // packages/block-library/build-module/cover/edit/inspector-controls.mjs
