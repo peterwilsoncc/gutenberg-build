@@ -10190,6 +10190,46 @@ _wordpress_server_side_render = __toESM(_wordpress_server_side_render, 1);
 		return /*#__PURE__*/ react.createElement(Tag, props);
 	}
 
+// node_modules/.store/@base-ui/react@1.9.0-uHNeM94OdjIeOtpyYGvL0A/node_modules/@base-ui/react/avatar/root/AvatarRootContext.mjs
+	const AvatarRootContext = /*#__PURE__*/ react.createContext(void 0);
+	AvatarRootContext.displayName = "AvatarRootContext";
+	function useAvatarRootContext() {
+		const context = react.useContext(AvatarRootContext);
+		if (context === void 0) throw new Error("Base UI: AvatarRootContext is missing. Avatar parts must be placed within <Avatar.Root>.");
+		return context;
+	}
+
+// node_modules/.store/@base-ui/react@1.9.0-uHNeM94OdjIeOtpyYGvL0A/node_modules/@base-ui/react/avatar/root/stateAttributesMapping.mjs
+	const avatarStateAttributesMapping = { imageLoadingStatus: () => null };
+
+// node_modules/.store/@base-ui/react@1.9.0-uHNeM94OdjIeOtpyYGvL0A/node_modules/@base-ui/react/avatar/root/AvatarRoot.mjs
+/**
+	* Displays a user's profile picture, initials, or fallback icon.
+	* Renders a `<span>` element.
+	*
+	* Documentation: [Base UI Avatar](https://base-ui.com/react/components/avatar)
+	*/
+	const AvatarRoot = /*#__PURE__*/ react.forwardRef(function AvatarRoot(componentProps, forwardedRef) {
+		const { className, render, style, ...elementProps } = componentProps;
+		const [imageLoadingStatus, setImageLoadingStatus] = react.useState("idle");
+		const state = { imageLoadingStatus };
+		const contextValue = react.useMemo(() => ({
+			imageLoadingStatus,
+			setImageLoadingStatus
+		}), [imageLoadingStatus, setImageLoadingStatus]);
+		const element = useRenderElement("span", componentProps, {
+			state,
+			ref: forwardedRef,
+			props: elementProps,
+			stateAttributesMapping: avatarStateAttributesMapping
+		});
+		return /*#__PURE__*/ (0, react_jsx_runtime.jsx)(AvatarRootContext.Provider, {
+			value: contextValue,
+			children: element
+		});
+	});
+	AvatarRoot.displayName = "AvatarRoot";
+
 // node_modules/.store/@base-ui/utils@0.5.0--7My7Lubseca8je9LSEweA/node_modules/@base-ui/utils/safeReact.mjs
 /**
 	* A clone of the React namespace for reading APIs that may be missing in older
@@ -10549,6 +10589,143 @@ _wordpress_server_side_render = __toESM(_wordpress_server_side_render, 1);
 		};
 	}
 
+// node_modules/.store/@base-ui/react@1.9.0-uHNeM94OdjIeOtpyYGvL0A/node_modules/@base-ui/react/avatar/image/useImageLoadingStatus.mjs
+	function useImageLoadingStatus$1(src, { referrerPolicy, crossOrigin, sizes, srcSet }, enabled) {
+		const state = react.useState("idle");
+		const setLoadingStatus = state[1];
+		useIsoLayoutEffect(() => {
+			if (!enabled) return NOOP;
+			if (!src && !srcSet) {
+				setLoadingStatus("error");
+				return NOOP;
+			}
+			let isMounted = true;
+			const image = new window.Image();
+			const updateStatus = (status) => () => {
+				if (!isMounted) return;
+				setLoadingStatus(status);
+			};
+			setLoadingStatus("loading");
+			image.onload = updateStatus("loaded");
+			image.onerror = updateStatus("error");
+			if (referrerPolicy) image.referrerPolicy = referrerPolicy;
+			image.crossOrigin = crossOrigin ?? null;
+			if (sizes) image.sizes = sizes;
+			if (srcSet) image.srcset = srcSet;
+			if (src) image.src = src;
+			if (image.complete) setLoadingStatus(image.naturalWidth > 0 ? "loaded" : "error");
+			return () => {
+				isMounted = false;
+			};
+		}, [
+			enabled,
+			src,
+			srcSet,
+			sizes,
+			crossOrigin,
+			referrerPolicy,
+			setLoadingStatus
+		]);
+		return state;
+	}
+
+// node_modules/.store/@base-ui/react@1.9.0-uHNeM94OdjIeOtpyYGvL0A/node_modules/@base-ui/react/avatar/image/AvatarImage.mjs
+	const stateAttributesMapping$8 = {
+		...avatarStateAttributesMapping,
+		...transitionStatusMapping
+	};
+	/**
+	* The image to be displayed in the avatar.
+	* Renders an `<img>` element.
+	*
+	* Documentation: [Base UI Avatar](https://base-ui.com/react/components/avatar)
+	*/
+	const AvatarImage = /*#__PURE__*/ react.forwardRef(function AvatarImage(componentProps, forwardedRef) {
+		const { className, render, onLoadingStatusChange: onLoadingStatusChangeProp, keepMounted = false, style, sizes, srcSet, src, ...elementProps } = componentProps;
+		const { setImageLoadingStatus: setRootImageLoadingStatus } = useAvatarRootContext();
+		const [imageLoadingStatus, setImageLoadingStatus] = useImageLoadingStatus$1(src, componentProps, !keepMounted);
+		const isVisible = imageLoadingStatus === "loaded";
+		const { mounted, transitionStatus, setMounted } = useTransitionStatus(isVisible);
+		const imageRef = react.useRef(null);
+		const initialCommitRef = react.useRef(true);
+		useIsoLayoutEffect(() => {
+			if (!keepMounted) return;
+			const isInitialCommit = initialCommitRef.current;
+			initialCommitRef.current = false;
+			const image = imageRef.current;
+			if (!image) return;
+			if (!image.complete) {
+				setImageLoadingStatus("loading");
+				return;
+			}
+			const status = image.naturalWidth > 0 ? "loaded" : "error";
+			setImageLoadingStatus(status);
+			if (status === "loaded" && isInitialCommit) setMounted(true);
+		}, [
+			keepMounted,
+			src,
+			srcSet,
+			sizes,
+			elementProps.crossOrigin,
+			elementProps.referrerPolicy,
+			render,
+			setImageLoadingStatus,
+			setMounted
+		]);
+		const renderedStatusProps = keepMounted ? {
+			"data-loading": imageLoadingStatus === "loading" ? "" : void 0,
+			"data-error": imageLoadingStatus === "error" ? "" : void 0,
+			"aria-hidden": imageLoadingStatus !== "loaded" || void 0,
+			onLoad() {
+				setImageLoadingStatus("loaded");
+			},
+			onError() {
+				setImageLoadingStatus("error");
+			}
+		} : void 0;
+		const handleLoadingStatusChange = useStableCallback((status) => {
+			onLoadingStatusChangeProp?.(status);
+			setRootImageLoadingStatus(status);
+		});
+		useIsoLayoutEffect(() => {
+			if (imageLoadingStatus !== "idle") handleLoadingStatusChange(imageLoadingStatus);
+		}, [imageLoadingStatus, handleLoadingStatusChange]);
+		useIsoLayoutEffect(() => {
+			return () => setRootImageLoadingStatus("idle");
+		}, [setRootImageLoadingStatus]);
+		useOpenChangeComplete({
+			enabled: !isVisible,
+			open: isVisible,
+			ref: imageRef,
+			onComplete() {
+				if (!isVisible) setMounted(false);
+			}
+		});
+		const state = {
+			imageLoadingStatus,
+			transitionStatus: keepMounted && transitionStatus === "ending" ? void 0 : transitionStatus
+		};
+		const shouldRender = keepMounted || mounted;
+		const sourceProps = {};
+		if (sizes !== void 0) sourceProps.sizes = sizes;
+		if (srcSet !== void 0) sourceProps.srcSet = srcSet;
+		if (src !== void 0) sourceProps.src = src;
+		const element = useRenderElement("img", componentProps, {
+			state,
+			ref: [forwardedRef, imageRef],
+			props: [
+				renderedStatusProps,
+				elementProps,
+				sourceProps
+			],
+			stateAttributesMapping: stateAttributesMapping$8,
+			enabled: shouldRender
+		});
+		if (!shouldRender) return null;
+		return element;
+	});
+	AvatarImage.displayName = "AvatarImage";
+
 // node_modules/.store/@base-ui/utils@0.5.0--7My7Lubseca8je9LSEweA/node_modules/@base-ui/utils/useTimeout.mjs
 	const EMPTY = 0;
 	var Timeout = class Timeout {
@@ -10587,6 +10764,265 @@ _wordpress_server_side_render = __toESM(_wordpress_server_side_render, 1);
 		useOnMount(timeout.disposeEffect);
 		return timeout;
 	}
+
+// node_modules/.store/@base-ui/react@1.9.0-uHNeM94OdjIeOtpyYGvL0A/node_modules/@base-ui/react/avatar/fallback/AvatarFallback.mjs
+/**
+	* Rendered when the image fails to load or when no image is provided.
+	* Renders a `<span>` element.
+	*
+	* Documentation: [Base UI Avatar](https://base-ui.com/react/components/avatar)
+	*/
+	const AvatarFallback = /*#__PURE__*/ react.forwardRef(function AvatarFallback(componentProps, forwardedRef) {
+		const { className, render, delay = 0, style, ...elementProps } = componentProps;
+		const { imageLoadingStatus } = useAvatarRootContext();
+		const [delayPassed, setDelayPassed] = react.useState(delay === 0);
+		const timeout = useTimeout();
+		react.useEffect(() => {
+			if (delay > 0) timeout.start(delay, () => setDelayPassed(true));
+			else setDelayPassed(true);
+			return timeout.clear;
+		}, [timeout, delay]);
+		return useRenderElement("span", componentProps, {
+			state: { imageLoadingStatus },
+			ref: forwardedRef,
+			props: elementProps,
+			stateAttributesMapping: avatarStateAttributesMapping,
+			enabled: imageLoadingStatus !== "loaded" && (delay === 0 || delayPassed)
+		});
+	});
+	AvatarFallback.displayName = "AvatarFallback";
+
+// packages/ui/build-module/avatar/color.mjs
+	function getDisallowedColorWarning(color) {
+		if (color.match(/\/\*[\s\S]*?(?:\*\/|$)|"(?:\\[\s\S]|[^"\\])*"|'(?:\\[\s\S]|[^'\\])*'|(?:[-\w\u0080-\uFFFF]|\\(?:[\da-fA-F]{1,6}[ \t\r\n\f]?|[^\r\n\f]))+/g)?.some((token) => token.toLowerCase() === "currentcolor")) return "Avatar: `color` contains `currentColor`, which can produce insufficient contrast in colored fallbacks. Use a color that does not depend on the foreground.";
+		if (/^(inherit|initial|unset|revert|revert-layer)$/i.test(color.trim())) return "Avatar: `color` cannot be used as a colored fallback fill. Use an explicit CSS color instead of a CSS-wide keyword such as `inherit`.";
+	}
+	/**
+	* Validate direct colors; CSS handles variables that resolve to invalid values.
+	*
+	* @param color The requested avatar color.
+	*/
+	function getAvatarColor(color) {
+		if (color === void 0) return;
+		const message = getDisallowedColorWarning(color);
+		if (message) {
+			(0, _wordpress_warning.default)(message);
+			return;
+		}
+		if (typeof CSS !== "undefined" && CSS.supports && !CSS.supports("color", color)) (0, _wordpress_warning.default)("Avatar: The browser does not support the `color` value. Use a valid CSS color supported by this browser.");
+		return color;
+	}
+
+// packages/ui/build-module/avatar/get-initials.mjs
+/**
+	* Extract complete first and last initials without interpreting name structure.
+	*
+	* @param name      The person's display name.
+	* @param segmenter The reusable grapheme segmenter.
+	* @param locale    The locale for uppercase conversion.
+	*/
+	function getInitials(name, segmenter, locale) {
+		const words = (name ?? "").trim().split(/\s+/).map((word) => {
+			for (const { segment } of segmenter.segment(word)) if (/[^\p{C}\p{Z}\p{Default_Ignorable_Code_Point}]/u.test(segment)) return segment;
+		}).filter((word) => word !== void 0);
+		return words.filter((_, index) => index === 0 || index === words.length - 1).map((word) => segmenter.segment(word.toLocaleUpperCase(locale)).containing(0).segment);
+	}
+
+// packages/ui/build-module/avatar/fallback-with-loading-delay.mjs
+/**
+	* Work around Base UI delaying fallbacks for missing and failed images.
+	* Remove this adapter and use _Avatar.Fallback directly once the installed
+	* version bypasses delay for idle and error states.
+	* https://github.com/mui/base-ui/issues/5988
+	*/
+	function FallbackWithLoadingDelay({ children, className }) {
+		const [delayPassed, setDelayPassed] = (0, _wordpress_element.useState)(false);
+		(0, _wordpress_element.useEffect)(() => {
+			const timeout = setTimeout(() => setDelayPassed(true), 300);
+			return () => clearTimeout(timeout);
+		}, []);
+		return /* @__PURE__ */ (0, react_jsx_runtime.jsx)(AvatarFallback, {
+			className,
+			render: (props, { imageLoadingStatus }) => imageLoadingStatus === "loading" && !delayPassed ? /* @__PURE__ */ (0, react_jsx_runtime.jsx)(react_jsx_runtime.Fragment, {}) : /* @__PURE__ */ (0, react_jsx_runtime.jsx)("span", { ...props }),
+			children
+		});
+	}
+
+// packages/ui/build-module/avatar/avatar.mjs
+	const STYLE_HASH_ATTRIBUTE$92 = "data-wp-hash";
+	/**
+	* Returns the shared style runtime registry.
+	*
+	* The registry is stored on `globalThis` so separately bundled copies of this
+	* package can coordinate through the same document and style maps.
+	*
+	* @return The shared runtime registry.
+	*/
+	function getRuntime$92() {
+		const globalScope = globalThis;
+		if (globalScope.__wpStyleRuntime) return globalScope.__wpStyleRuntime;
+		globalScope.__wpStyleRuntime = {
+			documents: /* @__PURE__ */ new Map(),
+			styles: /* @__PURE__ */ new Map(),
+			injectedStyles: /* @__PURE__ */ new WeakMap()
+		};
+		if (typeof document !== "undefined") registerDocument$92(document);
+		return globalScope.__wpStyleRuntime;
+	}
+	/**
+	* Checks whether a document already contains a style tag for a hash.
+	*
+	* @param targetDocument Document to inspect.
+	* @param hash           Stable hash for the transformed CSS.
+	*
+	* @return Whether the style hash already exists in the document.
+	*/
+	function documentContainsStyleHash$92(targetDocument, hash) {
+		if (!targetDocument.head) return false;
+		for (const style of targetDocument.head.querySelectorAll(`style[${STYLE_HASH_ATTRIBUTE$92}]`)) if (style.getAttribute(STYLE_HASH_ATTRIBUTE$92) === hash) return true;
+		return false;
+	}
+	/**
+	* Injects a registered style into a document, unless that document already
+	* contains a style tag for the same hash.
+	*
+	* @param targetDocument Document to inject the style into.
+	* @param hash           Stable hash for the transformed CSS.
+	* @param css            CSS text to inject.
+	*/
+	function injectStyle$92(targetDocument, hash, css) {
+		if (!targetDocument.head) return;
+		const runtime = getRuntime$92();
+		let injectedStyles = runtime.injectedStyles.get(targetDocument);
+		if (!injectedStyles) {
+			injectedStyles = /* @__PURE__ */ new Set();
+			runtime.injectedStyles.set(targetDocument, injectedStyles);
+		}
+		if (injectedStyles.has(hash)) return;
+		if (documentContainsStyleHash$92(targetDocument, hash)) {
+			injectedStyles.add(hash);
+			return;
+		}
+		const style = targetDocument.createElement("style");
+		style.setAttribute(STYLE_HASH_ATTRIBUTE$92, hash);
+		style.appendChild(targetDocument.createTextNode(css));
+		targetDocument.head.appendChild(style);
+		injectedStyles.add(hash);
+	}
+	/**
+	* Registers a document as a style injection target.
+	*
+	* Existing registered styles are replayed into the document immediately.
+	* Documents are reference-counted so multiple providers can safely register the
+	* same document without one cleanup removing it while another registration is
+	* still active.
+	*
+	* @param targetDocument Document to receive registered styles.
+	* @return Cleanup function that unregisters this document registration.
+	*/
+	function registerDocument$92(targetDocument) {
+		const runtime = getRuntime$92();
+		runtime.documents.set(targetDocument, (runtime.documents.get(targetDocument) ?? 0) + 1);
+		for (const [hash, css] of runtime.styles) injectStyle$92(targetDocument, hash, css);
+		return () => {
+			const count = runtime.documents.get(targetDocument);
+			if (count === void 0) return;
+			if (count <= 1) {
+				runtime.documents.delete(targetDocument);
+				return;
+			}
+			runtime.documents.set(targetDocument, count - 1);
+		};
+	}
+	/**
+	* Registers a style and injects it into all registered documents.
+	*
+	* The hash is used as the deduplication key, so calling this repeatedly with
+	* the same hash will not add duplicate style tags to a document.
+	* Registered styles are retained for the lifetime of the page so they can be
+	* replayed into documents that are registered later.
+	*
+	* @param hash Stable hash for the transformed CSS.
+	* @param css  CSS text to inject.
+	*/
+	function registerStyle$92(hash, css) {
+		const runtime = getRuntime$92();
+		runtime.styles.set(hash, css);
+		for (const targetDocument of runtime.documents.keys()) injectStyle$92(targetDocument, hash, css);
+	}
+	registerStyle$92("37477070fb", "@layer wp-ui{@layer utilities, components, compositions, overrides;@layer utilities{.ccc29f9575c4c758__box-sizing{box-sizing:border-box;*,:after,:before{box-sizing:inherit}}}}");
+	var resets_module_default$24 = { "box-sizing": "ccc29f9575c4c758__box-sizing" };
+	registerStyle$92("b92a7a208a", ".b09f93ca9db3975d__button{box-sizing:var(--_gcd-button-box-sizing,border-box);font-family:var(--_gcd-button-font-family,inherit);font-size:var(--_gcd-button-font-size,inherit);font-weight:var(--_gcd-button-font-weight,inherit)}._3b1f4d7ae484fd26__input{box-sizing:var(--_gcd-input-box-sizing,border-box);font-family:var(--_gcd-input-font-family,inherit);font-size:var(--_gcd-input-font-size,inherit);font-weight:var(--_gcd-input-font-weight,inherit);margin:var(--_gcd-input-margin,0);&::placeholder{color:var(--_gcd-input-placeholder-color,var(--wpds-color-foreground-interactive-neutral-weak,#6e6e6e))}&:is(textarea,[type=text],[type=password],[type=color],[type=date],[type=datetime],[type=datetime-local],[type=email],[type=month],[type=number],[type=search],[type=tel],[type=time],[type=url],[type=week]){background-color:var(--_gcd-input-background-color,transparent);border:var(--_gcd-input-border,none);border-radius:var(--_gcd-input-border-radius,0);box-shadow:var(--_gcd-input-box-shadow,0 0 0 transparent);color:var(--_gcd-input-color,var(--wpds-color-foreground-interactive-neutral,#1e1e1e));&:focus{border-color:var(--_gcd-input-border-color-focus,var(--wp-admin-theme-color));box-shadow:var(--_gcd-input-box-shadow-focus,none);outline:var(--_gcd-input-outline-focus,none)}&:disabled{background:var(--_gcd-input-background-disabled,transparent);border-color:var(--_gcd-input-border-color-disabled,transparent);box-shadow:var(--_gcd-input-box-shadow-disabled,none);color:var(--_gcd-input-color-disabled,var(--wpds-color-foreground-interactive-neutral-disabled,#8b8b8b))}}&:is(textarea,[type=text],[type=password],[type=date],[type=datetime],[type=datetime-local],[type=email],[type=month],[type=number],[type=search],[type=tel],[type=time],[type=url],[type=week]){line-height:var(--_gcd-input-line-height,inherit);min-height:var(--_gcd-input-min-height,auto);padding:var(--_gcd-input-padding,0)}&:is(input):not([type]){&[readonly]{background-color:var(--_gcd-input-background-color,transparent)}&:disabled{background:var(--_gcd-input-background-disabled,transparent);color:var(--_gcd-input-color-disabled,var(--wpds-color-foreground-interactive-neutral-disabled,#8b8b8b))}}}.fb17c95f73a15f65__textarea{box-sizing:var(--_gcd-textarea-box-sizing,border-box);overflow:var(--_gcd-textarea-overflow,auto);resize:var(--_gcd-textarea-resize,block)}@property --_gcd-div-outline{syntax:\"*\";inherits:false}@property --_gcd-a-outline{syntax:\"*\";inherits:false}._9accb800c6690ecb__div{outline:var(--_gcd-div-outline,0 solid transparent)}p._34eaa4d831dd080e__p{font-size:var(--_gcd-p-font-size,13px);line-height:var(--_gcd-p-line-height,1.5);margin:var(--_gcd-p-margin,0)}:is(h1,h2,h3,h4,h5,h6)._582c55aabf0291c9__heading{color:var(--_gcd-heading-color,var(--wpds-color-foreground-content-neutral,#1e1e1e));font-size:var(--_gcd-heading-font-size,inherit);font-weight:var(--_gcd-heading-font-weight,var(--wpds-typography-font-weight-emphasis,600));margin:var(--_gcd-heading-margin,0)}.ff54babdded157be__a,.ff54babdded157be__a:is(:hover,:focus,:active){border-radius:var(--_gcd-a-border-radius,0);box-shadow:var(--_gcd-a-box-shadow,none);color:var(--_gcd-a-color,inherit);outline:var(--_gcd-a-outline,0 solid transparent);transition:var(--_gcd-a-transition,none)}.a975f2dfdaa36915__ol{list-style:var(--_gcd-ol-list-style,none);margin:var(--_gcd-ol-margin,0);padding-block:var(--_gcd-ol-padding-block,0);padding-inline:var(--_gcd-ol-padding-inline,0)}.b653a0298d3bb01d__li{margin:var(--_gcd-li-margin,0)}[role=treeitem] span.af98d421cd1131bd__span[aria-hidden]{display:var(--_gcd-span-display,inline);font-family:var(--_gcd-span-font-family,inherit);font-size:var(--_gcd-span-font-size,inherit);line-height:var(--_gcd-span-line-height,1);pointer-events:var(--_gcd-span-pointer-events,auto);position:var(--_gcd-span-position,static)}");
+	var global_css_defense_module_default$19 = {
+		"button": "b09f93ca9db3975d__button",
+		"input": "_3b1f4d7ae484fd26__input",
+		"textarea": "fb17c95f73a15f65__textarea",
+		"div": "_9accb800c6690ecb__div",
+		"p": "_34eaa4d831dd080e__p",
+		"heading": "_582c55aabf0291c9__heading",
+		"a": "ff54babdded157be__a",
+		"ol": "a975f2dfdaa36915__ol",
+		"li": "b653a0298d3bb01d__li",
+		"span": "af98d421cd1131bd__span"
+	};
+	registerStyle$92("08cf20f26e", "@property --_wp-ui-avatar-background{syntax:\"<color>\";inherits:true;initial-value:transparent}@property --_wp-ui-avatar-foreground{syntax:\"<color>\";inherits:true;initial-value:#000}@property --_wp-ui-avatar-ring{syntax:\"<color>\";inherits:true;initial-value:transparent}@layer wp-ui{@layer utilities, components, compositions, overrides;@layer components{.a33ee7cdd21ca560__root{--_wp-ui-avatar-size:var(--wpds-dimension-size-md,32px);--_wp-ui-avatar-track-space:3px;--_wp-ui-avatar-radius:50%;--_wp-ui-avatar-background:var(--wpds-color-background-surface-neutral-weak,#f3f3f3);--_wp-ui-avatar-foreground:var(--wpds-color-foreground-content-neutral-weak,#6e6e6e);--_wp-ui-avatar-ring:var(--wpds-color-stroke-surface-neutral-strong,#8b8b8b);--_wp-ui-avatar-font-size:var(--wpds-typography-font-size-sm,12px);--_wp-ui-avatar-font-scale:1;--_wp-ui-avatar-content-size:calc(var(--_wp-ui-avatar-size) + var(--_wp-ui-avatar-track-space) - var(--wpds-border-width-focus, var(--wp-admin-border-width-focus, 2px))*2);--_wp-ui-avatar-fitted-font-size:min(var(--_wp-ui-avatar-font-size),calc(var(--_wp-ui-avatar-content-size)/2.5));--_gcd-span-position:relative;--_gcd-span-display:inline-flex;--_gcd-span-font-family:var(--wpds-typography-font-family-body,-apple-system,system-ui,\"Segoe UI\",\"Roboto\",\"Oxygen-Sans\",\"Ubuntu\",\"Cantarell\",\"Helvetica Neue\",sans-serif);--_gcd-span-font-size:calc(var(--_wp-ui-avatar-fitted-font-size)*var(--_wp-ui-avatar-font-scale));--_gcd-button-font-family:var(--_gcd-span-font-family);--_gcd-button-font-size:var(--_gcd-span-font-size);--_gcd-button-font-weight:var(--wpds-typography-font-weight-emphasis,600);block-size:calc(var(--_wp-ui-avatar-size) + var(--_wp-ui-avatar-track-space));border-radius:var(--_wp-ui-avatar-radius);display:inline-flex;flex-shrink:0;font-family:var(--wpds-typography-font-family-body,-apple-system,system-ui,\"Segoe UI\",\"Roboto\",\"Oxygen-Sans\",\"Ubuntu\",\"Cantarell\",\"Helvetica Neue\",sans-serif);font-size:calc(var(--_wp-ui-avatar-fitted-font-size)*var(--_wp-ui-avatar-font-scale));font-weight:var(--wpds-typography-font-weight-emphasis,600);inline-size:calc(var(--_wp-ui-avatar-size) + var(--_wp-ui-avatar-track-space));isolation:isolate;line-height:1;position:relative;vertical-align:middle}._36e2693432ca611d__content{--_gcd-span-position:absolute;--_gcd-span-display:block;border-radius:50%;color:var(--_wp-ui-avatar-foreground);inset:0;position:absolute}._36e2693432ca611d__content:before,._97ef81775b80a299__image,.e6807b39a4e7cc60__fallback{block-size:var(--_wp-ui-avatar-content-size);border-radius:inherit;inline-size:var(--_wp-ui-avatar-content-size);left:0;position:absolute;top:0;translate:var(--wpds-border-width-focus,var(--wp-admin-border-width-focus,2px)) var(--wpds-border-width-focus,var(--wp-admin-border-width-focus,2px))}._36e2693432ca611d__content:before{background-color:var(--_wp-ui-avatar-background);box-sizing:border-box;content:\"\";pointer-events:none;z-index:-1}._97ff7fd3bccea6b1__is-active>._36e2693432ca611d__content:before{block-size:100%;border-radius:var(--_wp-ui-avatar-radius);box-shadow:inset 0 0 0 var(--wpds-border-width-focus,var(--wp-admin-border-width-focus,2px)) var(--_wp-ui-avatar-ring);inline-size:100%;translate:none;@media (forced-colors:active){background:none;border:var(--wpds-border-width-focus,var(--wp-admin-border-width-focus,2px)) solid CanvasText;box-shadow:none}}.c944b3f7d6ab4ff6__is-square{--_wp-ui-avatar-radius:calc(var(--wpds-border-radius-sm, 2px) + var(--wpds-border-width-focus, var(--wp-admin-border-width-focus, 2px)));>._36e2693432ca611d__content{border-radius:var(--wpds-border-radius-sm,2px)}}._272333f2ddc4e849__has-single-initial{--_wp-ui-avatar-font-scale:1.25}._4184a7344051b960__is-xs{--_wp-ui-avatar-size:var(--wpds-dimension-size-2xs,16px);--_wp-ui-avatar-font-size:calc(var(--_wp-ui-avatar-size)/2)}.b6d9334ad345147c__is-sm{--_wp-ui-avatar-size:var(--wpds-dimension-size-sm,24px);--_wp-ui-avatar-font-size:var(--wpds-typography-font-size-xs,11px)}.aaa4204e860a0f88__is-lg{--_wp-ui-avatar-size:var(--wpds-dimension-size-lg,40px);--_wp-ui-avatar-font-size:var(--wpds-typography-font-size-md,13px)}._9d62a56ed4bf715a__is-xl{--_wp-ui-avatar-size:calc(var(--wpds-dimension-size-md, 32px)*2);--_wp-ui-avatar-font-size:var(--wpds-typography-font-size-xl,20px)}._97ef81775b80a299__image{object-fit:cover;@media not (prefers-reduced-motion){transition:opacity var(--wpds-motion-duration-sm,.1s) var(--wpds-motion-easing-subtle,cubic-bezier(.15,0,.15,1));&[data-error],&[data-loading],&[data-starting-style]{opacity:0}}&[data-ending-style],&[data-error],&[data-loading]{visibility:hidden}}.e6807b39a4e7cc60__fallback{--_gcd-span-position:absolute;--_gcd-span-display:flex;align-items:center;background-color:var(--_wp-ui-avatar-background);display:flex;justify-content:center;overflow:hidden;white-space:nowrap}@media not (forced-colors:active){@supports (color:rgb(from green r g b/1)) and (color:color(from green srgb-linear round(up,r) g b/1)){._1c237d972fded0fd__has-color>._36e2693432ca611d__content{--_wp-ui-avatar-tint-source:rgb(from var(--_wp-ui-avatar-color) clamp(0,r,255) clamp(0,g,255) clamp(0,b,255)/1);--_wp-ui-avatar-ring:var(--_wp-ui-avatar-tint-source);--_wp-ui-avatar-contrast-target:3.05;--_wp-ui-avatar-fill:var(--_wp-ui-avatar-contrasting-tint);--_wp-ui-avatar-background:var(--_wp-ui-avatar-fill)}._1c237d972fded0fd__has-color>._36e2693432ca611d__content>.e6807b39a4e7cc60__fallback{--_wp-ui-avatar-tint-source:var(--_wp-ui-avatar-fill);--_wp-ui-avatar-contrast-target:4.55;--_wp-ui-avatar-foreground:var(--_wp-ui-avatar-contrasting-tint);color:var(--_wp-ui-avatar-foreground)}._1c237d972fded0fd__has-color>._36e2693432ca611d__content,._1c237d972fded0fd__has-color>._36e2693432ca611d__content>.e6807b39a4e7cc60__fallback{--_wp-ui-avatar-luminance:calc(0.2126 * r + 0.7152 * g + 0.0722 * b);--_wp-ui-avatar-light-contrast:round(up,clamp(0,calc(0.17913 - var(--_wp-ui-avatar-luminance)),1));--_wp-ui-avatar-dark-tint:clamp(0,calc(((var(--_wp-ui-avatar-luminance) + 0.05)/var(--_wp-ui-avatar-contrast-target) - 0.05)/max(0.000001, var(--_wp-ui-avatar-luminance))),1);--_wp-ui-avatar-light-tint:clamp(0,calc((1.05 - var(--_wp-ui-avatar-contrast-target)*(var(--_wp-ui-avatar-luminance) + 0.05))/max(0.000001, 1 - var(--_wp-ui-avatar-luminance))),1);--_wp-ui-avatar-tint:calc(var(--_wp-ui-avatar-light-contrast)*var(--_wp-ui-avatar-light-tint) + (1 - var(--_wp-ui-avatar-light-contrast))*var(--_wp-ui-avatar-dark-tint));--_wp-ui-avatar-contrasting-tint:color(from var(--_wp-ui-avatar-tint-source) srgb-linear calc(var(--_wp-ui-avatar-light-contrast) + (r - var(--_wp-ui-avatar-light-contrast)) * var(--_wp-ui-avatar-tint)) calc(var(--_wp-ui-avatar-light-contrast) + (g - var(--_wp-ui-avatar-light-contrast)) * var(--_wp-ui-avatar-tint)) calc(var(--_wp-ui-avatar-light-contrast) + (b - var(--_wp-ui-avatar-light-contrast)) * var(--_wp-ui-avatar-tint))/1)}}}}}");
+	var style_module_default$64 = {
+		"root": "a33ee7cdd21ca560__root",
+		"content": "_36e2693432ca611d__content",
+		"image": "_97ef81775b80a299__image",
+		"fallback": "e6807b39a4e7cc60__fallback",
+		"is-active": "_97ff7fd3bccea6b1__is-active",
+		"is-square": "c944b3f7d6ab4ff6__is-square",
+		"has-single-initial": "_272333f2ddc4e849__has-single-initial",
+		"is-xs": "_4184a7344051b960__is-xs",
+		"is-sm": "b6d9334ad345147c__is-sm",
+		"is-lg": "aaa4204e860a0f88__is-lg",
+		"is-xl": "_9d62a56ed4bf715a__is-xl",
+		"has-color": "_1c237d972fded0fd__has-color"
+	};
+	/**
+	* Displays a profile image with initials as its fallback.
+	* The required name supplies both the initials and the default accessible label.
+	* Use `aria-hidden` when nearby text or a surrounding control supplies the name.
+	* Avatar has the image role by default. A custom `render` element supplies its
+	* own role. For an action, render an unstyled Button. If you render a custom
+	* `span` as an image, set `role="img"` on Avatar.
+	*
+	* ```jsx
+	* <Avatar name="Alex Morgan" src="/alex.jpg" color="#008a20" active />
+	* ```
+	*/
+	const Avatar$2 = (0, _wordpress_element.forwardRef)(function UnforwardedAvatar({ name, src, crossOrigin, locale, size = "md", shape = "circle", color, active = false, className, style, ...props }, ref) {
+		const segmenter = (0, _wordpress_element.useMemo)(() => new Intl.Segmenter(locale, { granularity: "grapheme" }), [locale]);
+		const initials = getInitials(name, segmenter, locale);
+		const avatarColor = getAvatarColor(color);
+		if (!initials.length) (0, _wordpress_warning.default)("Avatar: `name` has no displayable characters. Provide a name with visible characters for the initials and accessible label.");
+		return /* @__PURE__ */ (0, react_jsx_runtime.jsx)(AvatarRoot, {
+			ref,
+			role: props.render ? void 0 : "img",
+			"aria-label": name,
+			style: avatarColor === void 0 ? style : {
+				...style,
+				"--_wp-ui-avatar-color": avatarColor
+			},
+			className: clsx(resets_module_default$24["box-sizing"], global_css_defense_module_default$19.span, style_module_default$64.root, style_module_default$64[`is-${size}`], shape === "square" && style_module_default$64["is-square"], avatarColor !== void 0 && style_module_default$64["has-color"], active && style_module_default$64["is-active"], initials.length === 1 && style_module_default$64["has-single-initial"], className),
+			...props,
+			children: /* @__PURE__ */ (0, react_jsx_runtime.jsxs)("span", {
+				className: clsx(style_module_default$64.content, global_css_defense_module_default$19.span),
+				children: [/* @__PURE__ */ (0, react_jsx_runtime.jsx)(FallbackWithLoadingDelay, {
+					className: clsx(style_module_default$64.fallback, global_css_defense_module_default$19.span),
+					children: initials.join("")
+				}), src && /* @__PURE__ */ (0, react_jsx_runtime.jsx)(AvatarImage, {
+					crossOrigin,
+					src,
+					alt: "",
+					"aria-hidden": "true",
+					keepMounted: true,
+					className: style_module_default$64.image
+				})]
+			})
+		});
+	});
 
 // node_modules/.store/@base-ui/utils@0.5.0--7My7Lubseca8je9LSEweA/node_modules/@base-ui/utils/error.mjs
 	const error = createLogOnce("error", "Base UI");
@@ -114113,7 +114549,7 @@ If there's a particular need for this, please submit a feature request at https:
 
 // packages/editor/build-module/components/collab-sidebar/note-byline.mjs
 	function NoteByline({ avatar, name, date, userId }) {
-		const hasAvatar = !!avatar;
+		const hasAuthor = !!userId;
 		const dateSettings = (0, _wordpress_date.getSettings)();
 		const { currentUserAvatar, currentUserName, currentUserId, dateFormat = dateSettings.formats.date } = (0, _wordpress_data.useSelect)((select) => {
 			const { canUser, getCurrentUser, getEntityRecord } = select(_wordpress_core_data.store);
@@ -114121,18 +114557,16 @@ If there's a particular need for this, please submit a feature request at https:
 				kind: "root",
 				name: "site"
 			}) ? getEntityRecord("root", "site") : void 0;
-			if (hasAvatar) return { dateFormat: siteSettings?.date_format };
-			const { getSettings } = select(_wordpress_block_editor.store);
-			const { __experimentalDiscussionSettings } = getSettings();
-			const defaultAvatar = __experimentalDiscussionSettings?.avatarURL;
+			if (hasAuthor) return { dateFormat: siteSettings?.date_format };
 			const userData = getCurrentUser();
 			return {
-				currentUserAvatar: userData?.avatar_urls?.[48] ?? defaultAvatar,
+				currentUserAvatar: userData?.avatar_urls?.[48],
 				currentUserName: userData?.name,
 				currentUserId: userData?.id,
 				dateFormat: siteSettings?.date_format
 			};
-		}, [hasAvatar]);
+		}, [hasAuthor]);
+		const displayName = name ?? currentUserName;
 		const commentDate = (0, _wordpress_date.getDate)(date);
 		const commentDateTime = (0, _wordpress_date.dateI18n)("c", commentDate);
 		const commentDateText = Math.floor((/* @__PURE__ */ new Date() - commentDate) / 864e5) < 30 ? (0, _wordpress_date.humanTimeDiff)(commentDate) : (0, _wordpress_date.dateI18n)(dateFormat, commentDate);
@@ -114141,22 +114575,18 @@ If there's a particular need for this, please submit a feature request at https:
 			(0, _wordpress_i18n._x)("F j, Y g:i\xA0a", "Note date full date format"),
 			date
 		);
-		return /* @__PURE__ */ (0, react_jsx_runtime.jsxs)(react_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, react_jsx_runtime.jsx)("img", {
+		return /* @__PURE__ */ (0, react_jsx_runtime.jsxs)(react_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, react_jsx_runtime.jsx)(Avatar$2, {
+			name: displayName,
 			src: avatar || currentUserAvatar,
-			className: "editor-collab-sidebar-panel__user-avatar",
-			alt: (0, _wordpress_i18n.__)(
-				/** translators: alt text for user avatar image */
-				"User avatar"
-			),
-			width: 32,
-			height: 32,
-			style: { borderColor: getAvatarBorderColor(userId ?? currentUserId) }
+			color: getAvatarBorderColor(userId ?? currentUserId),
+			active: true,
+			"aria-hidden": "true"
 		}), /* @__PURE__ */ (0, react_jsx_runtime.jsxs)(Stack, {
 			direction: "column",
 			className: "editor-collab-sidebar-panel__user-info",
 			children: [/* @__PURE__ */ (0, react_jsx_runtime.jsx)("span", {
 				className: "editor-collab-sidebar-panel__user-name",
-				children: name ?? currentUserName
+				children: displayName
 			}), date && /* @__PURE__ */ (0, react_jsx_runtime.jsxs)(Root$12, { children: [/* @__PURE__ */ (0, react_jsx_runtime.jsx)(Trigger$5, { render: /* @__PURE__ */ (0, react_jsx_runtime.jsx)("time", {
 				dateTime: commentDateTime,
 				className: "editor-collab-sidebar-panel__user-time",
