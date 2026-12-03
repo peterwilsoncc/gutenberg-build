@@ -92406,39 +92406,74 @@ Icon: ButtonIcon });
 		};
 		const classes = clsx(className, { "is-transient": !!temporaryURL });
 		const blockProps = (0, _wordpress_block_editor.useBlockProps)({ className: classes });
-		if (!src && !temporaryURL) return /* @__PURE__ */ (0, react_jsx_runtime.jsx)("div", {
-			...blockProps,
-			children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_block_editor.MediaPlaceholder, {
-				icon: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_block_editor.BlockIcon, { icon: video_default }),
+		const mediaToolbar = isSingleSelected && /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_block_editor.BlockControls, {
+			group: "other",
+			children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_block_editor.MediaReplaceFlow, {
+				mediaId: id,
+				mediaURL: src,
+				allowedTypes: ALLOWED_MEDIA_TYPES,
+				accept: "video/*",
 				onSelect: onSelectVideo,
 				onSelectURL,
-				accept: "video/*",
-				allowedTypes: ALLOWED_MEDIA_TYPES,
-				value: attributes,
 				onError: onUploadError,
-				placeholder
+				onReset: onResetVideo,
+				name: src ? (0, _wordpress_i18n.__)("Replace") : (0, _wordpress_i18n.__)("Add video"),
+				variant: "toolbar"
 			})
 		});
+		const mediaInspectorPanel = isSingleSelected && /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_block_editor.InspectorControls, {
+			group: "content",
+			children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.__experimentalToolsPanel, {
+				label: (0, _wordpress_i18n.__)("Media"),
+				resetAll: onResetVideo,
+				dropdownMenuProps,
+				children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.__experimentalToolsPanelItem, {
+					label: (0, _wordpress_i18n.__)("Video"),
+					hasValue: () => !!src,
+					onDeselect: onResetVideo,
+					isShownByDefault: true,
+					children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(MediaControl, {
+						mediaId: id,
+						mediaUrl: src,
+						mediaType: "video",
+						filename: (0, _wordpress_url.getFilename)(src),
+						allowedTypes: ALLOWED_MEDIA_TYPES,
+						onSelect: onSelectVideo,
+						onSelectURL,
+						onError: onUploadError,
+						onReset: onResetVideo,
+						isUploading: !!temporaryURL,
+						emptyLabel: (0, _wordpress_i18n.__)("Add video")
+					})
+				})
+			})
+		});
+		if (!src && !temporaryURL) return /* @__PURE__ */ (0, react_jsx_runtime.jsxs)(react_jsx_runtime.Fragment, { children: [
+			mediaToolbar,
+			mediaInspectorPanel,
+			/* @__PURE__ */ (0, react_jsx_runtime.jsx)("div", {
+				...blockProps,
+				children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_block_editor.MediaPlaceholder, {
+					icon: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_block_editor.BlockIcon, { icon: video_default }),
+					onSelect: onSelectVideo,
+					onSelectURL,
+					accept: "video/*",
+					allowedTypes: ALLOWED_MEDIA_TYPES,
+					value: attributes,
+					onError: onUploadError,
+					placeholder
+				})
+			})
+		] });
 		return /* @__PURE__ */ (0, react_jsx_runtime.jsxs)(react_jsx_runtime.Fragment, { children: [
-			isSingleSelected && /* @__PURE__ */ (0, react_jsx_runtime.jsxs)(react_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_block_editor.BlockControls, { children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(TracksEditor, {
+			isSingleSelected && /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_block_editor.BlockControls, { children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(TracksEditor, {
 				tracks,
 				onChange: (newTracks) => {
 					setAttributes({ tracks: newTracks });
 				}
-			}) }), /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_block_editor.BlockControls, {
-				group: "other",
-				children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_block_editor.MediaReplaceFlow, {
-					mediaId: id,
-					mediaURL: src,
-					allowedTypes: ALLOWED_MEDIA_TYPES,
-					accept: "video/*",
-					onSelect: onSelectVideo,
-					onSelectURL,
-					onError: onUploadError,
-					onReset: onResetVideo,
-					variant: "toolbar"
-				})
-			})] }),
+			}) }),
+			mediaToolbar,
+			mediaInspectorPanel,
 			/* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_block_editor.InspectorControls, { children: /* @__PURE__ */ (0, react_jsx_runtime.jsxs)(_wordpress_components.__experimentalToolsPanel, {
 				label: (0, _wordpress_i18n.__)("Settings"),
 				resetAll: () => {
