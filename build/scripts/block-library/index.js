@@ -45678,6 +45678,7 @@ Icon: ButtonIcon });
 		const { media } = (0, _wordpress_data.useSelect)((select) => ({ media: !!id ? select(_wordpress_core_data.store).getEntityRecord("postType", "attachment", id, { context: "view" }) : void 0 }), [id]);
 		const { createErrorNotice } = (0, _wordpress_data.useDispatch)(_wordpress_notices.store);
 		const { toggleSelection } = (0, _wordpress_data.useDispatch)(_wordpress_block_editor.store);
+		const dropdownMenuProps = useToolsPanelDropdownMenuProps();
 		useUploadMediaFromBlobURL({
 			url: temporaryURL,
 			onChange: onSelectFile,
@@ -45743,19 +45744,60 @@ Icon: ButtonIcon });
 		const attachmentPage = media && media.link;
 		const blockProps = (0, _wordpress_block_editor.useBlockProps)({ className: clsx(!!temporaryURL && (0, _wordpress_components.__unstableGetAnimateClassName)({ type: "loading" }), { "is-transient": !!temporaryURL }) });
 		const displayPreviewInEditor = browserSupportsPdfs() && displayPreview;
-		if (!href && !temporaryURL) return /* @__PURE__ */ (0, react_jsx_runtime.jsx)("div", {
-			...blockProps,
-			children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_block_editor.MediaPlaceholder, {
-				icon: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_block_editor.BlockIcon, { icon: file_default }),
-				labels: {
-					title: (0, _wordpress_i18n.__)("File"),
-					instructions: (0, _wordpress_i18n.__)("Drag and drop a file, upload, or choose from your library.")
-				},
+		const mediaToolbar = /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_block_editor.BlockControls, {
+			group: "other",
+			children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_block_editor.MediaReplaceFlow, {
+				mediaId: id,
+				mediaURL: href,
+				accept: "*",
 				onSelect: onSelectFile,
 				onError: onUploadError,
-				accept: "*"
+				onReset: () => onSelectFile(void 0),
+				name: href ? (0, _wordpress_i18n.__)("Replace") : (0, _wordpress_i18n.__)("Add file")
 			})
 		});
+		const mediaInspectorPanel = isSelected && /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_block_editor.InspectorControls, {
+			group: "content",
+			children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.__experimentalToolsPanel, {
+				label: (0, _wordpress_i18n.__)("File"),
+				resetAll: () => onSelectFile(void 0),
+				dropdownMenuProps,
+				children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.__experimentalToolsPanelItem, {
+					label: (0, _wordpress_i18n.__)("File"),
+					hasValue: () => !!href,
+					onDeselect: () => onSelectFile(void 0),
+					isShownByDefault: true,
+					children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(MediaControl, {
+						mediaId: id,
+						mediaUrl: href,
+						mediaType: "file",
+						filename: (0, _wordpress_url.getFilename)(href),
+						onSelect: onSelectFile,
+						onError: onUploadError,
+						onReset: () => onSelectFile(void 0),
+						isUploading: !!temporaryURL,
+						emptyLabel: (0, _wordpress_i18n.__)("Add file")
+					})
+				})
+			})
+		});
+		if (!href && !temporaryURL) return /* @__PURE__ */ (0, react_jsx_runtime.jsxs)(react_jsx_runtime.Fragment, { children: [
+			mediaToolbar,
+			mediaInspectorPanel,
+			/* @__PURE__ */ (0, react_jsx_runtime.jsx)("div", {
+				...blockProps,
+				children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_block_editor.MediaPlaceholder, {
+					icon: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_block_editor.BlockIcon, { icon: file_default }),
+					labels: {
+						title: (0, _wordpress_i18n.__)("File"),
+						instructions: (0, _wordpress_i18n.__)("Drag and drop a file, upload, or choose from your library.")
+					},
+					onSelect: onSelectFile,
+					onError: onUploadError,
+					accept: "*"
+				})
+			})
+		] });
 		return /* @__PURE__ */ (0, react_jsx_runtime.jsxs)(react_jsx_runtime.Fragment, { children: [
 			/* @__PURE__ */ (0, react_jsx_runtime.jsx)(FileBlockInspector, {
 				hrefs: {
@@ -45773,19 +45815,14 @@ Icon: ButtonIcon });
 				previewHeight,
 				changePreviewHeight
 			}),
-			/* @__PURE__ */ (0, react_jsx_runtime.jsxs)(_wordpress_block_editor.BlockControls, {
+			mediaToolbar,
+			mediaInspectorPanel,
+			/* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_block_editor.BlockControls, {
 				group: "other",
-				children: [/* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_block_editor.MediaReplaceFlow, {
-					mediaId: id,
-					mediaURL: href,
-					accept: "*",
-					onSelect: onSelectFile,
-					onError: onUploadError,
-					onReset: () => onSelectFile(void 0)
-				}), /* @__PURE__ */ (0, react_jsx_runtime.jsx)(ClipboardToolbarButton, {
+				children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(ClipboardToolbarButton, {
 					text: href,
 					disabled: (0, _wordpress_blob.isBlobURL)(href)
-				})]
+				})
 			}),
 			/* @__PURE__ */ (0, react_jsx_runtime.jsxs)("div", {
 				...blockProps,
