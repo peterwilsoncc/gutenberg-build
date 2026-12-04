@@ -90185,7 +90185,7 @@ If there's a particular need for this, please submit a feature request at https:
 	}
 	function getErrorMessage(error) {
 		if (typeof error === "string" && error) return error;
-		if (typeof error?.message === "string" && error.message) return error.message;
+		if (typeof error === "object" && error !== null && "message" in error && typeof error.message === "string" && error.message) return error.message;
 		return "An unknown error occurred.";
 	}
 	function getErrorSections(error, componentStack) {
@@ -90249,8 +90249,8 @@ If there's a particular need for this, please submit a feature request at https:
 		});
 	}
 	var ErrorBoundary = class extends _wordpress_element.Component {
-		constructor() {
-			super(...arguments);
+		constructor(props) {
+			super(props);
 			this.state = {
 				error: null,
 				componentStack: null,
@@ -91341,21 +91341,21 @@ If there's a particular need for this, please submit a feature request at https:
 	* If there are multiple blocks selected the item will be rendered if every block
 	* is of one allowed type (not necessarily the same).
 	*
-	* @param {string[]} selectedBlocks Array containing the names of the blocks selected
-	* @param {string[]} allowedBlocks  Array containing the names of the blocks allowed
-	* @return {boolean} Whether the item will be rendered or not.
+	* @param selectedBlocks Array containing the names of the blocks selected
+	* @param allowedBlocks  Array containing the names of the blocks allowed
+	* @return Whether the item will be rendered or not.
 	*/
 	const shouldRenderItem = (selectedBlocks, allowedBlocks) => !Array.isArray(allowedBlocks) || isEverySelectedBlockAllowed(selectedBlocks, allowedBlocks);
 	/**
 	* Renders a new item in the block settings menu.
 	*
-	* @param {Object}                props                 Component props.
-	* @param {Array}                 [props.allowedBlocks] An array containing a list of block names for which the item should be shown. If not present, it'll be rendered for any block. If multiple blocks are selected, it'll be shown if and only if all of them are in the allowed list.
-	* @param {WPBlockTypeIconRender} [props.icon]          The [Dashicon](https://developer.wordpress.org/resource/dashicons/) icon slug string, or an SVG WP element.
-	* @param {string}                props.label           The menu item text.
-	* @param {Function}              props.onClick         Callback function to be executed when the user click the menu item.
-	* @param {boolean}               [props.small]         Whether to render the label or not.
-	* @param {string}                [props.role]          The ARIA role for the menu item.
+	* @param props                 Component props.
+	* @param [props.allowedBlocks] An array containing a list of block names for which the item should be shown. If not present, it'll be rendered for any block. If multiple blocks are selected, it'll be shown if and only if all of them are in the allowed list.
+	* @param [props.icon]          The [Dashicon](https://developer.wordpress.org/resource/dashicons/) icon slug string, or an SVG WP element.
+	* @param props.label           The menu item text.
+	* @param props.onClick         Callback function to be executed when the user click the menu item.
+	* @param [props.small]         Whether to render the label or not.
+	* @param [props.role]          The ARIA role for the menu item.
 	*
 	* @example
 	* ```js
@@ -91399,7 +91399,7 @@ If there's a particular need for this, please submit a feature request at https:
 	* );
 	* ```
 	*
-	* @return {React.ReactNode} The rendered component.
+	* @return The rendered component.
 	*/
 	const PluginBlockSettingsMenuItem = ({ allowedBlocks, icon, label, onClick, small, role }) => /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_block_editor.BlockSettingsMenuControls, { children: ({ selectedBlocks, onClose }) => {
 		if (!shouldRenderItem(selectedBlocks, allowedBlocks)) return null;
@@ -105877,7 +105877,6 @@ If there's a particular need for this, please submit a feature request at https:
 	}
 
 // packages/editor/build-module/components/keyboard-shortcut-help-modal/config.mjs
-/** @type {Array<import('react').ComponentProps<typeof import('./shortcut').default>>} */
 	const textFormattingShortcuts = [
 		{
 			keyCombination: {
@@ -105965,14 +105964,9 @@ If there's a particular need for this, please submit a feature request at https:
 
 // packages/editor/build-module/components/keyboard-shortcut-help-modal/shortcut.mjs
 /**
-	* @typedef {Object} ShortcutKeyCombination
-	* @property {string}                                                 character  Shortcut key.
-	* @property {import('@wordpress/keycodes').WPKeycodeModifier | null} [modifier] Optional shortcut modifier.
-	*/
-	/**
-	* @param {Object}                 props                Component props.
-	* @param {ShortcutKeyCombination} props.keyCombination Shortcut to display.
-	* @param {string}                 [props.ariaLabel]    Custom readable shortcut label.
+	* @param props                Component props.
+	* @param props.keyCombination Shortcut to display.
+	* @param props.ariaLabel      Custom readable shortcut label.
 	*/
 	function KeyCombination({ keyCombination, ariaLabel }) {
 		const { character, modifier } = keyCombination;
@@ -105994,11 +105988,11 @@ If there's a particular need for this, please submit a feature request at https:
 		});
 	}
 	/**
-	* @param {Object}                   props                Component props.
-	* @param {string}                   props.description    Description of the shortcut action.
-	* @param {ShortcutKeyCombination}   props.keyCombination Primary shortcut.
-	* @param {ShortcutKeyCombination[]} [props.aliases]      Alternative shortcuts.
-	* @param {string}                   [props.ariaLabel]    Custom readable shortcut label.
+	* @param props                Component props.
+	* @param props.description    Description of the shortcut action.
+	* @param props.keyCombination Primary shortcut.
+	* @param props.aliases        Alternative shortcuts.
+	* @param props.ariaLabel      Custom readable shortcut label.
 	*/
 	function Shortcut({ description, keyCombination, aliases = [], ariaLabel }) {
 		return /* @__PURE__ */ (0, react_jsx_runtime.jsxs)(react_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, react_jsx_runtime.jsx)("div", {
