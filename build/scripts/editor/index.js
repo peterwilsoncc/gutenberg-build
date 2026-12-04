@@ -92065,9 +92065,9 @@ If there's a particular need for this, please submit a feature request at https:
 /**
 	* Maps an author record to the `{ value, label }` shape the select works with.
 	*
-	* @param {Object} author The author record.
+	* @param author The author record.
 	*
-	* @return {{value: string, label: string}} The select item.
+	* @return The select item.
 	*/
 	const authorToItem = (author) => ({
 		value: String(author.id),
@@ -92077,9 +92077,9 @@ If there's a particular need for this, please submit a feature request at https:
 	* Queries the authors available for the post, optionally narrowed by a search
 	* term.
 	*
-	* @param {string} [search] The term to search authors by.
+	* @param search The term to search authors by.
 	*
-	* @return {{items: Object[], value: ?Object, isLoading: boolean}} The select
+	* @return The select
 	* items, the currently selected item, and whether a query is in flight.
 	*/
 	function useAuthorsQuery(search) {
@@ -92120,7 +92120,7 @@ If there's a particular need for this, please submit a feature request at https:
 	/**
 	* Renders the control for selecting the post author.
 	*
-	* @return {React.ReactNode} The rendered component.
+	* @return The rendered component.
 	*/
 	function PostAuthorControl() {
 		const [inputValue, setInputValue] = (0, _wordpress_element.useState)("");
@@ -92166,15 +92166,15 @@ If there's a particular need for this, please submit a feature request at https:
 /**
 	* Wrapper component that renders its children only if the post type supports the author.
 	*
-	* @param {Object}          props          The component props.
-	* @param {React.ReactNode} props.children Children to be rendered.
+	* @param props          The component props.
+	* @param props.children Children to be rendered.
 	*
-	* @return {React.ReactNode} The component to be rendered. Return `null` if the post type doesn't
+	* @return The component to be rendered. Return `null` if the post type doesn't
 	* supports the author or if there are no authors available.
 	*/
 	function PostAuthorCheck({ children }) {
 		const { hasAssignAuthorAction } = (0, _wordpress_data.useSelect)((select) => {
-			return { hasAssignAuthorAction: select(store).getCurrentPost()?._links?.["wp:action-assign-author"] ? true : false };
+			return { hasAssignAuthorAction: select(store).getCurrentPost()._links?.["wp:action-assign-author"] ? true : false };
 		}, []);
 		if (!hasAssignAuthorAction) return null;
 		return /* @__PURE__ */ (0, react_jsx_runtime.jsx)(PostTypeSupportCheck, {
@@ -92189,7 +92189,7 @@ If there's a particular need for this, please submit a feature request at https:
 			const id = select(store).getEditedPostAttribute("author");
 			return { postAuthor: select(_wordpress_core_data.store).getUser(id, BASE_QUERY) };
 		}, []);
-		const authorName = (0, _wordpress_html_entities.decodeEntities)(postAuthor?.name) || (0, _wordpress_i18n.__)("(no author)");
+		const authorName = (0, _wordpress_html_entities.decodeEntities)(postAuthor?.name ?? "") || (0, _wordpress_i18n.__)("(no author)");
 		return /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.Button, {
 			size: "compact",
 			variant: "tertiary",
@@ -92205,7 +92205,7 @@ If there's a particular need for this, please submit a feature request at https:
 	/**
 	* Renders the Post Author Panel component.
 	*
-	* @return {React.ReactNode} The rendered component.
+	* @return The rendered component.
 	*/
 	function PostAuthor() {
 		const [popoverAnchor, setPopoverAnchor] = (0, _wordpress_element.useState)(null);
@@ -92376,9 +92376,9 @@ If there's a particular need for this, please submit a feature request at https:
 	* Additionally templates and template parts override the `excerpt` field as `description` in
 	* REST API. So this component handles proper labeling and updating the edited entity.
 	*
-	* @param {Object}  props                             - Component props.
-	* @param {boolean} [props.hideLabelFromVision=false] - Whether to visually hide the textarea's label.
-	* @param {boolean} [props.updateOnBlur=false]        - Whether to update the post on change or use local state and update on blur.
+	* @param props                     - Component props.
+	* @param props.hideLabelFromVision - Whether to visually hide the textarea's label.
+	* @param props.updateOnBlur        - Whether to update the post on change or use local state and update on blur.
 	*/
 	function PostExcerpt({ hideLabelFromVision = false, updateOnBlur = false }) {
 		const { excerpt, shouldUseDescriptionLabel, usedAttribute } = (0, _wordpress_data.useSelect)((select) => {
@@ -92422,10 +92422,10 @@ If there's a particular need for this, please submit a feature request at https:
 /**
 	* Component for checking if the post type supports the excerpt field.
 	*
-	* @param {Object}          props          Props.
-	* @param {React.ReactNode} props.children Children to be rendered.
+	* @param props          Props.
+	* @param props.children Children to be rendered.
 	*
-	* @return {React.ReactNode} The rendered component.
+	* @return The rendered component.
 	*/
 	function PostExcerptCheck({ children }) {
 		return /* @__PURE__ */ (0, react_jsx_runtime.jsx)(PostTypeSupportCheck, {
@@ -92442,9 +92442,9 @@ If there's a particular need for this, please submit a feature request at https:
 	/**
 	* Renders a post excerpt panel in the post sidebar.
 	*
-	* @param {Object}          props             Component properties.
-	* @param {string}          [props.className] An optional class name added to the row.
-	* @param {React.ReactNode} props.children    Children to be rendered.
+	* @param props           Component properties.
+	* @param props.className An optional class name added to the row.
+	* @param props.children  Children to be rendered.
 	*
 	* @example
 	* ```js
@@ -92476,7 +92476,7 @@ If there's a particular need for this, please submit a feature request at https:
 	* );
 	* ```
 	*
-	* @return {React.ReactNode} The rendered component.
+	* @return The rendered component.
 	*/
 	const PluginPostExcerpt = ({ children, className }) => {
 		return /* @__PURE__ */ (0, react_jsx_runtime.jsx)(Fill$3, { children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.PanelRow, {
@@ -92519,7 +92519,7 @@ If there's a particular need for this, please submit a feature request at https:
 	/**
 	* Is rendered if the post type supports excerpts and allows editing the excerpt.
 	*
-	* @return {React.ReactNode} The rendered PostExcerptPanel component.
+	* @return The rendered PostExcerptPanel component.
 	*/
 	function PostExcerptPanel() {
 		return /* @__PURE__ */ (0, react_jsx_runtime.jsx)(PostExcerptCheck, { children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(ExcerptPanel, {}) });
