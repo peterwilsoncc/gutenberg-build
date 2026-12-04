@@ -10052,6 +10052,18 @@ react_dom = __toESM(react_dom, 1);
 		useCommands();
 		const { createErrorNotice } = (0, _wordpress_data.useDispatch)(_wordpress_notices.store);
 		const { currentPost: { postId: currentPostId, postType: currentPostType }, onNavigateToEntityRecord, onNavigateToPreviousEntityRecord } = useNavigateToEntityRecord(initialPostId, initialPostType, "post-only");
+		const navigationStateRef = (0, _wordpress_element.useRef)({});
+		(0, _wordpress_element.useEffect)(() => {
+			navigationStateRef.current = {
+				currentPostId,
+				currentPostType,
+				onNavigateToPreviousEntityRecord
+			};
+		}, [
+			currentPostId,
+			currentPostType,
+			onNavigateToPreviousEntityRecord
+		]);
 		const isEditingTemplate = currentPostType === "wp_template";
 		const { mode, isFullscreenActive, hasResolvedMode, hasActiveMetaboxes, hasBlockSelected, showIconLabels, isDistractionFree, showMetaBoxes, isWelcomeGuideVisible, templateId } = (0, _wordpress_data.useSelect)((select) => {
 			const { get } = select(_wordpress_preferences.store);
@@ -10128,6 +10140,18 @@ react_dom = __toESM(react_dom, 1);
 						deleted: 1,
 						post_type: items[0].type
 					});
+					break;
+				case "delete-post":
+					{
+						const navigationState = navigationStateRef.current;
+						const deletedItem = items[0];
+						if (String(deletedItem.id) !== String(navigationState.currentPostId) || deletedItem.type !== navigationState.currentPostType) break;
+						if (navigationState.onNavigateToPreviousEntityRecord) navigationState.onNavigateToPreviousEntityRecord();
+						else document.location.href = (0, _wordpress_url.addQueryArgs)("edit.php", {
+							post_type: deletedItem.type,
+							deleted: 1
+						});
+					}
 					break;
 				case "duplicate-post": {
 					const newItem = items[0];
