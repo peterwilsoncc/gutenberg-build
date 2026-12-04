@@ -114508,6 +114508,7 @@ If there's a particular need for this, please submit a feature request at https:
 // packages/editor/build-module/components/collab-sidebar/note-byline.mjs
 	function NoteByline({ avatar, name, date, userId }) {
 		const hasAuthor = !!userId;
+		const fullDateId = (0, _wordpress_compose.useInstanceId)(NoteByline, "note-full-date");
 		const dateSettings = (0, _wordpress_date.getSettings)();
 		const { currentUserAvatar, currentUserName, currentUserId, dateFormat = dateSettings.formats.date } = (0, _wordpress_data.useSelect)((select) => {
 			const { canUser, getCurrentUser, getEntityRecord } = select(_wordpress_core_data.store);
@@ -114531,7 +114532,7 @@ If there's a particular need for this, please submit a feature request at https:
 		const tooltipText = (0, _wordpress_date.dateI18n)(
 			/** translators: Use a non-breaking space between 'g:i' and 'a' if appropriate. */
 			(0, _wordpress_i18n._x)("F j, Y g:i\xA0a", "Note date full date format"),
-			date
+			commentDate
 		);
 		return /* @__PURE__ */ (0, react_jsx_runtime.jsxs)(react_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, react_jsx_runtime.jsx)(Avatar$2, {
 			name: displayName,
@@ -114545,11 +114546,17 @@ If there's a particular need for this, please submit a feature request at https:
 			children: [/* @__PURE__ */ (0, react_jsx_runtime.jsx)("span", {
 				className: "editor-collab-sidebar-panel__user-name",
 				children: displayName
-			}), date && /* @__PURE__ */ (0, react_jsx_runtime.jsxs)(Root$12, { children: [/* @__PURE__ */ (0, react_jsx_runtime.jsx)(Trigger$5, { render: /* @__PURE__ */ (0, react_jsx_runtime.jsx)("time", {
+			}), date && /* @__PURE__ */ (0, react_jsx_runtime.jsxs)(react_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, react_jsx_runtime.jsxs)(Root$12, { children: [/* @__PURE__ */ (0, react_jsx_runtime.jsx)(Trigger$5, { render: /* @__PURE__ */ (0, react_jsx_runtime.jsx)("time", {
 				dateTime: commentDateTime,
 				className: "editor-collab-sidebar-panel__user-time",
+				tabIndex: 0,
+				"aria-describedby": fullDateId,
 				children: commentDateText
-			}) }), /* @__PURE__ */ (0, react_jsx_runtime.jsx)(Popup$2, { children: tooltipText })] })]
+			}) }), /* @__PURE__ */ (0, react_jsx_runtime.jsx)(Popup$2, { children: tooltipText })] }), /* @__PURE__ */ (0, react_jsx_runtime.jsx)("span", {
+				id: fullDateId,
+				hidden: true,
+				children: tooltipText
+			})] })]
 		})] });
 	}
 
