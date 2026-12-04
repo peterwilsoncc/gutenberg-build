@@ -90930,9 +90930,10 @@ If there's a particular need for this, please submit a feature request at https:
 	function CreateNewTemplateModal({ onClose }) {
 		const { defaultBlockTemplate, onNavigateToEntityRecord } = (0, _wordpress_data.useSelect)((select) => {
 			const { getEditorSettings, getCurrentTemplateId } = select(store);
+			const settings = getEditorSettings();
 			return {
-				defaultBlockTemplate: getEditorSettings().defaultBlockTemplate,
-				onNavigateToEntityRecord: getEditorSettings().onNavigateToEntityRecord,
+				defaultBlockTemplate: settings.defaultBlockTemplate,
+				onNavigateToEntityRecord: settings.onNavigateToEntityRecord,
 				getTemplateId: getCurrentTemplateId
 			};
 		});
@@ -91024,8 +91025,9 @@ If there's a particular need for this, please submit a feature request at https:
 				kind: "root",
 				name: "site"
 			}) ? getEntityRecord("root", "site") : void 0;
-			const isPostsPage = +postId === siteSettings?.page_for_posts;
-			const isFrontPage = postType === "page" && +postId === siteSettings?.page_on_front;
+			const numericPostId = Number(postId);
+			const isPostsPage = numericPostId === siteSettings?.page_for_posts;
+			const isFrontPage = postType === "page" && numericPostId === siteSettings?.page_on_front;
 			const templates = isFrontPage ? getEntityRecords("postType", "wp_template", { per_page: -1 }) : [];
 			const hasFrontPage = isFrontPage && !!templates?.some(({ slug }) => slug === "front-page");
 			return !isPostsPage && !hasFrontPage;
@@ -91040,9 +91042,9 @@ If there's a particular need for this, please submit a feature request at https:
 	/**
 	* Returns the templates the edited post can switch to.
 	*
-	* @param {Object}  [options]
-	* @param {boolean} [options.includeDefaultTemplate] Whether to append the default template.
-	* @return {Array|false} The templates, or `false` when switching is not allowed.
+	* @param options
+	* @param options.includeDefaultTemplate Whether to append the default template.
+	* @return The templates, or `false` when switching is not allowed.
 	*/
 	function useAvailableTemplates({ includeDefaultTemplate = true } = {}) {
 		const { postType, postId } = useEditedPostContext();
@@ -91066,7 +91068,7 @@ If there's a particular need for this, please submit a feature request at https:
 			postSlug,
 			postType
 		]);
-		return (0, _wordpress_element.useMemo)(() => allowSwitchingTemplate && [...(templates || []).filter((template) => template.is_custom && template.slug !== currentTemplateSlug && !!template.content.raw), defaultTemplate && {
+		return (0, _wordpress_element.useMemo)(() => allowSwitchingTemplate && [...(templates || []).filter((template) => template.is_custom && template.slug !== currentTemplateSlug && !!template.content.raw), defaultTemplate ? {
 			...defaultTemplate,
 			title: { rendered: (0, _wordpress_i18n.sprintf)(
 				/** translators: %s: Template name */
@@ -91074,7 +91076,7 @@ If there's a particular need for this, please submit a feature request at https:
 				defaultTemplate.title.rendered
 			) },
 			isDefault: true
-		}].filter(Boolean), [
+		} : null].filter(Boolean), [
 			templates,
 			defaultTemplate,
 			currentTemplateSlug,
@@ -91137,10 +91139,10 @@ If there's a particular need for this, please submit a feature request at https:
 	/**
 	* Renders the dropdown content for selecting a post template.
 	*
-	* @param {Object}   props         The component props.
-	* @param {Function} props.onClose The function to close the dropdown.
+	* @param props         The component props.
+	* @param props.onClose The function to close the dropdown.
 	*
-	* @return {React.ReactNode} The rendered dropdown content.
+	* @return The rendered dropdown content.
 	*/
 	function PostTemplateDropdownContent({ onClose }) {
 		const allowSwitchingTemplate = useAllowSwitchingTemplates();
@@ -91224,6 +91226,13 @@ If there's a particular need for this, please submit a feature request at https:
 			]
 		});
 	}
+	/**
+	* Provides a dropdown menu for selecting and managing post templates.
+	*
+	* The dropdown menu includes a button for toggling the menu, a list of available templates, and options for creating and editing templates.
+	*
+	* @return The rendered ClassicThemeControl component.
+	*/
 	function ClassicThemeControl() {
 		const [popoverAnchor, setPopoverAnchor] = (0, _wordpress_element.useState)(null);
 		const popoverProps = (0, _wordpress_element.useMemo)(() => ({
@@ -91879,7 +91888,7 @@ If there's a particular need for this, please submit a feature request at https:
 	function SwapTemplateButton({ onClick, includeDefaultTemplate = true }) {
 		const availableTemplates = useAvailableTemplates({ includeDefaultTemplate });
 		return /* @__PURE__ */ (0, react_jsx_runtime.jsx)(Item$4, {
-			disabled: !availableTemplates?.length,
+			disabled: !availableTemplates || !availableTemplates.length,
 			onClick,
 			children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(ItemLabel$1, { children: (0, _wordpress_i18n.__)("Change template") })
 		});
@@ -91990,7 +91999,7 @@ If there's a particular need for this, please submit a feature request at https:
 							tooltipPosition: "middle left",
 							label: (0, _wordpress_i18n.__)("Template options")
 						}),
-						children: (0, _wordpress_html_entities.decodeEntities)(template.title)
+						children: (0, _wordpress_html_entities.decodeEntities)(template.title ?? "")
 					}), /* @__PURE__ */ (0, react_jsx_runtime.jsxs)(Popup$3, {
 						className: "editor-post-template__dropdown",
 						positioner: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(Positioner$3, {
@@ -114162,7 +114171,8 @@ If there's a particular need for this, please submit a feature request at https:
 		const templateId = (0, _wordpress_data.useSelect)((select) => select(store).getCurrentTemplateId(), []);
 		const [isCreateModalOpen, setIsCreateModalOpen] = (0, _wordpress_element.useState)(false);
 		const [isSwapModalOpen, setIsSwapModalOpen] = (0, _wordpress_element.useState)(false);
-		const hasSwapTargets = !!useAvailableTemplates()?.length;
+		const availableTemplates = useAvailableTemplates();
+		const hasSwapTargets = !!(availableTemplates && availableTemplates.length);
 		const { onNavigateToEntityRecord, canCreateTemplate, hasGoBack, getEditorSettings } = (0, _wordpress_data.useSelect)((select) => {
 			const { getEditorSettings: _getEditorSettings } = select(store);
 			const editorSettings = _getEditorSettings();
@@ -114191,7 +114201,7 @@ If there's a particular need for this, please submit a feature request at https:
 				actions: notificationAction
 			});
 		};
-		const templateName = (0, _wordpress_html_entities.decodeEntities)(template.title);
+		const templateName = (0, _wordpress_html_entities.decodeEntities)(template.title ?? "");
 		const previewContent = !!blocks?.length && /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_block_editor.BlockPreview.Async, { children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_block_editor.BlockPreview, { blocks }) });
 		const renderPreview = () => {
 			if (!previewContent) return null;
@@ -114262,7 +114272,7 @@ If there's a particular need for this, please submit a feature request at https:
 				canCreateTemplate: !!select(_wordpress_core_data.store).canUser("create", {
 					kind: "postType",
 					name: "wp_template"
-				}) && editorSettings.supportsTemplateMode,
+				}) && !!editorSettings.supportsTemplateMode,
 				hasGoBack: editorSettings.hasOwnProperty("onNavigateToPreviousEntityRecord"),
 				getEditorSettings: _getEditorSettings
 			};
@@ -114282,13 +114292,13 @@ If there's a particular need for this, please submit a feature request at https:
 				actions: notificationAction
 			});
 		};
-		const templateName = template ? (0, _wordpress_html_entities.decodeEntities)(template.title) : void 0;
+		const templateName = template ? (0, _wordpress_html_entities.decodeEntities)(template.title ?? "") : void 0;
 		const previewContent = !!blocks?.length && /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_block_editor.BlockPreview.Async, { children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_block_editor.BlockPreview, { blocks }) });
 		return /* @__PURE__ */ (0, react_jsx_runtime.jsxs)(react_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.PanelBody, {
 			title: template ? (0, _wordpress_i18n.sprintf)(
 				/** translators: %s: template name */
 				(0, _wordpress_i18n.__)("Template: %s"),
-				templateName
+				templateName ?? ""
 			) : (0, _wordpress_i18n.__)("Template"),
 			initialOpen: false,
 			children: /* @__PURE__ */ (0, react_jsx_runtime.jsxs)(_wordpress_components.__experimentalVStack, { children: [
