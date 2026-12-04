@@ -94226,6 +94226,7 @@ If there's a particular need for this, please submit a feature request at https:
 	var flat_term_selector_default = (0, _wordpress_components.withFilters)("editor.PostTaxonomyType")(FlatTermSelector);
 
 // packages/editor/build-module/components/post-publish-panel/maybe-tags-panel.mjs
+	const TypedFlatTermSelector = flat_term_selector_default;
 	const TagsPanel = () => {
 		const tagLabels = (0, _wordpress_data.useSelect)((select) => {
 			return select(_wordpress_core_data.store).getTaxonomy("post_tag")?.labels;
@@ -94243,7 +94244,7 @@ If there's a particular need for this, please submit a feature request at https:
 				/** translators: %s is the taxonomy name (e.g., "Tags"). */
 				(0, _wordpress_i18n.__)("%s help users and search engines navigate your site and find your content. Add a few keywords to describe your post."),
 				tagLabel
-			) }), /* @__PURE__ */ (0, react_jsx_runtime.jsx)(flat_term_selector_default, { slug: "post_tag" })]
+			) }), /* @__PURE__ */ (0, react_jsx_runtime.jsx)(TypedFlatTermSelector, { slug: "post_tag" })]
 		});
 	};
 	const MaybeTagsPanel = () => {
@@ -94640,6 +94641,7 @@ If there's a particular need for this, please submit a feature request at https:
 	var hierarchical_term_selector_default = (0, _wordpress_components.withFilters)("editor.PostTaxonomyType")(HierarchicalTermSelector);
 
 // packages/editor/build-module/components/post-publish-panel/maybe-category-panel.mjs
+	const TypedHierarchicalTermSelector = hierarchical_term_selector_default;
 	function MaybeCategoryPanel() {
 		const { hasNoCategory, hasSiteCategories } = (0, _wordpress_data.useSelect)((select) => {
 			const postType = select(store).getCurrentPostType();
@@ -94673,7 +94675,7 @@ If there's a particular need for this, please submit a feature request at https:
 		return /* @__PURE__ */ (0, react_jsx_runtime.jsxs)(_wordpress_components.PanelBody, {
 			initialOpen: false,
 			title: panelBodyTitle,
-			children: [/* @__PURE__ */ (0, react_jsx_runtime.jsx)("p", { children: (0, _wordpress_i18n.__)("Categories provide a helpful way to group related posts together and to quickly tell readers what a post is about.") }), /* @__PURE__ */ (0, react_jsx_runtime.jsx)(hierarchical_term_selector_default, { slug: "category" })]
+			children: [/* @__PURE__ */ (0, react_jsx_runtime.jsx)("p", { children: (0, _wordpress_i18n.__)("Categories provide a helpful way to group related posts together and to quickly tell readers what a post is about.") }), /* @__PURE__ */ (0, react_jsx_runtime.jsx)(TypedHierarchicalTermSelector, { slug: "category" })]
 		});
 	}
 
@@ -94694,12 +94696,12 @@ If there's a particular need for this, please submit a feature request at https:
 	* different logic as well) in determining whether the media is
 	* present, and whether it's external.
 	*
-	* @param {{name: string, attributes: Object}} block The block.
-	* @return {boolean?} Whether the block has external media
+	* @param block The block.
+	* @return Whether the block has external media.
 	*/
 	function hasExternalMedia(block) {
-		if (block.name === "core/image" || block.name === "core/cover") return block.attributes.url && !block.attributes.id;
-		if (block.name === "core/media-text") return block.attributes.mediaUrl && !block.attributes.mediaId;
+		if (block.name === "core/image" || block.name === "core/cover") return Boolean(block.attributes.url && !block.attributes.id);
+		if (block.name === "core/media-text") return Boolean(block.attributes.mediaUrl && !block.attributes.mediaId);
 	}
 	/**
 	* Retrieve media info from a block.
@@ -94707,8 +94709,8 @@ If there's a particular need for this, please submit a feature request at https:
 	* Different blocks use different attribute names, so we need this
 	* function to normalize things into a consistent naming scheme.
 	*
-	* @param {{name: string, attributes: Object}} block The block.
-	* @return {{url: ?string, alt: ?string, id: ?number}} The media info for the block.
+	* @param block The block.
+	* @return The media info for the block.
 	*/
 	function getMediaInfo(block) {
 		if (block.name === "core/image" || block.name === "core/cover") {
@@ -94782,8 +94784,8 @@ If there's a particular need for this, please submit a feature request at https:
 		* Different blocks use different attribute names, so we need this
 		* function to ensure we modify the correct attributes for each type.
 		*
-		* @param {{name: string, attributes: Object}} block The block.
-		* @param {{id: number, url: string}}          media Media library file info.
+		* @param block The block.
+		* @param media Media library file info.
 		*/
 		function updateBlockWithUploadedMedia(block, media) {
 			if (block.name === "core/image" || block.name === "core/cover") updateBlockAttributes(block.clientId, {
@@ -94872,7 +94874,7 @@ If there's a particular need for this, please submit a feature request at https:
 		}, []);
 		let siteIcon = /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.Icon, {
 			className: "components-site-icon",
-			size: "36px",
+			size: 36,
 			icon: wordpress_default
 		});
 		if (siteIconUrl) siteIcon = /* @__PURE__ */ (0, react_jsx_runtime.jsx)("img", {
@@ -94903,7 +94905,7 @@ If there's a particular need for this, please submit a feature request at https:
 						className: "components-site-info",
 						children: [/* @__PURE__ */ (0, react_jsx_runtime.jsx)("span", {
 							className: "components-site-name",
-							children: (0, _wordpress_html_entities.decodeEntities)(siteTitle) || (0, _wordpress_i18n.__)("(Untitled)")
+							children: (0, _wordpress_html_entities.decodeEntities)(siteTitle ?? "") || (0, _wordpress_i18n.__)("(Untitled)")
 						}), /* @__PURE__ */ (0, react_jsx_runtime.jsx)("span", {
 							className: "components-site-home",
 							children: siteHome
@@ -94943,9 +94945,9 @@ If there's a particular need for this, please submit a feature request at https:
 	/**
 	* Returns URL for a future post.
 	*
-	* @param {Object} post Post object.
+	* @param post Post object.
 	*
-	* @return {string} PostPublish URL.
+	* @return PostPublish URL.
 	*/
 	const getFuturePostUrl = (post) => {
 		const { slug } = post;
@@ -94955,7 +94957,7 @@ If there's a particular need for this, please submit a feature request at https:
 	};
 	function CopyButton({ text }) {
 		const [showCopyConfirmation, setShowCopyConfirmation] = (0, _wordpress_element.useState)(false);
-		const timeoutIdRef = (0, _wordpress_element.useRef)();
+		const timeoutIdRef = (0, _wordpress_element.useRef)(void 0);
 		const ref = (0, _wordpress_compose.useCopyToClipboard)(text, () => {
 			setShowCopyConfirmation(true);
 			if (timeoutIdRef.current) clearTimeout(timeoutIdRef.current);
@@ -95008,7 +95010,7 @@ If there's a particular need for this, please submit a feature request at https:
 						/* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.ExternalLink, {
 							ref: postLinkRef,
 							href: link,
-							children: (0, _wordpress_html_entities.decodeEntities)(post.title) || (0, _wordpress_i18n.__)("(no title)")
+							children: (0, _wordpress_html_entities.decodeEntities)(post.title ?? "") || (0, _wordpress_i18n.__)("(no title)")
 						}),
 						" ",
 						postPublishNonLinkHeader
@@ -95027,9 +95029,10 @@ If there's a particular need for this, please submit a feature request at https:
 							label: (0, _wordpress_i18n.sprintf)(
 								/** translators: %s: post type singular name */
 								(0, _wordpress_i18n.__)("%s address"),
-								postLabel
+								postLabel ?? ""
 							),
 							value: (0, _wordpress_url.safeDecodeURIComponent)(link),
+							onChange: () => {},
 							onFocus: (event) => event.target.select()
 						}), /* @__PURE__ */ (0, react_jsx_runtime.jsx)("div", {
 							className: "post-publish-panel__postpublish-post-address__copy-button-wrap",
@@ -95069,13 +95072,13 @@ If there's a particular need for this, please submit a feature request at https:
 /**
 	* Renders a panel for publishing a post.
 	*
-	* @param {Object}              props                        Component props.
-	* @param {boolean}             [props.forceIsDirty]         Whether to force the dirty state.
-	* @param {()=>void}            props.onClose                Called when the panel requests to close.
-	* @param {React.ComponentType} [props.PostPublishExtension] Component rendered after publishing.
-	* @param {React.ComponentType} [props.PrePublishExtension]  Component rendered before publishing.
+	* @param props                      Component props.
+	* @param props.forceIsDirty         Whether to force the dirty state.
+	* @param props.onClose              Called when the panel requests to close.
+	* @param props.PostPublishExtension Component rendered after publishing.
+	* @param props.PrePublishExtension  Component rendered before publishing.
 	*
-	* @return {React.JSX.Element} The post publish panel.
+	* @return The post publish panel.
 	*/
 	function PostPublishPanel({ forceIsDirty, onClose, PostPublishExtension, PrePublishExtension, ...propsForPanel }) {
 		const { hasPublishAction, isPostTypeViewable, isBeingScheduled, isDirty, isPublished, isPublishSidebarEnabled, isSaving, isSavingNonPostEntityChanges, isScheduled, currentPostId } = (0, _wordpress_data.useSelect)((select) => {
