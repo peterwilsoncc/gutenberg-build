@@ -54459,8 +54459,8 @@ Icon: ButtonIcon });
 	* Calls `callback` every `intervalInSeconds`. The latest `callback` is always
 	* invoked without resetting the timer.
 	*
-	* @param {Function} callback          Function to call on each tick.
-	* @param {number}   intervalInSeconds Seconds between ticks.
+	* @param callback          Function to call on each tick.
+	* @param intervalInSeconds Seconds between ticks.
 	*/
 	function useInterval(callback, intervalInSeconds) {
 		const callbackRef = (0, _wordpress_element.useRef)(callback);
@@ -54477,14 +54477,14 @@ Icon: ButtonIcon });
 	* Autosaves through a custom `autosave` function, checking the post every
 	* interval.
 	*
-	* @param {Object}   props          The component props.
-	* @param {number}   props.interval Time in seconds between checks.
-	* @param {Function} props.autosave Function to call when changes need to be saved.
+	* @param props          The component props.
+	* @param props.interval Time in seconds between checks.
+	* @param props.autosave Function to call when changes need to be saved.
 	*/
 	function IntervalAutosaveMonitor({ interval, autosave }) {
 		const { getReferenceByDistinctEdits } = (0, _wordpress_data.useSelect)(_wordpress_core_data.store);
 		const { isEditedPostDirty, isEditedPostAutosaveable, isAutosavingPost } = (0, _wordpress_data.useSelect)(store);
-		const lastEditsReferenceRef = (0, _wordpress_element.useRef)();
+		const lastEditsReferenceRef = (0, _wordpress_element.useRef)(void 0);
 		useInterval(() => {
 			if (!isEditedPostAutosaveable()) return;
 			const editsReference = getReferenceByDistinctEdits();
@@ -54499,14 +54499,14 @@ Icon: ButtonIcon });
 	* Autosaves to the server once `interval` seconds have passed while an
 	* autosave is needed, and counts down to it in the autosave failure notice.
 	*
-	* @param {Object} props          The component props.
-	* @param {number} props.interval Time in seconds between autosaves.
+	* @param props          The component props.
+	* @param props.interval Time in seconds between autosaves.
 	*/
 	function ScheduledAutosaveMonitor({ interval }) {
 		const { autosave } = (0, _wordpress_data.useDispatch)(store);
 		const [nextAutosaveTime, setNextAutosaveTime] = (0, _wordpress_element.useState)(null);
 		const { getReferenceByDistinctEdits } = (0, _wordpress_data.useSelect)(_wordpress_core_data.store);
-		const lastEditsReferenceRef = (0, _wordpress_element.useRef)();
+		const lastEditsReferenceRef = (0, _wordpress_element.useRef)(void 0);
 		const { isSaving, needsAutosave } = (0, _wordpress_data.useSelect)((select) => {
 			const { isEditedPostDirty, isEditedPostAutosaveable, isSavingPost, didPostSaveRequestFail } = select(store);
 			return {
@@ -54540,11 +54540,11 @@ Icon: ButtonIcon });
 	* The post is autosaved every `interval` seconds while there is something new to save.
 	* A failed autosave to the server is retried every `interval` seconds.
 	*
-	* @param {Object}   props            The component props.
-	* @param {number}   [props.interval] Time in seconds between checks. Defaults to the editor's
-	*                                    `autosaveInterval` setting.
-	* @param {Function} [props.autosave] Function to call when changes need to be saved. Defaults to the
-	*                                    editor store's `autosave` action.
+	* @param props          The component props.
+	* @param props.interval Time in seconds between checks. Defaults to the editor's
+	*                       `autosaveInterval` setting.
+	* @param props.autosave Function to call when changes need to be saved. Defaults to the
+	*                       editor store's `autosave` action.
 	*
 	* @example
 	* ```jsx
@@ -89812,9 +89812,9 @@ If there's a particular need for this, please submit a feature request at https:
 	* level   - An integer with the heading level.
 	* isEmpty - Flag indicating if the heading has no content.
 	*
-	* @param {?Array} blocks An array of blocks.
+	* @param blocks An array of blocks.
 	*
-	* @return {Array} An array of heading blocks enhanced with the properties described above.
+	* @return An array of heading blocks enhanced with the properties described above.
 	*/
 	const computeOutlineHeadings = (blocks = []) => {
 		return blocks.filter((block) => block.name === "core/heading").map((block) => ({
@@ -89827,11 +89827,11 @@ If there's a particular need for this, please submit a feature request at https:
 	/**
 	* Renders a document outline component.
 	*
-	* @param {Object}     props                         Props.
-	* @param {() => void} [props.onSelect]              Function to be called when an outline item is selected
-	* @param {boolean}    props.hasOutlineItemsDisabled Indicates whether the outline items are disabled.
+	* @param props                         Props.
+	* @param props.onSelect                Function to be called when an outline item is selected
+	* @param props.hasOutlineItemsDisabled Indicates whether the outline items are disabled.
 	*
-	* @return {React.ReactNode} The rendered component.
+	* @return The rendered component.
 	*/
 	function DocumentOutline({ onSelect, hasOutlineItemsDisabled }) {
 		const { selectBlock } = (0, _wordpress_data.useDispatch)(_wordpress_block_editor.store);
@@ -89911,10 +89911,10 @@ If there's a particular need for this, please submit a feature request at https:
 /**
 	* Component check if there are any headings (core/heading blocks) present in the document.
 	*
-	* @param {Object}          props          Props.
-	* @param {React.ReactNode} props.children Children to be rendered.
+	* @param props          Props.
+	* @param props.children Children to be rendered.
 	*
-	* @return {React.ReactNode} The component to be rendered or null if there are headings.
+	* @return The component to be rendered or null if there are headings.
 	*/
 	function DocumentOutlineCheck({ children }) {
 		if (!(0, _wordpress_data.useSelect)((select) => {
@@ -96901,7 +96901,7 @@ If there's a particular need for this, please submit a feature request at https:
 			className: "table-of-contents__wrapper",
 			role: "note",
 			"aria-label": (0, _wordpress_i18n.__)("Document Statistics"),
-			tabIndex: "0",
+			tabIndex: 0,
 			children: /* @__PURE__ */ (0, react_jsx_runtime.jsxs)("ul", {
 				role: "list",
 				className: "table-of-contents__counts",
@@ -96987,13 +96987,6 @@ If there's a particular need for this, please submit a feature request at https:
 	}
 	/**
 	* Renders a table of contents component.
-	*
-	* @param {Object}      props                         The component props.
-	* @param {boolean}     props.hasOutlineItemsDisabled Whether outline items are disabled.
-	* @param {boolean}     props.repositionDropdown      Whether to reposition the dropdown.
-	* @param {Element.ref} ref                           The component's ref.
-	*
-	* @return {React.ReactNode} The rendered table of contents component.
 	*/
 	var table_of_contents_default = (0, _wordpress_element.forwardRef)(TableOfContents);
 
@@ -108831,7 +108824,7 @@ If there's a particular need for this, please submit a feature request at https:
 						"Document Overview"
 					),
 					onClick: toggleListView,
-					shortcut: listViewShortcut,
+					shortcut: listViewShortcut ?? void 0,
 					showTooltip: !showIconLabels,
 					variant: showIconLabels ? "tertiary" : void 0,
 					"aria-expanded": isListViewOpen,
@@ -111255,9 +111248,9 @@ If there's a particular need for this, please submit a feature request at https:
 		}, [closeListView]);
 		const [dropZoneElement, setDropZoneElement] = (0, _wordpress_element.useState)(null);
 		const [tab, setTab] = (0, _wordpress_element.useState)("list-view");
-		const sidebarRef = (0, _wordpress_element.useRef)();
-		const tabsRef = (0, _wordpress_element.useRef)();
-		const listViewRef = (0, _wordpress_element.useRef)();
+		const sidebarRef = (0, _wordpress_element.useRef)(null);
+		const tabsRef = (0, _wordpress_element.useRef)(null);
+		const listViewRef = (0, _wordpress_element.useRef)(null);
 		const listViewContainerRef = (0, _wordpress_compose.useMergeRefs)([listViewRef, setDropZoneElement]);
 		(0, _wordpress_keyboard_shortcuts.useShortcut)("core/editor/toggle-list-view", () => {
 			const sidebar = sidebarRef.current;
