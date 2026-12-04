@@ -3340,6 +3340,7 @@ body.lockscroll {
   max-width: var(--wpds-dimension-surface-width-lg, 560px);
   box-sizing: border-box;
   cursor: var(--wpds-cursor-control, pointer);
+  overflow-wrap: anywhere;
   pointer-events: auto;
 }
 @media (min-width: 600px) {
