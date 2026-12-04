@@ -70203,12 +70203,16 @@ VisualLabel });
 			onDragStart(event) {
 				setIsDraggingOverDocument(true);
 				if (!event.dataTransfer) return;
+				const hasHTML = event.dataTransfer.types.includes("text/html");
+				const hasFiles = event.dataTransfer.types.includes("Files") || (0, _wordpress_dom.getFilesFromDataTransfer)(event.dataTransfer).length > 0;
 				/**
 				* From Windows Chrome 96, the `event.dataTransfer` returns both file object and HTML.
-				* The order of the checks is important to recognize the HTML drop.
+				* Match the order of the checks in `onDrop`: HTML goes to `onHTMLDrop` if it's set,
+				* and files go to `onFilesDrop` otherwise.
 				*/
-				if (event.dataTransfer.types.includes("text/html")) setIsActive(!!onHTMLDrop);
-				else if (event.dataTransfer.types.includes("Files") || (0, _wordpress_dom.getFilesFromDataTransfer)(event.dataTransfer).length > 0) setIsActive(!!onFilesDrop);
+				if (hasHTML && onHTMLDrop) setIsActive(true);
+				else if (hasFiles) setIsActive(!!onFilesDrop);
+				else if (hasHTML) setIsActive(false);
 				else setIsActive(!!onDrop && isEligible(event.dataTransfer));
 			},
 			onDragEnd() {
