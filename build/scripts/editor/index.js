@@ -103912,9 +103912,6 @@ If there's a particular need for this, please submit a feature request at https:
 	* In the future we could consider creating an Openvese package that can be used in both `editor` and `site-editor`.
 	* The rest of the settings would still need to be in sync though.
 	*/
-	/** @typedef {import('@wordpress/block-editor').InserterMediaRequest} InserterMediaRequest */
-	/** @typedef {import('@wordpress/block-editor').InserterMediaItem} InserterMediaItem */
-	/** @typedef {import('@wordpress/block-editor').InserterMediaCategory} InserterMediaCategory */
 	const escapeAmpersand = (value) => value.replace(/&(?!([a-z0-9]+|#[0-9]+|#x[a-f0-9]+);)/gi, "&amp;");
 	const escapeQuotationMark = (value) => value.replace(/"/g, "&quot;");
 	const escapeLessThan = (value) => value.replace(/</g, "&lt;");
@@ -103924,25 +103921,25 @@ If there's a particular need for this, please submit a feature request at https:
 	/**
 	* Returns whether a URL is an http or https URL.
 	*
-	* @param {string} url The URL to check.
-	* @return {boolean} Whether the URL can be linked to.
+	* @param url The URL to check.
+	* @return Whether the URL can be linked to.
 	*/
 	const isHttpURL = (url) => /^https?:/.test(url);
 	/**
 	* Returns a link to an external URL. Returns only the text when the URL
 	* isn't an http or https URL.
 	*
-	* @param {string} url  The URL to link to.
-	* @param {string} text The link text, already escaped.
-	* @return {string} The link markup.
+	* @param url  The URL to link to.
+	* @param text The link text, already escaped.
+	* @return The link markup.
 	*/
 	const getExternalLink = (url, text) => isHttpURL(url) ? `<a ${getExternalLinkAttributes(url)}>${text}</a>` : text;
 	/**
 	* Returns the attributes of a link to an external URL. Returns an empty
 	* `href` when the URL isn't an http or https URL.
 	*
-	* @param {string} url The URL to link to.
-	* @return {string} The link attributes.
+	* @param url The URL to link to.
+	* @return The link attributes.
 	*/
 	const getExternalLinkAttributes = (url) => `href="${isHttpURL(url) ? escapeAttribute(url) : ""}" target="_blank"`;
 	const getOpenverseLicense = (license, licenseVersion) => {
@@ -104018,7 +104015,7 @@ If there's a particular need for this, please submit a feature request at https:
 		post: postId
 	}, { throwOnError: true });
 	const getMediaItemType = (mediaItem) => mediaItem?.media_type || mediaItem?.mime_type?.split("/")[0] || mediaItem?.type;
-	const getImageAttachmentIds = (mediaItems) => [...new Set((Array.isArray(mediaItems) ? mediaItems : [mediaItems]).filter((mediaItem) => getMediaItemType(mediaItem) === "image").map((mediaItem) => mediaItem?.id).filter(Boolean))];
+	const getImageAttachmentIds = (mediaItems) => [...new Set((Array.isArray(mediaItems) ? mediaItems : [mediaItems]).filter((mediaItem) => getMediaItemType(mediaItem) === "image").map((mediaItem) => mediaItem?.id).filter((id) => Boolean(id)))];
 	const invalidateAttachedImagesQueries = (postId, query = {}) => {
 		const { invalidateResolution } = (0, _wordpress_data.dispatch)(_wordpress_core_data.store);
 		invalidateResolution("getEntityRecords", [
@@ -104059,10 +104056,10 @@ If there's a particular need for this, please submit a feature request at https:
 	* `subscribe`, so the panel can refetch when the attachment cache is invalidated
 	* elsewhere (e.g. a media modal closing after an upload).
 	*
-	* @param {number}      postId      The current post id.
-	* @param {string|null} [typeLabel] The post type's singular label to use in copy (e.g. "Page"),
-	*                                  or null to fall back to the generic "post".
-	* @return {InserterMediaCategory} The Attachments media category.
+	* @param postId      The current post id.
+	* @param [typeLabel] The post type's singular label to use in copy (e.g. "Page"),
+	*                    or null to fall back to the generic "post".
+	* @return The Attachments media category.
 	*/
 	const getAttachedImagesCategory = (postId, typeLabel) => createCoreMediaCategory({
 		name: "attached-images",
@@ -104090,7 +104087,6 @@ If there's a particular need for this, please submit a feature request at https:
 			invalidateAttachedImagesQueries(postId, query);
 		}
 	});
-	/** @type {InserterMediaCategory[]} */
 	const inserterMediaCategories = [
 		createCoreMediaCategory({
 			name: "images",
@@ -104164,7 +104160,7 @@ If there's a particular need for this, please submit a feature request at https:
 				const url = new URL("https://api.openverse.org/v1/images/");
 				Object.entries(finalQuery).forEach(([key, value]) => {
 					const queryKey = mapFromInserterMediaRequest[key] || key;
-					url.searchParams.set(queryKey, value);
+					url.searchParams.set(queryKey, String(value));
 				});
 				return (await (await window.fetch(url, { headers: { "User-Agent": "WordPress/inserter-media-fetch" } })).json()).results.map((result) => ({
 					...result,
@@ -104186,9 +104182,9 @@ If there's a particular need for this, please submit a feature request at https:
 	* navigation menus and templates, which aren't the entity that actually gets
 	* rendered, so attaching media to them is meaningless.
 	*
-	* @param {number|string} postId                  The current post id.
-	* @param {string}        [viewablePostTypeLabel] Singular label of the post type, set only when it is front-end viewable (post, page, public CPT).
-	* @return {InserterMediaCategory[]} The inserter media categories.
+	* @param postId                  The current post id.
+	* @param [viewablePostTypeLabel] Singular label of the post type, set only when it is front-end viewable (post, page, public CPT).
+	* @return The inserter media categories.
 	*/
 	function getInserterMediaCategories(postId, viewablePostTypeLabel) {
 		const currentPostId = normalizePostId(postId);
@@ -106858,8 +106854,6 @@ If there's a particular need for this, please submit a feature request at https:
 	const SHOWN_SUGGESTIONS = 10;
 	/**
 	* A link completer for posts and pages.
-	*
-	* @type {Object}
 	*/
 	var link_default = {
 		name: "links",
@@ -106891,8 +106885,8 @@ If there's a particular need for this, please submit a feature request at https:
 /**
 	* Renders a user label for the autocompleter.
 	*
-	* @param {Object} user User object.
-	* @return {React.JSX.Element} User label component.
+	* @param user User object.
+	* @return User label component.
 	*/
 	function getUserLabel(user) {
 		const avatar = user.avatar_urls && user.avatar_urls[24] ? /* @__PURE__ */ (0, react_jsx_runtime.jsx)("img", {
@@ -106914,8 +106908,6 @@ If there's a particular need for this, please submit a feature request at https:
 	}
 	/**
 	* A user mentions completer.
-	*
-	* @type {Object}
 	*/
 	var user_default = {
 		name: "users",
@@ -109015,8 +109007,6 @@ If there's a particular need for this, please submit a feature request at https:
 // packages/editor/build-module/components/mode-switcher/index.mjs
 /**
 	* Set of available mode options.
-	*
-	* @type {Array}
 	*/
 	const MODES = [{
 		value: "visual",
@@ -109048,7 +109038,7 @@ If there's a particular need for this, please submit a feature request at https:
 			};
 			if (choice.value !== selectedMode && !choice.disabled) return {
 				...choice,
-				shortcut
+				shortcut: shortcut ?? void 0
 			};
 			return choice;
 		});
@@ -109059,7 +109049,7 @@ If there's a particular need for this, please submit a feature request at https:
 				value: choice.value,
 				disabled: choice.disabled,
 				shortcut: choice.shortcut,
-				children: [/* @__PURE__ */ (0, react_jsx_runtime.jsx)(ItemLabel$1, { children: choice.label }), choice.info && /* @__PURE__ */ (0, react_jsx_runtime.jsx)(ItemDescription$1, { children: choice.info })]
+				children: [/* @__PURE__ */ (0, react_jsx_runtime.jsx)(ItemLabel$1, { children: choice.label }), !!choice.info && /* @__PURE__ */ (0, react_jsx_runtime.jsx)(ItemDescription$1, { children: choice.info })]
 			}, choice.value))]
 		});
 	}
@@ -109146,11 +109136,11 @@ If there's a particular need for this, please submit a feature request at https:
 
 // packages/editor/build-module/components/more-menu/tools-more-menu-group.mjs
 	const { Fill: ToolsMoreMenuGroup, Slot: Slot$2 } = (0, _wordpress_components.createSlotFill)(Symbol("ToolsMoreMenuGroup"));
-	ToolsMoreMenuGroup.Slot = Slot$2;
+	var tools_more_menu_group_default = Object.assign(ToolsMoreMenuGroup, { Slot: Slot$2 });
 
 // packages/editor/build-module/components/more-menu/view-more-menu-group.mjs
 	const { Fill: ViewMoreMenuGroup, Slot: Slot$1 } = (0, _wordpress_components.createSlotFill)(Symbol("ViewMoreMenuGroup"));
-	ViewMoreMenuGroup.Slot = Slot$1;
+	var view_more_menu_group_default = Object.assign(ViewMoreMenuGroup, { Slot: Slot$1 });
 
 // packages/editor/build-module/components/more-menu/index.mjs
 	function MoreMenu({ isRevisionMode = false }) {
@@ -109217,7 +109207,7 @@ If there's a particular need for this, please submit a feature request at https:
 									messageActivated: (0, _wordpress_i18n.__)("Spotlight mode activated."),
 									messageDeactivated: (0, _wordpress_i18n.__)("Spotlight mode deactivated.")
 								}),
-								/* @__PURE__ */ (0, react_jsx_runtime.jsx)(ViewMoreMenuGroup.Slot, {})
+								/* @__PURE__ */ (0, react_jsx_runtime.jsx)(view_more_menu_group_default.Slot, {})
 							]
 						}),
 						/* @__PURE__ */ (0, react_jsx_runtime.jsx)(NotesMoreMenuGroup.Slot, {}),
@@ -109246,7 +109236,7 @@ If there's a particular need for this, please submit a feature request at https:
 							openInNewTab: true,
 							children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(ItemLabel$1, { children: (0, _wordpress_i18n.__)("Help") })
 						}),
-						/* @__PURE__ */ (0, react_jsx_runtime.jsx)(ToolsMoreMenuGroup.Slot, {})
+						/* @__PURE__ */ (0, react_jsx_runtime.jsx)(tools_more_menu_group_default.Slot, {})
 					] }),
 					/* @__PURE__ */ (0, react_jsx_runtime.jsx)(Separator$2, {}),
 					/* @__PURE__ */ (0, react_jsx_runtime.jsx)(Item$4, {
@@ -118432,8 +118422,7 @@ If there's a particular need for this, please submit a feature request at https:
 	* of — a template or a template part — and only to users the export endpoint
 	* accepts. The host places it in a menu group.
 	*
-	* @return {React.ReactNode} The menu item, or nothing where export does not
-	*                           apply.
+	* @return The menu item, or nothing where export does not apply.
 	*/
 	function SiteExport() {
 		const canExport = (0, _wordpress_data.useSelect)((select) => {
@@ -118451,8 +118440,8 @@ If there's a particular need for this, please submit a feature request at https:
 					headers: { Accept: "application/zip" }
 				});
 				const blob = await response.blob();
-				const contentDispositionMatches = response.headers.get("content-disposition").match(/=(.+)\.zip/);
-				const fileName = contentDispositionMatches[1] ? contentDispositionMatches[1] : "edit-site-export";
+				const contentDispositionMatches = response.headers.get("content-disposition")?.match(/=(.+)\.zip/);
+				const fileName = contentDispositionMatches?.[1] ? contentDispositionMatches[1] : "edit-site-export";
 				(0, _wordpress_blob.downloadBlob)(fileName + ".zip", blob, "application/zip");
 			} catch (errorResponse) {
 				let error = {};
@@ -118669,9 +118658,9 @@ If there's a particular need for this, please submit a feature request at https:
 		usePostFields,
 		MoreMenuItem: more_menu_item_default,
 		MoreMenuPreferenceItem,
-		ToolsMoreMenuGroup,
+		ToolsMoreMenuGroup: tools_more_menu_group_default,
 		SiteExport,
-		ViewMoreMenuGroup,
+		ViewMoreMenuGroup: view_more_menu_group_default,
 		ResizableEditor,
 		UploadProgressSnackbar,
 		GlobalStylesUIWrapper,
