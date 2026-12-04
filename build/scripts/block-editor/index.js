@@ -109863,7 +109863,11 @@ If there's a particular need for this, please submit a feature request at https:
           ) })
         }
       ),
-      showContentPopover && /* @__PURE__ */ (0, import_jsx_runtime561.jsx)(ListViewContentPopover, { listViewRef: elementRef })
+      showContentPopover && // The popover opens on a click, so it reads the selection and
+      // its open state at once. In async mode it would wait for an
+      // idle callback, which Chrome can hold back until the mouse
+      // next moves.
+      /* @__PURE__ */ (0, import_jsx_runtime561.jsx)(import_data147.AsyncModeProvider, { value: false, children: /* @__PURE__ */ (0, import_jsx_runtime561.jsx)(ListViewContentPopover, { listViewRef: elementRef }) })
     ] });
   }
   var PrivateListView = (0, import_element372.forwardRef)(ListViewComponent);
