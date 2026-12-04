@@ -21834,7 +21834,7 @@ react_dom = __toESM(react_dom, 1);
 			}
 		};
 	};
-	function isRTL$24(element) {
+	function isRTL$25(element) {
 		return getComputedStyle$1(element).direction === "rtl";
 	}
 	const platform = {
@@ -21847,7 +21847,7 @@ react_dom = __toESM(react_dom, 1);
 		getDimensions,
 		getScale: getScale$1,
 		isElement: isElement$1,
-		isRTL: isRTL$24
+		isRTL: isRTL$25
 	};
 	function rectsAreEqual$1(a, b) {
 		return a.x === b.x && a.y === b.y && a.width === b.width && a.height === b.height;
@@ -73064,19 +73064,14 @@ Icon: ButtonIcon });
 			}), categories.map((category) => /* @__PURE__ */ (0, react_jsx_runtime.jsx)(WCTabs$3.TabPanel, {
 				tabId: category.name,
 				focusable: false,
+				className: "block-editor-inserter__category-panel-container",
 				children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.__unstableMotion.div, {
 					className: "block-editor-inserter__category-panel",
 					initial: !previousSelectedCategory ? "closed" : "open",
 					animate: "open",
 					variants: {
-						open: {
-							transform: "translateX( 0 )",
-							transitionEnd: { zIndex: "1" }
-						},
-						closed: {
-							transform: "translateX( -100% )",
-							zIndex: "-1"
-						}
+						open: { transform: "translateX( 0 )" },
+						closed: { transform: (0, _wordpress_i18n.isRTL)() ? "translateX( 100% )" : "translateX( -100% )" }
 					},
 					transition: defaultTransition,
 					children

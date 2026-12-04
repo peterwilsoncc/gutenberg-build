@@ -4335,6 +4335,17 @@ div.block-editor-bindings__panel button:hover .block-editor-bindings__item span 
   margin-bottom: 8px;
 }
 
+@media (min-width: 782px) {
+  .block-editor-inserter__category-panel-container {
+    left: 350px;
+    width: 280px;
+    position: absolute;
+    top: -1px;
+    height: calc(100% + 1px);
+    overflow: clip;
+  }
+}
+
 .block-editor-inserter__category-panel {
   outline: 1px solid transparent;
   display: flex;
@@ -4343,13 +4354,10 @@ div.block-editor-bindings__panel button:hover .block-editor-bindings__item span 
 }
 @media (min-width: 782px) {
   .block-editor-inserter__category-panel {
+    outline-offset: -1px;
     border-left: 1px solid var(--wpds-color-stroke-surface-neutral, #dbdbdb);
     padding: 0;
-    left: 350px;
-    width: 280px;
-    position: absolute;
-    top: -1px;
-    height: calc(100% + 1px);
+    height: 100%;
     background: var(--wpds-color-background-surface-neutral-weak, #f3f3f3);
     border-top: 1px solid var(--wpds-color-stroke-surface-neutral, #dbdbdb);
   }
