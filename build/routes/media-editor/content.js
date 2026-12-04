@@ -48180,6 +48180,7 @@ function MoreMenu({ actions = [], item }) {
 				const label = getActionLabel(action, items);
 				return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_components.MenuItem, {
 					disabled: isSaving || action.disabled,
+					"aria-haspopup": "RenderModal" in action ? "dialog" : void 0,
 					onClick: () => {
 						closeMenu();
 						if ("RenderModal" in action) {

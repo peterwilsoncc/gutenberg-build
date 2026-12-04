@@ -103341,6 +103341,7 @@ If there's a particular need for this, please submit a feature request at https:
 					const label = getActionLabel(action, items);
 					return /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.MenuItem, {
 						disabled: isSaving || action.disabled,
+						"aria-haspopup": "RenderModal" in action ? "dialog" : void 0,
 						onClick: () => {
 							closeMenu();
 							if ("RenderModal" in action) {
@@ -113224,6 +113225,7 @@ If there's a particular need for this, please submit a feature request at https:
 		) : label;
 		return /* @__PURE__ */ (0, react_jsx_runtime.jsx)(Item$4, {
 			onClick,
+			"aria-haspopup": "RenderModal" in action ? "dialog" : void 0,
 			children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(ItemLabel$1, { children: menuLabel })
 		});
 	}
