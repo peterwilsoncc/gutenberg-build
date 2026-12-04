@@ -2954,6 +2954,11 @@ div.dataviews-view-list {
   align-items: center;
 }
 
+.dataforms-layouts-card__field-header-description {
+  color: var(--wpds-color-foreground-content-neutral-weak, #6e6e6e);
+  margin: 0;
+}
+
 .dataforms-layouts-details__summary-content {
   display: inline-flex;
   min-height: var(--wpds-dimension-size-sm, 24px);

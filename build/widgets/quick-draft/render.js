@@ -19725,7 +19725,8 @@ var global_css_defense_module_default$7 = {
 * - Keep it short. When the header receives focus, a screen reader may
 *   announce both its name and its description.
 *
-* Use the header to say what the section is, and optionally its state.
+* Use the header to say what the section is, and optionally what state it is
+* in or what it is for.
 * Place everything else, including links and full-bleed media, in
 * `CollapsibleCard.Content`.
 */
@@ -19904,7 +19905,8 @@ const DEFAULT_TAG$2 = /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {});
 /**
 * Secondary content placed in the collapsible card header that describes
 * the trigger button via `aria-describedby`. Use it for a short status or
-* summary value, such as a badge or "3 items configured".
+* summary value, such as a badge or "3 items configured", or for one line
+* that says what the section is for.
 *
 * Must be rendered inside `CollapsibleCard.Header`.
 *
@@ -50419,6 +50421,7 @@ function normalizeLayout(layout) {
 				isOpened: typeof layout.isOpened === "boolean" ? layout.isOpened : true,
 				summary: normalizeCardSummaryField(summary),
 				isCollapsible: layout.isCollapsible === void 0 ? true : layout.isCollapsible,
+				descriptionVisibility: layout.descriptionVisibility ?? "when-open",
 				...layout.headingLevel && { headingLevel: layout.headingLevel }
 			};
 		}
@@ -51473,38 +51476,52 @@ function isSummaryFieldVisible(summaryField, summaryConfig, isOpen) {
 	if (typeof fieldConfig === "object" && "visibility" in fieldConfig) return fieldConfig.visibility === "always" || fieldConfig.visibility === "when-collapsed" && !isOpen;
 	return true;
 }
-function HeaderContent({ data, fields, label, layout, isOpen, touched, validity }) {
+function HeaderContent({ data, fields, label, description, layout, isOpen, touched, validity }) {
 	const visibleSummaryFields = getSummaryFields(layout.summary, fields).filter((summaryField) => isSummaryFieldVisible(summaryField, layout.summary, isOpen));
 	const hasBadge = touched && layout.isCollapsible;
 	const hasSummary = visibleSummaryFields.length > 0 && layout.withHeader;
 	const HeadingTag = layout.withHeader && !layout.isCollapsible && layout.headingLevel ? `h${layout.headingLevel}` : void 0;
-	const description = (hasBadge || hasSummary) && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [hasBadge && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ValidationBadge, { validity }), hasSummary && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+	const status = (hasBadge || hasSummary) && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [hasBadge && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ValidationBadge, { validity }), hasSummary && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 		className: "dataforms-layouts-card__field-summary",
 		children: visibleSummaryFields.map((summaryField) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(summaryField.render, {
 			item: data,
 			field: summaryField
 		}, summaryField.id))
 	})] });
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Stack, {
+	const titleRow = /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Stack, {
 		align: "center",
 		justify: "space-between",
 		className: "dataforms-layouts-card__field-header-content",
 		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Title$1, {
 			render: HeadingTag && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(HeadingTag, {}),
 			children: label
-		}), description && (layout.isCollapsible ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(HeaderDescription, {
+		}), status && (layout.isCollapsible ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(HeaderDescription, {
 			className: "dataforms-layouts-card__field-header-content-description",
-			children: description
+			children: status
 		}) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Text$1, {
 			render: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {}),
 			variant: "body-md",
 			className: "dataforms-layouts-card__field-header-content-description",
-			children: description
+			children: status
 		}))]
 	});
+	if (!description) return titleRow;
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Stack, {
+		direction: "column",
+		gap: "xs",
+		children: [titleRow, layout.isCollapsible ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(HeaderDescription, {
+			className: "dataforms-layouts-card__field-header-description",
+			children: description
+		}) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Text$1, {
+			render: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {}),
+			variant: "body-md",
+			className: "dataforms-layouts-card__field-header-description",
+			children: description
+		})]
+	});
 }
-function BodyContent({ data, field, form, onChange, hideLabelFromVision, markWhenOptional, validity, withHeader }) {
-	if (field.children) return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [field.description && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+function BodyContent({ data, field, form, onChange, hideLabelFromVision, markWhenOptional, validity, withHeader, withDescription }) {
+	if (field.children) return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [withDescription && field.description && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 		className: "dataforms-layouts-card__field-description",
 		children: field.description
 	}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(DataFormLayout, {
@@ -51570,6 +51587,8 @@ function FormCardField({ data, field, onChange, hideLabelFromVision, markWhenOpt
 		label = fieldDefinition.label;
 		withHeader = !!label && layout.withHeader;
 	}
+	const description = field.children ? field.description : void 0;
+	const isDescriptionInHeader = withHeader && layout.withHeader && layout.descriptionVisibility === "always";
 	const bodyContent = /* @__PURE__ */ (0, import_jsx_runtime.jsx)(BodyContent, {
 		data,
 		field,
@@ -51578,7 +51597,8 @@ function FormCardField({ data, field, onChange, hideLabelFromVision, markWhenOpt
 		hideLabelFromVision,
 		markWhenOptional,
 		validity,
-		withHeader
+		withHeader,
+		withDescription: !isDescriptionInHeader
 	});
 	const headingLevel = layout.withHeader ? layout.headingLevel : void 0;
 	const collapsibleHeadingProps = headingLevel ? {
@@ -51589,6 +51609,7 @@ function FormCardField({ data, field, onChange, hideLabelFromVision, markWhenOpt
 		data,
 		fields,
 		label,
+		description: isDescriptionInHeader ? description : void 0,
 		layout,
 		isOpen: isCollapsible ? !!isOpen : true,
 		touched,
