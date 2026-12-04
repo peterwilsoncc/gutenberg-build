@@ -309,34 +309,60 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 		children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_primitives.Path, { d: "M10 6.5L15 12L10 17.5" })
 	});
 
-// packages/preferences/build-module/components/preference-toggle-menu-item/index.mjs
-	function PreferenceToggleMenuItem({ scope, name, label, info, messageActivated, messageDeactivated, shortcut, handleToggling = true, onToggle = () => null, disabled = false }) {
+// packages/preferences/build-module/hooks/use-preference-toggle.mjs
+/**
+	* Reads a boolean preference and returns a callback that toggles it and
+	* announces the change to screen readers. Shared by the menu items that toggle
+	* a preference, which render their own menu parts.
+	*
+	* @param options                    Options of the preference.
+	* @param options.scope              Scope of the preference.
+	* @param options.name               Name of the preference.
+	* @param options.label              Label of the preference.
+	* @param options.messageActivated   Message announced on activation.
+	* @param options.messageDeactivated Message announced on deactivation.
+	* @param options.toggle             Toggles the preference, instead of the store.
+	* @return Whether the preference is active, and the callback toggling it.
+	*/
+	function usePreferenceToggle({ scope, name, label, messageActivated, messageDeactivated, toggle: toggleProp }) {
 		const isActive = (0, _wordpress_data.useSelect)((select) => !!select(store).get(scope, name), [scope, name]);
-		const { toggle } = (0, _wordpress_data.useDispatch)(store);
-		const speakMessage = () => {
-			if (isActive) {
-				const message = messageDeactivated || (0, _wordpress_i18n.sprintf)(
-					/** translators: %s: preference name, e.g. 'Fullscreen mode' */
-					(0, _wordpress_i18n.__)("Preference deactivated - %s"),
-					label
-				);
-				(0, _wordpress_a11y.speak)(message);
-			} else {
-				const message = messageActivated || (0, _wordpress_i18n.sprintf)(
-					/** translators: %s: preference name, e.g. 'Fullscreen mode' */
-					(0, _wordpress_i18n.__)("Preference activated - %s"),
-					label
-				);
-				(0, _wordpress_a11y.speak)(message);
-			}
+		const { toggle: togglePreference } = (0, _wordpress_data.useDispatch)(store);
+		function toggle() {
+			if (toggleProp) toggleProp();
+			else togglePreference(scope, name);
+			if (isActive) (0, _wordpress_a11y.speak)(messageDeactivated || (0, _wordpress_i18n.sprintf)(
+				/** translators: %s: preference name, e.g. 'Fullscreen mode' */
+				(0, _wordpress_i18n.__)("Preference deactivated - %s"),
+				label
+			));
+			else (0, _wordpress_a11y.speak)(messageActivated || (0, _wordpress_i18n.sprintf)(
+				/** translators: %s: preference name, e.g. 'Fullscreen mode' */
+				(0, _wordpress_i18n.__)("Preference activated - %s"),
+				label
+			));
+		}
+		return {
+			isActive,
+			toggle
 		};
+	}
+
+// packages/preferences/build-module/components/preference-toggle-menu-item/index.mjs
+	function PreferenceToggleMenuItem({ scope, name, label, info, messageActivated, messageDeactivated, shortcut, handleToggling = true, onToggle, disabled = false }) {
+		const { isActive, toggle } = usePreferenceToggle({
+			scope,
+			name,
+			label,
+			messageActivated,
+			messageDeactivated,
+			toggle: handleToggling ? void 0 : () => {}
+		});
 		return /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.MenuItem, {
 			icon: isActive ? check_default : null,
 			isSelected: isActive,
 			onClick: () => {
-				onToggle();
-				if (handleToggling) toggle(scope, name);
-				speakMessage();
+				onToggle?.();
+				toggle();
 			},
 			role: "menuitemcheckbox",
 			info,
@@ -510,7 +536,8 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 		PreferenceToggleControl,
 		PreferencesModal,
 		PreferencesModalSection: Section,
-		PreferencesModalTabs
+		PreferencesModalTabs,
+		usePreferenceToggle
 	});
 
 exports.PreferenceToggleMenuItem = PreferenceToggleMenuItem;

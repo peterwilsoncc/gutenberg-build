@@ -472,12 +472,12 @@ react_dom = __toESM(react_dom, 1);
 	*
 	* @see https://github.com/WordPress/gutenberg/blob/HEAD/packages/data/README.md#createReduxStore
 	*/
-	const store$19 = (0, _wordpress_data.createReduxStore)(STORE_NAME$1, {
+	const store$18 = (0, _wordpress_data.createReduxStore)(STORE_NAME$1, {
 		reducer: reducer_default,
 		actions: actions_exports$1,
 		selectors: selectors_exports$1
 	});
-	(0, _wordpress_data.register)(store$19);
+	(0, _wordpress_data.register)(store$18);
 
 // node_modules/.store/clsx@2.1.1-XOLP1vUL9vEGfpiXm37fAw/node_modules/clsx/dist/clsx.mjs
 	function r(e) {
@@ -725,8 +725,8 @@ react_dom = __toESM(react_dom, 1);
 		const context = (0, _wordpress_plugins.usePluginContext)();
 		const icon = iconProp || context.icon;
 		const identifier = identifierProp || `${context.name}/${name}`;
-		const isSelected = (0, _wordpress_data.useSelect)((select) => select(store$19).getActiveComplementaryArea(scope) === identifier, [identifier, scope]);
-		const { enableComplementaryArea, disableComplementaryArea } = (0, _wordpress_data.useDispatch)(store$19);
+		const isSelected = (0, _wordpress_data.useSelect)((select) => select(store$18).getActiveComplementaryArea(scope) === identifier, [identifier, scope]);
+		const { enableComplementaryArea, disableComplementaryArea } = (0, _wordpress_data.useDispatch)(store$18);
 		return /* @__PURE__ */ (0, react_jsx_runtime.jsx)(ComponentToUse, {
 			icon: selectedIcon && isSelected ? selectedIcon : icon,
 			"aria-controls": identifier.replace("/", ":"),
@@ -895,7 +895,7 @@ react_dom = __toESM(react_dom, 1);
 	function useAdjustComplementaryListener(scope, identifier, activeArea, isActive, isSmall) {
 		const previousIsSmallRef = (0, _wordpress_element.useRef)(false);
 		const shouldOpenWhenNotSmallRef = (0, _wordpress_element.useRef)(false);
-		const { enableComplementaryArea, disableComplementaryArea } = (0, _wordpress_data.useDispatch)(store$19);
+		const { enableComplementaryArea, disableComplementaryArea } = (0, _wordpress_data.useDispatch)(store$18);
 		(0, _wordpress_element.useEffect)(() => {
 			if (isActive && isSmall && !previousIsSmallRef.current) {
 				disableComplementaryArea(scope);
@@ -921,7 +921,7 @@ react_dom = __toESM(react_dom, 1);
 		const identifier = identifierProp || `${context.name}/${name}`;
 		const [isReady, setIsReady] = (0, _wordpress_element.useState)(false);
 		const { isLoading, isActive, isPinned, activeArea, isSmall, isLarge, showIconLabels } = (0, _wordpress_data.useSelect)((select) => {
-			const { getActiveComplementaryArea, isComplementaryAreaLoading, isItemPinned } = select(store$19);
+			const { getActiveComplementaryArea, isComplementaryAreaLoading, isItemPinned } = select(store$18);
 			const { get } = select(_wordpress_preferences.store);
 			const _activeArea = getActiveComplementaryArea(scope);
 			return {
@@ -937,7 +937,7 @@ react_dom = __toESM(react_dom, 1);
 		const hasMenuItem = useHasComplementaryAreaMenuItem(scope, name);
 		const isMobileViewport = (0, _wordpress_compose.useViewportMatch)("medium", "<");
 		useAdjustComplementaryListener(scope, identifier, activeArea, isActive, isSmall);
-		const { enableComplementaryArea, disableComplementaryArea, pinItem, unpinItem } = (0, _wordpress_data.useDispatch)(store$19);
+		const { enableComplementaryArea, disableComplementaryArea, pinItem, unpinItem } = (0, _wordpress_data.useDispatch)(store$18);
 		(0, _wordpress_element.useEffect)(() => {
 			if (isActiveByDefault && activeArea === void 0 && !isSmall) enableComplementaryArea(scope, identifier);
 			else if (activeArea === void 0 && isSmall) disableComplementaryArea(scope);
@@ -17031,7 +17031,7 @@ Icon: ButtonIcon });
 	* @return {Object} Action creator.
 	*/
 	const closeGeneralSidebar = () => ({ registry }) => {
-		registry.dispatch(store$19).disableComplementaryArea(STORE_NAME);
+		registry.dispatch(store$18).disableComplementaryArea(STORE_NAME);
 	};
 	/**
 	* Action that handles moving a block between widget areas
@@ -17948,7 +17948,7 @@ Icon: ButtonIcon });
 		});
 	}
 	function SidebarContent({ hasSelectedNonAreaBlock, currentArea, isGeneralSidebarOpen, selectedWidgetAreaBlock }) {
-		const { enableComplementaryArea } = (0, _wordpress_data.useDispatch)(store$19);
+		const { enableComplementaryArea } = (0, _wordpress_data.useDispatch)(store$18);
 		(0, _wordpress_element.useEffect)(() => {
 			if (hasSelectedNonAreaBlock && currentArea === WIDGET_AREAS_IDENTIFIER && isGeneralSidebarOpen) enableComplementaryArea("core/edit-widgets", BLOCK_INSPECTOR_IDENTIFIER);
 			if (!hasSelectedNonAreaBlock && currentArea === BLOCK_INSPECTOR_IDENTIFIER && isGeneralSidebarOpen) enableComplementaryArea("core/edit-widgets", WIDGET_AREAS_IDENTIFIER);
@@ -17990,7 +17990,7 @@ Icon: ButtonIcon });
 	function Sidebar() {
 		const { currentArea, hasSelectedNonAreaBlock, isGeneralSidebarOpen, selectedWidgetAreaBlock } = (0, _wordpress_data.useSelect)((select) => {
 			const { getSelectedBlock, getBlock, getBlockParentsByBlockName } = select(_wordpress_block_editor.store);
-			const { getActiveComplementaryArea } = select(store$19);
+			const { getActiveComplementaryArea } = select(store$18);
 			const selectedBlock = getSelectedBlock();
 			const activeArea = getActiveComplementaryArea(store.name);
 			let currentSelection = activeArea;
@@ -18010,7 +18010,7 @@ Icon: ButtonIcon });
 				selectedWidgetAreaBlock: widgetAreaBlock
 			};
 		}, []);
-		const { enableComplementaryArea } = (0, _wordpress_data.useDispatch)(store$19);
+		const { enableComplementaryArea } = (0, _wordpress_data.useDispatch)(store$18);
 		const onTabSelect = (0, _wordpress_element.useCallback)((newSelectedTabId) => {
 			if (!!newSelectedTabId) enableComplementaryArea(store.name, newSelectedTabId);
 		}, [enableComplementaryArea]);
@@ -18366,34 +18366,26 @@ Icon: ButtonIcon });
 
 // packages/edit-widgets/build-module/components/more-menu/more-menu-preference-item.mjs
 	const SCOPE = "core/edit-widgets";
+	const { usePreferenceToggle } = unlock(_wordpress_preferences.privateApis);
 	/**
 	* Renders a menu item toggling a preference between true and false.
 	*
-	* Duplicates `PreferenceToggleMenuItem` of the preferences package, which
-	* cannot render the parts of the menu itself: `@wordpress/ui` is bundled into
-	* each package, so its parts only share their context within one package.
+	* The preferences package cannot render this item itself: `@wordpress/ui` is
+	* bundled into each package, so its parts only share their context within one
+	* package. The state, toggling and announcement come from the preferences
+	* package instead.
 	*/
 	function MoreMenuPreferenceItem({ name, label, info, messageActivated, messageDeactivated }) {
-		const isActive = (0, _wordpress_data.useSelect)((select) => !!select(_wordpress_preferences.store).get(SCOPE, name), [name]);
-		const { toggle } = (0, _wordpress_data.useDispatch)(_wordpress_preferences.store);
-		function speakMessage() {
-			if (isActive) (0, _wordpress_a11y.speak)(messageDeactivated || (0, _wordpress_i18n.sprintf)(
-				/** translators: %s: preference name, e.g. 'Fullscreen mode' */
-				(0, _wordpress_i18n.__)("Preference deactivated - %s"),
-				label
-			));
-			else (0, _wordpress_a11y.speak)(messageActivated || (0, _wordpress_i18n.sprintf)(
-				/** translators: %s: preference name, e.g. 'Fullscreen mode' */
-				(0, _wordpress_i18n.__)("Preference activated - %s"),
-				label
-			));
-		}
+		const { isActive, toggle } = usePreferenceToggle({
+			scope: SCOPE,
+			name,
+			label,
+			messageActivated,
+			messageDeactivated
+		});
 		return /* @__PURE__ */ (0, react_jsx_runtime.jsxs)(CheckboxItem, {
 			checked: isActive,
-			onCheckedChange: () => {
-				toggle(SCOPE, name);
-				speakMessage();
-			},
+			onCheckedChange: toggle,
 			children: [/* @__PURE__ */ (0, react_jsx_runtime.jsx)(ItemLabel, { children: label }), info ? /* @__PURE__ */ (0, react_jsx_runtime.jsx)(ItemDescription, { children: info }) : null]
 		});
 	}
@@ -18681,7 +18673,7 @@ Icon: ButtonIcon });
 		const isHugeViewport = (0, _wordpress_compose.useViewportMatch)("huge", ">=");
 		const { setIsInserterOpened, setIsListViewOpened, closeGeneralSidebar } = (0, _wordpress_data.useDispatch)(store);
 		const { hasBlockBreadCrumbsEnabled, hasSidebarEnabled, isInserterOpened, isListViewOpened } = (0, _wordpress_data.useSelect)((select) => ({
-			hasSidebarEnabled: !!select(store$19).getActiveComplementaryArea(store.name),
+			hasSidebarEnabled: !!select(store$18).getActiveComplementaryArea(store.name),
 			isInserterOpened: !!select(store).isInserterOpened(),
 			isListViewOpened: !!select(store).isListViewOpened(),
 			hasBlockBreadCrumbsEnabled: !!select(_wordpress_preferences.store).get("core/edit-widgets", "showBlockBreadcrumbs")

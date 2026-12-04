@@ -1,4 +1,4 @@
-(function(exports, _wordpress_element, _wordpress_block_library, _wordpress_widgets, _wordpress_blocks, _wordpress_data, _wordpress_preferences, _wordpress_components, _wordpress_theme, _wordpress_a11y, _wordpress_i18n, react, _wordpress_compose, _wordpress_hooks, react_jsx_runtime, _wordpress_core_data, _wordpress_block_editor, _wordpress_media_utils, _wordpress_keycodes, _wordpress_primitives, _wordpress_keyboard_shortcuts, _wordpress_is_shallow_equal, _wordpress_private_apis, _wordpress_dom, react_dom) {
+(function(exports, _wordpress_element, _wordpress_block_library, _wordpress_widgets, _wordpress_blocks, _wordpress_data, _wordpress_preferences, _wordpress_components, _wordpress_theme, _wordpress_a11y, _wordpress_i18n, react, _wordpress_compose, _wordpress_hooks, react_jsx_runtime, _wordpress_core_data, _wordpress_block_editor, _wordpress_media_utils, _wordpress_keycodes, _wordpress_primitives, _wordpress_keyboard_shortcuts, _wordpress_private_apis, _wordpress_is_shallow_equal, _wordpress_dom, react_dom) {
 
 "use strict";
 // \0rolldown/runtime.js
@@ -16241,36 +16241,31 @@ Icon: ButtonIcon });
 		});
 	}
 
+// packages/customize-widgets/build-module/lock-unlock.mjs
+	const { lock, unlock } = (0, _wordpress_private_apis.__dangerousOptInToUnstableAPIsOnlyForCoreModules)("I acknowledge private features are not for use in themes or plugins and doing so will break in the next version of WordPress.", "@wordpress/customize-widgets");
+
 // packages/customize-widgets/build-module/components/more-menu/more-menu-preference-item.mjs
 	const SCOPE = "core/customize-widgets";
+	const { usePreferenceToggle } = unlock(_wordpress_preferences.privateApis);
 	/**
 	* Renders a menu item toggling a preference between true and false.
 	*
-	* Duplicates `PreferenceToggleMenuItem` of the preferences package, which
-	* cannot render the parts of the menu itself: `@wordpress/ui` is bundled into
-	* each package, so its parts only share their context within one package.
+	* The preferences package cannot render this item itself: `@wordpress/ui` is
+	* bundled into each package, so its parts only share their context within one
+	* package. The state, toggling and announcement come from the preferences
+	* package instead.
 	*/
 	function MoreMenuPreferenceItem({ name, label, info, messageActivated, messageDeactivated }) {
-		const isActive = (0, _wordpress_data.useSelect)((select) => !!select(_wordpress_preferences.store).get(SCOPE, name), [name]);
-		const { toggle } = (0, _wordpress_data.useDispatch)(_wordpress_preferences.store);
-		function speakMessage() {
-			if (isActive) (0, _wordpress_a11y.speak)(messageDeactivated || (0, _wordpress_i18n.sprintf)(
-				/** translators: %s: preference name, e.g. 'Fullscreen mode' */
-				(0, _wordpress_i18n.__)("Preference deactivated - %s"),
-				label
-			));
-			else (0, _wordpress_a11y.speak)(messageActivated || (0, _wordpress_i18n.sprintf)(
-				/** translators: %s: preference name, e.g. 'Fullscreen mode' */
-				(0, _wordpress_i18n.__)("Preference activated - %s"),
-				label
-			));
-		}
+		const { isActive, toggle } = usePreferenceToggle({
+			scope: SCOPE,
+			name,
+			label,
+			messageActivated,
+			messageDeactivated
+		});
 		return /* @__PURE__ */ (0, react_jsx_runtime.jsxs)(CheckboxItem, {
 			checked: isActive,
-			onCheckedChange: () => {
-				toggle(SCOPE, name);
-				speakMessage();
-			},
+			onCheckedChange: toggle,
 			children: [/* @__PURE__ */ (0, react_jsx_runtime.jsx)(ItemLabel, { children: label }), info ? /* @__PURE__ */ (0, react_jsx_runtime.jsx)(ItemDescription, { children: info }) : null]
 		});
 	}
@@ -16661,9 +16656,6 @@ Icon: ButtonIcon });
 			}
 		}, [focusedWidgetIdRef, selectBlock]);
 	}
-
-// packages/customize-widgets/build-module/lock-unlock.mjs
-	const { lock, unlock } = (0, _wordpress_private_apis.__dangerousOptInToUnstableAPIsOnlyForCoreModules)("I acknowledge private features are not for use in themes or plugins and doing so will break in the next version of WordPress.", "@wordpress/customize-widgets");
 
 // packages/customize-widgets/build-module/components/sidebar-block-editor/sidebar-editor-provider.mjs
 	const { ExperimentalBlockEditorProvider } = unlock(_wordpress_block_editor.privateApis);
@@ -17544,5 +17536,5 @@ exports.store = store;
 Object.defineProperty(exports, '__esModule', { value: true });
 (window.wp ||= {}).customizeWidgets = exports;
 return exports;
-})({}, window.wp.element, window.wp.blockLibrary, window.wp.widgets, window.wp.blocks, window.wp.data, window.wp.preferences, window.wp.components, window.wp.theme, window.wp.a11y, window.wp.i18n, window.React, window.wp.compose, window.wp.hooks, window.ReactJSXRuntime, window.wp.coreData, window.wp.blockEditor, window.wp.mediaUtils, window.wp.keycodes, window.wp.primitives, window.wp.keyboardShortcuts, window.wp.isShallowEqual, window.wp.privateApis, window.wp.dom, window.ReactDOM);
+})({}, window.wp.element, window.wp.blockLibrary, window.wp.widgets, window.wp.blocks, window.wp.data, window.wp.preferences, window.wp.components, window.wp.theme, window.wp.a11y, window.wp.i18n, window.React, window.wp.compose, window.wp.hooks, window.ReactJSXRuntime, window.wp.coreData, window.wp.blockEditor, window.wp.mediaUtils, window.wp.keycodes, window.wp.primitives, window.wp.keyboardShortcuts, window.wp.privateApis, window.wp.isShallowEqual, window.wp.dom, window.ReactDOM);
 //# sourceMappingURL=index.js.map
