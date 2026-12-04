@@ -93429,11 +93429,11 @@ If there's a particular need for this, please submit a feature request at https:
 	/**
 	* Renders the post preview action as a menu item.
 	*
-	* @param {Object}   props                     The component props.
-	* @param {boolean}  props.forceIsAutosaveable Whether to force autosave.
-	* @param {Function} props.onPreview           The callback function for the preview event.
+	* @param props                     The component props.
+	* @param props.forceIsAutosaveable Whether to force autosave.
+	* @param props.onPreview           The callback function for the preview event.
 	*
-	* @return {React.ReactNode} The rendered menu item.
+	* @return The rendered menu item.
 	*/
 	function PostPreviewMenuItem({ forceIsAutosaveable, onPreview }) {
 		const previewProps = usePostPreviewProps({
@@ -93462,14 +93462,14 @@ If there's a particular need for this, please submit a feature request at https:
 	* to the actual preview link. The button is not rendered if the post
 	* is not viewable and disabled if the post is not saveable.
 	*
-	* @param {Object}   props                     The component props.
-	* @param {string}   props.className           The class name for the button.
-	* @param {string}   props.textContent         The text content for the button.
-	* @param {boolean}  props.forceIsAutosaveable Whether to force autosave.
-	* @param {string}   props.role                The role attribute for the button.
-	* @param {Function} props.onPreview           The callback function for preview event.
+	* @param props                     The component props.
+	* @param props.className           The class name for the button.
+	* @param props.textContent         The text content for the button.
+	* @param props.forceIsAutosaveable Whether to force autosave.
+	* @param props.role                The role attribute for the button.
+	* @param props.onPreview           The callback function for preview event.
 	*
-	* @return {React.ReactNode} The rendered button component.
+	* @return The rendered button component.
 	*/
 	function PostPreviewButton({ className, textContent, forceIsAutosaveable, role, onPreview }) {
 		const previewProps = usePostPreviewProps({
@@ -96496,10 +96496,10 @@ If there's a particular need for this, please submit a feature request at https:
 /**
 	* Wrapper component that renders its children only if the post can be trashed.
 	*
-	* @param {Object}          props          The component props.
-	* @param {React.ReactNode} props.children The child components.
+	* @param props          The component props.
+	* @param props.children The child components.
 	*
-	* @return {React.ReactNode} The rendered child components or null if the post can't be trashed.
+	* @return The rendered child components or null if the post can't be trashed.
 	*/
 	function PostTrashCheck({ children }) {
 		const { canTrashPost } = (0, _wordpress_data.useSelect)((select) => {
@@ -96523,8 +96523,9 @@ If there's a particular need for this, please submit a feature request at https:
 /**
 	* Displays the Post Trash Button and Confirm Dialog in the Editor.
 	*
-	* @param {?{onActionPerformed: Object}} An object containing the onActionPerformed function.
-	* @return {React.ReactNode} The rendered PostTrash component.
+	* @param props                   Component props.
+	* @param props.onActionPerformed Callback invoked after trash/delete action.
+	* @return The rendered PostTrash component.
 	*/
 	function PostTrash({ onActionPerformed }) {
 		const registry = (0, _wordpress_data.useRegistry)();
@@ -104216,23 +104217,6 @@ If there's a particular need for this, please submit a feature request at https:
 	}
 
 // packages/editor/build-module/components/upload-progress-snackbar/tracker.mjs
-/**
-	* A minimal in-memory tracker for in-flight media uploads that happen outside
-	* the `@wordpress/upload-media` store (i.e. the traditional / non-CSM upload
-	* path). The editor's `mediaUpload` wrapper writes to it; the
-	* `UploadProgressSnackbar` reads from it.
-	*
-	* State shape: { total, completed, pending: string[] }
-	* - `total`: total files registered in the current session.
-	* - `completed`: files that have finished (succeeded OR errored).
-	* - `pending`: remaining filenames in submission order.
-	*
-	* The tracker holds at most one "session" at a time — if a new batch starts
-	* while one is in progress, its files are appended to the existing session.
-	*
-	* Files that failed are tallied separately from the session state, which is
-	* discarded once the session ends. See `getFailureCount`.
-	*/
 	let state = null;
 	/**
 	* Running tally of files that finished by failing, counted since the editor
@@ -104240,8 +104224,6 @@ If there's a particular need for this, please submit a feature request at https:
 	* `completed` and `pending` inside `state`: `state` is cleared the moment a
 	* session finishes, which is exactly when a consumer needs to know whether
 	* anything actually uploaded. It only ever grows; see `getFailureCount`.
-	*
-	* @type {number}
 	*/
 	let cumulativeFailures = 0;
 	const listeners = /* @__PURE__ */ new Set();
@@ -104251,7 +104233,7 @@ If there's a particular need for this, please submit a feature request at https:
 	/**
 	* Registers a new batch of files that have started uploading.
 	*
-	* @param {string[]} filenames Filenames in submission order.
+	* @param filenames Filenames in submission order.
 	*/
 	function addFiles(filenames) {
 		if (!filenames.length) return;
@@ -104270,7 +104252,7 @@ If there's a particular need for this, please submit a feature request at https:
 	/**
 	* Advances the tracker by a number of successfully uploaded files.
 	*
-	* @param {number} count Number of files that finished since the last call.
+	* @param count Number of files that finished since the last call.
 	*/
 	function advance(count) {
 		finish(count, 0);
@@ -104282,7 +104264,7 @@ If there's a particular need for this, please submit a feature request at https:
 	* but they are also tallied so consumers can tell an empty queue that uploaded
 	* everything from one that uploaded nothing.
 	*
-	* @param {number} [count] Number of files that failed since the last call.
+	* @param count Number of files that failed since the last call.
 	*/
 	function advanceFailed(count = 1) {
 		finish(count, count);
@@ -104290,8 +104272,8 @@ If there's a particular need for this, please submit a feature request at https:
 	/**
 	* Advances the tracker by a number of finished files.
 	*
-	* @param {number} count  Number of files that finished since the last call.
-	* @param {number} failed How many of those files failed.
+	* @param count  Number of files that finished since the last call.
+	* @param failed How many of those files failed.
 	*/
 	function finish(count, failed) {
 		if (!state || count <= 0) return;
