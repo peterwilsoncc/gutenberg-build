@@ -34990,6 +34990,7 @@ Icon: ButtonIcon });
 		isMatch: (paragraphs) => {
 			return paragraphs.every((attributes) => {
 				const element = (0, _wordpress_rich_text.__unstableCreateElement)(document, attributes.content);
+				if (element.querySelector("sup[data-fn]")) return false;
 				const text = element.innerText || "";
 				const links = element.querySelectorAll("a");
 				return text.length <= 30 && links.length <= 1;
