@@ -49996,18 +49996,19 @@ Icon: ButtonIcon });
 			...showDefaultRatios ? defaultOptions || [] : [],
 			...themeOptions || []
 		];
-		const canSetAspectRatio = !multiGallerySelection && aspectRatioOptions.length > 1;
-		if (isViewportStyleState && !(isFlexLayout || canSetAspectRatio)) return null;
 		const viewportStyle = isViewportStyleState ? getViewportGalleryStyle(attributes.style, viewport) : {};
+		const baseAspectRatio = aspectRatio || "auto";
+		const hasViewportAspectRatio = isViewportStyleState && Object.hasOwn(viewportStyle, "aspectRatio") && typeof viewportStyle.aspectRatio === "string" && !!viewportStyle.aspectRatio;
+		const activeAspectRatio = hasViewportAspectRatio ? viewportStyle.aspectRatio : baseAspectRatio;
+		const aspectRatioItems = addUnavailableItem(aspectRatioOptions, activeAspectRatio);
+		const canSetAspectRatio = !multiGallerySelection && (aspectRatioItems.length > 1 || hasViewportAspectRatio);
+		if (isViewportStyleState && !(isFlexLayout || canSetAspectRatio)) return null;
 		const baseColumns = isValidGalleryColumns(columns) ? columns : void 0;
 		const baseImageCrop = typeof imageCrop === "boolean" ? imageCrop : true;
-		const baseAspectRatio = aspectRatio || "auto";
 		const hasViewportColumns = isViewportStyleState && Object.hasOwn(viewportStyle, "columns") && isValidGalleryColumns(viewportStyle.columns);
 		const hasViewportImageCrop = isViewportStyleState && Object.hasOwn(viewportStyle, "imageCrop") && typeof viewportStyle.imageCrop === "boolean";
-		const hasViewportAspectRatio = isViewportStyleState && Object.hasOwn(viewportStyle, "aspectRatio") && typeof viewportStyle.aspectRatio === "string" && !!viewportStyle.aspectRatio;
 		const activeColumns = hasViewportColumns ? viewportStyle.columns : baseColumns;
 		const activeImageCrop = hasViewportImageCrop ? viewportStyle.imageCrop : baseImageCrop;
-		const activeAspectRatio = hasViewportAspectRatio ? viewportStyle.aspectRatio : baseAspectRatio;
 		const currentOrder = appliedSort && appliedSort.clientIds.length === innerBlockImages.length && appliedSort.clientIds.every((id, index) => innerBlockImages[index].clientId === id) ? appliedSort.order : null;
 		const displayedImageCount = isDynamic ? dynamic.dynamicMedia.length : innerBlockImages.length;
 		let hasLightboxImages;
@@ -50229,14 +50230,15 @@ Icon: ButtonIcon });
 					children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(SelectControl, {
 						label: (0, _wordpress_i18n.__)("Aspect ratio"),
 						description: (0, _wordpress_i18n.__)("Set a consistent aspect ratio for all images in the gallery."),
-						value: aspectRatioOptions.find((item) => item.value === activeAspectRatio) ?? aspectRatioOptions[0],
-						items: aspectRatioOptions,
+						value: aspectRatioItems.find((item) => item.value === activeAspectRatio) ?? null,
+						items: aspectRatioItems,
 						onValueChange: (item) => {
 							if (item && item.value !== activeAspectRatio) setAspectRatio(item.value);
 						},
-						children: aspectRatioOptions.map((item, index) => /* @__PURE__ */ (0, react_jsx_runtime.jsx)(SelectControl.Item, {
+						children: aspectRatioItems.map((item, index) => /* @__PURE__ */ (0, react_jsx_runtime.jsx)(SelectControl.Item, {
 							value: item,
 							label: item.label,
+							disabled: item.disabled,
 							children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(SelectControl.ItemLabel, { children: item.label })
 						}, `${item.value}-${index}`))
 					})
