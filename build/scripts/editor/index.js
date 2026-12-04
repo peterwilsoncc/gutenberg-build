@@ -93973,7 +93973,7 @@ If there's a particular need for this, please submit a feature request at https:
 			const mostUsedTerms = select(_wordpress_core_data.store).getEntityRecords("taxonomy", taxonomy.slug, DEFAULT_QUERY$2);
 			return {
 				_terms: mostUsedTerms,
-				showTerms: mostUsedTerms?.length >= MIN_MOST_USED_TERMS
+				showTerms: (mostUsedTerms?.length ?? 0) >= MIN_MOST_USED_TERMS
 			};
 		}, [taxonomy.slug]);
 		if (!showTerms) return null;
@@ -94001,8 +94001,6 @@ If there's a particular need for this, please submit a feature request at https:
 /**
 	* Shared reference to an empty array for cases where it is important to avoid
 	* returning a new array reference on every invocation.
-	*
-	* @type {Array<any>}
 	*/
 	const EMPTY_ARRAY$5 = [];
 	const DEFAULT_QUERY$1 = {
@@ -94016,9 +94014,9 @@ If there's a particular need for this, please submit a feature request at https:
 	/**
 	* Maps a term record to the `{ value, label }` shape the select works with.
 	*
-	* @param {Object} term The term record.
+	* @param term The term record.
 	*
-	* @return {{value: string, label: string}} The select item.
+	* @return The select item.
 	*/
 	const termToItem = (term) => ({
 		value: String(term.id),
@@ -94040,10 +94038,10 @@ If there's a particular need for this, please submit a feature request at https:
 	/**
 	* Renders a flat term selector component.
 	*
-	* @param {Object} props      The component props.
-	* @param {string} props.slug The slug of the taxonomy.
+	* @param props      The component props.
+	* @param props.slug The slug of the taxonomy.
 	*
-	* @return {React.ReactNode} The rendered flat term selector component.
+	* @return The rendered flat term selector component.
 	*/
 	function FlatTermSelector({ slug }) {
 		const [values, setValues] = (0, _wordpress_element.useState)(EMPTY_ARRAY$5);
@@ -94116,9 +94114,10 @@ If there's a particular need for this, please submit a feature request at https:
 				const newTerm = await saveEntityRecord("taxonomy", slug, { name }, { throwOnError: true });
 				return termToItem(newTerm);
 			} catch (error) {
-				if (error.code !== "term_exists") throw error;
+				const err = error;
+				if (err.code !== "term_exists") throw error;
 				return {
-					value: String(error.data.term_id),
+					value: String(err.data.term_id),
 					label: name
 				};
 			}
@@ -94161,7 +94160,7 @@ If there's a particular need for this, please submit a feature request at https:
 			if ((await Promise.all(names.map((name) => createTerm(name)))).includes(true)) (0, _wordpress_a11y.speak)(termAddedLabel, "assertive");
 		}
 		function onKeyDownCapture(event) {
-			const { target } = event;
+			const target = event.target;
 			if (event.key !== "Enter" || event.nativeEvent.isComposing || event.keyCode === 229 || !hasCreateAction || !inputValue.trim() || target.getAttribute("role") !== "combobox" || target.getAttribute("aria-activedescendant")) return;
 			event.preventDefault();
 			onInputValueChange("");
@@ -94391,10 +94390,10 @@ If there's a particular need for this, please submit a feature request at https:
 	/**
 	* Sort Terms by Selected.
 	*
-	* @param {Object[]} termsTree Array of terms in tree format.
-	* @param {number[]} terms     Selected terms.
+	* @param termsTree Array of terms in tree format.
+	* @param terms     Selected terms.
 	*
-	* @return {Object[]} Sorted array of terms.
+	* @return Sorted array of terms.
 	*/
 	function sortBySelected(termsTree, terms) {
 		const selectedTerms = new Set(terms);
@@ -94411,28 +94410,28 @@ If there's a particular need for this, please submit a feature request at https:
 	/**
 	* Find term by parent id or name.
 	*
-	* @param {Object[]}      terms  Array of Terms.
-	* @param {number|string} parent id.
-	* @param {string}        name   Term name.
-	* @return {Object} Term object.
+	* @param terms  Array of Terms.
+	* @param parent id.
+	* @param name   Term name.
+	* @return Term object.
 	*/
 	function findTerm(terms, parent, name) {
 		return terms.find((term) => {
-			return (!term.parent && !parent || parseInt(term.parent) === parseInt(parent)) && (0, _wordpress_html_entities.decodeEntities)(term.name).toLowerCase() === name.toLowerCase();
+			return (!term.parent && !parent || parseInt(String(term.parent)) === parseInt(String(parent))) && (0, _wordpress_html_entities.decodeEntities)(term.name).toLowerCase() === name.toLowerCase();
 		});
 	}
 	/**
 	* Get filter matcher function.
 	*
-	* @param {string} filterValue Filter value.
-	* @return {(function(Object): (Object|boolean))} Matcher function.
+	* @param filterValue Filter value.
+	* @return Matcher function.
 	*/
 	function getFilterMatcher(filterValue) {
 		const normalizedFilterValue = normalizeTextString(filterValue);
 		const matchTermsForFilter = (originalTerm) => {
 			if ("" === filterValue) return originalTerm;
 			const term = { ...originalTerm };
-			if (term.children.length > 0) term.children = term.children.map(matchTermsForFilter).filter((child) => child);
+			if (term.children.length > 0) term.children = term.children.map(matchTermsForFilter).filter((child) => !!child);
 			if (-1 !== normalizeTextString((0, _wordpress_html_entities.decodeEntities)(term.name)).indexOf(normalizedFilterValue) || term.children.length > 0) return term;
 			return false;
 		};
@@ -94441,16 +94440,13 @@ If there's a particular need for this, please submit a feature request at https:
 	/**
 	* Hierarchical term selector.
 	*
-	* @param {Object} props      Component props.
-	* @param {string} props.slug Taxonomy slug.
-	* @return {Element}        Hierarchical term selector component.
+	* @param props      Component props.
+	* @param props.slug Taxonomy slug.
+	* @return Hierarchical term selector component.
 	*/
 	function HierarchicalTermSelector({ slug }) {
 		const [adding, setAdding] = (0, _wordpress_element.useState)(false);
 		const [formName, setFormName] = (0, _wordpress_element.useState)("");
-		/**
-		* @type {[number|'', Function]}
-		*/
 		const [formParent, setFormParent] = (0, _wordpress_element.useState)("");
 		const [showForm, setShowForm] = (0, _wordpress_element.useState)(false);
 		const [filterValue, setFilterValue] = (0, _wordpress_element.useState)("");
@@ -94482,7 +94478,7 @@ If there's a particular need for this, please submit a feature request at https:
 		const availableTermsTree = (0, _wordpress_element.useMemo)(() => sortBySelected(buildTermsTree(availableTerms), terms), [availableTerms]);
 		const shownTerms = (0, _wordpress_element.useMemo)(() => {
 			if ("" === deferredFilterValue) return availableTermsTree;
-			return availableTermsTree.map(getFilterMatcher(deferredFilterValue)).filter((term) => term);
+			return availableTermsTree.map(getFilterMatcher(deferredFilterValue)).filter((term) => !!term);
 		}, [availableTermsTree, deferredFilterValue]);
 		const resultCount = getResultCount(shownTerms);
 		(0, _wordpress_element.useEffect)(() => {
@@ -94501,21 +94497,22 @@ If there's a particular need for this, please submit a feature request at https:
 		/**
 		* Update terms for post.
 		*
-		* @param {number[]} termIds Term ids.
+		* @param termIds Term ids.
 		*/
 		const onUpdateTerms = (termIds) => {
 			editPost({ [taxonomy.rest_base]: termIds });
 		};
 		const onToggleTerm = (0, _wordpress_compose.useEvent)((termId) => {
-			const id = parseInt(termId, 10);
-			onUpdateTerms(selectedTerms.has(id) ? terms.filter((term) => term !== id) : [...terms, id]);
+			onUpdateTerms(selectedTerms.has(termId) ? terms.filter((term) => term !== termId) : [...terms, termId]);
 		});
 		if (!hasAssignAction) return null;
 		/**
 		* Append new term.
 		*
-		* @param {Object} term Term object.
-		* @return {Promise} A promise that resolves to save term object.
+		* @param term        Term object.
+		* @param term.name   Term name.
+		* @param term.parent Optional parent term id.
+		* @return A promise that resolves to save term object.
 		*/
 		const addTerm = (term) => {
 			return saveEntityRecord("taxonomy", slug, term, { throwOnError: true });
@@ -94526,7 +94523,7 @@ If there's a particular need for this, please submit a feature request at https:
 		/**
 		* Handler for changing form parent.
 		*
-		* @param {number|''} parentId Parent post id.
+		* @param parentId Parent post id.
 		*/
 		const onChangeFormParent = (parentId) => {
 			setFormParent(parentId);
@@ -94601,7 +94598,7 @@ If there's a particular need for this, please submit a feature request at https:
 				}),
 				/* @__PURE__ */ (0, react_jsx_runtime.jsx)("div", {
 					className: "editor-post-taxonomies__hierarchical-terms-list",
-					tabIndex: "0",
+					tabIndex: 0,
 					role: "group",
 					"aria-label": groupLabel,
 					children: shownTerms.map((term) => /* @__PURE__ */ (0, react_jsx_runtime.jsx)(TermRow, {
@@ -95197,10 +95194,10 @@ If there's a particular need for this, please submit a feature request at https:
 /**
 	* Wrapper component that renders its children only if post has a sticky action.
 	*
-	* @param {Object}          props          Props.
-	* @param {React.ReactNode} props.children Children to be rendered.
+	* @param props          Props.
+	* @param props.children Children to be rendered.
 	*
-	* @return {React.ReactNode} The component to be rendered or null if post type is not 'post' or hasStickyAction is false.
+	* @return The component to be rendered or null if post type is not 'post' or hasStickyAction is false.
 	*/
 	function PostStickyCheck({ children }) {
 		const { hasStickyAction, postType } = (0, _wordpress_data.useSelect)((select) => {
@@ -95217,7 +95214,7 @@ If there's a particular need for this, please submit a feature request at https:
 /**
 	* Renders the PostSticky component. It provides a checkbox control for the sticky post feature.
 	*
-	* @return {React.ReactNode} The rendered component.
+	* @return The rendered component.
 	*/
 	function PostSticky() {
 		const postSticky = (0, _wordpress_data.useSelect)((select) => {
@@ -95500,6 +95497,14 @@ If there's a particular need for this, please submit a feature request at https:
 
 // packages/editor/build-module/components/post-taxonomies/index.mjs
 	const identity = (x) => x;
+	/**
+	* Renders the taxonomies associated with a post.
+	*
+	* @param props                 The component props.
+	* @param props.taxonomyWrapper The wrapper function for each taxonomy component.
+	*
+	* @return An array of JSX elements representing the visible taxonomies.
+	*/
 	function PostTaxonomies({ taxonomyWrapper = identity }) {
 		const { postType, taxonomies } = (0, _wordpress_data.useSelect)((select) => {
 			return {
@@ -95517,10 +95522,10 @@ If there's a particular need for this, please submit a feature request at https:
 /**
 	* Renders the children components only if the current post type has taxonomies.
 	*
-	* @param {Object}          props          The component props.
-	* @param {React.ReactNode} props.children The children components to render.
+	* @param props          The component props.
+	* @param props.children The children components to render.
 	*
-	* @return {React.ReactNode} The rendered children components or null if the current post type has no taxonomies.
+	* @return The rendered children components or null if the current post type has no taxonomies.
 	*/
 	function PostTaxonomiesCheck({ children }) {
 		if (!(0, _wordpress_data.useSelect)((select) => {
@@ -95534,11 +95539,11 @@ If there's a particular need for this, please submit a feature request at https:
 /**
 	* Renders a panel for a specific taxonomy.
 	*
-	* @param {Object}          props          The component props.
-	* @param {Object}          props.taxonomy The taxonomy object.
-	* @param {React.ReactNode} props.children The child components.
+	* @param props          The component props.
+	* @param props.taxonomy The taxonomy object.
+	* @param props.children The child components.
 	*
-	* @return {React.ReactNode} The rendered taxonomy panel.
+	* @return The rendered taxonomy panel.
 	*/
 	function TaxonomyPanel({ taxonomy, children }) {
 		const slug = taxonomy?.slug;
@@ -95564,7 +95569,7 @@ If there's a particular need for this, please submit a feature request at https:
 	/**
 	* Component that renders the post taxonomies panel.
 	*
-	* @return {React.ReactNode} The rendered component.
+	* @return The rendered component.
 	*/
 	function PostTaxonomies$1() {
 		return /* @__PURE__ */ (0, react_jsx_runtime.jsx)(PostTaxonomiesCheck, { children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(PostTaxonomies, { taxonomyWrapper: (content, taxonomy) => {
