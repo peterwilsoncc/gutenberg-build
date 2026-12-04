@@ -77455,7 +77455,7 @@ The screen with id ${screen.id} will not be added.`);
 			}]));
 		}, [matrix]);
 	}
-	function UnforwardedResizableBox({ className, children, showHandle = true, __experimentalShowTooltip: showTooltip = false, __experimentalTooltipProps: tooltipProps = {}, ...props }, ref) {
+	function UnforwardedResizableBox({ className, children, showHandle = true, handleWrapperClass, __experimentalShowTooltip: showTooltip = false, __experimentalTooltipProps: tooltipProps = {}, ...props }, ref) {
 		const resizableRef = (0, _wordpress_element.useRef)(null);
 		const mergedRef = (0, _wordpress_compose.useMergeRefs)([ref, resizableRef]);
 		const handleStyles = useHandleStyles(resizableRef, showHandle);
@@ -77463,6 +77463,7 @@ The screen with id ${screen.id} will not be added.`);
 			className: clsx("components-resizable-box__container", showHandle && "has-show-handle", className),
 			handleComponent: Object.fromEntries(Object.keys(HANDLE_CLASSES).map((key) => [key, /* @__PURE__ */ (0, react_jsx_runtime.jsx)("div", { tabIndex: -1 }, key)])),
 			handleClasses: HANDLE_CLASSES,
+			handleWrapperClass: clsx("components-resizable-box__handle-wrapper", handleWrapperClass),
 			handleStyles,
 			ref: mergedRef,
 			...props,

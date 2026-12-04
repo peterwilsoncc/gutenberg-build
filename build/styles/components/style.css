@@ -3138,7 +3138,7 @@ body.rtl .components-panel__body-toggle.components-button .dashicons-arrow-right
   height: 23px;
   z-index: 2;
 }
-.components-resizable-box__container.has-show-handle .components-resizable-box__handle {
+.components-resizable-box__container.has-show-handle > .components-resizable-box__handle-wrapper > .components-resizable-box__handle {
   display: block;
 }
 .components-resizable-box__handle > div {
