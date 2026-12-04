@@ -58453,7 +58453,7 @@ Icon: ButtonIcon });
 							return (0, _wordpress_blocks.createBlock)("core/list-item", { content: (0, _wordpress_rich_text.toHTMLString)({ value: result }) });
 						});
 					}
-					return (0, _wordpress_blocks.createBlock)("core/list", { anchor: blockAttributes.anchor }, childBlocks);
+					return (0, _wordpress_blocks.createBlock)("core/list", { anchor: blockAttributes[0]?.anchor }, childBlocks);
 				}
 			},
 			{
@@ -76507,7 +76507,7 @@ Icon: ButtonIcon });
 			transform: (attributes) => {
 				return (0, _wordpress_blocks.createBlock)("core/pullquote", {
 					value: (0, _wordpress_rich_text.toHTMLString)({ value: (0, _wordpress_rich_text.join)(attributes.map(({ content }) => (0, _wordpress_rich_text.create)({ html: content })), "\n") }),
-					anchor: attributes.anchor
+					anchor: attributes[0]?.anchor
 				});
 			}
 		}, {
