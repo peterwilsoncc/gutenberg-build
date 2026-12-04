@@ -624,6 +624,13 @@ iframe[name=editor-canvas] {
   display: none;
 }
 
+.block-editor-block-tools__grid-visualizer {
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+  pointer-events: none;
+}
+
 .block-editor-block-lock-modal {
   z-index: 1000001;
 }

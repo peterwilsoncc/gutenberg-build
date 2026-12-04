@@ -61646,11 +61646,62 @@ Icon: ButtonIcon });
 
 // packages/block-editor/build-module/components/block-draggable/drag-offset.mjs
 /**
-	* The pointer's offset from a directly dragged block's visual, in pixels in
-	* its owner document. Clear this transient geometry when the drag ends.
+	* Offsets between the pointer and a directly dragged block's top corners,
+	* in its document's viewport coordinates. The corners can have different
+	* vertical offsets after rotation.
 	* DataTransfer cannot supply it during dragover, when its data is protected.
 	*/
 	const blockDragOffsets = /* @__PURE__ */ new WeakMap();
+	/**
+	* Measures the grab point and scales the drag visual about that point.
+	*
+	* @param element       The dragged block.
+	* @param bounds        The block's painted bounds before dragging.
+	* @param event         The drag start event.
+	* @param event.clientX
+	* @param event.clientY
+	* @return The drag transform and offsets from the scaled top corners.
+	*/
+	function getBlockDragGeometry(element, bounds, { clientX, clientY }) {
+		const frame = getLayoutFrame(element);
+		const width = frame ? element.offsetWidth : bounds.width;
+		const height = frame ? element.offsetHeight : bounds.height;
+		const fromCenter = {
+			x: clientX - (bounds.left + bounds.width / 2),
+			y: clientY - (bounds.top + bounds.height / 2),
+			w: 0
+		};
+		const localOffset = frame?.inverse().transformPoint(fromCenter) ?? fromCenter;
+		const grabX = width / 2 + localOffset.x;
+		const grabY = height / 2 + localOffset.y;
+		const dragScale = bounds.height > 200 ? 200 / bounds.height : 1;
+		const offsetFromCorner = (cornerX) => {
+			const vector = {
+				x: (grabX - cornerX) * dragScale,
+				y: grabY * dragScale,
+				w: 0
+			};
+			const { x, y } = frame?.transformPoint(vector) ?? vector;
+			return {
+				x,
+				y
+			};
+		};
+		const { transform, transformOrigin } = element.ownerDocument.defaultView.getComputedStyle(element);
+		const baseTransform = transform && transform !== "none" ? `${transform} ` : "";
+		let dragTransform = `${baseTransform}scale(${dragScale})`;
+		if (dragScale < 1) {
+			const [originX, originY] = transformOrigin.split(" ").map(parseFloat);
+			dragTransform = `${baseTransform}translate(${(grabX - originX) * (1 - dragScale)}px, ${(grabY - originY) * (1 - dragScale)}px) scale(${dragScale})`;
+		}
+		return {
+			transform: dragTransform,
+			offsets: {
+				topLeft: offsetFromCorner(0),
+				topRight: offsetFromCorner(width)
+			}
+		};
+	}
 
 // packages/block-editor/build-module/components/block-list/use-block-props/use-selected-block-event-handlers.mjs
 	const PILE_OFFSET = 8;
@@ -61727,12 +61778,21 @@ Icon: ButtonIcon });
 				ownerDocument.addEventListener("mouseup", restore);
 				ownerDocument.addEventListener("dragend", restore);
 			}
-			function startPile(event, clientIds, rect, inverted) {
+			function startPile(event, clientIds, rect, invertedScale, inverseParentFrame) {
 				const { ownerDocument } = node;
 				const index = clientIds.indexOf(clientId);
 				const backNode = ownerDocument.querySelector(`[data-block="${clientIds[index + 1] ?? clientIds[index - 1]}"]`);
 				const cardScale = ({ width, height }) => Math.min(1, 420 / Math.hypot(width, height));
-				const toTransform = (from, x, y, scale, turn = 0) => `translate(${(x - from.left - from.width * (1 - scale) / 2) * inverted}px, ${(y - from.top - from.height * (1 - scale) / 2) * inverted}px) scale(${scale}) rotate(${turn}deg)`;
+				const toTransform = (from, x, y, scale, turn = 0) => {
+					const offsetX = x - from.left - from.width * (1 - scale) / 2;
+					const offsetY = y - from.top - from.height * (1 - scale) / 2;
+					const offset = inverseParentFrame?.transformPoint({
+						x: offsetX,
+						y: offsetY,
+						w: 0
+					});
+					return `translate(${offset?.x ?? offsetX * invertedScale}px, ${offset?.y ?? offsetY * invertedScale}px) scale(${scale}) rotate(${turn}deg)`;
+				};
 				const left = event.clientX + PILE_OFFSET;
 				const top = event.clientY + PILE_OFFSET;
 				const scale = cardScale(rect);
@@ -61769,9 +61829,16 @@ Icon: ButtonIcon });
 				countBadge.className = "block-editor-block-list__drag-count";
 				countBadge.textContent = String(clientIds.length);
 				ownerDocument.body.appendChild(countBadge);
+				const badgeFrame = inverseParentFrame ? getLayoutFrame(ownerDocument.body)?.inverse() : void 0;
 				function positionCountBadge(clientX, clientY) {
-					countBadge.style.left = `${(clientX + PILE_OFFSET + width) * inverted - 12}px`;
-					countBadge.style.top = `${(clientY + PILE_OFFSET) * inverted - 12}px`;
+					const x = clientX + PILE_OFFSET + width;
+					const y = clientY + PILE_OFFSET;
+					const point = badgeFrame?.transformPoint({
+						x,
+						y
+					});
+					countBadge.style.left = `${(point?.x ?? x * invertedScale) - 12}px`;
+					countBadge.style.top = `${(point?.y ?? y * invertedScale) - 12}px`;
 				}
 				positionCountBadge(event.clientX, event.clientY);
 				return {
@@ -61833,13 +61900,16 @@ Icon: ButtonIcon });
 				ownerDocument.body.appendChild(dragElement);
 				dataTransfer.setDragImage(dragElement, 0, 0);
 				const rect = node.getBoundingClientRect();
+				const useGridGeometry = !!node.closest(".is-layout-grid");
+				const inverseParentFrame = useGridGeometry ? getLayoutFrame(node.parentElement)?.inverse() : void 0;
+				const dragGeometry = useGridGeometry && isDirectBlockDrag ? getBlockDragGeometry(node, rect, event) : void 0;
 				const id = node.id;
 				const clone = node.cloneNode();
 				clone.style.display = "none";
 				node.id = null;
 				node.after(clone);
 				let _scale = 1;
-				{
+				if (!useGridGeometry) {
 					let parentElement = node;
 					while (parentElement = parentElement.parentElement) {
 						const { scale } = defaultView.getComputedStyle(parentElement);
@@ -61849,7 +61919,7 @@ Icon: ButtonIcon });
 						}
 					}
 				}
-				const inverted = 1 / _scale;
+				const invertedScale = 1 / _scale;
 				const originalNodeProperties = {};
 				for (const property of [
 					"transform",
@@ -61870,19 +61940,32 @@ Icon: ButtonIcon });
 				node.style.position = "relative";
 				node.style.top = `0px`;
 				node.style.left = `0px`;
-				const originX = event.clientX - rect.left;
-				const originY = event.clientY - rect.top;
-				const dragScale = rect.height > 200 ? 200 / rect.height : 1;
-				if (isDirectBlockDrag) blockDragOffsets.set(node, {
-					left: originX * dragScale,
-					right: (rect.width - originX) * dragScale,
-					top: originY * dragScale
-				});
 				node.style.zIndex = "1000";
-				node.style.transformOrigin = `${originX * inverted}px ${originY * inverted}px`;
 				node.style.transition = "transform 0.2s ease-out";
-				node.style.transform = `scale(${dragScale})`;
-				node.style.opacity = "0.9";
+				if (isDirectBlockDrag) {
+					node.style.opacity = "0.9";
+					if (dragGeometry) {
+						blockDragOffsets.set(node, dragGeometry.offsets);
+						node.style.transform = dragGeometry.transform;
+					} else {
+						const originX = originClientX - rect.left;
+						const originY = originClientY - rect.top;
+						const dragScale = rect.height > 200 ? 200 / rect.height : 1;
+						const y = originY * dragScale;
+						blockDragOffsets.set(node, {
+							topLeft: {
+								x: originX * dragScale,
+								y
+							},
+							topRight: {
+								x: (originX - rect.width) * dragScale,
+								y
+							}
+						});
+						node.style.transformOrigin = `${originX * invertedScale}px ${originY * invertedScale}px`;
+						node.style.transform = `scale(${dragScale})`;
+					}
+				}
 				if (isColorTransparent(defaultView.getComputedStyle(node).backgroundColor)) {
 					let bgColor = "transparent";
 					let parentElement = node;
@@ -61895,7 +61978,7 @@ Icon: ButtonIcon });
 					}
 					node.style.backgroundColor = bgColor;
 				}
-				const pile = isMultiSelectionDrag ? startPile(event, clientIds, rect, inverted) : void 0;
+				const pile = isMultiSelectionDrag ? startPile(event, clientIds, rect, invertedScale, inverseParentFrame) : void 0;
 				let hasStarted = false;
 				let lastClientX = originClientX;
 				let lastClientY = originClientY;
@@ -61924,11 +62007,16 @@ Icon: ButtonIcon });
 					const scrollTop = defaultView.scrollY;
 					const scrollLeft = defaultView.scrollX;
 					const scrollTopDelta = scrollTop - originScrollTop;
-					const scrollLeftDelta = scrollLeft - originScrollLeft;
-					const topDelta = pointerYDelta + scrollTopDelta;
-					const leftDelta = pointerXDelta + scrollLeftDelta;
-					node.style.top = `${topDelta * inverted}px`;
-					node.style.left = `${leftDelta * inverted}px`;
+					const x = pointerXDelta + (scrollLeft - originScrollLeft);
+					const y = pointerYDelta + scrollTopDelta;
+					if (inverseParentFrame) {
+						const { a, b, c, d } = inverseParentFrame;
+						node.style.top = `${b * x + d * y}px`;
+						node.style.left = `${a * x + c * y}px`;
+					} else {
+						node.style.top = `${y * invertedScale}px`;
+						node.style.left = `${x * invertedScale}px`;
+					}
 					pile?.move(lastClientX, lastClientY);
 				}
 				function endOnMouseMove(e) {
@@ -122140,7 +122228,15 @@ If there's a particular need for this, please submit a feature request at https:
 				contentBoxSpy.disconnect();
 			};
 		}, [gridElement]);
+		const anchor = (0, _wordpress_element.useMemo)(() => ({
+			getBoundingClientRect() {
+				const { left, top } = gridElement.getBoundingClientRect();
+				return new window.DOMRect(left, top);
+			},
+			contextElement: gridElement
+		}), [gridElement]);
 		return /* @__PURE__ */ (0, react_jsx_runtime.jsx)(cover_default, {
+			...isManualGrid && { anchor },
 			className: clsx("block-editor-grid-visualizer", {
 				"is-dropping-allowed": isDragging,
 				"is-manual-grid": isManualGrid
@@ -122279,28 +122375,29 @@ If there's a particular need for this, please submit a feature request at https:
 				isRightToLeft: grid.ownerDocument.defaultView.getComputedStyle(grid).direction === "rtl"
 			};
 			const { columns, rows, isRightToLeft } = tracksRef.current;
-			const bounds = dropZone.getBoundingClientRect();
-			const left = (isRightToLeft ? bounds.right - event.clientX : event.clientX - bounds.left) * dropZone.offsetWidth / bounds.width;
-			const top = (event.clientY - bounds.top) * dropZone.offsetHeight / bounds.height;
+			let { clientX, clientY } = event;
 			const blockElement = refsMap.get(srcClientId);
 			const dragOffset = blockElement ? blockDragOffsets.get(blockElement) : void 0;
-			let inlineOffset = 0;
-			let topOffset = 0;
 			if (dragOffset && blockElement) {
-				inlineOffset = isRightToLeft ? dragOffset.right : dragOffset.left;
-				topOffset = dragOffset.top;
+				let { x, y } = dragOffset[isRightToLeft ? "topRight" : "topLeft"];
 				const frame = blockElement.ownerDocument.defaultView?.frameElement;
 				if (frame && frame.ownerDocument === dropZone.ownerDocument) {
 					const frameBounds = frame.getBoundingClientRect();
-					inlineOffset *= frameBounds.width / frame.offsetWidth;
-					topOffset *= frameBounds.height / frame.offsetHeight;
+					x *= frameBounds.width / frame.offsetWidth;
+					y *= frameBounds.height / frame.offsetHeight;
 				}
-				inlineOffset *= dropZone.offsetWidth / bounds.width;
-				topOffset *= dropZone.offsetHeight / bounds.height;
+				clientX -= x;
+				clientY -= y;
 			}
-			const getTrack = (tracks, position, offset) => dragOffset ? getClosestTrack(tracks, position - offset) + 1 : tracks.findIndex((track, index) => position <= (track.end + (tracks[index + 1]?.start ?? 1e400)) / 2) + 1;
-			const column = getTrack(columns, left, inlineOffset);
-			const row = getTrack(rows, top, topOffset);
+			const layoutFrame = getLayoutFrame(grid);
+			const bounds = getLayoutRect(dropZone, layoutFrame);
+			if (!bounds.width || !bounds.height) return;
+			const { x, y } = toLayoutPoint(layoutFrame, clientX, clientY);
+			const left = (isRightToLeft ? bounds.right - x : x - bounds.left) * dropZone.offsetWidth / bounds.width;
+			const top = (y - bounds.top) * dropZone.offsetHeight / bounds.height;
+			const getTrack = (tracks, position) => dragOffset ? getClosestTrack(tracks, position) + 1 : tracks.findIndex((track, index) => position <= (track.end + (tracks[index + 1]?.start ?? 1e400)) / 2) + 1;
+			const column = getTrack(columns, left);
+			const row = getTrack(rows, top);
 			if (!column || !row) return;
 			if (dropCacheRef.current?.clientIds !== clientIds || dropCacheRef.current.gridElement !== gridElement || dropCacheRef.current.gridInfo !== gridInfo) dropCacheRef.current = {
 				clientIds,
