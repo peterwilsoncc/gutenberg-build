@@ -93225,10 +93225,10 @@ If there's a particular need for this, please submit a feature request at https:
 	* If the post is already published or the user doesn't have the
 	* capability to publish, it returns null.
 	*
-	* @param {Object}          props          Component properties.
-	* @param {React.ReactNode} props.children Children to be rendered.
+	* @param props          Component properties.
+	* @param props.children Children to be rendered.
 	*
-	* @return {React.ReactNode} The rendered child elements or null if the post is already published or the user doesn't have the capability to publish.
+	* @return The rendered child elements or null if the post is already published or the user doesn't have the capability to publish.
 	*/
 	function PostPendingStatusCheck({ children }) {
 		const { hasPublishAction, isPublished } = (0, _wordpress_data.useSelect)((select) => {
@@ -95557,9 +95557,9 @@ If there's a particular need for this, please submit a feature request at https:
 	/**
 	* Diffs two strings into a list of `{ value, added?, removed? }` change parts.
 	*
-	* @param {string} oldValue The previous string.
-	* @param {string} newValue The next string.
-	* @return {Array<Object>} The diff change parts.
+	* @param oldValue The previous string.
+	* @param newValue The next string.
+	* @return The diff change parts.
 	*/
 	function getDiff(oldValue, newValue) {
 		if (Math.max(oldValue.length, newValue.length) <= STRING_TOO_LARGE_THRESHOLD) return diffChars(oldValue, newValue);
@@ -95654,9 +95654,9 @@ If there's a particular need for this, please submit a feature request at https:
 	*/
 	function PostTextEditor() {
 		const instanceId = (0, _wordpress_compose.useInstanceId)(PostTextEditor);
-		const textareaRef = (0, _wordpress_element.useRef)();
-		const previousValueRef = (0, _wordpress_element.useRef)();
-		const selectionRef = (0, _wordpress_element.useRef)();
+		const textareaRef = (0, _wordpress_element.useRef)(null);
+		const previousValueRef = (0, _wordpress_element.useRef)(void 0);
+		const selectionRef = (0, _wordpress_element.useRef)(void 0);
 		const { value, type, id } = (0, _wordpress_data.useSelect)((select) => {
 			const { getCurrentPostType, getCurrentPostId, getEditedPostContent } = select(store);
 			return {
@@ -113130,23 +113130,24 @@ If there's a particular need for this, please submit a feature request at https:
 				return action.context === context;
 			});
 			if (onActionPerformed) for (let i = 0; i < actions.length; ++i) {
-				if (actions[i].callback) {
-					const existingCallback = actions[i].callback;
+				const action = actions[i];
+				if ("callback" in action && action.callback) {
+					const existingCallback = action.callback;
 					actions[i] = {
-						...actions[i],
+						...action,
 						callback: (items, argsObject) => {
 							existingCallback(items, {
 								...argsObject,
 								onActionPerformed: (_items) => {
 									if (argsObject?.onActionPerformed) argsObject.onActionPerformed(_items);
-									onActionPerformed(actions[i].id, _items);
+									onActionPerformed(action.id, _items);
 								}
 							});
 						}
 					};
 				}
-				if (actions[i].RenderModal) {
-					const ExistingRenderModal = actions[i].RenderModal;
+				if ("RenderModal" in action && action.RenderModal) {
+					const ExistingRenderModal = action.RenderModal;
 					actions[i] = {
 						...actions[i],
 						RenderModal: (props) => {
@@ -113154,7 +113155,7 @@ If there's a particular need for this, please submit a feature request at https:
 								...props,
 								onActionPerformed: (_items) => {
 									if (props.onActionPerformed) props.onActionPerformed(_items);
-									onActionPerformed(actions[i].id, _items);
+									onActionPerformed(action.id, _items);
 								}
 							});
 						}
@@ -113268,13 +113269,13 @@ If there's a particular need for this, please submit a feature request at https:
 	/**
 	* Renders a title of the post type and the available quick actions available within a 3-dot dropdown.
 	*
-	* @param {Object}          props                     - Component props.
-	* @param {string}          [props.postType]          - The post type string.
-	* @param {string|string[]} [props.postId]            - The post id or list of post ids.
-	* @param {boolean}         [props.hideActions]       - Whether to hide the actions. False by default.
-	* @param {Function}        [props.onActionPerformed] - A callback function for when a quick action is performed.
-	* @param {Function}        [props.onClose]           - A callback function for when the close button is clicked.
-	* @return {React.ReactNode} The rendered component.
+	* @param props                   - Component props.
+	* @param props.postType          - The post type string.
+	* @param props.postId            - The post id or list of post ids.
+	* @param props.hideActions       - Whether to hide the actions. False by default.
+	* @param props.onActionPerformed - A callback function for when a quick action is performed.
+	* @param props.onClose           - A callback function for when the close button is clicked.
+	* @return The rendered component.
 	*/
 	function PostCardPanel({ postType, postId, hideActions = false, onActionPerformed, onClose }) {
 		const postIds = (0, _wordpress_element.useMemo)(() => Array.isArray(postId) ? postId : [postId], [postId]);
@@ -113298,7 +113299,7 @@ If there's a particular need for this, please submit a feature request at https:
 				_title = (["wp_template", "wp_template_part"].includes(postType) ? getTemplateInfo({
 					template: _record,
 					templateTypes
-				}) : {})?.title || _record?.title;
+				}) : {})?.title || _record?.title || "";
 			}
 			return {
 				postTitle: _title,
@@ -113354,7 +113355,7 @@ If there's a particular need for this, please submit a feature request at https:
 				children: (0, _wordpress_i18n.sprintf)(
 					/** translators: %s: Name of the plural post type e.g: "Posts". */
 					(0, _wordpress_i18n.__)("Changes will be applied to all selected %s."),
-					labels?.name?.toLowerCase()
+					labels?.name?.toLowerCase() ?? ""
 				)
 			})]
 		});
@@ -114010,9 +114011,9 @@ If there's a particular need for this, please submit a feature request at https:
 	/**
 	* Filter all patterns and return only the ones that are compatible with the current template.
 	*
-	* @param {Array}  patterns An array of patterns.
-	* @param {Object} template The current template. Required values are `area`, `name`, and `slug`.
-	* @return {Array} Array of patterns that are compatible with the current template.
+	* @param patterns An array of patterns.
+	* @param template The current template. Required values are `area`, `name`, and `slug`.
+	* @return Array of patterns that are compatible with the current template.
 	*/
 	function filterPatterns(patterns, template) {
 		const filterOutDuplicatesByName = (currentItem, index, items) => index === items.findIndex((item) => currentItem.name === item.name);
