@@ -91468,7 +91468,7 @@ If there's a particular need for this, please submit a feature request at https:
 	* );
 	* ```
 	*
-	* @return {React.ReactNode} The rendered component.
+	* @return The rendered component.
 	*/
 	function PluginMoreMenuItem(props) {
 		const context = (0, _wordpress_plugins.usePluginContext)();
@@ -91514,7 +91514,7 @@ If there's a particular need for this, please submit a feature request at https:
 	* );
 	* ```
 	*
-	* @return {React.ReactNode} The rendered component.
+	* @return The rendered component.
 	*/
 	const PluginPostPublishPanel = ({ children, className, title, initialOpen = false, icon }) => {
 		const { icon: pluginIcon } = (0, _wordpress_plugins.usePluginContext)();
@@ -91529,9 +91529,6 @@ If there's a particular need for this, please submit a feature request at https:
 	PluginPostPublishPanel.Slot = Slot$8;
 
 // packages/editor/build-module/components/plugin-post-status-info/index.mjs
-/**
-	* Defines as extensibility slot for the Summary panel.
-	*/
 	const { Fill: Fill$5, Slot: Slot$7 } = (0, _wordpress_components.createSlotFill)("PluginPostStatusInfo");
 	/**
 	* Renders a row in the Summary panel of the Document sidebar.
@@ -91574,7 +91571,7 @@ If there's a particular need for this, please submit a feature request at https:
 	* );
 	* ```
 	*
-	* @return {React.ReactNode} The rendered component.
+	* @return The rendered component.
 	*/
 	const PluginPostStatusInfo = ({ children, className }) => /* @__PURE__ */ (0, react_jsx_runtime.jsx)(Fill$5, { children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.PanelRow, {
 		className,
@@ -91615,7 +91612,7 @@ If there's a particular need for this, please submit a feature request at https:
 	* );
 	* ```
 	*
-	* @return {React.ReactNode} The rendered component.
+	* @return The rendered component.
 	*/
 	const PluginPrePublishPanel = ({ children, className, title, initialOpen = false, icon }) => {
 		const { icon: pluginIcon } = (0, _wordpress_plugins.usePluginContext)();
@@ -91664,7 +91661,7 @@ If there's a particular need for this, please submit a feature request at https:
 	* } );
 	* ```
 	*
-	* @return {React.ReactNode} The rendered menu item component.
+	* @return The rendered menu item component.
 	*/
 	function PluginPreviewMenuItem(props) {
 		const context = (0, _wordpress_plugins.usePluginContext)();
@@ -91805,7 +91802,7 @@ If there's a particular need for this, please submit a feature request at https:
 	* );
 	* ```
 	*
-	* @return {React.ReactNode} The rendered component.
+	* @return The rendered component.
 	*/
 	function PluginSidebarMoreMenuItem(props) {
 		const { as, ...itemProps } = props;
@@ -105198,11 +105195,11 @@ If there's a particular need for this, please submit a feature request at https:
 	* The command is registered both globally for search and contextually for block
 	* selection, so keeping it in one place ensures the label and callback stay aligned.
 	*
-	* @param {Object}   options                                               Command options.
-	* @param {boolean}  options.disableContentOnlyForPatternsAndTemplateParts Whether content-only editing is disabled for patterns and template parts.
-	* @param {Function} options.stopEditingContentOnlySection                 Stops editing the current content-only section before changing the setting.
-	* @param {Function} options.updateEditorSettings                          Updates the editor settings.
-	* @return {Object} The command configuration.
+	* @param options                                               Command options.
+	* @param options.disableContentOnlyForPatternsAndTemplateParts Whether content-only editing is disabled for patterns and template parts.
+	* @param options.stopEditingContentOnlySection                 Stops editing the current content-only section before changing the setting.
+	* @param options.updateEditorSettings                          Updates the editor settings.
+	* @return The command configuration.
 	*/
 	function getTogglePatternEditingCommand({ disableContentOnlyForPatternsAndTemplateParts, stopEditingContentOnlySection, updateEditorSettings }) {
 		return {
