@@ -60973,7 +60973,7 @@ Icon: ButtonIcon });
 			if (context === "accessibility") {
 				const { originalName } = attributes;
 				const originalBlockType = originalName ? (0, _wordpress_blocks.getBlockType)(originalName) : void 0;
-				if (originalBlockType) return originalBlockType.settings.title || originalName;
+				if (originalBlockType) return originalBlockType.title || originalName;
 				return "";
 			}
 		},
