@@ -47571,14 +47571,14 @@ const WidgetInfotip = (0, import_element.forwardRef)(function UnforwardedWidgetI
 
 // packages/widget-dashboard/build-module/components/widget-header/use-is-truncated.mjs
 const FIT_TOLERANCE = .05;
-function measure(element, slack) {
-	const range = document.createRange();
+function measureOverflow(element) {
+	const range = element.ownerDocument.createRange();
 	range.selectNodeContents(element);
-	return (typeof range.getBoundingClientRect === "function" ? range.getBoundingClientRect().width - element.getBoundingClientRect().width : element.scrollWidth - element.clientWidth) > slack + FIT_TOLERANCE;
+	return typeof range.getBoundingClientRect === "function" ? range.getBoundingClientRect().width - element.getBoundingClientRect().width : element.scrollWidth - element.clientWidth;
 }
 /**
-* Whether a single-line element clips its text: the ref to observe, then the
-* answer.
+* Whether a single-line element clips its text: the ref to observe, the
+* answer, then how many pixels of text are clipped.
 *
 * @param reclaim Width a control shown only while clipped gives back, so it
 *                cannot keep the text clipped.
@@ -47586,12 +47586,15 @@ function measure(element, slack) {
 function useIsTruncated(reclaim = 0) {
 	const [element, setElement] = (0, import_element.useState)(null);
 	const [isTruncated, setIsTruncated] = (0, import_element.useState)(false);
+	const [overflow, setOverflow] = (0, import_element.useState)(0);
 	const isTruncatedRef = (0, import_element.useRef)(false);
 	const reclaimRef = (0, import_element.useRef)(reclaim);
 	const update = (0, import_element.useCallback)((target) => {
-		const next = measure(target, isTruncatedRef.current ? reclaimRef.current : 0);
+		const measured = measureOverflow(target);
+		const next = measured > (isTruncatedRef.current ? reclaimRef.current : 0) + FIT_TOLERANCE;
 		isTruncatedRef.current = next;
 		setIsTruncated(next);
+		setOverflow(Math.max(0, measured));
 	}, []);
 	const observeRef = (0, import_compose.useResizeObserver)(([{ target }]) => update(target));
 	const measureRef = (0, import_element.useCallback)((node) => {
@@ -47616,7 +47619,11 @@ function useIsTruncated(reclaim = 0) {
 			isActive = false;
 		};
 	}, [element, update]);
-	return [measureRef, isTruncated];
+	return [
+		measureRef,
+		isTruncated,
+		overflow
+	];
 }
 
 // packages/widget-dashboard/build-module/components/widget-header/widget-header-fit.mjs
@@ -47797,10 +47804,10 @@ var widget_header_module_default = {
 function WidgetHeader({ widgetType, titleId, showIdentity = false, overlay = false, editMode = false, children }) {
 	const [headerWidth, setHeaderWidth] = (0, import_element.useState)(0);
 	const headerMeasureRef = (0, import_compose.useResizeObserver)(([entry]) => setHeaderWidth(entry.contentRect.width));
-	const [identityReserve, setIdentityReserve] = (0, import_element.useState)(0);
+	const [identityWidth, setIdentityWidth] = (0, import_element.useState)(0);
 	const identityMeasureRef = (0, import_compose.useResizeObserver)(([entry]) => {
 		const { columnGap } = getComputedStyle(entry.target.parentElement);
-		setIdentityReserve(entry.contentRect.width + (parseFloat(columnGap) || 0));
+		setIdentityWidth(entry.contentRect.width + (parseFloat(columnGap) || 0));
 	});
 	const [reserved, setReserved] = (0, import_element.useState)({});
 	const registerReserved = (0, import_element.useCallback)((id, width) => {
@@ -47826,7 +47833,9 @@ function WidgetHeader({ widgetType, titleId, showIdentity = false, overlay = fal
 		const { columnGap } = getComputedStyle(entry.target.parentElement);
 		setInfotipReserve(entry.borderBoxSize[0].inlineSize + (parseFloat(columnGap) || 0));
 	});
-	const [titleMeasureRef, isTitleTruncated] = useIsTruncated(widgetType?.help ? 0 : infotipReserve);
+	const [titleMeasureRef, isTitleTruncated, titleOverflow] = useIsTruncated(widgetType?.help ? 0 : infotipReserve);
+	const identityReserve = identityWidth + titleOverflow;
+	const [infotipHasFocus, setInfotipHasFocus] = (0, import_element.useState)(false);
 	const hasIdentity = showIdentity && !!widgetType?.title;
 	const totalReserved = Object.values(reserved).reduce((sum, width) => sum + width, 0);
 	const availableSize = headerWidth > 0 ? headerWidth - (hasIdentity ? identityReserve : 0) - totalReserved : null;
@@ -47840,6 +47849,10 @@ function WidgetHeader({ widgetType, titleId, showIdentity = false, overlay = fal
 			gap: "sm",
 			className: widget_header_module_default.identity,
 			inert: inertValue(editMode),
+			onFocus: () => setInfotipHasFocus(true),
+			onBlur: (event) => {
+				if (!event.currentTarget.contains(event.relatedTarget)) setInfotipHasFocus(false);
+			},
 			children: [
 				widgetType.icon && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 					className: widget_header_module_default.icon,
@@ -47853,10 +47866,10 @@ function WidgetHeader({ widgetType, titleId, showIdentity = false, overlay = fal
 					className: widget_header_module_default.title,
 					children: widgetType.title
 				}),
-				(widgetType.help || isTitleTruncated) && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(WidgetInfotip, {
+				(widgetType.help || isTitleTruncated || infotipHasFocus) && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(WidgetInfotip, {
 					ref: infotipMeasureRef,
 					title: widgetType.title,
-					showTitle: isTitleTruncated,
+					showTitle: isTitleTruncated || !widgetType.help,
 					content: widgetType.help?.content,
 					links: widgetType.help?.links
 				})
@@ -73103,6 +73116,7 @@ function AttributesDropdown({ fields, data, onChange, onOpenChange }) {
 }
 
 // packages/widget-dashboard/build-module/components/widget-attributes/use-inline-fit.mjs
+const EXPAND_BUFFER = 16;
 /**
 * Decides whether the inline attribute controls fit the space the header
 * row can grant its toolbar.
@@ -73113,9 +73127,9 @@ function useInlineFit(options = {}) {
 	const { locked = false } = options;
 	const availableSize = useWidgetHeaderAvailableSize();
 	const [naturalSize, setNaturalSize] = (0, import_element.useState)(0);
+	const [held, setHeld] = (0, import_element.useState)(false);
 	const measureRef = (0, import_compose.useResizeObserver)(([entry]) => setNaturalSize(entry.contentRect.width));
-	const computed = availableSize !== null && naturalSize > 0 && naturalSize > availableSize;
-	const [held, setHeld] = (0, import_element.useState)(computed);
+	const computed = availableSize !== null && naturalSize > 0 && (held ? naturalSize + EXPAND_BUFFER > availableSize : naturalSize > availableSize);
 	if (!locked && held !== computed) setHeld(computed);
 	return {
 		measureRef,
