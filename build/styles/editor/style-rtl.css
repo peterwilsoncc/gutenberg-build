@@ -5939,11 +5939,6 @@ mark.wp-note {
   margin-right: 12px;
 }
 
-.editor-blog-title-dropdown__content .components-popover__content {
-  min-width: 320px;
-  padding: 16px;
-}
-
 .editor-document-bar {
   display: flex;
   align-items: center;
@@ -6930,11 +6925,6 @@ mark.wp-note {
   margin-bottom: 10px;
 }
 
-.editor-post-excerpt__dropdown__content .components-popover__content {
-  min-width: 320px;
-  padding: 16px;
-}
-
 .editor-post-featured-image {
   padding: 0;
 }
@@ -7019,18 +7009,6 @@ mark.wp-note {
 
 [class].editor-post-format__suggestion {
   margin: 4px 0 0 0;
-}
-
-.editor-post-format__dialog .editor-post-format__dialog-content {
-  min-width: 248px;
-  margin: 8px;
-}
-
-.editor-post-last-edited-panel {
-  color: #757575;
-}
-.editor-post-last-edited-panel .components-text {
-  color: inherit;
 }
 
 .editor-post-last-revision__title {
@@ -7655,35 +7633,6 @@ mark.wp-note {
   width: 100%;
 }
 
-.editor-post-status {
-  max-width: 100%;
-}
-.editor-post-status.is-read-only {
-  padding: 6px 12px;
-}
-.editor-post-status .editor-post-status__toggle.editor-post-status__toggle {
-  padding-top: 4px;
-  padding-bottom: 4px;
-}
-
-.editor-change-status__password-fieldset,
-.editor-change-status__publish-date-wrapper {
-  border-top: 1px solid #e0e0e0;
-  padding-top: 16px;
-}
-
-.editor-change-status__content .components-popover__content {
-  min-width: 320px;
-  padding: 16px;
-}
-.editor-change-status__content .editor-change-status__password-legend {
-  padding: 0;
-  margin-bottom: 8px;
-}
-.editor-change-status__content p.components-base-control__help:has(.components-checkbox-control__help) {
-  margin-top: 4px;
-}
-
 .editor-post-sticky__checkbox-control {
   border-top: 1px solid #e0e0e0;
   padding-top: 16px;
@@ -7906,11 +7855,6 @@ textarea.editor-post-text-editor::placeholder {
 }
 .editor-post-url__permalink-visual-label {
   display: block;
-}
-
-.editor-posts-per-page-dropdown__content .components-popover__content {
-  min-width: 320px;
-  padding: 16px;
 }
 
 .editor-post-trash.components-button {
@@ -8146,11 +8090,6 @@ textarea.editor-post-text-editor::placeholder {
 .fields-controls__password {
   border-top: 1px solid #e0e0e0;
   padding-top: 16px;
-}
-
-.editor-site-discussion-dropdown__content .components-popover__content {
-  min-width: 320px;
-  padding: 16px;
 }
 
 .editor-style-book {
