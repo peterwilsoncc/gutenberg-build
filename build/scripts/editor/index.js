@@ -92334,7 +92334,7 @@ If there's a particular need for this, please submit a feature request at https:
 	* checks whether the current post has support for the
 	* above and if the `discussion-panel` panel is enabled.
 	*
-	* @return {React.ReactNode} The rendered PostDiscussionPanel component.
+	* @return The rendered PostDiscussionPanel component.
 	*/
 	function PostDiscussionPanel() {
 		const { isEnabled } = (0, _wordpress_data.useSelect)((select) => {
@@ -92555,10 +92555,10 @@ If there's a particular need for this, please submit a feature request at https:
 	* Wrapper component that renders its children only if the post type supports a featured image
 	* and the theme supports post thumbnails.
 	*
-	* @param {Object}          props          Props.
-	* @param {React.ReactNode} props.children Children to be rendered.
+	* @param props          Props.
+	* @param props.children Children to be rendered.
 	*
-	* @return {React.ReactNode} The rendered component.
+	* @return The rendered component.
 	*/
 	function PostFeaturedImageCheck({ children }) {
 		return /* @__PURE__ */ (0, react_jsx_runtime.jsx)(ThemeSupportCheck, {
@@ -92622,14 +92622,8 @@ If there's a particular need for this, please submit a feature request at https:
 		/**
 		* Generates the featured image alt text for this editing context.
 		*
-		* @param {Object} imageMedia                               The image media object.
-		* @param {string} imageMedia.alt_text                      The alternative text of the image.
-		* @param {Object} imageMedia.media_details                 The media details of the image.
-		* @param {Object} imageMedia.media_details.sizes           The sizes of the image.
-		* @param {Object} imageMedia.media_details.sizes.full      The full size details of the image.
-		* @param {string} imageMedia.media_details.sizes.full.file The file name of the full size image.
-		* @param {string} imageMedia.slug                          The slug of the image.
-		* @return {string} The featured image alt text.
+		* @param imageMedia The image media object.
+		* @return The featured image alt text.
 		*/
 		function getImageDescription(imageMedia) {
 			if (imageMedia.alt_text) return (0, _wordpress_i18n.sprintf)(
@@ -92640,7 +92634,7 @@ If there's a particular need for this, please submit a feature request at https:
 			return (0, _wordpress_i18n.sprintf)(
 				/** Translators: %s: The selected image filename. */
 				(0, _wordpress_i18n.__)("The current image has no alternative text. The file name is: %s"),
-				imageMedia.media_details.sizes?.full?.file || imageMedia.slug
+				imageMedia.media_details.sizes?.full?.file || imageMedia.slug || ""
 			);
 		}
 		function returnFocus(node) {
@@ -92677,8 +92671,8 @@ If there's a particular need for this, please submit a feature request at https:
 								ref: returnFocus,
 								className: !featuredImageId ? "editor-post-featured-image__toggle" : "editor-post-featured-image__preview",
 								onClick: open,
-								"aria-label": !featuredImageId ? null : (0, _wordpress_i18n.__)("Edit or replace the featured image"),
-								"aria-describedby": !featuredImageId ? null : `editor-post-featured-image-${featuredImageId}-describedby`,
+								"aria-label": !featuredImageId ? void 0 : (0, _wordpress_i18n.__)("Edit or replace the featured image"),
+								"aria-describedby": !featuredImageId ? void 0 : `editor-post-featured-image-${featuredImageId}-describedby`,
 								"aria-haspopup": "dialog",
 								disabled: isLoading,
 								accessibleWhenDisabled: true,
@@ -92741,7 +92735,8 @@ If there's a particular need for this, please submit a feature request at https:
 			])
 		};
 	});
-	const applyWithDispatch = (0, _wordpress_data.withDispatch)((dispatch, { noticeOperations }, { select }) => {
+	const applyWithDispatch = (0, _wordpress_data.withDispatch)((dispatch, ownProps, { select }) => {
+		const noticeOperations = ownProps.noticeOperations;
 		const { editPost } = dispatch(store);
 		return {
 			onUpdateImage(image) {
@@ -92768,18 +92763,6 @@ If there's a particular need for this, please submit a feature request at https:
 	});
 	/**
 	* Renders the component for managing the featured image of a post.
-	*
-	* @param {Object}   props                  Props.
-	* @param {number}   props.currentPostId    ID of the current post.
-	* @param {number}   props.featuredImageId  ID of the featured image.
-	* @param {Function} props.onUpdateImage    Function to call when the image is updated.
-	* @param {Function} props.onRemoveImage    Function to call when the image is removed.
-	* @param {Object}   props.media            The media object representing the featured image.
-	* @param {string}   props.postType         Post type.
-	* @param {Element}  props.noticeUI         UI for displaying notices.
-	* @param {Object}   props.noticeOperations Operations for managing notices.
-	*
-	* @return {Element} Component to be rendered .
 	*/
 	var post_featured_image_default = (0, _wordpress_compose.compose)(_wordpress_components.withNotices, applyWithSelect, applyWithDispatch, (0, _wordpress_components.withFilters)("editor.PostFeaturedImage"))(PostFeaturedImage);
 
@@ -92788,10 +92771,10 @@ If there's a particular need for this, please submit a feature request at https:
 	/**
 	* Renders the panel for the post featured image.
 	*
-	* @param {Object}  props               Props.
-	* @param {boolean} props.withPanelBody Whether to include the panel body. Default true.
+	* @param props               Props.
+	* @param props.withPanelBody Whether to include the panel body. Default true.
 	*
-	* @return {React.ReactNode} The component to be rendered.
+	* @return The component to be rendered.
 	* Return Null if the editor panel is disabled for featured image.
 	*/
 	function PostFeaturedImagePanel({ withPanelBody = true }) {
@@ -92819,10 +92802,10 @@ If there's a particular need for this, please submit a feature request at https:
 /**
 	* Component check if there are any post formats.
 	*
-	* @param {Object}          props          The component props.
-	* @param {React.ReactNode} props.children The child elements to render.
+	* @param props          The component props.
+	* @param props.children The child elements to render.
 	*
-	* @return {React.ReactNode} The rendered component or null if post formats are disabled.
+	* @return The rendered component or null if post formats are disabled.
 	*/
 	function PostFormatCheck({ children }) {
 		if ((0, _wordpress_data.useSelect)((select) => select(store).getEditorSettings().disablePostFormats, [])) return null;
@@ -92889,7 +92872,7 @@ If there's a particular need for this, please submit a feature request at https:
 	* <PostFormat />
 	* ```
 	*
-	* @return {React.ReactNode} The rendered PostFormat component.
+	* @return The rendered PostFormat component.
 	*/
 	function PostFormat() {
 		const postFormatSelectorId = `post-format-selector-${(0, _wordpress_compose.useInstanceId)(PostFormat)}`;
@@ -95475,7 +95458,7 @@ If there's a particular need for this, please submit a feature request at https:
 /**
 	* Renders the sync status of a post.
 	*
-	* @return {React.ReactNode} The rendered sync status component.
+	* @return The rendered sync status component.
 	*/
 	function PostSyncStatus() {
 		const { syncStatus, postType } = (0, _wordpress_data.useSelect)((select) => {
