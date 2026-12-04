@@ -53222,6 +53222,7 @@ VisualLabel });
 					break;
 				case "ArrowLeft":
 				case "ArrowRight":
+				case "Tab":
 					dispatch({ type: "RESET" });
 					return;
 				default: return;
