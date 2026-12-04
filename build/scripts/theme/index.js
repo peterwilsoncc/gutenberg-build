@@ -29,16 +29,6 @@
 
 _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 
-// packages/theme/build-module/lock-unlock.mjs
-	const { lock, unlock } = (0, _wordpress_private_apis.__dangerousOptInToUnstableAPIsOnlyForCoreModules)("I acknowledge private features are not for use in themes or plugins and doing so will break in the next version of WordPress.", "@wordpress/theme");
-
-// packages/theme/build-module/context.mjs
-	const ThemeContext = (0, _wordpress_element.createContext)({ resolvedSettings: {
-		color: {},
-		cursor: void 0,
-		cornerRadius: void 0
-	} });
-
 // node_modules/.store/colorjs.io@0.7.1-METd09ReG36PFivDyznZ-w/node_modules/colorjs.io/src/multiply-matrices.js
 /**
 	* Returns the dot product of two vectors each with a length of 3.
@@ -4628,6 +4618,87 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 		}
 	});
 
+// packages/theme/build-module/color-ramps/lib/constants.mjs
+	const WHITE = {
+		space: oklch_default,
+		coords: [
+			1,
+			0,
+			0
+		],
+		alpha: 1
+	};
+	const BLACK = {
+		space: oklch_default,
+		coords: [
+			0,
+			0,
+			0
+		],
+		alpha: 1
+	};
+	const CONTRAST_ROUNDING_MARGIN = .02;
+	const WHITE_TEXT_CONTRAST_MARGIN = 3.1;
+	const ACCENT_SCALE_BASE_LIGHTNESS_THRESHOLDS = {
+		lighter: {
+			min: .2,
+			max: .4
+		},
+		darker: {
+			min: .75,
+			max: .98
+		}
+	};
+	const CONTRAST_EPSILON = .004;
+	const DEFAULT_SEED_COLORS = {
+		background: "#fcfcfc",
+		primary: "#3858e9",
+		info: "#0090ff",
+		success: "#4ab866",
+		caution: "#f0d149",
+		warning: "#f0b849",
+		error: "#cc1818"
+	};
+
+// packages/theme/build-module/default-theme-settings.mjs
+/**
+	* The value that `ThemeProvider` uses for each setting that is neither set nor
+	* inherited. To reset a setting in a nested provider, pass its value from this
+	* object:
+	*
+	* ```jsx
+	* <ThemeProvider
+	* 	color={ { background: DEFAULT_THEME_SETTINGS.color.background } }
+	* />
+	* ```
+	*
+	* WordPress 7.3 and Gutenberg 24.7 add this export to `wp.theme`. Code that
+	* can run on older versions gets `undefined` there, so it must read the export
+	* with a fallback. This includes bundled packages such as
+	* `@wordpress/admin-ui`. See "Resetting a setting to its default" in the
+	* README.
+	*
+	* @since 7.3.0 Introduced in WordPress core.
+	*/
+	const DEFAULT_THEME_SETTINGS = Object.freeze({
+		color: Object.freeze({
+			primary: DEFAULT_SEED_COLORS.primary,
+			background: DEFAULT_SEED_COLORS.background
+		}),
+		cursor: Object.freeze({ control: "pointer" }),
+		cornerRadius: "subtle"
+	});
+
+// packages/theme/build-module/lock-unlock.mjs
+	const { lock, unlock } = (0, _wordpress_private_apis.__dangerousOptInToUnstableAPIsOnlyForCoreModules)("I acknowledge private features are not for use in themes or plugins and doing so will break in the next version of WordPress.", "@wordpress/theme");
+
+// packages/theme/build-module/context.mjs
+	const ThemeContext = (0, _wordpress_element.createContext)({ resolvedSettings: {
+		color: {},
+		cursor: void 0,
+		cornerRadius: void 0
+	} });
+
 // node_modules/.store/memize@2.1.1-roXbtpG2bis3Lggp7SQpAA/node_modules/memize/dist/index.js
 /**
 	* Memize options object.
@@ -4945,48 +5016,6 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 			method: "css"
 		}), oklch_default);
 	}
-
-// packages/theme/build-module/color-ramps/lib/constants.mjs
-	const WHITE = {
-		space: oklch_default,
-		coords: [
-			1,
-			0,
-			0
-		],
-		alpha: 1
-	};
-	const BLACK = {
-		space: oklch_default,
-		coords: [
-			0,
-			0,
-			0
-		],
-		alpha: 1
-	};
-	const CONTRAST_ROUNDING_MARGIN = .02;
-	const WHITE_TEXT_CONTRAST_MARGIN = 3.1;
-	const ACCENT_SCALE_BASE_LIGHTNESS_THRESHOLDS = {
-		lighter: {
-			min: .2,
-			max: .4
-		},
-		darker: {
-			min: .75,
-			max: .98
-		}
-	};
-	const CONTRAST_EPSILON = .004;
-	const DEFAULT_SEED_COLORS = {
-		background: "#fcfcfc",
-		primary: "#3858e9",
-		info: "#0090ff",
-		success: "#4ab866",
-		caution: "#f0d149",
-		warning: "#f0b849",
-		error: "#cc1818"
-	};
 
 // packages/theme/build-module/color-ramps/lib/utils.mjs
 	function getContrastReferences(contrast) {
@@ -6589,7 +6618,7 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 		const primary = hasColor ? color.primary ?? inheritedSettings.color?.primary ?? DEFAULT_SEED_COLORS.primary : void 0;
 		const background = hasColor ? color.background ?? inheritedSettings.color?.background ?? DEFAULT_SEED_COLORS.background : void 0;
 		const cursorControl = cursor?.control ?? inheritedSettings.cursor?.control;
-		const cornerRadiusPreset = cornerRadius ?? inheritedSettings.cornerRadius ?? "subtle";
+		const cornerRadiusPreset = cornerRadius ?? inheritedSettings.cornerRadius ?? DEFAULT_THEME_SETTINGS.cornerRadius;
 		const resolvedSettings = (0, _wordpress_element.useMemo)(() => ({
 			color: {
 				primary,
@@ -6736,7 +6765,7 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 			cursor,
 			cornerRadius
 		});
-		const cornerRadiusPreset = resolvedSettings.cornerRadius ?? "subtle";
+		const cornerRadiusPreset = resolvedSettings.cornerRadius ?? DEFAULT_THEME_SETTINGS.cornerRadius;
 		const onColorWarningsEvent = (0, _wordpress_compose.useEvent)(onColorWarnings);
 		const contextValue = (0, _wordpress_element.useMemo)(() => ({ resolvedSettings }), [resolvedSettings]);
 		const wrapperRef = (0, _wordpress_element.useRef)(null);
@@ -6828,6 +6857,7 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 		}
 	});
 
+exports.DEFAULT_THEME_SETTINGS = DEFAULT_THEME_SETTINGS;
 exports.ThemeProvider = ThemeProvider;
 exports.privateApis = privateApis;
 Object.defineProperty(exports, '__esModule', { value: true });

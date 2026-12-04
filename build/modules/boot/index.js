@@ -9867,13 +9867,6 @@ const ADMIN_THEME_COLORS = /* @__PURE__ */ new Map([
 	}]
 ]);
 /**
-* Background color that seeds a `ThemeProvider` (`color.background`) for the
-* light content area of an admin app, and for UI that belongs to it, such as
-* portaled popovers and modals. It matches the `ThemeProvider` default
-* background seed.
-*/
-const ADMIN_CONTENT_BACKGROUND = "#fcfcfc";
-/**
 * Reads the active WordPress admin color scheme from the `admin-color-*` body
 * class and returns its primary and background colors. Intended to seed a
 * `ThemeProvider` (`color` prop) so the design system matches the user's chosen
@@ -12176,10 +12169,10 @@ function useSyncBodyBackground() {
 // packages/boot/build-module/components/root/content-color.mjs
 /**
 * Seeds the root provider, the content surfaces, and the snackbars that float
-* over them with the content background color instead of the admin color
+* over them with the default background color instead of the admin color
 * scheme's. Nested providers inherit the admin scheme's primary color.
 */
-const CONTENT_COLOR = { background: ADMIN_CONTENT_BACKGROUND };
+const CONTENT_COLOR = { background: import_theme.DEFAULT_THEME_SETTINGS.color.background };
 
 // packages/boot/build-module/components/root/index.mjs
 const STYLE_HASH_ATTRIBUTE$2 = "data-wp-hash";
