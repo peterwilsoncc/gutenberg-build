@@ -90569,10 +90569,10 @@ If there's a particular need for this, please submit a feature request at https:
 /**
 	* Wrapper component that renders its children only if the post type supports page attributes.
 	*
-	* @param {Object}          props          - The component props.
-	* @param {React.ReactNode} props.children - The child components to render.
+	* @param props          - The component props.
+	* @param props.children - The child components to render.
 	*
-	* @return {React.ReactNode} The rendered child components or null if page attributes are not supported.
+	* @return The rendered child components or null if page attributes are not supported.
 	*/
 	function PageAttributesCheck({ children }) {
 		if (!(0, _wordpress_data.useSelect)((select) => {
@@ -90618,9 +90618,9 @@ If there's a particular need for this, please submit a feature request at https:
 		const { editPost } = (0, _wordpress_data.useDispatch)(store);
 		const [orderInput, setOrderInput] = (0, _wordpress_element.useState)(null);
 		const setUpdatedOrder = (value) => {
-			setOrderInput(value);
+			setOrderInput(value ?? null);
 			const newOrder = Number(value);
-			if (Number.isInteger(newOrder) && value.trim?.() !== "") editPost({ menu_order: newOrder });
+			if (Number.isInteger(newOrder) && value?.trim?.() !== "") editPost({ menu_order: newOrder });
 		};
 		const value = orderInput ?? order;
 		return /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.Flex, { children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.FlexBlock, { children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.__experimentalNumberControl, {
@@ -90639,7 +90639,7 @@ If there's a particular need for this, please submit a feature request at https:
 	* for setting the order of a given page.
 	* The component is now not used in core but was kept for backward compatibility.
 	*
-	* @return {React.ReactNode} The rendered component.
+	* @return The rendered component.
 	*/
 	function PageAttributesOrderWithChecks() {
 		return /* @__PURE__ */ (0, react_jsx_runtime.jsx)(PostTypeSupportCheck, {
@@ -90740,7 +90740,7 @@ If there's a particular need for this, please submit a feature request at https:
 	* Renders the Page Attributes Parent component. A dropdown menu in an editor interface
 	* for selecting the parent page of a given page.
 	*
-	* @return {React.ReactNode} The component to be rendered. Return null if post type is not hierarchical.
+	* @return The component to be rendered. Return null if post type is not hierarchical.
 	*/
 	function PageAttributesParent() {
 		const { editPost } = (0, _wordpress_data.useDispatch)(store);
@@ -90813,7 +90813,7 @@ If there's a particular need for this, please submit a feature request at https:
 		/**
 		* Handle user input.
 		*
-		* @param {string} inputValue The current value of the input field.
+		* @param inputValue The current value of the input field.
 		*/
 		const handleKeydown = (inputValue) => {
 			setFieldValue(inputValue);
@@ -90821,7 +90821,7 @@ If there's a particular need for this, please submit a feature request at https:
 		/**
 		* Handle author selection.
 		*
-		* @param {Object} selectedPostId The selected Author.
+		* @param selectedPostId The selected Author.
 		*/
 		const handleChange = (selectedPostId) => {
 			editPost({ parent: selectedPostId });
@@ -90893,7 +90893,7 @@ If there's a particular need for this, please submit a feature request at https:
 						/* @__PURE__ */ (0, react_jsx_runtime.jsxs)("div", { children: [(0, _wordpress_element.createInterpolateElement)((0, _wordpress_i18n.sprintf)(
 							/** translators: %s: The home URL of the WordPress installation without the scheme. */
 							(0, _wordpress_i18n.__)("Child pages inherit characteristics from their parent, such as URL structure. For instance, if \"Pricing\" is a child of \"Services\", its URL would be %s<wbr />/services<wbr />/pricing."),
-							(0, _wordpress_url.filterURLForDisplay)(homeUrl).replace(/([/.])/g, "<wbr />$1")
+							(0, _wordpress_url.filterURLForDisplay)(homeUrl ?? "").replace(/([/.])/g, "<wbr />$1")
 						), { wbr: /* @__PURE__ */ (0, react_jsx_runtime.jsx)("wbr", {}) }), /* @__PURE__ */ (0, react_jsx_runtime.jsx)("p", { children: (0, _wordpress_element.createInterpolateElement)((0, _wordpress_i18n.__)("They also show up as sub-items in the default navigation menu. <a>Learn more.</a>"), { a: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.ExternalLink, { href: (0, _wordpress_i18n.__)("https://wordpress.org/documentation/article/page-post-settings-sidebar/#page-attributes") }) }) })] }),
 						/* @__PURE__ */ (0, react_jsx_runtime.jsx)(PageAttributesParent, {})
 					]
@@ -90919,7 +90919,7 @@ If there's a particular need for this, please submit a feature request at https:
 	/**
 	* Renders the Page Attributes Panel component.
 	*
-	* @return {React.ReactNode} The rendered component.
+	* @return The rendered component.
 	*/
 	function PageAttributesPanel() {
 		return /* @__PURE__ */ (0, react_jsx_runtime.jsx)(PageAttributesCheck, { children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(AttributesPanel, {}) });
@@ -92925,10 +92925,10 @@ If there's a particular need for this, please submit a feature request at https:
 /**
 	* Wrapper component that renders its children if the post has more than one revision.
 	*
-	* @param {Object}          props          Props.
-	* @param {React.ReactNode} props.children Children to be rendered.
+	* @param props          Props.
+	* @param props.children Children to be rendered.
 	*
-	* @return {React.ReactNode} Rendered child components if post has more than one revision, otherwise null.
+	* @return Rendered child components if post has more than one revision, otherwise null.
 	*/
 	function PostLastRevisionCheck({ children }) {
 		const { lastRevisionId, revisionsCount } = (0, _wordpress_data.useSelect)((select) => {
@@ -92959,7 +92959,7 @@ If there's a particular need for this, please submit a feature request at https:
 	/**
 	* Renders the component for displaying the last revision of a post.
 	*
-	* @return {React.ReactNode} The rendered component.
+	* @return The rendered component.
 	*/
 	function PostLastRevision() {
 		const { lastRevisionId, revisionsCount, disableVisualRevisions } = usePostLastRevisionInfo();
@@ -92974,7 +92974,7 @@ If there's a particular need for this, please submit a feature request at https:
 			text: (0, _wordpress_i18n.sprintf)(
 				/** translators: %s: number of revisions. */
 				(0, _wordpress_i18n.__)("Revisions (%s)"),
-				revisionsCount
+				String(revisionsCount)
 			)
 		}) });
 	}
@@ -113887,11 +113887,11 @@ If there's a particular need for this, please submit a feature request at https:
 /**
 	* Renders a panel of word-level diffs.
 	*
-	* @param {Object}  props
-	* @param {string}  props.title       Panel title.
-	* @param {Object}  props.entries     Map of key → diffWords parts arrays.
-	* @param {boolean} props.initialOpen Whether the panel starts open.
-	* @param {string}  [props.className] Optional class for the content wrapper.
+	* @param props
+	* @param props.title       Panel title.
+	* @param props.entries     Map of key → diffWords parts arrays.
+	* @param props.initialOpen Whether the panel starts open.
+	* @param props.className   Optional class for the content wrapper.
 	*/
 	function RevisionDiffPanel({ title, entries, initialOpen, className }) {
 		if (!entries) return null;
@@ -113926,8 +113926,8 @@ If there's a particular need for this, please submit a feature request at https:
 /**
 	* Safely stringifies a value for display and comparison.
 	*
-	* @param {*} value The value to stringify.
-	* @return {string} The stringified value.
+	* @param value The value to stringify.
+	* @return The stringified value.
 	*/
 	function stringifyValue(value) {
 		if (value === null || value === void 0) return "";
@@ -113937,8 +113937,8 @@ If there's a particular need for this, please submit a feature request at https:
 	/**
 	* Determines whether a meta value should be treated as empty.
 	*
-	* @param {string} str The stringified value.
-	* @return {boolean} Whether the value is effectively empty.
+	* @param str The stringified value.
+	* @return Whether the value is effectively empty.
 	*/
 	function isEmptyMeta(str) {
 		return !str || str === "[]" || str === "{}";
