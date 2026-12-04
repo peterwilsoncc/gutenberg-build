@@ -142,6 +142,9 @@
   display: table-caption;
   caption-side: bottom;
 }
+.wp-block-image.has-rotation > figcaption {
+  contain: inline-size;
+}
 .wp-block-image .alignleft {
   float: left;
   margin-left: 0;
@@ -359,6 +362,11 @@
 }
 .wp-lightbox-overlay .wp-block-image figcaption {
   display: none;
+}
+.wp-lightbox-overlay .lightbox-image-container .wp-block-image {
+  rotate: none !important;
+  translate: none !important;
+  scale: none !important;
 }
 .wp-lightbox-overlay .lightbox-thumbnail-container {
   --wp--lightbox-image-width: var(--wp--lightbox-thumbnail-width);

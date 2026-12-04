@@ -3809,6 +3809,12 @@ return array(
 			),
 			'shadow' => array(
 				'__experimentalSkipSerialization' => true
+			),
+			'transform' => array(
+				'rotate' => true,
+				'translate' => true,
+				'scale' => true,
+				'fitContent' => true
 			)
 		),
 		'selectors' => array(

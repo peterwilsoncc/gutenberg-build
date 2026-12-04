@@ -56444,7 +56444,13 @@ Icon: ButtonIcon });
 					"width": true
 				}
 			},
-			"shadow": { "__experimentalSkipSerialization": true }
+			"shadow": { "__experimentalSkipSerialization": true },
+			"transform": {
+				"rotate": true,
+				"translate": true,
+				"scale": true,
+				"fitContent": true
+			}
 		},
 		selectors: {
 			"dimensions": ".wp-block-image img, .wp-block-image .components-placeholder",

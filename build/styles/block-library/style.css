@@ -1842,6 +1842,9 @@ h6.has-text-align-left[style*=writing-mode]:where([style*=vertical-lr]) {
   display: table-caption;
   caption-side: bottom;
 }
+.wp-block-image.has-rotation > figcaption {
+  contain: inline-size;
+}
 .wp-block-image .alignleft {
   /*rtl:ignore*/
   float: left;
@@ -2065,6 +2068,11 @@ h6.has-text-align-left[style*=writing-mode]:where([style*=vertical-lr]) {
 }
 .wp-lightbox-overlay .wp-block-image figcaption {
   display: none;
+}
+.wp-lightbox-overlay .lightbox-image-container .wp-block-image {
+  rotate: none !important;
+  translate: none !important;
+  scale: none !important;
 }
 .wp-lightbox-overlay .lightbox-thumbnail-container {
   --wp--lightbox-image-width: var(--wp--lightbox-thumbnail-width);

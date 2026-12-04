@@ -468,8 +468,13 @@ const { state, actions, callbacks } = store("core/image", {
 	callbacks: {
 		setOverlayStyles() {
 			if (!state.overlayEnabled) return;
-			let { naturalWidth, naturalHeight, offsetWidth: originalWidth, offsetHeight: originalHeight } = state.selectedImage.imageRef;
-			let { x: screenPosX, y: screenPosY } = state.selectedImage.imageRef.getBoundingClientRect();
+			const imageRef = state.selectedImage.imageRef;
+			let { naturalWidth, naturalHeight, offsetWidth: originalWidth, offsetHeight: originalHeight } = imageRef;
+			const imageRect = imageRef.getBoundingClientRect();
+			const imageCenterX = imageRect.x + imageRect.width / 2;
+			const imageCenterY = imageRect.y + imageRect.height / 2;
+			let screenPosX = imageCenterX - originalWidth / 2;
+			let screenPosY = imageCenterY - originalHeight / 2;
 			const naturalRatio = naturalWidth / naturalHeight;
 			const originalRatio = originalWidth / originalHeight;
 			if (state.selectedImage.scaleAttr === "contain") {
@@ -524,6 +529,11 @@ const { state, actions, callbacks } = store("core/image", {
 			const cropY = (containerHeight - thumbnailHeight) / 2;
 			screenPosX -= cropX * containerScale;
 			screenPosY -= cropY * containerScale;
+			const image = imageRef;
+			const figure = image.offsetParent ?? image;
+			const figureScale = parseFloat(window.getComputedStyle(figure).scale) || 1;
+			screenPosX = imageCenterX + (screenPosX - imageCenterX) * figureScale;
+			screenPosY = imageCenterY + (screenPosY - imageCenterY) * figureScale;
 			state.overlayStyles = `
 					--wp--lightbox-initial-top-position: ${screenPosY}px;
 					--wp--lightbox-initial-left-position: ${screenPosX}px;
@@ -534,7 +544,7 @@ const { state, actions, callbacks } = store("core/image", {
 					--wp--lightbox-initial-clip: inset(${cropY}px ${cropX}px);
 					--wp--lightbox-thumbnail-width: ${hasCroppedSource ? thumbnailWidth : containerWidth}px;
 					--wp--lightbox-thumbnail-height: ${hasCroppedSource ? thumbnailHeight : containerHeight}px;
-					--wp--lightbox-scale: ${containerScale};
+					--wp--lightbox-scale: ${containerScale * figureScale};
 					--wp--lightbox-scrollbar-width: ${window.innerWidth - document.documentElement.clientWidth}px;
 				`;
 		},
