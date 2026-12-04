@@ -93633,9 +93633,9 @@ If there's a particular need for this, please submit a feature request at https:
 /**
 	* Allows users to set the visibility of a post.
 	*
-	* @param {Object}   props         The component props.
-	* @param {Function} props.onClose Function to call when the popover is closed.
-	* @return {React.ReactNode} The rendered component.
+	* @param props         The component props.
+	* @param props.onClose Function to call when the popover is closed.
+	* @return The rendered component.
 	*/
 	function PostVisibility(props) {
 		return /* @__PURE__ */ (0, react_jsx_runtime.jsx)(PrivatePostVisibility, {
@@ -93646,13 +93646,13 @@ If there's a particular need for this, please submit a feature request at https:
 	/**
 	* Allows users to set the visibility of a post.
 	*
-	* @param {Object}   props                   The component props.
-	* @param {Function} props.onClose           Function to call when the popover is closed.
-	* @param {boolean}  props.showPopoverHeader Whether to render the popover header. Set it
-	*                                           to `false` when the component is rendered
-	*                                           inline, where the surrounding UI already
-	*                                           provides a heading.
-	* @return {React.ReactNode} The rendered component.
+	* @param props                   The component props.
+	* @param props.onClose           Function to call when the popover is closed.
+	* @param props.showPopoverHeader Whether to render the popover header. Set it
+	*                                to `false` when the component is rendered
+	*                                inline, where the surrounding UI already
+	*                                provides a heading.
+	* @return The rendered component.
 	*/
 	function PrivatePostVisibility({ onClose, showPopoverHeader }) {
 		const instanceId = (0, _wordpress_compose.useInstanceId)(PrivatePostVisibility);
@@ -96814,10 +96814,10 @@ If there's a particular need for this, please submit a feature request at https:
 	* Determines if the current post can be edited (published)
 	* and passes this information to the provided render function.
 	*
-	* @param {Object}   props        The component props.
-	* @param {Function} props.render Function to render the component.
-	*                                Receives an object with a `canEdit` property.
-	* @return {React.ReactNode} The rendered component.
+	* @param props        The component props.
+	* @param props.render Function to render the component.
+	*                     Receives an object with a `canEdit` property.
+	* @return The rendered component.
 	*/
 	function PostVisibilityCheck({ render }) {
 		return render({ canEdit: (0, _wordpress_data.useSelect)((select) => {
