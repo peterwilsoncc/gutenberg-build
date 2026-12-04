@@ -93747,9 +93747,10 @@ If there's a particular need for this, please submit a feature request at https:
 /**
 	* Renders the PostScheduleLabel component.
 	*
-	* @param {Object} props Props.
+	* @param props      Props.
+	* @param props.full Whether to get the full label or not. Default is false.
 	*
-	* @return {React.ReactNode} The rendered component.
+	* @return The rendered component.
 	*/
 	function PostScheduleLabel(props) {
 		return usePostScheduleLabel(props);
@@ -93757,10 +93758,10 @@ If there's a particular need for this, please submit a feature request at https:
 	/**
 	* Custom hook to get the label for post schedule.
 	*
-	* @param {Object}  options      Options for the hook.
-	* @param {boolean} options.full Whether to get the full label or not. Default is false.
+	* @param options      Options for the hook.
+	* @param options.full Whether to get the full label or not. Default is false.
 	*
-	* @return {string} The label for post schedule.
+	* @return The label for post schedule.
 	*/
 	function usePostScheduleLabel({ full = false } = {}) {
 		const { date, isFloating } = (0, _wordpress_data.useSelect)((select) => ({
@@ -93842,10 +93843,10 @@ If there's a particular need for this, please submit a feature request at https:
 	/**
 	* Formats the day of a date with a time, without a timezone.
 	*
-	* @param {Date}   date The date.
-	* @param {string} time The time, as `H:i:s`.
+	* @param date The date.
+	* @param time The time, as `H:i:s`.
 	*
-	* @return {string} The date, e.g. `2026-10-31T23:59:59`.
+	* @return The date, e.g. `2026-10-31T23:59:59`.
 	*/
 	function toTimezonelessDate(date, time) {
 		const pad = (number) => String(number).padStart(2, "0");
@@ -93857,9 +93858,9 @@ If there's a particular need for this, please submit a feature request at https:
 	* bounds carry none. Both are exclusive: they are the last second of the
 	* previous month and the first second of the next one.
 	*
-	* @param {Date} date A date in the month.
+	* @param date A date in the month.
 	*
-	* @return {{after: string, before: string}} The bounds.
+	* @return The bounds.
 	*/
 	function getMonthBounds(date) {
 		const year = date.getFullYear();
@@ -93872,10 +93873,10 @@ If there's a particular need for this, please submit a feature request at https:
 	/**
 	* Renders the PostSchedule component. It allows the user to schedule a post.
 	*
-	* @param {Object}   props         Props.
-	* @param {Function} props.onClose Function to close the component.
+	* @param props         Props.
+	* @param props.onClose Function to close the component.
 	*
-	* @return {React.ReactNode} The rendered component.
+	* @return The rendered component.
 	*/
 	function PostSchedule(props) {
 		return /* @__PURE__ */ (0, react_jsx_runtime.jsx)(PrivatePostSchedule, {
@@ -95251,10 +95252,10 @@ If there's a particular need for this, please submit a feature request at https:
 	* Component showing whether the post is saved or not and providing save
 	* buttons.
 	*
-	* @param {Object}   props              Component props.
-	* @param {?boolean} props.forceIsDirty Whether to force the post to be marked
-	*                                      as dirty.
-	* @return {React.ComponentType} The component.
+	* @param props              Component props.
+	* @param props.forceIsDirty Whether to force the post to be marked
+	*                           as dirty.
+	* @return The component.
 	*/
 	function PostSavedState({ forceIsDirty }) {
 		const [forceSavedMessage, setForceSavedMessage] = (0, _wordpress_element.useState)(false);
@@ -95336,10 +95337,10 @@ If there's a particular need for this, please submit a feature request at https:
 /**
 	* Wrapper component that renders its children only if post has a publish action.
 	*
-	* @param {Object}          props          Props.
-	* @param {React.ReactNode} props.children Children to be rendered.
+	* @param props          Props.
+	* @param props.children Children to be rendered.
 	*
-	* @return {React.ReactNode} - The component to be rendered or null if there is no publish action.
+	* @return The component to be rendered or null if there is no publish action.
 	*/
 	function PostScheduleCheck({ children }) {
 		if (!(0, _wordpress_data.useSelect)((select) => {
@@ -95352,7 +95353,7 @@ If there's a particular need for this, please submit a feature request at https:
 /**
 	* Renders the Post Schedule Panel component.
 	*
-	* @return {React.ReactNode} The rendered component.
+	* @return The rendered component.
 	*/
 	function PostSchedulePanel() {
 		const [popoverAnchor, setPopoverAnchor] = (0, _wordpress_element.useState)(null);
@@ -96595,10 +96596,10 @@ If there's a particular need for this, please submit a feature request at https:
 	* <PostURL />
 	* ```
 	*
-	* @param {{ onClose: () => void }} props         The props for the component.
-	* @param {() => void}              props.onClose Callback function to be executed when the popover is closed.
+	* @param props         The props for the component.
+	* @param props.onClose Callback function to be executed when the popover is closed.
 	*
-	* @return {React.ReactNode} The rendered PostURL component.
+	* @return The rendered PostURL component.
 	*/
 	function PostURL({ onClose }) {
 		const { isEditable, postSlug, postLink, permalinkPrefix, permalinkSuffix, permalink } = (0, _wordpress_data.useSelect)((select) => {
@@ -96606,7 +96607,7 @@ If there's a particular need for this, please submit a feature request at https:
 			const postTypeSlug = select(store).getCurrentPostType();
 			const postType = select(_wordpress_core_data.store).getPostType(postTypeSlug);
 			const permalinkParts = select(store).getPermalinkParts();
-			const hasPublishAction = post?._links?.["wp:action-publish"] ?? false;
+			const hasPublishAction = post._links?.["wp:action-publish"] ?? false;
 			return {
 				isEditable: select(store).isPermalinkEditable() && hasPublishAction,
 				postSlug: (0, _wordpress_url.safeDecodeURIComponent)(select(store).getEditedPostSlug()),
@@ -96620,7 +96621,7 @@ If there's a particular need for this, please submit a feature request at https:
 		const { editPost } = (0, _wordpress_data.useDispatch)(store);
 		const { createNotice } = (0, _wordpress_data.useDispatch)(_wordpress_notices.store);
 		const [forceEmptyField, setForceEmptyField] = (0, _wordpress_element.useState)(false);
-		const slugOnFocusRef = (0, _wordpress_element.useRef)();
+		const slugOnFocusRef = (0, _wordpress_element.useRef)(void 0);
 		const copyButtonRef = (0, _wordpress_compose.useCopyToClipboard)(permalink, () => {
 			createNotice("info", (0, _wordpress_i18n.__)("Copied Permalink to clipboard."), {
 				isDismissible: true,
@@ -96713,10 +96714,10 @@ If there's a particular need for this, please submit a feature request at https:
 /**
 	* Check if the post URL is valid and visible.
 	*
-	* @param {Object}          props          The component props.
-	* @param {React.ReactNode} props.children The child components.
+	* @param props          The component props.
+	* @param props.children The child components.
 	*
-	* @return {React.ReactNode} The child components if the post URL is valid and visible, otherwise null.
+	* @return The child components if the post URL is valid and visible, otherwise null.
 	*/
 	function PostURLCheck({ children }) {
 		if (!(0, _wordpress_data.useSelect)((select) => {
@@ -96733,7 +96734,7 @@ If there's a particular need for this, please submit a feature request at https:
 /**
 	* Represents a label component for a post URL.
 	*
-	* @return {React.ReactNode} The PostURLLabel component.
+	* @return The PostURLLabel component.
 	*/
 	function PostURLLabel() {
 		return usePostURLLabel();
@@ -96741,7 +96742,7 @@ If there's a particular need for this, please submit a feature request at https:
 	/**
 	* Custom hook to get the label for the post URL.
 	*
-	* @return {string} The filtered and decoded post URL label.
+	* @return The filtered and decoded post URL label.
 	*/
 	function usePostURLLabel() {
 		const postLink = (0, _wordpress_data.useSelect)((select) => select(store).getPermalink(), []);
@@ -96752,7 +96753,7 @@ If there's a particular need for this, please submit a feature request at https:
 /**
 	* Renders the `PostURLPanel` component.
 	*
-	* @return {React.ReactNode} The rendered PostURLPanel component.
+	* @return The rendered PostURLPanel component.
 	*/
 	function PostURLPanel() {
 		const { isFrontPage } = (0, _wordpress_data.useSelect)((select) => {
