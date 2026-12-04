@@ -35093,6 +35093,7 @@ function ListItem({ view, actions, idPrefix, isSelected, item, titleField, media
 	const itemRef = (0, import_element.useRef)(null);
 	const labelId = `${idPrefix}-label`;
 	const descriptionId = `${idPrefix}-description`;
+	const descriptionFieldId = `${idPrefix}-description-field`;
 	const registry = (0, import_data.useRegistry)();
 	const [isHovered, setIsHovered] = (0, import_element.useState)(false);
 	const [activeModalAction, setActiveModalAction] = (0, import_element.useState)(null);
@@ -35189,7 +35190,7 @@ function ListItem({ view, actions, idPrefix, isSelected, item, titleField, media
 					id: generateItemWrapperCompositeId(idPrefix),
 					"aria-pressed": isSelected,
 					"aria-labelledby": labelId,
-					"aria-describedby": descriptionId,
+					"aria-describedby": renderDescription ? `${descriptionFieldId} ${descriptionId}` : descriptionId,
 					className: "dataviews-view-list__item",
 					...selectionProps
 				})
@@ -35218,6 +35219,7 @@ function ListItem({ view, actions, idPrefix, isSelected, item, titleField, media
 						}),
 						renderDescription && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 							className: "dataviews-view-list__field",
+							id: descriptionFieldId,
 							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(descriptionField.render, {
 								item,
 								field: descriptionField

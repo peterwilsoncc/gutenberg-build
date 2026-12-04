@@ -75420,6 +75420,7 @@ Icon: ButtonIcon });
 		const itemRef = (0, _wordpress_element.useRef)(null);
 		const labelId = `${idPrefix}-label`;
 		const descriptionId = `${idPrefix}-description`;
+		const descriptionFieldId = `${idPrefix}-description-field`;
 		const registry = (0, _wordpress_data.useRegistry)();
 		const [isHovered, setIsHovered] = (0, _wordpress_element.useState)(false);
 		const [activeModalAction, setActiveModalAction] = (0, _wordpress_element.useState)(null);
@@ -75516,7 +75517,7 @@ Icon: ButtonIcon });
 						id: generateItemWrapperCompositeId(idPrefix),
 						"aria-pressed": isSelected,
 						"aria-labelledby": labelId,
-						"aria-describedby": descriptionId,
+						"aria-describedby": renderDescription ? `${descriptionFieldId} ${descriptionId}` : descriptionId,
 						className: "dataviews-view-list__item",
 						...selectionProps
 					})
@@ -75545,6 +75546,7 @@ Icon: ButtonIcon });
 							}),
 							renderDescription && /* @__PURE__ */ (0, react_jsx_runtime.jsx)("div", {
 								className: "dataviews-view-list__field",
+								id: descriptionFieldId,
 								children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(descriptionField.render, {
 									item,
 									field: descriptionField
