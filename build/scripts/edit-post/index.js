@@ -9380,8 +9380,8 @@ react_dom = __toESM(react_dom, 1);
 	* iframe in it. That reload breaks a classic editor rendered by a meta box.
 	* `moveBefore` only works between connected nodes.
 	*
-	* @param {Element} parent Element to move into.
-	* @param {Element} node   Element to move.
+	* @param parent Element to move into.
+	* @param node   Element to move.
 	*/
 	function move(parent, node) {
 		if (parent.moveBefore && parent.isConnected && node.isConnected) parent.moveBefore(node, null);
@@ -9390,9 +9390,9 @@ react_dom = __toESM(react_dom, 1);
 	/**
 	* Render metabox area.
 	*
-	* @param {Object} props          Component props.
-	* @param {string} props.location metabox location.
-	* @return {Component} The component to be rendered.
+	* @param props          Component props.
+	* @param props.location metabox location.
+	* @return The component to be rendered.
 	*/
 	function MetaBoxesArea({ location }) {
 		const container = (0, _wordpress_element.useRef)(null);
@@ -9835,9 +9835,9 @@ react_dom = __toESM(react_dom, 1);
 	* listed a second time under the new location, without the flag. A meta box
 	* is therefore compatible when any entry with its id has the flag.
 	*
-	* @param {Array} metaBoxes Meta boxes from all locations.
+	* @param metaBoxes Meta boxes from all locations.
 	*
-	* @return {boolean} Whether at least one meta box is incompatible.
+	* @return Whether at least one meta box is incompatible.
 	*/
 	function hasIncompatibleMetaBox(metaBoxes) {
 		const compatibleIds = /* @__PURE__ */ new Set();
@@ -9847,7 +9847,7 @@ react_dom = __toESM(react_dom, 1);
 	/**
 	* Initializes WordPress `postboxes` script and the logic for saving meta boxes.
 	*
-	* @param { boolean } enabled
+	* @param enabled
 	*/
 	const useMetaBoxInitialization = (enabled) => {
 		const { isEnabledAndEditorReady, isCollaborationEnabled, hasIncompatibleMetaBoxes, hasActiveMetaBoxes } = (0, _wordpress_data.useSelect)((select) => {
