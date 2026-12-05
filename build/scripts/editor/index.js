@@ -115066,7 +115066,7 @@ If there's a particular need for this, please submit a feature request at https:
 	* of measuring directly. The observers only exist while the store has
 	* subscribers.
 	*
-	* @return {Object} Store.
+	* @return Store.
 	*/
 	function createBoardStore() {
 		const listeners = /* @__PURE__ */ new Set();
@@ -115734,7 +115734,7 @@ If there's a particular need for this, please submit a feature request at https:
 	/**
 	* Unsent note drafts, keyed by block client ID for new notes and note ID for replies.
 	*/
-	const NoteDraftsContext = (0, _wordpress_element.createContext)();
+	const NoteDraftsContext = (0, _wordpress_element.createContext)(/* @__PURE__ */ new Map());
 	function useNoteThreads(postId) {
 		const { records: threads } = (0, _wordpress_core_data.useEntityRecords)("root", "comment", {
 			post: postId,
@@ -115800,7 +115800,7 @@ If there's a particular need for this, please submit a feature request at https:
 						thread,
 						start: getInlineMarkerStart(thread, attributes)
 					};
-				}).filter(Boolean).sort((a, b) => {
+				}).filter((entry) => Boolean(entry)).sort((a, b) => {
 					if (a.start !== b.start) return a.start - b.start;
 					return a.thread.id - b.thread.id;
 				});
@@ -115839,7 +115839,8 @@ If there's a particular need for this, please submit a feature request at https:
 			return Object.fromEntries(Object.entries(attributes).map(([key, value]) => [key, typeof value === "string" && schema?.[key]?.type === "rich-text" ? _wordpress_rich_text.RichTextData.fromHTMLString(value) : value]));
 		};
 		const onError = (error) => {
-			const errorMessage = error.message && error.code !== "unknown_error" ? (0, _wordpress_html_entities.decodeEntities)(error.message) : (0, _wordpress_i18n.__)("An error occurred while performing an update.");
+			const err = error;
+			const errorMessage = err.message && err.code !== "unknown_error" ? (0, _wordpress_html_entities.decodeEntities)(err.message) : (0, _wordpress_i18n.__)("An error occurred while performing an update.");
 			createNotice("error", errorMessage, {
 				type: "snackbar",
 				isDismissible: true
@@ -115927,6 +115928,7 @@ If there's a particular need for this, please submit a feature request at https:
 				return savedRecord;
 			} catch (error) {
 				onError(error);
+				return;
 			}
 		};
 		const onEdit = async (note, { content, status }) => {
@@ -115962,6 +115964,7 @@ If there's a particular need for this, please submit a feature request at https:
 				return savedRecord;
 			} catch (error) {
 				onError(error);
+				return;
 			}
 		};
 		const restoreNote = async (noteId, anchors) => {
@@ -116018,6 +116021,7 @@ If there's a particular need for this, please submit a feature request at https:
 				return true;
 			} catch (error) {
 				onError(error);
+				return;
 			}
 		};
 		return {
@@ -116031,8 +116035,8 @@ If there's a particular need for this, please submit a feature request at https:
 	/**
 	* Keeps a note form's unsent content, so it survives the form unmounting.
 	*
-	* @param {string|number} key The block client ID for a new note, or the note ID for a reply.
-	* @return {Object} The draft stored when the form mounted, its setter, and a check for a stored draft.
+	* @param key The block client ID for a new note, or the note ID for a reply.
+	* @return The draft stored when the form mounted, its setter, and a check for a stored draft.
 	*/
 	function useNoteDraft(key) {
 		const drafts = (0, _wordpress_element.useContext)(NoteDraftsContext);
@@ -116052,7 +116056,7 @@ If there's a particular need for this, please submit a feature request at https:
 	* Calls back when the caret moves, see `getCaretChange`. A store
 	* subscription, not `useSelect`: nothing renders from it.
 	*
-	* @param {(caret: Object) => void} onChange Receives `{ clientIds, previousClientIds, isBlockChange, attributes, noteAtCaret }`; `attributes` only while one block is selected.
+	* @param onChange Receives `{ clientIds, previousClientIds, isBlockChange, attributes, noteAtCaret }`; `attributes` only while one block is selected.
 	*/
 	function useCaretChange(onChange) {
 		const registry = (0, _wordpress_data.useRegistry)();
@@ -116088,10 +116092,10 @@ If there's a particular need for this, please submit a feature request at https:
 	/**
 	* Syncs the selected note with the caret; see "Note selection" in the README.
 	*
-	* @param {Object}                        props
-	* @param {Array}                         props.notes     Threads shown in the sidebar.
-	* @param {Map}                           props.drafts    Unsent note drafts, see `NoteDraftsContext`.
-	* @param {(clientIds: string[]) => void} props.onDiscard Drops the draft marker of a form's blocks.
+	* @param props
+	* @param props.notes     Threads shown in the sidebar.
+	* @param props.drafts    Unsent note drafts, see `NoteDraftsContext`.
+	* @param props.onDiscard Drops the draft marker of a form's blocks.
 	*/
 	function useNoteSelection({ notes, drafts, onDiscard }) {
 		const { getBlockAttributes, getBlockCount, getBlockName } = (0, _wordpress_data.useSelect)(_wordpress_block_editor.store);
@@ -116116,11 +116120,11 @@ If there's a particular need for this, please submit a feature request at https:
 	* Selects a note from an explicit action. Selects its block first, so the
 	* caret events for the block change run before the note is set.
 	*
-	* @param {Object}                        props
-	* @param {Map}                           props.drafts    Unsent note drafts, see `NoteDraftsContext`.
-	* @param {(clientIds: string[]) => void} props.onDiscard Drops the draft marker of a form's blocks.
+	* @param props
+	* @param props.drafts    Unsent note drafts, see `NoteDraftsContext`.
+	* @param props.onDiscard Drops the draft marker of a form's blocks.
 	*
-	* @return {(noteId: number|string, clientId: ?string, options?: Object) => void} Picks a note, see `selectNote` for the options.
+	* @return Picks a note, see `selectNote` for the options.
 	*/
 	function usePickNote({ drafts, onDiscard }) {
 		const { getSelectedBlockClientIds } = (0, _wordpress_data.useSelect)(_wordpress_block_editor.store);
@@ -116141,9 +116145,9 @@ If there's a particular need for this, please submit a feature request at https:
 	* Focuses the selected note's thread when the selection asks for it. Lives
 	* with the threads' DOM: the sidebar ref is only set once they render.
 	*
-	* @param {Object}  props
-	* @param {Object}  props.sidebarRef Ref to the sidebar element.
-	* @param {boolean} props.isPlaced   Whether the selected thread is positioned; focusing it earlier scrolls the canvas to the top.
+	* @param props
+	* @param props.sidebarRef Ref to the sidebar element.
+	* @param props.isPlaced   Whether the selected thread is positioned; focusing it earlier scrolls the canvas to the top.
 	*/
 	function useNoteFocus({ sidebarRef, isPlaced }) {
 		const { selectNote } = unlock$4((0, _wordpress_data.useDispatch)(store));
@@ -116173,10 +116177,10 @@ If there's a particular need for this, please submit a feature request at https:
 	* `min-height` (see `getCanvasMarginCSS`), so the room goes away with the
 	* margin. Keyed on the canvas, since a new document starts without it.
 	*
-	* @param {Object}       props
-	* @param {?HTMLElement} props.canvas        Canvas scroll container.
-	* @param {number}       props.contentHeight Content height that fits every thread.
-	* @param {boolean}      props.isFloating    Whether the notes float over the canvas.
+	* @param props
+	* @param props.canvas        Canvas scroll container.
+	* @param props.contentHeight Content height that fits every thread.
+	* @param props.isFloating    Whether the notes float over the canvas.
 	*/
 	function useCanvasRoom({ canvas, contentHeight, isFloating }) {
 		(0, _wordpress_element.useLayoutEffect)(() => {
@@ -116198,10 +116202,10 @@ If there's a particular need for this, please submit a feature request at https:
 	* in canvas content-space, so the panel's own scroll moves them with the
 	* canvas, and wheel, keys, focus and `scrollIntoView()` all work natively.
 	*
-	* @param {Object}       props
-	* @param {Object}       props.sidebarRef Ref to the floating panel.
-	* @param {?HTMLElement} props.canvas     Canvas scroll container.
-	* @param {boolean}      props.isFloating Whether the notes float over the canvas.
+	* @param props
+	* @param props.sidebarRef Ref to the floating panel.
+	* @param props.canvas     Canvas scroll container.
+	* @param props.isFloating Whether the notes float over the canvas.
 	*/
 	function useMirroredScroll({ sidebarRef, canvas, isFloating }) {
 		(0, _wordpress_element.useLayoutEffect)(() => {
@@ -116274,11 +116278,11 @@ If there's a particular need for this, please submit a feature request at https:
 	/**
 	* Offsets the threads by the canvas frame and its scrollbar.
 	*
-	* @param {Object}  props
-	* @param {Object}  props.sidebarRef     Ref to the floating panel.
-	* @param {number}  props.frameOffset    Canvas frame top, relative to the panel.
-	* @param {number}  props.scrollbarWidth Width of the canvas scrollbar.
-	* @param {boolean} props.isFloating     Whether the notes float over the canvas.
+	* @param props
+	* @param props.sidebarRef     Ref to the floating panel.
+	* @param props.frameOffset    Canvas frame top, relative to the panel.
+	* @param props.scrollbarWidth Width of the canvas scrollbar.
+	* @param props.isFloating     Whether the notes float over the canvas.
 	*/
 	function usePanelOffsets({ sidebarRef, frameOffset, scrollbarWidth, isFloating }) {
 		(0, _wordpress_element.useLayoutEffect)(() => {
@@ -117551,8 +117555,8 @@ If there's a particular need for this, please submit a feature request at https:
 	* Returns the author's color mixed with 30% `currentColor`, which keeps every
 	* palette color above 3:1 contrast on light and dark canvases.
 	*
-	* @param {string} color The author's `#RRGGBB` color.
-	* @return {string} A CSS color value.
+	* @param color The author's `#RRGGBB` color.
+	* @return A CSS color value.
 	*/
 	function ruleColor(color) {
 		return `color-mix(in srgb, currentColor 30%, ${color})`;
@@ -117563,9 +117567,9 @@ If there's a particular need for this, please submit a feature request at https:
 	* Builds CSS that tints and underlines each inline note marker in its
 	* author's color. The selected note gets a thicker underline.
 	*
-	* @param {Array}       threads    Unresolved note threads (each with `id` and `author`).
-	* @param {string|null} selectedId ID of the currently selected note, if any.
-	* @return {string} A serialized CSS string targeting the in-content note markers.
+	* @param threads    Unresolved note threads (each with `id` and `author`).
+	* @param selectedId ID of the currently selected note, if any.
+	* @return A serialized CSS string targeting the in-content note markers.
 	*/
 	function buildHighlightCss(threads, selectedId = null) {
 		const rules = [BASE_RESET];
@@ -117585,10 +117589,10 @@ If there's a particular need for this, please submit a feature request at https:
 	* Block-level is per block, see `getBlockLevelClientIds`. When a block has
 	* several, the first one supplies the color.
 	*
-	* @param {Array}                         threads            Unresolved note threads (each with `id`, `author` and `blockClientIds`).
-	* @param {(clientId: string) => ?Object} getBlockAttributes Block-editor selector.
-	* @param {(clientId: string) => boolean} isTextBlock        Whether the block is only one rich text field, see `getTextAttributeKey`.
-	* @return {string} A serialized CSS string targeting the blocks' wrapper elements.
+	* @param threads            Unresolved note threads (each with `id`, `author` and `blockClientIds`).
+	* @param getBlockAttributes Block-editor selector.
+	* @param isTextBlock        Whether the block is only one rich text field, see `getTextAttributeKey`.
+	* @return A serialized CSS string targeting the blocks' wrapper elements.
 	*/
 	function buildBlockHighlightCss(threads, getBlockAttributes, isTextBlock) {
 		const rules = [];
@@ -117612,11 +117616,11 @@ If there's a particular need for this, please submit a feature request at https:
 	*
 	* Styles are injected with `useStyleOverride` so they reach the iframed canvas.
 	*
-	* @param {Object}      props
-	* @param {Array}       props.threads      Unresolved note threads.
-	* @param {string|null} [props.selectedId] ID of the currently selected note.
-	* @param {boolean}     [props.isHidden]   Whether the notes are hidden.
-	* @return {null} Renders nothing; styles are applied via `useStyleOverride`.
+	* @param props
+	* @param props.threads      Unresolved note threads.
+	* @param [props.selectedId] ID of the currently selected note.
+	* @param [props.isHidden]   Whether the notes are hidden.
+	* @return Renders nothing; styles are applied via `useStyleOverride`.
 	*/
 	function NoteHighlightStyles({ threads, selectedId, isHidden }) {
 		const currentUserId = (0, _wordpress_data.useSelect)((select) => select(_wordpress_core_data.store).getCurrentUser()?.id, []);
