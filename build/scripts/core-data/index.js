@@ -25505,7 +25505,6 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 	(0, _wordpress_data.register)(store);
 
 exports.EntityProvider = EntityProvider;
-exports.PrivateEntityProvider = PrivateEntityProvider;
 exports.__experimentalFetchLinkSuggestions = fetchLinkSuggestions;
 exports.__experimentalFetchUrlData = fetchUrlData;
 exports.__experimentalUseEntityRecord = useDeprecatedEntityRecord;
