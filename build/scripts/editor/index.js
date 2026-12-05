@@ -90358,12 +90358,12 @@ If there's a particular need for this, please submit a feature request at https:
 	* IMPORTANT: Call this hook after the mount effect that dispatches
 	* `setupEditor`, so that the collaboration check can read the current post.
 	*
-	* @param {Object}        props            Hook props.
-	* @param {string}        props.postType   The post type.
-	* @param {number|string} props.postId     The post ID.
-	* @param {string}        [props.snapshot] Base64-encoded snapshot to check.
+	* @param props            Hook props.
+	* @param props.postType   The post type.
+	* @param props.postId     The post ID.
+	* @param [props.snapshot] Base64-encoded snapshot to check.
 	*
-	* @return {'pending'|'present'|'missing'} The snapshot status.
+	* @return The snapshot status.
 	*/
 	function useEntityContainsSnapshot({ postType, postId, snapshot }) {
 		const registry = (0, _wordpress_data.useRegistry)();
@@ -97055,11 +97055,11 @@ If there's a particular need for this, please submit a feature request at https:
 /**
 	* Creates the warning notice about a more recent autosave.
 	*
-	* @param {Object}   props                      Function props.
-	* @param {Object}   props.autosave             The `autosave` editor setting.
-	* @param {Function} props.createWarningNotice  Action that creates the notice.
-	* @param {Object}   props.registry             The data registry.
-	* @param {Function} props.setCurrentRevisionId Action that opens a revision.
+	* @param props                      Function props.
+	* @param props.autosave             The `autosave` editor setting.
+	* @param props.createWarningNotice  Action that creates the notice.
+	* @param props.registry             The data registry.
+	* @param props.setCurrentRevisionId Action that opens a revision.
 	*/
 	function showAutosaveExistsNotice({ autosave, createWarningNotice, registry, setCurrentRevisionId }) {
 		const autosaveId = Number((0, _wordpress_url.getQueryArg)(autosave.editLink, "revision"));
@@ -97095,10 +97095,10 @@ If there's a particular need for this, please submit a feature request at https:
 	* IMPORTANT: Call this hook after the mount effect that dispatches
 	* `setupEditor`, so that the collaboration check can read the current post.
 	*
-	* @param {Object}  props          Hook props.
-	* @param {Object}  props.post     The post object.
-	* @param {boolean} props.recovery Whether the editor is in recovery mode.
-	* @param {Object}  props.settings The editor settings.
+	* @param props          Hook props.
+	* @param props.post     The post object.
+	* @param props.recovery Whether the editor is in recovery mode.
+	* @param props.settings The editor settings.
 	*/
 	function useAutosaveNotice({ post, recovery, settings }) {
 		const registry = (0, _wordpress_data.useRegistry)();
@@ -104609,9 +104609,9 @@ If there's a particular need for this, please submit a feature request at https:
 	* patterns the user can edit, and an author can still use an administrator's
 	* pattern. Every pattern the user can edit, they can also read.
 	*
-	* @param {(store: Object) => Object} select Registry select.
-	* @return {Object[]|null|undefined} Pattern records, undefined while loading,
-	*                                    or null if the request failed.
+	* @param select Registry select.
+	* @return Pattern records, undefined while loading,
+	*         or null if the request failed.
 	*/
 	function __experimentalReusableBlocksSelect(select) {
 		const { RECEIVE_INTERMEDIATE_RESULTS } = unlock$4(_wordpress_core_data.privateApis);
@@ -104693,12 +104693,12 @@ If there's a particular need for this, please submit a feature request at https:
 	/**
 	* React hook used to compute the block editor settings to use for the post editor.
 	*
-	* @param {Object} settings      EditorProvider settings prop.
-	* @param {string} postType      Editor root level post type.
-	* @param {string} postId        Editor root level post ID.
-	* @param {string} renderingMode Editor rendering mode.
+	* @param settings      EditorProvider settings prop.
+	* @param postType      Editor root level post type.
+	* @param postId        Editor root level post ID.
+	* @param renderingMode Editor rendering mode.
 	*
-	* @return {Object} Block Editor Settings.
+	* @return Block Editor Settings.
 	*/
 	function useBlockEditorSettings(settings, postType, postId, renderingMode) {
 		const isLargeViewport = (0, _wordpress_compose.useViewportMatch)("medium");
@@ -104775,8 +104775,8 @@ If there's a particular need for this, please submit a feature request at https:
 		* Creates a Post entity.
 		* This is utilised by the Link UI to allow for on-the-fly creation of Posts/Pages.
 		*
-		* @param {Object} options parameters for the post being created. These mirror those used on 3rd param of saveEntityRecord.
-		* @return {Object} the post type object that was created.
+		* @param options parameters for the post being created. These mirror those used on 3rd param of saveEntityRecord.
+		* @return the post type object that was created.
 		*/
 		const createPageEntity = (0, _wordpress_element.useCallback)((options) => {
 			if (!userCanCreatePages) return Promise.reject({ message: (0, _wordpress_i18n.__)("You do not have permission to create Pages.") });
@@ -104912,7 +104912,7 @@ If there's a particular need for this, please submit a feature request at https:
 	* `editor.postContentBlockTypes` filter. The result is memoized so it can be
 	* used as a stable dependency in `useSelect` calls.
 	*
-	* @return {string[]} Block type names considered post content.
+	* @return Block type names considered post content.
 	*/
 	function usePostContentBlockTypes() {
 		return (0, _wordpress_element.useMemo)(() => [...(0, _wordpress_hooks.applyFilters)("editor.postContentBlockTypes", POST_CONTENT_BLOCK_TYPES)], []);
@@ -105035,8 +105035,8 @@ If there's a particular need for this, please submit a feature request at https:
 	* In some specific contexts,
 	* the template part and post content blocks need to be hidden.
 	*
-	* @param {string} postType Post Type
-	* @param {string} mode     Rendering mode
+	* @param postType Post Type
+	* @param mode     Rendering mode
 	*/
 	function useHideBlocksFromInserter(postType, mode) {
 		(0, _wordpress_element.useEffect)(() => {
@@ -105096,7 +105096,7 @@ If there's a particular need for this, please submit a feature request at https:
 	* Returns `null` when not in revisions mode, `[]` when loading,
 	* or the computed blocks array when ready.
 	*
-	* @return {Array|null} The revision blocks, or null if not in revisions mode.
+	* @return The revision blocks, or null if not in revisions mode.
 	*/
 	function useRevisionBlocks() {
 		const { isInRevisionsMode, showDiff, revision, previousRevision, postType } = (0, _wordpress_data.useSelect)((select) => {
