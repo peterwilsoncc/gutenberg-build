@@ -95745,12 +95745,12 @@ If there's a particular need for this, please submit a feature request at https:
 /**
 	* Custom hook that manages the focus behavior of the post title input field.
 	*
-	* @param {Element} forwardedRef - The forwarded ref for the input field.
+	* @param forwardedRef - The forwarded ref for the input field.
 	*
-	* @return {Object} - The ref object.
+	* @return - The ref object.
 	*/
 	function usePostTitleFocus(forwardedRef) {
-		const ref = (0, _wordpress_element.useRef)();
+		const ref = (0, _wordpress_element.useRef)(null);
 		const { isCleanNewPost } = (0, _wordpress_data.useSelect)((select) => {
 			const { isCleanNewPost: _isCleanNewPost } = select(store);
 			return { isCleanNewPost: _isCleanNewPost() };
@@ -95838,8 +95838,8 @@ If there's a particular need for this, please submit a feature request at https:
 	* anyway (`parseRawBlock` returns undefined for them), so dropping them
 	* before the diff has no user-visible effect.
 	*
-	* @param {Object} rawBlock A raw block from `@wordpress/block-serialization-default-parser`.
-	* @return {boolean} True if the block should be excluded from LCS matching.
+	* @param rawBlock A raw block from `@wordpress/block-serialization-default-parser`.
+	* @return True if the block should be excluded from LCS matching.
 	*/
 	function isWhitespaceRawBlock(rawBlock) {
 		return rawBlock.blockName === null && (!rawBlock.innerHTML || !rawBlock.innerHTML.trim());
@@ -95847,8 +95847,8 @@ If there's a particular need for this, please submit a feature request at https:
 	/**
 	* Safely stringifies a value for display and comparison.
 	*
-	* @param {*} value The value to stringify.
-	* @return {string} The stringified value.
+	* @param value The value to stringify.
+	* @return The stringified value.
 	*/
 	function stringifyValue$1(value) {
 		if (value === null || value === void 0) return "";
@@ -95870,9 +95870,9 @@ If there's a particular need for this, please submit a feature request at https:
 	* Words are extracted using Intl.Segmenter for proper multilingual support
 	* (CJK, Thai, etc.) rather than splitting on whitespace.
 	*
-	* @param {string} text1 First text to compare.
-	* @param {string} text2 Second text to compare.
-	* @return {number} Similarity score between 0 and 1.
+	* @param text1 First text to compare.
+	* @param text2 Second text to compare.
+	* @return Similarity score between 0 and 1.
 	*/
 	function textSimilarity(text1, text2) {
 		if (!text1 && !text2) return 1;
@@ -95907,8 +95907,8 @@ If there's a particular need for this, please submit a feature request at https:
 	*    used to find the best match. Blocks must share at least 50% of their
 	*    words to be paired, preventing unrelated paragraphs from being merged.
 	*
-	* @param {Array} blocks Raw blocks with diff status.
-	* @return {Array} Blocks with similar pairs converted to modifications.
+	* @param blocks Raw blocks with diff status.
+	* @return Blocks with similar pairs converted to modifications.
 	*/
 	function pairSimilarBlocks(blocks) {
 		const removed = [];
@@ -96009,9 +96009,9 @@ If there's a particular need for this, please submit a feature request at https:
 	* `@wordpress/block-serialization-default-parser`. The duplicate work for
 	* inner-block recursion is negligible and keeps the contract self-contained.
 	*
-	* @param {Array} currentRaw  Current revision's raw blocks.
-	* @param {Array} previousRaw Previous revision's raw blocks.
-	* @return {Array} Merged raw blocks with diff status injected.
+	* @param currentRaw  Current revision's raw blocks.
+	* @param previousRaw Previous revision's raw blocks.
+	* @return Merged raw blocks with diff status injected.
 	*/
 	function diffRawBlocks(currentRaw, previousRaw) {
 		currentRaw = currentRaw.filter((b) => !isWhitespaceRawBlock(b));
@@ -96049,11 +96049,11 @@ If there's a particular need for this, please submit a feature request at https:
 	/**
 	* Check if formatting has changed at specific character indices.
 	*
-	* @param {Array}  currentFormats  Current formats array.
-	* @param {Array}  previousFormats Previous formats array.
-	* @param {number} currentIndex    Character index in current.
-	* @param {number} previousIndex   Character index in previous.
-	* @return {boolean} True if formatting changed at these indices.
+	* @param currentFormats  Current formats array.
+	* @param previousFormats Previous formats array.
+	* @param currentIndex    Character index in current.
+	* @param previousIndex   Character index in previous.
+	* @return True if formatting changed at these indices.
 	*/
 	function hasFormatChangedAtIndex(currentFormats, previousFormats, currentIndex, previousIndex) {
 		const currFmts = currentFormats[currentIndex] || [];
@@ -96066,11 +96066,11 @@ If there's a particular need for this, please submit a feature request at https:
 	* Analyze what formatting changed between two character positions.
 	* Returns both the change type (for styling) and a description (for tooltip).
 	*
-	* @param {Array}  currentFormats  Current formats array.
-	* @param {Array}  previousFormats Previous formats array.
-	* @param {number} currIdx         Character index in current.
-	* @param {number} prevIdx         Character index in previous.
-	* @return {{ type: 'added'|'removed'|'changed', description: string }} Change info.
+	* @param currentFormats  Current formats array.
+	* @param previousFormats Previous formats array.
+	* @param currIdx         Character index in current.
+	* @param prevIdx         Character index in previous.
+	* @return Change info.
 	*/
 	function describeFormatChange(currentFormats, previousFormats, currIdx, prevIdx) {
 		const currFmts = currentFormats[currIdx] || [];
@@ -96129,8 +96129,8 @@ If there's a particular need for this, please submit a feature request at https:
 	* more verbose for screen readers. This merges such runs into a single removed part and a
 	* single added part.
 	*
-	* @param {Array<{ added?: boolean, removed?: boolean, value: string }>} parts Output from `diffWordsWithSpace`.
-	* @return {Array<{ added?: boolean, removed?: boolean, value: string }>} Merged parts.
+	* @param parts Output from `diffWordsWithSpace`.
+	* @return Merged parts.
 	*/
 	function mergeTextDiffParts(parts) {
 		const result = [];
@@ -96174,9 +96174,9 @@ If there's a particular need for this, please submit a feature request at https:
 	* - Text changes: apply revision/diff-removed and revision/diff-added formats
 	* - Format-only changes (text unchanged): apply revision/diff-format-changed format
 	*
-	* @param {RichTextData} currentRichText  Current revision's rich text.
-	* @param {RichTextData} previousRichText Previous revision's rich text.
-	* @return {RichTextData} New rich text with diff formatting applied.
+	* @param currentRichText  Current revision's rich text.
+	* @param previousRichText Previous revision's rich text.
+	* @return New rich text with diff formatting applied.
 	*/
 	function applyRichTextDiff(currentRichText, previousRichText) {
 		const currentText = currentRichText.toPlainText();
@@ -96243,9 +96243,9 @@ If there's a particular need for this, please submit a feature request at https:
 	* Apply inline diff formatting to two HTML strings, for fields that are
 	* stored as HTML rather than as blocks, such as the post title.
 	*
-	* @param {string} currentHTML  Current revision's HTML.
-	* @param {string} previousHTML Previous revision's HTML.
-	* @return {RichTextData} Rich text with the diff marks applied.
+	* @param currentHTML  Current revision's HTML.
+	* @param previousHTML Previous revision's HTML.
+	* @return Rich text with the diff marks applied.
 	*/
 	function diffRevisionHTML(currentHTML, previousHTML) {
 		return applyRichTextDiff(_wordpress_rich_text.RichTextData.fromHTMLString(currentHTML || ""), _wordpress_rich_text.RichTextData.fromHTMLString(previousHTML || ""));
@@ -96255,9 +96255,9 @@ If there's a particular need for this, please submit a feature request at https:
 	* - Rich-text attributes: applies inline diff formatting (ins/del marks).
 	* - Other attributes: computes word-level diffs for the sidebar panel.
 	*
-	* @param {Object} currentBlock  Current parsed block.
-	* @param {Object} previousBlock Previous parsed block.
-	* @param {Object} diffStatus    The __revisionDiffStatus object to attach changedAttributes to.
+	* @param currentBlock  Current parsed block.
+	* @param previousBlock Previous parsed block.
+	* @param diffStatus    The __revisionDiffStatus object to attach changedAttributes to.
 	*/
 	function applyDiffToBlock(currentBlock, previousBlock, diffStatus) {
 		const blockType = (0, _wordpress_blocks.getBlockType)(currentBlock.name);
@@ -96279,8 +96279,8 @@ If there's a particular need for this, please submit a feature request at https:
 	* Copies __revisionDiffStatus from raw blocks to parsed blocks and applies
 	* rich text diffs to modified blocks.
 	*
-	* @param {Object} parsedBlock Parsed block (with inner blocks).
-	* @param {Object} rawBlock    Raw block (with __revisionDiffStatus and __previousRawBlock).
+	* @param parsedBlock Parsed block (with inner blocks).
+	* @param rawBlock    Raw block (with __revisionDiffStatus and __previousRawBlock).
 	*/
 	function applyDiffRecursively(parsedBlock, rawBlock) {
 		if (rawBlock.__revisionDiffStatus) {
@@ -96300,9 +96300,9 @@ If there's a particular need for this, please submit a feature request at https:
 	/**
 	* Diff two revision contents at the grammar level.
 	*
-	* @param {string} currentContent  Current revision's raw content.
-	* @param {string} previousContent Previous revision's raw content.
-	* @return {Array} Array of parsed blocks with diff status attributes.
+	* @param currentContent  Current revision's raw content.
+	* @param previousContent Previous revision's raw content.
+	* @return Array of parsed blocks with diff status attributes.
 	*/
 	function diffRevisionContent(currentContent, previousContent) {
 		return diffRawBlocks((0, _wordpress_block_serialization_default_parser.parse)(currentContent || ""), (0, _wordpress_block_serialization_default_parser.parse)(previousContent || "")).map((rawBlock) => {
@@ -96321,7 +96321,7 @@ If there's a particular need for this, please submit a feature request at https:
 	* the previous revision, matching how the revision's blocks are marked. The
 	* setter is a no-op there, so the title cannot be edited.
 	*
-	* @return {Object} An object containing the current title and a function to update the title.
+	* @return An object containing the current title and a function to update the title.
 	*/
 	function usePostTitle() {
 		const { postType, postId, previousTitle } = (0, _wordpress_data.useSelect)((select) => {
@@ -96453,11 +96453,6 @@ If there's a particular need for this, please submit a feature request at https:
 	});
 	/**
 	* Renders the `PostTitle` component.
-	*
-	* @param {Object}  _            Unused parameter.
-	* @param {Element} forwardedRef Forwarded ref for the component.
-	*
-	* @return {React.ReactNode} The rendered PostTitle component.
 	*/
 	var post_title_default = (0, _wordpress_element.forwardRef)((_, forwardedRef) => /* @__PURE__ */ (0, react_jsx_runtime.jsx)(PostTypeSupportCheck, {
 		supportKeys: "title",
@@ -96468,10 +96463,10 @@ If there's a particular need for this, please submit a feature request at https:
 /**
 	* Renders a raw post title input field.
 	*
-	* @param {Object}  _            Unused parameter.
-	* @param {Element} forwardedRef Reference to the component's DOM node.
+	* @param _            Unused parameter.
+	* @param forwardedRef Reference to the component's DOM node.
 	*
-	* @return {React.ReactNode} The rendered component.
+	* @return The rendered component.
 	*/
 	function PostTitleRaw(_, forwardedRef) {
 		const { placeholder } = (0, _wordpress_data.useSelect)((select) => {
@@ -105064,9 +105059,9 @@ If there's a particular need for this, please submit a feature request at https:
 	* This compares the newly parsed blocks against the last rendered blocks
 	* to maintain React key stability.
 	*
-	* @param {Array} newBlocks  Newly parsed blocks with fresh clientIds.
-	* @param {Array} prevBlocks Previously rendered blocks with stable clientIds.
-	* @return {Array} Blocks with preserved clientIds where possible.
+	* @param newBlocks  Newly parsed blocks with fresh clientIds.
+	* @param prevBlocks Previously rendered blocks with stable clientIds.
+	* @return Blocks with preserved clientIds where possible.
 	*/
 	function preserveClientIds(newBlocks, prevBlocks) {
 		if (!prevBlocks?.length || !newBlocks?.length) return newBlocks;
@@ -112744,7 +112739,7 @@ If there's a particular need for this, please submit a feature request at https:
 				isRichEditingEnabled: getEditorSettings().richEditingEnabled
 			};
 		}, []);
-		const titleRef = (0, _wordpress_element.useRef)();
+		const titleRef = (0, _wordpress_element.useRef)(null);
 		(0, _wordpress_element.useEffect)(() => {
 			if (autoFocus) return;
 			titleRef?.current?.focus();
