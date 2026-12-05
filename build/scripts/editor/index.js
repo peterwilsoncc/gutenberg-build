@@ -106558,16 +106558,16 @@ If there's a particular need for this, please submit a feature request at https:
 	* Depending on the post, template and template mode,
 	* returns the appropriate blocks and change handlers for the block editor provider.
 	*
-	* @param {Array}   post     Block list.
-	* @param {boolean} template Whether the page content has focus (and the surrounding template is inert). If `true` return page content blocks. Default `false`.
-	* @param {string}  mode     Rendering mode.
+	* @param post     Block list.
+	* @param template Whether the page content has focus (and the surrounding template is inert). If `true` return page content blocks. Default `false`.
+	* @param mode     Rendering mode.
 	*
 	* @example
 	* ```jsx
 	* const [ blocks, onInput, onChange ] = useBlockEditorProps( post, template, mode );
 	* ```
 	*
-	* @return {Array} Block editor props.
+	* @return Block editor props.
 	*/
 	function useBlockEditorProps(post, template, mode) {
 		const revisionBlocks = useRevisionBlocks();
@@ -106609,17 +106609,6 @@ If there's a particular need for this, please submit a feature request at https:
 	/**
 	* This component provides the editor context and manages the state of the block editor.
 	*
-	* @param {Object}  props                                The component props.
-	* @param {Object}  props.post                           The post object.
-	* @param {Object}  props.settings                       The editor settings.
-	* @param {boolean} props.recovery                       Indicates if the editor is in recovery mode.
-	* @param {Array}   props.initialEdits                   The initial edits for the editor.
-	* @param {string}  [props.initialViewport]              The device type an entity opens at, one of those `setDeviceType` accepts. Each entity opens at the width it names, so a width set from the device preview is view state that does not follow the user into the next one. The current width is left alone when omitted.
-	* @param {string}  [props.renderingMode]                The rendering mode this editor stays in, one of `post-only` or `template-locked`. Unlike the `defaultRenderingMode` editor setting, which is a starting point the user's saved "Show template" preference overrides, this is what the editor is for: it wins over that preference, and the controls that switch modes are not offered. Use it where only one mode makes sense, such as the site editor screens that show the whole site. The mode is resolved normally when omitted.
-	* @param {Object}  props.children                       The child components.
-	* @param {Object}  [props.BlockEditorProviderComponent] The block editor provider component to use. Defaults to ExperimentalBlockEditorProvider.
-	* @param {Object}  [props.__unstableTemplate]           The template object.
-	*
 	* @example
 	* ```jsx
 	* <ExperimentalEditorProvider
@@ -106631,8 +106620,7 @@ If there's a particular need for this, please submit a feature request at https:
 	* >
 	*   { children }
 	* </ExperimentalEditorProvider>
-	*
-	* @return {Object} The rendered ExperimentalEditorProvider component.
+	* ```
 	*/
 	const ExperimentalEditorProvider = withRegistryProvider(({ post, settings, recovery, initialEdits, initialViewport, renderingMode: requestedRenderingMode, children, BlockEditorProviderComponent = ExperimentalBlockEditorProvider, __unstableTemplate: template }) => {
 		const hasTemplate = !!template;
@@ -106811,14 +106799,11 @@ If there's a particular need for this, please submit a feature request at https:
 	*
 	* All modification and changes are performed to the `@wordpress/core-data` store.
 	*
-	* @param {Object}          props                      The component props.
-	* @param {Object}          [props.post]               The post object to edit. This is required.
-	* @param {Object}          [props.__unstableTemplate] The template object wrapper the edited post.
-	*                                                     This is optional and can only be used when the post type supports templates (like posts and pages).
-	* @param {Object}          [props.settings]           The settings object to use for the editor.
-	*                                                     This is optional and can be used to override the default settings.
-	* @param {React.ReactNode} [props.children]           Children elements for which the BlockEditorProvider context should apply.
-	*                                                     This is optional.
+	* @param props                    The component props.
+	* @param props.post               The post object to edit. This is required.
+	* @param props.__unstableTemplate The template object wrapper the edited post. This is optional and can only be used when the post type supports templates (like posts and pages).
+	* @param props.settings           The settings object to use for the editor. This is optional and can be used to override the default settings.
+	* @param props.children           Children elements for which the BlockEditorProvider context should apply. This is optional.
 	*
 	* @example
 	* ```jsx
@@ -106831,7 +106816,7 @@ If there's a particular need for this, please submit a feature request at https:
 	* </EditorProvider>
 	* ```
 	*
-	* @return {React.ReactNode} The rendered EditorProvider component.
+	* @return The rendered EditorProvider component.
 	*/
 	function EditorProvider(props) {
 		return /* @__PURE__ */ (0, react_jsx_runtime.jsx)(ExperimentalEditorProvider, {
@@ -113467,8 +113452,8 @@ If there's a particular need for this, please submit a feature request at https:
 	* concept of the Preferences → Panels switches or of `removeEditorPanel`, so we
 	* reproduce their effect on the form.
 	*
-	* @param {Object} form The DataForm summary form configuration.
-	* @return {Object} The form with the hidden fields removed.
+	* @param form The DataForm summary form configuration.
+	* @return The form with the hidden fields removed.
 	*/
 	function useInspectorPanelVisibility(form) {
 		const { isPostStatusRemoved, featuredImageEnabled, excerptEnabled, discussionEnabled, pageAttributesEnabled } = (0, _wordpress_data.useSelect)((select) => {
@@ -113495,7 +113480,7 @@ If there's a particular need for this, please submit a feature request at https:
 			const filterFields = (fields) => fields.reduce((acc, field) => {
 				const id = typeof field === "string" ? field : field.id;
 				if (!isFieldVisible(id)) return acc;
-				if (typeof field !== "string" && Array.isArray(field.children)) {
+				if (typeof field !== "string" && "children" in field && Array.isArray(field.children)) {
 					const children = filterFields(field.children);
 					if (!children.length) return acc;
 					acc.push({
@@ -113624,7 +113609,7 @@ If there's a particular need for this, please submit a feature request at https:
 				return field;
 			}
 			return field;
-		}).filter(Boolean).concat(revisionsField, readingSettingsField), [
+		}).filter((f) => Boolean(f)).concat(revisionsField, readingSettingsField), [
 			_fields,
 			templatePanelMode,
 			availableTemplates,
