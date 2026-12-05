@@ -106157,7 +106157,6 @@ If there's a particular need for this, please submit a feature request at https:
 		return /* @__PURE__ */ (0, react_jsx_runtime.jsxs)(_wordpress_components.Modal, {
 			className: "editor-start-template-options__modal",
 			title: (0, _wordpress_i18n.__)("Choose a pattern"),
-			closeLabel: (0, _wordpress_i18n.__)("Cancel"),
 			focusOnMount: "firstElement",
 			onRequestClose: onClose,
 			isFullScreen: true,
