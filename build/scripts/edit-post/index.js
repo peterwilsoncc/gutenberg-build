@@ -9748,12 +9748,12 @@ react_dom = __toESM(react_dom, 1);
 	*
 	* Used to control displaying UI elements like the back button.
 	*
-	* @param {number} initialPostId        The post id of the post when the editor loaded.
-	* @param {string} initialPostType      The post type of the post when the editor loaded.
-	* @param {string} defaultRenderingMode The rendering mode to switch to when navigating.
+	* @param initialPostId        The post id of the post when the editor loaded.
+	* @param initialPostType      The post type of the post when the editor loaded.
+	* @param defaultRenderingMode The rendering mode to switch to when navigating.
 	*
-	* @return {Object} An object containing the `currentPost` variable and
-	*                 `onNavigateToEntityRecord` and `onNavigateToPreviousEntityRecord` functions.
+	* @return An object containing the `currentPost` variable and
+	*         `onNavigateToEntityRecord` and `onNavigateToPreviousEntityRecord` functions.
 	*/
 	function useNavigateToEntityRecord(initialPostId, initialPostType, defaultRenderingMode) {
 		const registry = (0, _wordpress_data.useRegistry)();
