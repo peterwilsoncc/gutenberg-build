@@ -89577,7 +89577,11 @@ If there's a particular need for this, please submit a feature request at https:
 				postType: _postType,
 				postTypeLabel: _postTypeLabel,
 				documentTitle: _document.title,
-				isNotFound: !_document && !isResolvingSelector("getEditedEntityRecord", "postType", _postType, _postId),
+				isNotFound: !_document && !isResolvingSelector("getEditedEntityRecord", [
+					"postType",
+					_postType,
+					_postId
+				]),
 				templateTitle: _templateInfo.title,
 				onNavigateToPreviousEntityRecord: getEditorSettings().onNavigateToPreviousEntityRecord,
 				isTemplatePreview: getRenderingMode() === "template-locked",
