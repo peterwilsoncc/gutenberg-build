@@ -87210,9 +87210,9 @@ If there's a particular need for this, please submit a feature request at https:
 /**
 	* Auto-navigate to block styles when a block is selected in the canvas.
 	*
-	* @param {Object}   props
-	* @param {string}   props.path         Current navigation path.
-	* @param {Function} props.onPathChange Callback to change the navigation path.
+	* @param props
+	* @param props.path         Current navigation path.
+	* @param props.onPathChange Callback to change the navigation path.
 	*/
 	function GlobalStylesBlockLink({ path, onPathChange }) {
 		const { selectedBlockName, selectedBlockClientId } = (0, _wordpress_data.useSelect)((select) => {
@@ -87301,9 +87301,11 @@ If there's a particular need for this, please submit a feature request at https:
 			(0, _wordpress_element.useCallback)(
 				/**
 				* Set the global styles config.
-				* @param {Function|Object} callbackOrObject If the callbackOrObject is a function, pass the current config to the callback so the consumer can merge values.
-				*                                           Otherwise, overwrite the current config with the incoming object.
-				* @param {Object}          options          Options for editEntityRecord Core selector.
+				* @param callbackOrObject   If the callbackOrObject is a function, pass the current config to the callback so the consumer can merge values.
+				*                           Otherwise, overwrite the current config with the incoming object.
+				* @param options            Options for editEntityRecord Core selector.
+				* @param options.undoIgnore Whether to ignore the edit in undo history.
+				* @param options.isCached   Whether the edit is cached.
 				*/
 				(callbackOrObject, options = {}) => {
 					const record = getEditedEntityRecord("root", "globalStyles", globalStylesId);
@@ -87337,8 +87339,8 @@ If there's a particular need for this, please submit a feature request at https:
 	/**
 	* Hook to get merged global styles configuration
 	*
-	* @return {Object} Object containing merged, base, user configs and setUser function
-	*                  { merged, base, user, setUser }
+	* @return Object containing merged, base, user configs and setUser function
+	*         { merged, base, user, setUser }
 	*/
 	function useGlobalStyles() {
 		const [isUserConfigReady, userConfig, setUserConfig] = useGlobalStylesUserConfig();
@@ -87362,9 +87364,9 @@ If there's a particular need for this, please submit a feature request at https:
 	/**
 	* Hook to get a style value from global styles
 	*
-	* @param {string}  path      Style path (e.g., 'color.background')
-	* @param {string=} blockName Optional block name
-	* @return {*} Style value
+	* @param path      Style path (e.g., 'color.background')
+	* @param blockName Optional block name
+	* @return Style value
 	*/
 	function useStyle(path, blockName) {
 		const { merged } = useGlobalStyles();
@@ -87379,7 +87381,7 @@ If there's a particular need for this, please submit a feature request at https:
 /**
 	* Hook to fetch server CSS and settings for BlockEditorProvider that are not Global Styles.
 	*
-	* @param {Object} settings The editor settings object.
+	* @param settings The editor settings object.
 	*/
 	function useServerData(settings) {
 		const styles = settings?.styles;
@@ -87526,8 +87528,8 @@ If there's a particular need for this, please submit a feature request at https:
 	/**
 	* Scrolls to a section within an iframe.
 	*
-	* @param {string}            anchorId The id of the element to scroll to.
-	* @param {HTMLIFrameElement} iframe   The target iframe.
+	* @param anchorId The id of the element to scroll to.
+	* @param iframe   The target iframe.
 	*/
 	const scrollToSection = (anchorId, iframe) => {
 		if (!anchorId || !iframe || !iframe?.contentDocument) return;
@@ -87538,8 +87540,8 @@ If there's a particular need for this, please submit a feature request at https:
 	* Parses a Block Editor navigation path to build a style book navigation path.
 	* The object can be extended to include a category, representing a style book tab/section.
 	*
-	* @param {string} path An internal Block Editor navigation path.
-	* @return {null|{block: string}} An object containing the example to navigate to.
+	* @param path An internal Block Editor navigation path.
+	* @return An object containing the example to navigate to.
 	*/
 	const getStyleBookNavigationFromPath = (path) => {
 		if (path && typeof path === "string") {
@@ -87552,7 +87554,7 @@ If there's a particular need for this, please submit a feature request at https:
 	* The inclusion of default (Core) palettes is controlled by the relevant
 	* theme.json property e.g. defaultPalette, defaultGradients, defaultDuotone.
 	*
-	* @return {Object} Object containing properties for each type of palette.
+	* @return Object containing properties for each type of palette.
 	*/
 	function useMultiOriginPalettes() {
 		const { colors, gradients } = (0, _wordpress_block_editor.__experimentalUseMultipleOriginColorsAndGradients)();
@@ -87590,8 +87592,8 @@ If there's a particular need for this, please submit a feature request at https:
 	}
 	/**
 	* Get deduped examples for single page stylebook.
-	* @param {Array} examples Array of examples.
-	* @return {Array} Deduped examples.
+	* @param examples Array of examples.
+	* @return Deduped examples.
 	*/
 	function getExamplesForSinglePageUse(examples) {
 		const examplesForSinglePageUse = [];
@@ -87606,9 +87608,9 @@ If there's a particular need for this, please submit a feature request at https:
 	/**
 	* Applies a block variation to each example by updating its attributes.
 	*
-	* @param {Array}  examples  Array of examples
-	* @param {string} variation Block variation name.
-	* @return {Array} Updated examples with variation applied.
+	* @param examples  Array of examples
+	* @param variation Block variation name.
+	* @return Updated examples with variation applied.
 	*/
 	function applyBlockVariationsToExamples(examples, variation) {
 		if (!variation) return examples;
@@ -87705,13 +87707,13 @@ If there's a particular need for this, please submit a feature request at https:
 	/**
 	* Style Book Preview component renders the stylebook without the Editor dependency.
 	*
-	* @param {Object}   props              Component props.
-	* @param {string}   props.path         Current path in global styles.
-	* @param {Function} props.onPathChange Callback when the path changes.
-	* @param {Object}   props.userConfig   User configuration.
-	* @param {boolean}  props.isStatic     Whether the stylebook is static or clickable.
-	* @param {Object}   props.settings     Optional editor settings to use instead of the editor store settings.
-	* @return {Object} Style Book Preview component.
+	* @param props              Component props.
+	* @param props.path         Current path in global styles.
+	* @param props.onPathChange Callback when the path changes.
+	* @param props.userConfig   User configuration.
+	* @param props.isStatic     Whether the stylebook is static or clickable.
+	* @param props.settings     Optional editor settings to use instead of the editor store settings.
+	* @return Style Book Preview component.
 	*/
 	const StyleBookPreview = ({ userConfig = {}, isStatic = false, path, onPathChange, settings: settingsProp }) => {
 		const editorSettings = (0, _wordpress_data.useSelect)((select) => settingsProp ?? select(store).getEditorSettings(), [settingsProp]);
@@ -87747,7 +87749,7 @@ If there's a particular need for this, please submit a feature request at https:
 		const examples = getExamples(colors);
 		const examplesForSinglePageUse = getExamplesForSinglePageUse(examples);
 		let previewCategory = null;
-		let blockVariation = null;
+		let blockVariation;
 		if (section.includes("/colors")) previewCategory = "colors";
 		else if (section.includes("/typography") || section.startsWith("/blocks/elements/")) previewCategory = "text";
 		else if (section.includes("/blocks")) {
@@ -87799,8 +87801,8 @@ If there's a particular need for this, please submit a feature request at https:
 					examples: displayedExamples,
 					settings,
 					goTo,
-					isSelected: !isStatic ? isSelected : null,
-					onSelect: !isStatic ? onSelect : null
+					isSelected: !isStatic ? isSelected : void 0,
+					onSelect: !isStatic ? onSelect : void 0
 				})]
 			})
 		});
@@ -87873,7 +87875,7 @@ If there's a particular need for this, please submit a feature request at https:
 				content: example.content,
 				blocks: example.blocks,
 				isSelected: isSelected?.(example.name),
-				onClick: !!onSelect ? () => onSelect(example.name, !!example.variation) : null
+				onClick: !!onSelect ? () => onSelect(example.name, !!example.variation) : void 0
 			}, example.name)), !!filteredExamples?.subcategories?.length && filteredExamples.subcategories.map((subcategory) => /* @__PURE__ */ (0, react_jsx_runtime.jsxs)(_wordpress_components.Composite.Group, {
 				className: "editor-style-book__subcategory",
 				children: [/* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.Composite.GroupLabel, { children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)("h2", {
@@ -87894,7 +87896,7 @@ If there's a particular need for this, please submit a feature request at https:
 			content: example.content,
 			blocks: example.blocks,
 			isSelected: isSelected?.(example.name),
-			onClick: !!onSelect ? () => onSelect(example.name) : null
+			onClick: !!onSelect ? () => onSelect(example.name) : void 0
 		}, example.name));
 	};
 	const disabledExamples = ["example-duotones"];
@@ -87925,7 +87927,7 @@ If there's a particular need for this, please submit a feature request at https:
 						title
 					) : void 0,
 					render: /* @__PURE__ */ (0, react_jsx_runtime.jsx)("div", {}),
-					role: !!onClick ? "button" : null,
+					role: !!onClick ? "button" : void 0,
 					onClick,
 					...disabledProps,
 					children: [/* @__PURE__ */ (0, react_jsx_runtime.jsx)("span", {
@@ -117779,10 +117781,10 @@ If there's a particular need for this, please submit a feature request at https:
 /**
 	* Action menu with Reset, Welcome Guide, and Additional CSS.
 	*
-	* @param {Object}   props                  Component props.
-	* @param {boolean}  props.hideWelcomeGuide Whether to hide the Welcome Guide option.
-	* @param {Function} props.onChangePath     Callback for navigation to different paths (e.g., '/css').
-	* @return {React.JSX.Element} The Global Styles Action Menu component.
+	* @param props                  Component props.
+	* @param props.hideWelcomeGuide Whether to hide the Welcome Guide option.
+	* @param props.onChangePath     Callback for navigation to different paths (e.g., '/css').
+	* @return The Global Styles Action Menu component.
 	*/
 	function GlobalStylesActionMenu({ hideWelcomeGuide = false, onChangePath }) {
 		const { user, setUser } = useGlobalStyles();
