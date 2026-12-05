@@ -88550,8 +88550,8 @@ If there's a particular need for this, please submit a feature request at https:
 	* Diff parts often end in a newline. Remove the trailing empty item so it is
 	* not rendered as another source line.
 	*
-	* @param {string} value Diff part value.
-	* @return {string[]} Lines in the diff part.
+	* @param value Diff part value.
+	* @return Lines in the diff part.
 	*/
 	function splitLines(value) {
 		const lines = value.split("\n");
@@ -88561,9 +88561,9 @@ If there's a particular need for this, please submit a feature request at https:
 	/**
 	* Diffs two contents line by line.
 	*
-	* @param {string} previousContent Previous content.
-	* @param {string} currentContent  Current content.
-	* @return {Array<Object>} Diff parts, each marked as added, removed or neither.
+	* @param previousContent Previous content.
+	* @param currentContent  Current content.
+	* @return Diff parts, each marked as added, removed or neither.
 	*/
 	function getDiffParts(previousContent, currentContent) {
 		const parts = diffLines(previousContent, currentContent, {
@@ -88583,10 +88583,10 @@ If there's a particular need for this, please submit a feature request at https:
 	* Creates the rows shown in the code diff and adds line numbers for both
 	* revisions.
 	*
-	* @param {string}  previousContent Previous revision content.
-	* @param {string}  currentContent  Selected revision content.
-	* @param {boolean} showDiff        Whether changes should be highlighted.
-	* @return {Array<Object>} Code-diff rows.
+	* @param previousContent Previous revision content.
+	* @param currentContent  Selected revision content.
+	* @param showDiff        Whether changes should be highlighted.
+	* @return Code-diff rows.
 	*/
 	function getCodeDiffRows(previousContent, currentContent, showDiff) {
 		const parts = showDiff ? getDiffParts(previousContent, currentContent) : [{ value: currentContent }];
@@ -88615,9 +88615,9 @@ If there's a particular need for this, please submit a feature request at https:
 	* both sides; a run of changes pairs its removed and added lines up in order,
 	* leaving a side empty where the other has more lines.
 	*
-	* @param {string} previousContent Previous content.
-	* @param {string} currentContent  Current content.
-	* @return {Array<{previous: Object|null, current: Object|null}>} Rows.
+	* @param previousContent Previous content.
+	* @param currentContent  Current content.
+	* @return Rows.
 	*/
 	function getSplitCodeDiffRows(previousContent, currentContent) {
 		const parts = getDiffParts(previousContent, currentContent);
@@ -88667,12 +88667,12 @@ If there's a particular need for this, please submit a feature request at https:
 	* Determines whether the code diff should wait for an older revision or fall
 	* back to showing the selected revision without a diff.
 	*
-	* @param {Object}      options                             Display options.
-	* @param {Object|null} options.previousRevision            Previous revision.
-	* @param {boolean}     options.showDiff                    Whether changes should be highlighted.
-	* @param {boolean}     options.hasOlderRevisionPage        Whether another revisions page exists.
-	* @param {boolean}     options.hasFinishedPreviousRevision Whether the previous revision request finished.
-	* @return {Object} Code-diff display state.
+	* @param options                             Display options.
+	* @param options.previousRevision            Previous revision.
+	* @param options.showDiff                    Whether changes should be highlighted.
+	* @param options.hasOlderRevisionPage        Whether another revisions page exists.
+	* @param options.hasFinishedPreviousRevision Whether the previous revision request finished.
+	* @return Code-diff display state.
 	*/
 	function getCodeDiffDisplayState({ previousRevision, showDiff, hasOlderRevisionPage, hasFinishedPreviousRevision }) {
 		const needsPreviousRevision = showDiff && previousRevision === null && hasOlderRevisionPage;
@@ -88718,12 +88718,12 @@ If there's a particular need for this, please submit a feature request at https:
 	/**
 	* Shows the selected revision's raw block markup as a read-only diff.
 	*
-	* @param {Object}      props                           Component props.
-	* @param {Object}      props.revision                  Selected revision.
-	* @param {Object|null} props.previousRevision          Previous revision.
-	* @param {boolean}     props.showDiff                  Whether to show changes.
-	* @param {boolean}     props.isPreviousRevisionLoading Whether the previous revision is loading.
-	* @return {React.JSX.Element} The revision code diff.
+	* @param props                           Component props.
+	* @param props.revision                  Selected revision.
+	* @param props.previousRevision          Previous revision.
+	* @param props.showDiff                  Whether to show changes.
+	* @param props.isPreviousRevisionLoading Whether the previous revision is loading.
+	* @return The revision code diff.
 	*/
 	function RevisionsCodeDiff({ revision, previousRevision, showDiff, isPreviousRevisionLoading }) {
 		const rows = (0, _wordpress_element.useMemo)(() => {
@@ -88750,13 +88750,13 @@ If there's a particular need for this, please submit a feature request at https:
 	* The scrollable, focusable region both code-diff tables render in, with the
 	* message shown instead of a table when there is nothing to list.
 	*
-	* @param {Object}          props              Component props.
-	* @param {string}          [props.className]  Extra class for the region.
-	* @param {string}          props.label        Accessible name of the region.
-	* @param {boolean}         props.isEmpty      Whether to show the message instead of the table.
-	* @param {string}          props.emptyMessage Message shown when there is nothing to list.
-	* @param {React.ReactNode} props.children     The table.
-	* @return {React.JSX.Element} The code-diff region.
+	* @param props              Component props.
+	* @param [props.className]  Extra class for the region.
+	* @param props.label        Accessible name of the region.
+	* @param props.isEmpty      Whether to show the message instead of the table.
+	* @param props.emptyMessage Message shown when there is nothing to list.
+	* @param props.children     The table.
+	* @return The code-diff region.
 	*/
 	function CodeDiffRegion({ className, label, isEmpty, emptyMessage, children }) {
 		return /* @__PURE__ */ (0, react_jsx_runtime.jsx)("div", {
@@ -88774,12 +88774,12 @@ If there's a particular need for this, please submit a feature request at https:
 	* Renders code-diff rows as a scrollable, read-only table, with both line
 	* numbers in one column of code. `SplitCodeDiffTable` shows them side by side.
 	*
-	* @param {Object}        props              Component props.
-	* @param {Array<Object>} props.rows         Rows from `getCodeDiffRows`.
-	* @param {boolean}       props.showDiff     Whether rows carry change markers.
-	* @param {string}        props.label        Accessible name of the region.
-	* @param {string}        props.emptyMessage Message shown when there are no rows.
-	* @return {React.JSX.Element} The code-diff table.
+	* @param props              Component props.
+	* @param props.rows         Rows from `getCodeDiffRows`.
+	* @param props.showDiff     Whether rows carry change markers.
+	* @param props.label        Accessible name of the region.
+	* @param props.emptyMessage Message shown when there are no rows.
+	* @return The code-diff table.
 	*/
 	function CodeDiffTable({ rows, showDiff, label, emptyMessage }) {
 		return /* @__PURE__ */ (0, react_jsx_runtime.jsx)(CodeDiffRegion, {
@@ -88845,9 +88845,9 @@ If there's a particular need for this, please submit a feature request at https:
 	* Renders one side of a side-by-side code-diff row: its line number, change
 	* marker and code, or empty cells when the side has no line.
 	*
-	* @param {Object}      props      Component props.
-	* @param {Object|null} props.line The side's line, from `getSplitCodeDiffRows`.
-	* @return {React.JSX.Element} The side's cells.
+	* @param props      Component props.
+	* @param props.line The side's line, from `getSplitCodeDiffRows`.
+	* @return The side's cells.
 	*/
 	function SplitCodeDiffSide({ line }) {
 		if (!line) return /* @__PURE__ */ (0, react_jsx_runtime.jsxs)(react_jsx_runtime.Fragment, { children: [
@@ -88886,13 +88886,13 @@ If there's a particular need for this, please submit a feature request at https:
 	* Renders side-by-side code-diff rows as a read-only table, the previous
 	* content on the start side and the current content on the end side.
 	*
-	* @param {Object}        props               Component props.
-	* @param {Array<Object>} props.rows          Rows from `getSplitCodeDiffRows`.
-	* @param {string}        props.label         Accessible name of the region.
-	* @param {string}        props.previousLabel Name of the previous content.
-	* @param {string}        props.currentLabel  Name of the current content.
-	* @param {string}        props.emptyMessage  Message shown when there are no rows.
-	* @return {React.JSX.Element} The side-by-side code diff.
+	* @param props               Component props.
+	* @param props.rows          Rows from `getSplitCodeDiffRows`.
+	* @param props.label         Accessible name of the region.
+	* @param props.previousLabel Name of the previous content.
+	* @param props.currentLabel  Name of the current content.
+	* @param props.emptyMessage  Message shown when there are no rows.
+	* @return The side-by-side code diff.
 	*/
 	function SplitCodeDiffTable({ rows, label, previousLabel, currentLabel, emptyMessage }) {
 		return /* @__PURE__ */ (0, react_jsx_runtime.jsx)(CodeDiffRegion, {
@@ -111313,20 +111313,20 @@ If there's a particular need for this, please submit a feature request at https:
 	/**
 	* Slider component for navigating revisions with pagination.
 	*
-	* @param {Object}          props                      Component props.
-	* @param {Array|undefined} props.revisions            Revisions on the current page.
-	* @param {number}          props.perPage              Revisions per page.
-	* @param {number|string}   props.currentRevisionId    Selected revision ID.
-	* @param {string}          props.revisionKey          Revision identifier key.
-	* @param {number}          props.revisionPage         Current page.
-	* @param {number}          props.totalRevisions       Total number of revisions.
-	* @param {Function}        props.setCurrentRevisionId Selects a revision.
-	* @param {Function}        props.setRevisionPage      Selects a page.
-	* @return {React.JSX.Element} The revisions slider component.
+	* @param props                      Component props.
+	* @param props.revisions            Revisions on the current page.
+	* @param props.perPage              Revisions per page.
+	* @param props.currentRevisionId    Selected revision ID.
+	* @param props.revisionKey          Revision identifier key.
+	* @param props.revisionPage         Current page.
+	* @param props.totalRevisions       Total number of revisions.
+	* @param props.setCurrentRevisionId Selects a revision.
+	* @param props.setRevisionPage      Selects a page.
+	* @return The revisions slider component.
 	*/
 	function RevisionsSlider({ revisions: rawRevisions, perPage, currentRevisionId, revisionKey, revisionPage, totalRevisions, setCurrentRevisionId, setRevisionPage }) {
 		const setFocusOnMountRef = (0, _wordpress_compose.useFocusOnMount)(true);
-		const initialActiveElementRef = (0, _wordpress_element.useRef)();
+		const initialActiveElementRef = (0, _wordpress_element.useRef)(void 0);
 		const loadingRef = (0, _wordpress_element.useCallback)((node) => {
 			if (node && initialActiveElementRef.current === void 0) initialActiveElementRef.current = node.ownerDocument.activeElement;
 		}, []);
@@ -111368,8 +111368,8 @@ If there's a particular need for this, please submit a feature request at https:
 			return (0, _wordpress_i18n.sprintf)(
 				/** translators: 1: first revision number, 2: last revision number */
 				(0, _wordpress_i18n.__)("Revisions %1$s–%2$s"),
-				start,
-				end
+				String(start),
+				String(end)
 			);
 		};
 		const sliderOrSpinner = isLoading || selectedIndex === -1 ? /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.Spinner, { ref: loadingRef }) : /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.RangeControl, {
@@ -111378,7 +111378,7 @@ If there's a particular need for this, please submit a feature request at https:
 			className: "editor-revisions-header__slider",
 			hideLabelFromVision: true,
 			label: (0, _wordpress_i18n.__)("Revision"),
-			max: revisions?.length - 1,
+			max: revisions.length - 1,
 			min: 0,
 			marks: true,
 			onChange: handleSliderChange,
@@ -111426,10 +111426,10 @@ If there's a particular need for this, please submit a feature request at https:
 /**
 	* Header component for revisions preview mode.
 	*
-	* @param {Object}   props              Component props.
-	* @param {boolean}  props.showDiff     Whether diff highlighting is enabled.
-	* @param {Function} props.onToggleDiff Callback to toggle diff highlighting.
-	* @return {React.JSX.Element} The revisions header component.
+	* @param props              Component props.
+	* @param props.showDiff     Whether diff highlighting is enabled.
+	* @param props.onToggleDiff Callback to toggle diff highlighting.
+	* @return The revisions header component.
 	*/
 	function RevisionsHeader({ showDiff, onToggleDiff }) {
 		const { currentRevisionId, isViewingBrowserBackup, browserBackupDate, sidebarIsOpened } = (0, _wordpress_data.useSelect)((select) => {
@@ -111515,9 +111515,9 @@ If there's a particular need for this, please submit a feature request at https:
 	*   is focusing on editing page content and double clicks on a disabled
 	*   template block.
 	*
-	* @param {Object}                       props
-	* @param {React.RefObject<HTMLElement>} props.contentRef Ref to the block
-	*                                                        editor iframe canvas.
+	* @param props
+	* @param props.contentRef Ref to the block
+	*                         editor iframe canvas.
 	*/
 	function EditTemplateBlocksNotification({ contentRef }) {
 		const { onNavigateToEntityRecord, templateId } = (0, _wordpress_data.useSelect)((select) => {
@@ -111585,8 +111585,8 @@ If there's a particular need for this, please submit a feature request at https:
 	* content can scroll into view on a short canvas; the room goes away with the
 	* margin.
 	*
-	* @param {boolean} isCompact Whether to reserve the compact width only.
-	* @return {string} CSS for the canvas document.
+	* @param isCompact Whether to reserve the compact width only.
+	* @return CSS for the canvas document.
 	*/
 	function getCanvasMarginCSS(isCompact) {
 		return "@property --wp-editor-canvas-min-height{syntax:\"<length>\";inherits:false;initial-value:0px;}" + (isCompact ? [COMPACT_TIER] : [COMPACT_TIER, FULL_TIER]).map(({ minCanvasWidth, width }) => `@media (min-width:${minCanvasWidth}px){:root{padding-inline-end:${width}px;min-height:var(--wp-editor-canvas-min-height,0);}body{overflow-x:clip;}}`).join("");
@@ -111894,9 +111894,9 @@ If there's a particular need for this, please submit a feature request at https:
 	* block inside it, recursing through any nesting levels,
 	* and return its attributes.
 	*
-	* @param {Array} blocks A list of blocks.
+	* @param blocks A list of blocks.
 	*
-	* @return {Object | undefined} The Post Content block.
+	* @return The Post Content block.
 	*/
 	function getPostContentAttributes(blocks) {
 		for (let i = 0; i < blocks.length; i++) {
@@ -111917,9 +111917,11 @@ If there's a particular need for this, please submit a feature request at https:
 	* Returns the canvas height, keeping the aspect ratio of the available space
 	* without exceeding it.
 	*
-	* @param {number} width         The canvas width in pixels.
-	* @param {Object} containerSize The available space, as `{ width, height }` in pixels.
-	* @return {number} The canvas height in pixels.
+	* @param width                The canvas width in pixels.
+	* @param containerSize        The available space, as `{ width, height }` in pixels.
+	* @param containerSize.width  The container width in pixels.
+	* @param containerSize.height The container height in pixels.
+	* @return The canvas height in pixels.
 	*/
 	function getCanvasHeight(width, containerSize) {
 		const lerp = (a, b, amount) => a + (b - a) * amount;
@@ -111971,9 +111973,9 @@ If there's a particular need for this, please submit a feature request at https:
 				isZoomedOut: _isZoomOut()
 			};
 		}, []);
-		const localRef = (0, _wordpress_element.useRef)();
+		const localRef = (0, _wordpress_element.useRef)(null);
 		const [globalLayoutSettings] = (0, _wordpress_block_editor.useSettings)("layout");
-		const [containerSize, setContainerSize] = (0, _wordpress_element.useState)();
+		const [containerSize, setContainerSize] = (0, _wordpress_element.useState)(void 0);
 		const containerRef = (0, _wordpress_compose.useResizeObserver)((entries) => {
 			const { width, height } = entries[0].contentRect;
 			setContainerSize((size) => size?.width === width && size?.height === height ? size : {
@@ -112033,7 +112035,7 @@ If there's a particular need for this, please submit a feature request at https:
 		]);
 		const blockListLayout = newestPostContentAttributes ? postContentLayout : fallbackLayout;
 		const postEditorLayout = blockListLayout?.type === "default" && !hasPostContentAtRootLevel ? fallbackLayout : blockListLayout;
-		const titleRef = (0, _wordpress_element.useRef)();
+		const titleRef = (0, _wordpress_element.useRef)(null);
 		(0, _wordpress_element.useEffect)(() => {
 			if (!autoFocus || !isCleanNewPost()) return;
 			titleRef?.current?.focus();
@@ -112152,8 +112154,8 @@ If there's a particular need for this, please submit a feature request at https:
 	/**
 	* Recursively collect blocks with diff status.
 	*
-	* @param {Array} blocks The blocks to search.
-	* @return {Array} Blocks with __revisionDiffStatus.
+	* @param blocks The blocks to search.
+	* @return Blocks with __revisionDiffStatus.
 	*/
 	function collectDiffBlocks(blocks) {
 		const result = [];
@@ -112185,14 +112187,14 @@ If there's a particular need for this, please submit a feature request at https:
 	/**
 	* Button component for a single diff marker.
 	*
-	* @param {Object}   props           Component props.
-	* @param {string}   props.clientId  The block client ID.
-	* @param {string}   props.status    The diff status (added/removed/modified).
-	* @param {Function} props.subscribe Function to subscribe to position updates.
-	* @return {React.JSX.Element} The diff marker button or null if position not calculated.
+	* @param props           Component props.
+	* @param props.clientId  The block client ID.
+	* @param props.status    The diff status (added/removed/modified).
+	* @param props.subscribe Function to subscribe to position updates.
+	* @return The diff marker button or null if position not calculated.
 	*/
 	function DiffMarkerButton({ clientId, status, subscribe }) {
-		const blockRef = (0, _wordpress_element.useRef)();
+		const blockRef = (0, _wordpress_element.useRef)(null);
 		useBlockElementRef(clientId, blockRef);
 		const [position, setPosition] = (0, _wordpress_element.useState)(() => calculatePosition(blockRef.current));
 		(0, _wordpress_element.useEffect)(() => {
@@ -112219,7 +112221,7 @@ If there's a particular need for this, please submit a feature request at https:
 	* Returns a ref callback for the content element and a DiffMarkers component.
 	* Must be used inside a BlockEditorProvider context.
 	*
-	* @return {Array} Tuple of [contentRef, DiffMarkersComponent].
+	* @return Tuple of [contentRef, DiffMarkersComponent].
 	*/
 	function useDiffMarkers() {
 		const [isMounted, setIsMounted] = (0, _wordpress_element.useState)(false);
@@ -112337,9 +112339,9 @@ If there's a particular need for this, please submit a feature request at https:
 	/**
 	* Returns an accessible label for a block based on its revision diff status.
 	*
-	* @param {string} status     The diff status: 'added', 'removed', or 'modified'.
-	* @param {string} blockTitle The human-readable block type name.
-	* @return {string|undefined} The aria-label string, or undefined if not applicable.
+	* @param status     The diff status: 'added', 'removed', or 'modified'.
+	* @param blockTitle The human-readable block type name.
+	* @return The aria-label string, or undefined if not applicable.
 	*/
 	function getDiffStatusLabel(status, blockTitle) {
 		switch (status) {
@@ -112360,12 +112362,12 @@ If there's a particular need for this, please submit a feature request at https:
 	* Only the block itself is affected: nested blocks set up their own private
 	* context, so they don't inherit an ancestor's diff label.
 	*
-	* @param {Object}      props            Component props.
-	* @param {string}      props.status     The diff status.
-	* @param {string}      props.name       The block name.
-	* @param {Object}      props.attributes The block attributes.
-	* @param {JSX.Element} props.children   The block to label.
-	* @return {JSX.Element} The labelled block.
+	* @param props            Component props.
+	* @param props.status     The diff status.
+	* @param props.name       The block name.
+	* @param props.attributes The block attributes.
+	* @param props.children   The block to label.
+	* @return The labelled block.
 	*/
 	function BlockDiffLabelProvider({ status, name, attributes, children }) {
 		const context = (0, _wordpress_element.useContext)(PrivateBlockContext);
@@ -112384,8 +112386,8 @@ If there's a particular need for this, please submit a feature request at https:
 	/**
 	* Filter to add diff status CSS classes to blocks.
 	*
-	* @param {Object} BlockListBlock The original block list block component.
-	* @return {Function} Enhanced component with diff status classes.
+	* @param BlockListBlock The original block list block component.
+	* @return Enhanced component with diff status classes.
 	*/
 	function withRevisionDiffClasses(BlockListBlock) {
 		return function WithRevisionDiffClasses(props) {
@@ -112416,8 +112418,8 @@ If there's a particular need for this, please submit a feature request at https:
 	* Component to inject diff styles via style overrides.
 	* Must be rendered inside ExperimentalBlockEditorProvider.
 	*
-	* @param {Object}  props          Component props.
-	* @param {boolean} props.showDiff Whether to show diff highlighting.
+	* @param props          Component props.
+	* @param props.showDiff Whether to show diff highlighting.
 	*/
 	function DiffStyleOverrides({ showDiff }) {
 		usePrivateStyleOverride({ css: showDiff ? REVISION_DIFF_STYLES : "" });
@@ -112470,7 +112472,7 @@ If there's a particular need for this, please submit a feature request at https:
 	* Canvas component that renders a post revision in read-only mode.
 	* Block preparation and settings are handled by the parent EditorProvider.
 	*
-	* @return {React.JSX.Element} The revisions canvas component.
+	* @return The revisions canvas component.
 	*/
 	function RevisionsCanvas() {
 		(0, _wordpress_element.useEffect)(() => {
