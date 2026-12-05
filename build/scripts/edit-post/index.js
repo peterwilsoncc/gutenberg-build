@@ -8795,10 +8795,10 @@ react_dom = __toESM(react_dom, 1);
 	*     },
 	* }
 	*
-	* @param {string[] | undefined} inactivePanels An array of inactive panel names.
-	* @param {string[] | undefined} openPanels     An array of open panel names.
+	* @param inactivePanels An array of inactive panel names.
+	* @param openPanels     An array of open panel names.
 	*
-	* @return {Object} The converted panel data.
+	* @return The converted panel data.
 	*/
 	function convertPanelsToOldFormat(inactivePanels, openPanels) {
 		const panelsWithEnabledState = inactivePanels?.reduce((accumulatedPanels, panelName) => ({
@@ -8843,11 +8843,11 @@ react_dom = __toESM(react_dom, 1);
 	});
 	/**
 	*
-	* @param {Object} state         Global application state.
-	* @param {string} preferenceKey Preference Key.
-	* @param {*}      defaultValue  Default Value.
+	* @param state         Global application state.
+	* @param preferenceKey Preference Key.
+	* @param defaultValue  Default Value.
 	*
-	* @return {*} Preference Value.
+	* @return Preference Value.
 	*/
 	function getPreference(state, preferenceKey, defaultValue) {
 		(0, _wordpress_deprecated.default)(`select( 'core/edit-post' ).getPreference`, {
@@ -8887,10 +8887,10 @@ react_dom = __toESM(react_dom, 1);
 	*
 	* @deprecated
 	*
-	* @param {Object} state     Global application state.
-	* @param {string} panelName A string that identifies the panel.
+	* @param state     Global application state.
+	* @param panelName A string that identifies the panel.
 	*
-	* @return {boolean} Whether or not the panel is removed.
+	* @return Whether or not the panel is removed.
 	*/
 	const isEditorPanelRemoved = (0, _wordpress_data.createRegistrySelector)((select) => (state, panelName) => {
 		(0, _wordpress_deprecated.default)(`select( 'core/edit-post' ).isEditorPanelRemoved`, {
@@ -8905,10 +8905,10 @@ react_dom = __toESM(react_dom, 1);
 	*
 	* @deprecated
 	*
-	* @param {Object} state     Global application state.
-	* @param {string} panelName A string that identifies the panel.
+	* @param state     Global application state.
+	* @param panelName A string that identifies the panel.
 	*
-	* @return {boolean} Whether or not the panel is enabled.
+	* @return Whether or not the panel is enabled.
 	*/
 	const isEditorPanelEnabled = (0, _wordpress_data.createRegistrySelector)((select) => (state, panelName) => {
 		(0, _wordpress_deprecated.default)(`select( 'core/edit-post' ).isEditorPanelEnabled`, {
@@ -8923,10 +8923,10 @@ react_dom = __toESM(react_dom, 1);
 	*
 	* @deprecated
 	*
-	* @param {Object} state     Global application state.
-	* @param {string} panelName A string that identifies the panel.
+	* @param state     Global application state.
+	* @param panelName A string that identifies the panel.
 	*
-	* @return {boolean} Whether or not the panel is open.
+	* @return Whether or not the panel is open.
 	*/
 	const isEditorPanelOpened = (0, _wordpress_data.createRegistrySelector)((select) => (state, panelName) => {
 		(0, _wordpress_deprecated.default)(`select( 'core/edit-post' ).isEditorPanelOpened`, {
@@ -8940,10 +8940,10 @@ react_dom = __toESM(react_dom, 1);
 	*
 	* @deprecated since WP 6.3 use `core/interface` store's selector with the same name instead.
 	*
-	* @param {Object} state     Global application state.
-	* @param {string} modalName A string that uniquely identifies the modal.
+	* @param      state     Global application state.
+	* @param      modalName A string that uniquely identifies the modal.
 	*
-	* @return {boolean} Whether the modal is active.
+	* @return Whether the modal is active.
 	*/
 	const isModalActive = (0, _wordpress_data.createRegistrySelector)((select) => (state, modalName) => {
 		(0, _wordpress_deprecated.default)(`select( 'core/edit-post' ).isModalActive`, {
@@ -8955,10 +8955,10 @@ react_dom = __toESM(react_dom, 1);
 	/**
 	* Returns whether the given feature is enabled or not.
 	*
-	* @param {Object} state   Global application state.
-	* @param {string} feature Feature slug.
+	* @param state   Global application state.
+	* @param feature Feature slug.
 	*
-	* @return {boolean} Is active.
+	* @return Is active.
 	*/
 	const isFeatureActive = (0, _wordpress_data.createRegistrySelector)((select) => (state, feature) => {
 		return !!select(_wordpress_preferences.store).get("core/edit-post", feature);
@@ -8967,10 +8967,10 @@ react_dom = __toESM(react_dom, 1);
 	* Returns true if the plugin item is pinned to the header.
 	* When the value is not set it defaults to true.
 	*
-	* @param {Object} state      Global application state.
-	* @param {string} pluginName Plugin item name.
+	* @param state      Global application state.
+	* @param pluginName Plugin item name.
 	*
-	* @return {boolean} Whether the plugin item is pinned.
+	* @return Whether the plugin item is pinned.
 	*/
 	const isPluginItemPinned = (0, _wordpress_data.createRegistrySelector)((select) => (state, pluginName) => {
 		return select(interfaceStore).isItemPinned("core", pluginName);
@@ -8978,9 +8978,9 @@ react_dom = __toESM(react_dom, 1);
 	/**
 	* Returns an array of active meta box locations.
 	*
-	* @param {Object} state Post editor state.
+	* @param state Post editor state.
 	*
-	* @return {string[]} Active meta box locations.
+	* @return Active meta box locations.
 	*/
 	const getActiveMetaBoxLocations = (0, _wordpress_data.createSelector)((state) => {
 		return Object.keys(state.metaBoxes.locations).filter((location) => isMetaBoxLocationActive(state, location));
@@ -8988,10 +8988,10 @@ react_dom = __toESM(react_dom, 1);
 	/**
 	* Returns true if a metabox location is active and visible
 	*
-	* @param {Object} state    Post editor state.
-	* @param {string} location Meta box location to test.
+	* @param state    Post editor state.
+	* @param location Meta box location to test.
 	*
-	* @return {boolean} Whether the meta box location is active and visible.
+	* @return Whether the meta box location is active and visible.
 	*/
 	const isMetaBoxLocationVisible = (0, _wordpress_data.createRegistrySelector)((select) => (state, location) => {
 		return isMetaBoxLocationActive(state, location) && getMetaBoxesPerLocation(state, location)?.some(({ id }) => {
@@ -9002,10 +9002,10 @@ react_dom = __toESM(react_dom, 1);
 	* Returns true if there is an active meta box in the given location, or false
 	* otherwise.
 	*
-	* @param {Object} state    Post editor state.
-	* @param {string} location Meta box location to test.
+	* @param state    Post editor state.
+	* @param location Meta box location to test.
 	*
-	* @return {boolean} Whether the meta box location is active.
+	* @return Whether the meta box location is active.
 	*/
 	function isMetaBoxLocationActive(state, location) {
 		const metaBoxes = getMetaBoxesPerLocation(state, location);
@@ -9014,10 +9014,10 @@ react_dom = __toESM(react_dom, 1);
 	/**
 	* Returns the list of all the available meta boxes for a given location.
 	*
-	* @param {Object} state    Global application state.
-	* @param {string} location Meta box location to test.
+	* @param state    Global application state.
+	* @param location Meta box location to test.
 	*
-	* @return {?Array} List of meta boxes.
+	* @return List of meta boxes.
 	*/
 	function getMetaBoxesPerLocation(state, location) {
 		return state.metaBoxes.locations[location];
@@ -9025,9 +9025,9 @@ react_dom = __toESM(react_dom, 1);
 	/**
 	* Returns the list of all the available meta boxes.
 	*
-	* @param {Object} state Global application state.
+	* @param state Global application state.
 	*
-	* @return {Array} List of meta boxes.
+	* @return List of meta boxes.
 	*/
 	const getAllMetaBoxes = (0, _wordpress_data.createSelector)((state) => {
 		return Object.values(state.metaBoxes.locations).flat();
@@ -9035,9 +9035,9 @@ react_dom = __toESM(react_dom, 1);
 	/**
 	* Returns true if the post is using Meta Boxes
 	*
-	* @param {Object} state Global application state
+	* @param state Global application state
 	*
-	* @return {boolean} Whether there are metaboxes or not.
+	* @return Whether there are metaboxes or not.
 	*/
 	function hasMetaBoxes(state) {
 		return getActiveMetaBoxLocations(state).length > 0;
@@ -9045,9 +9045,9 @@ react_dom = __toESM(react_dom, 1);
 	/**
 	* Returns true if the Meta Boxes are being saved.
 	*
-	* @param {Object} state Global application state.
+	* @param state Global application state.
 	*
-	* @return {boolean} Whether the metaboxes are being saved.
+	* @return Whether the metaboxes are being saved.
 	*/
 	function isSavingMetaBoxes(state) {
 		return state.metaBoxes.isSaving;
@@ -9130,9 +9130,9 @@ react_dom = __toESM(react_dom, 1);
 	/**
 	* Returns true if meta boxes are initialized.
 	*
-	* @param {Object} state Global application state.
+	* @param state Global application state.
 	*
-	* @return {boolean} Whether meta boxes are initialized.
+	* @return Whether meta boxes are initialized.
 	*/
 	function areMetaBoxesInitialized(state) {
 		return state.metaBoxes.initialized;
