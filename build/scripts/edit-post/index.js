@@ -9881,7 +9881,6 @@ react_dom = __toESM(react_dom, 1);
 
 // packages/edit-post/build-module/components/layout/index.mjs
 	const { useCommandContext } = unlock(_wordpress_commands.privateApis);
-	/** @type {{} & {useDrag: import('@use-gesture/react').useDrag}} */
 	const { useDrag } = unlock(_wordpress_components.privateApis);
 	const { Editor, FullscreenMode, UploadProgressSnackbar } = unlock(_wordpress_editor.privateApis);
 	const DESIGN_POST_TYPES = [
@@ -9945,16 +9944,16 @@ react_dom = __toESM(react_dom, 1);
 			if (noticeContainer) observer.observe(noticeContainer);
 			return () => observer.disconnect();
 		}, []);
-		const metaBoxesMainRef = (0, _wordpress_element.useRef)();
+		const metaBoxesMainRef = (0, _wordpress_element.useRef)(void 0);
 		const setMainRefs = (0, _wordpress_compose.useMergeRefs)([metaBoxesMainRef, effectSizeConstraints]);
-		const separatorRef = (0, _wordpress_element.useRef)();
+		const separatorRef = (0, _wordpress_element.useRef)(void 0);
 		const separatorHelpId = (0, _wordpress_element.useId)();
-		const heightRef = (0, _wordpress_element.useRef)();
+		const heightRef = (0, _wordpress_element.useRef)(void 0);
 		const getAriaValueNow = (height) => Math.round((height - min) / (max - min) * 100);
 		const persistIsOpen = (to = !isOpen) => setPreference("core/edit-post", "metaBoxesMainIsOpen", to);
 		/**
-		* @param {number|'auto'} [candidateHeight] Height in pixels or 'auto'.
-		* @param {boolean}       isPersistent      Whether to persist the height in preferences.
+		* @param candidateHeight Height in pixels or 'auto'.
+		* @param isPersistent    Whether to persist the height in preferences.
 		*/
 		const applyHeight = (candidateHeight = "auto", isPersistent) => {
 			let styleHeight;
@@ -10310,13 +10309,13 @@ react_dom = __toESM(react_dom, 1);
 	/**
 	* Initializes and returns an instance of Editor.
 	*
-	* @param {string}  id           Unique identifier for editor instance.
-	* @param {string}  postType     Post type of the post to edit.
-	* @param {Object}  postId       ID of the post to edit.
-	* @param {?Object} settings     Editor settings object.
-	* @param {Object}  initialEdits Programmatic edits to apply initially, to be
-	*                               considered as non-user-initiated (bypass for
-	*                               unsaved changes prompt).
+	* @param id           Unique identifier for editor instance.
+	* @param postType     Post type of the post to edit.
+	* @param postId       ID of the post to edit.
+	* @param settings     Editor settings object.
+	* @param initialEdits Programmatic edits to apply initially, to be
+	*                     considered as non-user-initiated (bypass for
+	*                     unsaved changes prompt).
 	*/
 	function initializeEditor(id, postType, postId, settings, initialEdits) {
 		const target = document.getElementById(id);
@@ -10380,9 +10379,9 @@ react_dom = __toESM(react_dom, 1);
 	* derived from phase-1 state (post slug → template, current global
 	* styles id → record + canUser).
 	*
-	* @param {string} postType Current post type.
-	* @param {number} postId   Current post id.
-	* @return {Promise<void>}  Resolves when the kickoff resolvers settle.
+	* @param postType Current post type.
+	* @param postId   Current post id.
+	* @return Resolves when the kickoff resolvers settle.
 	*/
 	async function preloadResolutions(postType, postId) {
 		const core = (0, _wordpress_data.resolveSelect)(_wordpress_core_data.store);
