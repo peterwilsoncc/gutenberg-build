@@ -57622,7 +57622,8 @@ Icon: ButtonIcon });
 				orderby: orderBy,
 				per_page: postsToShow,
 				_embed: "author,wp:featuredmedia",
-				ignore_sticky: true
+				ignore_sticky: true,
+				excerpt_length: 100 + 1
 			}).filter(([, value]) => typeof value !== "undefined"))) };
 		}, [
 			postsToShow,
