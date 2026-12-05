@@ -8344,7 +8344,7 @@ react_dom = __toESM(react_dom, 1);
 	/**
 	* Returns an action object used in signalling that the user opened an editor sidebar.
 	*
-	* @param {?string} name Sidebar name to be opened.
+	* @param name Sidebar name to be opened.
 	*/
 	const openGeneralSidebar = (name) => ({ registry }) => {
 		registry.dispatch(interfaceStore$1).enableComplementaryArea("core", name);
@@ -8359,9 +8359,9 @@ react_dom = __toESM(react_dom, 1);
 	* @deprecated since WP 6.3 use `core/interface` store's action with the same name instead.
 	*
 	*
-	* @param {string} name A string that uniquely identifies the modal.
+	* @param      name A string that uniquely identifies the modal.
 	*
-	* @return {Object} Action object.
+	* @return Action object.
 	*/
 	const openModal = (name) => ({ registry }) => {
 		(0, _wordpress_deprecated.default)("select( 'core/edit-post' ).openModal( name )", {
@@ -8375,7 +8375,7 @@ react_dom = __toESM(react_dom, 1);
 	*
 	* @deprecated since WP 6.3 use `core/interface` store's action with the same name instead.
 	*
-	* @return {Object} Action object.
+	* @return Action object.
 	*/
 	const closeModal = () => ({ registry }) => {
 		(0, _wordpress_deprecated.default)("select( 'core/edit-post' ).closeModal()", {
@@ -8389,7 +8389,7 @@ react_dom = __toESM(react_dom, 1);
 	* sidebar.
 	* @deprecated
 	*
-	* @return {Object} Action object
+	* @return Action object
 	*/
 	const openPublishSidebar = () => ({ registry }) => {
 		(0, _wordpress_deprecated.default)("dispatch( 'core/edit-post' ).openPublishSidebar", {
@@ -8403,7 +8403,7 @@ react_dom = __toESM(react_dom, 1);
 	* publish sidebar.
 	* @deprecated
 	*
-	* @return {Object} Action object.
+	* @return Action object.
 	*/
 	const closePublishSidebar = () => ({ registry }) => {
 		(0, _wordpress_deprecated.default)("dispatch( 'core/edit-post' ).closePublishSidebar", {
@@ -8416,7 +8416,7 @@ react_dom = __toESM(react_dom, 1);
 	* Returns an action object used in signalling that the user toggles the publish sidebar.
 	* @deprecated
 	*
-	* @return {Object} Action object
+	* @return Action object
 	*/
 	const togglePublishSidebar = () => ({ registry }) => {
 		(0, _wordpress_deprecated.default)("dispatch( 'core/edit-post' ).togglePublishSidebar", {
@@ -8430,9 +8430,9 @@ react_dom = __toESM(react_dom, 1);
 	*
 	* @deprecated
 	*
-	* @param {string} panelName A string that identifies the panel to enable or disable.
+	* @param panelName A string that identifies the panel to enable or disable.
 	*
-	* @return {Object} Action object.
+	* @return Action object.
 	*/
 	const toggleEditorPanelEnabled = (panelName) => ({ registry }) => {
 		(0, _wordpress_deprecated.default)("dispatch( 'core/edit-post' ).toggleEditorPanelEnabled", {
@@ -8446,7 +8446,7 @@ react_dom = __toESM(react_dom, 1);
 	*
 	* @deprecated
 	*
-	* @param {string} panelName A string that identifies the panel to open or close.
+	* @param panelName A string that identifies the panel to open or close.
 	*/
 	const toggleEditorPanelOpened = (panelName) => ({ registry }) => {
 		(0, _wordpress_deprecated.default)("dispatch( 'core/edit-post' ).toggleEditorPanelOpened", {
@@ -8460,9 +8460,9 @@ react_dom = __toESM(react_dom, 1);
 	*
 	* @deprecated
 	*
-	* @param {string} panelName A string that identifies the panel to remove.
+	* @param panelName A string that identifies the panel to remove.
 	*
-	* @return {Object} Action object.
+	* @return Action object.
 	*/
 	const removeEditorPanel = (panelName) => ({ registry }) => {
 		(0, _wordpress_deprecated.default)("dispatch( 'core/edit-post' ).removeEditorPanel", {
@@ -8474,7 +8474,7 @@ react_dom = __toESM(react_dom, 1);
 	/**
 	* Triggers an action used to toggle a feature flag.
 	*
-	* @param {string} feature Feature name.
+	* @param feature Feature name.
 	*/
 	const toggleFeature = (feature) => ({ registry }) => registry.dispatch(_wordpress_preferences.store).toggle("core/edit-post", feature);
 	/**
@@ -8482,7 +8482,7 @@ react_dom = __toESM(react_dom, 1);
 	*
 	* @deprecated
 	*
-	* @param {string} mode The editor mode.
+	* @param mode The editor mode.
 	*/
 	const switchEditorMode = (mode) => ({ registry }) => {
 		(0, _wordpress_deprecated.default)("dispatch( 'core/edit-post' ).switchEditorMode", {
@@ -8494,7 +8494,7 @@ react_dom = __toESM(react_dom, 1);
 	/**
 	* Triggers an action object used to toggle a plugin name flag.
 	*
-	* @param {string} pluginName Plugin name.
+	* @param pluginName Plugin name.
 	*/
 	const togglePinnedPluginItem = (pluginName) => ({ registry }) => {
 		const isPinned = registry.select(interfaceStore$1).isItemPinned("core", pluginName);
@@ -8515,7 +8515,7 @@ react_dom = __toESM(react_dom, 1);
 	/**
 	* Update the provided block types to be visible.
 	*
-	* @param {string[]} blockNames Names of block types to show.
+	* @param blockNames Names of block types to show.
 	*/
 	const showBlockTypes = (blockNames) => ({ registry }) => {
 		unlock(registry.dispatch(_wordpress_editor.store)).showBlockTypes(blockNames);
@@ -8523,7 +8523,7 @@ react_dom = __toESM(react_dom, 1);
 	/**
 	* Update the provided block types to be hidden.
 	*
-	* @param {string[]} blockNames Names of block types to hide.
+	* @param blockNames Names of block types to hide.
 	*/
 	const hideBlockTypes = (blockNames) => ({ registry }) => {
 		unlock(registry.dispatch(_wordpress_editor.store)).hideBlockTypes(blockNames);
@@ -8531,7 +8531,7 @@ react_dom = __toESM(react_dom, 1);
 	/**
 	* Stores info about which Meta boxes are available in which location.
 	*
-	* @param {Object} metaBoxesPerLocation Meta boxes per location.
+	* @param metaBoxesPerLocation Meta boxes per location.
 	*/
 	function setAvailableMetaBoxesPerLocation(metaBoxesPerLocation) {
 		return {
@@ -8575,7 +8575,7 @@ react_dom = __toESM(react_dom, 1);
 	/**
 	* Returns an action object used to signal a successful meta box update.
 	*
-	* @return {Object} Action object.
+	* @return Action object.
 	*/
 	function metaBoxUpdatesSuccess() {
 		return { type: "META_BOX_UPDATES_SUCCESS" };
@@ -8583,7 +8583,7 @@ react_dom = __toESM(react_dom, 1);
 	/**
 	* Returns an action object used to signal a failed meta box update.
 	*
-	* @return {Object} Action object.
+	* @return Action object.
 	*/
 	function metaBoxUpdatesFailure() {
 		return { type: "META_BOX_UPDATES_FAILURE" };
@@ -8593,7 +8593,7 @@ react_dom = __toESM(react_dom, 1);
 	*
 	* @deprecated
 	*
-	* @param {string} deviceType
+	* @param deviceType
 	*/
 	const __experimentalSetPreviewDeviceType = (deviceType) => ({ registry }) => {
 		(0, _wordpress_deprecated.default)("dispatch( 'core/edit-post' ).__experimentalSetPreviewDeviceType", {
@@ -8608,7 +8608,7 @@ react_dom = __toESM(react_dom, 1);
 	*
 	* @deprecated
 	*
-	* @param {boolean|Object} value Whether the inserter should be opened (true) or closed (false).
+	* @param value Whether the inserter should be opened (true) or closed (false).
 	*/
 	const setIsInserterOpened = (value) => ({ registry }) => {
 		(0, _wordpress_deprecated.default)("dispatch( 'core/edit-post' ).setIsInserterOpened", {
@@ -8622,7 +8622,7 @@ react_dom = __toESM(react_dom, 1);
 	*
 	* @deprecated
 	*
-	* @param {boolean} isOpen A boolean representing whether the list view should be opened or closed.
+	* @param isOpen A boolean representing whether the list view should be opened or closed.
 	*/
 	const setIsListViewOpened = (isOpen) => ({ registry }) => {
 		(0, _wordpress_deprecated.default)("dispatch( 'core/edit-post' ).setIsListViewOpened", {
@@ -9154,8 +9154,6 @@ react_dom = __toESM(react_dom, 1);
 	* Store definition for the edit post namespace.
 	*
 	* @see https://github.com/WordPress/gutenberg/blob/HEAD/packages/data/README.md#createReduxStore
-	*
-	* @type {Object}
 	*/
 	const store = (0, _wordpress_data.createReduxStore)(STORE_NAME, {
 		reducer: reducer_default,
