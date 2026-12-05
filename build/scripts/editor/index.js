@@ -87994,11 +87994,11 @@ If there's a particular need for this, please submit a feature request at https:
 	* Style Book content component for global styles.
 	* Provides the business logic for StyleBook behavior in the global styles context.
 	*
-	* @param {Object}             props              Component props.
-	* @param {string}             props.path         Current path in global styles.
-	* @param {Function}           props.onPathChange Callback when the path changes.
-	* @param {React.ForwardedRef} ref                Ref to the Style Book component.
-	* @return {React.JSX.Element} The Style Book component.
+	* @param props              Component props.
+	* @param props.path         Current path in global styles.
+	* @param props.onPathChange Callback when the path changes.
+	* @param ref                Ref to the Style Book component.
+	* @return The Style Book component.
 	*/
 	function StylesCanvasStyleBook({ path, onPathChange }, ref) {
 		if (path?.startsWith("/revisions")) return /* @__PURE__ */ (0, react_jsx_runtime.jsx)(StylesCanvasRevisionStyleBook, {
@@ -89125,15 +89125,15 @@ If there's a particular need for this, please submit a feature request at https:
 	/**
 	* Previews the editor's blocks with a global styles config.
 	*
-	* @param {Object}                       props            Component props.
-	* @param {Object}                       props.config     The global styles config to preview.
-	* @param {Object}                       props.baseConfig The theme's base global styles.
-	* @param {Array<Object>}                props.blocks     The blocks to preview.
-	* @param {Object}                       props.settings   Block editor settings.
-	* @param {string}                       props.name       The iframe name.
-	* @param {string}                       [props.title]    The iframe's accessible name.
-	* @param {React.Ref<HTMLIFrameElement>} [props.frameRef] Receives the iframe element.
-	* @return {React.JSX.Element} The preview.
+	* @param props            Component props.
+	* @param props.config     The global styles config to preview.
+	* @param props.baseConfig The theme's base global styles.
+	* @param props.blocks     The blocks to preview.
+	* @param props.settings   Block editor settings.
+	* @param props.name       The iframe name.
+	* @param props.title      The iframe's accessible name.
+	* @param props.frameRef   Receives the iframe element.
+	* @return The preview.
 	*/
 	function RevisionPreview({ config, baseConfig, blocks, settings, name, title, frameRef }) {
 		const mergedConfig = (0, _wordpress_element.useMemo)(() => {
@@ -89169,10 +89169,10 @@ If there's a particular need for this, please submit a feature request at https:
 	* visual view shows the two side by side, and the code view shows what
 	* changed between them.
 	*
-	* @param {Object}             props      Component props.
-	* @param {string}             props.path Current path in global styles.
-	* @param {React.ForwardedRef} ref        Ref to the Revisions component.
-	* @return {React.JSX.Element} The Revisions component or null if loading.
+	* @param props      Component props.
+	* @param props.path Current path in global styles.
+	* @param ref        Ref to the Revisions component.
+	* @return The Revisions component or null if loading.
 	*/
 	function StylesCanvasRevisions({ path }, ref) {
 		const blocks = (0, _wordpress_data.useSelect)((select) => {
@@ -89324,10 +89324,10 @@ If there's a particular need for this, please submit a feature request at https:
 	/**
 	* Checks if the current width is at the max width.
 	*
-	* @param {number} currentWidth   - The current width of the editor.
-	* @param {number} containerWidth - The width of the container.
-	* @param {number} tolerance      - The tolerance for the max width in pixels.
-	* @return {boolean} - True if the current width is at the max width, false otherwise.
+	* @param currentWidth   - The current width of the editor.
+	* @param containerWidth - The width of the container.
+	* @param tolerance      - The tolerance for the max width in pixels.
+	* @return True if the current width is at the max width, false otherwise.
 	*/
 	function isAtMaxWidth(currentWidth, containerWidth, tolerance = 0) {
 		return containerWidth > 0 && currentWidth >= containerWidth - tolerance;
@@ -89340,7 +89340,7 @@ If there's a particular need for this, please submit a feature request at https:
 			setPhysicalCanvasWidth(entries[0].contentRect.width);
 		});
 		(0, _wordpress_element.useEffect)(() => () => setPhysicalCanvasWidth(void 0), [setPhysicalCanvasWidth]);
-		const resizableRef = (0, _wordpress_element.useRef)();
+		const resizableRef = (0, _wordpress_element.useRef)(void 0);
 		const resizeWidthBy = (0, _wordpress_element.useCallback)((deltaPixels) => {
 			if (resizableRef.current) {
 				const _isAtMaxWidth = isAtMaxWidth(resizableRef.current.offsetWidth + deltaPixels, resizableRef.current.parentElement?.offsetWidth ?? 0, 80);
@@ -89415,9 +89415,9 @@ If there's a particular need for this, please submit a feature request at https:
 /**
 	* Helper function to get the title for the styles canvas based on current state.
 	*
-	* @param {string}  path          Current styles path.
-	* @param {boolean} showStylebook Whether stylebook is visible.
-	* @return {string} Translated string for the canvas title.
+	* @param path          Current styles path.
+	* @param showStylebook Whether stylebook is visible.
+	* @return Translated string for the canvas title.
 	*/
 	function getStylesCanvasTitle(path, showStylebook) {
 		if (showStylebook) return (0, _wordpress_i18n.__)("Style Book");
@@ -89428,7 +89428,7 @@ If there's a particular need for this, please submit a feature request at https:
 	* Styles canvas component - orchestrates rendering of style book and revisions.
 	* Determines what content to show based on global styles navigation state.
 	*
-	* @return {React.JSX.Element} The styles canvas or null if nothing to render.
+	* @return The styles canvas or null if nothing to render.
 	*/
 	function StylesCanvas() {
 		const { stylesPath, showStylebook, showListViewByDefault, isPreviewMode } = (0, _wordpress_data.useSelect)((select) => {
@@ -89492,7 +89492,7 @@ If there's a particular need for this, please submit a feature request at https:
 	* Hook to get details about the currently edited content-only section.
 	* Only returns information when the content only pattern insertion experiment is enabled.
 	*
-	* @return {Object|null} Object with patternName, patternTitle, and type, or null if no section is being edited or experiment is disabled.
+	* @return Object with patternName, patternTitle, and type, or null if no section is being edited or experiment is disabled.
 	*/
 	function useEditedSectionDetails() {
 		return (0, _wordpress_data.useSelect)((select) => {
@@ -89534,7 +89534,6 @@ If there's a particular need for this, please submit a feature request at https:
 	}
 
 // packages/editor/build-module/components/document-bar/index.mjs
-/** @typedef {import("@wordpress/components").IconType} IconType */
 	const { getTemplateInfo: getTemplateInfo$1 } = unlock$4(_wordpress_core_data.privateApis);
 	const MotionButton = _wordpress_components.__unstableMotion.create(_wordpress_components.Button);
 	/**
@@ -89547,12 +89546,12 @@ If there's a particular need for this, please submit a feature request at https:
 	* <DocumentBar />
 	* ```
 	*
-	* @param {Object}   props       The component props.
-	* @param {string}   props.title A title for the document, defaulting to the document or template title currently being edited.
-	* @param {IconType} props.icon  An icon for the document, no default.
-	*                               (A default icon indicating the document post type is no longer used.)
+	* @param props       The component props.
+	* @param props.title A title for the document, defaulting to the document or template title currently being edited.
+	* @param props.icon  An icon for the document, no default.
+	*                    (A default icon indicating the document post type is no longer used.)
 	*
-	* @return {React.ReactNode} The rendered DocumentBar component.
+	* @return The rendered DocumentBar component.
 	*/
 	function DocumentBar(props) {
 		const { stopEditingContentOnlySection } = unlock$4((0, _wordpress_data.useDispatch)(_wordpress_block_editor.store));
@@ -89690,7 +89689,7 @@ If there's a particular need for this, please submit a feature request at https:
 								})
 							]
 						})]
-					}, hasBackButton)
+					}, String(hasBackButton))
 				})
 			]
 		});
@@ -106470,7 +106469,7 @@ If there's a particular need for this, please submit a feature request at https:
 	* actually opens, so editor startup doesn't pay for them on every
 	* page load.
 	*
-	* @return {Element|null} The MediaEditorModal component wired with attachment fields, or null when closed.
+	* @return The MediaEditorModal component wired with attachment fields, or null when closed.
 	*/
 	function MediaEditorModalMount() {
 		if (!(0, _wordpress_data.useSelect)((select) => select(mediaEditorStore).isOpen(), [])) return null;
@@ -108848,12 +108847,12 @@ If there's a particular need for this, please submit a feature request at https:
 	/**
 	* Header skeleton component providing the common layout structure.
 	*
-	* @param {Object}            props           Component props.
-	* @param {string}            props.className Additional class name.
-	* @param {React.JSX.Element} props.toolbar   Content for the left toolbar area.
-	* @param {React.JSX.Element} props.center    Content for the center area.
-	* @param {React.JSX.Element} props.settings  Content for the right settings area.
-	* @return {React.JSX.Element} The header skeleton component.
+	* @param props           Component props.
+	* @param props.className Additional class name.
+	* @param props.toolbar   Content for the left toolbar area.
+	* @param props.center    Content for the center area.
+	* @param props.settings  Content for the right settings area.
+	* @return The header skeleton component.
 	*/
 	function HeaderSkeleton({ className, toolbar, center, settings }) {
 		const hasBackButton = useHasBackButton();
@@ -109374,8 +109373,6 @@ If there's a particular need for this, please submit a feature request at https:
 		* The choices for the device type.
 		* Duplicated in block-editor block-visibility constants, and in the edit-site
 		* and boot `viewport` modules. Update all four when adding new viewport types.
-		*
-		* @type {Array}
 		*/
 		const choices = [
 			{
@@ -111182,7 +111179,7 @@ If there's a particular need for this, please submit a feature request at https:
 		const { setIsInserterOpened } = (0, _wordpress_data.useDispatch)(store);
 		const { disableComplementaryArea } = (0, _wordpress_data.useDispatch)(store$180);
 		const isMobileViewport = (0, _wordpress_compose.useViewportMatch)("medium", "<");
-		const libraryRef = (0, _wordpress_element.useRef)();
+		const libraryRef = (0, _wordpress_element.useRef)(void 0);
 		const closeInserterSidebar = (0, _wordpress_element.useCallback)(() => {
 			setIsInserterOpened(false);
 			inserterSidebarToggleRef.current?.focus();
