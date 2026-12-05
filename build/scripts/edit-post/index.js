@@ -8196,7 +8196,7 @@ react_dom = __toESM(react_dom, 1);
 				newPermalink: getCurrentPost().link
 			};
 		}, []);
-		const nodeToUpdateRef = (0, _wordpress_element.useRef)();
+		const nodeToUpdateRef = (0, _wordpress_element.useRef)(void 0);
 		(0, _wordpress_element.useEffect)(() => {
 			nodeToUpdateRef.current = document.querySelector("#wp-admin-bar-preview a") || document.querySelector("#wp-admin-bar-view a");
 		}, []);
@@ -8216,7 +8216,7 @@ react_dom = __toESM(react_dom, 1);
 	* Data component used for initializing the editor and re-initializes
 	* when postId changes or on unmount.
 	*
-	* @return {null} This is a data component so does not render any ui.
+	* @return This is a data component so does not render any ui.
 	*/
 	function EditorInitialization() {
 		useUpdatePostLinkListener();
@@ -9294,10 +9294,10 @@ react_dom = __toESM(react_dom, 1);
 	/**
 	* Returns the Post's Edit URL.
 	*
-	* @param {number}  postId     Post ID.
-	* @param {?number} revisionId Revision being previewed, if any.
+	* @param postId     Post ID.
+	* @param revisionId Revision being previewed, if any.
 	*
-	* @return {string} Post edit URL.
+	* @return Post edit URL.
 	*/
 	function getPostEditURL(postId, revisionId) {
 		const args = {
