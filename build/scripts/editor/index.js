@@ -114524,7 +114524,7 @@ If there's a particular need for this, please submit a feature request at https:
 		const displayName = name ?? currentUserName;
 		const commentDate = (0, _wordpress_date.getDate)(date);
 		const commentDateTime = (0, _wordpress_date.dateI18n)("c", commentDate);
-		const commentDateText = Math.floor((/* @__PURE__ */ new Date() - commentDate) / 864e5) < 30 ? (0, _wordpress_date.humanTimeDiff)(commentDate) : (0, _wordpress_date.dateI18n)(dateFormat, commentDate);
+		const commentDateText = Math.floor(((/* @__PURE__ */ new Date()).getTime() - commentDate.getTime()) / 864e5) < 30 ? (0, _wordpress_date.humanTimeDiff)(commentDate) : (0, _wordpress_date.dateI18n)(dateFormat, commentDate);
 		const tooltipText = (0, _wordpress_date.dateI18n)(
 			/** translators: Use a non-breaking space between 'g:i' and 'a' if appropriate. */
 			(0, _wordpress_i18n._x)("F j, Y g:i\xA0a", "Note date full date format"),
@@ -116812,7 +116812,7 @@ If there's a particular need for this, please submit a feature request at https:
 		else {
 			let content;
 			if (isResolutionNote) {
-				const actionText = note.meta._wp_note_status === "resolved" ? (0, _wordpress_i18n.__)("Marked as resolved") : (0, _wordpress_i18n.__)("Reopened");
+				const actionText = metaStatus === "resolved" ? (0, _wordpress_i18n.__)("Marked as resolved") : (0, _wordpress_i18n.__)("Reopened");
 				const raw = note?.content?.raw;
 				content = raw && typeof raw === "string" && raw.trim() !== "" ? (0, _wordpress_i18n.sprintf)(
 					/** translators: %1$s: action label ("Marked as resolved" or "Reopened"); %2$s: note text. */
