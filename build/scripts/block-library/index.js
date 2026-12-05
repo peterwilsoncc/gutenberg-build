@@ -38113,7 +38113,7 @@ Icon: ButtonIcon });
 	function Edit$10({ attributes: { format, isLink }, context: { commentId }, setAttributes }) {
 		const blockProps = (0, _wordpress_block_editor.useBlockProps)();
 		const dropdownMenuProps = useToolsPanelDropdownMenuProps();
-		let [date] = (0, _wordpress_core_data.useEntityProp)("root", "comment", "date", commentId);
+		const [date] = (0, _wordpress_core_data.useEntityProp)("root", "comment", "date", commentId);
 		const [siteFormat = (0, _wordpress_date.getSettings)().formats.date] = (0, _wordpress_core_data.useEntityProp)("root", "site", "date_format");
 		const inspectorControls = /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_block_editor.InspectorControls, { children: /* @__PURE__ */ (0, react_jsx_runtime.jsxs)(_wordpress_components.__experimentalToolsPanel, {
 			label: (0, _wordpress_i18n.__)("Settings"),
@@ -38146,11 +38146,10 @@ Icon: ButtonIcon });
 				})
 			})]
 		}) });
-		if (!commentId || !date) date = (0, _wordpress_i18n._x)("Comment Date", "block title");
-		let commentDate = date instanceof Date ? /* @__PURE__ */ (0, react_jsx_runtime.jsx)("time", {
+		let commentDate = commentId && date ? /* @__PURE__ */ (0, react_jsx_runtime.jsx)("time", {
 			dateTime: (0, _wordpress_date.dateI18n)("c", date),
 			children: format === "human-diff" ? (0, _wordpress_date.humanTimeDiff)(date) : (0, _wordpress_date.dateI18n)(format || siteFormat, date)
-		}) : /* @__PURE__ */ (0, react_jsx_runtime.jsx)("time", { children: date });
+		}) : /* @__PURE__ */ (0, react_jsx_runtime.jsx)("time", { children: (0, _wordpress_i18n._x)("Comment Date", "block title") });
 		if (isLink) commentDate = /* @__PURE__ */ (0, react_jsx_runtime.jsx)("a", {
 			href: "#comment-date-pseudo-link",
 			onClick: (event) => event.preventDefault(),
