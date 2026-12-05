@@ -30849,7 +30849,7 @@ Icon: ButtonIcon });
 
 // packages/block-library/build-module/avatar/hooks.mjs
 	function getAvatarSizes(sizes) {
-		const minSize = sizes ? sizes[0] : 24;
+		const minSize = sizes ? Number(sizes[0]) : 24;
 		const maxSize = sizes ? Number(sizes[sizes.length - 1]) : 96;
 		return {
 			minSize,
