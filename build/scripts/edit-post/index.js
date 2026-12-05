@@ -8171,20 +8171,14 @@ react_dom = __toESM(react_dom, 1);
 // packages/edit-post/build-module/store/constants.mjs
 /**
 	* The identifier for the data store.
-	*
-	* @type {string}
 	*/
 	const STORE_NAME = "core/edit-post";
 	/**
 	* CSS selector string for the admin bar view post link anchor tag.
-	*
-	* @type {string}
 	*/
 	const VIEW_AS_LINK_SELECTOR = "#wp-admin-bar-view a";
 	/**
 	* CSS selector string for the admin bar preview post link anchor tag.
-	*
-	* @type {string}
 	*/
 	const VIEW_AS_PREVIEW_LINK_SELECTOR = "#wp-admin-bar-preview a";
 
@@ -8235,10 +8229,10 @@ react_dom = __toESM(react_dom, 1);
 	* A "true" value means the meta boxes saving request is in-flight.
 	*
 	*
-	* @param {boolean} state  Previous state.
-	* @param {Object}  action Action Object.
+	* @param state  Previous state.
+	* @param action Action Object.
 	*
-	* @return {Object} Updated state.
+	* @return Updated state.
 	*/
 	function isSavingMetaBoxes$1(state = false, action) {
 		switch (action.type) {
@@ -8263,10 +8257,10 @@ react_dom = __toESM(react_dom, 1);
 	/**
 	* Reducer keeping track of the meta boxes per location.
 	*
-	* @param {boolean} state  Previous state.
-	* @param {Object}  action Action Object.
+	* @param state  Previous state.
+	* @param action Action Object.
 	*
-	* @return {Object} Updated state.
+	* @return Updated state.
 	*/
 	function metaBoxLocations(state = {}, action) {
 		switch (action.type) {
@@ -8281,10 +8275,10 @@ react_dom = __toESM(react_dom, 1);
 	/**
 	* Reducer tracking whether meta boxes are initialized.
 	*
-	* @param {boolean} state
-	* @param {Object}  action
+	* @param state
+	* @param action
 	*
-	* @return {boolean} Updated state.
+	* @return Updated state.
 	*/
 	function metaBoxesInitialized$1(state = false, action) {
 		switch (action.type) {
@@ -8305,9 +8299,9 @@ react_dom = __toESM(react_dom, 1);
 	* whether the meta box area is opened or not.
 	* If the MetaBox Area is visible returns it, and returns the original container instead.
 	*
-	* @param {string} location Meta Box location.
+	* @param location Meta Box location.
 	*
-	* @return {string} HTML content.
+	* @return The meta box container element, or null.
 	*/
 	const getMetaBoxContainer = (location) => {
 		const area = document.querySelector(`.edit-post-meta-boxes-area.is-${location} .metabox-location-${location}`);
