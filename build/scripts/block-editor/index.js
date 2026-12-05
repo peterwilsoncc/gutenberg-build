@@ -110587,7 +110587,7 @@ If there's a particular need for this, please submit a feature request at https:
 		const elements = (0, _wordpress_element.useMemo)(() => [
 			{
 				name: "caption",
-				label: (0, _wordpress_i18n.__)("Captions"),
+				label: (0, _wordpress_i18n.__)("Caption"),
 				showPanel: showCaptionPanel
 			},
 			{
