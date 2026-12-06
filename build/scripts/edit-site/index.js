@@ -43880,8 +43880,8 @@ Icon: ButtonIcon });
 	/**
 	* Whether a viewport is one an entity can be asked to be edited at.
 	*
-	* @param {string} [viewport] Viewport, as written in the URL.
-	* @return {boolean} Whether the editor has a width for it.
+	* @param [viewport] Viewport, as written in the URL.
+	* @return Whether the editor has a width for it.
 	*/
 	function isValidViewport(viewport) {
 		return !!viewport && VALID_VIEWPORTS.includes(viewport.toLowerCase());
@@ -43889,8 +43889,8 @@ Icon: ButtonIcon });
 	/**
 	* The device type a `viewport` query param names.
 	*
-	* @param {string} [viewport] Viewport, as written in the URL.
-	* @return {string} Device type, Desktop for a viewport the editor has no width for.
+	* @param [viewport] Viewport, as written in the URL.
+	* @return Device type, Desktop for a viewport the editor has no width for.
 	*/
 	function getDeviceType(viewport) {
 		if (!isValidViewport(viewport)) return DEFAULT_DEVICE_TYPE;
@@ -43903,7 +43903,7 @@ Icon: ButtonIcon });
 	/**
 	* Hook to handle navigation to entity records.
 	*
-	* @return {Function} Function to navigate to an entity record.
+	* @return Function to navigate to an entity record.
 	*/
 	function useNavigateToEntityRecord() {
 		const history = useHistory$17();

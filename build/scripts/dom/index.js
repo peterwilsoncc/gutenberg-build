@@ -124,7 +124,7 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 	/**
 	* Returns all focusable elements within a given context.
 	*
-	* @param context              Element in which to search.
+	* @param context              Element or document in which to search.
 	* @param options
 	* @param [options.sequential] If set, only return elements that are
 	*                             sequentially focusable.
