@@ -72355,7 +72355,7 @@ If there's a particular need for this, please submit a feature request at https:
 		path: "/styles",
 		areas: {
 			content: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(SidebarGlobalStyles, {}),
-			sidebar: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(SidebarNavigationScreenGlobalStyles, { backPath: "/" }),
+			sidebar: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(SidebarNavigationScreenGlobalStyles, {}),
 			preview: ({ siteData }) => /* @__PURE__ */ (0, react_jsx_runtime.jsx)(StylesPreviewArea, { siteData }),
 			mobileContent: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(SidebarGlobalStyles, {})
 		},
