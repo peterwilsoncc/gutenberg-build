@@ -36558,7 +36558,7 @@ Icon: ButtonIcon });
 	}
 	function SidebarContentWrapper({ children, shouldAnimate }) {
 		const navState = (0, _wordpress_element.useContext)(SidebarNavigationContext);
-		const wrapperRef = (0, _wordpress_element.useRef)();
+		const wrapperRef = (0, _wordpress_element.useRef)(void 0);
 		const [navAnimation, setNavAnimation] = (0, _wordpress_element.useState)(null);
 		(0, _wordpress_element.useLayoutEffect)(() => {
 			const { direction, focusSelector } = navState.get();
