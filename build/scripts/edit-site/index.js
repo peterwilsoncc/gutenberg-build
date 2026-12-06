@@ -44251,7 +44251,7 @@ Icon: ButtonIcon });
 		const { hasEntityRecord } = (0, _wordpress_data.useSelect)(_wordpress_core_data.store);
 		const { name, params = {}, query } = useLocation$13();
 		const { postId = query?.postId } = params;
-		const postType = getPostType(name, postId) ?? query?.postType;
+		const postType = getPostType(name) ?? query?.postType;
 		const { selectedBlock } = query;
 		const appliedSelectionRef = (0, _wordpress_element.useRef)(null);
 		const homePage = (0, _wordpress_data.useSelect)((select) => {
