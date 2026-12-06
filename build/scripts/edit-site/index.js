@@ -73386,7 +73386,7 @@ If there's a particular need for this, please submit a feature request at https:
 		const [showTemplatePartModal, setShowTemplatePartModal] = (0, _wordpress_element.useState)(false);
 		const { createPatternFromFile } = unlock$3((0, _wordpress_data.useDispatch)(_wordpress_patterns.store));
 		const { createSuccessNotice, createErrorNotice } = (0, _wordpress_data.useDispatch)(_wordpress_notices.store);
-		const patternUploadInputRef = (0, _wordpress_element.useRef)();
+		const patternUploadInputRef = (0, _wordpress_element.useRef)(void 0);
 		const { isBlockBasedTheme, addNewPatternLabel, addNewTemplatePartLabel, canCreatePattern, canCreateTemplatePart } = (0, _wordpress_data.useSelect)((select) => {
 			const { getCurrentTheme, getPostType, canUser } = select(_wordpress_core_data.store);
 			return {
