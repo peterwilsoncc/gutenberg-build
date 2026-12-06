@@ -31876,9 +31876,10 @@ Icon: ButtonIcon });
 	* @param props.emptyLabel            Label when no media (default: 'Add media')
 	* @param props.useFeaturedImage      Whether the featured image is in use
 	* @param props.onToggleFeaturedImage Callback toggling the featured image
+	* @param props.children              Extra items for the dropdown, as in `MediaReplaceFlow`
 	* @return Media control component
 	*/
-	function MediaControl({ mediaId, mediaUrl, mediaType, filename, allowedTypes, onSelect, onSelectURL, onError, onReset, isUploading = false, emptyLabel = (0, _wordpress_i18n.__)("Media"), useFeaturedImage, onToggleFeaturedImage }) {
+	function MediaControl({ mediaId, mediaUrl, mediaType, filename, allowedTypes, onSelect, onSelectURL, onError, onReset, isUploading = false, emptyLabel = (0, _wordpress_i18n.__)("Media"), useFeaturedImage, onToggleFeaturedImage, children }) {
 		const { getSettings } = (0, _wordpress_data.useSelect)(_wordpress_block_editor.store);
 		const onFilesDrop = (filesList) => {
 			const mediaUpload = getSettings().mediaUpload;
@@ -31920,7 +31921,8 @@ Icon: ButtonIcon });
 						__next40pxDefaultSize: true,
 						children: isUploading ? /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.Spinner, {}) : props.children
 					}),
-					onReset
+					onReset,
+					children
 				}),
 				mediaUrl && onReset && /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.Button, {
 					label: (0, _wordpress_i18n.__)("Reset"),
@@ -41274,7 +41276,7 @@ Icon: ButtonIcon });
 
 // packages/block-library/build-module/cover/edit/inspector-controls.mjs
 	const { ResolutionTool: ResolutionTool$3, HTMLElementControl: HTMLElementControl$5 } = unlock$1(_wordpress_block_editor.privateApis);
-	function CoverInspectorControls({ attributes, setAttributes, clientId, setOverlayColor, coverRef, currentSettings, onSelectMedia, onUploadError, toggleUseFeaturedImage, updateDimRatio, onClearMedia, featuredImage, isSelected }) {
+	function CoverInspectorControls({ attributes, setAttributes, clientId, setOverlayColor, coverRef, currentSettings, onSelectMedia, onUploadError, toggleUseFeaturedImage, updateDimRatio, onClearMedia, onOpenEmbedUrlInput, featuredImage, isSelected }) {
 		const { useFeaturedImage, id, dimRatio, focalPoint, hasParallax, isRepeated, alt, tagName, poster } = attributes;
 		const { isVideoBackground, isImageBackground, mediaElement, url, overlayColor } = currentSettings;
 		const sizeSlug = attributes.sizeSlug || "full";
@@ -41340,7 +41342,15 @@ Icon: ButtonIcon });
 						onReset: onClearMedia,
 						useFeaturedImage,
 						onToggleFeaturedImage: toggleUseFeaturedImage,
-						emptyLabel: (0, _wordpress_i18n.__)("Add media")
+						emptyLabel: (0, _wordpress_i18n.__)("Add media"),
+						children: ({ onClose }) => onOpenEmbedUrlInput ? /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.MenuItem, {
+							icon: link_default,
+							onClick: () => {
+								onOpenEmbedUrlInput();
+								onClose();
+							},
+							children: (0, _wordpress_i18n.__)("Embed video from URL")
+						}) : null
 					})
 				})
 			})
@@ -41516,189 +41526,15 @@ Icon: ButtonIcon });
 		] });
 	}
 
-// packages/block-library/build-module/cover/embed-video-utils.mjs
-	const DEFAULT_EMBED_BLOCK = "core/embed";
-	const DEFAULT_VIDEO_PROVIDERS = [
-		"youtube",
-		"vimeo",
-		"videopress",
-		"animoto",
-		"tiktok",
-		"wordpress-tv"
-	];
-	/**
-	* Resolves the list of providers that are actually allowed.
-	*
-	* @param [allowedVideoProviders] The providers configured via the block attribute.
-	* @return The supported providers that remain allowed.
-	*/
-	function getAllowedVideoProviders(allowedVideoProviders) {
-		if (!Array.isArray(allowedVideoProviders)) return [];
-		return DEFAULT_VIDEO_PROVIDERS.filter((provider) => allowedVideoProviders.includes(provider));
-	}
-	/**
-	* Checks if a URL is a valid video embed URL from allowed providers.
-	*
-	* @param url                The URL to validate.
-	* @param [allowedProviders] The allowed providers, Defaults to all
-	*                           supported providers.
-	* @return True if the URL matches an allowed video provider pattern.
-	*/
-	function isValidVideoEmbedUrl(url, allowedProviders) {
-		if (!url) return false;
-		return findVideoEmbedProvider(url, allowedProviders) !== null;
-	}
-	/**
-	* Finds a matching video embed block variation for the given URL.
-	*
-	* @param url                The URL to match against provider patterns.
-	* @param [allowedProviders] The allowed providers, Defaults to all
-	*                           supported providers.
-	* @return The matching block variation or null if not found.
-	*/
-	function findVideoEmbedProvider(url, allowedProviders = DEFAULT_VIDEO_PROVIDERS) {
-		const embedVariations = (0, _wordpress_blocks.getBlockVariations)(DEFAULT_EMBED_BLOCK);
-		if (!embedVariations) return null;
-		const matchingVariation = embedVariations.find(({ patterns }) => matchesPatterns(url, patterns));
-		if (!matchingVariation || !allowedProviders.includes(matchingVariation.name)) return null;
-		return matchingVariation;
-	}
-	/**
-	* Modifies embed HTML to use background video parameters.
-	*
-	* @param html             The original embed HTML.
-	* @param options          Options.
-	* @param options.autoplay Whether the video should start playing on load.
-	* @return The modified embed HTML, or null if not possible.
-	*/
-	function getBackgroundEmbedHtml(html, { autoplay = true } = {}) {
-		const srcMatch = html?.match(/src=["']([^"']+)["']/);
-		if (!srcMatch) return null;
-		const iframeSrc = srcMatch[1];
-		const backgroundSrc = getBackgroundVideoSrc(iframeSrc, { autoplay });
-		return html.replace(iframeSrc, backgroundSrc);
-	}
-	/**
-	* Detects the video provider from an iframe src URL.
-	*
-	* @param src The iframe src URL.
-	* @return The provider name slug or null if not recognized.
-	*/
-	function detectProviderFromSrc(src) {
-		if (!src) return null;
-		const lowerSrc = src.toLowerCase();
-		if (lowerSrc.includes("youtube.com") || lowerSrc.includes("youtu.be")) return "youtube";
-		if (lowerSrc.includes("vimeo.com")) return "vimeo";
-		if (lowerSrc.includes("videopress.com")) return "videopress";
-		if (lowerSrc.includes("animoto.com")) return "animoto";
-		if (lowerSrc.includes("tiktok.com")) return "tiktok";
-		if (lowerSrc.includes("wordpress.tv")) return "wordpress-tv";
-		return null;
-	}
-	/**
-	* Modifies an iframe src URL to add background video parameters.
-	* Automatically detects the provider from the URL.
-	*
-	* @param src              The iframe src URL.
-	* @param options          Options.
-	* @param options.autoplay Whether the video should start playing on load.
-	* @return The modified URL.
-	*/
-	function getBackgroundVideoSrc(src, { autoplay = true } = {}) {
-		if (!src) return src;
-		try {
-			const url = new URL(src);
-			const provider = detectProviderFromSrc(src);
-			if (autoplay) url.searchParams.set("autoplay", "1");
-			switch (provider) {
-				case "youtube":
-					url.searchParams.set("mute", "1");
-					url.searchParams.set("loop", "1");
-					url.searchParams.set("controls", "0");
-					url.searchParams.set("showinfo", "0");
-					url.searchParams.set("modestbranding", "1");
-					url.searchParams.set("playsinline", "1");
-					url.searchParams.set("rel", "0");
-					const videoId = url.pathname.split("/").pop();
-					if (videoId) url.searchParams.set("playlist", videoId);
-					break;
-				case "vimeo":
-					url.searchParams.set("muted", "1");
-					url.searchParams.set("loop", "1");
-					if (autoplay) url.searchParams.set("background", "1");
-					url.searchParams.set("controls", "0");
-					break;
-				case "videopress":
-				case "wordpress-tv":
-					url.searchParams.set("loop", "1");
-					url.searchParams.set("muted", "1");
-					break;
-				default:
-					url.searchParams.set("muted", "1");
-					url.searchParams.set("loop", "1");
-			}
-			return url.toString();
-		} catch {
-			return src;
-		}
-	}
-
-// packages/block-library/build-module/cover/edit/embed-video-url-input.mjs
-	function EmbedVideoUrlInput({ onSubmit, onClose, initialUrl = "", allowedVideoProviders }) {
-		const [url, setUrl] = (0, _wordpress_element.useState)(initialUrl);
-		const [error, setError] = (0, _wordpress_element.useState)("");
-		const handleConfirm = () => {
-			if (!url) {
-				setError((0, _wordpress_i18n.__)("Please enter a URL."));
-				return;
-			}
-			if (!isValidVideoEmbedUrl(url, allowedVideoProviders)) {
-				setError((0, _wordpress_i18n.__)("This URL is not supported. Please enter a valid video link from a supported provider."));
-				return;
-			}
-			onSubmit(url);
-			onClose();
-		};
-		return /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.__experimentalConfirmDialog, {
-			isOpen: true,
-			onConfirm: handleConfirm,
-			onCancel: onClose,
-			confirmButtonText: (0, _wordpress_i18n.__)("Add video"),
-			size: "medium",
-			children: /* @__PURE__ */ (0, react_jsx_runtime.jsxs)(Stack, {
-				direction: "column",
-				gap: "lg",
-				children: [error && /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.Notice, {
-					status: "error",
-					isDismissible: false,
-					children: error
-				}), /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.TextControl, {
-					type: "url",
-					label: (0, _wordpress_i18n.__)("Video URL"),
-					value: url,
-					onChange: (value) => {
-						setUrl(value);
-						setError("");
-					},
-					placeholder: (0, _wordpress_i18n.__)("Enter YouTube, Vimeo, or other video URL"),
-					help: (0, _wordpress_i18n.__)("Add a background video to the cover block that will autoplay in a loop.")
-				})]
-			})
-		});
-	}
-
 // packages/block-library/build-module/cover/edit/block-controls.mjs
 	const { cleanEmptyObject: cleanEmptyObject$6 } = unlock$1(_wordpress_block_editor.privateApis);
 	const FULL_HEIGHT = "100vh";
-	function CoverBlockControls({ attributes, setAttributes, onSelectMedia, currentSettings, toggleUseFeaturedImage, onClearMedia, onSelectEmbedUrl, onEditMedia, editMediaButtonRef, showEditMediaButton, isEditMediaDisabled, blockEditingMode }) {
-		const { contentPosition, id, useFeaturedImage, style, backgroundType, allowedVideoProviders } = attributes;
+	function CoverBlockControls({ attributes, setAttributes, onSelectMedia, currentSettings, toggleUseFeaturedImage, onClearMedia, onOpenEmbedUrlInput, onEditMedia, editMediaButtonRef, showEditMediaButton, isEditMediaDisabled, blockEditingMode }) {
+		const { contentPosition, id, useFeaturedImage, style } = attributes;
 		const { hasInnerBlocks, url } = currentSettings;
-		const filteredVideoProviders = getAllowedVideoProviders(allowedVideoProviders);
-		const hasAllowedVideoProviders = filteredVideoProviders.length > 0;
 		const [isMinHeightEnabled] = (0, _wordpress_block_editor.useSettings)("dimensions.minHeight");
 		const minHeight = style?.dimensions?.minHeight;
 		const [prevMinHeight, setPrevMinHeight] = (0, _wordpress_element.useState)(minHeight);
-		const [isEmbedUrlInputOpen, setIsEmbedUrlInputOpen] = (0, _wordpress_element.useState)(false);
 		const isMinFullHeight = minHeight === FULL_HEIGHT && !style?.dimensions?.aspectRatio;
 		const isContentOnlyMode = blockEditingMode === "contentOnly";
 		const setMinHeight = (nextMinHeight) => setAttributes({ style: cleanEmptyObject$6({
@@ -41714,62 +41550,51 @@ Icon: ButtonIcon });
 			setPrevMinHeight(minHeight);
 			return setMinHeight(FULL_HEIGHT);
 		};
-		return /* @__PURE__ */ (0, react_jsx_runtime.jsxs)(react_jsx_runtime.Fragment, { children: [
-			!isContentOnlyMode && /* @__PURE__ */ (0, react_jsx_runtime.jsxs)(_wordpress_block_editor.BlockControls, {
-				group: "block",
-				children: [
-					/* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_block_editor.__experimentalBlockAlignmentMatrixControl, {
-						label: (0, _wordpress_i18n.__)("Change content position"),
-						value: contentPosition,
-						onChange: (nextPosition) => setAttributes({ contentPosition: nextPosition }),
-						isDisabled: !hasInnerBlocks
-					}),
-					isMinHeightEnabled && /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_block_editor.__experimentalBlockFullHeightAligmentControl, {
-						isActive: isMinFullHeight,
-						onToggle: toggleMinFullHeight,
-						isDisabled: !hasInnerBlocks
-					}),
-					showEditMediaButton && /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.ToolbarButton, {
-						ref: editMediaButtonRef,
-						icon: crop_default,
-						label: (0, _wordpress_i18n.__)("Edit image"),
-						onClick: onEditMedia,
-						"aria-haspopup": "dialog",
-						disabled: isEditMediaDisabled
-					})
-				]
-			}),
-			/* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_block_editor.BlockControls, {
-				group: "other",
-				children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_block_editor.MediaReplaceFlow, {
-					mediaId: id,
-					mediaURL: url,
-					allowedTypes: ALLOWED_MEDIA_TYPES$8,
-					onSelect: onSelectMedia,
-					onToggleFeaturedImage: toggleUseFeaturedImage,
-					useFeaturedImage,
-					name: !url ? (0, _wordpress_i18n.__)("Add media") : (0, _wordpress_i18n.__)("Replace"),
-					onReset: onClearMedia,
-					variant: "toolbar",
-					children: ({ onClose }) => hasAllowedVideoProviders ? /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.MenuItem, {
-						icon: link_default,
-						onClick: () => {
-							setIsEmbedUrlInputOpen(true);
-							onClose();
-						},
-						children: (0, _wordpress_i18n.__)("Embed video from URL")
-					}) : null
+		return /* @__PURE__ */ (0, react_jsx_runtime.jsxs)(react_jsx_runtime.Fragment, { children: [!isContentOnlyMode && /* @__PURE__ */ (0, react_jsx_runtime.jsxs)(_wordpress_block_editor.BlockControls, {
+			group: "block",
+			children: [
+				/* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_block_editor.__experimentalBlockAlignmentMatrixControl, {
+					label: (0, _wordpress_i18n.__)("Change content position"),
+					value: contentPosition,
+					onChange: (nextPosition) => setAttributes({ contentPosition: nextPosition }),
+					isDisabled: !hasInnerBlocks
+				}),
+				isMinHeightEnabled && /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_block_editor.__experimentalBlockFullHeightAligmentControl, {
+					isActive: isMinFullHeight,
+					onToggle: toggleMinFullHeight,
+					isDisabled: !hasInnerBlocks
+				}),
+				showEditMediaButton && /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.ToolbarButton, {
+					ref: editMediaButtonRef,
+					icon: crop_default,
+					label: (0, _wordpress_i18n.__)("Edit image"),
+					onClick: onEditMedia,
+					"aria-haspopup": "dialog",
+					disabled: isEditMediaDisabled
 				})
-			}),
-			isEmbedUrlInputOpen && /* @__PURE__ */ (0, react_jsx_runtime.jsx)(EmbedVideoUrlInput, {
-				onSubmit: (embedUrl) => {
-					onSelectEmbedUrl(embedUrl);
-				},
-				onClose: () => setIsEmbedUrlInputOpen(false),
-				initialUrl: backgroundType === "embed-video" ? url : "",
-				allowedVideoProviders: filteredVideoProviders
+			]
+		}), /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_block_editor.BlockControls, {
+			group: "other",
+			children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_block_editor.MediaReplaceFlow, {
+				mediaId: id,
+				mediaURL: url,
+				allowedTypes: ALLOWED_MEDIA_TYPES$8,
+				onSelect: onSelectMedia,
+				onToggleFeaturedImage: toggleUseFeaturedImage,
+				useFeaturedImage,
+				name: !url ? (0, _wordpress_i18n.__)("Add media") : (0, _wordpress_i18n.__)("Replace"),
+				onReset: onClearMedia,
+				variant: "toolbar",
+				children: ({ onClose }) => onOpenEmbedUrlInput ? /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.MenuItem, {
+					icon: link_default,
+					onClick: () => {
+						onOpenEmbedUrlInput();
+						onClose();
+					},
+					children: (0, _wordpress_i18n.__)("Embed video from URL")
+				}) : null
 			})
-		] });
+		})] });
 	}
 
 // packages/block-library/build-module/cover/edit/cover-placeholder.mjs
@@ -42837,6 +42662,177 @@ Icon: ButtonIcon });
 		return q$1(composite).isDark();
 	}
 
+// packages/block-library/build-module/cover/embed-video-utils.mjs
+	const DEFAULT_EMBED_BLOCK = "core/embed";
+	const DEFAULT_VIDEO_PROVIDERS = [
+		"youtube",
+		"vimeo",
+		"videopress",
+		"animoto",
+		"tiktok",
+		"wordpress-tv"
+	];
+	/**
+	* Resolves the list of providers that are actually allowed.
+	*
+	* @param [allowedVideoProviders] The providers configured via the block attribute.
+	* @return The supported providers that remain allowed.
+	*/
+	function getAllowedVideoProviders(allowedVideoProviders) {
+		if (!Array.isArray(allowedVideoProviders)) return [];
+		return DEFAULT_VIDEO_PROVIDERS.filter((provider) => allowedVideoProviders.includes(provider));
+	}
+	/**
+	* Checks if a URL is a valid video embed URL from allowed providers.
+	*
+	* @param url                The URL to validate.
+	* @param [allowedProviders] The allowed providers, Defaults to all
+	*                           supported providers.
+	* @return True if the URL matches an allowed video provider pattern.
+	*/
+	function isValidVideoEmbedUrl(url, allowedProviders) {
+		if (!url) return false;
+		return findVideoEmbedProvider(url, allowedProviders) !== null;
+	}
+	/**
+	* Finds a matching video embed block variation for the given URL.
+	*
+	* @param url                The URL to match against provider patterns.
+	* @param [allowedProviders] The allowed providers, Defaults to all
+	*                           supported providers.
+	* @return The matching block variation or null if not found.
+	*/
+	function findVideoEmbedProvider(url, allowedProviders = DEFAULT_VIDEO_PROVIDERS) {
+		const embedVariations = (0, _wordpress_blocks.getBlockVariations)(DEFAULT_EMBED_BLOCK);
+		if (!embedVariations) return null;
+		const matchingVariation = embedVariations.find(({ patterns }) => matchesPatterns(url, patterns));
+		if (!matchingVariation || !allowedProviders.includes(matchingVariation.name)) return null;
+		return matchingVariation;
+	}
+	/**
+	* Modifies embed HTML to use background video parameters.
+	*
+	* @param html             The original embed HTML.
+	* @param options          Options.
+	* @param options.autoplay Whether the video should start playing on load.
+	* @return The modified embed HTML, or null if not possible.
+	*/
+	function getBackgroundEmbedHtml(html, { autoplay = true } = {}) {
+		const srcMatch = html?.match(/src=["']([^"']+)["']/);
+		if (!srcMatch) return null;
+		const iframeSrc = srcMatch[1];
+		const backgroundSrc = getBackgroundVideoSrc(iframeSrc, { autoplay });
+		return html.replace(iframeSrc, backgroundSrc);
+	}
+	/**
+	* Detects the video provider from an iframe src URL.
+	*
+	* @param src The iframe src URL.
+	* @return The provider name slug or null if not recognized.
+	*/
+	function detectProviderFromSrc(src) {
+		if (!src) return null;
+		const lowerSrc = src.toLowerCase();
+		if (lowerSrc.includes("youtube.com") || lowerSrc.includes("youtu.be")) return "youtube";
+		if (lowerSrc.includes("vimeo.com")) return "vimeo";
+		if (lowerSrc.includes("videopress.com")) return "videopress";
+		if (lowerSrc.includes("animoto.com")) return "animoto";
+		if (lowerSrc.includes("tiktok.com")) return "tiktok";
+		if (lowerSrc.includes("wordpress.tv")) return "wordpress-tv";
+		return null;
+	}
+	/**
+	* Modifies an iframe src URL to add background video parameters.
+	* Automatically detects the provider from the URL.
+	*
+	* @param src              The iframe src URL.
+	* @param options          Options.
+	* @param options.autoplay Whether the video should start playing on load.
+	* @return The modified URL.
+	*/
+	function getBackgroundVideoSrc(src, { autoplay = true } = {}) {
+		if (!src) return src;
+		try {
+			const url = new URL(src);
+			const provider = detectProviderFromSrc(src);
+			if (autoplay) url.searchParams.set("autoplay", "1");
+			switch (provider) {
+				case "youtube":
+					url.searchParams.set("mute", "1");
+					url.searchParams.set("loop", "1");
+					url.searchParams.set("controls", "0");
+					url.searchParams.set("showinfo", "0");
+					url.searchParams.set("modestbranding", "1");
+					url.searchParams.set("playsinline", "1");
+					url.searchParams.set("rel", "0");
+					const videoId = url.pathname.split("/").pop();
+					if (videoId) url.searchParams.set("playlist", videoId);
+					break;
+				case "vimeo":
+					url.searchParams.set("muted", "1");
+					url.searchParams.set("loop", "1");
+					if (autoplay) url.searchParams.set("background", "1");
+					url.searchParams.set("controls", "0");
+					break;
+				case "videopress":
+				case "wordpress-tv":
+					url.searchParams.set("loop", "1");
+					url.searchParams.set("muted", "1");
+					break;
+				default:
+					url.searchParams.set("muted", "1");
+					url.searchParams.set("loop", "1");
+			}
+			return url.toString();
+		} catch {
+			return src;
+		}
+	}
+
+// packages/block-library/build-module/cover/edit/embed-video-url-input.mjs
+	function EmbedVideoUrlInput({ onSubmit, onClose, initialUrl = "", allowedVideoProviders }) {
+		const [url, setUrl] = (0, _wordpress_element.useState)(initialUrl);
+		const [error, setError] = (0, _wordpress_element.useState)("");
+		const handleConfirm = () => {
+			if (!url) {
+				setError((0, _wordpress_i18n.__)("Please enter a URL."));
+				return;
+			}
+			if (!isValidVideoEmbedUrl(url, allowedVideoProviders)) {
+				setError((0, _wordpress_i18n.__)("This URL is not supported. Please enter a valid video link from a supported provider."));
+				return;
+			}
+			onSubmit(url);
+			onClose();
+		};
+		return /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.__experimentalConfirmDialog, {
+			isOpen: true,
+			onConfirm: handleConfirm,
+			onCancel: onClose,
+			confirmButtonText: (0, _wordpress_i18n.__)("Add video"),
+			size: "medium",
+			children: /* @__PURE__ */ (0, react_jsx_runtime.jsxs)(Stack, {
+				direction: "column",
+				gap: "lg",
+				children: [error && /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.Notice, {
+					status: "error",
+					isDismissible: false,
+					children: error
+				}), /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.TextControl, {
+					type: "url",
+					label: (0, _wordpress_i18n.__)("Video URL"),
+					value: url,
+					onChange: (value) => {
+						setUrl(value);
+						setError("");
+					},
+					placeholder: (0, _wordpress_i18n.__)("Enter YouTube, Vimeo, or other video URL"),
+					help: (0, _wordpress_i18n.__)("Add a background video to the cover block that will autoplay in a loop.")
+				})]
+			})
+		});
+	}
+
 // packages/block-library/build-module/cover/edit/index.mjs
 	const { openMediaEditorModalKey: openMediaEditorModalKey$2, cleanEmptyObject: cleanEmptyObject$5 } = unlock$1(_wordpress_block_editor.privateApis);
 	function getInnerBlocksTemplate(attributes) {
@@ -42877,7 +42873,7 @@ Icon: ButtonIcon });
 		}
 	}
 	function CoverEdit({ attributes, clientId, isSelected, overlayColor, setAttributes, setOverlayColor, toggleSelection, context: { postId, postType } }) {
-		const { contentPosition, id, url: originalUrl, backgroundType: originalBackgroundType, useFeaturedImage, dimRatio, focalPoint, hasParallax, isDark, isRepeated, style, alt, allowedBlocks, templateLock, tagName: TagName = "div", isUserOverlayColor, sizeSlug, poster } = attributes;
+		const { contentPosition, id, url: originalUrl, backgroundType: originalBackgroundType, useFeaturedImage, dimRatio, focalPoint, hasParallax, isDark, isRepeated, style, alt, allowedBlocks, templateLock, tagName: TagName = "div", isUserOverlayColor, sizeSlug, poster, allowedVideoProviders } = attributes;
 		const [featuredImage] = (0, _wordpress_core_data.useEntityProp)("postType", postType, "featured_media", postId);
 		const { getSettings } = (0, _wordpress_data.useSelect)(_wordpress_block_editor.store);
 		const openMediaEditorModal = (0, _wordpress_data.useSelect)((select) => select(_wordpress_block_editor.store).getSettings()[openMediaEditorModalKey$2], []);
@@ -43039,6 +43035,9 @@ Icon: ButtonIcon });
 			prefersReducedMotion
 		]);
 		const [isSwappingMedia, setIsSwappingMedia] = (0, _wordpress_element.useState)(false);
+		const [isEmbedUrlInputOpen, setIsEmbedUrlInputOpen] = (0, _wordpress_element.useState)(false);
+		const filteredVideoProviders = getAllowedVideoProviders(allowedVideoProviders);
+		const openEmbedUrlInput = filteredVideoProviders.length ? () => setIsEmbedUrlInputOpen(true) : void 0;
 		const isUploadingMedia = isTemporaryMedia(id, url);
 		const isImageBackground = IMAGE_BACKGROUND_TYPE === backgroundType;
 		const isVideoBackground = VIDEO_BACKGROUND_TYPE === backgroundType;
@@ -43169,7 +43168,7 @@ Icon: ButtonIcon });
 			attributes,
 			setAttributes,
 			onSelectMedia,
-			onSelectEmbedUrl,
+			onOpenEmbedUrlInput: openEmbedUrlInput,
 			currentSettings,
 			toggleUseFeaturedImage,
 			onClearMedia,
@@ -43191,8 +43190,15 @@ Icon: ButtonIcon });
 			toggleUseFeaturedImage,
 			updateDimRatio: onUpdateDimRatio,
 			onClearMedia,
+			onOpenEmbedUrlInput: openEmbedUrlInput,
 			featuredImage: media,
 			isSelected
+		});
+		const embedVideoUrlInput = isEmbedUrlInputOpen && /* @__PURE__ */ (0, react_jsx_runtime.jsx)(EmbedVideoUrlInput, {
+			onSubmit: onSelectEmbedUrl,
+			onClose: () => setIsEmbedUrlInputOpen(false),
+			initialUrl: isEmbedVideoBackground ? url : "",
+			allowedVideoProviders: filteredVideoProviders
 		});
 		const setMinHeight = (pixelHeight) => {
 			const { unit, pixelsPerUnit } = resizeUnitRef.current;
@@ -43234,6 +43240,7 @@ Icon: ButtonIcon });
 		if (!useFeaturedImage && !hasInnerBlocks && !hasBackground) return /* @__PURE__ */ (0, react_jsx_runtime.jsxs)(react_jsx_runtime.Fragment, { children: [
 			blockControls,
 			inspectorControls,
+			embedVideoUrlInput,
 			hasNonContentControls && isSelected && isMinHeightEnabled && /* @__PURE__ */ (0, react_jsx_runtime.jsx)(ResizableCoverPopover, { ...resizableCoverProps }),
 			/* @__PURE__ */ (0, react_jsx_runtime.jsxs)(TagName, {
 				...blockProps,
@@ -43268,6 +43275,7 @@ Icon: ButtonIcon });
 		return /* @__PURE__ */ (0, react_jsx_runtime.jsxs)(react_jsx_runtime.Fragment, { children: [
 			blockControls,
 			inspectorControls,
+			embedVideoUrlInput,
 			/* @__PURE__ */ (0, react_jsx_runtime.jsxs)(TagName, {
 				...blockProps,
 				className: clsx(classes, blockProps.className),
