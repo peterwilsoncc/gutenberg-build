@@ -36836,7 +36836,7 @@ Icon: ButtonIcon });
 	/**
 	* Register the save keyboard shortcut in view mode.
 	*
-	* @return {null} Returns null.
+	* @return Returns null.
 	*/
 	function SaveKeyboardShortcut() {
 		const { __experimentalGetDirtyEntityRecords, isSavingEntityRecord } = (0, _wordpress_data.useSelect)(_wordpress_core_data.store);
