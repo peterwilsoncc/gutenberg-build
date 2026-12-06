@@ -44485,8 +44485,8 @@ Icon: ButtonIcon });
 /**
 	* Check if the current theme data has been loaded from the REST API.
 	*
-	* @param {Object} siteData - The site data provided by the site editor route area resolvers.
-	* @return {boolean} True if the theme data is available, false otherwise.
+	* @param siteData - The site data provided by the site editor route area resolvers.
+	* @return True if the theme data is available, false otherwise.
 	*/
 	function isThemeDataLoaded(siteData) {
 		return siteData.currentTheme !== void 0 && siteData.currentTheme !== null;
@@ -44494,8 +44494,8 @@ Icon: ButtonIcon });
 	/**
 	* Check if the classic theme supports the stylebook.
 	*
-	* @param {Object} siteData - The site data provided by the site editor route area resolvers.
-	* @return {boolean} True if the stylebook is supported, false otherwise.
+	* @param siteData - The site data provided by the site editor route area resolvers.
+	* @return True if the stylebook is supported, false otherwise.
 	*/
 	function isClassicThemeWithStyleBookSupport(siteData) {
 		const isBlockTheme = siteData.currentTheme?.is_block_theme;
