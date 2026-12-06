@@ -573,16 +573,13 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 		isSaveViewOpened: () => isSaveViewOpened
 	}, 1);
 	/**
-	* @typedef {'template'|'template_type'} TemplateType Template type.
-	*/
-	/**
 	* Returns whether the given feature is enabled or not.
 	*
 	* @deprecated
-	* @param {Object} state       Global application state.
-	* @param {string} featureName Feature slug.
+	* @param state       Global application state.
+	* @param featureName Feature slug.
 	*
-	* @return {boolean} Is active.
+	* @return Is active.
 	*/
 	const isFeatureActive = (0, _wordpress_data.createRegistrySelector)((select) => (_, featureName) => {
 		(0, _wordpress_deprecated.default)(`select( 'core/edit-site' ).isFeatureActive`, {
@@ -640,9 +637,9 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 	/**
 	* Returns the site editor settings.
 	*
-	* @param {Object} state Global application state.
+	* @param state Global application state.
 	*
-	* @return {Object} Settings.
+	* @return Settings.
 	*/
 	function getSettings$7(state) {
 		return state.settings;
@@ -660,9 +657,9 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 	* Returns the current edited post type (wp_template or wp_template_part).
 	*
 	* @deprecated
-	* @param {Object} state Global application state.
+	* @param state Global application state.
 	*
-	* @return {?TemplateType} Template type.
+	* @return Template type.
 	*/
 	function getEditedPostType(state) {
 		(0, _wordpress_deprecated.default)("select( 'core/edit-site' ).getEditedPostType", {
@@ -675,9 +672,9 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 	* Returns the ID of the currently edited template or template part.
 	*
 	* @deprecated
-	* @param {Object} state Global application state.
+	* @param state Global application state.
 	*
-	* @return {?string} Post ID.
+	* @return Post ID.
 	*/
 	function getEditedPostId(state) {
 		(0, _wordpress_deprecated.default)("select( 'core/edit-site' ).getEditedPostId", {
@@ -690,9 +687,9 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 	* Returns the edited post's context object.
 	*
 	* @deprecated
-	* @param {Object} state Global application state.
+	* @param state Global application state.
 	*
-	* @return {Object} Page.
+	* @return Page.
 	*/
 	function getEditedPostContext(state) {
 		(0, _wordpress_deprecated.default)("select( 'core/edit-site' ).getEditedPostContext", { since: "6.8" });
@@ -702,9 +699,9 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 	* Returns the current page object.
 	*
 	* @deprecated
-	* @param {Object} state Global application state.
+	* @param state Global application state.
 	*
-	* @return {Object} Page.
+	* @return Page.
 	*/
 	function getPage(state) {
 		(0, _wordpress_deprecated.default)("select( 'core/edit-site' ).getPage", { since: "6.8" });
@@ -759,9 +756,9 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 	/**
 	* Returns the current opened/closed state of the save panel.
 	*
-	* @param {Object} state Global application state.
+	* @param state Global application state.
 	*
-	* @return {boolean} True if the save panel should be open; false if closed.
+	* @return True if the save panel should be open; false if closed.
 	*/
 	function isSaveViewOpened(state) {
 		return state.saveViewPanel;
@@ -828,9 +825,9 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 	*
 	* @see setPage
 	* @deprecated
-	* @param {Object} state Global application state.
+	* @param state Global application state.
 	*
-	* @return {boolean} Whether or not the editor has a page loaded into it.
+	* @return Whether or not the editor has a page loaded into it.
 	*/
 	function isPage(state) {
 		(0, _wordpress_deprecated.default)("select( 'core/edit-site' ).isPage", {
@@ -844,7 +841,7 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 	*
 	* @deprecated
 	*
-	* @return {boolean} Whether or not focus is on editing page content.
+	* @return Whether or not focus is on editing page content.
 	*/
 	function hasPageContentFocus() {
 		(0, _wordpress_deprecated.default)(`select( 'core/edit-site' ).hasPageContentFocus`, { since: "6.5" });
