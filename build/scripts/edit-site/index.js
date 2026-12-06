@@ -40158,8 +40158,8 @@ Icon: ButtonIcon });
 		const hasMobileAreas = areas.mobileSidebar || areas.mobileContent || areas.preview;
 		const isMobileViewport = (0, _wordpress_compose.useViewportMatch)("medium", "<");
 		const showCanvas = !!areas.preview && (!isMobileViewport || canvas === "edit");
-		const mobileToggleRef = (0, _wordpress_element.useRef)();
-		const sidebarRegionRef = (0, _wordpress_element.useRef)();
+		const mobileToggleRef = (0, _wordpress_element.useRef)(void 0);
+		const sidebarRegionRef = (0, _wordpress_element.useRef)(void 0);
 		const navigateRegionsProps = (0, _wordpress_components.__unstableUseNavigateRegions)();
 		const disableMotion = (0, _wordpress_compose.useReducedMotion)();
 		const [canvasResizer, canvasSize] = (0, _wordpress_compose.useResizeObserver)();
@@ -75688,8 +75688,8 @@ If there's a particular need for this, please submit a feature request at https:
 /**
 	* Initializes the site editor screen.
 	*
-	* @param {string} id       ID of the root element to render the screen in.
-	* @param {Object} settings Editor settings.
+	* @param id       ID of the root element to render the screen in.
+	* @param settings Editor settings.
 	*/
 	function initializeEditor(id, settings) {
 		const target = document.getElementById(id);
