@@ -72845,7 +72845,7 @@ If there's a particular need for this, please submit a feature request at https:
 	function buildMenuLabel(title, id, status) {
 		if (!title)
  /** translators: %s: the index of the menu in the list of menus. */
-		return (0, _wordpress_i18n.sprintf)((0, _wordpress_i18n.__)("(no title %s)"), id);
+		return (0, _wordpress_i18n.sprintf)((0, _wordpress_i18n.__)("(no title %s)"), String(id));
 		if (status === "publish") return (0, _wordpress_html_entities.decodeEntities)(title);
 		return (0, _wordpress_i18n.sprintf)(
 			/** translators: 1: title of the menu. 2: status of the menu (draft, pending, etc.). */
@@ -72858,7 +72858,7 @@ If there's a particular need for this, please submit a feature request at https:
 		const { records: navigationMenus, isResolving: isResolvingNavigationMenus, hasResolved: hasResolvedNavigationMenus } = (0, _wordpress_core_data.useEntityRecords)("postType", NAVIGATION_POST_TYPE, PRELOADED_NAVIGATION_MENUS_QUERY);
 		const isLoading = isResolvingNavigationMenus && !hasResolvedNavigationMenus;
 		const { getNavigationFallbackId } = unlock$3((0, _wordpress_data.useSelect)(_wordpress_core_data.store));
-		const isCreatingNavigationFallback = (0, _wordpress_data.useSelect)((select) => select(_wordpress_core_data.store).isResolving("getNavigationFallbackId"), []);
+		const isCreatingNavigationFallback = (0, _wordpress_data.useSelect)((select) => unlock$3(select(_wordpress_core_data.store)).isResolving("getNavigationFallbackId"), []);
 		const firstNavigationMenu = navigationMenus?.[0];
 		if (!firstNavigationMenu && !isResolvingNavigationMenus && hasResolvedNavigationMenus && !isCreatingNavigationFallback) getNavigationFallbackId();
 		const { handleSave, handleDelete, handleDuplicate } = useNavigationMenuHandlers();
