@@ -51,10 +51,10 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 /**
 	* Reducer returning the settings.
 	*
-	* @param {Object} state  Current state.
-	* @param {Object} action Dispatched action.
+	* @param state  Current state.
+	* @param action Dispatched action.
 	*
-	* @return {Object} Updated state.
+	* @return Updated state.
 	*/
 	function settings(state = {}, action) {
 		switch (action.type) {
@@ -69,10 +69,10 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 	* Reducer keeping track of the currently edited Post Type,
 	* Post Id and the context provided to fill the content of the block editor.
 	*
-	* @param {Object} state  Current edited post.
-	* @param {Object} action Dispatched action.
+	* @param state  Current edited post.
+	* @param action Dispatched action.
 	*
-	* @return {Object} Updated state.
+	* @return Updated state.
 	*/
 	function editedPost(state = {}, action) {
 		switch (action.type) {
@@ -91,8 +91,8 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 	/**
 	* Reducer to set the save view panel open or closed.
 	*
-	* @param {Object} state  Current state.
-	* @param {Object} action Dispatched action.
+	* @param state  Current state.
+	* @param action Dispatched action.
 	*/
 	function saveViewPanel(state = false, action) {
 		switch (action.type) {
@@ -522,9 +522,9 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 	* Takes a list of blocks defined within a template, and a list of template parts, and returns a
 	* flattened list of template parts and the matching block for that template part.
 	*
-	* @param {Array}  blocks        Blocks to flatten.
-	* @param {?Array} templateParts Available template parts.
-	* @return {Array} An array of template parts and their blocks.
+	* @param blocks        Blocks to flatten.
+	* @param templateParts Available template parts.
+	* @return An array of template parts and their blocks.
 	*/
 	function getFilteredTemplatePartBlocks(blocks = EMPTY_ARRAY$12, templateParts) {
 		const templatePartsById = templateParts ? templateParts.reduce((newTemplateParts, part) => ({
@@ -860,8 +860,6 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 // packages/edit-site/build-module/store/constants.mjs
 /**
 	* The identifier for the data store.
-	*
-	* @type {string}
 	*/
 	const STORE_NAME = "core/edit-site";
 
@@ -39909,7 +39907,7 @@ Icon: ButtonIcon });
 		return !!(0, _wordpress_url.getQueryArg)(window.location.href, "wp_theme_preview");
 	}
 	/**
-	* @return {ReturnType<typeof getQueryArg> | null} Currently previewing theme.
+	* @return Currently previewing theme.
 	*/
 	function currentlyPreviewingTheme() {
 		if (isPreviewingTheme()) return (0, _wordpress_url.getQueryArg)(window.location.href, "wp_theme_preview");
@@ -40018,7 +40016,7 @@ Icon: ButtonIcon });
 	/**
 	* This should be refactored to use the REST API, once the REST API can activate themes.
 	*
-	* @return {Function} A function that activates the theme.
+	* @return A function that activates the theme.
 	*/
 	function useActivateTheme() {
 		const history = useHistory$21();
