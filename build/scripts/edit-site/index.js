@@ -36880,7 +36880,7 @@ Icon: ButtonIcon });
 	* for at least MAX_PAUSE_TIME ms), or after MAX_LOADING_TIME as a fallback
 	* to prevent failed requests from blocking the editor indefinitely.
 	*
-	* @return {Promise<void>} Resolves when loading is considered complete.
+	* @return Resolves when loading is considered complete.
 	*/
 	function waitWhileSiteEditorLoading() {
 		let pauseTimeout;
@@ -39833,11 +39833,11 @@ Icon: ButtonIcon });
 	*  - It uses the "resetAnimation" flag to reset the animation
 	*    from the beginning in order to animate to the new destination point.
 	*
-	* @param {Object} $1                          Options
-	* @param {*}      $1.triggerAnimationOnChange Variable used to trigger the animation if it changes.
+	* @param $1                          Options
+	* @param $1.triggerAnimationOnChange Variable used to trigger the animation if it changes.
 	*/
 	function useMovingAnimation({ triggerAnimationOnChange }) {
-		const ref = (0, _wordpress_element.useRef)();
+		const ref = (0, _wordpress_element.useRef)(void 0);
 		const { previous, prevRect } = (0, _wordpress_element.useMemo)(() => ({
 			previous: ref.current && getAbsolutePosition(ref.current),
 			prevRect: ref.current && ref.current.getBoundingClientRect()
