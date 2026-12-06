@@ -173,7 +173,7 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 	/**
 	* Dispatches an action that toggles a feature flag.
 	*
-	* @param {string} featureName Feature name.
+	* @param featureName Feature name.
 	*/
 	function toggleFeature(featureName) {
 		return function({ registry }) {
@@ -189,9 +189,9 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 	*
 	* @deprecated
 	*
-	* @param {string} deviceType
+	* @param deviceType
 	*
-	* @return {Object} Action object.
+	* @return Action object.
 	*/
 	const __experimentalSetPreviewDeviceType = (deviceType) => ({ registry }) => {
 		(0, _wordpress_deprecated.default)("dispatch( 'core/edit-site' ).__experimentalSetPreviewDeviceType", {
@@ -204,7 +204,7 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 	/**
 	* Action that sets a template, optionally fetching it from REST API.
 	*
-	* @return {Object} Action object.
+	* @return Action object.
 	*/
 	function setTemplate() {
 		(0, _wordpress_deprecated.default)("dispatch( 'core/edit-site' ).setTemplate", {
@@ -217,11 +217,11 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 	/**
 	* Action that adds a new template and sets it as the current template.
 	*
-	* @param {Object} template The template.
+	* @param template The template.
 	*
 	* @deprecated
 	*
-	* @return {Object} Action object used to set the current template.
+	* @return Action object used to set the current template.
 	*/
 	const addTemplate = (template) => async ({ dispatch, registry }) => {
 		(0, _wordpress_deprecated.default)("dispatch( 'core/edit-site' ).addTemplate", {
@@ -240,7 +240,7 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 	/**
 	* Action that removes a template.
 	*
-	* @param {Object} template The template object.
+	* @param template The template object.
 	*/
 	const removeTemplate = (template) => ({ registry }) => {
 		return unlock$3(registry.dispatch(_wordpress_editor.store)).removeTemplates([template]);
@@ -249,9 +249,9 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 	* Action that sets a template part.
 	*
 	* @deprecated
-	* @param {string} templatePartId The template part ID.
+	* @param templatePartId The template part ID.
 	*
-	* @return {Object} Action object.
+	* @return Action object.
 	*/
 	function setTemplatePart(templatePartId) {
 		(0, _wordpress_deprecated.default)("dispatch( 'core/edit-site' ).setTemplatePart", { since: "6.8" });
@@ -265,9 +265,9 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 	* Action that sets a navigation menu.
 	*
 	* @deprecated
-	* @param {string} navigationMenuId The Navigation Menu Post ID.
+	* @param navigationMenuId The Navigation Menu Post ID.
 	*
-	* @return {Object} Action object.
+	* @return Action object.
 	*/
 	function setNavigationMenu(navigationMenuId) {
 		(0, _wordpress_deprecated.default)("dispatch( 'core/edit-site' ).setNavigationMenu", { since: "6.8" });
@@ -281,11 +281,11 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 	* Action that sets an edited entity.
 	*
 	* @deprecated
-	* @param {string} postType The entity's post type.
-	* @param {string} postId   The entity's ID.
-	* @param {Object} context  The entity's context.
+	* @param postType The entity's post type.
+	* @param postId   The entity's ID.
+	* @param context  The entity's context.
 	*
-	* @return {Object} Action object.
+	* @return Action object.
 	*/
 	function setEditedEntity(postType, postId, context) {
 		return {
@@ -309,9 +309,9 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 	* Set's the current block editor context.
 	*
 	* @deprecated
-	* @param {Object} context The context object.
+	* @param context The context object.
 	*
-	* @return {Object} Action object.
+	* @return Action object.
 	*/
 	function setEditedPostContext(context) {
 		(0, _wordpress_deprecated.default)("dispatch( 'core/edit-site' ).setEditedPostContext", { since: "6.8" });
@@ -326,7 +326,7 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 	*
 	* @deprecated
 	*
-	* @return {Object} Action object.
+	* @return Action object.
 	*/
 	function setPage() {
 		(0, _wordpress_deprecated.default)("dispatch( 'core/edit-site' ).setPage", {
@@ -341,7 +341,7 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 	*
 	* @deprecated
 	*
-	* @return {Object} Action object.
+	* @return Action object.
 	*/
 	function setNavigationPanelActiveMenu() {
 		(0, _wordpress_deprecated.default)("dispatch( 'core/edit-site' ).setNavigationPanelActiveMenu", {
@@ -379,7 +379,7 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 	*
 	* @deprecated
 	*
-	* @param {boolean|Object} value Whether the inserter should be opened (true) or closed (false).
+	* @param value Whether the inserter should be opened (true) or closed (false).
 	*/
 	const setIsInserterOpened = (value) => ({ registry }) => {
 		(0, _wordpress_deprecated.default)("dispatch( 'core/edit-site' ).setIsInserterOpened", {
@@ -393,7 +393,7 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 	*
 	* @deprecated
 	*
-	* @param {boolean} isOpen A boolean representing whether the list view should be opened or closed.
+	* @param isOpen A boolean representing whether the list view should be opened or closed.
 	*/
 	const setIsListViewOpened = (isOpen) => ({ registry }) => {
 		(0, _wordpress_deprecated.default)("dispatch( 'core/edit-site' ).setIsListViewOpened", {
@@ -405,9 +405,9 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 	/**
 	* Returns an action object used to update the settings.
 	*
-	* @param {Object} settings New settings.
+	* @param settings New settings.
 	*
-	* @return {Object} Action object.
+	* @return Action object.
 	*/
 	function updateSettings(settings) {
 		return {
@@ -418,8 +418,8 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 	/**
 	* Sets whether the save view panel should be open.
 	*
-	* @param {boolean} isOpen If true, opens the save view. If false, closes it.
-	*                         It does not toggle the state, but sets it directly.
+	* @param isOpen If true, opens the save view. If false, closes it.
+	*               It does not toggle the state, but sets it directly.
 	*/
 	function setIsSaveViewOpened(isOpen) {
 		return {
@@ -430,8 +430,8 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 	/**
 	* Reverts a template to its original theme-provided file.
 	*
-	* @param {Object}  template            The template to revert.
-	* @param {Object}  [options]
+	* @param           template            The template to revert.
+	* @param           [options]
 	* @param {boolean} [options.allowUndo] Whether to allow the user to undo
 	*                                      reverting the template. Default true.
 	*/
@@ -441,7 +441,7 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 	/**
 	* Action that opens an editor sidebar.
 	*
-	* @param {?string} name Sidebar name to be opened.
+	* @param name Sidebar name to be opened.
 	*/
 	const openGeneralSidebar = (name) => ({ registry }) => {
 		registry.dispatch(interfaceStore).enableComplementaryArea("core", name);
@@ -457,7 +457,7 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 	*
 	* @deprecated
 	*
-	* @param {string} mode The editor mode.
+	* @param mode The editor mode.
 	*/
 	const switchEditorMode = (mode) => ({ registry }) => {
 		(0, _wordpress_deprecated.default)("dispatch( 'core/edit-site' ).switchEditorMode", {
@@ -469,9 +469,9 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 	/**
 	* Sets whether or not the editor allows only page content to be edited.
 	*
-	* @param {boolean} hasPageContentFocus True to allow only page content to be
-	*                                      edited, false to allow template to be
-	*                                      edited.
+	* @param hasPageContentFocus True to allow only page content to be
+	*                            edited, false to allow template to be
+	*                            edited.
 	*/
 	const setHasPageContentFocus = (hasPageContentFocus) => ({ dispatch, registry }) => {
 		(0, _wordpress_deprecated.default)(`dispatch( 'core/edit-site' ).setHasPageContentFocus`, { since: "6.5" });
