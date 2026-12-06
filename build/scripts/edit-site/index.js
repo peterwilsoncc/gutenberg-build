@@ -72282,7 +72282,7 @@ If there's a particular need for this, please submit a feature request at https:
 	/**
 	* Hook to deal with navigation and location state.
 	*
-	* @return {Array}  The current section and a function to update it.
+	* @return The current section and a function to update it.
 	*/
 	const useSection = () => {
 		const { path, query } = useLocation$10();
