@@ -73017,11 +73017,11 @@ If there's a particular need for this, please submit a feature request at https:
 	/**
 	* Filters a pattern list by category, then ranks what is left by a search term.
 	*
-	* @param {Array}  items       Item list.
-	* @param {string} searchInput Search input.
-	* @param {Object} config      Category config.
+	* @param items       Item list.
+	* @param searchInput Search input.
+	* @param config      Category config.
 	*
-	* @return {Array} Filtered item list.
+	* @return Filtered item list.
 	*/
 	const searchItems = (items = [], searchInput = "", config = {}) => {
 		const { categoryId, hasCategory = () => false } = config;
@@ -73555,7 +73555,8 @@ If there's a particular need for this, please submit a feature request at https:
 				onClose?.();
 				history.navigate(`/pattern?categoryId=${PATTERN_DEFAULT_CATEGORY}`);
 			} catch (error) {
-				const errorMessage = error.message && error.code !== "unknown_error" ? error.message : (0, _wordpress_i18n.__)("An error occurred while deleting the pattern category.");
+				const { message, code } = error;
+				const errorMessage = message && code !== "unknown_error" ? message : (0, _wordpress_i18n.__)("An error occurred while deleting the pattern category.");
 				createErrorNotice(errorMessage, {
 					type: "snackbar",
 					id: "pattern-category-delete"
