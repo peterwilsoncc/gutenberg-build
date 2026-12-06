@@ -73936,11 +73936,6 @@ If there's a particular need for this, please submit a feature request at https:
 
 // packages/edit-site/build-module/components/add-new-template/utils.mjs
 	const EMPTY_OBJECT = {};
-	/**
-	* @typedef IHasNameAndId
-	* @property {string|number} id   The entity's id.
-	* @property {string}        name The entity's name.
-	*/
 	const getValueFromObjectPath = (object, path) => {
 		let value = object;
 		path.split(".").forEach((fieldName) => {
@@ -73954,9 +73949,9 @@ If there's a particular need for this, please submit a feature request at https:
 	* 200 characters, respecing Unicode char boundary. On the other hand, the server
 	* doesn't detect urlencoded octet boundary and can possibly construct slugs that
 	* are not valid urlencoded strings.
-	* @param {string} prefix The prefix to add to the slug.
-	* @param {string} slug   The slug to add the prefix to.
-	* @return {string} The slug with the prefix.
+	* @param prefix The prefix to add to the slug.
+	* @param slug   The slug to add the prefix to.
+	* @return The slug with the prefix.
 	*/
 	function prefixSlug(prefix, slug) {
 		return `${prefix}-${(0, _wordpress_url.safeDecodeURI)(slug)}`;
@@ -73966,9 +73961,9 @@ If there's a particular need for this, please submit a feature request at https:
 	* provided path, in order to handle all entities in the same
 	* fashion(implementing`IHasNameAndId` interface).
 	*
-	* @param {Object[]} entities The array of entities.
-	* @param {string}   path     The path to map a `name` property from the entity.
-	* @return {IHasNameAndId[]} An array of entities that now implement the `IHasNameAndId` interface.
+	* @param entities The array of entities.
+	* @param path     The path to map a `name` property from the entity.
+	* @return An array of entities that now implement the `IHasNameAndId` interface.
 	*/
 	const mapToIHasNameAndId = (entities, path) => {
 		return (entities || []).map((entity) => ({
@@ -73976,11 +73971,6 @@ If there's a particular need for this, please submit a feature request at https:
 			name: (0, _wordpress_html_entities.decodeEntities)(getValueFromObjectPath(entity, path))
 		}));
 	};
-	/**
-	* @typedef {Object} EntitiesInfo
-	* @property {boolean}  hasEntities         If an entity has available records(posts, terms, etc..).
-	* @property {number[]} existingEntitiesIds An array of the existing entities ids.
-	*/
 	const useExistingTemplates = () => {
 		return (0, _wordpress_data.useSelect)((select) => select(_wordpress_core_data.store).getEntityRecords("postType", TEMPLATE_POST_TYPE, { per_page: -1 }), []);
 	};
@@ -74305,8 +74295,8 @@ If there's a particular need for this, please submit a feature request at https:
 	*
 	* Note: We append the `-` to the given template prefix in this function for our checks.
 	*
-	* @param {Record<string,string>} templatePrefixes An object with the entity's slug as key and the template prefix as value.
-	* @return {Record<string,string[]>} An object with the entity's slug as key and an array with the existing template slugs as value.
+	* @param templatePrefixes An object with the entity's slug as key and the template prefix as value.
+	* @return An object with the entity's slug as key and an array with the existing template slugs as value.
 	*/
 	const useExistingTemplateSlugs = (templatePrefixes) => {
 		const existingTemplates = useExistingTemplates();
@@ -74326,10 +74316,10 @@ If there's a particular need for this, please submit a feature request at https:
 	* Helper hook that finds the existing records with an associated template,
 	* as they need to be excluded from the template suggestions.
 	*
-	* @param {string}                entityName                The entity's name.
-	* @param {Record<string,string>} templatePrefixes          An object with the entity's slug as key and the template prefix as value.
-	* @param {Record<string,Object>} additionalQueryParameters An object with the entity's slug as key and additional query parameters as value.
-	* @return {Record<string,EntitiesInfo>} An object with the entity's slug as key and the existing records as value.
+	* @param entityName                The entity's name.
+	* @param templatePrefixes          An object with the entity's slug as key and the template prefix as value.
+	* @param additionalQueryParameters An object with the entity's slug as key and additional query parameters as value.
+	* @return An object with the entity's slug as key and the existing records as value.
 	*/
 	const useTemplatesToExclude = (entityName, templatePrefixes, additionalQueryParameters = {}) => {
 		const slugsToExcludePerEntity = useExistingTemplateSlugs(templatePrefixes);
@@ -74356,10 +74346,10 @@ If there's a particular need for this, please submit a feature request at https:
 	* First we need to find the existing records with an associated template,
 	* to query afterwards for any remaining record, by excluding them.
 	*
-	* @param {string}                entityName                The entity's name.
-	* @param {Record<string,string>} templatePrefixes          An object with the entity's slug as key and the template prefix as value.
-	* @param {Record<string,Object>} additionalQueryParameters An object with the entity's slug as key and additional query parameters as value.
-	* @return {Record<string,EntitiesInfo>} An object with the entity's slug as key and the EntitiesInfo as value.
+	* @param entityName                The entity's name.
+	* @param templatePrefixes          An object with the entity's slug as key and the template prefix as value.
+	* @param additionalQueryParameters An object with the entity's slug as key and additional query parameters as value.
+	* @return An object with the entity's slug as key and the EntitiesInfo as value.
 	*/
 	const useEntitiesInfo = (entityName, templatePrefixes, additionalQueryParameters = EMPTY_OBJECT) => {
 		const recordsToExcludePerEntity = useTemplatesToExclude(entityName, templatePrefixes, additionalQueryParameters);
@@ -74586,7 +74576,7 @@ If there's a particular need for this, please submit a feature request at https:
 		const [title, setTitle] = (0, _wordpress_element.useState)("");
 		const defaultTitle = (0, _wordpress_i18n.__)("Custom Template");
 		const [isBusy, setIsBusy] = (0, _wordpress_element.useState)(false);
-		const inputRef = (0, _wordpress_element.useRef)();
+		const inputRef = (0, _wordpress_element.useRef)(void 0);
 		(0, _wordpress_element.useEffect)(() => {
 			if (inputRef.current) inputRef.current.focus();
 		}, []);
