@@ -72690,7 +72690,7 @@ If there's a particular need for this, please submit a feature request at https:
 	function buildNavigationLabel(title, id, status) {
 		if (!title?.rendered)
  /** translators: %s: the index of the menu in the list of menus. */
-		return (0, _wordpress_i18n.sprintf)((0, _wordpress_i18n.__)("(no title %s)"), id);
+		return (0, _wordpress_i18n.sprintf)((0, _wordpress_i18n.__)("(no title %s)"), String(id));
 		if (status === "publish") return (0, _wordpress_html_entities.decodeEntities)(title?.rendered);
 		return (0, _wordpress_i18n.sprintf)(
 			/** translators: 1: title of the menu. 2: status of the menu (draft, pending, etc.). */
