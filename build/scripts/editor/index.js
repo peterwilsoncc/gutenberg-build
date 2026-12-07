@@ -118113,9 +118113,8 @@ If there's a particular need for this, please submit a feature request at https:
 		}, []);
 		const filteredBlockTypes = (0, _wordpress_element.useMemo)(() => {
 			if (_allowedBlockTypes === true) return blockTypes;
-			return blockTypes.filter(({ name }) => {
-				return _allowedBlockTypes?.includes(name);
-			});
+			if (!Array.isArray(_allowedBlockTypes)) return [];
+			return blockTypes.filter(({ name }) => _allowedBlockTypes.includes(name));
 		}, [_allowedBlockTypes, blockTypes]).filter((blockType) => (0, _wordpress_blocks.hasBlockSupport)(blockType, "inserter", true) && (!blockType.parent || blockType.parent.includes("core/post-content")));
 		const hiddenBlockTypes = _hiddenBlockTypes.filter((hiddenBlock) => {
 			return filteredBlockTypes.some((registeredBlock) => registeredBlock.name === hiddenBlock);
