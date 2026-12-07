@@ -4870,10 +4870,11 @@ react_dom = __toESM(react_dom, 1);
 // packages/block-library/build-module/accordion/index.mjs
 	var accordion_exports = /* @__PURE__ */ __exportAll({
 		init: () => init$115,
-		metadata: () => block_default$115,
+		metadata: () => metadata$115,
 		name: () => name$231,
 		settings: () => settings$115
 	}, 1);
+	const metadata$115 = block_default$115;
 	const { name: name$231 } = block_default$115;
 	const settings$115 = {
 		icon: accordion_default,
@@ -4897,7 +4898,7 @@ react_dom = __toESM(react_dom, 1);
 	};
 	const init$115 = () => initBlock({
 		name: name$231,
-		metadata: block_default$115,
+		metadata: metadata$115,
 		settings: settings$115
 	});
 
@@ -5016,10 +5017,11 @@ react_dom = __toESM(react_dom, 1);
 // packages/block-library/build-module/accordion-item/index.mjs
 	var accordion_item_exports = /* @__PURE__ */ __exportAll({
 		init: () => init$114,
-		metadata: () => block_default$114,
+		metadata: () => metadata$114,
 		name: () => name$229,
 		settings: () => settings$114
 	}, 1);
+	const metadata$114 = block_default$114;
 	const { name: name$229 } = block_default$114;
 	const settings$114 = {
 		icon: accordion_item_default,
@@ -5030,7 +5032,7 @@ react_dom = __toESM(react_dom, 1);
 	};
 	const init$114 = () => initBlock({
 		name: name$229,
-		metadata: block_default$114,
+		metadata: metadata$114,
 		settings: settings$114
 	});
 
@@ -5544,10 +5546,11 @@ react_dom = __toESM(react_dom, 1);
 // packages/block-library/build-module/accordion-heading/index.mjs
 	var accordion_heading_exports = /* @__PURE__ */ __exportAll({
 		init: () => init$113,
-		metadata: () => block_default$113,
+		metadata: () => metadata$113,
 		name: () => name$227,
 		settings: () => settings$113
 	}, 1);
+	const metadata$113 = block_default$113;
 	const { name: name$227 } = block_default$113;
 	const settings$113 = {
 		icon: accordion_heading_default,
@@ -5557,7 +5560,7 @@ react_dom = __toESM(react_dom, 1);
 	};
 	const init$113 = () => initBlock({
 		name: name$227,
-		metadata: block_default$113,
+		metadata: metadata$113,
 		settings: settings$113
 	});
 
@@ -5674,10 +5677,11 @@ react_dom = __toESM(react_dom, 1);
 // packages/block-library/build-module/accordion-panel/index.mjs
 	var accordion_panel_exports = /* @__PURE__ */ __exportAll({
 		init: () => init$112,
-		metadata: () => block_default$112,
+		metadata: () => metadata$112,
 		name: () => name$225,
 		settings: () => settings$112
 	}, 1);
+	const metadata$112 = block_default$112;
 	const { name: name$225 } = block_default$112;
 	const settings$112 = {
 		icon: contents_default,
@@ -5687,7 +5691,7 @@ react_dom = __toESM(react_dom, 1);
 	};
 	const init$112 = () => initBlock({
 		name: name$225,
-		metadata: block_default$112,
+		metadata: metadata$112,
 		settings: settings$112
 	});
 
@@ -30764,10 +30768,11 @@ Icon: ButtonIcon });
 // packages/block-library/build-module/archives/index.mjs
 	var archives_exports = /* @__PURE__ */ __exportAll({
 		init: () => init$111,
-		metadata: () => block_default$111,
+		metadata: () => metadata$111,
 		name: () => name$223,
 		settings: () => settings$111
 	}, 1);
+	const metadata$111 = block_default$111;
 	const { name: name$223 } = block_default$111;
 	const settings$111 = {
 		icon: archive_default,
@@ -30776,7 +30781,7 @@ Icon: ButtonIcon });
 	};
 	const init$111 = () => initBlock({
 		name: name$223,
-		metadata: block_default$111,
+		metadata: metadata$111,
 		settings: settings$111
 	});
 
@@ -31199,10 +31204,11 @@ Icon: ButtonIcon });
 // packages/block-library/build-module/avatar/index.mjs
 	var avatar_exports = /* @__PURE__ */ __exportAll({
 		init: () => init$110,
-		metadata: () => block_default$110,
+		metadata: () => metadata$110,
 		name: () => name$221,
 		settings: () => settings$110
 	}, 1);
+	const metadata$110 = block_default$110;
 	const { name: name$221 } = block_default$110;
 	const settings$110 = {
 		icon: comment_author_avatar_default,
@@ -31211,7 +31217,7 @@ Icon: ButtonIcon });
 	};
 	const init$110 = () => initBlock({
 		name: name$221,
-		metadata: block_default$110,
+		metadata: metadata$110,
 		settings: settings$110
 	});
 
@@ -32312,10 +32318,11 @@ Icon: ButtonIcon });
 // packages/block-library/build-module/audio/index.mjs
 	var audio_exports = /* @__PURE__ */ __exportAll({
 		init: () => init$109,
-		metadata: () => block_default$108,
+		metadata: () => metadata$109,
 		name: () => name$218,
 		settings: () => settings$109
 	}, 1);
+	const metadata$109 = block_default$108;
 	const { name: name$218 } = block_default$108;
 	const settings$109 = {
 		icon: audio_default,
@@ -32330,7 +32337,7 @@ Icon: ButtonIcon });
 	};
 	const init$109 = () => initBlock({
 		name: name$218,
-		metadata: block_default$108,
+		metadata: metadata$109,
 		settings: settings$109
 	});
 
@@ -32616,10 +32623,11 @@ Icon: ButtonIcon });
 // packages/block-library/build-module/breadcrumbs/index.mjs
 	var breadcrumbs_exports = /* @__PURE__ */ __exportAll({
 		init: () => init$108,
-		metadata: () => block_default$107,
+		metadata: () => metadata$108,
 		name: () => name$216,
 		settings: () => settings$108
 	}, 1);
+	const metadata$108 = block_default$107;
 	const { name: name$216 } = block_default$107;
 	const settings$108 = {
 		icon: breadcrumbs_default,
@@ -32628,7 +32636,7 @@ Icon: ButtonIcon });
 	};
 	const init$108 = () => initBlock({
 		name: name$216,
-		metadata: block_default$107,
+		metadata: metadata$108,
 		settings: settings$108
 	});
 
@@ -34832,10 +34840,11 @@ Icon: ButtonIcon });
 // packages/block-library/build-module/button/index.mjs
 	var button_exports = /* @__PURE__ */ __exportAll({
 		init: () => init$107,
-		metadata: () => block_default$106,
+		metadata: () => metadata$107,
 		name: () => name$214,
 		settings: () => settings$107
 	}, 1);
+	const metadata$107 = block_default$106;
 	const { name: name$214 } = block_default$106;
 	const settings$107 = {
 		icon: button_default,
@@ -34860,7 +34869,7 @@ Icon: ButtonIcon });
 	};
 	const init$107 = () => initBlock({
 		name: name$214,
-		metadata: block_default$106,
+		metadata: metadata$107,
 		settings: settings$107
 	});
 
@@ -35100,10 +35109,11 @@ Icon: ButtonIcon });
 // packages/block-library/build-module/buttons/index.mjs
 	var buttons_exports = /* @__PURE__ */ __exportAll({
 		init: () => init$106,
-		metadata: () => block_default$105,
+		metadata: () => metadata$106,
 		name: () => name$212,
 		settings: () => settings$106
 	}, 1);
+	const metadata$106 = block_default$105;
 	const { name: name$212 } = block_default$105;
 	const settings$106 = {
 		icon: buttons_default,
@@ -35129,7 +35139,7 @@ Icon: ButtonIcon });
 	};
 	const init$106 = () => initBlock({
 		name: name$212,
-		metadata: block_default$105,
+		metadata: metadata$106,
 		settings: settings$106
 	});
 
@@ -35270,10 +35280,11 @@ Icon: ButtonIcon });
 // packages/block-library/build-module/calendar/index.mjs
 	var calendar_exports = /* @__PURE__ */ __exportAll({
 		init: () => init$105,
-		metadata: () => block_default$104,
+		metadata: () => metadata$105,
 		name: () => name$210,
 		settings: () => settings$105
 	}, 1);
+	const metadata$105 = block_default$104;
 	const { name: name$210 } = block_default$104;
 	const settings$105 = {
 		icon: calendar_default,
@@ -35283,7 +35294,7 @@ Icon: ButtonIcon });
 	};
 	const init$105 = () => initBlock({
 		name: name$210,
-		metadata: block_default$104,
+		metadata: metadata$105,
 		settings: settings$105
 	});
 
@@ -35647,10 +35658,11 @@ Icon: ButtonIcon });
 // packages/block-library/build-module/categories/index.mjs
 	var categories_exports = /* @__PURE__ */ __exportAll({
 		init: () => init$104,
-		metadata: () => block_default$103,
+		metadata: () => metadata$104,
 		name: () => name$208,
 		settings: () => settings$104
 	}, 1);
+	const metadata$104 = block_default$103;
 	const { name: name$208 } = block_default$103;
 	const settings$104 = {
 		icon: category_default,
@@ -35660,7 +35672,7 @@ Icon: ButtonIcon });
 	};
 	const init$104 = () => initBlock({
 		name: name$208,
-		metadata: block_default$103,
+		metadata: metadata$104,
 		settings: settings$104
 	});
 
@@ -35829,10 +35841,11 @@ Icon: ButtonIcon });
 // packages/block-library/build-module/freeform/index.mjs
 	var freeform_exports = /* @__PURE__ */ __exportAll({
 		init: () => init$103,
-		metadata: () => block_default$102,
+		metadata: () => metadata$103,
 		name: () => name$206,
 		settings: () => settings$103
 	}, 1);
+	const metadata$103 = block_default$102;
 	const { name: name$206 } = block_default$102;
 	const settings$103 = {
 		icon: classic_default,
@@ -35841,7 +35854,7 @@ Icon: ButtonIcon });
 	};
 	const init$103 = () => initBlock({
 		name: name$206,
-		metadata: block_default$102,
+		metadata: metadata$103,
 		settings: settings$103
 	});
 
@@ -36052,10 +36065,11 @@ Icon: ButtonIcon });
 // packages/block-library/build-module/code/index.mjs
 	var code_exports = /* @__PURE__ */ __exportAll({
 		init: () => init$102,
-		metadata: () => block_default$101,
+		metadata: () => metadata$102,
 		name: () => name$204,
 		settings: () => settings$102
 	}, 1);
+	const metadata$102 = block_default$101;
 	const { name: name$204 } = block_default$101;
 	const settings$102 = {
 		icon: code_default,
@@ -36072,7 +36086,7 @@ Icon: ButtonIcon });
 	};
 	const init$102 = () => initBlock({
 		name: name$204,
-		metadata: block_default$101,
+		metadata: metadata$102,
 		settings: settings$102
 	});
 
@@ -36319,10 +36333,11 @@ Icon: ButtonIcon });
 // packages/block-library/build-module/column/index.mjs
 	var column_exports = /* @__PURE__ */ __exportAll({
 		init: () => init$101,
-		metadata: () => block_default$100,
+		metadata: () => metadata$101,
 		name: () => name$202,
 		settings: () => settings$101
 	}, 1);
+	const metadata$101 = block_default$100;
 	const { name: name$202 } = block_default$100;
 	const settings$101 = {
 		icon: column_default,
@@ -36332,7 +36347,7 @@ Icon: ButtonIcon });
 	};
 	const init$101 = () => initBlock({
 		name: name$202,
-		metadata: block_default$100,
+		metadata: metadata$101,
 		settings: settings$101
 	});
 
@@ -37018,10 +37033,11 @@ Icon: ButtonIcon });
 // packages/block-library/build-module/columns/index.mjs
 	var columns_exports = /* @__PURE__ */ __exportAll({
 		init: () => init$100,
-		metadata: () => block_default$99,
+		metadata: () => metadata$100,
 		name: () => name$200,
 		settings: () => settings$100
 	}, 1);
+	const metadata$100 = block_default$99;
 	const { name: name$200 } = block_default$99;
 	const settings$100 = {
 		icon: columns_default,
@@ -37074,7 +37090,7 @@ Icon: ButtonIcon });
 	};
 	const init$100 = () => initBlock({
 		name: name$200,
-		metadata: block_default$99,
+		metadata: metadata$100,
 		settings: settings$100
 	});
 
@@ -37521,10 +37537,11 @@ Icon: ButtonIcon });
 // packages/block-library/build-module/comments/index.mjs
 	var comments_exports = /* @__PURE__ */ __exportAll({
 		init: () => init$99,
-		metadata: () => block_default$98,
+		metadata: () => metadata$99,
 		name: () => name$198,
 		settings: () => settings$99
 	}, 1);
+	const metadata$99 = block_default$98;
 	const { name: name$198 } = block_default$98;
 	const settings$99 = {
 		icon: post_comments_default,
@@ -37536,7 +37553,7 @@ Icon: ButtonIcon });
 	};
 	const init$99 = () => initBlock({
 		name: name$198,
-		metadata: block_default$98,
+		metadata: metadata$99,
 		settings: settings$99
 	});
 
@@ -37655,10 +37672,11 @@ Icon: ButtonIcon });
 // packages/block-library/build-module/comment-author-avatar/index.mjs
 	var comment_author_avatar_exports = /* @__PURE__ */ __exportAll({
 		init: () => init$98,
-		metadata: () => block_default$97,
+		metadata: () => metadata$98,
 		name: () => name$196,
 		settings: () => settings$98
 	}, 1);
+	const metadata$98 = block_default$97;
 	const { name: name$196 } = block_default$97;
 	const settings$98 = {
 		icon: comment_author_avatar_default,
@@ -37666,7 +37684,7 @@ Icon: ButtonIcon });
 	};
 	const init$98 = () => initBlock({
 		name: name$196,
-		metadata: block_default$97,
+		metadata: metadata$98,
 		settings: settings$98
 	});
 
@@ -37896,10 +37914,11 @@ Icon: ButtonIcon });
 // packages/block-library/build-module/comment-author-name/index.mjs
 	var comment_author_name_exports = /* @__PURE__ */ __exportAll({
 		init: () => init$97,
-		metadata: () => block_default$96,
+		metadata: () => metadata$97,
 		name: () => name$194,
 		settings: () => settings$97
 	}, 1);
+	const metadata$97 = block_default$96;
 	const { name: name$194 } = block_default$96;
 	const settings$97 = {
 		icon: comment_author_name_default,
@@ -37909,7 +37928,7 @@ Icon: ButtonIcon });
 	};
 	const init$97 = () => initBlock({
 		name: name$194,
-		metadata: block_default$96,
+		metadata: metadata$97,
 		settings: settings$97
 	});
 
@@ -38027,10 +38046,11 @@ Icon: ButtonIcon });
 // packages/block-library/build-module/comment-content/index.mjs
 	var comment_content_exports = /* @__PURE__ */ __exportAll({
 		init: () => init$96,
-		metadata: () => block_default$95,
+		metadata: () => metadata$96,
 		name: () => name$192,
 		settings: () => settings$96
 	}, 1);
+	const metadata$96 = block_default$95;
 	const { name: name$192 } = block_default$95;
 	const settings$96 = {
 		icon: comment_content_default,
@@ -38040,7 +38060,7 @@ Icon: ButtonIcon });
 	};
 	const init$96 = () => initBlock({
 		name: name$192,
-		metadata: block_default$95,
+		metadata: metadata$96,
 		settings: settings$96
 	});
 
@@ -38208,10 +38228,11 @@ Icon: ButtonIcon });
 // packages/block-library/build-module/comment-date/index.mjs
 	var comment_date_exports = /* @__PURE__ */ __exportAll({
 		init: () => init$95,
-		metadata: () => block_default$94,
+		metadata: () => metadata$95,
 		name: () => name$190,
 		settings: () => settings$95
 	}, 1);
+	const metadata$95 = block_default$94;
 	const { name: name$190 } = block_default$94;
 	const settings$95 = {
 		icon: post_date_default,
@@ -38221,7 +38242,7 @@ Icon: ButtonIcon });
 	};
 	const init$95 = () => initBlock({
 		name: name$190,
-		metadata: block_default$94,
+		metadata: metadata$95,
 		settings: settings$95
 	});
 
@@ -38371,10 +38392,11 @@ Icon: ButtonIcon });
 // packages/block-library/build-module/comment-edit-link/index.mjs
 	var comment_edit_link_exports = /* @__PURE__ */ __exportAll({
 		init: () => init$94,
-		metadata: () => block_default$93,
+		metadata: () => metadata$94,
 		name: () => name$188,
 		settings: () => settings$94
 	}, 1);
+	const metadata$94 = block_default$93;
 	const { name: name$188 } = block_default$93;
 	const settings$94 = {
 		icon: comment_edit_link_default,
@@ -38384,7 +38406,7 @@ Icon: ButtonIcon });
 	};
 	const init$94 = () => initBlock({
 		name: name$188,
-		metadata: block_default$93,
+		metadata: metadata$94,
 		settings: settings$94
 	});
 
@@ -38505,10 +38527,11 @@ Icon: ButtonIcon });
 // packages/block-library/build-module/comment-reply-link/index.mjs
 	var comment_reply_link_exports = /* @__PURE__ */ __exportAll({
 		init: () => init$93,
-		metadata: () => block_default$92,
+		metadata: () => metadata$93,
 		name: () => name$186,
 		settings: () => settings$93
 	}, 1);
+	const metadata$93 = block_default$92;
 	const { name: name$186 } = block_default$92;
 	const settings$93 = {
 		edit: Edit$8,
@@ -38518,7 +38541,7 @@ Icon: ButtonIcon });
 	};
 	const init$93 = () => initBlock({
 		name: name$186,
-		metadata: block_default$92,
+		metadata: metadata$93,
 		settings: settings$93
 	});
 
@@ -38828,10 +38851,11 @@ Icon: ButtonIcon });
 // packages/block-library/build-module/comment-template/index.mjs
 	var comment_template_exports = /* @__PURE__ */ __exportAll({
 		init: () => init$92,
-		metadata: () => block_default$91,
+		metadata: () => metadata$92,
 		name: () => name$184,
 		settings: () => settings$92
 	}, 1);
+	const metadata$92 = block_default$91;
 	const { name: name$184 } = block_default$91;
 	const settings$92 = {
 		icon: layout_default,
@@ -38848,7 +38872,7 @@ Icon: ButtonIcon });
 	};
 	const init$92 = () => initBlock({
 		name: name$184,
-		metadata: block_default$91,
+		metadata: metadata$92,
 		settings: settings$92
 	});
 
@@ -38935,10 +38959,11 @@ Icon: ButtonIcon });
 // packages/block-library/build-module/comments-pagination-previous/index.mjs
 	var comments_pagination_previous_exports = /* @__PURE__ */ __exportAll({
 		init: () => init$91,
-		metadata: () => block_default$90,
+		metadata: () => metadata$91,
 		name: () => name$182,
 		settings: () => settings$91
 	}, 1);
+	const metadata$91 = block_default$90;
 	const { name: name$182 } = block_default$90;
 	const settings$91 = {
 		icon: query_pagination_previous_default,
@@ -38947,7 +38972,7 @@ Icon: ButtonIcon });
 	};
 	const init$91 = () => initBlock({
 		name: name$182,
-		metadata: block_default$90,
+		metadata: metadata$91,
 		settings: settings$91
 	});
 
@@ -39093,10 +39118,11 @@ Icon: ButtonIcon });
 // packages/block-library/build-module/comments-pagination/index.mjs
 	var comments_pagination_exports = /* @__PURE__ */ __exportAll({
 		init: () => init$90,
-		metadata: () => block_default$89,
+		metadata: () => metadata$90,
 		name: () => name$180,
 		settings: () => settings$90
 	}, 1);
+	const metadata$90 = block_default$89;
 	const { name: name$180 } = block_default$89;
 	const settings$90 = {
 		icon: query_pagination_default,
@@ -39110,7 +39136,7 @@ Icon: ButtonIcon });
 	};
 	const init$90 = () => initBlock({
 		name: name$180,
-		metadata: block_default$89,
+		metadata: metadata$90,
 		settings: settings$90
 	});
 
@@ -39194,10 +39220,11 @@ Icon: ButtonIcon });
 // packages/block-library/build-module/comments-pagination-next/index.mjs
 	var comments_pagination_next_exports = /* @__PURE__ */ __exportAll({
 		init: () => init$89,
-		metadata: () => block_default$88,
+		metadata: () => metadata$89,
 		name: () => name$178,
 		settings: () => settings$89
 	}, 1);
+	const metadata$89 = block_default$88;
 	const { name: name$178 } = block_default$88;
 	const settings$89 = {
 		icon: query_pagination_next_default,
@@ -39206,7 +39233,7 @@ Icon: ButtonIcon });
 	};
 	const init$89 = () => initBlock({
 		name: name$178,
-		metadata: block_default$88,
+		metadata: metadata$89,
 		settings: settings$89
 	});
 
@@ -39293,10 +39320,11 @@ Icon: ButtonIcon });
 // packages/block-library/build-module/comments-pagination-numbers/index.mjs
 	var comments_pagination_numbers_exports = /* @__PURE__ */ __exportAll({
 		init: () => init$88,
-		metadata: () => block_default$87,
+		metadata: () => metadata$88,
 		name: () => name$176,
 		settings: () => settings$88
 	}, 1);
+	const metadata$88 = block_default$87;
 	const { name: name$176 } = block_default$87;
 	const settings$88 = {
 		icon: query_pagination_numbers_default,
@@ -39305,7 +39333,7 @@ Icon: ButtonIcon });
 	};
 	const init$88 = () => initBlock({
 		name: name$176,
-		metadata: block_default$87,
+		metadata: metadata$88,
 		settings: settings$88
 	});
 
@@ -39613,10 +39641,11 @@ Icon: ButtonIcon });
 // packages/block-library/build-module/comments-title/index.mjs
 	var comments_title_exports = /* @__PURE__ */ __exportAll({
 		init: () => init$87,
-		metadata: () => block_default$86,
+		metadata: () => metadata$87,
 		name: () => name$174,
 		settings: () => settings$87
 	}, 1);
+	const metadata$87 = block_default$86;
 	const { name: name$174 } = block_default$86;
 	const settings$87 = {
 		icon: title_default,
@@ -39626,7 +39655,7 @@ Icon: ButtonIcon });
 	};
 	const init$87 = () => initBlock({
 		name: name$174,
-		metadata: block_default$86,
+		metadata: metadata$87,
 		settings: settings$87
 	});
 
@@ -43862,10 +43891,11 @@ Icon: ButtonIcon });
 // packages/block-library/build-module/cover/index.mjs
 	var cover_exports = /* @__PURE__ */ __exportAll({
 		init: () => init$86,
-		metadata: () => block_default$85,
+		metadata: () => metadata$86,
 		name: () => name$172,
 		settings: () => settings$86
 	}, 1);
+	const metadata$86 = block_default$85;
 	const { name: name$172 } = block_default$85;
 	const settings$86 = {
 		icon: cover_default,
@@ -43895,7 +43925,7 @@ Icon: ButtonIcon });
 	};
 	const init$86 = () => initBlock({
 		name: name$172,
-		metadata: block_default$85,
+		metadata: metadata$86,
 		settings: settings$86
 	});
 
@@ -44096,10 +44126,11 @@ Icon: ButtonIcon });
 // packages/block-library/build-module/details/index.mjs
 	var details_exports = /* @__PURE__ */ __exportAll({
 		init: () => init$85,
-		metadata: () => block_default$84,
+		metadata: () => metadata$85,
 		name: () => name$170,
 		settings: () => settings$85
 	}, 1);
+	const metadata$85 = block_default$84;
 	const { name: name$170 } = block_default$84;
 	const TEMPLATE$3 = [["core/paragraph", { placeholder: (0, _wordpress_i18n.__)("Type / to add a hidden block") }]];
 	const settings$85 = {
@@ -44133,7 +44164,7 @@ Icon: ButtonIcon });
 	};
 	const init$85 = () => initBlock({
 		name: name$170,
-		metadata: block_default$84,
+		metadata: metadata$85,
 		settings: settings$85
 	});
 
@@ -45165,10 +45196,11 @@ Icon: ButtonIcon });
 // packages/block-library/build-module/embed/index.mjs
 	var embed_exports = /* @__PURE__ */ __exportAll({
 		init: () => init$84,
-		metadata: () => block_default$109,
+		metadata: () => metadata$84,
 		name: () => name$169,
 		settings: () => settings$84
 	}, 1);
+	const metadata$84 = block_default$109;
 	const { name: name$169 } = block_default$109;
 	const settings$84 = {
 		icon: embedContentIcon,
@@ -45180,7 +45212,7 @@ Icon: ButtonIcon });
 	};
 	const init$84 = () => initBlock({
 		name: name$169,
-		metadata: block_default$109,
+		metadata: metadata$84,
 		settings: settings$84
 	});
 
@@ -46318,10 +46350,11 @@ Icon: ButtonIcon });
 // packages/block-library/build-module/file/index.mjs
 	var file_exports = /* @__PURE__ */ __exportAll({
 		init: () => init$83,
-		metadata: () => block_default$83,
+		metadata: () => metadata$83,
 		name: () => name$167,
 		settings: () => settings$83
 	}, 1);
+	const metadata$83 = block_default$83;
 	const { name: name$167 } = block_default$83;
 	const settings$83 = {
 		icon: file_default,
@@ -46337,7 +46370,7 @@ Icon: ButtonIcon });
 	};
 	const init$83 = () => initBlock({
 		name: name$167,
-		metadata: block_default$83,
+		metadata: metadata$83,
 		settings: settings$83
 	});
 
@@ -51436,10 +51469,11 @@ Icon: ButtonIcon });
 // packages/block-library/build-module/gallery/index.mjs
 	var gallery_exports = /* @__PURE__ */ __exportAll({
 		init: () => init$82,
-		metadata: () => block_default$82,
+		metadata: () => metadata$82,
 		name: () => name$165,
 		settings: () => settings$82
 	}, 1);
+	const metadata$82 = block_default$82;
 	const { name: name$165 } = block_default$82;
 	const settings$82 = {
 		icon: gallery_default,
@@ -51461,7 +51495,7 @@ Icon: ButtonIcon });
 	};
 	const init$82 = () => initBlock({
 		name: name$165,
-		metadata: block_default$82,
+		metadata: metadata$82,
 		settings: settings$82
 	});
 
@@ -52192,10 +52226,11 @@ Icon: ButtonIcon });
 // packages/block-library/build-module/group/index.mjs
 	var group_exports = /* @__PURE__ */ __exportAll({
 		init: () => init$81,
-		metadata: () => block_default$81,
+		metadata: () => metadata$81,
 		name: () => name$163,
 		settings: () => settings$81
 	}, 1);
+	const metadata$81 = block_default$81;
 	const { name: name$163 } = block_default$81;
 	const settings$81 = {
 		icon: group_default,
@@ -52246,7 +52281,7 @@ Icon: ButtonIcon });
 	};
 	const init$81 = () => initBlock({
 		name: name$163,
-		metadata: block_default$81,
+		metadata: metadata$81,
 		settings: settings$81
 	});
 
@@ -52926,11 +52961,12 @@ Icon: ButtonIcon });
 // packages/block-library/build-module/heading/index.mjs
 	var heading_exports = /* @__PURE__ */ __exportAll({
 		init: () => init$80,
-		metadata: () => block_default$80,
+		metadata: () => metadata$80,
 		name: () => name$161,
 		settings: () => settings$80
 	}, 1);
 	const { editableRootKey: editableRootKey$2 } = unlock$1(_wordpress_blocks.privateApis);
+	const metadata$80 = block_default$80;
 	const { name: name$161 } = block_default$80;
 	const settings$80 = {
 		icon: heading_default,
@@ -52969,7 +53005,7 @@ Icon: ButtonIcon });
 	const init$80 = () => {
 		const block = initBlock({
 			name: name$161,
-			metadata: block_default$80,
+			metadata: metadata$80,
 			settings: settings$80
 		});
 		const levelOptions = (0, _wordpress_blocks.getBlockType)(name$161)?.attributes?.levelOptions?.default;
@@ -53213,10 +53249,11 @@ Icon: ButtonIcon });
 // packages/block-library/build-module/home-link/index.mjs
 	var home_link_exports = /* @__PURE__ */ __exportAll({
 		init: () => init$79,
-		metadata: () => block_default$79,
+		metadata: () => metadata$79,
 		name: () => name$159,
 		settings: () => settings$79
 	}, 1);
+	const metadata$79 = block_default$79;
 	const { name: name$159 } = block_default$79;
 	const settings$79 = {
 		icon: home_default,
@@ -53226,7 +53263,7 @@ Icon: ButtonIcon });
 	};
 	const init$79 = () => initBlock({
 		name: name$159,
-		metadata: block_default$79,
+		metadata: metadata$79,
 		settings: settings$79
 	});
 
@@ -53593,10 +53630,11 @@ Icon: ButtonIcon });
 // packages/block-library/build-module/html/index.mjs
 	var html_exports = /* @__PURE__ */ __exportAll({
 		init: () => init$78,
-		metadata: () => block_default$78,
+		metadata: () => metadata$78,
 		name: () => name$157,
 		settings: () => settings$78
 	}, 1);
+	const metadata$78 = block_default$78;
 	const { name: name$157 } = block_default$78;
 	const settings$78 = {
 		icon: html_default,
@@ -53607,7 +53645,7 @@ Icon: ButtonIcon });
 	};
 	const init$78 = () => initBlock({
 		name: name$157,
-		metadata: block_default$78,
+		metadata: metadata$78,
 		settings: settings$78
 	});
 
@@ -54108,10 +54146,11 @@ Icon: ButtonIcon });
 // packages/block-library/build-module/icon/index.mjs
 	var icon_exports = /* @__PURE__ */ __exportAll({
 		init: () => init$77,
-		metadata: () => block_default$77,
+		metadata: () => metadata$77,
 		name: () => name$155,
 		settings: () => settings$77
 	}, 1);
+	const metadata$77 = block_default$77;
 	const { name: name$155 } = block_default$77;
 	const settings$77 = {
 		icon: icon$1,
@@ -54124,7 +54163,7 @@ Icon: ButtonIcon });
 	};
 	const init$77 = () => initBlock({
 		name: name$155,
-		metadata: block_default$77,
+		metadata: metadata$77,
 		settings: settings$77
 	});
 
@@ -56828,10 +56867,11 @@ Icon: ButtonIcon });
 // packages/block-library/build-module/image/index.mjs
 	var image_exports = /* @__PURE__ */ __exportAll({
 		init: () => init$76,
-		metadata: () => block_default$76,
+		metadata: () => metadata$76,
 		name: () => name$153,
 		settings: () => settings$76
 	}, 1);
+	const metadata$76 = block_default$76;
 	const { name: name$153 } = block_default$76;
 	const settings$76 = {
 		icon: image_default,
@@ -56863,7 +56903,7 @@ Icon: ButtonIcon });
 	};
 	const init$76 = () => initBlock({
 		name: name$153,
-		metadata: block_default$76,
+		metadata: metadata$76,
 		settings: settings$76
 	});
 
@@ -57136,10 +57176,11 @@ Icon: ButtonIcon });
 // packages/block-library/build-module/latest-comments/index.mjs
 	var latest_comments_exports = /* @__PURE__ */ __exportAll({
 		init: () => init$75,
-		metadata: () => block_default$75,
+		metadata: () => metadata$75,
 		name: () => name$151,
 		settings: () => settings$75
 	}, 1);
+	const metadata$75 = block_default$75;
 	const { name: name$151 } = block_default$75;
 	const settings$75 = {
 		icon: comment_default,
@@ -57149,7 +57190,7 @@ Icon: ButtonIcon });
 	};
 	const init$75 = () => initBlock({
 		name: name$151,
-		metadata: block_default$75,
+		metadata: metadata$75,
 		settings: settings$75
 	});
 
@@ -57837,10 +57878,11 @@ Icon: ButtonIcon });
 // packages/block-library/build-module/latest-posts/index.mjs
 	var latest_posts_exports = /* @__PURE__ */ __exportAll({
 		init: () => init$74,
-		metadata: () => block_default$74,
+		metadata: () => metadata$74,
 		name: () => name$149,
 		settings: () => settings$74
 	}, 1);
+	const metadata$74 = block_default$74;
 	const { name: name$149 } = block_default$74;
 	const settings$74 = {
 		icon: post_list_default,
@@ -57850,7 +57892,7 @@ Icon: ButtonIcon });
 	};
 	const init$74 = () => initBlock({
 		name: name$149,
-		metadata: block_default$74,
+		metadata: metadata$74,
 		settings: settings$74
 	});
 
@@ -58562,10 +58604,11 @@ Icon: ButtonIcon });
 // packages/block-library/build-module/list/index.mjs
 	var list_exports = /* @__PURE__ */ __exportAll({
 		init: () => init$73,
-		metadata: () => block_default$73,
+		metadata: () => metadata$73,
 		name: () => name$147,
 		settings: () => settings$73
 	}, 1);
+	const metadata$73 = block_default$73;
 	const { name: name$147 } = block_default$73;
 	const settings$73 = {
 		icon: list_default,
@@ -58600,7 +58643,7 @@ Icon: ButtonIcon });
 	};
 	const init$73 = () => initBlock({
 		name: name$147,
-		metadata: block_default$73,
+		metadata: metadata$73,
 		settings: settings$73
 	});
 
@@ -58836,10 +58879,11 @@ Icon: ButtonIcon });
 // packages/block-library/build-module/math/index.mjs
 	var math_exports = /* @__PURE__ */ __exportAll({
 		init: () => init$72,
-		metadata: () => block_default$72,
+		metadata: () => metadata$72,
 		name: () => name$145,
 		settings: () => settings$72
 	}, 1);
+	const metadata$72 = block_default$72;
 	const { name: name$145 } = block_default$72;
 	const settings$72 = {
 		icon: math_default,
@@ -58856,7 +58900,7 @@ Icon: ButtonIcon });
 	};
 	const init$72 = () => initBlock({
 		name: name$145,
-		metadata: block_default$72,
+		metadata: metadata$72,
 		settings: settings$72
 	});
 
@@ -59278,11 +59322,12 @@ Icon: ButtonIcon });
 // packages/block-library/build-module/list-item/index.mjs
 	var list_item_exports = /* @__PURE__ */ __exportAll({
 		init: () => init$71,
-		metadata: () => block_default$71,
+		metadata: () => metadata$71,
 		name: () => name$143,
 		settings: () => settings$71
 	}, 1);
 	const { editableRootKey: editableRootKey$1 } = unlock$1(_wordpress_blocks.privateApis);
+	const metadata$71 = block_default$71;
 	const { name: name$143 } = block_default$71;
 	const settings$71 = {
 		icon: list_item_default,
@@ -59307,7 +59352,7 @@ Icon: ButtonIcon });
 	};
 	const init$71 = () => initBlock({
 		name: name$143,
-		metadata: block_default$71,
+		metadata: metadata$71,
 		settings: settings$71
 	});
 
@@ -59436,10 +59481,11 @@ Icon: ButtonIcon });
 // packages/block-library/build-module/loginout/index.mjs
 	var loginout_exports = /* @__PURE__ */ __exportAll({
 		init: () => init$70,
-		metadata: () => block_default$70,
+		metadata: () => metadata$70,
 		name: () => name$141,
 		settings: () => settings$70
 	}, 1);
+	const metadata$70 = block_default$70;
 	const { name: name$141 } = block_default$70;
 	const settings$70 = {
 		icon: login_default,
@@ -59447,7 +59493,7 @@ Icon: ButtonIcon });
 	};
 	const init$70 = () => initBlock({
 		name: name$141,
-		metadata: block_default$70,
+		metadata: metadata$70,
 		settings: settings$70
 	});
 
@@ -60911,10 +60957,11 @@ Icon: ButtonIcon });
 // packages/block-library/build-module/media-text/index.mjs
 	var media_text_exports = /* @__PURE__ */ __exportAll({
 		init: () => init$69,
-		metadata: () => block_default$69,
+		metadata: () => metadata$69,
 		name: () => name$139,
 		settings: () => settings$69
 	}, 1);
+	const metadata$69 = block_default$69;
 	const { name: name$139 } = block_default$69;
 	const settings$69 = {
 		icon: media_and_text_default,
@@ -60940,7 +60987,7 @@ Icon: ButtonIcon });
 	};
 	const init$69 = () => initBlock({
 		name: name$139,
-		metadata: block_default$69,
+		metadata: metadata$69,
 		settings: settings$69
 	});
 
@@ -61033,10 +61080,11 @@ Icon: ButtonIcon });
 // packages/block-library/build-module/missing/index.mjs
 	var missing_exports = /* @__PURE__ */ __exportAll({
 		init: () => init$68,
-		metadata: () => block_default$68,
+		metadata: () => metadata$68,
 		name: () => name$137,
 		settings: () => settings$68
 	}, 1);
+	const metadata$68 = block_default$68;
 	const { name: name$137 } = block_default$68;
 	const settings$68 = {
 		__experimentalLabel(attributes, { context }) {
@@ -61052,7 +61100,7 @@ Icon: ButtonIcon });
 	};
 	const init$68 = () => initBlock({
 		name: name$137,
-		metadata: block_default$68,
+		metadata: metadata$68,
 		settings: settings$68
 	});
 
@@ -61149,10 +61197,11 @@ Icon: ButtonIcon });
 // packages/block-library/build-module/more/index.mjs
 	var more_exports = /* @__PURE__ */ __exportAll({
 		init: () => init$67,
-		metadata: () => block_default$67,
+		metadata: () => metadata$67,
 		name: () => name$135,
 		settings: () => settings$67
 	}, 1);
+	const metadata$67 = block_default$67;
 	const { name: name$135 } = block_default$67;
 	const settings$67 = {
 		icon: more_default,
@@ -61168,7 +61217,7 @@ Icon: ButtonIcon });
 	};
 	const init$67 = () => initBlock({
 		name: name$135,
-		metadata: block_default$67,
+		metadata: metadata$67,
 		settings: settings$67
 	});
 
@@ -65467,10 +65516,11 @@ Icon: ButtonIcon });
 // packages/block-library/build-module/navigation/index.mjs
 	var navigation_exports = /* @__PURE__ */ __exportAll({
 		init: () => init$66,
-		metadata: () => block_default$66,
+		metadata: () => metadata$66,
 		name: () => name$133,
 		settings: () => settings$66
 	}, 1);
+	const metadata$66 = block_default$66;
 	const { name: name$133 } = block_default$66;
 	const settings$66 = {
 		icon: navigation_default,
@@ -65521,7 +65571,7 @@ Icon: ButtonIcon });
 	};
 	const init$66 = () => initBlock({
 		name: name$133,
-		metadata: block_default$66,
+		metadata: metadata$66,
 		settings: settings$66
 	});
 
@@ -66073,10 +66123,11 @@ Icon: ButtonIcon });
 // packages/block-library/build-module/navigation-link/index.mjs
 	var navigation_link_exports = /* @__PURE__ */ __exportAll({
 		init: () => init$65,
-		metadata: () => block_default$65,
+		metadata: () => metadata$65,
 		name: () => name$131,
 		settings: () => settings$65
 	}, 1);
+	const metadata$65 = block_default$65;
 	const { name: name$131 } = block_default$65;
 	const settings$65 = {
 		icon: custom_link_default,
@@ -66112,7 +66163,7 @@ Icon: ButtonIcon });
 		(0, _wordpress_hooks.addFilter)("blocks.registerBlockType", "core/navigation-link", enhanceNavigationLinkVariations);
 		return initBlock({
 			name: name$131,
-			metadata: block_default$65,
+			metadata: metadata$65,
 			settings: settings$65
 		});
 	};
@@ -66471,10 +66522,11 @@ Icon: ButtonIcon });
 // packages/block-library/build-module/navigation-submenu/index.mjs
 	var navigation_submenu_exports = /* @__PURE__ */ __exportAll({
 		init: () => init$64,
-		metadata: () => block_default$64,
+		metadata: () => metadata$64,
 		name: () => name$129,
 		settings: () => settings$64
 	}, 1);
+	const metadata$64 = block_default$64;
 	const { name: name$129 } = block_default$64;
 	const settings$64 = {
 		icon: ({ context }) => {
@@ -66497,7 +66549,7 @@ Icon: ButtonIcon });
 	};
 	const init$64 = () => initBlock({
 		name: name$129,
-		metadata: block_default$64,
+		metadata: metadata$64,
 		settings: settings$64
 	});
 
@@ -66549,10 +66601,11 @@ Icon: ButtonIcon });
 // packages/block-library/build-module/nextpage/index.mjs
 	var nextpage_exports = /* @__PURE__ */ __exportAll({
 		init: () => init$63,
-		metadata: () => block_default$63,
+		metadata: () => metadata$63,
 		name: () => name$127,
 		settings: () => settings$63
 	}, 1);
+	const metadata$63 = block_default$63;
 	const { name: name$127 } = block_default$63;
 	const settings$63 = {
 		icon: page_break_default,
@@ -66563,7 +66616,7 @@ Icon: ButtonIcon });
 	};
 	const init$63 = () => initBlock({
 		name: name$127,
-		metadata: block_default$63,
+		metadata: metadata$63,
 		settings: settings$63
 	});
 
@@ -66696,10 +66749,11 @@ Icon: ButtonIcon });
 // packages/block-library/build-module/navigation-overlay-close/index.mjs
 	var navigation_overlay_close_exports = /* @__PURE__ */ __exportAll({
 		init: () => init$62,
-		metadata: () => block_default$62,
+		metadata: () => metadata$62,
 		name: () => name$125,
 		settings: () => settings$62
 	}, 1);
+	const metadata$62 = block_default$62;
 	const { name: name$125 } = block_default$62;
 	const settings$62 = {
 		icon: icon_default$1,
@@ -66713,7 +66767,7 @@ Icon: ButtonIcon });
 		});
 		return initBlock({
 			name: name$125,
-			metadata: block_default$62,
+			metadata: metadata$62,
 			settings: settings$62
 		});
 	};
@@ -66913,15 +66967,16 @@ Icon: ButtonIcon });
 // packages/block-library/build-module/pattern/index.mjs
 	var pattern_exports = /* @__PURE__ */ __exportAll({
 		init: () => init$61,
-		metadata: () => block_default$61,
+		metadata: () => metadata$61,
 		name: () => name$123,
 		settings: () => settings$61
 	}, 1);
+	const metadata$61 = block_default$61;
 	const { name: name$123 } = block_default$61;
 	const settings$61 = { edit: PatternEdit };
 	const init$61 = () => initBlock({
 		name: name$123,
-		metadata: block_default$61,
+		metadata: metadata$61,
 		settings: settings$61
 	});
 
@@ -67330,10 +67385,11 @@ Icon: ButtonIcon });
 // packages/block-library/build-module/page-list/index.mjs
 	var page_list_exports = /* @__PURE__ */ __exportAll({
 		init: () => init$60,
-		metadata: () => block_default$60,
+		metadata: () => metadata$60,
 		name: () => name$121,
 		settings: () => settings$60
 	}, 1);
+	const metadata$60 = block_default$60;
 	const { name: name$121 } = block_default$60;
 	const settings$60 = {
 		icon: pages_default,
@@ -67342,7 +67398,7 @@ Icon: ButtonIcon });
 	};
 	const init$60 = () => initBlock({
 		name: name$121,
-		metadata: block_default$60,
+		metadata: metadata$60,
 		settings: settings$60
 	});
 
@@ -67465,10 +67521,11 @@ Icon: ButtonIcon });
 // packages/block-library/build-module/page-list-item/index.mjs
 	var page_list_item_exports = /* @__PURE__ */ __exportAll({
 		init: () => init$59,
-		metadata: () => block_default$59,
+		metadata: () => metadata$59,
 		name: () => name$119,
 		settings: () => settings$59
 	}, 1);
+	const metadata$59 = block_default$59;
 	const { name: name$119 } = block_default$59;
 	const settings$59 = {
 		__experimentalLabel: ({ label }) => label,
@@ -67478,7 +67535,7 @@ Icon: ButtonIcon });
 	};
 	const init$59 = () => initBlock({
 		name: name$119,
-		metadata: block_default$59,
+		metadata: metadata$59,
 		settings: settings$59
 	});
 
@@ -68067,11 +68124,12 @@ Icon: ButtonIcon });
 // packages/block-library/build-module/paragraph/index.mjs
 	var paragraph_exports = /* @__PURE__ */ __exportAll({
 		init: () => init$58,
-		metadata: () => block_default$58,
+		metadata: () => metadata$58,
 		name: () => name$116,
 		settings: () => settings$58
 	}, 1);
 	const { editableRootKey } = unlock$1(_wordpress_blocks.privateApis);
+	const metadata$58 = block_default$58;
 	const { name: name$116 } = block_default$58;
 	const settings$58 = {
 		icon: paragraph_default,
@@ -68096,7 +68154,7 @@ Icon: ButtonIcon });
 	};
 	const init$58 = () => initBlock({
 		name: name$116,
-		metadata: block_default$58,
+		metadata: metadata$58,
 		settings: settings$58
 	});
 
@@ -70816,10 +70874,11 @@ Icon: ButtonIcon });
 // packages/block-library/build-module/playlist/index.mjs
 	var playlist_exports = /* @__PURE__ */ __exportAll({
 		init: () => init$57,
-		metadata: () => block_default$57,
+		metadata: () => metadata$57,
 		name: () => name$114,
 		settings: () => settings$57
 	}, 1);
+	const metadata$57 = block_default$57;
 	const { name: name$114 } = block_default$57;
 	const settings$57 = {
 		icon: playlist_default,
@@ -70829,7 +70888,7 @@ Icon: ButtonIcon });
 	};
 	const init$57 = () => initBlock({
 		name: name$114,
-		metadata: block_default$57,
+		metadata: metadata$57,
 		settings: settings$57
 	});
 
@@ -71123,10 +71182,11 @@ Icon: ButtonIcon });
 // packages/block-library/build-module/playlist-track/index.mjs
 	var playlist_track_exports = /* @__PURE__ */ __exportAll({
 		init: () => init$56,
-		metadata: () => block_default$56,
+		metadata: () => metadata$56,
 		name: () => name$112,
 		settings: () => settings$56
 	}, 1);
+	const metadata$56 = block_default$56;
 	const { name: name$112 } = block_default$56;
 	const settings$56 = {
 		icon: playlist_track_default,
@@ -71134,7 +71194,7 @@ Icon: ButtonIcon });
 	};
 	const init$56 = () => initBlock({
 		name: name$112,
-		metadata: block_default$56,
+		metadata: metadata$56,
 		settings: settings$56
 	});
 
@@ -71535,10 +71595,11 @@ Icon: ButtonIcon });
 // packages/block-library/build-module/post-author/index.mjs
 	var post_author_exports = /* @__PURE__ */ __exportAll({
 		init: () => init$55,
-		metadata: () => block_default$55,
+		metadata: () => metadata$55,
 		name: () => name$110,
 		settings: () => settings$55
 	}, 1);
+	const metadata$55 = block_default$55;
 	const { name: name$110 } = block_default$55;
 	const settings$55 = {
 		icon: post_author_default,
@@ -71553,7 +71614,7 @@ Icon: ButtonIcon });
 	};
 	const init$55 = () => initBlock({
 		name: name$110,
-		metadata: block_default$55,
+		metadata: metadata$55,
 		settings: settings$55
 	});
 
@@ -71766,10 +71827,11 @@ Icon: ButtonIcon });
 // packages/block-library/build-module/post-author-name/index.mjs
 	var post_author_name_exports = /* @__PURE__ */ __exportAll({
 		init: () => init$54,
-		metadata: () => block_default$54,
+		metadata: () => metadata$54,
 		name: () => name$108,
 		settings: () => settings$54
 	}, 1);
+	const metadata$54 = block_default$54;
 	const { name: name$108 } = block_default$54;
 	const settings$54 = {
 		icon: post_author_default,
@@ -71779,7 +71841,7 @@ Icon: ButtonIcon });
 	};
 	const init$54 = () => initBlock({
 		name: name$108,
-		metadata: block_default$54,
+		metadata: metadata$54,
 		settings: settings$54
 	});
 
@@ -71909,10 +71971,11 @@ Icon: ButtonIcon });
 // packages/block-library/build-module/post-author-biography/index.mjs
 	var post_author_biography_exports = /* @__PURE__ */ __exportAll({
 		init: () => init$53,
-		metadata: () => block_default$53,
+		metadata: () => metadata$53,
 		name: () => name$106,
 		settings: () => settings$53
 	}, 1);
+	const metadata$53 = block_default$53;
 	const { name: name$106 } = block_default$53;
 	const settings$53 = {
 		icon: post_author_default,
@@ -71921,7 +71984,7 @@ Icon: ButtonIcon });
 	};
 	const init$53 = () => initBlock({
 		name: name$106,
-		metadata: block_default$53,
+		metadata: metadata$53,
 		settings: settings$53
 	});
 
@@ -71989,10 +72052,11 @@ Icon: ButtonIcon });
 // packages/block-library/build-module/post-comment/index.mjs
 	var post_comment_exports = /* @__PURE__ */ __exportAll({
 		init: () => init$52,
-		metadata: () => block_default$52,
+		metadata: () => metadata$52,
 		name: () => name$104,
 		settings: () => settings$52
 	}, 1);
+	const metadata$52 = block_default$52;
 	const { name: name$104 } = block_default$52;
 	const settings$52 = {
 		icon: comment_default,
@@ -72009,7 +72073,7 @@ Icon: ButtonIcon });
 	};
 	const init$52 = () => initBlock({
 		name: name$104,
-		metadata: block_default$52,
+		metadata: metadata$52,
 		settings: settings$52
 	});
 
@@ -72136,10 +72200,11 @@ Icon: ButtonIcon });
 // packages/block-library/build-module/post-comments-count/index.mjs
 	var post_comments_count_exports = /* @__PURE__ */ __exportAll({
 		init: () => init$51,
-		metadata: () => block_default$51,
+		metadata: () => metadata$51,
 		name: () => name$102,
 		settings: () => settings$51
 	}, 1);
+	const metadata$51 = block_default$51;
 	const { name: name$102 } = block_default$51;
 	const settings$51 = {
 		icon: post_comments_count_default,
@@ -72149,7 +72214,7 @@ Icon: ButtonIcon });
 	};
 	const init$51 = () => initBlock({
 		name: name$102,
-		metadata: block_default$51,
+		metadata: metadata$51,
 		settings: settings$51
 	});
 
@@ -72298,10 +72363,11 @@ Icon: ButtonIcon });
 // packages/block-library/build-module/post-comments-form/index.mjs
 	var post_comments_form_exports = /* @__PURE__ */ __exportAll({
 		init: () => init$50,
-		metadata: () => block_default$50,
+		metadata: () => metadata$50,
 		name: () => name$100,
 		settings: () => settings$50
 	}, 1);
+	const metadata$50 = block_default$50;
 	const { name: name$100 } = block_default$50;
 	const settings$50 = {
 		icon: post_comments_form_default,
@@ -72310,7 +72376,7 @@ Icon: ButtonIcon });
 	};
 	const init$50 = () => initBlock({
 		name: name$100,
-		metadata: block_default$50,
+		metadata: metadata$50,
 		settings: settings$50
 	});
 
@@ -72463,10 +72529,11 @@ Icon: ButtonIcon });
 // packages/block-library/build-module/post-comments-link/index.mjs
 	var post_comments_link_exports = /* @__PURE__ */ __exportAll({
 		init: () => init$49,
-		metadata: () => block_default$49,
+		metadata: () => metadata$49,
 		name: () => name$98,
 		settings: () => settings$49
 	}, 1);
+	const metadata$49 = block_default$49;
 	const { name: name$98 } = block_default$49;
 	const settings$49 = {
 		edit: PostCommentsLinkEdit,
@@ -72476,7 +72543,7 @@ Icon: ButtonIcon });
 	};
 	const init$49 = () => initBlock({
 		name: name$98,
-		metadata: block_default$49,
+		metadata: metadata$49,
 		settings: settings$49
 	});
 
@@ -72705,10 +72772,11 @@ Icon: ButtonIcon });
 // packages/block-library/build-module/post-content/index.mjs
 	var post_content_exports = /* @__PURE__ */ __exportAll({
 		init: () => init$48,
-		metadata: () => block_default$48,
+		metadata: () => metadata$48,
 		name: () => name$96,
 		settings: () => settings$48
 	}, 1);
+	const metadata$48 = block_default$48;
 	const { name: name$96 } = block_default$48;
 	const settings$48 = {
 		icon: post_content_default,
@@ -72716,7 +72784,7 @@ Icon: ButtonIcon });
 	};
 	const init$48 = () => initBlock({
 		name: name$96,
-		metadata: block_default$48,
+		metadata: metadata$48,
 		settings: settings$48
 	});
 
@@ -73219,10 +73287,11 @@ Icon: ButtonIcon });
 // packages/block-library/build-module/post-date/index.mjs
 	var post_date_exports = /* @__PURE__ */ __exportAll({
 		init: () => init$47,
-		metadata: () => block_default$47,
+		metadata: () => metadata$47,
 		name: () => name$94,
 		settings: () => settings$47
 	}, 1);
+	const metadata$47 = block_default$47;
 	const { name: name$94 } = block_default$47;
 	const settings$47 = {
 		icon: post_date_default,
@@ -73232,7 +73301,7 @@ Icon: ButtonIcon });
 	};
 	const init$47 = () => initBlock({
 		name: name$94,
-		metadata: block_default$47,
+		metadata: metadata$47,
 		settings: settings$47
 	});
 
@@ -73598,10 +73667,11 @@ Icon: ButtonIcon });
 // packages/block-library/build-module/post-excerpt/index.mjs
 	var post_excerpt_exports = /* @__PURE__ */ __exportAll({
 		init: () => init$46,
-		metadata: () => block_default$46,
+		metadata: () => metadata$46,
 		name: () => name$92,
 		settings: () => settings$46
 	}, 1);
+	const metadata$46 = block_default$46;
 	const { name: name$92 } = block_default$46;
 	const settings$46 = {
 		icon: post_excerpt_default,
@@ -73611,7 +73681,7 @@ Icon: ButtonIcon });
 	};
 	const init$46 = () => initBlock({
 		name: name$92,
-		metadata: block_default$46,
+		metadata: metadata$46,
 		settings: settings$46
 	});
 
@@ -74188,10 +74258,11 @@ Icon: ButtonIcon });
 // packages/block-library/build-module/post-featured-image/index.mjs
 	var post_featured_image_exports = /* @__PURE__ */ __exportAll({
 		init: () => init$45,
-		metadata: () => block_default$45,
+		metadata: () => metadata$45,
 		name: () => name$90,
 		settings: () => settings$45
 	}, 1);
+	const metadata$45 = block_default$45;
 	const { name: name$90 } = block_default$45;
 	const settings$45 = {
 		icon: post_featured_image_default,
@@ -74199,7 +74270,7 @@ Icon: ButtonIcon });
 	};
 	const init$45 = () => initBlock({
 		name: name$90,
-		metadata: block_default$45,
+		metadata: metadata$45,
 		settings: settings$45
 	});
 
@@ -74556,10 +74627,11 @@ Icon: ButtonIcon });
 // packages/block-library/build-module/post-navigation-link/index.mjs
 	var post_navigation_link_exports = /* @__PURE__ */ __exportAll({
 		init: () => init$44,
-		metadata: () => block_default$44,
+		metadata: () => metadata$44,
 		name: () => name$88,
 		settings: () => settings$44
 	}, 1);
+	const metadata$44 = block_default$44;
 	const { name: name$88 } = block_default$44;
 	const settings$44 = {
 		icon: next_default,
@@ -74573,7 +74645,7 @@ Icon: ButtonIcon });
 	};
 	const init$44 = () => initBlock({
 		name: name$88,
-		metadata: block_default$44,
+		metadata: metadata$44,
 		settings: settings$44
 	});
 
@@ -74836,10 +74908,11 @@ Icon: ButtonIcon });
 // packages/block-library/build-module/post-template/index.mjs
 	var post_template_exports = /* @__PURE__ */ __exportAll({
 		init: () => init$43,
-		metadata: () => block_default$43,
+		metadata: () => metadata$43,
 		name: () => name$86,
 		settings: () => settings$43
 	}, 1);
+	const metadata$43 = block_default$43;
 	const { name: name$86 } = block_default$43;
 	const settings$43 = {
 		icon: layout_default,
@@ -74856,7 +74929,7 @@ Icon: ButtonIcon });
 	};
 	const init$43 = () => initBlock({
 		name: name$86,
-		metadata: block_default$43,
+		metadata: metadata$43,
 		settings: settings$43
 	});
 
@@ -75144,10 +75217,11 @@ Icon: ButtonIcon });
 // packages/block-library/build-module/post-terms/index.mjs
 	var post_terms_exports = /* @__PURE__ */ __exportAll({
 		init: () => init$42,
-		metadata: () => block_default$42,
+		metadata: () => metadata$42,
 		name: () => name$84,
 		settings: () => settings$42
 	}, 1);
+	const metadata$42 = block_default$42;
 	const { name: name$84 } = block_default$42;
 	const settings$42 = {
 		icon: post_categories_default,
@@ -75158,7 +75232,7 @@ Icon: ButtonIcon });
 		(0, _wordpress_hooks.addFilter)("blocks.registerBlockType", "core/template-part", enhanceVariations);
 		return initBlock({
 			name: name$84,
-			metadata: block_default$42,
+			metadata: metadata$42,
 			settings: settings$42
 		});
 	};
@@ -75391,10 +75465,11 @@ Icon: ButtonIcon });
 // packages/block-library/build-module/post-time-to-read/index.mjs
 	var post_time_to_read_exports = /* @__PURE__ */ __exportAll({
 		init: () => init$41,
-		metadata: () => block_default$41,
+		metadata: () => metadata$41,
 		name: () => name$82,
 		settings: () => settings$41
 	}, 1);
+	const metadata$41 = block_default$41;
 	const { name: name$82 } = block_default$41;
 	const settings$41 = {
 		icon: time_default,
@@ -75405,7 +75480,7 @@ Icon: ButtonIcon });
 	};
 	const init$41 = () => initBlock({
 		name: name$82,
-		metadata: block_default$41,
+		metadata: metadata$41,
 		settings: settings$41
 	});
 
@@ -75759,10 +75834,11 @@ Icon: ButtonIcon });
 // packages/block-library/build-module/post-title/index.mjs
 	var post_title_exports = /* @__PURE__ */ __exportAll({
 		init: () => init$40,
-		metadata: () => block_default$40,
+		metadata: () => metadata$40,
 		name: () => name$80,
 		settings: () => settings$40
 	}, 1);
+	const metadata$40 = block_default$40;
 	const { name: name$80 } = block_default$40;
 	const settings$40 = {
 		icon: title_default,
@@ -75771,7 +75847,7 @@ Icon: ButtonIcon });
 	};
 	const init$40 = () => initBlock({
 		name: name$80,
-		metadata: block_default$40,
+		metadata: metadata$40,
 		settings: settings$40
 	});
 
@@ -75914,10 +75990,11 @@ Icon: ButtonIcon });
 // packages/block-library/build-module/preformatted/index.mjs
 	var preformatted_exports = /* @__PURE__ */ __exportAll({
 		init: () => init$39,
-		metadata: () => block_default$39,
+		metadata: () => metadata$39,
 		name: () => name$78,
 		settings: () => settings$39
 	}, 1);
+	const metadata$39 = block_default$39;
 	const { name: name$78 } = block_default$39;
 	const settings$39 = {
 		icon: preformatted_default,
@@ -75934,7 +76011,7 @@ Icon: ButtonIcon });
 	};
 	const init$39 = () => initBlock({
 		name: name$78,
-		metadata: block_default$39,
+		metadata: metadata$39,
 		settings: settings$39
 	});
 
@@ -76615,10 +76692,11 @@ Icon: ButtonIcon });
 // packages/block-library/build-module/pullquote/index.mjs
 	var pullquote_exports = /* @__PURE__ */ __exportAll({
 		init: () => init$38,
-		metadata: () => block_default$38,
+		metadata: () => metadata$38,
 		name: () => name$76,
 		settings: () => settings$38
 	}, 1);
+	const metadata$38 = block_default$38;
 	const { name: name$76 } = block_default$38;
 	const settings$38 = {
 		icon: pullquote_default,
@@ -76635,7 +76713,7 @@ Icon: ButtonIcon });
 	};
 	const init$38 = () => initBlock({
 		name: name$76,
-		metadata: block_default$38,
+		metadata: metadata$38,
 		settings: settings$38
 	});
 
@@ -78826,10 +78904,11 @@ Icon: ButtonIcon });
 // packages/block-library/build-module/query/index.mjs
 	var query_exports = /* @__PURE__ */ __exportAll({
 		init: () => init$37,
-		metadata: () => block_default$37,
+		metadata: () => metadata$37,
 		name: () => name$74,
 		settings: () => settings$37
 	}, 1);
+	const metadata$37 = block_default$37;
 	const { name: name$74 } = block_default$37;
 	const settings$37 = {
 		icon: loop_default,
@@ -78877,7 +78956,7 @@ Icon: ButtonIcon });
 	};
 	const init$37 = () => initBlock({
 		name: name$74,
-		metadata: block_default$37,
+		metadata: metadata$37,
 		settings: settings$37
 	});
 
@@ -78958,11 +79037,12 @@ Icon: ButtonIcon });
 // packages/block-library/build-module/query-no-results/index.mjs
 	var query_no_results_exports = /* @__PURE__ */ __exportAll({
 		init: () => init$36,
-		metadata: () => block_default$36,
+		metadata: () => metadata$36,
 		name: () => name$72,
 		settings: () => settings$36
 	}, 1);
 	const TEMPLATE$1 = [["core/paragraph", { placeholder: (0, _wordpress_i18n.__)("Add text or blocks that will display when a query returns no results.") }]];
+	const metadata$36 = block_default$36;
 	const { name: name$72 } = block_default$36;
 	const settings$36 = {
 		icon: loop_default,
@@ -78976,7 +79056,7 @@ Icon: ButtonIcon });
 	};
 	const init$36 = () => initBlock({
 		name: name$72,
-		metadata: block_default$36,
+		metadata: metadata$36,
 		settings: settings$36
 	});
 
@@ -79177,10 +79257,11 @@ Icon: ButtonIcon });
 // packages/block-library/build-module/query-pagination/index.mjs
 	var query_pagination_exports = /* @__PURE__ */ __exportAll({
 		init: () => init$35,
-		metadata: () => block_default$35,
+		metadata: () => metadata$35,
 		name: () => name$70,
 		settings: () => settings$35
 	}, 1);
+	const metadata$35 = block_default$35;
 	const { name: name$70 } = block_default$35;
 	const settings$35 = {
 		icon: query_pagination_default,
@@ -79195,7 +79276,7 @@ Icon: ButtonIcon });
 	};
 	const init$35 = () => initBlock({
 		name: name$70,
-		metadata: block_default$35,
+		metadata: metadata$35,
 		settings: settings$35
 	});
 
@@ -79292,10 +79373,11 @@ Icon: ButtonIcon });
 // packages/block-library/build-module/query-pagination-next/index.mjs
 	var query_pagination_next_exports = /* @__PURE__ */ __exportAll({
 		init: () => init$34,
-		metadata: () => block_default$34,
+		metadata: () => metadata$34,
 		name: () => name$68,
 		settings: () => settings$34
 	}, 1);
+	const metadata$34 = block_default$34;
 	const { name: name$68 } = block_default$34;
 	const settings$34 = {
 		icon: query_pagination_next_default,
@@ -79303,7 +79385,7 @@ Icon: ButtonIcon });
 	};
 	const init$34 = () => initBlock({
 		name: name$68,
-		metadata: block_default$34,
+		metadata: metadata$34,
 		settings: settings$34
 	});
 
@@ -79417,10 +79499,11 @@ Icon: ButtonIcon });
 // packages/block-library/build-module/query-pagination-numbers/index.mjs
 	var query_pagination_numbers_exports = /* @__PURE__ */ __exportAll({
 		init: () => init$33,
-		metadata: () => block_default$33,
+		metadata: () => metadata$33,
 		name: () => name$66,
 		settings: () => settings$33
 	}, 1);
+	const metadata$33 = block_default$33;
 	const { name: name$66 } = block_default$33;
 	const settings$33 = {
 		icon: query_pagination_numbers_default,
@@ -79429,7 +79512,7 @@ Icon: ButtonIcon });
 	};
 	const init$33 = () => initBlock({
 		name: name$66,
-		metadata: block_default$33,
+		metadata: metadata$33,
 		settings: settings$33
 	});
 
@@ -79526,10 +79609,11 @@ Icon: ButtonIcon });
 // packages/block-library/build-module/query-pagination-previous/index.mjs
 	var query_pagination_previous_exports = /* @__PURE__ */ __exportAll({
 		init: () => init$32,
-		metadata: () => block_default$32,
+		metadata: () => metadata$32,
 		name: () => name$64,
 		settings: () => settings$32
 	}, 1);
+	const metadata$32 = block_default$32;
 	const { name: name$64 } = block_default$32;
 	const settings$32 = {
 		icon: query_pagination_previous_default,
@@ -79537,7 +79621,7 @@ Icon: ButtonIcon });
 	};
 	const init$32 = () => initBlock({
 		name: name$64,
-		metadata: block_default$32,
+		metadata: metadata$32,
 		settings: settings$32
 	});
 
@@ -79945,10 +80029,11 @@ Icon: ButtonIcon });
 // packages/block-library/build-module/query-title/index.mjs
 	var query_title_exports = /* @__PURE__ */ __exportAll({
 		init: () => init$31,
-		metadata: () => block_default$31,
+		metadata: () => metadata$31,
 		name: () => name$62,
 		settings: () => settings$31
 	}, 1);
+	const metadata$31 = block_default$31;
 	const { name: name$62 } = block_default$31;
 	const settings$31 = {
 		icon: title_default,
@@ -79958,7 +80043,7 @@ Icon: ButtonIcon });
 	};
 	const init$31 = () => initBlock({
 		name: name$62,
-		metadata: block_default$31,
+		metadata: metadata$31,
 		settings: settings$31
 	});
 
@@ -80106,10 +80191,11 @@ Icon: ButtonIcon });
 // packages/block-library/build-module/query-total/index.mjs
 	var query_total_exports = /* @__PURE__ */ __exportAll({
 		init: () => init$30,
-		metadata: () => block_default$30,
+		metadata: () => metadata$30,
 		name: () => name$60,
 		settings: () => settings$30
 	}, 1);
+	const metadata$30 = block_default$30;
 	const { name: name$60 } = block_default$30;
 	const settings$30 = {
 		icon: queryTotal,
@@ -80117,7 +80203,7 @@ Icon: ButtonIcon });
 	};
 	const init$30 = () => initBlock({
 		name: name$60,
-		metadata: block_default$30,
+		metadata: metadata$30,
 		settings: settings$30
 	});
 
@@ -80711,10 +80797,11 @@ Icon: ButtonIcon });
 // packages/block-library/build-module/quote/index.mjs
 	var quote_exports = /* @__PURE__ */ __exportAll({
 		init: () => init$29,
-		metadata: () => block_default$29,
+		metadata: () => metadata$29,
 		name: () => name$58,
 		settings: () => settings$29
 	}, 1);
+	const metadata$29 = block_default$29;
 	const { name: name$58 } = block_default$29;
 	const settings$29 = {
 		icon: quote_default,
@@ -80734,7 +80821,7 @@ Icon: ButtonIcon });
 	};
 	const init$29 = () => initBlock({
 		name: name$58,
-		metadata: block_default$29,
+		metadata: metadata$29,
 		settings: settings$29
 	});
 
@@ -81024,10 +81111,11 @@ Icon: ButtonIcon });
 // packages/block-library/build-module/block/index.mjs
 	var block_exports = /* @__PURE__ */ __exportAll({
 		init: () => init$28,
-		metadata: () => block_default$28,
+		metadata: () => metadata$28,
 		name: () => name$56,
 		settings: () => settings$28
 	}, 1);
+	const metadata$28 = block_default$28;
 	const { name: name$56 } = block_default$28;
 	const settings$28 = {
 		deprecated: deprecated_default$8,
@@ -81043,7 +81131,7 @@ Icon: ButtonIcon });
 	};
 	const init$28 = () => initBlock({
 		name: name$56,
-		metadata: block_default$28,
+		metadata: metadata$28,
 		settings: settings$28
 	});
 
@@ -81150,10 +81238,11 @@ Icon: ButtonIcon });
 // packages/block-library/build-module/read-more/index.mjs
 	var read_more_exports = /* @__PURE__ */ __exportAll({
 		init: () => init$27,
-		metadata: () => block_default$27,
+		metadata: () => metadata$27,
 		name: () => name$54,
 		settings: () => settings$27
 	}, 1);
+	const metadata$27 = block_default$27;
 	const { name: name$54 } = block_default$27;
 	const settings$27 = {
 		icon: link_default,
@@ -81162,7 +81251,7 @@ Icon: ButtonIcon });
 	};
 	const init$27 = () => initBlock({
 		name: name$54,
-		metadata: block_default$27,
+		metadata: metadata$27,
 		settings: settings$27
 	});
 
@@ -81471,10 +81560,11 @@ Icon: ButtonIcon });
 // packages/block-library/build-module/rss/index.mjs
 	var rss_exports = /* @__PURE__ */ __exportAll({
 		init: () => init$26,
-		metadata: () => block_default$26,
+		metadata: () => metadata$26,
 		name: () => name$52,
 		settings: () => settings$26
 	}, 1);
+	const metadata$26 = block_default$26;
 	const { name: name$52 } = block_default$26;
 	const settings$26 = {
 		icon: rss_default,
@@ -81483,7 +81573,7 @@ Icon: ButtonIcon });
 	};
 	const init$26 = () => initBlock({
 		name: name$52,
-		metadata: block_default$26,
+		metadata: metadata$26,
 		settings: settings$26
 	});
 
@@ -82007,10 +82097,11 @@ Icon: ButtonIcon });
 // packages/block-library/build-module/search/index.mjs
 	var search_exports = /* @__PURE__ */ __exportAll({
 		init: () => init$25,
-		metadata: () => block_default$25,
+		metadata: () => metadata$25,
 		name: () => name$50,
 		settings: () => settings$25
 	}, 1);
+	const metadata$25 = block_default$25;
 	const { name: name$50 } = block_default$25;
 	const settings$25 = {
 		icon: search_default,
@@ -82026,7 +82117,7 @@ Icon: ButtonIcon });
 	};
 	const init$25 = () => initBlock({
 		name: name$50,
-		metadata: block_default$25,
+		metadata: metadata$25,
 		settings: settings$25
 	});
 
@@ -82245,10 +82336,11 @@ Icon: ButtonIcon });
 // packages/block-library/build-module/separator/index.mjs
 	var separator_exports = /* @__PURE__ */ __exportAll({
 		init: () => init$24,
-		metadata: () => block_default$24,
+		metadata: () => metadata$24,
 		name: () => name$48,
 		settings: () => settings$24
 	}, 1);
+	const metadata$24 = block_default$24;
 	const { name: name$48 } = block_default$24;
 	const settings$24 = {
 		icon: separator_default,
@@ -82263,7 +82355,7 @@ Icon: ButtonIcon });
 	};
 	const init$24 = () => initBlock({
 		name: name$48,
-		metadata: block_default$24,
+		metadata: metadata$24,
 		settings: settings$24
 	});
 
@@ -82352,10 +82444,11 @@ Icon: ButtonIcon });
 // packages/block-library/build-module/shortcode/index.mjs
 	var shortcode_exports = /* @__PURE__ */ __exportAll({
 		init: () => init$23,
-		metadata: () => block_default$23,
+		metadata: () => metadata$23,
 		name: () => name$46,
 		settings: () => settings$23
 	}, 1);
+	const metadata$23 = block_default$23;
 	const { name: name$46 } = block_default$23;
 	const settings$23 = {
 		icon: shortcode_default,
@@ -82365,7 +82458,7 @@ Icon: ButtonIcon });
 	};
 	const init$23 = () => initBlock({
 		name: name$46,
-		metadata: block_default$23,
+		metadata: metadata$23,
 		settings: settings$23
 	});
 
@@ -82865,10 +82958,11 @@ Icon: ButtonIcon });
 // packages/block-library/build-module/site-logo/index.mjs
 	var site_logo_exports = /* @__PURE__ */ __exportAll({
 		init: () => init$22,
-		metadata: () => block_default$22,
+		metadata: () => metadata$22,
 		name: () => name$44,
 		settings: () => settings$22
 	}, 1);
+	const metadata$22 = block_default$22;
 	const { name: name$44 } = block_default$22;
 	const settings$22 = {
 		icon: site_logo_default,
@@ -82878,7 +82972,7 @@ Icon: ButtonIcon });
 	};
 	const init$22 = () => initBlock({
 		name: name$44,
-		metadata: block_default$22,
+		metadata: metadata$22,
 		settings: settings$22
 	});
 
@@ -83119,10 +83213,11 @@ Icon: ButtonIcon });
 // packages/block-library/build-module/site-tagline/index.mjs
 	var site_tagline_exports = /* @__PURE__ */ __exportAll({
 		init: () => init$21,
-		metadata: () => block_default$21,
+		metadata: () => metadata$21,
 		name: () => name$42,
 		settings: () => settings$21
 	}, 1);
+	const metadata$21 = block_default$21;
 	const { name: name$42 } = block_default$21;
 	const settings$21 = {
 		icon: icon_default,
@@ -83131,7 +83226,7 @@ Icon: ButtonIcon });
 	};
 	const init$21 = () => initBlock({
 		name: name$42,
-		metadata: block_default$21,
+		metadata: metadata$21,
 		settings: settings$21
 	});
 
@@ -83456,10 +83551,11 @@ Icon: ButtonIcon });
 // packages/block-library/build-module/site-title/index.mjs
 	var site_title_exports = /* @__PURE__ */ __exportAll({
 		init: () => init$20,
-		metadata: () => block_default$20,
+		metadata: () => metadata$20,
 		name: () => name$40,
 		settings: () => settings$20
 	}, 1);
+	const metadata$20 = block_default$20;
 	const { name: name$40 } = block_default$20;
 	const settings$20 = {
 		icon: map_marker_default,
@@ -83473,7 +83569,7 @@ Icon: ButtonIcon });
 	};
 	const init$20 = () => initBlock({
 		name: name$40,
-		metadata: block_default$20,
+		metadata: metadata$20,
 		settings: settings$20
 	});
 
@@ -84523,10 +84619,11 @@ Icon: ButtonIcon });
 // packages/block-library/build-module/social-link/index.mjs
 	var social_link_exports = /* @__PURE__ */ __exportAll({
 		init: () => init$19,
-		metadata: () => block_default$19,
+		metadata: () => metadata$19,
 		name: () => name$38,
 		settings: () => settings$19
 	}, 1);
+	const metadata$19 = block_default$19;
 	const { name: name$38 } = block_default$19;
 	const settings$19 = {
 		icon: share_default,
@@ -84535,7 +84632,7 @@ Icon: ButtonIcon });
 	};
 	const init$19 = () => initBlock({
 		name: name$38,
-		metadata: block_default$19,
+		metadata: metadata$19,
 		settings: settings$19
 	});
 
@@ -85039,10 +85136,11 @@ Icon: ButtonIcon });
 // packages/block-library/build-module/social-links/index.mjs
 	var social_links_exports = /* @__PURE__ */ __exportAll({
 		init: () => init$18,
-		metadata: () => block_default$18,
+		metadata: () => metadata$18,
 		name: () => name$36,
 		settings: () => settings$18
 	}, 1);
+	const metadata$18 = block_default$18;
 	const { name: name$36 } = block_default$18;
 	const settings$18 = {
 		example: { innerBlocks: [
@@ -85075,7 +85173,7 @@ Icon: ButtonIcon });
 	};
 	const init$18 = () => initBlock({
 		name: name$36,
-		metadata: block_default$18,
+		metadata: metadata$18,
 		settings: settings$18
 	});
 
@@ -85462,10 +85560,11 @@ Icon: ButtonIcon });
 // packages/block-library/build-module/spacer/index.mjs
 	var spacer_exports = /* @__PURE__ */ __exportAll({
 		init: () => init$17,
-		metadata: () => block_default$17,
+		metadata: () => metadata$17,
 		name: () => name$34,
 		settings: () => settings$17
 	}, 1);
+	const metadata$17 = block_default$17;
 	const { name: name$34 } = block_default$17;
 	const settings$17 = {
 		icon: resize_corner_ne_default,
@@ -85476,7 +85575,7 @@ Icon: ButtonIcon });
 	};
 	const init$17 = () => initBlock({
 		name: name$34,
-		metadata: block_default$17,
+		metadata: metadata$17,
 		settings: settings$17
 	});
 
@@ -85763,11 +85862,12 @@ Icon: ButtonIcon });
 // packages/block-library/build-module/tab-panel/index.mjs
 	var tab_panel_exports = /* @__PURE__ */ __exportAll({
 		init: () => init$16,
-		metadata: () => block_default$16,
+		metadata: () => metadata$16,
 		name: () => name$32,
 		settings: () => settings$16
 	}, 1);
 	const TEMPLATE = [["core/paragraph", { placeholder: (0, _wordpress_i18n.__)("Type / to choose a block") }]];
+	const metadata$16 = block_default$16;
 	const { name: name$32 } = block_default$16;
 	const settings$16 = {
 		icon: tab_panel_default,
@@ -85784,7 +85884,7 @@ Icon: ButtonIcon });
 	};
 	const init$16 = () => initBlock({
 		name: name$32,
-		metadata: block_default$16,
+		metadata: metadata$16,
 		settings: settings$16
 	});
 
@@ -85866,7 +85966,7 @@ Icon: ButtonIcon });
 // packages/block-library/build-module/tab-panels/index.mjs
 	var tab_panels_exports = /* @__PURE__ */ __exportAll({
 		init: () => init$15,
-		metadata: () => block_default$15,
+		metadata: () => metadata$15,
 		name: () => name$30,
 		settings: () => settings$15
 	}, 1);
@@ -85876,6 +85976,7 @@ Icon: ButtonIcon });
 	* existing blocks that already have tab panels saved.
 	*/
 	const TAB_PANELS_TEMPLATE = [["core/tab-panel"], ["core/tab-panel"]];
+	const metadata$15 = block_default$15;
 	const { name: name$30 } = block_default$15;
 	const settings$15 = {
 		icon: contents_default,
@@ -85885,7 +85986,7 @@ Icon: ButtonIcon });
 	};
 	const init$15 = () => initBlock({
 		name: name$30,
-		metadata: block_default$15,
+		metadata: metadata$15,
 		settings: settings$15
 	});
 
@@ -87771,10 +87872,11 @@ Icon: ButtonIcon });
 // packages/block-library/build-module/table/index.mjs
 	var table_exports = /* @__PURE__ */ __exportAll({
 		init: () => init$14,
-		metadata: () => block_default$14,
+		metadata: () => metadata$14,
 		name: () => name$28,
 		settings: () => settings$14
 	}, 1);
+	const metadata$14 = block_default$14;
 	const { name: name$28 } = block_default$14;
 	const settings$14 = {
 		icon: block_table_default,
@@ -87848,7 +87950,7 @@ Icon: ButtonIcon });
 	};
 	const init$14 = () => initBlock({
 		name: name$28,
-		metadata: block_default$14,
+		metadata: metadata$14,
 		settings: settings$14
 	});
 
@@ -88352,10 +88454,11 @@ Icon: ButtonIcon });
 // packages/block-library/build-module/table-of-contents/index.mjs
 	var table_of_contents_exports = /* @__PURE__ */ __exportAll({
 		init: () => init$13,
-		metadata: () => block_default$13,
+		metadata: () => metadata$13,
 		name: () => name$26,
 		settings: () => settings$13
 	}, 1);
+	const metadata$13 = block_default$13;
 	const { name: name$26 } = block_default$13;
 	const settings$13 = {
 		icon: table_of_contents_default,
@@ -88365,7 +88468,7 @@ Icon: ButtonIcon });
 	};
 	const init$13 = () => initBlock({
 		name: name$26,
-		metadata: block_default$13,
+		metadata: metadata$13,
 		settings: settings$13
 	});
 
@@ -88666,10 +88769,11 @@ Icon: ButtonIcon });
 // packages/block-library/build-module/tab-list/index.mjs
 	var tab_list_exports = /* @__PURE__ */ __exportAll({
 		init: () => init$12,
-		metadata: () => block_default$12,
+		metadata: () => metadata$12,
 		name: () => name$24,
 		settings: () => settings$12
 	}, 1);
+	const metadata$12 = block_default$12;
 	const { name: name$24 } = block_default$12;
 	const settings$12 = {
 		icon: tab_list_default,
@@ -88678,7 +88782,7 @@ Icon: ButtonIcon });
 	};
 	const init$12 = () => initBlock({
 		name: name$24,
-		metadata: block_default$12,
+		metadata: metadata$12,
 		settings: settings$12
 	});
 
@@ -88818,10 +88922,11 @@ Icon: ButtonIcon });
 // packages/block-library/build-module/tabs/index.mjs
 	var tabs_exports = /* @__PURE__ */ __exportAll({
 		init: () => init$11,
-		metadata: () => block_default$11,
+		metadata: () => metadata$11,
 		name: () => name$22,
 		settings: () => settings$11
 	}, 1);
+	const metadata$11 = block_default$11;
 	const { name: name$22 } = block_default$11;
 	const settings$11 = {
 		icon: tabs_default,
@@ -88852,7 +88957,7 @@ Icon: ButtonIcon });
 	};
 	const init$11 = () => initBlock({
 		name: name$22,
-		metadata: block_default$11,
+		metadata: metadata$11,
 		settings: settings$11
 	});
 
@@ -89147,10 +89252,11 @@ Icon: ButtonIcon });
 // packages/block-library/build-module/tag-cloud/index.mjs
 	var tag_cloud_exports = /* @__PURE__ */ __exportAll({
 		init: () => init$10,
-		metadata: () => block_default$10,
+		metadata: () => metadata$10,
 		name: () => name$20,
 		settings: () => settings$10
 	}, 1);
+	const metadata$10 = block_default$10;
 	const { name: name$20 } = block_default$10;
 	const settings$10 = {
 		icon: tag_default,
@@ -89160,7 +89266,7 @@ Icon: ButtonIcon });
 	};
 	const init$10 = () => initBlock({
 		name: name$20,
-		metadata: block_default$10,
+		metadata: metadata$10,
 		settings: settings$10
 	});
 
@@ -89972,10 +90078,11 @@ Icon: ButtonIcon });
 // packages/block-library/build-module/template-part/index.mjs
 	var template_part_exports = /* @__PURE__ */ __exportAll({
 		init: () => init$9,
-		metadata: () => block_default$9,
+		metadata: () => metadata$9,
 		name: () => name$18,
 		settings: () => settings$9
 	}, 1);
+	const metadata$9 = block_default$9;
 	const { name: name$18 } = block_default$9;
 	const settings$9 = {
 		icon: symbol_filled_default,
@@ -89998,7 +90105,7 @@ Icon: ButtonIcon });
 		});
 		return initBlock({
 			name: name$18,
-			metadata: block_default$9,
+			metadata: metadata$9,
 			settings: settings$9
 		});
 	};
@@ -90224,10 +90331,11 @@ Icon: ButtonIcon });
 // packages/block-library/build-module/term-count/index.mjs
 	var term_count_exports = /* @__PURE__ */ __exportAll({
 		init: () => init$8,
-		metadata: () => block_default$8,
+		metadata: () => metadata$8,
 		name: () => name$16,
 		settings: () => settings$8
 	}, 1);
+	const metadata$8 = block_default$8;
 	const { name: name$16 } = block_default$8;
 	const settings$8 = {
 		icon: term_count_default,
@@ -90236,7 +90344,7 @@ Icon: ButtonIcon });
 	};
 	const init$8 = () => initBlock({
 		name: name$16,
-		metadata: block_default$8,
+		metadata: metadata$8,
 		settings: settings$8
 	});
 
@@ -90424,10 +90532,11 @@ Icon: ButtonIcon });
 // packages/block-library/build-module/term-description/index.mjs
 	var term_description_exports = /* @__PURE__ */ __exportAll({
 		init: () => init$7,
-		metadata: () => block_default$7,
+		metadata: () => metadata$7,
 		name: () => name$14,
 		settings: () => settings$7
 	}, 1);
+	const metadata$7 = block_default$7;
 	const { name: name$14 } = block_default$7;
 	const settings$7 = {
 		icon: term_description_default,
@@ -90437,7 +90546,7 @@ Icon: ButtonIcon });
 	};
 	const init$7 = () => initBlock({
 		name: name$14,
-		metadata: block_default$7,
+		metadata: metadata$7,
 		settings: settings$7
 	});
 
@@ -90688,10 +90797,11 @@ Icon: ButtonIcon });
 // packages/block-library/build-module/term-name/index.mjs
 	var term_name_exports = /* @__PURE__ */ __exportAll({
 		init: () => init$6,
-		metadata: () => block_default$6,
+		metadata: () => metadata$6,
 		name: () => name$12,
 		settings: () => settings$6
 	}, 1);
+	const metadata$6 = block_default$6;
 	const { name: name$12 } = block_default$6;
 	const settings$6 = {
 		icon: term_name_default,
@@ -90701,7 +90811,7 @@ Icon: ButtonIcon });
 	};
 	const init$6 = () => initBlock({
 		name: name$12,
-		metadata: block_default$6,
+		metadata: metadata$6,
 		settings: settings$6
 	});
 
@@ -91256,10 +91366,11 @@ Icon: ButtonIcon });
 // packages/block-library/build-module/terms-query/index.mjs
 	var terms_query_exports = /* @__PURE__ */ __exportAll({
 		init: () => init$5,
-		metadata: () => block_default$5,
+		metadata: () => metadata$5,
 		name: () => name$10,
 		settings: () => settings$5
 	}, 1);
+	const metadata$5 = block_default$5;
 	const { name: name$10 } = block_default$5;
 	const settings$5 = {
 		icon: loop_default,
@@ -91271,7 +91382,7 @@ Icon: ButtonIcon });
 	};
 	const init$5 = () => initBlock({
 		name: name$10,
-		metadata: block_default$5,
+		metadata: metadata$5,
 		settings: settings$5
 	});
 
@@ -91452,10 +91563,11 @@ Icon: ButtonIcon });
 // packages/block-library/build-module/term-template/index.mjs
 	var term_template_exports = /* @__PURE__ */ __exportAll({
 		init: () => init$4,
-		metadata: () => block_default$4,
+		metadata: () => metadata$4,
 		name: () => name$8,
 		settings: () => settings$4
 	}, 1);
+	const metadata$4 = block_default$4;
 	const { name: name$8 } = block_default$4;
 	const settings$4 = {
 		icon: layout_default,
@@ -91466,7 +91578,7 @@ Icon: ButtonIcon });
 	};
 	const init$4 = () => initBlock({
 		name: name$8,
-		metadata: block_default$4,
+		metadata: metadata$4,
 		settings: settings$4
 	});
 
@@ -91587,10 +91699,11 @@ Icon: ButtonIcon });
 // packages/block-library/build-module/text-columns/index.mjs
 	var text_columns_exports = /* @__PURE__ */ __exportAll({
 		init: () => init$3,
-		metadata: () => block_default$3,
+		metadata: () => metadata$3,
 		name: () => name$6,
 		settings: () => settings$3
 	}, 1);
+	const metadata$3 = block_default$3;
 	const { name: name$6 } = block_default$3;
 	const settings$3 = {
 		transforms: transforms$2,
@@ -91603,7 +91716,7 @@ Icon: ButtonIcon });
 	};
 	const init$3 = () => initBlock({
 		name: name$6,
-		metadata: block_default$3,
+		metadata: metadata$3,
 		settings: settings$3
 	});
 
@@ -91871,10 +91984,11 @@ Icon: ButtonIcon });
 // packages/block-library/build-module/verse/index.mjs
 	var verse_exports = /* @__PURE__ */ __exportAll({
 		init: () => init$2,
-		metadata: () => block_default$2,
+		metadata: () => metadata$2,
 		name: () => name$4,
 		settings: () => settings$2
 	}, 1);
+	const metadata$2 = block_default$2;
 	const { name: name$4 } = block_default$2;
 	const settings$2 = {
 		icon: verse_default,
@@ -91892,7 +92006,7 @@ Icon: ButtonIcon });
 	};
 	const init$2 = () => initBlock({
 		name: name$4,
-		metadata: block_default$2,
+		metadata: metadata$2,
 		settings: settings$2
 	});
 
@@ -92814,10 +92928,11 @@ Icon: ButtonIcon });
 // packages/block-library/build-module/video/index.mjs
 	var video_exports = /* @__PURE__ */ __exportAll({
 		init: () => init$1,
-		metadata: () => block_default$1,
+		metadata: () => metadata$1,
 		name: () => name$2,
 		settings: () => settings$1
 	}, 1);
+	const metadata$1 = block_default$1;
 	const { name: name$2 } = block_default$1;
 	const settings$1 = {
 		icon: video_default,
@@ -92835,7 +92950,7 @@ Icon: ButtonIcon });
 	};
 	const init$1 = () => initBlock({
 		name: name$2,
-		metadata: block_default$1,
+		metadata: metadata$1,
 		settings: settings$1
 	});
 
@@ -93106,10 +93221,11 @@ Icon: ButtonIcon });
 // packages/block-library/build-module/footnotes/index.mjs
 	var footnotes_exports = /* @__PURE__ */ __exportAll({
 		init: () => init,
-		metadata: () => block_default,
+		metadata: () => metadata,
 		name: () => name,
 		settings: () => settings
 	}, 1);
+	const metadata = block_default;
 	const { name } = block_default;
 	const settings = {
 		icon: format_list_numbered_default,
@@ -93119,7 +93235,7 @@ Icon: ButtonIcon });
 		(0, _wordpress_rich_text.registerFormatType)(formatName, format);
 		initBlock({
 			name,
-			metadata: block_default,
+			metadata,
 			settings
 		});
 	};
