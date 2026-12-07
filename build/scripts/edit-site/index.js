@@ -36528,7 +36528,14 @@ Icon: ButtonIcon });
 	}
 
 // packages/edit-site/build-module/components/sidebar/index.mjs
-	const SidebarNavigationContext = (0, _wordpress_element.createContext)(() => {});
+	const DEFAULT_NAVIGATION_STATE = {
+		direction: null,
+		focusSelector: null
+	};
+	const SidebarNavigationContext = (0, _wordpress_element.createContext)({
+		get: () => DEFAULT_NAVIGATION_STATE,
+		navigate: () => {}
+	});
 	SidebarNavigationContext.displayName = "SidebarNavigationContext";
 	function focusSidebarElement(el, direction, focusSelector) {
 		let elementToFocus;
