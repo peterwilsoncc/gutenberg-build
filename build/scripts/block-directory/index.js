@@ -9249,8 +9249,8 @@ react_dom = __toESM(react_dom, 1);
 			/** translators: 1: block title, 2: average rating, 3: total ratings count. */
 			(0, _wordpress_i18n._n)("Install %1$s. %2$s stars with %3$s review.", "Install %1$s. %2$s stars with %3$s reviews.", ratingCount),
 			(0, _wordpress_html_entities.decodeEntities)(title),
-			stars,
-			ratingCount
+			String(stars),
+			String(ratingCount)
 		);
 	}
 	function DownloadableBlockListItem({ item, onClick }) {
@@ -9287,10 +9287,7 @@ react_dom = __toESM(react_dom, 1);
 			role: "option",
 			children: [/* @__PURE__ */ (0, react_jsx_runtime.jsxs)("div", {
 				className: "block-directory-downloadable-block-list-item__icon",
-				children: [/* @__PURE__ */ (0, react_jsx_runtime.jsx)(DownloadableBlockIcon, {
-					icon,
-					title
-				}), isInstalling ? /* @__PURE__ */ (0, react_jsx_runtime.jsx)("span", {
+				children: [/* @__PURE__ */ (0, react_jsx_runtime.jsx)(DownloadableBlockIcon, { icon }), isInstalling ? /* @__PURE__ */ (0, react_jsx_runtime.jsx)("span", {
 					className: "block-directory-downloadable-block-list-item__spinner",
 					children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.Spinner, {})
 				}) : /* @__PURE__ */ (0, react_jsx_runtime.jsx)(BlockRatings, { rating })]
@@ -9330,7 +9327,6 @@ react_dom = __toESM(react_dom, 1);
 						});
 						onHover(null);
 					},
-					onHover,
 					item
 				}, item.id);
 			})
