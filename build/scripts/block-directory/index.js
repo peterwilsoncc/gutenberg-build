@@ -9167,7 +9167,7 @@ react_dom = __toESM(react_dom, 1);
 			"aria-label": (0, _wordpress_i18n.sprintf)(
 				/** translators: %s: number of stars. */
 				(0, _wordpress_i18n.__)("%s out of 5 stars"),
-				stars
+				String(stars)
 			),
 			children: [
 				Array.from({ length: fullStarCount }).map((_, i) => /* @__PURE__ */ (0, react_jsx_runtime.jsx)(icon_default, {
@@ -9460,10 +9460,7 @@ react_dom = __toESM(react_dom, 1);
 			className: "block-directory-compact-list",
 			children: items.map(({ icon, id, title, author }) => /* @__PURE__ */ (0, react_jsx_runtime.jsxs)("li", {
 				className: "block-directory-compact-list__item",
-				children: [/* @__PURE__ */ (0, react_jsx_runtime.jsx)(DownloadableBlockIcon, {
-					icon,
-					title
-				}), /* @__PURE__ */ (0, react_jsx_runtime.jsxs)("div", {
+				children: [/* @__PURE__ */ (0, react_jsx_runtime.jsx)(DownloadableBlockIcon, { icon }), /* @__PURE__ */ (0, react_jsx_runtime.jsxs)("div", {
 					className: "block-directory-compact-list__item-details",
 					children: [/* @__PURE__ */ (0, react_jsx_runtime.jsx)("div", {
 						className: "block-directory-compact-list__item-title",
