@@ -17663,8 +17663,8 @@ Icon: ButtonIcon });
 		});
 	}
 	var ErrorBoundary = class extends _wordpress_element.Component {
-		constructor() {
-			super(...arguments);
+		constructor(...args) {
+			super(...args);
 			this.state = {
 				error: null,
 				componentStack: null
@@ -18132,7 +18132,6 @@ Icon: ButtonIcon });
 	}
 
 // packages/edit-widgets/build-module/components/keyboard-shortcut-help-modal/config.mjs
-/** @type {Array<import('react').ComponentProps<typeof import('./shortcut').default>>} */
 	const textFormattingShortcuts = [
 		{
 			keyCombination: {
@@ -18220,14 +18219,9 @@ Icon: ButtonIcon });
 
 // packages/edit-widgets/build-module/components/keyboard-shortcut-help-modal/shortcut.mjs
 /**
-	* @typedef {Object} ShortcutKeyCombination
-	* @property {string}                                                 character  Shortcut key.
-	* @property {import('@wordpress/keycodes').WPKeycodeModifier | null} [modifier] Optional shortcut modifier.
-	*/
-	/**
-	* @param {Object}                 props                Component props.
-	* @param {ShortcutKeyCombination} props.keyCombination Shortcut to display.
-	* @param {string}                 [props.ariaLabel]    Custom readable shortcut label.
+	* @param props                Component props.
+	* @param props.keyCombination Shortcut to display.
+	* @param props.ariaLabel      Custom readable shortcut label.
 	*/
 	function KeyCombination({ keyCombination, ariaLabel }) {
 		const { character, modifier } = keyCombination;
@@ -18249,11 +18243,11 @@ Icon: ButtonIcon });
 		});
 	}
 	/**
-	* @param {Object}                   props                Component props.
-	* @param {string}                   props.description    Description of the shortcut action.
-	* @param {ShortcutKeyCombination}   props.keyCombination Primary shortcut.
-	* @param {ShortcutKeyCombination[]} [props.aliases]      Alternative shortcuts.
-	* @param {string}                   [props.ariaLabel]    Custom readable shortcut label.
+	* @param props                Component props.
+	* @param props.description    Description of the shortcut action.
+	* @param props.keyCombination Primary shortcut.
+	* @param props.aliases        Alternative shortcuts.
+	* @param props.ariaLabel      Custom readable shortcut label.
 	*/
 	function Shortcut({ description, keyCombination, aliases = [], ariaLabel }) {
 		return /* @__PURE__ */ (0, react_jsx_runtime.jsxs)(react_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, react_jsx_runtime.jsx)("div", {
@@ -18315,7 +18309,7 @@ Icon: ButtonIcon });
 		});
 	};
 	function KeyboardShortcutHelpModal({ isModalActive, toggleModal }) {
-		(0, _wordpress_keyboard_shortcuts.useShortcut)("core/edit-widgets/keyboard-shortcuts", toggleModal, { bindGlobal: true });
+		(0, _wordpress_keyboard_shortcuts.useShortcut)("core/edit-widgets/keyboard-shortcuts", toggleModal);
 		if (!isModalActive) return null;
 		return /* @__PURE__ */ (0, react_jsx_runtime.jsxs)(_wordpress_components.Modal, {
 			className: "edit-widgets-keyboard-shortcut-help-modal",
@@ -18740,7 +18734,7 @@ Icon: ButtonIcon });
 	function WelcomeGuide() {
 		const isActive = (0, _wordpress_data.useSelect)((select) => !!select(_wordpress_preferences.store).get("core/edit-widgets", "welcomeGuide"), []);
 		const { set: setPreference } = (0, _wordpress_data.useDispatch)(_wordpress_preferences.store);
-		const widgetAreas = (0, _wordpress_data.useSelect)((select) => select(store).getWidgetAreas({ per_page: -1 }), []);
+		const widgetAreas = (0, _wordpress_data.useSelect)((select) => select(store).getWidgetAreas(), []);
 		if (!isActive) return null;
 		const isEntirelyBlockWidgets = widgetAreas?.every((widgetArea) => widgetArea.id === "wp_inactive_widgets" || widgetArea.widgets.every((widgetId) => widgetId.startsWith("block-")));
 		const numWidgetAreas = widgetAreas?.filter((widgetArea) => widgetArea.id !== "wp_inactive_widgets").length ?? 0;
@@ -18763,7 +18757,7 @@ Icon: ButtonIcon });
 						children: (0, _wordpress_i18n.sprintf)(
 							/** Translators: %s: Number of block areas in the current theme. */
 							(0, _wordpress_i18n._n)("Your theme provides %s “block” area for you to add and edit content.\xA0Try adding a search bar, social icons, or other types of blocks here and see how they’ll look on your site.", "Your theme provides %s different “block” areas for you to add and edit content.\xA0Try adding a search bar, social icons, or other types of blocks here and see how they’ll look on your site.", numWidgetAreas),
-							numWidgetAreas
+							String(numWidgetAreas)
 						)
 					}) }) : /* @__PURE__ */ (0, react_jsx_runtime.jsxs)(react_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, react_jsx_runtime.jsx)("p", {
 						className: "edit-widgets-welcome-guide__text",
