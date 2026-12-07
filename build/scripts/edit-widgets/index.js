@@ -18507,7 +18507,7 @@ Icon: ButtonIcon });
 	function WidgetAreasBlockEditorContent({ blockEditorSettings }) {
 		const hasThemeStyles = (0, _wordpress_data.useSelect)((select) => !!select(_wordpress_preferences.store).get("core/edit-widgets", "themeStyles"), []);
 		const isLargeViewport = (0, _wordpress_compose.useViewportMatch)("medium");
-		const contentRef = (0, _wordpress_element.useRef)();
+		const contentRef = (0, _wordpress_element.useRef)(void 0);
 		const styles = (0, _wordpress_element.useMemo)(() => {
 			return hasThemeStyles ? blockEditorSettings.styles : [];
 		}, [blockEditorSettings, hasThemeStyles]);
@@ -18703,7 +18703,7 @@ Icon: ButtonIcon });
 	* This is a duplicate of the component implemented in the editor package.
 	* Duplicated here as edit-widgets doesn't depend on editor.
 	*
-	* @return {Component} The component.
+	* @return The component.
 	*/
 	function UnsavedChangesWarning() {
 		const isDirty = (0, _wordpress_data.useSelect)((select) => {
@@ -18714,7 +18714,7 @@ Icon: ButtonIcon });
 			/**
 			* Warns the user if there are unsaved changes before leaving the editor.
 			*
-			* @param {BeforeUnloadEvent} event `beforeunload` event.
+			* @param event `beforeunload` event.
 			*/
 			const warnIfUnsavedChanges = (event) => {
 				if (isDirty) {
@@ -18876,8 +18876,8 @@ Icon: ButtonIcon });
 	/**
 	* Initializes the block editor in the widgets screen.
 	*
-	* @param {string} id       ID of the root element to render the screen in.
-	* @param {Object} settings Block editor settings.
+	* @param id       ID of the root element to render the screen in.
+	* @param settings Block editor settings.
 	*/
 	function initializeEditor(id, settings) {
 		const target = document.getElementById(id);
@@ -18916,7 +18916,7 @@ Icon: ButtonIcon });
 	/**
 	* Function to register an individual block.
 	*
-	* @param {Object} block The block to be registered.
+	* @param block The block to be registered.
 	*/
 	const registerBlock = (block) => {
 		if (!block) return;
