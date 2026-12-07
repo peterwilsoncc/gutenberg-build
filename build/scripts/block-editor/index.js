@@ -56151,12 +56151,13 @@ Icon: ButtonIcon });
 		};
 		return /* @__PURE__ */ (0, react_jsx_runtime.jsxs)("fieldset", {
 			className: "block-editor-hooks__grid-layout-minimum-width-control",
-			children: [
-				/* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.BaseControl.VisualLabel, {
-					as: "legend",
-					children: (0, _wordpress_i18n.__)("Min. column width")
-				}),
-				/* @__PURE__ */ (0, react_jsx_runtime.jsxs)(_wordpress_components.Flex, {
+			children: [/* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.BaseControl.VisualLabel, {
+				as: "legend",
+				children: (0, _wordpress_i18n.__)("Min. column width")
+			}), /* @__PURE__ */ (0, react_jsx_runtime.jsxs)(Stack, {
+				direction: "column",
+				gap: "md",
+				children: [/* @__PURE__ */ (0, react_jsx_runtime.jsxs)(_wordpress_components.Flex, {
 					gap: 4,
 					children: [/* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.FlexItem, {
 						isBlock: true,
@@ -56186,12 +56187,12 @@ Icon: ButtonIcon });
 							hideLabelFromVision: true
 						})
 					})]
-				}),
-				/* @__PURE__ */ (0, react_jsx_runtime.jsx)("p", {
+				}), /* @__PURE__ */ (0, react_jsx_runtime.jsx)(Text$1, {
+					render: /* @__PURE__ */ (0, react_jsx_runtime.jsx)("p", {}),
 					className: "components-base-control__help",
 					children: (0, _wordpress_i18n.__)("Columns will wrap to fewer per row when they can no longer maintain the minimum width.")
-				})
-			]
+				})]
+			})]
 		});
 	}
 	function GridLayoutColumnsAndRowsControl({ layout, onChange, allowSizingOnChildren }) {
