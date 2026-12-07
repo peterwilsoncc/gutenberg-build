@@ -53012,7 +53012,7 @@ VisualLabel });
 		const popoverAnchor = (0, _wordpress_rich_text.useAnchor)({ editableContentElement: contentRef.current });
 		const [a11yCompatTarget, setA11yCompatTarget] = (0, _wordpress_element.useState)(null);
 		const debouncedSpeak = (0, _wordpress_compose.useDebounce)(_wordpress_a11y.speak, 500);
-		const onClickOutside = (0, _wordpress_compose.useEvent)(reset);
+		const onInteractOutside = (0, _wordpress_compose.useEvent)(reset);
 		const onItemsChange = (0, _wordpress_compose.useEvent)((nextItems) => {
 			onChangeOptions(nextItems);
 			debouncedSpeak(getAnnouncement(nextItems.length, filterValue), "assertive");
@@ -53023,13 +53023,15 @@ VisualLabel });
 		}, [contentRef]), (0, _wordpress_compose.useRefEffect)((node) => {
 			const { ownerDocument } = node;
 			const listener = (event) => {
-				if (!node.contains(event.target)) onClickOutside(event);
+				if (!node.contains(event.target)) onInteractOutside(event);
 			};
 			ownerDocument.addEventListener("mousedown", listener);
 			ownerDocument.addEventListener("touchstart", listener);
+			ownerDocument.addEventListener("focusin", listener);
 			return () => {
 				ownerDocument.removeEventListener("mousedown", listener);
 				ownerDocument.removeEventListener("touchstart", listener);
+				ownerDocument.removeEventListener("focusin", listener);
 			};
 		}, [])]);
 		(0, _wordpress_element.useLayoutEffect)(() => {
