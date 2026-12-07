@@ -18452,7 +18452,7 @@ Icon: ButtonIcon });
 // packages/edit-widgets/build-module/components/header/index.mjs
 	function Header() {
 		const isLargeViewport = (0, _wordpress_compose.useViewportMatch)("medium");
-		const blockToolbarRef = (0, _wordpress_element.useRef)();
+		const blockToolbarRef = (0, _wordpress_element.useRef)(void 0);
 		const { hasFixedToolbar, showIconLabels } = (0, _wordpress_data.useSelect)((select) => ({
 			hasFixedToolbar: !!select(_wordpress_preferences.store).get("core/edit-widgets", "fixedToolbar"),
 			showIconLabels: select(_wordpress_preferences.store).get("core", "showIconLabels")
@@ -18565,7 +18565,7 @@ Icon: ButtonIcon });
 		const closeInserter = (0, _wordpress_element.useCallback)(() => {
 			return setIsInserterOpened(false);
 		}, [setIsInserterOpened]);
-		const libraryRef = (0, _wordpress_element.useRef)();
+		const libraryRef = (0, _wordpress_element.useRef)(void 0);
 		return /* @__PURE__ */ (0, react_jsx_runtime.jsx)("div", {
 			className: "edit-widgets-layout__inserter-panel",
 			children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)("div", {
