@@ -49,10 +49,10 @@ react_dom = __toESM(react_dom, 1);
 /**
 	* Reducer returning an array of downloadable blocks.
 	*
-	* @param {Object} state  Current state.
-	* @param {Object} action Dispatched action.
+	* @param state  Current state.
+	* @param action Dispatched action.
 	*
-	* @return {Object} Updated state.
+	* @return Updated state.
 	*/
 	const downloadableBlocks = (state = {}, action) => {
 		switch (action.type) {
@@ -73,10 +73,10 @@ react_dom = __toESM(react_dom, 1);
 	/**
 	* Reducer managing the installation and deletion of blocks.
 	*
-	* @param {Object} state  Current state.
-	* @param {Object} action Dispatched action.
+	* @param state  Current state.
+	* @param action Dispatched action.
 	*
-	* @return {Object} Updated state.
+	* @return Updated state.
 	*/
 	const blockManagement = (state = {
 		installedBlockTypes: [],
@@ -104,10 +104,10 @@ react_dom = __toESM(react_dom, 1);
 	/**
 	* Reducer returning an object of error notices.
 	*
-	* @param {Object} state  Current state.
-	* @param {Object} action Dispatched action.
+	* @param state  Current state.
+	* @param action Dispatched action.
 	*
-	* @return {Object} Updated state.
+	* @return Updated state.
 	*/
 	const errorNotices = (state = {}, action) => {
 		switch (action.type) {
@@ -145,10 +145,10 @@ react_dom = __toESM(react_dom, 1);
 	/**
 	* Returns true if application is requesting for downloadable blocks.
 	*
-	* @param {Object} state       Global application state.
-	* @param {string} filterValue Search string.
+	* @param state       Global application state.
+	* @param filterValue Search string.
 	*
-	* @return {boolean} Whether a request is in progress for the blocks list.
+	* @return Whether a request is in progress for the blocks list.
 	*/
 	function isRequestingDownloadableBlocks(state, filterValue) {
 		return state.downloadableBlocks[filterValue]?.isRequesting ?? false;
@@ -156,10 +156,10 @@ react_dom = __toESM(react_dom, 1);
 	/**
 	* Returns the available uninstalled blocks.
 	*
-	* @param {Object} state       Global application state.
-	* @param {string} filterValue Search string.
+	* @param state       Global application state.
+	* @param filterValue Search string.
 	*
-	* @return {Array} Downloadable blocks.
+	* @return Downloadable blocks.
 	*/
 	function getDownloadableBlocks$1(state, filterValue) {
 		return state.downloadableBlocks[filterValue]?.results ?? EMPTY_ARRAY$2;
@@ -168,9 +168,9 @@ react_dom = __toESM(react_dom, 1);
 	* Returns the block types that have been installed on the server in this
 	* session.
 	*
-	* @param {Object} state Global application state.
+	* @param state Global application state.
 	*
-	* @return {Array} Block type items
+	* @return Block type items
 	*/
 	function getInstalledBlockTypes(state) {
 		return state.blockManagement.installedBlockTypes;
@@ -179,9 +179,9 @@ react_dom = __toESM(react_dom, 1);
 	* Returns block types that have been installed on the server and used in the
 	* current post.
 	*
-	* @param {Object} state Global application state.
+	* @param state Global application state.
 	*
-	* @return {Array} Block type items.
+	* @return Block type items.
 	*/
 	const getNewBlockTypes = (0, _wordpress_data.createRegistrySelector)((select) => (0, _wordpress_data.createSelector)((state) => {
 		const installedBlockTypes = getInstalledBlockTypes(state);
@@ -199,9 +199,9 @@ react_dom = __toESM(react_dom, 1);
 	* Returns the block types that have been installed on the server but are not
 	* used in the current post.
 	*
-	* @param {Object} state Global application state.
+	* @param state Global application state.
 	*
-	* @return {Array} Block type items.
+	* @return Block type items.
 	*/
 	const getUnusedBlockTypes = (0, _wordpress_data.createRegistrySelector)((select) => (0, _wordpress_data.createSelector)((state) => {
 		const installedBlockTypes = getInstalledBlockTypes(state);
@@ -218,10 +218,10 @@ react_dom = __toESM(react_dom, 1);
 	/**
 	* Returns true if a block plugin install is in progress.
 	*
-	* @param {Object} state   Global application state.
-	* @param {string} blockId Id of the block.
+	* @param state   Global application state.
+	* @param blockId Id of the block.
 	*
-	* @return {boolean} Whether this block is currently being installed.
+	* @return Whether this block is currently being installed.
 	*/
 	function isInstalling(state, blockId) {
 		return state.blockManagement.isInstalling[blockId] || false;
@@ -229,9 +229,9 @@ react_dom = __toESM(react_dom, 1);
 	/**
 	* Returns all block error notices.
 	*
-	* @param {Object} state Global application state.
+	* @param state Global application state.
 	*
-	* @return {Object} Object with error notices.
+	* @return Object with error notices.
 	*/
 	function getErrorNotices(state) {
 		return state.errorNotices;
@@ -239,10 +239,10 @@ react_dom = __toESM(react_dom, 1);
 	/**
 	* Returns the error notice for a given block.
 	*
-	* @param {Object} state   Global application state.
-	* @param {string} blockId The ID of the block plugin. eg: my-block
+	* @param state   Global application state.
+	* @param blockId The ID of the block plugin. eg: my-block
 	*
-	* @return {string|boolean} The error text, or false if no error.
+	* @return The error notice, or undefined if there is none.
 	*/
 	function getErrorNoticeForBlock(state, blockId) {
 		return state.errorNotices[blockId];
@@ -255,9 +255,9 @@ react_dom = __toESM(react_dom, 1);
 	* This function returns a Promise that will resolve once the asset is loaded,
 	* or in the case of Stylesheets and Inline JavaScript, will resolve immediately.
 	*
-	* @param {HTMLElement} el A HTML Element asset to inject.
+	* @param el A HTML Element asset to inject.
 	*
-	* @return {Promise} Promise which will resolve when the asset is loaded.
+	* @return Promise which will resolve when the asset is loaded.
 	*/
 	const loadAsset = (el) => {
 		return new Promise((resolve, reject) => {
@@ -300,10 +300,9 @@ react_dom = __toESM(react_dom, 1);
 	* @return {string} The plugin URL, if exists.
 	*/
 	function getPluginUrl(block) {
-		if (!block) return false;
+		if (!block) return;
 		const link = block.links["wp:plugin"] || block.links.self;
 		if (link && link.length) return link[0].href;
-		return false;
 	}
 
 // packages/block-directory/build-module/store/actions.mjs
@@ -322,9 +321,9 @@ react_dom = __toESM(react_dom, 1);
 	* Returns an action object used in signalling that the downloadable blocks
 	* have been requested and are loading.
 	*
-	* @param {string} filterValue Search string.
+	* @param filterValue Search string.
 	*
-	* @return {Object} Action object.
+	* @return Action object.
 	*/
 	function fetchDownloadableBlocks(filterValue) {
 		return {
@@ -336,10 +335,10 @@ react_dom = __toESM(react_dom, 1);
 	* Returns an action object used in signalling that the downloadable blocks
 	* have been updated.
 	*
-	* @param {Array}  downloadableBlocks Downloadable blocks.
-	* @param {string} filterValue        Search string.
+	* @param downloadableBlocks Downloadable blocks.
+	* @param filterValue        Search string.
 	*
-	* @return {Object} Action object.
+	* @return Action object.
 	*/
 	function receiveDownloadableBlocks(downloadableBlocks, filterValue) {
 		return {
@@ -351,9 +350,9 @@ react_dom = __toESM(react_dom, 1);
 	/**
 	* Action triggered to install a block plugin.
 	*
-	* @param {Object} block The block item returned by search.
+	* @param block The block item returned by search.
 	*
-	* @return {boolean} Whether the block was successfully installed & loaded.
+	* @return Whether the block was successfully installed & loaded.
 	*/
 	const installBlockType = (block) => async ({ registry, dispatch }) => {
 		const { id, name } = block;
@@ -419,15 +418,16 @@ react_dom = __toESM(react_dom, 1);
 			});
 			success = true;
 		} catch (error) {
-			let message = error.message || (0, _wordpress_i18n.__)("An error occurred.");
+			const { message: errorMessage, code } = error;
+			let message = errorMessage || (0, _wordpress_i18n.__)("An error occurred.");
 			let isFatal = error instanceof Error;
 			const fatalAPIErrors = {
 				folder_exists: (0, _wordpress_i18n.__)("This block is already installed. Try reloading the page."),
 				unable_to_connect_to_filesystem: (0, _wordpress_i18n.__)("Error installing block. You can reload the page and try again.")
 			};
-			if (fatalAPIErrors[error.code]) {
+			if (fatalAPIErrors[code]) {
 				isFatal = true;
-				message = fatalAPIErrors[error.code];
+				message = fatalAPIErrors[code];
 			}
 			dispatch.setErrorNotice(id, message, isFatal);
 			registry.dispatch(_wordpress_notices.store).createErrorNotice(message, {
@@ -441,7 +441,7 @@ react_dom = __toESM(react_dom, 1);
 	/**
 	* Action triggered to uninstall a block plugin.
 	*
-	* @param {Object} block The blockType object.
+	* @param block The blockType object.
 	*/
 	const uninstallBlockType = (block) => async ({ registry, dispatch }) => {
 		try {
@@ -464,9 +464,9 @@ react_dom = __toESM(react_dom, 1);
 	* Returns an action object used to add a block type to the "newly installed"
 	* tracking list.
 	*
-	* @param {Object} item The block item with the block id and name.
+	* @param item The block item with the block id and name.
 	*
-	* @return {Object} Action object.
+	* @return Action object.
 	*/
 	function addInstalledBlockType(item) {
 		return {
@@ -478,9 +478,9 @@ react_dom = __toESM(react_dom, 1);
 	* Returns an action object used to remove a block type from the "newly installed"
 	* tracking list.
 	*
-	* @param {string} item The block item with the block id and name.
+	* @param item The block item with the block id and name.
 	*
-	* @return {Object} Action object.
+	* @return Action object.
 	*/
 	function removeInstalledBlockType(item) {
 		return {
@@ -491,10 +491,10 @@ react_dom = __toESM(react_dom, 1);
 	/**
 	* Returns an action object used to indicate install in progress.
 	*
-	* @param {string}  blockId
-	* @param {boolean} isInstalling
+	* @param blockId
+	* @param isInstalling
 	*
-	* @return {Object} Action object.
+	* @return Action object.
 	*/
 	function setIsInstalling(blockId, isInstalling) {
 		return {
@@ -506,11 +506,11 @@ react_dom = __toESM(react_dom, 1);
 	/**
 	* Sets an error notice to be displayed to the user for a given block.
 	*
-	* @param {string}  blockId The ID of the block plugin. eg: my-block
-	* @param {string}  message The message shown in the notice.
-	* @param {boolean} isFatal Whether the user can recover from the error.
+	* @param blockId The ID of the block plugin. eg: my-block
+	* @param message The message shown in the notice.
+	* @param isFatal Whether the user can recover from the error.
 	*
-	* @return {Object} Action object.
+	* @return Action object.
 	*/
 	function setErrorNotice(blockId, message, isFatal = false) {
 		return {
@@ -523,9 +523,9 @@ react_dom = __toESM(react_dom, 1);
 	/**
 	* Sets the error notice to empty for specific block.
 	*
-	* @param {string} blockId The ID of the block plugin. eg: my-block
+	* @param blockId The ID of the block plugin. eg: my-block
 	*
-	* @return {Object} Action object.
+	* @return Action object.
 	*/
 	function clearErrorNotice(blockId) {
 		return {
@@ -627,8 +627,6 @@ react_dom = __toESM(react_dom, 1);
 	* Block editor data store configuration.
 	*
 	* @see https://github.com/WordPress/gutenberg/blob/HEAD/packages/data/README.md#registerStore
-	*
-	* @type {Object}
 	*/
 	const storeConfig = {
 		reducer: reducer_default,
@@ -640,8 +638,6 @@ react_dom = __toESM(react_dom, 1);
 	* Store definition for the block directory namespace.
 	*
 	* @see https://github.com/WordPress/gutenberg/blob/HEAD/packages/data/README.md#createReduxStore
-	*
-	* @type {Object}
 	*/
 	const store = (0, _wordpress_data.createReduxStore)(STORE_NAME, storeConfig);
 	(0, _wordpress_data.register)(store);
