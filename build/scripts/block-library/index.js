@@ -35420,14 +35420,14 @@ Icon: ButtonIcon });
 // packages/block-library/build-module/categories/edit.mjs
 	function CategoriesEdit({ attributes: { displayAsDropdown, showHierarchy, showPostCounts, showOnlyTopLevel, showEmpty, label, showLabel, taxonomy: taxonomySlug }, setAttributes, className, clientId }) {
 		const selectId = (0, _wordpress_compose.useInstanceId)(CategoriesEdit, "blocks-category-select");
-		const { records: allTaxonomies, isResolvingTaxonomies } = (0, _wordpress_core_data.useEntityRecords)("root", "taxonomy", { per_page: -1 });
+		const { records: allTaxonomies } = (0, _wordpress_core_data.useEntityRecords)("root", "taxonomy", { per_page: -1 });
 		const taxonomies = allTaxonomies?.filter((t) => t.visibility.public);
 		const taxonomyItems = addUnavailableItem(taxonomies?.map((t) => ({
 			label: t.name,
 			value: t.slug
 		})), taxonomySlug);
 		const taxonomy = allTaxonomies?.find((t) => t.slug === taxonomySlug);
-		const isHierarchicalTaxonomy = !isResolvingTaxonomies && taxonomy?.hierarchical;
+		const isHierarchicalTaxonomy = taxonomy?.hierarchical;
 		const query = {
 			per_page: -1,
 			hide_empty: !showEmpty,
