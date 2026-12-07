@@ -17443,13 +17443,12 @@ Icon: ButtonIcon });
 	};
 
 // packages/edit-widgets/build-module/blocks/widget-area/edit/use-is-dragging-within.mjs
-/** @typedef {import('@wordpress/element').RefObject} RefObject */
-	/**
+/**
 	* A React hook to determine if it's dragging within the target element.
 	*
-	* @param {RefObject<HTMLElement>} elementRef The target elementRef object.
+	* @param elementRef The target elementRef object.
 	*
-	* @return {boolean} Is dragging within the target element.
+	* @return Is dragging within the target element.
 	*/
 	const useIsDraggingWithin = (elementRef) => {
 		const [isDraggingWithin, setIsDraggingWithin] = (0, _wordpress_element.useState)(false);
@@ -17480,7 +17479,7 @@ Icon: ButtonIcon });
 // packages/edit-widgets/build-module/blocks/widget-area/edit/inner-blocks.mjs
 	function WidgetAreaInnerBlocks({ id }) {
 		const [blocks, onInput, onChange] = (0, _wordpress_core_data.useEntityBlockEditor)("root", "postType");
-		const innerBlocksRef = (0, _wordpress_element.useRef)();
+		const innerBlocksRef = (0, _wordpress_element.useRef)(void 0);
 		const shouldHighlightDropZone = useIsDraggingWithin(innerBlocksRef);
 		const innerBlocksProps = (0, _wordpress_block_editor.useInnerBlocksProps)({ ref: innerBlocksRef }, {
 			value: blocks,
@@ -17497,11 +17496,10 @@ Icon: ButtonIcon });
 	}
 
 // packages/edit-widgets/build-module/blocks/widget-area/edit/index.mjs
-/** @typedef {import('@wordpress/element').RefObject} RefObject */
 	function WidgetAreaEdit({ clientId, attributes: { id, name } }) {
 		const isOpen = (0, _wordpress_data.useSelect)((select) => select(store).getIsWidgetAreaOpen(clientId), [clientId]);
 		const { setIsWidgetAreaOpen } = (0, _wordpress_data.useDispatch)(store);
-		const wrapper = (0, _wordpress_element.useRef)();
+		const wrapper = (0, _wordpress_element.useRef)(void 0);
 		const setOpen = (0, _wordpress_element.useCallback)((openState) => setIsWidgetAreaOpen(clientId, openState), [clientId]);
 		const isDragging = useIsDragging(wrapper);
 		const isDraggingWithin = useIsDraggingWithin(wrapper);
@@ -17550,9 +17548,9 @@ Icon: ButtonIcon });
 	/**
 	* A React hook to determine if dragging is active.
 	*
-	* @param {RefObject<HTMLElement>} elementRef The target elementRef object.
+	* @param elementRef The target elementRef object.
 	*
-	* @return {boolean} Is dragging within the entire document.
+	* @return Is dragging within the entire document.
 	*/
 	const useIsDragging = (elementRef) => {
 		const [isDragging, setIsDragging] = (0, _wordpress_element.useState)(false);
@@ -17811,7 +17809,7 @@ Icon: ButtonIcon });
 	* A react hook that returns the client id of the last widget area to have
 	* been selected, or to have a selected block within it.
 	*
-	* @return {string} clientId of the widget area last selected.
+	* @return clientId of the widget area last selected.
 	*/
 	const useLastSelectedWidgetArea = () => (0, _wordpress_data.useSelect)((select) => {
 		const { getBlockSelectionEnd, getBlockName } = select(_wordpress_block_editor.store);
