@@ -9903,7 +9903,7 @@ Please report this to https://github.com/markedjs/marked.`, e) {
 		HTML = HTML.normalize();
 		HTML = deepFilterHTML(HTML, [slackParagraphCorrector]);
 		const isPlainText = plainText && (!HTML || isPlain(HTML));
-		if (isPlainText && isLatexMathMode(plainText)) return [createBlock("core/math", { latex: plainText })];
+		if (mode !== "INLINE" && isPlainText && isLatexMathMode(plainText)) return [createBlock("core/math", { latex: plainText })];
 		if (isPlainText) {
 			HTML = plainText;
 			if (!/^\s+$/.test(plainText)) HTML = markdownConverter(HTML);

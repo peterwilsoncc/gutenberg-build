@@ -64128,6 +64128,36 @@ Icon: ButtonIcon });
 		});
 	}
 	/**
+	* Returns the blocks in a form that can be inserted into the parent, switching
+	* the ones that can't be inserted as they are.
+	*
+	* @param blocks     Blocks to insert.
+	* @param parentName Name of the parent block, or null at the root.
+	* @param canInsert  Whether a block can be inserted into the parent.
+	*
+	* @return The insertable blocks, or null if a block has no insertable form.
+	*/
+	function getInsertableBlocks(blocks, parentName, canInsert) {
+		const defaultBlockName = (0, _wordpress_blocks.getDefaultBlockName)();
+		const insertableBlocks = [];
+		for (const block of blocks) {
+			if (canInsert(block)) {
+				insertableBlocks.push(block);
+				continue;
+			}
+			const parents = parentName && (block.name === parentName ? [block] : (0, _wordpress_blocks.switchToBlockType)(block, parentName));
+			const innerBlocks = parents ? parents.flatMap((parent) => parent.innerBlocks) : [block];
+			if (innerBlocks.every(canInsert)) {
+				insertableBlocks.push(...innerBlocks);
+				continue;
+			}
+			const defaultBlocks = defaultBlockName && (0, _wordpress_blocks.switchToBlockType)(block, defaultBlockName);
+			if (!defaultBlocks || !defaultBlocks.every(canInsert)) return null;
+			insertableBlocks.push(...defaultBlocks);
+		}
+		return insertableBlocks;
+	}
+	/**
 	* Given a string of HTML representing serialized blocks, returns the plain
 	* text extracted after stripping the HTML of any tags and fixing line breaks.
 	*
@@ -65632,8 +65662,9 @@ Icon: ButtonIcon });
 				}
 			}
 			function getPasteResult(event, selectedBlockClientIds) {
+				const [clientId] = selectedBlockClientIds;
 				const isMultiSelection = hasMultiSelection();
-				const isEntireBlockSelected = !isMultiSelection && isBlockEntirelySelected(ownerDocument, selectedBlockClientIds[0]);
+				const isEntireBlockSelected = !isMultiSelection && isBlockEntirelySelected(ownerDocument, clientId);
 				const isFullySelected = __unstableIsFullySelected();
 				const mode = isFullySelected ? "BLOCKS" : "AUTO";
 				const clipboardData = "dataTransfer" in event ? event.dataTransfer : event.clipboardData;
@@ -65646,27 +65677,17 @@ Icon: ButtonIcon });
 					mode
 				});
 				if (typeof blocks === "string") return { type: "native" };
-				if (isFullySelected) return {
+				const rootClientId = getBlockRootClientId(clientId);
+				const rootBlockName = getBlockName(rootClientId);
+				const newBlocks = getInsertableBlocks(blocks, rootBlockName, ({ name }) => canInsertBlockType(name, rootClientId));
+				if (isFullySelected) return newBlocks ? {
 					type: "replace",
-					blocks
-				};
-				if (!isMultiSelection && !(0, _wordpress_blocks.hasBlockSupport)(getBlockName(selectedBlockClientIds[0]), "splitting", false) && !event.__deprecatedOnSplit) return { type: "native" };
-				if (isEntireBlockSelected) return {
-					type: "replace",
-					blocks
-				};
-				const [firstSelectedClientId] = selectedBlockClientIds;
-				const rootClientId = getBlockRootClientId(firstSelectedClientId);
-				const newBlocks = [];
-				for (const block of blocks) if (canInsertBlockType(block.name, rootClientId)) newBlocks.push(block);
-				else {
-					const rootBlockName = getBlockName(rootClientId);
-					const switchedBlocks = block.name !== rootBlockName ? (0, _wordpress_blocks.switchToBlockType)(block, rootBlockName) : [block];
-					if (!switchedBlocks) return { type: "native" };
-					for (const switchedBlock of switchedBlocks) for (const innerBlock of switchedBlock.innerBlocks) newBlocks.push(innerBlock);
-				}
+					blocks: newBlocks
+				} : { type: "none" };
+				if (!isMultiSelection && (!canInsertBlockType(getBlockName(clientId), rootClientId) || !(0, _wordpress_blocks.hasBlockSupport)(getBlockName(clientId), "splitting", false) && !event.__deprecatedOnSplit)) return { type: "native" };
+				if (!newBlocks) return { type: "native" };
 				return {
-					type: "split",
+					type: isEntireBlockSelected ? "replace" : "split",
 					blocks: newBlocks
 				};
 			}
