@@ -3887,6 +3887,7 @@ button.font-library__upload-area {
 }
 
 .global-styles-ui-block-types-filter {
+  box-sizing: border-box;
   margin-bottom: 16px;
   padding: 0 16px;
 }

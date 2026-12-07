@@ -8829,10 +8829,10 @@ function ActivatePanel({ themeName, onClose }) {
 }
 
 // routes/styles/style.scss
-if (typeof document !== "undefined" && !document.head.querySelector("style[data-wp-hash='f4ae13b25a']")) {
+if (typeof document !== "undefined" && !document.head.querySelector("style[data-wp-hash='a689115803']")) {
 	const style = document.createElement("style");
-	style.setAttribute("data-wp-hash", "f4ae13b25a");
-	style.appendChild(document.createTextNode(".routes-styles__page .global-styles-ui-screen-root{box-shadow:none}.routes-styles__page .global-styles-ui-screen-root>div>hr{display:none}.routes-styles__page .global-styles-ui-sidebar__navigator-provider .components-tools-panel{border-top:none}.routes-styles__page .global-styles-ui-sidebar__navigator-provider{overflow-y:auto;padding-inline:0}.routes-styles__content{background-color:var(--wpds-color-background-surface-neutral-strong,#fff);flex-grow:1;min-height:0}"));
+	style.setAttribute("data-wp-hash", "a689115803");
+	style.appendChild(document.createTextNode(".routes-styles__page{box-sizing:border-box}.routes-styles__page *,.routes-styles__page :after,.routes-styles__page :before{box-sizing:inherit}.routes-styles__page .global-styles-ui-screen-root{box-shadow:none}.routes-styles__page .global-styles-ui-screen-root>div>hr{display:none}.routes-styles__page .global-styles-ui-sidebar__navigator-provider .components-tools-panel{border-top:none}.routes-styles__page .global-styles-ui-sidebar__navigator-provider{overflow-y:auto;padding-inline:0}.routes-styles__content{background-color:var(--wpds-color-background-surface-neutral-strong,#fff);flex-grow:1;min-height:0}"));
 	document.head.appendChild(style);
 }
 
