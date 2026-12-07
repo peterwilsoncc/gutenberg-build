@@ -14533,13 +14533,12 @@ react_dom = __toESM(react_dom, 1);
 			else if (isActive) (0, _wordpress_a11y.speak)((0, _wordpress_i18n.__)("Link edited."), "assertive");
 			else (0, _wordpress_a11y.speak)((0, _wordpress_i18n.__)("Link inserted."), "assertive");
 		}
-		const anchorSettings = {
-			...link,
-			isActive
-		};
 		const popoverAnchor = (0, _wordpress_rich_text.useAnchor)({
 			editableContentElement: contentRef.current,
-			settings: anchorSettings
+			settings: {
+				...link,
+				isActive
+			}
 		});
 		async function handleCreate(pageTitle) {
 			const page = await createPageEntity({
@@ -14865,13 +14864,12 @@ react_dom = __toESM(react_dom, 1);
 		});
 	}
 	function InlineColorUI({ name, property, value, onChange, onClose, contentRef, isActive }) {
-		const anchorSettings = {
-			...textColor,
-			isActive
-		};
 		const popoverAnchor = (0, _wordpress_rich_text.useAnchor)({
 			editableContentElement: contentRef.current,
-			settings: anchorSettings
+			settings: {
+				...textColor,
+				isActive
+			}
 		});
 		return /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.Popover, {
 			onClose,

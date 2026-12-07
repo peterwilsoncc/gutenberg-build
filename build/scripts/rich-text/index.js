@@ -3220,12 +3220,13 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 	*
 	* @param obj                        Named parameters.
 	* @param obj.editableContentElement The element containing the editable content.
-	* @param obj.settings               The format type's settings.
+	* @param obj.settings               The tag name and class name of the
+	*                                   format element to anchor to, and whether
+	*                                   the format is active.
 	* @return                           The active element or selection range.
 	*/
 	function useAnchor({ editableContentElement, settings }) {
-		const { tagName, className } = settings ?? DEFAULT_SETTINGS;
-		const isActive = !!(settings && "isActive" in settings && settings.isActive);
+		const { tagName, className, isActive = false } = settings ?? DEFAULT_SETTINGS;
 		const [anchor, setAnchor] = (0, _wordpress_element.useState)(() => getAnchor(editableContentElement, tagName, className ?? ""));
 		const wasActive = (0, _wordpress_compose.usePrevious)(isActive);
 		(0, _wordpress_element.useLayoutEffect)(() => {
