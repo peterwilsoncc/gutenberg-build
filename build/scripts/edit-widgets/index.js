@@ -50,10 +50,10 @@ react_dom = __toESM(react_dom, 1);
 /**
 	* Controls the open state of the widget areas.
 	*
-	* @param {Object} state  Redux state.
-	* @param {Object} action Redux action.
+	* @param state  Redux state.
+	* @param action Redux action.
 	*
-	* @return {Array} Updated state.
+	* @return Updated state.
 	*/
 	function widgetAreasOpenState(state = {}, action) {
 		const { type } = action;
@@ -75,8 +75,8 @@ react_dom = __toESM(react_dom, 1);
 	* Note: this reducer interacts with the list view panel reducer
 	* to make sure that only one of the two panels is open at the same time.
 	*
-	* @param {Object} state  Current state.
-	* @param {Object} action Dispatched action.
+	* @param state  Current state.
+	* @param action Dispatched action.
 	*/
 	function blockInserterPanel(state = false, action) {
 		switch (action.type) {
@@ -91,8 +91,8 @@ react_dom = __toESM(react_dom, 1);
 	* Note: this reducer interacts with the inserter panel reducer
 	* to make sure that only one of the two panels is open at the same time.
 	*
-	* @param {Object} state  Current state.
-	* @param {Object} action Dispatched action.
+	* @param state  Current state.
+	* @param action Dispatched action.
 	*/
 	function listViewPanel(state = false, action) {
 		switch (action.type) {
@@ -105,8 +105,8 @@ react_dom = __toESM(react_dom, 1);
 	* This reducer does nothing aside initializing a ref to the list view toggle.
 	* We will have a unique ref per "editor" instance.
 	*
-	* @param {Object} state
-	* @return {Object} Reference to the list view toggle button.
+	* @param state
+	* @return Reference to the list view toggle button.
 	*/
 	function listViewToggleRef(state = { current: null }) {
 		return state;
@@ -115,8 +115,8 @@ react_dom = __toESM(react_dom, 1);
 	* This reducer does nothing aside initializing a ref to the inserter sidebar toggle.
 	* We will have a unique ref per "editor" instance.
 	*
-	* @param {Object} state
-	* @return {Object} Reference to the inserter sidebar toggle button.
+	* @param state
+	* @return Reference to the inserter sidebar toggle button.
 	*/
 	function inserterSidebarToggleRef(state = { current: null }) {
 		return state;
@@ -126,10 +126,10 @@ react_dom = __toESM(react_dom, 1);
 	*
 	* When widget saving is locked, the widget cannot be updated.
 	*
-	* @param {Object} state  Current state.
-	* @param {Object} action Dispatched action.
+	* @param state  Current state.
+	* @param action Dispatched action.
 	*
-	* @return {Object} Updated state.
+	* @return Updated state.
 	*/
 	function widgetSavingLock(state = {}, action) {
 		switch (action.type) {
@@ -16699,8 +16699,8 @@ Icon: ButtonIcon });
 /**
 	* Converts a widget entity record into a block.
 	*
-	* @param {Object} widget The widget entity record.
-	* @return {Object} a block (converted from the entity record).
+	* @param widget The widget entity record.
+	* @return a block (converted from the entity record).
 	*/
 	function transformWidgetToBlock(widget) {
 		if (widget.id_base === "block") {
@@ -16719,9 +16719,9 @@ Icon: ButtonIcon });
 	/**
 	* Converts a block to a widget entity record.
 	*
-	* @param {Object}  block         The block.
-	* @param {?Object} relatedWidget A related widget entity record from the API (optional).
-	* @return {Object} the widget object (converted from block).
+	* @param block         The block.
+	* @param relatedWidget A related widget entity record from the API (optional).
+	* @return the widget object (converted from block).
 	*/
 	function transformBlockToWidget(block, relatedWidget = {}) {
 		let widget;
@@ -16744,39 +16744,33 @@ Icon: ButtonIcon });
 // packages/edit-widgets/build-module/store/utils.mjs
 /**
 	* "Kind" of the navigation post.
-	*
-	* @type {string}
 	*/
 	const KIND = "root";
 	/**
 	* "post type" of the navigation post.
-	*
-	* @type {string}
 	*/
 	const WIDGET_AREA_ENTITY_TYPE = "sidebar";
 	/**
 	* "post type" of the widget area post.
-	*
-	* @type {string}
 	*/
 	const POST_TYPE = "postType";
 	/**
 	* Builds an ID for a new widget area post.
 	*
-	* @param {number} widgetAreaId Widget area id.
-	* @return {string} An ID.
+	* @param widgetAreaId Widget area id.
+	* @return An ID.
 	*/
 	const buildWidgetAreaPostId = (widgetAreaId) => `widget-area-${widgetAreaId}`;
 	/**
 	* Builds an ID for a global widget areas post.
 	*
-	* @return {string} An ID.
+	* @return An ID.
 	*/
 	const buildWidgetAreasPostId = () => `widget-areas`;
 	/**
 	* Builds a query to resolve sidebars.
 	*
-	* @return {Object} Query.
+	* @return Query.
 	*/
 	function buildWidgetAreasQuery() {
 		return { per_page: -1 };
@@ -16784,7 +16778,7 @@ Icon: ButtonIcon });
 	/**
 	* Builds a query to resolve widgets.
 	*
-	* @return {Object} Query.
+	* @return Query.
 	*/
 	function buildWidgetsQuery() {
 		return {
@@ -16796,9 +16790,9 @@ Icon: ButtonIcon });
 	* Creates a stub post with given id and set of blocks. Used as a governing entity records
 	* for all widget areas.
 	*
-	* @param {string} id     Post ID.
-	* @param {Array}  blocks The list of blocks.
-	* @return {Object} A stub post object formatted in compliance with the data layer.
+	* @param id     Post ID.
+	* @param blocks The list of blocks.
+	* @return A stub post object formatted in compliance with the data layer.
 	*/
 	const createStubPost = (id, blocks) => ({
 		id,
@@ -16835,9 +16829,9 @@ Icon: ButtonIcon });
 	* Persists a stub post with given ID to core data store. The post is meant to be in-memory only and
 	* shouldn't be saved via the API.
 	*
-	* @param {string} id     Post ID.
-	* @param {Array}  blocks Blocks the post should consist of.
-	* @return {Object} The post object.
+	* @param id     Post ID.
+	* @param blocks Blocks the post should consist of.
+	* @return The post object.
 	*/
 	const persistStubPost = (id, blocks) => ({ registry }) => {
 		const stubPost = createStubPost(id, blocks);
@@ -16850,7 +16844,7 @@ Icon: ButtonIcon });
 	*
 	* Creates a snackbar notice on either success or error.
 	*
-	* @return {Function} An action creator.
+	* @return An action creator.
 	*/
 	const saveEditedWidgetAreas = () => async ({ select, dispatch, registry }) => {
 		const editedWidgetAreas = select.getEditedWidgetAreas();
@@ -16859,18 +16853,19 @@ Icon: ButtonIcon });
 			await dispatch.saveWidgetAreas(editedWidgetAreas);
 			registry.dispatch(_wordpress_notices.store).createSuccessNotice((0, _wordpress_i18n.__)("Widgets saved."), { type: "snackbar" });
 		} catch (e) {
-			registry.dispatch(_wordpress_notices.store).createErrorNotice((0, _wordpress_i18n.sprintf)((0, _wordpress_i18n.__)(
+			registry.dispatch(_wordpress_notices.store).createErrorNotice((0, _wordpress_i18n.sprintf)(
 				/** translators: %s: The error message. */
-				"There was an error. %s"
-			), e.message), { type: "snackbar" });
+				(0, _wordpress_i18n.__)("There was an error. %s"),
+				e.message
+			), { type: "snackbar" });
 		}
 	};
 	/**
 	* Converts all the blocks from specified widget areas into widgets,
 	* and submits a batch request to save everything at once.
 	*
-	* @param {Object[]} widgetAreas Widget areas to save.
-	* @return {Function} An action creator.
+	* @param widgetAreas Widget areas to save.
+	* @return An action creator.
 	*/
 	const saveWidgetAreas = (widgetAreas) => async ({ dispatch, registry }) => {
 		try {
@@ -16883,8 +16878,8 @@ Icon: ButtonIcon });
 	* Converts all the blocks from a widget area specified by ID into widgets,
 	* and submits a batch request to save everything at once.
 	*
-	* @param {string} widgetAreaId ID of the widget area to process.
-	* @return {Function} An action creator.
+	* @param widgetAreaId ID of the widget area to process.
+	* @return An action creator.
 	*/
 	const saveWidgetArea = (widgetAreaId) => async ({ select, registry }) => {
 		const widgets = select.getWidgets();
@@ -16956,10 +16951,10 @@ Icon: ButtonIcon });
 	/**
 	* Sets the clientId stored for a particular widgetId.
 	*
-	* @param {number} clientId Client id.
-	* @param {number} widgetId Widget id.
+	* @param clientId Client id.
+	* @param widgetId Widget id.
 	*
-	* @return {Object} Action.
+	* @return Action.
 	*/
 	function setWidgetIdForClientId(clientId, widgetId) {
 		return {
@@ -16971,9 +16966,9 @@ Icon: ButtonIcon });
 	/**
 	* Sets the open state of all the widget areas.
 	*
-	* @param {Object} widgetAreasOpenState The open states of all the widget areas.
+	* @param widgetAreasOpenState The open states of all the widget areas.
 	*
-	* @return {Object} Action.
+	* @return Action.
 	*/
 	function setWidgetAreasOpenState(widgetAreasOpenState) {
 		return {
@@ -16984,10 +16979,10 @@ Icon: ButtonIcon });
 	/**
 	* Sets the open state of the widget area.
 	*
-	* @param {string}  clientId The clientId of the widget area.
-	* @param {boolean} isOpen   Whether the widget area should be opened.
+	* @param clientId The clientId of the widget area.
+	* @param isOpen   Whether the widget area should be opened.
 	*
-	* @return {Object} Action.
+	* @return Action.
 	*/
 	function setIsWidgetAreaOpen(clientId, isOpen) {
 		return {
@@ -16999,14 +16994,14 @@ Icon: ButtonIcon });
 	/**
 	* Returns an action object used to open/close the inserter.
 	*
-	* @param {boolean|Object} value                Whether the inserter should be
-	*                                              opened (true) or closed (false).
-	*                                              To specify an insertion point,
-	*                                              use an object.
-	* @param {string}         value.rootClientId   The root client ID to insert at.
-	* @param {number}         value.insertionIndex The index to insert at.
+	* @param          value                Whether the inserter should be
+	*                                      opened (true) or closed (false).
+	*                                      To specify an insertion point,
+	*                                      use an object.
+	* @param {string} value.rootClientId   The root client ID to insert at.
+	* @param {number} value.insertionIndex The index to insert at.
 	*
-	* @return {Object} Action object.
+	* @return Action object.
 	*/
 	function setIsInserterOpened(value) {
 		return {
@@ -17017,8 +17012,8 @@ Icon: ButtonIcon });
 	/**
 	* Returns an action object used to open/close the list view.
 	*
-	* @param {boolean} isOpen A boolean representing whether the list view should be opened or closed.
-	* @return {Object} Action object.
+	* @param isOpen A boolean representing whether the list view should be opened or closed.
+	* @return Action object.
 	*/
 	function setIsListViewOpened(isOpen) {
 		return {
@@ -17029,7 +17024,7 @@ Icon: ButtonIcon });
 	/**
 	* Returns an action object signalling that the user closed the sidebar.
 	*
-	* @return {Object} Action creator.
+	* @return Action creator.
 	*/
 	const closeGeneralSidebar = () => ({ registry }) => {
 		registry.dispatch(store$18).disableComplementaryArea(STORE_NAME);
@@ -17037,8 +17032,8 @@ Icon: ButtonIcon });
 	/**
 	* Action that handles moving a block between widget areas
 	*
-	* @param {string} clientId     The clientId of the block to move.
-	* @param {string} widgetAreaId The id of the widget area to move the block to.
+	* @param clientId     The clientId of the block to move.
+	* @param widgetAreaId The id of the widget area to move the block to.
 	*/
 	const moveBlockToWidgetArea = (clientId, widgetAreaId) => async ({ dispatch, select, registry }) => {
 		const sourceRootClientId = registry.select(_wordpress_block_editor.store).getBlockRootClientId(clientId);
@@ -17050,7 +17045,7 @@ Icon: ButtonIcon });
 	/**
 	* Returns an action object used to signal that widget saving is unlocked.
 	*
-	* @param {string} lockName The lock name.
+	* @param lockName The lock name.
 	*
 	* @example
 	* ```js
@@ -17067,7 +17062,7 @@ Icon: ButtonIcon });
 	* };
 	* ```
 	*
-	* @return {Object} Action object
+	* @return Action object
 	*/
 	function unlockWidgetSaving(lockName) {
 		return {
@@ -17078,7 +17073,7 @@ Icon: ButtonIcon });
 	/**
 	* Returns an action object used to signal that widget saving is locked.
 	*
-	* @param {string} lockName The lock name.
+	* @param lockName The lock name.
 	*
 	* @example
 	* ```js
@@ -17095,7 +17090,7 @@ Icon: ButtonIcon });
 	* };
 	* ```
 	*
-	* @return {Object} Action object
+	* @return Action object
 	*/
 	function lockWidgetSaving(lockName) {
 		return {
@@ -17116,7 +17111,7 @@ Icon: ButtonIcon });
 	*
 	* Fetches all widgets from all widgets aras, converts them into blocks, and hydrates a new post with them.
 	*
-	* @return {Function} An action creator.
+	* @return An action creator.
 	*/
 	const getWidgetAreas$1 = () => async ({ dispatch, registry }) => {
 		const query = buildWidgetAreasQuery();
@@ -17144,7 +17139,7 @@ Icon: ButtonIcon });
 	/**
 	* Fetches all widgets from all widgets ares, and groups them by widget area Id.
 	*
-	* @return {Function} An action creator.
+	* @return An action creator.
 	*/
 	const getWidgets$1 = () => async ({ dispatch, registry }) => {
 		const query = buildWidgetsQuery();
@@ -17175,7 +17170,6 @@ Icon: ButtonIcon });
 		isSavingWidgetAreas: () => isSavingWidgetAreas,
 		isWidgetSavingLocked: () => isWidgetSavingLocked
 	}, 1);
-	/** @typedef {import('@wordpress/blocks').Block} Block */
 	const EMPTY_INSERTION_POINT = {
 		rootClientId: void 0,
 		insertionIndex: void 0
@@ -17194,7 +17188,7 @@ Icon: ButtonIcon });
 	/**
 	* Returns API widget data for a particular widget ID.
 	*
-	* @param {number} id Widget ID.
+	* @param {string} id Widget ID.
 	*
 	* @return {Object} API widget data for a particular widget ID.
 	*/
@@ -17227,7 +17221,6 @@ Icon: ButtonIcon });
 	* @param {string} clientId The client id of a block in a widget area.
 	*
 	* @return {Block | null} The widget area block.
-	* @type {(state: Record<string, unknown>, clientId: string) => Block | null}
 	*/
 	const getParentWidgetAreaBlock = (0, _wordpress_data.createRegistrySelector)((select) => (state, clientId) => {
 		const { getBlock, getBlockName, getBlockParents } = select(_wordpress_block_editor.store);
@@ -17275,10 +17268,10 @@ Icon: ButtonIcon });
 	/**
 	* Gets whether the widget area is opened.
 	*
-	* @param {Array}  state    The open state of the widget areas.
-	* @param {string} clientId The clientId of the widget area.
+	* @param state    The open state of the widget areas.
+	* @param clientId The clientId of the widget area.
 	*
-	* @return {boolean} True if the widget area is open.
+	* @return True if the widget area is open.
 	*/
 	const getIsWidgetAreaOpen = (state, clientId) => {
 		const { widgetAreasOpenState } = state;
@@ -17287,9 +17280,9 @@ Icon: ButtonIcon });
 	/**
 	* Returns true if the inserter is opened.
 	*
-	* @param {Object} state Global application state.
+	* @param state Global application state.
 	*
-	* @return {boolean} Whether the inserter is opened.
+	* @return Whether the inserter is opened.
 	*/
 	function isInserterOpened(state) {
 		return !!state.blockInserterPanel;
@@ -17297,9 +17290,9 @@ Icon: ButtonIcon });
 	/**
 	* Get the insertion point for the inserter.
 	*
-	* @param {Object} state Global application state.
+	* @param state Global application state.
 	*
-	* @return {Object} The root client ID and index to insert at.
+	* @return The root client ID and index to insert at.
 	*/
 	function __experimentalGetInsertionPoint(state) {
 		if (typeof state.blockInserterPanel === "boolean") return EMPTY_INSERTION_POINT;
@@ -17308,10 +17301,10 @@ Icon: ButtonIcon });
 	/**
 	* Returns true if a block can be inserted into a widget area.
 	*
-	* @param {Array}  state     The open state of the widget areas.
-	* @param {string} blockName The name of the block being inserted.
+	* @param state     The open state of the widget areas.
+	* @param blockName The name of the block being inserted.
 	*
-	* @return {boolean} True if the block can be inserted in a widget area.
+	* @return True if the block can be inserted in a widget area.
 	*/
 	const canInsertBlockInWidgetArea = (0, _wordpress_data.createRegistrySelector)((select) => (state, blockName) => {
 		const [firstWidgetArea] = select(_wordpress_block_editor.store).getBlocks();
@@ -17321,9 +17314,9 @@ Icon: ButtonIcon });
 	/**
 	* Returns true if the list view is opened.
 	*
-	* @param {Object} state Global application state.
+	* @param state Global application state.
 	*
-	* @return {boolean} Whether the list view is opened.
+	* @return Whether the list view is opened.
 	*/
 	function isListViewOpened(state) {
 		return state.listViewPanel;
@@ -17331,7 +17324,7 @@ Icon: ButtonIcon });
 	/**
 	* Returns whether widget saving is locked.
 	*
-	* @param {Object} state Global application state.
+	* @param state Global application state.
 	*
 	* @example
 	* ```jsx
@@ -17353,7 +17346,7 @@ Icon: ButtonIcon });
 	* };
 	* ```
 	*
-	* @return {boolean} Is locked.
+	* @return Is locked.
 	*/
 	function isWidgetSavingLocked(state) {
 		return Object.keys(state.widgetSavingLock).length > 0;
@@ -17379,8 +17372,6 @@ Icon: ButtonIcon });
 	* Store definition for the edit widgets namespace.
 	*
 	* @see https://github.com/WordPress/gutenberg/blob/HEAD/packages/data/README.md#createReduxStore
-	*
-	* @type {Object}
 	*/
 	const store = (0, _wordpress_data.createReduxStore)(STORE_NAME, {
 		reducer: reducer_default$1,
