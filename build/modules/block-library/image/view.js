@@ -507,8 +507,11 @@ const { state, actions, callbacks } = store("core/image", {
 				horizontalPadding = state.hasNavigation ? 320 : 80;
 				verticalPadding = 80;
 			}
-			horizontalPadding += 48;
-			verticalPadding += 48;
+			const captionMeasure = document.querySelector(".wp-lightbox-overlay .wp-lightbox-caption-measure");
+			if (captionMeasure) {
+				const captionSpace = Math.ceil(captionMeasure.getBoundingClientRect().height);
+				verticalPadding = Math.max(verticalPadding, captionSpace * 2);
+			}
 			const targetMaxWidth = Math.min(window.innerWidth - horizontalPadding, containerWidth);
 			const targetMaxHeight = Math.min(window.innerHeight - verticalPadding, containerHeight);
 			if (fullSizeRatio > targetMaxWidth / targetMaxHeight) {

@@ -410,6 +410,13 @@
   cursor: default;
   pointer-events: auto;
 }
+.wp-lightbox-overlay .wp-lightbox-caption-measure {
+  position: absolute;
+  top: 0;
+  inset-inline: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
 .wp-lightbox-overlay .wp-lightbox-caption {
   margin: 0 auto;
   max-width: min(90vw, var(--wp--style--global--content-size, 480px));
