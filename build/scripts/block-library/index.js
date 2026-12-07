@@ -38765,7 +38765,7 @@ Icon: ButtonIcon });
 	*/
 	const CommentsList = ({ comments, blockProps, activeCommentId, setActiveCommentId, blocks, firstCommentId }) => /* @__PURE__ */ (0, react_jsx_runtime.jsx)("ol", {
 		...blockProps,
-		children: comments && comments.map(({ commentId, ...comment }, index) => /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_block_editor.BlockContextProvider, {
+		children: comments && comments.map(({ commentId, ...comment }) => /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_block_editor.BlockContextProvider, {
 			value: { commentId: commentId < 0 ? null : commentId },
 			children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(CommentTemplateInnerBlocks, {
 				comment: {
@@ -38777,7 +38777,7 @@ Icon: ButtonIcon });
 				blocks,
 				firstCommentId
 			})
-		}, comment.commentId || index))
+		}, commentId))
 	});
 	function CommentTemplateEdit({ clientId, context: { postId } }) {
 		const blockProps = (0, _wordpress_block_editor.useBlockProps)();
