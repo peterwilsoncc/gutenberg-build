@@ -1005,7 +1005,3 @@ figcaption.block-editor-rich-text__editable [data-rich-text-placeholder]::before
   display: flex;
   gap: 8px;
 }
-
-.components-popover.block-editor-warning__dropdown {
-  z-index: 99998;
-}

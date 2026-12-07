@@ -3692,6 +3692,10 @@ iframe[name=editor-canvas] {
   font-size: 12px;
 }
 
+.components-popover.block-editor-warning__dropdown {
+  z-index: 99998;
+}
+
 .background-block-support-panel {
   /* Increased specificity required to remove the slot wrapper's row gap */
 }
