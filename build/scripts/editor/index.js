@@ -56019,7 +56019,8 @@ Icon: ButtonIcon });
 		const settingsForBlockElement = useSettingsForBlockElement$4(rawSettings, name);
 		const blockType = (0, _wordpress_blocks.getBlockType)(name);
 		let disableBlockGap = false;
-		if (settingsForBlockElement?.spacing?.blockGap && blockType?.supports?.spacing?.blockGap && (blockType?.supports?.spacing?.__experimentalSkipSerialization === true || blockType?.supports?.spacing?.__experimentalSkipSerialization?.some?.((spacingType) => spacingType === "blockGap"))) disableBlockGap = true;
+		const spacingSkipSerialization = blockType?.supports?.spacing?.__experimentalSkipSerialization;
+		if (settingsForBlockElement?.spacing?.blockGap && blockType?.supports?.spacing?.blockGap && (spacingSkipSerialization === true || Array.isArray(spacingSkipSerialization) && spacingSkipSerialization.includes("blockGap"))) disableBlockGap = true;
 		let disableAspectRatio = false;
 		if (settingsForBlockElement?.dimensions?.aspectRatio && name === "core/group") disableAspectRatio = true;
 		const settings = (0, _wordpress_element.useMemo)(() => {

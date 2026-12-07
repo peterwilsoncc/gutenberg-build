@@ -66417,10 +66417,10 @@ Icon: ButtonIcon });
 	}, 1);
 	const { name: name$129 } = block_default$64;
 	const settings$64 = {
-		icon: (({ context }) => {
+		icon: ({ context }) => {
 			if (context === "list-view") return page_default;
 			return add_submenu_default;
-		}),
+		},
 		__experimentalLabel(attributes, { context }) {
 			const { label } = attributes;
 			const customName = attributes?.metadata?.name;
