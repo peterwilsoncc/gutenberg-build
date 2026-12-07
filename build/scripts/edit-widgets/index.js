@@ -16871,7 +16871,11 @@ Icon: ButtonIcon });
 		try {
 			for (const widgetArea of widgetAreas) await dispatch.saveWidgetArea(widgetArea.id);
 		} finally {
-			await registry.dispatch(_wordpress_core_data.store).finishResolution("getEntityRecord", KIND, WIDGET_AREA_ENTITY_TYPE, buildWidgetAreasQuery());
+			await registry.dispatch(_wordpress_core_data.store).finishResolution("getEntityRecords", [
+				KIND,
+				WIDGET_AREA_ENTITY_TYPE,
+				buildWidgetAreasQuery()
+			]);
 		}
 	};
 	/**
