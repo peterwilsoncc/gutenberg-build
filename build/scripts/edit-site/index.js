@@ -39868,7 +39868,7 @@ Icon: ButtonIcon });
 					ref.current.style.height = finishedMoving ? null : `${height}px`;
 				}
 			});
-			ref.current.style.transform = void 0;
+			ref.current.style.transform = "";
 			const destination = ref.current.getBoundingClientRect();
 			const x = Math.round(prevRect.left - destination.left);
 			const y = Math.round(prevRect.top - destination.top);
