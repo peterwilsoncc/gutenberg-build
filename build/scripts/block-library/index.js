@@ -32636,7 +32636,7 @@ Icon: ButtonIcon });
 	const { lock: lock$1, unlock: unlock$1 } = (0, _wordpress_private_apis.__dangerousOptInToUnstableAPIsOnlyForCoreModules)("I acknowledge private features are not for use in themes or plugins and doing so will break in the next version of WordPress.", "@wordpress/block-library");
 
 // packages/block-library/build-module/utils/migrate-font-family.mjs
-	const { cleanEmptyObject: cleanEmptyObject$7 } = unlock$1(_wordpress_block_editor.privateApis);
+	const { cleanEmptyObject: cleanEmptyObject$6 } = unlock$1(_wordpress_block_editor.privateApis);
 	/**
 	* Migrates the current style.typography.fontFamily attribute,
 	* whose value was "var:preset|font-family|helvetica-arial",
@@ -32650,7 +32650,7 @@ Icon: ButtonIcon });
 		const { fontFamily, ...typography } = attributes.style.typography;
 		return {
 			...attributes,
-			style: cleanEmptyObject$7({
+			style: cleanEmptyObject$6({
 				...attributes.style,
 				typography
 			}),
@@ -39678,6 +39678,17 @@ Icon: ButtonIcon });
 		};
 	}
 	/**
+	* Checks whether an aspect ratio value constrains the Cover's height.
+	* `auto` is the CSS default and applies no ratio, so the minimum height
+	* still determines the height.
+	*
+	* @param aspectRatio The aspect ratio value.
+	* @return Whether the value is an explicit aspect ratio.
+	*/
+	function isExplicitAspectRatio(aspectRatio) {
+		return !!aspectRatio && aspectRatio.trim().toLowerCase() !== "auto";
+	}
+	/**
 	* Checks of the contentPosition is the center (default) position.
 	*
 	* @param contentPosition The current content position.
@@ -41527,7 +41538,7 @@ Icon: ButtonIcon });
 	}
 
 // packages/block-library/build-module/cover/edit/block-controls.mjs
-	const { cleanEmptyObject: cleanEmptyObject$6 } = unlock$1(_wordpress_block_editor.privateApis);
+	const { cleanEmptyObject: cleanEmptyObject$5 } = unlock$1(_wordpress_block_editor.privateApis);
 	const FULL_HEIGHT = "100vh";
 	function CoverBlockControls({ attributes, setAttributes, onSelectMedia, currentSettings, toggleUseFeaturedImage, onClearMedia, onOpenEmbedUrlInput, onEditMedia, editMediaButtonRef, showEditMediaButton, isEditMediaDisabled, blockEditingMode }) {
 		const { contentPosition, id, useFeaturedImage, style } = attributes;
@@ -41537,7 +41548,7 @@ Icon: ButtonIcon });
 		const [prevMinHeight, setPrevMinHeight] = (0, _wordpress_element.useState)(minHeight);
 		const isMinFullHeight = minHeight === FULL_HEIGHT && !style?.dimensions?.aspectRatio;
 		const isContentOnlyMode = blockEditingMode === "contentOnly";
-		const setMinHeight = (nextMinHeight) => setAttributes({ style: cleanEmptyObject$6({
+		const setMinHeight = (nextMinHeight) => setAttributes({ style: cleanEmptyObject$5({
 			...style,
 			dimensions: {
 				...style?.dimensions,
@@ -41659,6 +41670,123 @@ Icon: ButtonIcon });
 			resizableBoxProps,
 			...props
 		});
+	}
+
+// packages/block-library/build-module/utils/style-state.mjs
+	const { cleanEmptyObject: cleanEmptyObject$4 } = unlock$1(_wordpress_block_editor.privateApis);
+	function getStateStyle(style, selectedState) {
+		return (0, _wordpress_block_editor.getStyleForState)(style, selectedState) || {};
+	}
+	function getMappedDimensions(dimensions, dimensionKeyMap = {}) {
+		return Object.fromEntries(Object.entries(dimensions).map(([key, value]) => [dimensionKeyMap[key] || key, value]));
+	}
+	function getControlledDimensions(dimensions, dimensionKeys) {
+		if (!dimensionKeys) return dimensions;
+		return Object.fromEntries(dimensionKeys.map((key) => [key, dimensions[key]]));
+	}
+	function getStyleStateKey(selectedState) {
+		return [selectedState?.viewport || "default", selectedState?.pseudo || "default"].join(":");
+	}
+	function getStateDimensions(style, selectedState) {
+		return getStateStyle(style, selectedState)?.dimensions || {};
+	}
+	function getActiveDimensionValue(options = {}) {
+		const { attributes = {}, style = attributes?.style, selectedState, hasSelectedStyleState, attributeKey, styleKey = attributeKey, rootValue } = options;
+		if (hasSelectedStyleState) return getStateDimensions(style, selectedState)?.[styleKey];
+		if (Object.hasOwn(options, "rootValue")) return rootValue;
+		return attributes?.[attributeKey];
+	}
+	function setStateDimensions(style, selectedState, nextDimensions) {
+		const stateStyle = getStateStyle(style, selectedState);
+		return (0, _wordpress_block_editor.setStyleForState)(style, selectedState, cleanEmptyObject$4({
+			...stateStyle,
+			dimensions: cleanEmptyObject$4({
+				...stateStyle?.dimensions,
+				...nextDimensions
+			})
+		}));
+	}
+	function getDimensionUpdateAttributes({ style, selectedState, hasSelectedStyleState, nextDimensions, dimensionKeyMap, dimensionKeys }) {
+		const controlledDimensions = getControlledDimensions(nextDimensions, dimensionKeys);
+		if (!hasSelectedStyleState) return controlledDimensions;
+		return { style: setStateDimensions(style, selectedState, getMappedDimensions(controlledDimensions, dimensionKeyMap)) };
+	}
+	function resetDimensions(style, keys) {
+		const dimensionsReset = Object.fromEntries(keys.map((key) => [key, void 0]));
+		return cleanEmptyObject$4({
+			...style,
+			dimensions: cleanEmptyObject$4({
+				...style?.dimensions,
+				...dimensionsReset
+			})
+		});
+	}
+	function resetStateDimensions(style, selectedState, keys) {
+		return (0, _wordpress_block_editor.setStyleForState)(style, selectedState, resetDimensions(getStateStyle(style, selectedState), keys));
+	}
+	function getDimensionResetAttributes({ attributes = {}, style = attributes?.style, selectedState, hasSelectedStyleState, keys, defaultAttributes = {} }) {
+		return {
+			...hasSelectedStyleState ? {} : {
+				...attributes,
+				...defaultAttributes
+			},
+			style: hasSelectedStyleState ? resetStateDimensions(style, selectedState, keys) : resetDimensions(style, keys)
+		};
+	}
+
+// packages/block-library/build-module/cover/edit/min-height-style-state.mjs
+	const toAspectRatio = (value) => typeof value === "string" ? value : void 0;
+	/**
+	* Returns the minimum height and aspect ratio the canvas renders for the
+	* selected style state.
+	*
+	* A state without its own values falls back to the default style. A state
+	* aspect ratio unsets the minimum height, and a state minimum height unsets
+	* the aspect ratio, matching the state styles output.
+	*
+	* @param style         Block style attribute.
+	* @param selectedState Selected block style state.
+	* @return The active minimum height and whether an aspect ratio applies.
+	*/
+	function getActiveMinHeightStyle(style, selectedState) {
+		const stateDimensions = getStateDimensions(style, selectedState);
+		const isDefaultState = getStyleStateKey(selectedState) === "default:default";
+		const stateAspectRatio = toAspectRatio(stateDimensions.aspectRatio);
+		if (!isDefaultState && isExplicitAspectRatio(stateAspectRatio)) return {
+			minHeight: void 0,
+			hasAspectRatio: true
+		};
+		if (!isDefaultState && stateDimensions.minHeight) return {
+			minHeight: stateDimensions.minHeight,
+			hasAspectRatio: false
+		};
+		const defaults = getStateDimensions(style, void 0);
+		const hasDefaultAspectRatio = isExplicitAspectRatio(toAspectRatio(defaults.aspectRatio));
+		if (!isDefaultState && stateAspectRatio) return {
+			minHeight: hasDefaultAspectRatio ? void 0 : defaults.minHeight,
+			hasAspectRatio: false
+		};
+		return {
+			minHeight: defaults.minHeight,
+			hasAspectRatio: hasDefaultAspectRatio
+		};
+	}
+	/**
+	* Returns the minimum height that applies to the selected style state of a
+	* Cover block, and a setter that saves a minimum height to that state.
+	*
+	* @param clientId      Block client ID.
+	* @param style         Block style attribute.
+	* @param setAttributes Block attribute setter.
+	* @return The active minimum height values and the setter.
+	*/
+	function useCoverMinHeight(clientId, style, setAttributes) {
+		const selectedStyleState = (0, _wordpress_data.useSelect)((select) => select(_wordpress_block_editor.store).getSelectedBlockStyleState(clientId), [clientId]);
+		const setMinHeight = (minHeight) => setAttributes({ style: setStateDimensions(style, selectedStyleState, { minHeight }) });
+		return {
+			...getActiveMinHeightStyle(style, selectedStyleState),
+			setMinHeight
+		};
 	}
 
 // node_modules/.store/colord@2.14.0-l37iZ_K9lPRna74pjFTSEA/node_modules/colord/index.mjs
@@ -42834,7 +42962,7 @@ Icon: ButtonIcon });
 	}
 
 // packages/block-library/build-module/cover/edit/index.mjs
-	const { openMediaEditorModalKey: openMediaEditorModalKey$2, cleanEmptyObject: cleanEmptyObject$5 } = unlock$1(_wordpress_block_editor.privateApis);
+	const { openMediaEditorModalKey: openMediaEditorModalKey$2 } = unlock$1(_wordpress_block_editor.privateApis);
 	function getInnerBlocksTemplate(attributes) {
 		return [["core/paragraph", {
 			style: { typography: { textAlign: "center" } },
@@ -43046,7 +43174,7 @@ Icon: ButtonIcon });
 		const hasNonContentControls = blockEditingMode === "default";
 		const [resizeListener, { height, width }] = (0, _wordpress_compose.useResizeObserver)();
 		const [isMinHeightEnabled] = (0, _wordpress_block_editor.useSettings)("dimensions.minHeight");
-		const minHeight = style?.dimensions?.minHeight;
+		const { minHeight, hasAspectRatio, setMinHeight: setStateMinHeight } = useCoverMinHeight(clientId, style, setAttributes);
 		const resizableBoxDimensions = (0, _wordpress_element.useMemo)(() => {
 			const [quantity, unit] = (0, _wordpress_components.__experimentalParseQuantityAndUnitFromRawValue)(minHeight ?? "");
 			return {
@@ -43203,13 +43331,7 @@ Icon: ButtonIcon });
 		const setMinHeight = (pixelHeight) => {
 			const { unit, pixelsPerUnit } = resizeUnitRef.current;
 			const value = pixelHeight === void 0 ? void 0 : Number((pixelHeight / pixelsPerUnit).toFixed(2));
-			setAttributes({ style: cleanEmptyObject$5({
-				...style,
-				dimensions: {
-					...style?.dimensions,
-					minHeight: value === void 0 ? void 0 : `${value}${unit}`
-				}
-			}) });
+			setStateMinHeight(value === void 0 ? void 0 : `${value}${unit}`);
 		};
 		const resizableCoverProps = {
 			className: "block-library-cover__resize-container",
@@ -43233,7 +43355,7 @@ Icon: ButtonIcon });
 				toggleSelection(true);
 				setMinHeight(newMinHeight);
 			},
-			showHandle: !style?.dimensions?.aspectRatio,
+			showHandle: !hasAspectRatio,
 			size: resizableBoxDimensions,
 			width
 		};
@@ -43582,7 +43704,7 @@ Icon: ButtonIcon });
 	}
 
 // packages/block-library/build-module/cover/transforms.mjs
-	const { cleanEmptyObject: cleanEmptyObject$4 } = unlock$1(_wordpress_block_editor.privateApis);
+	const { cleanEmptyObject: cleanEmptyObject$3 } = unlock$1(_wordpress_block_editor.privateApis);
 	const transforms$34 = {
 		from: [
 			{
@@ -43637,7 +43759,7 @@ Icon: ButtonIcon });
 						...attributes,
 						backgroundColor: void 0,
 						gradient: void 0,
-						style: cleanEmptyObject$4({
+						style: cleanEmptyObject$3({
 							...attributes?.style,
 							color: style?.color ? {
 								...style?.color,
@@ -43694,7 +43816,7 @@ Icon: ButtonIcon });
 					const transformedColorAttributes = {
 						backgroundColor: attributes?.overlayColor,
 						gradient: attributes?.gradient,
-						style: cleanEmptyObject$4({
+						style: cleanEmptyObject$3({
 							...attributes?.style,
 							color: attributes?.customOverlayColor || attributes?.customGradient || attributes?.style?.color ? {
 								background: attributes?.customOverlayColor,
@@ -43704,12 +43826,12 @@ Icon: ButtonIcon });
 						})
 					};
 					if (innerBlocks?.length === 1 && innerBlocks[0]?.name === "core/group") {
-						const groupAttributes = cleanEmptyObject$4(innerBlocks[0].attributes || {});
+						const groupAttributes = cleanEmptyObject$3(innerBlocks[0].attributes || {});
 						if (groupAttributes?.backgroundColor || groupAttributes?.gradient || groupAttributes?.style?.color?.background || groupAttributes?.style?.color?.gradient) return (0, _wordpress_blocks.createBlock)("core/group", groupAttributes, innerBlocks[0]?.innerBlocks);
 						return (0, _wordpress_blocks.createBlock)("core/group", {
 							...transformedColorAttributes,
 							...groupAttributes,
-							style: cleanEmptyObject$4({
+							style: cleanEmptyObject$3({
 								...groupAttributes?.style,
 								color: transformedColorAttributes?.style?.color || groupAttributes?.style?.color ? {
 									...transformedColorAttributes?.style?.color,
@@ -49199,7 +49321,7 @@ Icon: ButtonIcon });
 		if (isDefaultBlockStyleState(selectedState)) return [];
 		return [selectedState.viewport, selectedState.pseudoState].filter((state) => !!state && state !== DEFAULT_STATE_VALUE);
 	}
-	function getStyleForState$2(style, selectedState) {
+	function getStyleForState$1(style, selectedState) {
 		const path = getStyleStatePath(selectedState);
 		if (!path.length) return style;
 		return getValueFromObjectPath$1(style, path);
@@ -49316,7 +49438,7 @@ Icon: ButtonIcon });
 	}
 	function getStateSlice(layerObject, selectedState) {
 		if (!layerObject) return null;
-		const slice = getStyleForState$2(layerObject, selectedState);
+		const slice = getStyleForState$1(layerObject, selectedState);
 		return slice && typeof slice === "object" && !Array.isArray(slice) ? slice : null;
 	}
 	/**
@@ -49454,8 +49576,8 @@ Icon: ButtonIcon });
 	const { lock, unlock } = (0, _wordpress_private_apis.__dangerousOptInToUnstableAPIsOnlyForCoreModules)("I acknowledge private features are not for use in themes or plugins and doing so will break in the next version of WordPress.", "@wordpress/global-styles-engine");
 
 // packages/global-styles-engine/build-module/private-apis.mjs
-	const privateApis$40 = {};
-	lock(privateApis$40, {
+	const privateApis$39 = {};
+	lock(privateApis$39, {
 		getResponsiveMediaQueries: getResponsiveMediaQueries$2,
 		getViewportBreakpoints,
 		getViewportBreakpointValueInPixels,
@@ -49573,7 +49695,7 @@ Icon: ButtonIcon });
 	}
 
 // packages/block-library/build-module/gallery/gallery-styles.mjs
-	const { getResponsiveMediaQueries: getResponsiveMediaQueries$1 } = unlock$1(privateApis$40);
+	const { getResponsiveMediaQueries: getResponsiveMediaQueries$1 } = unlock$1(privateApis$39);
 	const { globalStylesDataKey } = unlock$1(_wordpress_block_editor.privateApis);
 	const GALLERY_BLOCK_NAME = "core/gallery";
 	const FALLBACK_VALUE = `var( --wp--style--gallery-gap-default, var( --gallery-block--gutter-size, var( --wp--style--block-gap, 0.5em ) ) )`;
@@ -54939,68 +55061,6 @@ Icon: ButtonIcon });
 			}
 		}
 	];
-
-// packages/block-library/build-module/utils/style-state.mjs
-	const { cleanEmptyObject: cleanEmptyObject$3 } = unlock$1(_wordpress_block_editor.privateApis);
-	function getStateStyle(style, selectedState) {
-		return (0, _wordpress_block_editor.getStyleForState)(style, selectedState) || {};
-	}
-	function getMappedDimensions(dimensions, dimensionKeyMap = {}) {
-		return Object.fromEntries(Object.entries(dimensions).map(([key, value]) => [dimensionKeyMap[key] || key, value]));
-	}
-	function getControlledDimensions(dimensions, dimensionKeys) {
-		if (!dimensionKeys) return dimensions;
-		return Object.fromEntries(dimensionKeys.map((key) => [key, dimensions[key]]));
-	}
-	function getStyleStateKey(selectedState) {
-		return [selectedState?.viewport || "default", selectedState?.pseudo || "default"].join(":");
-	}
-	function getStateDimensions(style, selectedState) {
-		return getStateStyle(style, selectedState)?.dimensions || {};
-	}
-	function getActiveDimensionValue(options = {}) {
-		const { attributes = {}, style = attributes?.style, selectedState, hasSelectedStyleState, attributeKey, styleKey = attributeKey, rootValue } = options;
-		if (hasSelectedStyleState) return getStateDimensions(style, selectedState)?.[styleKey];
-		if (Object.hasOwn(options, "rootValue")) return rootValue;
-		return attributes?.[attributeKey];
-	}
-	function setStateDimensions(style, selectedState, nextDimensions) {
-		const stateStyle = getStateStyle(style, selectedState);
-		return (0, _wordpress_block_editor.setStyleForState)(style, selectedState, cleanEmptyObject$3({
-			...stateStyle,
-			dimensions: cleanEmptyObject$3({
-				...stateStyle?.dimensions,
-				...nextDimensions
-			})
-		}));
-	}
-	function getDimensionUpdateAttributes({ style, selectedState, hasSelectedStyleState, nextDimensions, dimensionKeyMap, dimensionKeys }) {
-		const controlledDimensions = getControlledDimensions(nextDimensions, dimensionKeys);
-		if (!hasSelectedStyleState) return controlledDimensions;
-		return { style: setStateDimensions(style, selectedState, getMappedDimensions(controlledDimensions, dimensionKeyMap)) };
-	}
-	function resetDimensions(style, keys) {
-		const dimensionsReset = Object.fromEntries(keys.map((key) => [key, void 0]));
-		return cleanEmptyObject$3({
-			...style,
-			dimensions: cleanEmptyObject$3({
-				...style?.dimensions,
-				...dimensionsReset
-			})
-		});
-	}
-	function resetStateDimensions(style, selectedState, keys) {
-		return (0, _wordpress_block_editor.setStyleForState)(style, selectedState, resetDimensions(getStateStyle(style, selectedState), keys));
-	}
-	function getDimensionResetAttributes({ attributes = {}, style = attributes?.style, selectedState, hasSelectedStyleState, keys, defaultAttributes = {} }) {
-		return {
-			...hasSelectedStyleState ? {} : {
-				...attributes,
-				...defaultAttributes
-			},
-			style: hasSelectedStyleState ? resetStateDimensions(style, selectedState, keys) : resetDimensions(style, keys)
-		};
-	}
 
 // packages/block-library/build-module/image/use-open-image-media-editor-modal.mjs
 	function normalizeImageBlockCaption(caption) {
@@ -64275,7 +64335,7 @@ Icon: ButtonIcon });
 	}
 
 // packages/block-library/build-module/navigation/edit/use-layout-custom-properties.mjs
-	const { getResponsiveMediaQueries } = unlock$1(privateApis$40);
+	const { getResponsiveMediaQueries } = unlock$1(privateApis$39);
 	const JUSTIFICATION_VALUES = {
 		left: "flex-start",
 		center: "center",
