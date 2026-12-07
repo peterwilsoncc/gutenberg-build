@@ -115909,7 +115909,7 @@ If there's a particular need for this, please submit a feature request at https:
 					if (draft) newAttributes[draft.attributeKey] = wrapInlineNote(draft.value, savedRecord.id, draft.start, draft.end);
 					return newAttributes;
 				});
-				createNotice("snackbar", parent ? (0, _wordpress_i18n.__)("Reply added.") : (0, _wordpress_i18n.__)("Note added."), {
+				createNotice("info", parent ? (0, _wordpress_i18n.__)("Reply added.") : (0, _wordpress_i18n.__)("Note added."), {
 					type: "snackbar",
 					isDismissible: true
 				});
@@ -115945,7 +115945,7 @@ If there's a particular need for this, please submit a feature request at https:
 					content,
 					status
 				}, { throwOnError: true });
-				createNotice("snackbar", (0, _wordpress_i18n.__)("Note updated."), {
+				createNotice("info", (0, _wordpress_i18n.__)("Note updated."), {
 					type: "snackbar",
 					isDismissible: true
 				});
@@ -115972,7 +115972,7 @@ If there's a particular need for this, please submit a feature request at https:
 					}
 					return newAttributes;
 				});
-				createNotice("snackbar", (0, _wordpress_i18n.__)("Note restored."), {
+				createNotice("info", (0, _wordpress_i18n.__)("Note restored."), {
 					type: "snackbar",
 					isDismissible: true
 				});
@@ -115998,7 +115998,7 @@ If there's a particular need for this, please submit a feature request at https:
 					anchors.set(clientId, inline);
 					return newAttributes;
 				});
-				createNotice("snackbar", (0, _wordpress_i18n.__)("Note deleted."), {
+				createNotice("info", (0, _wordpress_i18n.__)("Note deleted."), {
 					type: "snackbar",
 					isDismissible: true,
 					actions: canMoveToTrash ? [{
