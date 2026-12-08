@@ -353,7 +353,7 @@ const store = (0, import_data.createReduxStore)(STORE_NAME, {
 });
 (0, import_data.register)(store);
 
-// node_modules/.store/ajv@8.20.0-Sm_HdGBII0pAI32gPogjeQ/node_modules/ajv/dist/compile/codegen/code.js
+// node_modules/.store/ajv@8.20.0-xnZCgYFhAmm6ZISfOswP4w/node_modules/ajv/dist/compile/codegen/code.js
 var require_code$1 = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	exports.regexpCode = exports.getEsmExportName = exports.getProperty = exports.safeStringify = exports.stringify = exports.strConcat = exports.addCodeArg = exports.str = exports._ = exports.nil = exports._Code = exports.Name = exports.IDENTIFIER = exports._CodeOrName = void 0;
@@ -488,7 +488,7 @@ var require_code$1 = /* @__PURE__ */ __commonJSMin(((exports) => {
 	exports.regexpCode = regexpCode;
 }));
 
-// node_modules/.store/ajv@8.20.0-Sm_HdGBII0pAI32gPogjeQ/node_modules/ajv/dist/compile/codegen/scope.js
+// node_modules/.store/ajv@8.20.0-xnZCgYFhAmm6ZISfOswP4w/node_modules/ajv/dist/compile/codegen/scope.js
 var require_scope = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	exports.ValueScope = exports.ValueScopeName = exports.Scope = exports.varKinds = exports.UsedValueState = void 0;
@@ -625,7 +625,7 @@ var require_scope = /* @__PURE__ */ __commonJSMin(((exports) => {
 	exports.ValueScope = ValueScope;
 }));
 
-// node_modules/.store/ajv@8.20.0-Sm_HdGBII0pAI32gPogjeQ/node_modules/ajv/dist/compile/codegen/index.js
+// node_modules/.store/ajv@8.20.0-xnZCgYFhAmm6ZISfOswP4w/node_modules/ajv/dist/compile/codegen/index.js
 var require_codegen = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	exports.or = exports.and = exports.not = exports.CodeGen = exports.operators = exports.varKinds = exports.ValueScopeName = exports.ValueScope = exports.Scope = exports.Name = exports.regexpCode = exports.stringify = exports.getProperty = exports.nil = exports.strConcat = exports.str = exports._ = void 0;
@@ -1294,7 +1294,7 @@ var require_codegen = /* @__PURE__ */ __commonJSMin(((exports) => {
 	}
 }));
 
-// node_modules/.store/ajv@8.20.0-Sm_HdGBII0pAI32gPogjeQ/node_modules/ajv/dist/compile/util.js
+// node_modules/.store/ajv@8.20.0-xnZCgYFhAmm6ZISfOswP4w/node_modules/ajv/dist/compile/util.js
 var require_util = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	exports.checkStrictMode = exports.getErrorPath = exports.Type = exports.useFunc = exports.setEvaluated = exports.evaluatedPropsToName = exports.mergeEvaluated = exports.eachItem = exports.unescapeJsonPointer = exports.escapeJsonPointer = exports.escapeFragment = exports.unescapeFragment = exports.schemaRefOrVal = exports.schemaHasRulesButRef = exports.schemaHasRules = exports.checkUnknownRules = exports.alwaysValidSchema = exports.toHash = void 0;
@@ -1435,7 +1435,7 @@ var require_util = /* @__PURE__ */ __commonJSMin(((exports) => {
 	exports.checkStrictMode = checkStrictMode;
 }));
 
-// node_modules/.store/ajv@8.20.0-Sm_HdGBII0pAI32gPogjeQ/node_modules/ajv/dist/compile/names.js
+// node_modules/.store/ajv@8.20.0-xnZCgYFhAmm6ZISfOswP4w/node_modules/ajv/dist/compile/names.js
 var require_names = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	const codegen_1 = require_codegen();
@@ -1460,7 +1460,7 @@ var require_names = /* @__PURE__ */ __commonJSMin(((exports) => {
 	exports.default = names;
 }));
 
-// node_modules/.store/ajv@8.20.0-Sm_HdGBII0pAI32gPogjeQ/node_modules/ajv/dist/compile/errors.js
+// node_modules/.store/ajv@8.20.0-xnZCgYFhAmm6ZISfOswP4w/node_modules/ajv/dist/compile/errors.js
 var require_errors = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	exports.extendErrors = exports.resetErrorsCount = exports.reportExtraError = exports.reportError = exports.keyword$DataError = exports.keywordError = void 0;
@@ -1556,7 +1556,7 @@ var require_errors = /* @__PURE__ */ __commonJSMin(((exports) => {
 	}
 }));
 
-// node_modules/.store/ajv@8.20.0-Sm_HdGBII0pAI32gPogjeQ/node_modules/ajv/dist/compile/validate/boolSchema.js
+// node_modules/.store/ajv@8.20.0-xnZCgYFhAmm6ZISfOswP4w/node_modules/ajv/dist/compile/validate/boolSchema.js
 var require_boolSchema = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	exports.boolOrEmptySchema = exports.topBoolOrEmptySchema = void 0;
@@ -1598,7 +1598,7 @@ var require_boolSchema = /* @__PURE__ */ __commonJSMin(((exports) => {
 	}
 }));
 
-// node_modules/.store/ajv@8.20.0-Sm_HdGBII0pAI32gPogjeQ/node_modules/ajv/dist/compile/rules.js
+// node_modules/.store/ajv@8.20.0-xnZCgYFhAmm6ZISfOswP4w/node_modules/ajv/dist/compile/rules.js
 var require_rules = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	exports.getRules = exports.isJSONType = void 0;
@@ -1656,7 +1656,7 @@ var require_rules = /* @__PURE__ */ __commonJSMin(((exports) => {
 	exports.getRules = getRules;
 }));
 
-// node_modules/.store/ajv@8.20.0-Sm_HdGBII0pAI32gPogjeQ/node_modules/ajv/dist/compile/validate/applicability.js
+// node_modules/.store/ajv@8.20.0-xnZCgYFhAmm6ZISfOswP4w/node_modules/ajv/dist/compile/validate/applicability.js
 var require_applicability = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	exports.shouldUseRule = exports.shouldUseGroup = exports.schemaHasRulesForType = void 0;
@@ -1676,7 +1676,7 @@ var require_applicability = /* @__PURE__ */ __commonJSMin(((exports) => {
 	exports.shouldUseRule = shouldUseRule;
 }));
 
-// node_modules/.store/ajv@8.20.0-Sm_HdGBII0pAI32gPogjeQ/node_modules/ajv/dist/compile/validate/dataType.js
+// node_modules/.store/ajv@8.20.0-xnZCgYFhAmm6ZISfOswP4w/node_modules/ajv/dist/compile/validate/dataType.js
 var require_dataType = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	exports.reportTypeError = exports.checkDataTypes = exports.checkDataType = exports.coerceAndCheckDataType = exports.getJSONTypes = exports.getSchemaTypes = exports.DataType = void 0;
@@ -1840,7 +1840,7 @@ var require_dataType = /* @__PURE__ */ __commonJSMin(((exports) => {
 	}
 }));
 
-// node_modules/.store/ajv@8.20.0-Sm_HdGBII0pAI32gPogjeQ/node_modules/ajv/dist/compile/validate/defaults.js
+// node_modules/.store/ajv@8.20.0-xnZCgYFhAmm6ZISfOswP4w/node_modules/ajv/dist/compile/validate/defaults.js
 var require_defaults = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	exports.assignDefaults = void 0;
@@ -1866,7 +1866,7 @@ var require_defaults = /* @__PURE__ */ __commonJSMin(((exports) => {
 	}
 }));
 
-// node_modules/.store/ajv@8.20.0-Sm_HdGBII0pAI32gPogjeQ/node_modules/ajv/dist/vocabularies/code.js
+// node_modules/.store/ajv@8.20.0-xnZCgYFhAmm6ZISfOswP4w/node_modules/ajv/dist/vocabularies/code.js
 var require_code = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	exports.validateUnion = exports.validateArray = exports.usePattern = exports.callValidateCode = exports.schemaProperties = exports.allSchemaProperties = exports.noPropertyInData = exports.propertyInData = exports.isOwnProperty = exports.hasPropFunc = exports.reportMissingProp = exports.checkMissingProp = exports.checkReportMissingProp = void 0;
@@ -1990,7 +1990,7 @@ var require_code = /* @__PURE__ */ __commonJSMin(((exports) => {
 	exports.validateUnion = validateUnion;
 }));
 
-// node_modules/.store/ajv@8.20.0-Sm_HdGBII0pAI32gPogjeQ/node_modules/ajv/dist/compile/validate/keyword.js
+// node_modules/.store/ajv@8.20.0-xnZCgYFhAmm6ZISfOswP4w/node_modules/ajv/dist/compile/validate/keyword.js
 var require_keyword = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	exports.validateKeywordUsage = exports.validSchemaType = exports.funcKeywordCode = exports.macroKeywordCode = void 0;
@@ -2096,7 +2096,7 @@ var require_keyword = /* @__PURE__ */ __commonJSMin(((exports) => {
 	exports.validateKeywordUsage = validateKeywordUsage;
 }));
 
-// node_modules/.store/ajv@8.20.0-Sm_HdGBII0pAI32gPogjeQ/node_modules/ajv/dist/compile/validate/subschema.js
+// node_modules/.store/ajv@8.20.0-xnZCgYFhAmm6ZISfOswP4w/node_modules/ajv/dist/compile/validate/subschema.js
 var require_subschema = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	exports.extendSubschemaMode = exports.extendSubschemaData = exports.getSubschema = void 0;
@@ -2268,7 +2268,7 @@ var require_json_schema_traverse = /* @__PURE__ */ __commonJSMin(((exports, modu
 	}
 }));
 
-// node_modules/.store/ajv@8.20.0-Sm_HdGBII0pAI32gPogjeQ/node_modules/ajv/dist/compile/resolve.js
+// node_modules/.store/ajv@8.20.0-xnZCgYFhAmm6ZISfOswP4w/node_modules/ajv/dist/compile/resolve.js
 var require_resolve = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	exports.getSchemaRefs = exports.resolveUrl = exports.normalizeId = exports._getFullPath = exports.getFullPath = exports.inlineRef = void 0;
@@ -2397,7 +2397,7 @@ var require_resolve = /* @__PURE__ */ __commonJSMin(((exports) => {
 	exports.getSchemaRefs = getSchemaRefs;
 }));
 
-// node_modules/.store/ajv@8.20.0-Sm_HdGBII0pAI32gPogjeQ/node_modules/ajv/dist/compile/validate/index.js
+// node_modules/.store/ajv@8.20.0-xnZCgYFhAmm6ZISfOswP4w/node_modules/ajv/dist/compile/validate/index.js
 var require_validate = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	exports.getData = exports.KeywordCxt = exports.validateFunctionCode = void 0;
@@ -2816,7 +2816,7 @@ var require_validate = /* @__PURE__ */ __commonJSMin(((exports) => {
 	exports.getData = getData;
 }));
 
-// node_modules/.store/ajv@8.20.0-Sm_HdGBII0pAI32gPogjeQ/node_modules/ajv/dist/runtime/validation_error.js
+// node_modules/.store/ajv@8.20.0-xnZCgYFhAmm6ZISfOswP4w/node_modules/ajv/dist/runtime/validation_error.js
 var require_validation_error = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	var ValidationError = class extends Error {
@@ -2829,7 +2829,7 @@ var require_validation_error = /* @__PURE__ */ __commonJSMin(((exports) => {
 	exports.default = ValidationError;
 }));
 
-// node_modules/.store/ajv@8.20.0-Sm_HdGBII0pAI32gPogjeQ/node_modules/ajv/dist/compile/ref_error.js
+// node_modules/.store/ajv@8.20.0-xnZCgYFhAmm6ZISfOswP4w/node_modules/ajv/dist/compile/ref_error.js
 var require_ref_error = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	const resolve_1 = require_resolve();
@@ -2843,7 +2843,7 @@ var require_ref_error = /* @__PURE__ */ __commonJSMin(((exports) => {
 	exports.default = MissingRefError;
 }));
 
-// node_modules/.store/ajv@8.20.0-Sm_HdGBII0pAI32gPogjeQ/node_modules/ajv/dist/compile/index.js
+// node_modules/.store/ajv@8.20.0-xnZCgYFhAmm6ZISfOswP4w/node_modules/ajv/dist/compile/index.js
 var require_compile = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	exports.resolveSchema = exports.getCompilingSchema = exports.resolveRef = exports.compileSchema = exports.SchemaEnv = void 0;
@@ -3057,7 +3057,7 @@ var require_compile = /* @__PURE__ */ __commonJSMin(((exports) => {
 	}
 }));
 
-// node_modules/.store/ajv@8.20.0-Sm_HdGBII0pAI32gPogjeQ/node_modules/ajv/dist/refs/data.json
+// node_modules/.store/ajv@8.20.0-xnZCgYFhAmm6ZISfOswP4w/node_modules/ajv/dist/refs/data.json
 var require_data = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	module.exports = {
 		"$id": "https://raw.githubusercontent.com/ajv-validator/ajv/master/lib/refs/data.json#",
@@ -3072,7 +3072,7 @@ var require_data = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	};
 }));
 
-// node_modules/.store/fast-uri@3.1.8-k4kV3WU9z96SB2M9Sm_viQ/node_modules/fast-uri/lib/utils.js
+// node_modules/.store/fast-uri@3.1.9-HSkvHmj8VdJYjKefKYno_w/node_modules/fast-uri/lib/utils.js
 var require_utils = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	/** @type {(value: string) => boolean} */
 	const isUUID = RegExp.prototype.test.bind(/^[\da-f]{8}-[\da-f]{4}-[\da-f]{4}-[\da-f]{4}-[\da-f]{12}$/iu);
@@ -3364,6 +3364,38 @@ var require_utils = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 			}
 		}
 		return output.join("");
+	}
+	/**
+	* Removes dot segments from the path of a relative reference (a path that does
+	* not start with "/") without changing what it resolves to against any base.
+	* Unlike `removeDotSegments`, leading ".." segments that cannot be collapsed
+	* are kept, the result never becomes root-relative, and a result that would be
+	* empty or start with an empty segment is prefixed with "." (an empty path
+	* means "same document" and a leading "//" would introduce an authority).
+	*
+	* @param {string} path
+	* @returns {string}
+	*/
+	function removeDotSegmentsRelative(path) {
+		if (path === "" || path[0] === "/") return removeDotSegments(path);
+		const segments = path.split("/");
+		const last = segments.length - 1;
+		/** @type {string[]} */
+		const output = [];
+		let trailingDirectory = false;
+		for (let i = 0; i <= last; i++) {
+			const segment = segments[i];
+			if (segment === "." || segment === "..") {
+				if (segment === "..") {
+					if (output.length !== 0 && output[output.length - 1] !== "..") output.pop();
+					else output.push("..");
+				}
+				trailingDirectory = i === last;
+			} else output.push(segment);
+		}
+		if (trailingDirectory && output[output.length - 1] !== "..") output.push("");
+		if (output.length === 0 || output[0] === "" || output[0].includes(":")) output.unshift(".");
+		return output.join("/");
 	}
 	/**
 	* Re-escape RFC 3986 gen-delims that must not appear literally in the host.
@@ -3669,6 +3701,7 @@ var require_utils = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 		encodeFragment,
 		escapePreservingEscapes,
 		removeDotSegments,
+		removeDotSegmentsRelative,
 		isIPv4,
 		isUUID,
 		normalizeIPv6,
@@ -3676,7 +3709,7 @@ var require_utils = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	};
 }));
 
-// node_modules/.store/fast-uri@3.1.8-k4kV3WU9z96SB2M9Sm_viQ/node_modules/fast-uri/lib/schemes.js
+// node_modules/.store/fast-uri@3.1.9-HSkvHmj8VdJYjKefKYno_w/node_modules/fast-uri/lib/schemes.js
 var require_schemes = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	const { isUUID } = require_utils();
 	const URN_REG = /^([\da-z][\d\-a-z]{0,31}):((?:[\w!$'()*+,\-./:;=@]|%[\da-f]{2})+)$/iu;
@@ -3860,20 +3893,26 @@ var require_schemes = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	};
 }));
 
-// node_modules/.store/fast-uri@3.1.8-k4kV3WU9z96SB2M9Sm_viQ/node_modules/fast-uri/index.js
+// node_modules/.store/fast-uri@3.1.9-HSkvHmj8VdJYjKefKYno_w/node_modules/fast-uri/index.js
 var require_fast_uri = /* @__PURE__ */ __commonJSMin(((exports, module) => {
-	const { normalizeIPv6, removeDotSegments, recomposeAuthority, normalizePercentEncoding, normalizePathEncoding, serializePathEncoding, normalizeQueryFragmentEncoding, encodeQuery, encodeFragment, reescapeHostDelimiters, isIPv4, nonSimpleDomain } = require_utils();
+	const { normalizeIPv6, removeDotSegments, removeDotSegmentsRelative, recomposeAuthority, normalizePercentEncoding, normalizePathEncoding, serializePathEncoding, normalizeQueryFragmentEncoding, encodeQuery, encodeFragment, reescapeHostDelimiters, isIPv4, nonSimpleDomain } = require_utils();
 	const { SCHEMES, getSchemeHandler } = require_schemes();
 	const VALID_SCHEME = /^[A-Za-z][A-Za-z0-9+.-]*$/u;
 	const MALFORMED_SCHEME_ERROR = "URI scheme is malformed.";
+	const MALFORMED_HOST_ERROR = "URI host is malformed.";
+	const FORBIDDEN_DOMAIN_HOST_CHARACTER = /[\0-\x20"#/:<>?@[\\\]^`{|}\x7F]/u;
 	/**
+	* RFC 3986 section 3.1 does not allow percent-encoding in a scheme, so the
+	* scheme is validated as-is and never decoded. Decoding would let inert input
+	* such as `%6Aavascript:` become a live `javascript:` scheme.
+	*
 	* @param {string} scheme
 	* @returns {string}
 	*/
-	function decodeValidScheme(scheme) {
-		const decodedScheme = unescape(String(scheme));
-		if (!VALID_SCHEME.test(decodedScheme)) throw new TypeError(MALFORMED_SCHEME_ERROR);
-		return decodedScheme;
+	function validateScheme(scheme) {
+		const stringScheme = String(scheme);
+		if (!VALID_SCHEME.test(stringScheme)) throw new TypeError(MALFORMED_SCHEME_ERROR);
+		return stringScheme;
 	}
 	/**
 	* @template {import('./types/index').URIComponent|string} T
@@ -3901,6 +3940,7 @@ var require_fast_uri = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 		const resolvedSchemeHandler = getSchemeHandler(options && options.scheme || resolved.scheme);
 		const resolvedHost = resolved.host;
 		const resolvedHostIsIP = resolvedHost !== void 0 && resolvedHost !== "" && (isIPv4(resolvedHost) || normalizeIPv6(resolvedHost).isIPV6);
+		if (hasForbiddenDomainHost(resolved, options || {}, resolvedSchemeHandler, resolvedHostIsIP)) throw new Error(MALFORMED_HOST_ERROR);
 		canonicalizeHost(resolved, options || {}, resolvedSchemeHandler, resolvedHostIsIP);
 		const encodedASCIIHost = resolvedHost && resolvedHost.indexOf("%") !== -1 && !/\P{ASCII}/u.test(resolvedHost);
 		if (resolved.error && !encodedASCIIHost) throw new Error(resolved.error);
@@ -3944,10 +3984,11 @@ var require_fast_uri = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 				} else {
 					if (relative.path[0] === "/") target.path = removeDotSegments(relative.path);
 					else {
-						if ((base.userinfo !== void 0 || base.host !== void 0 || base.port !== void 0) && !base.path) target.path = "/" + relative.path;
+						const baseHasAuthority = base.userinfo !== void 0 || base.host !== void 0 || base.port !== void 0;
+						if (baseHasAuthority && !base.path) target.path = "/" + relative.path;
 						else if (!base.path) target.path = relative.path;
 						else target.path = base.path.slice(0, base.path.lastIndexOf("/") + 1) + relative.path;
-						target.path = removeDotSegments(target.path);
+						target.path = base.scheme === void 0 && !baseHasAuthority && target.path[0] !== "/" ? removeDotSegmentsRelative(target.path) : removeDotSegments(target.path);
 					}
 					target.query = relative.query;
 				}
@@ -3995,17 +4036,18 @@ var require_fast_uri = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 		};
 		const options = Object.assign({}, opts);
 		const uriTokens = [];
-		if (component.scheme) component.scheme = decodeValidScheme(component.scheme);
+		if (component.scheme) component.scheme = validateScheme(component.scheme);
 		const schemeHandler = getSchemeHandler(options.scheme || component.scheme);
 		if (schemeHandler && schemeHandler.serialize) schemeHandler.serialize(component, options);
 		const hasAuthority = component.userinfo !== void 0 || component.host !== void 0 || component.port !== void 0;
-		const pathNoScheme = !options.skipEscape && component.scheme === void 0 && !hasAuthority;
+		const schemelessReference = (component.scheme === void 0 || options.reference === "suffix") && !hasAuthority;
+		const pathNoScheme = !options.skipEscape && schemelessReference;
 		if (component.path !== void 0) {
 			if (!options.skipEscape) component.path = serializePathEncoding(component.path, pathNoScheme);
 			else component.path = normalizePercentEncoding(component.path);
 		}
 		if (options.reference !== "suffix" && component.scheme) {
-			component.scheme = decodeValidScheme(component.scheme);
+			component.scheme = validateScheme(component.scheme);
 			uriTokens.push(component.scheme, ":");
 		}
 		const authority = recomposeAuthority(component);
@@ -4016,8 +4058,8 @@ var require_fast_uri = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 		}
 		if (component.path !== void 0) {
 			let s = component.path;
-			if (!options.absolutePath && (!schemeHandler || !schemeHandler.absolutePath)) s = removeDotSegments(s);
-			if (pathNoScheme) s = serializePathEncoding(s, true);
+			if (!options.absolutePath && (!schemeHandler || !schemeHandler.absolutePath)) s = schemelessReference && s[0] !== "/" ? removeDotSegmentsRelative(s) : removeDotSegments(s);
+			if (schemelessReference) s = serializePathEncoding(s, true);
 			if (authority === void 0 && s[0] === "/" && s[1] === "/") s = "/%2F" + s.slice(2);
 			uriTokens.push(s);
 		}
@@ -4081,13 +4123,48 @@ var require_fast_uri = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	* @returns {boolean} whether host conversion failed
 	*/
 	function canonicalizeHost(parsed, options, schemeHandler, isIP) {
-		if (!options.unicodeSupport && (!schemeHandler || !schemeHandler.unicodeSupport) && parsed.host && !isIPLiteral(parsed.host) && (options.domainHost || schemeHandler && schemeHandler.domainHost) && isIP === false && nonSimpleDomain(parsed.host)) try {
-			parsed.host = new URL("http://" + parsed.host).hostname;
-		} catch (e) {
-			parsed.error = parsed.error || "Host's domain name can not be converted to ASCII: " + e;
+		if (hasForbiddenDomainHost(parsed, options, schemeHandler, isIP)) {
+			parsed.error = parsed.error || MALFORMED_HOST_ERROR;
 			return true;
 		}
+		if (!options.unicodeSupport && (!schemeHandler || !schemeHandler.unicodeSupport) && parsed.host && !isIPLiteral(parsed.host) && (options.domainHost || schemeHandler && schemeHandler.domainHost) && isIP === false && nonSimpleDomain(parsed.host)) {
+			let url;
+			try {
+				url = new URL("http://" + parsed.host);
+			} catch (e) {
+				parsed.error = parsed.error || "Host's domain name can not be converted to ASCII: " + e;
+				return true;
+			}
+			if (!isHostOnlyURL(url)) {
+				parsed.error = parsed.error || MALFORMED_HOST_ERROR;
+				return true;
+			}
+			parsed.host = url.hostname;
+		}
 		return false;
+	}
+	/**
+	* Whether a domain host contains an ASCII character that RFC 3986 does not
+	* allow in a reg-name (unreserved, sub-delims, or pct-encoded). Such a host is
+	* rejected instead of being handed to the WHATWG URL parser, which would treat
+	* "@" as a userinfo delimiter (silently dropping the data before it) and strip
+	* TAB, LF, and CR. Non-ASCII characters remain allowed for IDNs.
+	*
+	* @param {import('./types/index').URIComponent} parsed
+	* @param {import('./types/index').Options} options
+	* @param {{ domainHost?: boolean }|undefined} schemeHandler
+	* @param {boolean} isIP
+	* @returns {boolean}
+	*/
+	function hasForbiddenDomainHost(parsed, options, schemeHandler, isIP) {
+		return Boolean(parsed.host && isIP === false && !isIPLiteral(parsed.host) && (options.domainHost || schemeHandler && schemeHandler.domainHost) && FORBIDDEN_DOMAIN_HOST_CHARACTER.test(parsed.host));
+	}
+	/**
+	* @param {URL} url
+	* @returns {boolean}
+	*/
+	function isHostOnlyURL(url) {
+		return url.username === "" && url.password === "" && url.port === "" && url.pathname === "/" && url.search === "" && url.hash === "" && url.hostname !== "";
 	}
 	/**
 	* @param {string} uri
@@ -4146,8 +4223,7 @@ var require_fast_uri = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 			parsed.query = matches[7];
 			parsed.fragment = matches[8];
 			if (parsed.scheme !== void 0) {
-				const decodedScheme = unescape(parsed.scheme);
-				if (VALID_SCHEME.test(decodedScheme)) parsed.scheme = decodedScheme.toLowerCase();
+				if (VALID_SCHEME.test(parsed.scheme)) parsed.scheme = parsed.scheme.toLowerCase();
 				else {
 					parsed.error = parsed.error || MALFORMED_SCHEME_ERROR;
 					malformedScheme = true;
@@ -4170,7 +4246,7 @@ var require_fast_uri = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 					malformedIPLiteral = hasIPLiteralBracket && (!bracketedIPLiteral || ipv6result.error === true);
 					parsed.host = isIP ? ipv6result.host : ipv6result.host.toLowerCase();
 					if (malformedIPLiteral) {
-						parsed.error = parsed.error || "URI host is malformed.";
+						parsed.error = parsed.error || MALFORMED_HOST_ERROR;
 						malformedAuthorityOrPort = true;
 					}
 				} else isIP = true;
@@ -4185,7 +4261,7 @@ var require_fast_uri = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 			if (uri.indexOf("%") !== -1 && parsed.host !== void 0 && !malformedIPLiteral) {
 				let host = isIP ? parsed.host : normalizePercentEncoding(parsed.host, true);
 				if (!isIP) host = normalizePercentEncoding(host.toLowerCase());
-				parsed.host = reescapeHostDelimiters(host, isIP);
+				parsed.host = isIP || options.scheme !== "null" ? reescapeHostDelimiters(host, isIP) : host;
 			}
 			if (!schemeHandler || schemeHandler && !schemeHandler.skipNormalize) {
 				if (parsed.path) parsed.path = normalizePathEncoding(parsed.path);
@@ -4268,7 +4344,7 @@ var require_fast_uri = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	module.exports.fastUri = fastUri;
 }));
 
-// node_modules/.store/ajv@8.20.0-Sm_HdGBII0pAI32gPogjeQ/node_modules/ajv/dist/runtime/uri.js
+// node_modules/.store/ajv@8.20.0-xnZCgYFhAmm6ZISfOswP4w/node_modules/ajv/dist/runtime/uri.js
 var require_uri = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	const uri = require_fast_uri();
@@ -4276,7 +4352,7 @@ var require_uri = /* @__PURE__ */ __commonJSMin(((exports) => {
 	exports.default = uri;
 }));
 
-// node_modules/.store/ajv@8.20.0-Sm_HdGBII0pAI32gPogjeQ/node_modules/ajv/dist/core.js
+// node_modules/.store/ajv@8.20.0-xnZCgYFhAmm6ZISfOswP4w/node_modules/ajv/dist/core.js
 var require_core$2 = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	exports.CodeGen = exports.Name = exports.nil = exports.stringify = exports.str = exports._ = exports.KeywordCxt = void 0;
@@ -4845,7 +4921,7 @@ var require_core$2 = /* @__PURE__ */ __commonJSMin(((exports) => {
 	}
 }));
 
-// node_modules/.store/ajv@8.20.0-Sm_HdGBII0pAI32gPogjeQ/node_modules/ajv/dist/vocabularies/core/ref.js
+// node_modules/.store/ajv@8.20.0-xnZCgYFhAmm6ZISfOswP4w/node_modules/ajv/dist/vocabularies/core/ref.js
 var require_ref = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	exports.callRef = exports.getValidate = void 0;
@@ -4952,7 +5028,7 @@ var require_ref = /* @__PURE__ */ __commonJSMin(((exports) => {
 	exports.default = def;
 }));
 
-// node_modules/.store/ajv-draft-04@1.0.0-joyYjBSTrz9gMnM5GaNOrg/node_modules/ajv-draft-04/dist/vocabulary/core.js
+// node_modules/.store/ajv-draft-04@1.0.0-d1WFL_ktpYutlp3-T3AoVQ/node_modules/ajv-draft-04/dist/vocabulary/core.js
 var require_core$1 = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	const core = [
@@ -4966,7 +5042,7 @@ var require_core$1 = /* @__PURE__ */ __commonJSMin(((exports) => {
 	exports.default = core;
 }));
 
-// node_modules/.store/ajv-draft-04@1.0.0-joyYjBSTrz9gMnM5GaNOrg/node_modules/ajv-draft-04/dist/vocabulary/validation/limitNumber.js
+// node_modules/.store/ajv-draft-04@1.0.0-d1WFL_ktpYutlp3-T3AoVQ/node_modules/ajv-draft-04/dist/vocabulary/validation/limitNumber.js
 var require_limitNumber$1 = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	const core_1 = require_core$2();
@@ -5020,7 +5096,7 @@ var require_limitNumber$1 = /* @__PURE__ */ __commonJSMin(((exports) => {
 	exports.default = def;
 }));
 
-// node_modules/.store/ajv-draft-04@1.0.0-joyYjBSTrz9gMnM5GaNOrg/node_modules/ajv-draft-04/dist/vocabulary/validation/limitNumberExclusive.js
+// node_modules/.store/ajv-draft-04@1.0.0-d1WFL_ktpYutlp3-T3AoVQ/node_modules/ajv-draft-04/dist/vocabulary/validation/limitNumberExclusive.js
 var require_limitNumberExclusive = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	const KWDs = {
@@ -5039,7 +5115,7 @@ var require_limitNumberExclusive = /* @__PURE__ */ __commonJSMin(((exports) => {
 	exports.default = def;
 }));
 
-// node_modules/.store/ajv@8.20.0-Sm_HdGBII0pAI32gPogjeQ/node_modules/ajv/dist/vocabularies/validation/multipleOf.js
+// node_modules/.store/ajv@8.20.0-xnZCgYFhAmm6ZISfOswP4w/node_modules/ajv/dist/vocabularies/validation/multipleOf.js
 var require_multipleOf = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	const codegen_1 = require_codegen();
@@ -5063,7 +5139,7 @@ var require_multipleOf = /* @__PURE__ */ __commonJSMin(((exports) => {
 	exports.default = def;
 }));
 
-// node_modules/.store/ajv@8.20.0-Sm_HdGBII0pAI32gPogjeQ/node_modules/ajv/dist/runtime/ucs2length.js
+// node_modules/.store/ajv@8.20.0-xnZCgYFhAmm6ZISfOswP4w/node_modules/ajv/dist/runtime/ucs2length.js
 var require_ucs2length = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	function ucs2length(str) {
@@ -5085,7 +5161,7 @@ var require_ucs2length = /* @__PURE__ */ __commonJSMin(((exports) => {
 	ucs2length.code = "require(\"ajv/dist/runtime/ucs2length\").default";
 }));
 
-// node_modules/.store/ajv@8.20.0-Sm_HdGBII0pAI32gPogjeQ/node_modules/ajv/dist/vocabularies/validation/limitLength.js
+// node_modules/.store/ajv@8.20.0-xnZCgYFhAmm6ZISfOswP4w/node_modules/ajv/dist/vocabularies/validation/limitLength.js
 var require_limitLength = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	const codegen_1 = require_codegen();
@@ -5113,7 +5189,7 @@ var require_limitLength = /* @__PURE__ */ __commonJSMin(((exports) => {
 	exports.default = def;
 }));
 
-// node_modules/.store/ajv@8.20.0-Sm_HdGBII0pAI32gPogjeQ/node_modules/ajv/dist/vocabularies/validation/pattern.js
+// node_modules/.store/ajv@8.20.0-xnZCgYFhAmm6ZISfOswP4w/node_modules/ajv/dist/vocabularies/validation/pattern.js
 var require_pattern = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	const code_1 = require_code();
@@ -5146,7 +5222,7 @@ var require_pattern = /* @__PURE__ */ __commonJSMin(((exports) => {
 	exports.default = def;
 }));
 
-// node_modules/.store/ajv@8.20.0-Sm_HdGBII0pAI32gPogjeQ/node_modules/ajv/dist/vocabularies/validation/limitProperties.js
+// node_modules/.store/ajv@8.20.0-xnZCgYFhAmm6ZISfOswP4w/node_modules/ajv/dist/vocabularies/validation/limitProperties.js
 var require_limitProperties = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	const codegen_1 = require_codegen();
@@ -5171,7 +5247,7 @@ var require_limitProperties = /* @__PURE__ */ __commonJSMin(((exports) => {
 	exports.default = def;
 }));
 
-// node_modules/.store/ajv@8.20.0-Sm_HdGBII0pAI32gPogjeQ/node_modules/ajv/dist/vocabularies/validation/required.js
+// node_modules/.store/ajv@8.20.0-xnZCgYFhAmm6ZISfOswP4w/node_modules/ajv/dist/vocabularies/validation/required.js
 var require_required = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	const code_1 = require_code();
@@ -5238,7 +5314,7 @@ var require_required = /* @__PURE__ */ __commonJSMin(((exports) => {
 	exports.default = def;
 }));
 
-// node_modules/.store/ajv@8.20.0-Sm_HdGBII0pAI32gPogjeQ/node_modules/ajv/dist/vocabularies/validation/limitItems.js
+// node_modules/.store/ajv@8.20.0-xnZCgYFhAmm6ZISfOswP4w/node_modules/ajv/dist/vocabularies/validation/limitItems.js
 var require_limitItems = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	const codegen_1 = require_codegen();
@@ -5263,7 +5339,7 @@ var require_limitItems = /* @__PURE__ */ __commonJSMin(((exports) => {
 	exports.default = def;
 }));
 
-// node_modules/.store/ajv@8.20.0-Sm_HdGBII0pAI32gPogjeQ/node_modules/ajv/dist/runtime/equal.js
+// node_modules/.store/ajv@8.20.0-xnZCgYFhAmm6ZISfOswP4w/node_modules/ajv/dist/runtime/equal.js
 var require_equal = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	const equal = require_fast_deep_equal();
@@ -5271,7 +5347,7 @@ var require_equal = /* @__PURE__ */ __commonJSMin(((exports) => {
 	exports.default = equal;
 }));
 
-// node_modules/.store/ajv@8.20.0-Sm_HdGBII0pAI32gPogjeQ/node_modules/ajv/dist/vocabularies/validation/uniqueItems.js
+// node_modules/.store/ajv@8.20.0-xnZCgYFhAmm6ZISfOswP4w/node_modules/ajv/dist/vocabularies/validation/uniqueItems.js
 var require_uniqueItems = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	const dataType_1 = require_dataType();
@@ -5335,7 +5411,7 @@ var require_uniqueItems = /* @__PURE__ */ __commonJSMin(((exports) => {
 	exports.default = def;
 }));
 
-// node_modules/.store/ajv@8.20.0-Sm_HdGBII0pAI32gPogjeQ/node_modules/ajv/dist/vocabularies/validation/const.js
+// node_modules/.store/ajv@8.20.0-xnZCgYFhAmm6ZISfOswP4w/node_modules/ajv/dist/vocabularies/validation/const.js
 var require_const = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	const codegen_1 = require_codegen();
@@ -5357,7 +5433,7 @@ var require_const = /* @__PURE__ */ __commonJSMin(((exports) => {
 	exports.default = def;
 }));
 
-// node_modules/.store/ajv@8.20.0-Sm_HdGBII0pAI32gPogjeQ/node_modules/ajv/dist/vocabularies/validation/enum.js
+// node_modules/.store/ajv@8.20.0-xnZCgYFhAmm6ZISfOswP4w/node_modules/ajv/dist/vocabularies/validation/enum.js
 var require_enum = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	const codegen_1 = require_codegen();
@@ -5401,7 +5477,7 @@ var require_enum = /* @__PURE__ */ __commonJSMin(((exports) => {
 	exports.default = def;
 }));
 
-// node_modules/.store/ajv-draft-04@1.0.0-joyYjBSTrz9gMnM5GaNOrg/node_modules/ajv-draft-04/dist/vocabulary/validation/index.js
+// node_modules/.store/ajv-draft-04@1.0.0-d1WFL_ktpYutlp3-T3AoVQ/node_modules/ajv-draft-04/dist/vocabulary/validation/index.js
 var require_validation$1 = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	const limitNumber_1 = require_limitNumber$1();
@@ -5439,7 +5515,7 @@ var require_validation$1 = /* @__PURE__ */ __commonJSMin(((exports) => {
 	exports.default = validation;
 }));
 
-// node_modules/.store/ajv@8.20.0-Sm_HdGBII0pAI32gPogjeQ/node_modules/ajv/dist/vocabularies/applicator/additionalItems.js
+// node_modules/.store/ajv@8.20.0-xnZCgYFhAmm6ZISfOswP4w/node_modules/ajv/dist/vocabularies/applicator/additionalItems.js
 var require_additionalItems = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	exports.validateAdditionalItems = void 0;
@@ -5491,7 +5567,7 @@ var require_additionalItems = /* @__PURE__ */ __commonJSMin(((exports) => {
 	exports.default = def;
 }));
 
-// node_modules/.store/ajv@8.20.0-Sm_HdGBII0pAI32gPogjeQ/node_modules/ajv/dist/vocabularies/applicator/items.js
+// node_modules/.store/ajv@8.20.0-xnZCgYFhAmm6ZISfOswP4w/node_modules/ajv/dist/vocabularies/applicator/items.js
 var require_items = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	exports.validateTuple = void 0;
@@ -5544,7 +5620,7 @@ var require_items = /* @__PURE__ */ __commonJSMin(((exports) => {
 	exports.default = def;
 }));
 
-// node_modules/.store/ajv@8.20.0-Sm_HdGBII0pAI32gPogjeQ/node_modules/ajv/dist/vocabularies/applicator/prefixItems.js
+// node_modules/.store/ajv@8.20.0-xnZCgYFhAmm6ZISfOswP4w/node_modules/ajv/dist/vocabularies/applicator/prefixItems.js
 var require_prefixItems = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	const items_1 = require_items();
@@ -5558,7 +5634,7 @@ var require_prefixItems = /* @__PURE__ */ __commonJSMin(((exports) => {
 	exports.default = def;
 }));
 
-// node_modules/.store/ajv@8.20.0-Sm_HdGBII0pAI32gPogjeQ/node_modules/ajv/dist/vocabularies/applicator/items2020.js
+// node_modules/.store/ajv@8.20.0-xnZCgYFhAmm6ZISfOswP4w/node_modules/ajv/dist/vocabularies/applicator/items2020.js
 var require_items2020 = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	const codegen_1 = require_codegen();
@@ -5586,7 +5662,7 @@ var require_items2020 = /* @__PURE__ */ __commonJSMin(((exports) => {
 	exports.default = def;
 }));
 
-// node_modules/.store/ajv@8.20.0-Sm_HdGBII0pAI32gPogjeQ/node_modules/ajv/dist/vocabularies/applicator/contains.js
+// node_modules/.store/ajv@8.20.0-xnZCgYFhAmm6ZISfOswP4w/node_modules/ajv/dist/vocabularies/applicator/contains.js
 var require_contains = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	const codegen_1 = require_codegen();
@@ -5671,7 +5747,7 @@ var require_contains = /* @__PURE__ */ __commonJSMin(((exports) => {
 	exports.default = def;
 }));
 
-// node_modules/.store/ajv@8.20.0-Sm_HdGBII0pAI32gPogjeQ/node_modules/ajv/dist/vocabularies/applicator/dependencies.js
+// node_modules/.store/ajv@8.20.0-xnZCgYFhAmm6ZISfOswP4w/node_modules/ajv/dist/vocabularies/applicator/dependencies.js
 var require_dependencies = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	exports.validateSchemaDeps = exports.validatePropertyDeps = exports.error = void 0;
@@ -5752,7 +5828,7 @@ var require_dependencies = /* @__PURE__ */ __commonJSMin(((exports) => {
 	exports.default = def;
 }));
 
-// node_modules/.store/ajv@8.20.0-Sm_HdGBII0pAI32gPogjeQ/node_modules/ajv/dist/vocabularies/applicator/propertyNames.js
+// node_modules/.store/ajv@8.20.0-xnZCgYFhAmm6ZISfOswP4w/node_modules/ajv/dist/vocabularies/applicator/propertyNames.js
 var require_propertyNames = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	const codegen_1 = require_codegen();
@@ -5789,7 +5865,7 @@ var require_propertyNames = /* @__PURE__ */ __commonJSMin(((exports) => {
 	exports.default = def;
 }));
 
-// node_modules/.store/ajv@8.20.0-Sm_HdGBII0pAI32gPogjeQ/node_modules/ajv/dist/vocabularies/applicator/additionalProperties.js
+// node_modules/.store/ajv@8.20.0-xnZCgYFhAmm6ZISfOswP4w/node_modules/ajv/dist/vocabularies/applicator/additionalProperties.js
 var require_additionalProperties = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	const code_1 = require_code();
@@ -5879,7 +5955,7 @@ var require_additionalProperties = /* @__PURE__ */ __commonJSMin(((exports) => {
 	exports.default = def;
 }));
 
-// node_modules/.store/ajv@8.20.0-Sm_HdGBII0pAI32gPogjeQ/node_modules/ajv/dist/vocabularies/applicator/properties.js
+// node_modules/.store/ajv@8.20.0-xnZCgYFhAmm6ZISfOswP4w/node_modules/ajv/dist/vocabularies/applicator/properties.js
 var require_properties = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	const validate_1 = require_validate();
@@ -5925,7 +6001,7 @@ var require_properties = /* @__PURE__ */ __commonJSMin(((exports) => {
 	exports.default = def;
 }));
 
-// node_modules/.store/ajv@8.20.0-Sm_HdGBII0pAI32gPogjeQ/node_modules/ajv/dist/vocabularies/applicator/patternProperties.js
+// node_modules/.store/ajv@8.20.0-xnZCgYFhAmm6ZISfOswP4w/node_modules/ajv/dist/vocabularies/applicator/patternProperties.js
 var require_patternProperties = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	const code_1 = require_code();
@@ -5981,7 +6057,7 @@ var require_patternProperties = /* @__PURE__ */ __commonJSMin(((exports) => {
 	exports.default = def;
 }));
 
-// node_modules/.store/ajv@8.20.0-Sm_HdGBII0pAI32gPogjeQ/node_modules/ajv/dist/vocabularies/applicator/not.js
+// node_modules/.store/ajv@8.20.0-xnZCgYFhAmm6ZISfOswP4w/node_modules/ajv/dist/vocabularies/applicator/not.js
 var require_not = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	const util_1 = require_util();
@@ -6009,7 +6085,7 @@ var require_not = /* @__PURE__ */ __commonJSMin(((exports) => {
 	exports.default = def;
 }));
 
-// node_modules/.store/ajv@8.20.0-Sm_HdGBII0pAI32gPogjeQ/node_modules/ajv/dist/vocabularies/applicator/anyOf.js
+// node_modules/.store/ajv@8.20.0-xnZCgYFhAmm6ZISfOswP4w/node_modules/ajv/dist/vocabularies/applicator/anyOf.js
 var require_anyOf = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	const def = {
@@ -6022,7 +6098,7 @@ var require_anyOf = /* @__PURE__ */ __commonJSMin(((exports) => {
 	exports.default = def;
 }));
 
-// node_modules/.store/ajv@8.20.0-Sm_HdGBII0pAI32gPogjeQ/node_modules/ajv/dist/vocabularies/applicator/oneOf.js
+// node_modules/.store/ajv@8.20.0-xnZCgYFhAmm6ZISfOswP4w/node_modules/ajv/dist/vocabularies/applicator/oneOf.js
 var require_oneOf = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	const codegen_1 = require_codegen();
@@ -6069,7 +6145,7 @@ var require_oneOf = /* @__PURE__ */ __commonJSMin(((exports) => {
 	exports.default = def;
 }));
 
-// node_modules/.store/ajv@8.20.0-Sm_HdGBII0pAI32gPogjeQ/node_modules/ajv/dist/vocabularies/applicator/allOf.js
+// node_modules/.store/ajv@8.20.0-xnZCgYFhAmm6ZISfOswP4w/node_modules/ajv/dist/vocabularies/applicator/allOf.js
 var require_allOf = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	const util_1 = require_util();
@@ -6095,7 +6171,7 @@ var require_allOf = /* @__PURE__ */ __commonJSMin(((exports) => {
 	exports.default = def;
 }));
 
-// node_modules/.store/ajv@8.20.0-Sm_HdGBII0pAI32gPogjeQ/node_modules/ajv/dist/vocabularies/applicator/if.js
+// node_modules/.store/ajv@8.20.0-xnZCgYFhAmm6ZISfOswP4w/node_modules/ajv/dist/vocabularies/applicator/if.js
 var require_if = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	const codegen_1 = require_codegen();
@@ -6152,7 +6228,7 @@ var require_if = /* @__PURE__ */ __commonJSMin(((exports) => {
 	exports.default = def;
 }));
 
-// node_modules/.store/ajv@8.20.0-Sm_HdGBII0pAI32gPogjeQ/node_modules/ajv/dist/vocabularies/applicator/thenElse.js
+// node_modules/.store/ajv@8.20.0-xnZCgYFhAmm6ZISfOswP4w/node_modules/ajv/dist/vocabularies/applicator/thenElse.js
 var require_thenElse = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	const util_1 = require_util();
@@ -6166,7 +6242,7 @@ var require_thenElse = /* @__PURE__ */ __commonJSMin(((exports) => {
 	exports.default = def;
 }));
 
-// node_modules/.store/ajv@8.20.0-Sm_HdGBII0pAI32gPogjeQ/node_modules/ajv/dist/vocabularies/applicator/index.js
+// node_modules/.store/ajv@8.20.0-xnZCgYFhAmm6ZISfOswP4w/node_modules/ajv/dist/vocabularies/applicator/index.js
 var require_applicator = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	const additionalItems_1 = require_additionalItems();
@@ -6207,7 +6283,7 @@ var require_applicator = /* @__PURE__ */ __commonJSMin(((exports) => {
 	exports.default = getApplicator;
 }));
 
-// node_modules/.store/ajv@8.20.0-Sm_HdGBII0pAI32gPogjeQ/node_modules/ajv/dist/vocabularies/format/format.js
+// node_modules/.store/ajv@8.20.0-xnZCgYFhAmm6ZISfOswP4w/node_modules/ajv/dist/vocabularies/format/format.js
 var require_format$1 = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	const codegen_1 = require_codegen();
@@ -6296,14 +6372,14 @@ var require_format$1 = /* @__PURE__ */ __commonJSMin(((exports) => {
 	exports.default = def;
 }));
 
-// node_modules/.store/ajv@8.20.0-Sm_HdGBII0pAI32gPogjeQ/node_modules/ajv/dist/vocabularies/format/index.js
+// node_modules/.store/ajv@8.20.0-xnZCgYFhAmm6ZISfOswP4w/node_modules/ajv/dist/vocabularies/format/index.js
 var require_format = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	const format = [require_format$1().default];
 	exports.default = format;
 }));
 
-// node_modules/.store/ajv-draft-04@1.0.0-joyYjBSTrz9gMnM5GaNOrg/node_modules/ajv-draft-04/dist/vocabulary/draft4.js
+// node_modules/.store/ajv-draft-04@1.0.0-d1WFL_ktpYutlp3-T3AoVQ/node_modules/ajv-draft-04/dist/vocabulary/draft4.js
 var require_draft4 = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	const core_1 = require_core$1();
@@ -6324,7 +6400,7 @@ var require_draft4 = /* @__PURE__ */ __commonJSMin(((exports) => {
 	exports.default = draft4Vocabularies;
 }));
 
-// node_modules/.store/ajv@8.20.0-Sm_HdGBII0pAI32gPogjeQ/node_modules/ajv/dist/vocabularies/discriminator/types.js
+// node_modules/.store/ajv@8.20.0-xnZCgYFhAmm6ZISfOswP4w/node_modules/ajv/dist/vocabularies/discriminator/types.js
 var require_types = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	exports.DiscrError = void 0;
@@ -6335,7 +6411,7 @@ var require_types = /* @__PURE__ */ __commonJSMin(((exports) => {
 	})(DiscrError || (exports.DiscrError = DiscrError = {}));
 }));
 
-// node_modules/.store/ajv@8.20.0-Sm_HdGBII0pAI32gPogjeQ/node_modules/ajv/dist/vocabularies/discriminator/index.js
+// node_modules/.store/ajv@8.20.0-xnZCgYFhAmm6ZISfOswP4w/node_modules/ajv/dist/vocabularies/discriminator/index.js
 var require_discriminator = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	const codegen_1 = require_codegen();
@@ -6429,7 +6505,7 @@ var require_discriminator = /* @__PURE__ */ __commonJSMin(((exports) => {
 	exports.default = def;
 }));
 
-// node_modules/.store/ajv-draft-04@1.0.0-joyYjBSTrz9gMnM5GaNOrg/node_modules/ajv-draft-04/dist/refs/json-schema-draft-04.json
+// node_modules/.store/ajv-draft-04@1.0.0-d1WFL_ktpYutlp3-T3AoVQ/node_modules/ajv-draft-04/dist/refs/json-schema-draft-04.json
 var require_json_schema_draft_04 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	module.exports = {
 		"id": "http://json-schema.org/draft-04/schema#",
@@ -6560,7 +6636,7 @@ var require_json_schema_draft_04 = /* @__PURE__ */ __commonJSMin(((exports, modu
 	};
 }));
 
-// node_modules/.store/ajv-draft-04@1.0.0-joyYjBSTrz9gMnM5GaNOrg/node_modules/ajv-draft-04/dist/index.js
+// node_modules/.store/ajv-draft-04@1.0.0-d1WFL_ktpYutlp3-T3AoVQ/node_modules/ajv-draft-04/dist/index.js
 var require_dist$1 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	exports.CodeGen = exports.Name = exports.nil = exports.stringify = exports.str = exports._ = exports.KeywordCxt = void 0;
@@ -6642,7 +6718,7 @@ var require_dist$1 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	});
 }));
 
-// node_modules/.store/ajv-formats@3.0.1-bzwSgpJXIxM-cV51Zu75YA/node_modules/ajv-formats/dist/formats.js
+// node_modules/.store/ajv-formats@3.0.1-qi3NbyYR8Irm7Z7diYvZgg/node_modules/ajv-formats/dist/formats.js
 var require_formats = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	exports.formatNames = exports.fastFormats = exports.fullFormats = void 0;
@@ -6830,7 +6906,7 @@ var require_formats = /* @__PURE__ */ __commonJSMin(((exports) => {
 	}
 }));
 
-// node_modules/.store/ajv@8.20.0-Sm_HdGBII0pAI32gPogjeQ/node_modules/ajv/dist/vocabularies/core/id.js
+// node_modules/.store/ajv@8.20.0-xnZCgYFhAmm6ZISfOswP4w/node_modules/ajv/dist/vocabularies/core/id.js
 var require_id = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	const def = {
@@ -6842,7 +6918,7 @@ var require_id = /* @__PURE__ */ __commonJSMin(((exports) => {
 	exports.default = def;
 }));
 
-// node_modules/.store/ajv@8.20.0-Sm_HdGBII0pAI32gPogjeQ/node_modules/ajv/dist/vocabularies/core/index.js
+// node_modules/.store/ajv@8.20.0-xnZCgYFhAmm6ZISfOswP4w/node_modules/ajv/dist/vocabularies/core/index.js
 var require_core = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	const id_1 = require_id();
@@ -6860,7 +6936,7 @@ var require_core = /* @__PURE__ */ __commonJSMin(((exports) => {
 	exports.default = core;
 }));
 
-// node_modules/.store/ajv@8.20.0-Sm_HdGBII0pAI32gPogjeQ/node_modules/ajv/dist/vocabularies/validation/limitNumber.js
+// node_modules/.store/ajv@8.20.0-xnZCgYFhAmm6ZISfOswP4w/node_modules/ajv/dist/vocabularies/validation/limitNumber.js
 var require_limitNumber = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	const codegen_1 = require_codegen();
@@ -6904,7 +6980,7 @@ var require_limitNumber = /* @__PURE__ */ __commonJSMin(((exports) => {
 	exports.default = def;
 }));
 
-// node_modules/.store/ajv@8.20.0-Sm_HdGBII0pAI32gPogjeQ/node_modules/ajv/dist/vocabularies/validation/index.js
+// node_modules/.store/ajv@8.20.0-xnZCgYFhAmm6ZISfOswP4w/node_modules/ajv/dist/vocabularies/validation/index.js
 var require_validation = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	const limitNumber_1 = require_limitNumber();
@@ -6940,7 +7016,7 @@ var require_validation = /* @__PURE__ */ __commonJSMin(((exports) => {
 	exports.default = validation;
 }));
 
-// node_modules/.store/ajv@8.20.0-Sm_HdGBII0pAI32gPogjeQ/node_modules/ajv/dist/vocabularies/metadata.js
+// node_modules/.store/ajv@8.20.0-xnZCgYFhAmm6ZISfOswP4w/node_modules/ajv/dist/vocabularies/metadata.js
 var require_metadata = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	exports.contentVocabulary = exports.metadataVocabulary = void 0;
@@ -6960,7 +7036,7 @@ var require_metadata = /* @__PURE__ */ __commonJSMin(((exports) => {
 	];
 }));
 
-// node_modules/.store/ajv@8.20.0-Sm_HdGBII0pAI32gPogjeQ/node_modules/ajv/dist/vocabularies/draft7.js
+// node_modules/.store/ajv@8.20.0-xnZCgYFhAmm6ZISfOswP4w/node_modules/ajv/dist/vocabularies/draft7.js
 var require_draft7 = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	const core_1 = require_core();
@@ -6979,7 +7055,7 @@ var require_draft7 = /* @__PURE__ */ __commonJSMin(((exports) => {
 	exports.default = draft7Vocabularies;
 }));
 
-// node_modules/.store/ajv@8.20.0-Sm_HdGBII0pAI32gPogjeQ/node_modules/ajv/dist/refs/json-schema-draft-07.json
+// node_modules/.store/ajv@8.20.0-xnZCgYFhAmm6ZISfOswP4w/node_modules/ajv/dist/refs/json-schema-draft-07.json
 var require_json_schema_draft_07 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	module.exports = {
 		"$schema": "http://json-schema.org/draft-07/schema#",
@@ -7117,7 +7193,7 @@ var require_json_schema_draft_07 = /* @__PURE__ */ __commonJSMin(((exports, modu
 	};
 }));
 
-// node_modules/.store/ajv@8.20.0-Sm_HdGBII0pAI32gPogjeQ/node_modules/ajv/dist/ajv.js
+// node_modules/.store/ajv@8.20.0-xnZCgYFhAmm6ZISfOswP4w/node_modules/ajv/dist/ajv.js
 var require_ajv = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	exports.MissingRefError = exports.ValidationError = exports.CodeGen = exports.Name = exports.nil = exports.stringify = exports.str = exports._ = exports.KeywordCxt = exports.Ajv = void 0;
@@ -7209,7 +7285,7 @@ var require_ajv = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	});
 }));
 
-// node_modules/.store/ajv-formats@3.0.1-bzwSgpJXIxM-cV51Zu75YA/node_modules/ajv-formats/dist/limit.js
+// node_modules/.store/ajv-formats@3.0.1-qi3NbyYR8Irm7Z7diYvZgg/node_modules/ajv-formats/dist/limit.js
 var require_limit = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	exports.formatLimitDefinition = void 0;
@@ -7288,7 +7364,7 @@ var require_limit = /* @__PURE__ */ __commonJSMin(((exports) => {
 	exports.default = formatLimitPlugin;
 }));
 
-// node_modules/.store/ajv-formats@3.0.1-bzwSgpJXIxM-cV51Zu75YA/node_modules/ajv-formats/dist/index.js
+// node_modules/.store/ajv-formats@3.0.1-qi3NbyYR8Irm7Z7diYvZgg/node_modules/ajv-formats/dist/index.js
 var require_dist = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	const formats_1 = require_formats();
