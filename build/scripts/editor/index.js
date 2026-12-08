@@ -96643,7 +96643,7 @@ If there's a particular need for this, please submit a feature request at https:
 				postLink: post.link,
 				permalinkPrefix: permalinkParts?.prefix,
 				permalinkSuffix: permalinkParts?.suffix,
-				permalink: (0, _wordpress_url.safeDecodeURIComponent)(select(store).getPermalink())
+				permalink: (0, _wordpress_url.safeDecodeURIComponent)(select(store).getPermalink() ?? "")
 			};
 		}, []);
 		const { editPost } = (0, _wordpress_data.useDispatch)(store);
@@ -96774,7 +96774,7 @@ If there's a particular need for this, please submit a feature request at https:
 	*/
 	function usePostURLLabel() {
 		const postLink = (0, _wordpress_data.useSelect)((select) => select(store).getPermalink(), []);
-		return (0, _wordpress_url.filterURLForDisplay)((0, _wordpress_url.safeDecodeURIComponent)(postLink));
+		return (0, _wordpress_url.filterURLForDisplay)((0, _wordpress_url.safeDecodeURIComponent)(postLink ?? ""));
 	}
 
 // packages/editor/build-module/components/post-url/panel.mjs
