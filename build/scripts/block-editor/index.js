@@ -62239,7 +62239,10 @@ Icon: ButtonIcon });
 	}
 
 // packages/block-editor/build-module/components/block-list/use-block-props/index.mjs
-/**
+	function isNegativeMargin(value) {
+		return typeof value === "number" ? value < 0 : value?.startsWith("-") === true;
+	}
+	/**
 	* Returns a ref that inserts a ghost block when the user enters it: the
 	* same block object the ghost has rendered from all along, so nothing
 	* about the element changes. Native listeners, so blocks' own handlers
@@ -62361,8 +62364,8 @@ Icon: ButtonIcon });
 			"--wp-admin-theme-color--rgb": "var(--wp-block-synced-color--rgb)"
 		} : {};
 		if (blockApiVersion < 2 && clientId === blockEditContext.clientId) (0, _wordpress_warning.default)(`Block type "${name}" must support API version 2 or higher to work correctly with "useBlockProps" method.`);
-		let hasNegativeMargin = false;
-		if (wrapperProps?.style?.marginTop?.charAt(0) === "-" || wrapperProps?.style?.marginBottom?.charAt(0) === "-" || wrapperProps?.style?.marginLeft?.charAt(0) === "-" || wrapperProps?.style?.marginRight?.charAt(0) === "-") hasNegativeMargin = true;
+		const style = wrapperProps?.style;
+		const hasNegativeMargin = isNegativeMargin(style?.marginTop) || isNegativeMargin(style?.marginBottom) || isNegativeMargin(style?.marginLeft) || isNegativeMargin(style?.marginRight);
 		return {
 			tabIndex: blockEditingMode === "disabled" ? -1 : 0,
 			draggable: canMove && !hasChildSelected ? true : void 0,
