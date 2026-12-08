@@ -1,4 +1,4 @@
-(function(exports, _wordpress_blocks, _wordpress_element, _wordpress_data, _wordpress_compose, _wordpress_hooks, _wordpress_deprecated, _wordpress_is_shallow_equal, _wordpress_i18n, _wordpress_private_apis, _wordpress_primitives, react_jsx_runtime, _wordpress_rich_text, _wordpress_block_serialization_default_parser, _wordpress_style_engine, _wordpress_a11y, _wordpress_notices, _wordpress_components, react, _wordpress_warning, _wordpress_url, _wordpress_dom, _wordpress_blob, _wordpress_keycodes, _wordpress_preferences, _wordpress_token_list, _wordpress_upload_media, _wordpress_keyboard_shortcuts, react_dom, _wordpress_html_entities, _wordpress_priority_queue, _wordpress_escape_html, _wordpress_date, _wordpress_commands) {
+(function(exports, _wordpress_blocks, _wordpress_element, _wordpress_data, _wordpress_compose, _wordpress_hooks, _wordpress_deprecated, _wordpress_is_shallow_equal, _wordpress_i18n, _wordpress_private_apis, _wordpress_primitives, react_jsx_runtime, _wordpress_rich_text, _wordpress_block_serialization_default_parser, _wordpress_style_engine, _wordpress_a11y, _wordpress_notices, _wordpress_components, react, _wordpress_warning, _wordpress_url, _wordpress_dom, _wordpress_blob, _wordpress_keycodes, _wordpress_preferences, _wordpress_token_list, _wordpress_upload_media, _wordpress_keyboard_shortcuts, _wordpress_html_entities, react_dom, _wordpress_priority_queue, _wordpress_escape_html, _wordpress_date, _wordpress_commands) {
 
 "use strict";
 // \0rolldown/runtime.js
@@ -62797,7 +62797,7 @@ Icon: ButtonIcon });
 	}
 	const FilteredBlockListBlock = (0, _wordpress_components.withFilters)("editor.BlockListBlock")(BlockListBlock);
 	function BlockListBlockProvider(props) {
-		const { clientId, rootClientId, ghostBlock } = props;
+		const { clientId, rootClientId, ghostBlock, ghostAttributes } = props;
 		const registry = (0, _wordpress_data.useRegistry)();
 		const dispatchProps = (0, _wordpress_element.useMemo)(() => mapDispatchToProps(registry.dispatch, {
 			clientId,
@@ -62817,7 +62817,7 @@ Icon: ButtonIcon });
 			const blockWithoutAttributes = getBlockWithoutAttributes(clientId) ?? (clientId === ghostBlockWithoutAttributes?.clientId ? ghostBlockWithoutAttributes : void 0);
 			if (!blockWithoutAttributes) return;
 			const { hasBlockSupport: _hasBlockSupport, getActiveBlockVariation, getAllBlockBindingsSources } = unlock$1(select(_wordpress_blocks.store));
-			const attributes = getBlockAttributes(clientId) ?? ghostBlock?.attributes;
+			const attributes = getBlockAttributes(clientId) ?? ghostAttributes;
 			const { name: blockName, isValid } = blockWithoutAttributes;
 			const blockType = (0, _wordpress_blocks.getBlockType)(blockName);
 			const { supportsLayout, isPreviewMode, __experimentalBlockBindingsSupportedAttributes } = getSettings();
@@ -62892,7 +62892,7 @@ Icon: ButtonIcon });
 		}, [
 			clientId,
 			rootClientId,
-			ghostBlock,
+			ghostAttributes,
 			ghostBlockWithoutAttributes
 		]);
 		const currentViewport = (0, _wordpress_element.useContext)(CurrentViewport);
@@ -93196,7 +93196,7 @@ If there's a particular need for this, please submit a feature request at https:
 	function Items({ placeholder, rootClientId, renderAppender: CustomAppender, __experimentalAppenderTagName, layout = defaultLayout }) {
 		const hasAppender = CustomAppender !== false;
 		const hasCustomAppender = !!CustomAppender;
-		const { order, isZoomOut, selectedBlocks, visibleBlocks, ghostBlockName, ghostBlockAttributes, shouldRenderAppender } = (0, _wordpress_data.useSelect)((select) => {
+		const { order, isZoomOut, selectedBlocks, visibleBlocks, ghostBlockName, ghostBlockAttributes, bodyPlaceholder, shouldRenderAppender } = (0, _wordpress_data.useSelect)((select) => {
 			const { getSettings, getBlockOrder, getSelectedBlockClientIds, __unstableGetVisibleBlocks, getTemplateLock, getBlockEditingMode, isSectionBlock, isContainerInsertableToInContentOnlyMode, getBlockName, getBlockListSettings, isZoomOut: _isZoomOut, canInsertBlockType } = unlock$1(select(store));
 			const _order = getBlockOrder(rootClientId);
 			if (getSettings().isPreviewMode) return {
@@ -93226,6 +93226,7 @@ If there's a particular need for this, please submit a feature request at https:
 				isZoomOut: _isZoomOut(),
 				ghostBlockName: appenderAllowed ? _ghostBlockName : void 0,
 				ghostBlockAttributes: _ghostBlockAttributes,
+				bodyPlaceholder: getSettings().bodyPlaceholder,
 				shouldRenderAppender: appenderAllowed && (hasCustomAppender || hasSelectedRoot || showRootAppender)
 			};
 		}, [
@@ -93233,7 +93234,20 @@ If there's a particular need for this, please submit a feature request at https:
 			hasAppender,
 			hasCustomAppender
 		]);
-		const ghostBlock = (0, _wordpress_element.useMemo)(() => ghostBlockName ? (0, _wordpress_blocks.createBlock)(ghostBlockName, ghostBlockAttributes) : null, [ghostBlockName, ghostBlockAttributes]);
+		const { ghostBlock, ghostAttributes } = (0, _wordpress_element.useMemo)(() => {
+			const block = ghostBlockName ? (0, _wordpress_blocks.createBlock)(ghostBlockName, ghostBlockAttributes) : void 0;
+			return {
+				ghostBlock: block,
+				ghostAttributes: block && {
+					placeholder: bodyPlaceholder && (0, _wordpress_html_entities.decodeEntities)(bodyPlaceholder),
+					...block.attributes
+				}
+			};
+		}, [
+			ghostBlockName,
+			ghostBlockAttributes,
+			bodyPlaceholder
+		]);
 		const showGhost = !!ghostBlock;
 		const items = showGhost ? [...order, ghostBlock.clientId] : order;
 		return /* @__PURE__ */ (0, react_jsx_runtime.jsxs)(LayoutProvider, {
@@ -93250,7 +93264,8 @@ If there's a particular need for this, please submit a feature request at https:
 						/* @__PURE__ */ (0, react_jsx_runtime.jsx)(block_default$1, {
 							rootClientId,
 							clientId,
-							ghostBlock: clientId === ghostBlock?.clientId ? ghostBlock : void 0
+							ghostBlock: clientId === ghostBlock?.clientId ? ghostBlock : void 0,
+							ghostAttributes: clientId === ghostBlock?.clientId ? ghostAttributes : void 0
 						}),
 						isZoomOut && /* @__PURE__ */ (0, react_jsx_runtime.jsx)(ZoomOutSeparator, {
 							clientId,
@@ -125267,5 +125282,5 @@ exports.withFontSizes = with_font_sizes_default;
 Object.defineProperty(exports, '__esModule', { value: true });
 (window.wp ||= {}).blockEditor = exports;
 return exports;
-})({}, window.wp.blocks, window.wp.element, window.wp.data, window.wp.compose, window.wp.hooks, window.wp.deprecated, window.wp.isShallowEqual, window.wp.i18n, window.wp.privateApis, window.wp.primitives, window.ReactJSXRuntime, window.wp.richText, window.wp.blockSerializationDefaultParser, window.wp.styleEngine, window.wp.a11y, window.wp.notices, window.wp.components, window.React, window.wp.warning, window.wp.url, window.wp.dom, window.wp.blob, window.wp.keycodes, window.wp.preferences, window.wp.tokenList, window.wp.uploadMedia, window.wp.keyboardShortcuts, window.ReactDOM, window.wp.htmlEntities, window.wp.priorityQueue, window.wp.escapeHtml, window.wp.date, window.wp.commands);
+})({}, window.wp.blocks, window.wp.element, window.wp.data, window.wp.compose, window.wp.hooks, window.wp.deprecated, window.wp.isShallowEqual, window.wp.i18n, window.wp.privateApis, window.wp.primitives, window.ReactJSXRuntime, window.wp.richText, window.wp.blockSerializationDefaultParser, window.wp.styleEngine, window.wp.a11y, window.wp.notices, window.wp.components, window.React, window.wp.warning, window.wp.url, window.wp.dom, window.wp.blob, window.wp.keycodes, window.wp.preferences, window.wp.tokenList, window.wp.uploadMedia, window.wp.keyboardShortcuts, window.wp.htmlEntities, window.ReactDOM, window.wp.priorityQueue, window.wp.escapeHtml, window.wp.date, window.wp.commands);
 //# sourceMappingURL=index.js.map
