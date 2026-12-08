@@ -14505,14 +14505,14 @@ react_dom = __toESM(react_dom, 1);
 			let newValue;
 			if ((0, _wordpress_rich_text.isCollapsed)(value) && value.start !== void 0 && !isActive) {
 				const inserted = (0, _wordpress_rich_text.insert)(value, newText);
-				newValue = (0, _wordpress_rich_text.applyFormat)(inserted, linkFormat, value.start, value.start + newText.length);
-				onChange(newValue);
-				stopAddingLink();
-				selectionChange({
-					clientId: selectionStart.clientId,
-					identifier: selectionStart.attributeKey,
-					start: value.start + newText.length + 1
+				const endOffset = value.start + newText.length;
+				newValue = (0, _wordpress_rich_text.applyFormat)(inserted, linkFormat, value.start, endOffset);
+				onChange({
+					...newValue,
+					activeFormats: []
 				});
+				stopAddingLink();
+				selectionChange(selectionStart.clientId, selectionStart.attributeKey, endOffset, endOffset);
 				return;
 			} else if (newText === richTextText) {
 				const boundary = getFormatBoundary(value, { type: "core/link" });
