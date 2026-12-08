@@ -9535,11 +9535,11 @@ react_dom = __toESM(react_dom, 1);
 			originalBlock: block
 		});
 	};
-	const ModifiedWarning = ({ originalBlock, ...props }) => {
-		const { originalName, originalUndelimitedContent, clientId } = props.attributes;
+	const ModifiedWarning = ({ originalBlock, clientId, ...props }) => {
+		const { originalName, originalUndelimitedContent } = props.attributes;
 		const { replaceBlock } = (0, _wordpress_data.useDispatch)(_wordpress_block_editor.store);
 		const convertToHTML = () => {
-			replaceBlock(props.clientId, (0, _wordpress_blocks.createBlock)("core/html", {}, [], [originalUndelimitedContent]));
+			replaceBlock(clientId, (0, _wordpress_blocks.createBlock)("core/html", {}, [], [originalUndelimitedContent]));
 		};
 		const hasContent = !!originalUndelimitedContent;
 		const hasHTMLBlock = (0, _wordpress_data.useSelect)((select) => {
@@ -9554,7 +9554,7 @@ react_dom = __toESM(react_dom, 1);
 		const actions = [/* @__PURE__ */ (0, react_jsx_runtime.jsx)(InstallButton, {
 			block: originalBlock,
 			attributes: props.attributes,
-			clientId: props.clientId
+			clientId
 		}, "install")];
 		if (hasContent && hasHTMLBlock) {
 			messageHTML = (0, _wordpress_i18n.sprintf)(
