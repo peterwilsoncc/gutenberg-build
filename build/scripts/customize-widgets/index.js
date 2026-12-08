@@ -16270,7 +16270,7 @@ Icon: ButtonIcon });
 		(0, _wordpress_keyboard_shortcuts.useShortcut)("core/customize-widgets/keyboard-shortcuts", toggleKeyboardShortcutsModal);
 		const { toggle } = (0, _wordpress_data.useDispatch)(_wordpress_preferences.store);
 		const [isMenuOpen, setIsMenuOpen] = (0, _wordpress_element.useState)(false);
-		const menuTriggerRef = (0, _wordpress_element.useRef)();
+		const menuTriggerRef = (0, _wordpress_element.useRef)(void 0);
 		(0, _wordpress_element.useEffect)(() => {
 			if (!isMenuOpen) return;
 			const ownerDocument = menuTriggerRef.current?.ownerDocument;
@@ -16410,8 +16410,7 @@ Icon: ButtonIcon });
 			else inserter.close();
 		}, [inserter, isInserterOpened]);
 		return [isInserterOpened, (0, _wordpress_element.useCallback)((updater) => {
-			let isOpen = updater;
-			if (typeof updater === "function") isOpen = updater((0, _wordpress_data.select)(store).isInserterOpened());
+			const isOpen = typeof updater === "function" ? updater((0, _wordpress_data.select)(store).isInserterOpened()) : updater;
 			setIsInserterOpened(isOpen);
 		}, [setIsInserterOpened])];
 	}
