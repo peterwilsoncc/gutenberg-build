@@ -91146,11 +91146,12 @@ If there's a particular need for this, please submit a feature request at https:
 			const templateSlug = select(store).getEditedPostAttribute("template");
 			const { supportsTemplateMode, availableTemplates } = select(store).getEditorSettings();
 			if (!supportsTemplateMode && availableTemplates[templateSlug]) return availableTemplates[templateSlug];
-			const template = select(_wordpress_core_data.store).canUser("create", {
+			const templateId = select(_wordpress_core_data.store).canUser("create", {
 				kind: "postType",
 				name: "wp_template"
 			}) && select(store).getCurrentTemplateId();
-			return template?.title || template?.slug || availableTemplates?.[templateSlug];
+			const template = templateId ? select(_wordpress_core_data.store).getEditedEntityRecord("postType", "wp_template", templateId) : void 0;
+			return (template ? (0, _wordpress_html_entities.decodeEntities)(template.title ?? "") || template.slug : void 0) || availableTemplates?.[templateSlug];
 		}, []);
 		return /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.Button, {
 			__next40pxDefaultSize: true,
