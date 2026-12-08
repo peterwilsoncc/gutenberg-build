@@ -17488,8 +17488,8 @@ Icon: ButtonIcon });
 	/**
 	* Initializes the widgets block editor in the customizer.
 	*
-	* @param {string} editorName          The editor name.
-	* @param {Object} blockEditorSettings Block editor settings.
+	* @param editorName          The editor name.
+	* @param blockEditorSettings Block editor settings.
 	*/
 	function initialize(editorName, blockEditorSettings) {
 		(0, _wordpress_data.dispatch)(_wordpress_preferences.store).setDefaults("core/customize-widgets", {
@@ -17506,7 +17506,7 @@ Icon: ButtonIcon });
 		(0, _wordpress_widgets.registerLegacyWidgetVariations)(blockEditorSettings);
 		(0, _wordpress_widgets.registerWidgetGroupBlock)();
 		(0, _wordpress_blocks.setFreeformContentHandlerName)("core/html");
-		const SidebarControl = getSidebarControl(blockEditorSettings);
+		const SidebarControl = getSidebarControl();
 		wp.customize.sectionConstructor.sidebar = getSidebarSection();
 		wp.customize.controlConstructor.sidebar_block_editor = SidebarControl;
 		const container = document.createElement("div");
