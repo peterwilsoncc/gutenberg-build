@@ -34701,7 +34701,7 @@ function ExperimentsPage() {
 	(0, import_element.useEffect)(() => {
 		fetchExperiments().then(setExperiments).catch(() => setExperiments([]));
 	}, []);
-	const { editedRecord, save: saveSettings, edit } = (0, import_core_data.useEntityRecord)("root", "site", void 0);
+	const { editedRecord, save: saveSettings, edit } = (0, import_core_data.useEntityRecord)("root", "site");
 	const siteSettings = editedRecord;
 	const { createSuccessNotice, createErrorNotice } = (0, import_data.useDispatch)(import_notices.store);
 	const gutenbergExperiments = (0, import_element.useMemo)(() => siteSettings?.["gutenberg-experiments"] || {}, [siteSettings]);

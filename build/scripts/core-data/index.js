@@ -23801,7 +23801,7 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 	*
 	* @param    kind     Kind of the entity, e.g. `root` or a `postType`. See rootEntitiesConfig in ../entities.ts for a list of available kinds.
 	* @param    name     Name of the entity, e.g. `plugin` or a `post`. See rootEntitiesConfig in ../entities.ts for a list of available names.
-	* @param    recordId ID of the requested entity record.
+	* @param    recordId ID of the requested entity record. Is omitted for keyless entities.
 	* @param    options  Optional hook options.
 	* @example
 	* ```js
@@ -24326,7 +24326,7 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 		const id = _id ?? providerId;
 		const { content, editedBlocks, meta } = (0, _wordpress_data.useSelect)((select) => {
 			if (!id) return {};
-			const { getEditedEntityRecord } = select(STORE_NAME);
+			const { getEditedEntityRecord } = select(store);
 			const editedRecord = getEditedEntityRecord(kind, name, id);
 			return {
 				editedBlocks: editedRecord.blocks,
@@ -24338,7 +24338,7 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 			name,
 			id
 		]);
-		const { __unstableCreateUndoLevel, editEntityRecord } = (0, _wordpress_data.useDispatch)(STORE_NAME);
+		const { __unstableCreateUndoLevel, editEntityRecord } = (0, _wordpress_data.useDispatch)(store);
 		const blocks = (0, _wordpress_element.useMemo)(() => {
 			if (!id) return;
 			if (editedBlocks) return editedBlocks;
@@ -24432,14 +24432,14 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 		const isRevision = !!(revisionRecord || revisionId);
 		const { value, fullValue } = (0, _wordpress_data.useSelect)((select) => {
 			if (revisionRecord ? prop in revisionRecord : revisionId) {
-				const propValue = (revisionRecord ?? select("core").getRevision(kind, name, id, revisionId, REVISION_QUERY))?.[prop];
+				const propValue = (revisionRecord ?? select(store).getRevision(kind, name, id, revisionId, REVISION_QUERY))?.[prop];
 				if (propValue === void 0) return {};
 				return {
 					value: propValue !== null && typeof propValue === "object" && "raw" in propValue ? propValue.raw : propValue,
 					fullValue: propValue
 				};
 			}
-			const { getEntityRecord, getEditedEntityRecord } = select(STORE_NAME);
+			const { getEntityRecord, getEditedEntityRecord } = select(store);
 			const record = getEntityRecord(kind, name, id);
 			const editedRecord = getEditedEntityRecord(kind, name, id);
 			return record && editedRecord ? {
@@ -24454,7 +24454,7 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 			revisionId,
 			revisionRecord
 		]);
-		const { editEntityRecord } = (0, _wordpress_data.useDispatch)(STORE_NAME);
+		const { editEntityRecord } = (0, _wordpress_data.useDispatch)(store);
 		return [
 			value,
 			(0, _wordpress_element.useCallback)((newValue) => {
@@ -25078,8 +25078,8 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 		const { name, kind, title, key } = record;
 		const { entityRecordTitle } = (0, _wordpress_data.useSelect)((select) => {
 			if ("postType" !== kind || "wp_template" !== name) return { entityRecordTitle: title };
-			const template = select(STORE_NAME).getEditedEntityRecord(kind, name, key);
-			const { default_template_types: templateTypes = [] } = select("core").getCurrentTheme() ?? {};
+			const template = select(store).getEditedEntityRecord(kind, name, key);
+			const { default_template_types: templateTypes = [] } = select(store).getCurrentTheme() ?? {};
 			return { entityRecordTitle: getTemplateInfo({
 				template,
 				templateTypes
@@ -25109,7 +25109,7 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 	}
 	function GlobalStylesDescription({ record }) {
 		const { editedRecord, savedRecord } = (0, _wordpress_data.useSelect)((select) => {
-			const { getEditedEntityRecord, getEntityRecord } = select(STORE_NAME);
+			const { getEditedEntityRecord, getEntityRecord } = select(store);
 			return {
 				editedRecord: getEditedEntityRecord(record.kind, record.name, record.key),
 				savedRecord: getEntityRecord(record.kind, record.name, record.key)
@@ -25133,7 +25133,7 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 	function EntityTypeList({ list, unselectedEntities, setUnselectedEntities }) {
 		const count = list.length;
 		const firstRecord = list[0];
-		let entityLabel = (0, _wordpress_data.useSelect)((select) => select(STORE_NAME).getEntityConfig(firstRecord.kind, firstRecord.name), [firstRecord.kind, firstRecord.name]).label;
+		let entityLabel = (0, _wordpress_data.useSelect)((select) => select(store).getEntityConfig(firstRecord.kind, firstRecord.name), [firstRecord.kind, firstRecord.name]).label;
 		if (firstRecord?.name === "wp_template_part") entityLabel = 1 === count ? (0, _wordpress_i18n.__)("Template Part") : (0, _wordpress_i18n.__)("Template Parts");
 		return /* @__PURE__ */ (0, react_jsx_runtime.jsxs)(_wordpress_components.PanelBody, {
 			title: entityLabel,
@@ -25168,7 +25168,7 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 	*/
 	const useIsDirty = () => {
 		const { editedEntities, siteEdits, siteEntityConfig } = (0, _wordpress_data.useSelect)((select) => {
-			const { __experimentalGetDirtyEntityRecords, getEntityRecordEdits, getEntityConfig } = select(STORE_NAME);
+			const { __experimentalGetDirtyEntityRecords, getEntityRecordEdits, getEntityConfig } = select(store);
 			return {
 				editedEntities: __experimentalGetDirtyEntityRecords(),
 				siteEdits: getEntityRecordEdits("root", "site"),
@@ -25256,7 +25256,7 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 	*/
 	function EntitiesSavedStatesExtensible({ additionalPrompt = void 0, close, onSave = void 0, saveEnabled: saveEnabledProp = void 0, saveLabel = (0, _wordpress_i18n.__)("Save"), renderDialog, dirtyEntityRecords, isDirty, setUnselectedEntities, unselectedEntities, variant = "default", successNoticeContent }) {
 		const saveButtonRef = (0, _wordpress_element.useRef)(void 0);
-		const { saveDirtyEntities } = unlock((0, _wordpress_data.useDispatch)(STORE_NAME));
+		const { saveDirtyEntities } = unlock((0, _wordpress_data.useDispatch)(store));
 		const { site: siteSavables, wp_template: templateSavables, wp_template_part: templatePartSavables, ...contentSavables } = dirtyEntityRecords.reduce((acc, record) => {
 			const { name } = record;
 			if (!acc[name]) acc[name] = [];
@@ -25360,7 +25360,7 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 	* @return The component.
 	*/
 	function UnsavedChangesWarning() {
-		const { __experimentalGetDirtyEntityRecords } = (0, _wordpress_data.useSelect)(STORE_NAME);
+		const { __experimentalGetDirtyEntityRecords } = (0, _wordpress_data.useSelect)(store);
 		(0, _wordpress_element.useEffect)(() => {
 			/**
 			* Warns the user if there are unsaved changes before leaving the editor.
