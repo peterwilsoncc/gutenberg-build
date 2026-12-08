@@ -34046,12 +34046,13 @@ function ItemClickWrapper({ item, isItemClickable, onClickItem, renderItemLink, 
 }
 
 // packages/dataviews/build-module/components/dataviews-layouts/table/column-primary.mjs
-function ColumnPrimary({ item, level, titleField, mediaField, mediaAspectRatio, descriptionField, onClickItem, renderItemLink, isItemClickable }) {
+function ColumnPrimary({ item, level, titleField, mediaField, mediaAspectRatio, mediaLabel, descriptionField, onClickItem, renderItemLink, isItemClickable }) {
 	let mediaSizes = "32px";
 	if (mediaAspectRatio) {
 		const [ratioWidth, ratioHeight] = mediaAspectRatio.split("/").map(Number);
 		mediaSizes = `${Math.min(60, Math.round(32 * ratioWidth / ratioHeight))}px`;
 	}
+	const mediaAriaLabel = isItemClickable(item) && (!!onClickItem || !!renderItemLink) ? mediaLabel || (0, import_i18n.__)("Navigate to item") : void 0;
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Stack, {
 		direction: "row",
 		gap: "md",
@@ -34063,7 +34064,7 @@ function ColumnPrimary({ item, level, titleField, mediaField, mediaAspectRatio, 
 			onClickItem,
 			renderItemLink,
 			className: "dataviews-view-table__cell-content-wrapper dataviews-column-primary__media",
-			"aria-label": isItemClickable(item) && (!!onClickItem || !!renderItemLink) && !!titleField ? titleField.getValue?.({ item }) : void 0,
+			"aria-label": mediaAriaLabel,
 			children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(mediaField.render, {
 				item,
 				field: mediaField,
@@ -34466,6 +34467,10 @@ function TableRow$1({ hasBulkActions, item, level, actions, fields, id, view, ti
 				titleField: showTitle ? titleField : void 0,
 				mediaField: showMedia ? mediaField : void 0,
 				mediaAspectRatio,
+				mediaLabel: showMedia && mediaField ? titleField?.getValueFormatted({
+					item,
+					field: titleField
+				}) : void 0,
 				descriptionField: showDescription ? descriptionField : void 0,
 				isItemClickable,
 				onClickItem,
