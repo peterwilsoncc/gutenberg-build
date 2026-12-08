@@ -49067,6 +49067,17 @@ function prefixSlug(prefix, slug) {
 	return `${prefix}-${(0, import_url.safeDecodeURI)(slug)}`;
 }
 /**
+* Whether to ask the REST API to order results by relevance. Empty and '0'
+* searches are ignored by WP_Query, so they fall back to the default order.
+*
+* @param search Search input string.
+* @return Whether relevance ordering applies.
+*/
+function shouldOrderByRelevance(search = "") {
+	const trimmed = search.trim();
+	return trimmed !== "" && trimmed !== "0";
+}
+/**
 * Helper util to map records to add a `name` prop from a
 * provided path, in order to handle all entities in the same
 * fashion(implementing`IHasNameAndId` interface).
@@ -49210,7 +49221,8 @@ const usePostTypeMenuItems = (onClickMenuItem) => {
 					queryArgs: ({ search }) => {
 						return {
 							_fields: "id,title,slug,link",
-							orderBy: search ? "relevance" : "modified",
+							order: "desc",
+							orderby: shouldOrderByRelevance(search) ? "relevance" : "modified",
 							exclude: postTypesInfo[slug].existingEntitiesIds
 						};
 					},
@@ -49305,7 +49317,8 @@ const useTaxonomiesMenuItems = (onClickMenuItem) => {
 					queryArgs: ({ search }) => {
 						return {
 							_fields: "id,name,slug,link",
-							orderBy: search ? "name" : "count",
+							order: search ? "asc" : "desc",
+							orderby: search ? "name" : "count",
 							exclude: taxonomiesInfo[slug].existingEntitiesIds
 						};
 					},
@@ -49360,10 +49373,10 @@ function useAuthorMenuItem(onClickMenuItem) {
 				type: "root",
 				slug: "user",
 				config: {
-					queryArgs: ({ search }) => {
+					queryArgs: () => {
 						return {
 							_fields: "id,name,slug,link",
-							orderBy: search ? "name" : "registered_date",
+							orderby: "name",
 							exclude: authorInfo.user.existingEntitiesIds,
 							who: "authors"
 						};

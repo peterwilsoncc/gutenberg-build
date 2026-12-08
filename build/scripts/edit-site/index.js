@@ -73949,6 +73949,17 @@ If there's a particular need for this, please submit a feature request at https:
 		return `${prefix}-${(0, _wordpress_url.safeDecodeURI)(slug)}`;
 	}
 	/**
+	* Whether to ask the REST API to order results by relevance. Empty and '0'
+	* searches are ignored by WP_Query, so they fall back to the default order.
+	*
+	* @param search Search input string.
+	* @return Whether relevance ordering applies.
+	*/
+	function shouldOrderByRelevance(search = "") {
+		const trimmed = search.trim();
+		return trimmed !== "" && trimmed !== "0";
+	}
+	/**
 	* Helper util to map records to add a `name` prop from a
 	* provided path, in order to handle all entities in the same
 	* fashion(implementing`IHasNameAndId` interface).
@@ -74095,7 +74106,8 @@ If there's a particular need for this, please submit a feature request at https:
 						queryArgs: ({ search }) => {
 							return {
 								_fields: "id,title,slug,link",
-								orderBy: search ? "relevance" : "modified",
+								order: "desc",
+								orderby: shouldOrderByRelevance(search) ? "relevance" : "modified",
 								exclude: postTypesInfo[slug].existingEntitiesIds
 							};
 						},
@@ -74191,7 +74203,8 @@ If there's a particular need for this, please submit a feature request at https:
 						queryArgs: ({ search }) => {
 							return {
 								_fields: "id,name,slug,link",
-								orderBy: search ? "name" : "count",
+								order: search ? "asc" : "desc",
+								orderby: search ? "name" : "count",
 								exclude: taxonomiesInfo[slug].existingEntitiesIds
 							};
 						},
@@ -74246,10 +74259,10 @@ If there's a particular need for this, please submit a feature request at https:
 					type: "root",
 					slug: "user",
 					config: {
-						queryArgs: ({ search }) => {
+						queryArgs: () => {
 							return {
 								_fields: "id,name,slug,link",
-								orderBy: search ? "name" : "registered_date",
+								orderby: "name",
 								exclude: authorInfo.user.existingEntitiesIds,
 								who: "authors"
 							};
@@ -74415,7 +74428,7 @@ If there's a particular need for this, please submit a feature request at https:
 			context: "view",
 			search,
 			per_page: search ? 20 : 10,
-			...config.queryArgs(search)
+			...config.queryArgs({ search })
 		}), [search, config]);
 		const { records: searchResults, hasResolved: searchHasResolved } = (0, _wordpress_core_data.useEntityRecords)(entityForSuggestions.type, entityForSuggestions.slug, query);
 		const [suggestions, setSuggestions] = (0, _wordpress_element.useState)(EMPTY_ARRAY$1);
