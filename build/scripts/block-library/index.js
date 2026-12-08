@@ -72009,7 +72009,7 @@ Icon: ButtonIcon });
 
 // packages/block-library/build-module/post-comment/edit.mjs
 	function Edit$4({ attributes: { commentId }, setAttributes }) {
-		const [commentIdInput, setCommentIdInput] = (0, _wordpress_element.useState)(commentId);
+		const [commentIdInput, setCommentIdInput] = (0, _wordpress_element.useState)(commentId !== void 0 ? String(commentId) : "");
 		const blockProps = (0, _wordpress_block_editor.useBlockProps)();
 		const innerBlocksProps = (0, _wordpress_block_editor.useInnerBlocksProps)(blockProps);
 		if (!commentId) return /* @__PURE__ */ (0, react_jsx_runtime.jsx)("div", {
@@ -72019,13 +72019,14 @@ Icon: ButtonIcon });
 				label: (0, _wordpress_i18n._x)("Post Comment", "block title"),
 				instructions: (0, _wordpress_i18n.__)("To show a comment, input the comment ID."),
 				children: [/* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.TextControl, {
-					value: commentId,
-					onChange: (val) => setCommentIdInput(parseInt(val))
+					value: commentIdInput,
+					onChange: setCommentIdInput
 				}), /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.Button, {
 					__next40pxDefaultSize: true,
 					variant: "primary",
 					onClick: () => {
-						setAttributes({ commentId: commentIdInput });
+						const parsed = parseInt(commentIdInput, 10);
+						setAttributes({ commentId: Number.isNaN(parsed) ? void 0 : parsed });
 					},
 					children: (0, _wordpress_i18n.__)("Save")
 				})]
