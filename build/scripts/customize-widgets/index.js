@@ -15792,8 +15792,8 @@ Icon: ButtonIcon });
 		});
 	}
 	var ErrorBoundary = class extends _wordpress_element.Component {
-		constructor() {
-			super(...arguments);
+		constructor(...args) {
+			super(...args);
 			this.state = {
 				error: null,
 				componentStack: null
@@ -16798,7 +16798,7 @@ Icon: ButtonIcon });
 
 // packages/customize-widgets/build-module/components/block-appender/index.mjs
 	function BlockAppender(props) {
-		const ref = (0, _wordpress_element.useRef)();
+		const ref = (0, _wordpress_element.useRef)(void 0);
 		const isBlocksListEmpty = (0, _wordpress_data.useSelect)((select) => select(_wordpress_block_editor.store).getBlockCount() === 0);
 		(0, _wordpress_element.useEffect)(() => {
 			if (isBlocksListEmpty && ref.current) {
