@@ -8101,6 +8101,21 @@ _wordpress_server_side_render = __toESM(_wordpress_server_side_render, 1);
 		return body.textContent.replace(/\n{3,}/g, "\n\n").trim();
 	}
 	/**
+	* Explains an `invalid_json` save failure from the response's HTTP status.
+	*
+	* @param {number}  [status]     HTTP status of the response.
+	* @param {boolean} [redirected] Whether the request was redirected.
+	*
+	* @return {string} The explanation.
+	*/
+	function getInvalidResponseDetails(status = 0, redirected = false) {
+		if (status >= 200 && status < 300) return redirected ? (0, _wordpress_i18n.__)("You may have been logged out. Log in again in a new tab, then try again.") : (0, _wordpress_i18n.__)("Your site’s response was cut off or had unexpected text in it.");
+		if (status === 429) return (0, _wordpress_i18n.__)("Your site is receiving too many requests. Wait a moment, then try again.");
+		if (status === 500) return (0, _wordpress_i18n.__)("Your site ran into an error. Try again.");
+		if (status >= 502 && status <= 504) return (0, _wordpress_i18n.__)("Your site is unavailable right now. Wait a moment, then try again.");
+		return (0, _wordpress_i18n.__)("Your site sent back a response the editor couldn’t read.");
+	}
+	/**
 	* Returns an action generator used in signalling that editor has initialized with
 	* the specified post object and editor settings.
 	*
@@ -8283,11 +8298,15 @@ _wordpress_server_side_render = __toESM(_wordpress_server_side_render, 1);
 				const phpError = error.data?.error?.message;
 				const status = error.data?.status;
 				const message = error.message && !CLIENT_GENERATED_ERROR_CODES.includes(error.code) ? getFailureDetails(error.message) : "";
-				const details = [[Number.isInteger(status) && status >= 400 ? (0, _wordpress_i18n.sprintf)(
-					/** translators: %d: HTTP status code, such as 500. */
-					(0, _wordpress_i18n.__)("Error code %d."),
-					status
-				) : "", message].filter(Boolean).join(" "), typeof phpError === "string" ? phpError.trim() : ""].filter(Boolean).join("\n\n");
+				const details = [[
+					Number.isInteger(status) && status >= 400 ? (0, _wordpress_i18n.sprintf)(
+						/** translators: %d: HTTP status code, such as 500. */
+						(0, _wordpress_i18n.__)("Error code %d."),
+						status
+					) : "",
+					error.code === "invalid_json" ? getInvalidResponseDetails(status, error.data?.redirected) : "",
+					message
+				].filter(Boolean).join(" "), typeof phpError === "string" ? phpError.trim() : ""].filter(Boolean).join("\n\n");
 				if (details) args[1] = {
 					...args[1],
 					details
