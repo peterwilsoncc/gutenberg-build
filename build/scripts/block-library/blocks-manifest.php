@@ -2677,7 +2677,7 @@ return array(
 		'name' => 'core/embed',
 		'title' => 'Embed',
 		'category' => 'embed',
-		'description' => 'Add a block that displays content pulled from other sites, like Twitter or YouTube.',
+		'description' => 'Add a block that displays content pulled from other sites.',
 		'textdomain' => 'default',
 		'attributes' => array(
 			'url' => array(
