@@ -17586,7 +17586,7 @@ Icon: ButtonIcon });
 	const settings = {
 		title: (0, _wordpress_i18n.__)("Widget Area"),
 		description: (0, _wordpress_i18n.__)("A widget area container."),
-		__experimentalLabel: ({ name: label }) => label,
+		label: ({ name: label }) => label,
 		icon: layout_default,
 		edit: WidgetAreaEdit
 	};

@@ -57000,7 +57000,7 @@ Icon: ButtonIcon });
 		const blockType = getBlockType(blockName);
 		if (!blockType) return null;
 		const attributes = getBlockAttributes(clientId);
-		const label = (0, _wordpress_blocks.__experimentalGetBlockLabel)(blockType, attributes, context);
+		const label = (0, _wordpress_blocks.getBlockLabel)(blockType, attributes, context);
 		if (label !== blockType.title && (context !== "breadcrumb" || label.trim())) return label;
 		return getActiveBlockVariation(blockName, attributes, void 0, getBlock?.(clientId)?.innerContent)?.title || blockType.title;
 	}
@@ -90827,20 +90827,21 @@ If there's a particular need for this, please submit a feature request at https:
 /**
 	* Returns the appender label for a default block if available.
 	*
-	* This function calls the block's __experimentalLabel function with the 'appender'
+	* This function calls the block's `label` function with the 'appender'
 	* context to get a custom label for the inserter button. The block should return
-	* the full display label (e.g., "Add page") — consistent with how __experimentalLabel
+	* the full display label (e.g., "Add page") — consistent with how `label`
 	* works in other contexts like 'list-view'. The inserter uses the result directly
 	* without reformatting.
 	*
 	* @param defaultBlock     The default block configuration with name and attributes.
-	* @param defaultBlockType The block type object containing __experimentalLabel.
+	* @param defaultBlockType The block type object containing `label`.
 	* @return The full appender label, or null if not available.
 	*/
 	const MAX_APPENDER_LABEL_LENGTH = 50;
 	function getAppenderLabel(defaultBlock, defaultBlockType) {
-		if (!defaultBlock || !defaultBlock.attributes || !defaultBlockType?.__experimentalLabel) return null;
-		const result = defaultBlockType.__experimentalLabel(defaultBlock.attributes, { context: "appender" });
+		const getLabel = defaultBlockType?.label ?? defaultBlockType?.__experimentalLabel;
+		if (!defaultBlock || !defaultBlock.attributes || !getLabel) return null;
+		const result = getLabel(defaultBlock.attributes, { context: "appender" });
 		if (typeof result === "string" && result.length < MAX_APPENDER_LABEL_LENGTH && result.length > 0) return result;
 		return null;
 	}
@@ -90937,7 +90938,7 @@ If there's a particular need for this, please submit a feature request at https:
 			const blockTypeToInsert = getBlockType(blockName);
 			let blockLabelToInsert;
 			if (blockTypeToInsert) {
-				blockLabelToInsert = (0, _wordpress_blocks.__experimentalGetBlockLabel)(blockTypeToInsert, newBlock.attributes);
+				blockLabelToInsert = (0, _wordpress_blocks.getBlockLabel)(blockTypeToInsert, newBlock.attributes);
 				if (blockLabelToInsert === blockTypeToInsert.title) blockLabelToInsert = getActiveBlockVariation(blockName, newBlock.attributes)?.title || blockLabelToInsert;
 			}
 			if (blockLabelToInsert) {
@@ -93673,7 +93674,7 @@ If there's a particular need for this, please submit a feature request at https:
 			}
 			const match = getActiveBlockVariation(blockName, attributes, void 0, getBlock?.(clientId)?.innerContent);
 			const isSynced = (0, _wordpress_blocks.isReusableBlock)(blockType) || (0, _wordpress_blocks.isTemplatePart)(blockType);
-			const title = (isSynced ? (0, _wordpress_blocks.__experimentalGetBlockLabel)(blockType, attributes) : void 0) || blockType.title;
+			const title = (isSynced ? (0, _wordpress_blocks.getBlockLabel)(blockType, attributes) : void 0) || blockType.title;
 			const positionLabel = getPositionTypeLabel(attributes);
 			const blockTypeInfo = {
 				isSynced,
@@ -123831,18 +123832,38 @@ If there's a particular need for this, please submit a feature request at https:
 
 // packages/block-editor/build-module/hooks/block-renaming.mjs
 /**
-	* Filters registered block settings, adding an `__experimentalLabel` callback if one does not already exist.
+	* Default label callback for blocks that support renaming.
+	* Uses `metadata.name` for the list view and breadcrumb contexts.
+	*
+	* @param attributes      Block attributes.
+	* @param options         Options object.
+	* @param options.context The context for the label (e.g. 'list-view', 'breadcrumb').
+	*
+	* @return The label, or undefined.
+	*/
+	function defaultBlockLabelCallback(attributes, { context }) {
+		const { metadata } = attributes;
+		if ((context === "list-view" || context === "breadcrumb") && metadata?.name) return metadata.name;
+	}
+	/**
+	* Filters registered block settings, adding a `label` callback if one does not already exist.
 	*
 	* @param settings Original block settings.
 	*
 	* @return Filtered block settings.
 	*/
 	function addLabelCallback(settings) {
-		if (settings.__experimentalLabel) return settings;
-		if ((0, _wordpress_blocks.hasBlockSupport)(settings, "renaming", true)) settings.__experimentalLabel = (attributes, { context }) => {
-			const { metadata } = attributes;
-			if ((context === "list-view" || context === "breadcrumb") && metadata?.name) return metadata.name;
-		};
+		if (settings.label) return settings;
+		if (settings.__experimentalLabel) {
+			(0, _wordpress_deprecated.default)("__experimentalLabel block type property", {
+				since: "7.3",
+				version: "7.5",
+				alternative: "label",
+				hint: "Update your block registration to use the stable `label` property."
+			});
+			return settings;
+		}
+		if ((0, _wordpress_blocks.hasBlockSupport)(settings, "renaming", true)) settings.label = defaultBlockLabelCallback;
 		return settings;
 	}
 	(0, _wordpress_hooks.addFilter)("blocks.registerBlockType", "core/metadata/addLabelCallback", addLabelCallback);

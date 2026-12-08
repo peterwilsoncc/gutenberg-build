@@ -34858,7 +34858,7 @@ Icon: ButtonIcon });
 			...a,
 			text: (a.text || "") + text
 		}),
-		__experimentalLabel(attributes, { context }) {
+		label(attributes, { context }) {
 			const { text } = attributes;
 			const customName = attributes?.metadata?.name;
 			const hasContent = text?.trim().length > 0;
@@ -44144,7 +44144,7 @@ Icon: ButtonIcon });
 				attributes: { content: (0, _wordpress_i18n.__)("In a village of La Mancha, the name of which I have no desire to call to mind, there lived not long since one of those gentlemen that keep a lance in the lance-rack, an old buckler, a lean hack, and a greyhound for coursing.") }
 			}]
 		},
-		__experimentalLabel(attributes, { context }) {
+		label(attributes, { context }) {
 			const { summary } = attributes;
 			const customName = (attributes?.metadata)?.name;
 			const hasSummary = summary?.trim().length > 0;
@@ -52973,7 +52973,7 @@ Icon: ButtonIcon });
 			level: 2,
 			style: { typography: { textAlign: "center" } }
 		} },
-		__experimentalLabel(attributes, { context }) {
+		label(attributes, { context }) {
 			const { content, level } = attributes;
 			const customName = attributes?.metadata?.name;
 			const hasContent = content?.trim().length > 0;
@@ -56876,7 +56876,7 @@ Icon: ButtonIcon });
 				"Mont Blanc appears—still, snowy, and serene."
 			)
 		} },
-		__experimentalLabel(attributes, { context }) {
+		label(attributes, { context }) {
 			const customName = attributes?.metadata?.name;
 			if ((context === "list-view" || context === "breadcrumb") && customName) return customName;
 			if (context === "accessibility") {
@@ -59335,7 +59335,7 @@ Icon: ButtonIcon });
 		},
 		transforms: transforms$24,
 		[unlock$1(_wordpress_block_editor.privateApis).requiresWrapperOnCopy]: true,
-		__experimentalLabel(attributes, { context }) {
+		label(attributes, { context }) {
 			const { content } = attributes;
 			const customName = attributes?.metadata?.name;
 			const hasContent = content?.trim().length > 0;
@@ -61080,7 +61080,7 @@ Icon: ButtonIcon });
 	const metadata$68 = block_default$68;
 	const { name: name$137 } = block_default$68;
 	const settings$68 = {
-		__experimentalLabel(attributes, { context }) {
+		label(attributes, { context }) {
 			if (context === "accessibility") {
 				const { originalName } = attributes;
 				const originalBlockType = originalName ? (0, _wordpress_blocks.getBlockType)(originalName) : void 0;
@@ -61199,7 +61199,7 @@ Icon: ButtonIcon });
 	const settings$67 = {
 		icon: more_default,
 		example: {},
-		__experimentalLabel(attributes, { context }) {
+		label(attributes, { context }) {
 			const customName = (attributes?.metadata)?.name;
 			if ((context === "list-view" || context === "breadcrumb") && customName) return customName;
 			if (context === "accessibility") return attributes.customText;
@@ -65554,7 +65554,7 @@ Icon: ButtonIcon });
 		},
 		edit: edit_default$1,
 		save: save$23,
-		__experimentalLabel: ({ ref }) => {
+		label: ({ ref }) => {
 			if (!ref) return;
 			const navigation = (0, _wordpress_data.select)(_wordpress_core_data.store).getEditedEntityRecord("postType", "wp_navigation", ref);
 			if (!navigation?.title) return;
@@ -66124,7 +66124,7 @@ Icon: ButtonIcon });
 	const { name: name$131 } = block_default$65;
 	const settings$65 = {
 		icon: custom_link_default,
-		__experimentalLabel(attributes, { context }) {
+		label(attributes, { context }) {
 			if (context === "list-view") return attributes?.label;
 			if (context === "appender") {
 				const type = attributes?.type || "link";
@@ -66526,7 +66526,7 @@ Icon: ButtonIcon });
 			if (context === "list-view") return page_default;
 			return add_submenu_default;
 		},
-		__experimentalLabel(attributes, { context }) {
+		label(attributes, { context }) {
 			const { label } = attributes;
 			const customName = attributes?.metadata?.name;
 			if ((context === "list-view" || context === "breadcrumb") && customName) return customName;
@@ -67522,7 +67522,7 @@ Icon: ButtonIcon });
 	const metadata$59 = block_default$59;
 	const { name: name$119 } = block_default$59;
 	const settings$59 = {
-		__experimentalLabel: ({ label }) => label,
+		label: ({ label }) => label,
 		icon: page_default,
 		example: {},
 		edit: PageListItemEdit
@@ -68129,7 +68129,7 @@ Icon: ButtonIcon });
 		icon: paragraph_default,
 		[editableRootKey]: true,
 		example: { attributes: { content: (0, _wordpress_i18n.__)("In a village of La Mancha, the name of which I have no desire to call to mind, there lived not long since one of those gentlemen that keep a lance in the lance-rack, an old buckler, a lean hack, and a greyhound for coursing.") } },
-		__experimentalLabel(attributes, { context }) {
+		label(attributes, { context }) {
 			const customName = attributes?.metadata?.name;
 			if ((context === "list-view" || context === "breadcrumb") && customName) return customName;
 			if (context === "accessibility") {
@@ -81115,7 +81115,7 @@ Icon: ButtonIcon });
 		deprecated: deprecated_default$8,
 		edit: ReusableBlockEditRecursionWrapper,
 		icon: symbol_default,
-		__experimentalLabel: ({ ref }) => {
+		label: ({ ref }) => {
 			if (!ref) return;
 			const { hasEntityRecord, getEditedEntityRecord, getEntityRecord } = (0, _wordpress_data.select)(_wordpress_core_data.store);
 			const title = hasEntityRecord("postType", "wp_block", ref) ? getEditedEntityRecord("postType", "wp_block", ref)?.title : getEntityRecord("postType", "wp_block", ref, { context: "view" })?.title?.raw;
@@ -85865,7 +85865,7 @@ Icon: ButtonIcon });
 	const settings$16 = {
 		icon: tab_panel_default,
 		template: TEMPLATE,
-		__experimentalLabel(attributes, { context }) {
+		label(attributes, { context }) {
 			const { label } = attributes;
 			const customName = attributes?.metadata?.name;
 			const hasLabel = label?.trim().length > 0;
@@ -90079,7 +90079,7 @@ Icon: ButtonIcon });
 	const { name: name$18 } = block_default$9;
 	const settings$9 = {
 		icon: symbol_filled_default,
-		__experimentalLabel: ({ slug, theme }) => {
+		label: ({ slug, theme }) => {
 			if (!slug) return;
 			const { getCurrentTheme, getEditedEntityRecord } = (0, _wordpress_data.select)(_wordpress_core_data.store);
 			const entity = getEditedEntityRecord("postType", "wp_template_part", (theme || getCurrentTheme()?.stylesheet) + "//" + slug);

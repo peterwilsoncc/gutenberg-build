@@ -1796,7 +1796,17 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 	* @return The block label.
 	*/
 	function getBlockLabel(blockType, attributes, context = "visual") {
-		const { __experimentalLabel: getLabel, title } = blockType;
+		const { title } = blockType;
+		let getLabel = blockType.label;
+		if (!getLabel && blockType.__experimentalLabel) {
+			(0, _wordpress_deprecated.default)("__experimentalLabel block type property", {
+				since: "7.3",
+				version: "7.5",
+				alternative: "label",
+				hint: "Update your block registration to use the stable `label` property."
+			});
+			getLabel = blockType.__experimentalLabel;
+		}
 		const label = getLabel && getLabel(attributes, { context });
 		if (!label) return title;
 		if (label.toPlainText) return label.toPlainText();
@@ -1805,7 +1815,7 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 	/**
 	* Get a label for the block for use by screenreaders, this is more descriptive
 	* than the visual label and includes the block title and the value of the
-	* `getLabel` function if it's specified.
+	* `label` function if it's specified.
 	*
 	* @param blockType  The block type.
 	* @param attributes The values of the block's attributes.
@@ -1859,6 +1869,40 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 			(0, _wordpress_i18n.__)("%s Block"),
 			title
 		);
+	}
+	/**
+	* Get the label for the block.
+	*
+	* @deprecated Use `getBlockLabel` instead.
+	*
+	* @param      args Arguments passed to `getBlockLabel`.
+	*
+	* @return The block label.
+	*/
+	function __experimentalGetBlockLabel(...args) {
+		(0, _wordpress_deprecated.default)("__experimentalGetBlockLabel", {
+			since: "7.3",
+			version: "7.5",
+			alternative: "getBlockLabel"
+		});
+		return getBlockLabel(...args);
+	}
+	/**
+	* Get a label for the block for use by screenreaders.
+	*
+	* @deprecated Use `getAccessibleBlockLabel` instead.
+	*
+	* @param      args Arguments passed to `getAccessibleBlockLabel`.
+	*
+	* @return The block label.
+	*/
+	function __experimentalGetAccessibleBlockLabel(...args) {
+		(0, _wordpress_deprecated.default)("__experimentalGetAccessibleBlockLabel", {
+			since: "7.3",
+			version: "7.5",
+			alternative: "getAccessibleBlockLabel"
+		});
+		return getAccessibleBlockLabel(...args);
 	}
 	function getDefault(attributeSchema) {
 		if (attributeSchema.default !== void 0) return attributeSchema.default;
@@ -10526,9 +10570,9 @@ exports.__EXPERIMENTAL_ELEMENTS = __EXPERIMENTAL_ELEMENTS;
 exports.__EXPERIMENTAL_PATHS_WITH_OVERRIDE = __EXPERIMENTAL_PATHS_WITH_OVERRIDE;
 exports.__EXPERIMENTAL_STYLE_PROPERTY = __EXPERIMENTAL_STYLE_PROPERTY;
 exports.__experimentalCloneSanitizedBlock = __experimentalCloneSanitizedBlock;
-exports.__experimentalGetAccessibleBlockLabel = getAccessibleBlockLabel;
+exports.__experimentalGetAccessibleBlockLabel = __experimentalGetAccessibleBlockLabel;
 exports.__experimentalGetBlockAttributesNamesByRole = __experimentalGetBlockAttributesNamesByRole;
-exports.__experimentalGetBlockLabel = getBlockLabel;
+exports.__experimentalGetBlockLabel = __experimentalGetBlockLabel;
 exports.__experimentalSanitizeBlockAttributes = __experimentalSanitizeBlockAttributes;
 exports.__unstableGetBlockProps = getBlockProps;
 exports.__unstableGetInnerBlocksProps = getInnerBlocksProps;
@@ -10540,6 +10584,7 @@ exports.createBlock = createBlock;
 exports.createBlocksFromInnerBlocksTemplate = createBlocksFromInnerBlocksTemplate;
 exports.doBlocksMatchTemplate = doBlocksMatchTemplate;
 exports.findTransform = findTransform;
+exports.getAccessibleBlockLabel = getAccessibleBlockLabel;
 exports.getBlockAttributes = getBlockAttributes;
 exports.getBlockAttributesNamesByRole = getBlockAttributesNamesByRole;
 exports.getBlockBindingsSource = getBlockBindingsSource;
@@ -10547,6 +10592,7 @@ exports.getBlockBindingsSources = getBlockBindingsSources;
 exports.getBlockContent = getBlockInnerHTML;
 exports.getBlockDefaultClassName = getBlockDefaultClassName;
 exports.getBlockFromExample = getBlockFromExample;
+exports.getBlockLabel = getBlockLabel;
 exports.getBlockMenuDefaultClassName = getBlockMenuDefaultClassName;
 exports.getBlockSupport = getBlockSupport;
 exports.getBlockTransforms = getBlockTransforms;

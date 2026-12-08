@@ -13615,7 +13615,7 @@ react_dom = __toESM(react_dom, 1);
 		title: (0, _wordpress_i18n.__)("Widget Group"),
 		description: (0, _wordpress_i18n.__)("Create a classic widget layout with a title that’s styled by your theme for your widget areas."),
 		icon: group_default,
-		__experimentalLabel: ({ name: label }) => label,
+		label: ({ name: label }) => label,
 		edit: Edit,
 		save,
 		transforms: { from: [{
