@@ -4982,10 +4982,6 @@ html.canvas-mode-edit-transition::view-transition-group(toggle) {
   margin: var(--wpds-dimension-gap-lg, 16px) 0 0;
   border-top: 1px solid var(--wpds-color-stroke-surface-neutral, #dbdbdb);
 }
-.edit-site-sidebar-navigation-screen__footer .edit-site-sidebar-navigation-screen-details-footer {
-  margin-right: -var(--wpds-dimension-gap-lg);
-  margin-left: -var(--wpds-dimension-gap-lg);
-}
 
 /* In general style overrides are discouraged.
  * This is a temporary solution to override the InputControl component's styles.
@@ -5011,12 +5007,6 @@ html.canvas-mode-edit-transition::view-transition-group(toggle) {
 }
 .edit-site-sidebar-navigation-screen__input-control .components-base-control__help {
   color: var(--wpds-color-foreground-content-neutral-weak, #6e6e6e);
-}
-
-.edit-site-sidebar-navigation-screen-details-footer div.edit-site-sidebar-navigation-item.components-item:focus,
-.edit-site-sidebar-navigation-screen-details-footer div.edit-site-sidebar-navigation-item.components-item:hover,
-.edit-site-sidebar-navigation-screen-details-footer div.edit-site-sidebar-navigation-item.components-item[aria-current] {
-  background: none;
 }
 
 .sidebar-navigation__more-menu .components-button {
