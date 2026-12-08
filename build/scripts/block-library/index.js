@@ -67269,7 +67269,7 @@ Icon: ButtonIcon });
 					id: page.id,
 					label: page.title?.rendered?.trim() !== "" ? page.title?.rendered : (0, _wordpress_i18n.__)("(no title)"),
 					title: page.title?.rendered?.trim() !== "" ? page.title?.rendered : (0, _wordpress_i18n.__)("(no title)"),
-					link: page.url,
+					link: page.link,
 					hasChildren
 				};
 				let item = null;
@@ -67501,6 +67501,7 @@ Icon: ButtonIcon });
 			})] }) : /* @__PURE__ */ (0, react_jsx_runtime.jsx)("a", {
 				className: clsx("wp-block-pages-list__item__link", { "wp-block-navigation-item__content": isNavigationChild }),
 				href: link,
+				onClick: (event) => event.preventDefault(),
 				dangerouslySetInnerHTML: { __html: (0, _wordpress_dom.safeHTML)(title) }
 			}), hasChildren && /* @__PURE__ */ (0, react_jsx_runtime.jsxs)(react_jsx_runtime.Fragment, { children: [!openOnClick && context.showSubmenuIcon && /* @__PURE__ */ (0, react_jsx_runtime.jsx)("button", {
 				className: "wp-block-navigation-item__content wp-block-navigation-submenu__toggle wp-block-page-list__submenu-icon wp-block-navigation__submenu-icon",
