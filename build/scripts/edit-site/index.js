@@ -40451,7 +40451,7 @@ Icon: ButtonIcon });
 
 // packages/edit-site/build-module/components/sidebar-navigation-screen/index.mjs
 	const { useHistory: useHistory$18, useLocation: useLocation$19 } = unlock$3(_wordpress_router.privateApis);
-	function SidebarNavigationScreen({ isRoot, title, actions, content, footer, description, backPath: backPathProp }) {
+	function SidebarNavigationScreen({ isRoot, title, actions, content, description, backPath: backPathProp }) {
 		const { dashboardLink, dashboardLinkText, previewingThemeName } = (0, _wordpress_data.useSelect)((select) => {
 			const { getSettings } = unlock$3(select(store));
 			const currentlyPreviewingThemeId = currentlyPreviewingTheme();
@@ -40466,13 +40466,12 @@ Icon: ButtonIcon });
 		const { navigate } = (0, _wordpress_element.useContext)(SidebarNavigationContext);
 		const backPath = backPathProp ?? location.state?.backPath;
 		const icon = (0, _wordpress_i18n.isRTL)() ? chevron_right_default : chevron_left_default;
-		return /* @__PURE__ */ (0, react_jsx_runtime.jsxs)(react_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, react_jsx_runtime.jsxs)(_wordpress_components.__experimentalVStack, {
-			className: clsx("edit-site-sidebar-navigation-screen__main", { "has-footer": !!footer }),
-			spacing: 0,
-			justify: "flex-start",
-			children: [/* @__PURE__ */ (0, react_jsx_runtime.jsxs)(_wordpress_components.__experimentalHStack, {
-				spacing: 3,
-				alignment: "flex-start",
+		return /* @__PURE__ */ (0, react_jsx_runtime.jsx)(react_jsx_runtime.Fragment, { children: /* @__PURE__ */ (0, react_jsx_runtime.jsxs)(Stack, {
+			direction: "column",
+			className: "edit-site-sidebar-navigation-screen__main",
+			children: [/* @__PURE__ */ (0, react_jsx_runtime.jsxs)(Stack, {
+				gap: "md",
+				align: "flex-start",
 				className: "edit-site-sidebar-navigation-screen__title-icon",
 				children: [
 					!isRoot && /* @__PURE__ */ (0, react_jsx_runtime.jsx)(SidebarButton, {
@@ -40500,31 +40499,31 @@ Icon: ButtonIcon });
 						children: actions
 					})
 				]
-			}), /* @__PURE__ */ (0, react_jsx_runtime.jsxs)("div", {
-				className: "edit-site-sidebar-navigation-screen__content",
-				children: [
-					previewingThemeName && /* @__PURE__ */ (0, react_jsx_runtime.jsx)(Stack, {
-						className: "edit-site-sidebar-navigation-screen__preview-badge",
-						children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(Badge, {
-							intent: "informational",
-							children: (0, _wordpress_i18n.sprintf)(
-								/** translators: %s: Theme name. */
-								(0, _wordpress_i18n.__)("Previewing %s"),
-								previewingThemeName
-							)
-						})
-					}),
-					description && /* @__PURE__ */ (0, react_jsx_runtime.jsx)("div", {
-						className: "edit-site-sidebar-navigation-screen__description",
-						children: description
-					}),
-					content
-				]
+			}), /* @__PURE__ */ (0, react_jsx_runtime.jsx)("div", {
+				className: "edit-site-sidebar-navigation-screen__content-area",
+				children: /* @__PURE__ */ (0, react_jsx_runtime.jsxs)("div", {
+					className: "edit-site-sidebar-navigation-screen__content",
+					children: [
+						previewingThemeName && /* @__PURE__ */ (0, react_jsx_runtime.jsx)(Stack, {
+							className: "edit-site-sidebar-navigation-screen__preview-badge",
+							children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(Badge, {
+								intent: "informational",
+								children: (0, _wordpress_i18n.sprintf)(
+									/** translators: %s: Theme name. */
+									(0, _wordpress_i18n.__)("Previewing %s"),
+									previewingThemeName
+								)
+							})
+						}),
+						description && /* @__PURE__ */ (0, react_jsx_runtime.jsx)("div", {
+							className: "edit-site-sidebar-navigation-screen__description",
+							children: description
+						}),
+						content
+					]
+				})
 			})]
-		}), footer && /* @__PURE__ */ (0, react_jsx_runtime.jsx)("footer", {
-			className: "edit-site-sidebar-navigation-screen__footer",
-			children: footer
-		})] });
+		}) });
 	}
 
 // packages/edit-site/build-module/components/sidebar-navigation-item/index.mjs
