@@ -99386,11 +99386,11 @@ If there's a particular need for this, please submit a feature request at https:
 		const isLastSelectedBlock = isSelected && selectedClientIds[selectedClientIds.length - 1] === clientId;
 		const { toggleBlockHighlight, duplicateBlocks, multiSelect, replaceBlocks, removeBlocks, insertAfterBlock, insertBeforeBlock, showViewportModal, stopEditingContentOnlySection } = unlock$1((0, _wordpress_data.useDispatch)(store));
 		const debouncedToggleBlockHighlight = (0, _wordpress_compose.useDebounce)(toggleBlockHighlight, 50);
-		const { canInsertBlockType, getSelectedBlockClientIds, getPreviousBlockClientId, getBlockRootClientId, getBlockOrder, getBlockParents, getBlockEditingMode, getBlocksByClientId, canEditBlock, canMoveBlock, canRemoveBlocks, isGroupable, canEditBlocksVisibility } = unlock$1((0, _wordpress_data.useSelect)(store));
+		const { canInsertBlockType, getSelectedBlockClientIds, getPreviousBlockClientId, getBlockRootClientId, getBlockOrder, getBlockParents, getBlockEditingMode, getBlocksByClientId, canRemoveBlocks, isGroupable, canEditBlocksVisibility } = unlock$1((0, _wordpress_data.useSelect)(store));
 		const { getGroupingBlockName } = (0, _wordpress_data.useSelect)(_wordpress_blocks.store);
 		const pasteStyles = usePasteStyles();
-		const { blockName, blockVisibility, blockEditingMode, allowRightClickOverrides, editedSection, viewportSettings, blockVisibilitySetting, positionLabel, isSynced, isLocked } = (0, _wordpress_data.useSelect)((select) => {
-			const { getBlockName, getBlockAttributes, getBlockEditingMode: getBlockEditingModeForClientId, getSettings, getEditedContentOnlySection, isSyncedBlock, isLockedBlock } = unlock$1(select(store));
+		const { blockName, blockVisibility, blockEditingMode, allowRightClickOverrides, editedSection, viewportSettings, blockVisibilitySetting, positionLabel, isSynced, isLocked, canEdit, canMove } = (0, _wordpress_data.useSelect)((select) => {
+			const { getBlockName, getBlockAttributes, getBlockEditingMode: getBlockEditingModeForClientId, getSettings, getEditedContentOnlySection, isSyncedBlock, isLockedBlock, canEditBlock, canMoveBlock } = unlock$1(select(store));
 			const settings = getSettings();
 			const attributes = getBlockAttributes(clientId);
 			return {
@@ -99403,7 +99403,9 @@ If there's a particular need for this, please submit a feature request at https:
 				blockVisibilitySetting: settings.__experimentalFeatures?.blockVisibility?.allowEditing,
 				positionLabel: getPositionTypeLabel(attributes),
 				isSynced: isSyncedBlock(clientId),
-				isLocked: isLockedBlock(clientId)
+				isLocked: isLockedBlock(clientId),
+				canEdit: canEditBlock(clientId),
+				canMove: canMoveBlock(clientId)
 			};
 		}, [clientId]);
 		const isDisabled = blockEditingMode === "disabled";
@@ -99609,7 +99611,7 @@ If there's a particular need for this, please submit a feature request at https:
 			"is-dragging": isDragged,
 			"has-single-cell": !showBlockActions,
 			"is-synced": isSynced,
-			"is-draggable": canMoveBlock && !isDisabled,
+			"is-draggable": canMove && !isDisabled,
 			"is-displacement-normal": displacement === "normal",
 			"is-displacement-up": displacement === "up",
 			"is-displacement-down": displacement === "down",
@@ -99637,7 +99639,7 @@ If there's a particular need for this, please submit a feature request at https:
 			path,
 			id: `list-view-${listViewInstanceId}-block-${clientId}`,
 			"data-block": clientId,
-			"data-expanded": canEditBlock ? isExpanded : void 0,
+			"data-expanded": canEdit ? isExpanded : void 0,
 			ref: rowRef,
 			children: [
 				/* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.__experimentalTreeGridCell, {
@@ -99656,7 +99658,7 @@ If there's a particular need for this, please submit a feature request at https:
 							ref,
 							tabIndex: getListViewBlockTabIndex(tabIndex),
 							onFocus,
-							isExpanded: canEditBlock ? isExpanded : void 0,
+							isExpanded: canEdit ? isExpanded : void 0,
 							isSelected,
 							selectedClientIds,
 							ariaDescribedBy: descriptionId,
