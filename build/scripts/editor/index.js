@@ -117953,7 +117953,7 @@ If there's a particular need for this, please submit a feature request at https:
 			return {
 				stylesPath: getStylesPath(),
 				showStylebook: getShowStylebook(),
-				shouldResetNavigation: "edit-site/global-styles" !== getActiveComplementaryArea("core") || !_isVisualEditorMode,
+				shouldResetNavigation: !getEditorSettings().isPreviewMode && ("edit-site/global-styles" !== getActiveComplementaryArea("core") || !_isVisualEditorMode),
 				showListViewByDefault: _showListViewByDefault,
 				hasRevisions: !!globalStyles?._links?.["version-history"]?.[0]?.count,
 				activeComplementaryArea: getActiveComplementaryArea("core"),
