@@ -113252,8 +113252,9 @@ If there's a particular need for this, please submit a feature request at https:
 	}
 	function ActionModal({ action, items, closeModal }) {
 		const label = typeof action.label === "string" ? action.label : action.label(items);
+		const modalHeader = typeof action.modalHeader === "function" ? action.modalHeader(items) : action.modalHeader;
 		return /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.Modal, {
-			title: action.modalHeader || label,
+			title: modalHeader || label,
 			__experimentalHideHeader: !!action.hideModalHeader,
 			onRequestClose: closeModal ?? (() => {}),
 			focusOnMount: "firstContentElement",
