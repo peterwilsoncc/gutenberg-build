@@ -16010,7 +16010,6 @@ Icon: ButtonIcon });
 	}
 
 // packages/customize-widgets/build-module/components/keyboard-shortcut-help-modal/config.mjs
-/** @type {Array<import('react').ComponentProps<typeof import('./shortcut').default>>} */
 	const textFormattingShortcuts = [
 		{
 			keyCombination: {
@@ -16098,14 +16097,9 @@ Icon: ButtonIcon });
 
 // packages/customize-widgets/build-module/components/keyboard-shortcut-help-modal/shortcut.mjs
 /**
-	* @typedef {Object} ShortcutKeyCombination
-	* @property {string}                                                 character  Shortcut key.
-	* @property {import('@wordpress/keycodes').WPKeycodeModifier | null} [modifier] Optional shortcut modifier.
-	*/
-	/**
-	* @param {Object}                 props                Component props.
-	* @param {ShortcutKeyCombination} props.keyCombination Shortcut to display.
-	* @param {string}                 [props.ariaLabel]    Custom readable shortcut label.
+	* @param props                Component props.
+	* @param props.keyCombination Shortcut to display.
+	* @param props.ariaLabel      Custom readable shortcut label.
 	*/
 	function KeyCombination({ keyCombination, ariaLabel }) {
 		const { character, modifier } = keyCombination;
@@ -16127,11 +16121,11 @@ Icon: ButtonIcon });
 		});
 	}
 	/**
-	* @param {Object}                   props                Component props.
-	* @param {string}                   props.description    Description of the shortcut action.
-	* @param {ShortcutKeyCombination}   props.keyCombination Primary shortcut.
-	* @param {ShortcutKeyCombination[]} [props.aliases]      Alternative shortcuts.
-	* @param {string}                   [props.ariaLabel]    Custom readable shortcut label.
+	* @param props                Component props.
+	* @param props.description    Description of the shortcut action.
+	* @param props.keyCombination Primary shortcut.
+	* @param props.aliases        Alternative shortcuts.
+	* @param props.ariaLabel      Custom readable shortcut label.
 	*/
 	function Shortcut({ description, keyCombination, aliases = [], ariaLabel }) {
 		return /* @__PURE__ */ (0, react_jsx_runtime.jsxs)(react_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, react_jsx_runtime.jsx)("div", {
@@ -16189,7 +16183,7 @@ Icon: ButtonIcon });
 		}, [categoryName]);
 		return /* @__PURE__ */ (0, react_jsx_runtime.jsx)(ShortcutSection, {
 			title,
-			shortcuts: categoryShortcuts.concat(additionalShortcuts)
+			shortcuts: [...categoryShortcuts, ...additionalShortcuts]
 		});
 	};
 	function KeyboardShortcutHelpModal({ isModalActive, toggleModal }) {
@@ -16602,7 +16596,7 @@ Icon: ButtonIcon });
 	}
 
 // packages/customize-widgets/build-module/components/focus-control/index.mjs
-	const FocusControlContext = (0, _wordpress_element.createContext)();
+	const FocusControlContext = (0, _wordpress_element.createContext)(void 0);
 	FocusControlContext.displayName = "FocusControlContext";
 	function FocusControl({ api, sidebarControls, children }) {
 		const [focusedWidgetIdRef, setFocusedWidgetIdRef] = (0, _wordpress_element.useState)({ current: null });
