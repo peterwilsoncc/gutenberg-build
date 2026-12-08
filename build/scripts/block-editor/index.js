@@ -113553,28 +113553,16 @@ If there's a particular need for this, please submit a feature request at https:
 			const slug = fontFamilies?.find(({ fontFamily: f }) => f === newValue)?.slug;
 			const nextFontFamily = slug ? `var:preset|font-family|${slug}` : newValue;
 			let updatedValue = setImmutably(value, ["typography", "fontFamily"], hasValue$1(nextFontFamily) ? nextFontFamily : void 0);
+			const localFontStyle = decodeValue(value?.typography?.fontStyle);
+			const localFontWeight = decodeValue(value?.typography?.fontWeight);
 			const newFontFamilyFaces = fontFamilies?.find(({ fontFamily: f }) => f === newValue)?.fontFace ?? [];
 			const { fontStyles, fontWeights } = getFontStylesAndWeights(newFontFamilyFaces);
-			const hasFontStyle = fontStyles?.some(({ value: fs }) => fs === fontStyle);
-			const hasFontWeight = fontWeights?.some(({ value: fw }) => fw?.toString() === fontWeight?.toString());
+			const hasFontStyle = fontStyles?.some(({ value: fs }) => fs === localFontStyle);
+			const hasFontWeight = fontWeights?.some(({ value: fw }) => fw?.toString() === localFontWeight?.toString());
 			if (!hasFontStyle || !hasFontWeight) {
-				const { nearestFontStyle, nearestFontWeight } = findNearestStyleAndWeight(newFontFamilyFaces, fontStyle, fontWeight);
-				if (nearestFontStyle || nearestFontWeight) updatedValue = {
-					...updatedValue,
-					typography: {
-						...updatedValue?.typography,
-						fontStyle: hasValue$1(nearestFontStyle) ? nearestFontStyle : void 0,
-						fontWeight: hasValue$1(nearestFontWeight) ? nearestFontWeight : void 0
-					}
-				};
-				else if (fontStyle || fontWeight) updatedValue = {
-					...updatedValue,
-					typography: {
-						...updatedValue?.typography,
-						fontStyle: void 0,
-						fontWeight: void 0
-					}
-				};
+				const { nearestFontStyle, nearestFontWeight } = findNearestStyleAndWeight(newFontFamilyFaces, localFontStyle, localFontWeight);
+				if (hasValue$1(localFontStyle)) updatedValue = setImmutably(updatedValue, ["typography", "fontStyle"], hasValue$1(nearestFontStyle) ? nearestFontStyle : void 0);
+				if (hasValue$1(localFontWeight)) updatedValue = setImmutably(updatedValue, ["typography", "fontWeight"], hasValue$1(nearestFontWeight) ? nearestFontWeight : void 0);
 			}
 			onChange(updatedValue);
 		};
