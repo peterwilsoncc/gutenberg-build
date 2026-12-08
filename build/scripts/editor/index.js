@@ -90331,7 +90331,7 @@ If there's a particular need for this, please submit a feature request at https:
 					children: [
 						/* @__PURE__ */ (0, react_jsx_runtime.jsx)(Title, { children: title }),
 						/* @__PURE__ */ (0, react_jsx_runtime.jsx)(Description$1, { children: description }),
-						/* @__PURE__ */ (0, react_jsx_runtime.jsxs)(Actions, { children: [canCopyContent && /* @__PURE__ */ (0, react_jsx_runtime.jsx)(CopyButton$1, {
+						/* @__PURE__ */ (0, react_jsx_runtime.jsxs)(Actions, { children: [canCopyContent && content !== void 0 && /* @__PURE__ */ (0, react_jsx_runtime.jsx)(CopyButton$1, {
 							text: content,
 							children: (0, _wordpress_i18n.__)("Copy contents")
 						}), /* @__PURE__ */ (0, react_jsx_runtime.jsx)(CopyButton$1, {
