@@ -34861,7 +34861,7 @@ Icon: ButtonIcon });
 		label(attributes, { context }) {
 			const { text } = attributes;
 			const customName = attributes?.metadata?.name;
-			const hasContent = text?.trim().length > 0;
+			const hasContent = !!text?.toString().trim();
 			if (context === "list-view" && (customName || hasContent)) return customName || text;
 			if (context === "breadcrumb" && customName) return customName;
 		}
@@ -44147,13 +44147,13 @@ Icon: ButtonIcon });
 		label(attributes, { context }) {
 			const { summary } = attributes;
 			const customName = (attributes?.metadata)?.name;
-			const hasSummary = summary?.trim().length > 0;
+			const hasSummary = !!summary?.toString().trim();
 			if (context === "list-view" && (customName || hasSummary)) return customName || summary;
 			if (context === "breadcrumb" && customName) return customName;
 			if (context === "accessibility") return !hasSummary ? (0, _wordpress_i18n.__)("Details. Empty.") : (0, _wordpress_i18n.sprintf)(
 				/** translators: %s: accessibility text; summary title. */
 				(0, _wordpress_i18n.__)("Details. %s"),
-				summary
+				String(summary)
 			);
 		},
 		save: save$37,
@@ -52976,7 +52976,7 @@ Icon: ButtonIcon });
 		label(attributes, { context }) {
 			const { content, level } = attributes;
 			const customName = attributes?.metadata?.name;
-			const hasContent = content?.trim().length > 0;
+			const hasContent = !!content?.toString().trim();
 			if (context === "list-view" && (customName || hasContent)) return customName || content;
 			if (context === "breadcrumb" && customName) return customName;
 			if (context === "accessibility") return !hasContent ? (0, _wordpress_i18n.sprintf)(
@@ -52987,7 +52987,7 @@ Icon: ButtonIcon });
 				/** translators: accessibility text. 1: heading level. 2: heading content. */
 				(0, _wordpress_i18n.__)("Level %1$s. %2$s"),
 				String(level),
-				content
+				String(content)
 			);
 		},
 		transforms: transforms$28,
@@ -59338,7 +59338,7 @@ Icon: ButtonIcon });
 		label(attributes, { context }) {
 			const { content } = attributes;
 			const customName = attributes?.metadata?.name;
-			const hasContent = content?.trim().length > 0;
+			const hasContent = !!content?.toString().trim();
 			if (context === "list-view" && (customName || hasContent)) return customName || content;
 			if (context === "breadcrumb" && customName) return customName;
 		}

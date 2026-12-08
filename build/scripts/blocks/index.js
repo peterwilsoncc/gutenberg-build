@@ -1809,7 +1809,7 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 		}
 		const label = getLabel && getLabel(attributes, { context });
 		if (!label) return title;
-		if (label.toPlainText) return label.toPlainText();
+		if (label instanceof _wordpress_rich_text.RichTextData) return label.toPlainText();
 		return (0, _wordpress_dom.__unstableStripHTML)(label);
 	}
 	/**
