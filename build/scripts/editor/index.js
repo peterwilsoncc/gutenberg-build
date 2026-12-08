@@ -112863,7 +112863,7 @@ If there's a particular need for this, please submit a feature request at https:
 			})
 		});
 	}
-	function EditorInterface({ className, children, forceIsDirty, contentRef, autoFocus, customSaveButton, customSavePanel, forceDisableBlockTools, iframeProps }) {
+	function EditorInterface({ className, children, forceIsDirty, contentRef, autoFocus, customSaveButton, customSavePanel, iframeProps }) {
 		const { mode, postId, postType, isInserterOpened, isListViewOpened, isDistractionFree, isPreviewMode, showBlockBreadcrumbs, hasCanvasWidth, postTypeLabel, stylesPath, showStylebook, isRevisionsMode, showDiff } = (0, _wordpress_data.useSelect)((select) => {
 			const { get } = select(_wordpress_preferences.store);
 			const { getEditorSettings, getPostTypeLabel, getCurrentPostType, getCurrentPostId } = select(store);
@@ -112934,8 +112934,7 @@ If there's a particular need for this, please submit a feature request at https:
 			header: !isPreviewMode && /* @__PURE__ */ (0, react_jsx_runtime.jsx)(Header, {
 				forceIsDirty,
 				setEntitiesSavedStatesCallback,
-				customSaveButton,
-				forceDisableBlockTools
+				customSaveButton
 			}),
 			editorNotices: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(Notices, {}),
 			secondarySidebar: !isPreviewMode && mode === "visual" && (isInserterOpened && /* @__PURE__ */ (0, react_jsx_runtime.jsx)(InserterSidebar, {}) || isListViewOpened && /* @__PURE__ */ (0, react_jsx_runtime.jsx)(ListViewSidebar, {})),
