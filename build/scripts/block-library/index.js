@@ -75324,7 +75324,7 @@ Icon: ButtonIcon });
 			*/
 			const wordCountType = (0, _wordpress_i18n._x)("words", "Word count type. Do not translate!");
 			const totalWords = (0, _wordpress_wordcount.count)(content || "", wordCountType);
-			const readingSpeed = averageReadingSpeed ?? 189;
+			const readingSpeed = averageReadingSpeed && averageReadingSpeed > 0 ? averageReadingSpeed : 189;
 			if (displayMode === "time") {
 				if (displayAsRange) {
 					let maxMinutes = Math.max(1, Math.round(totalWords / readingSpeed * 1.2));
