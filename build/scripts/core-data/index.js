@@ -387,7 +387,7 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 		return entries.length > 0 ? Object.fromEntries(entries) : void 0;
 	}
 
-// node_modules/.store/lib0@0.2.117-AWthJenbqlRhwK8dg2Xkww/node_modules/lib0/map.js
+// node_modules/.store/lib0@0.2.120-vwG2VsDdzgspfNNxTQ33aw/node_modules/lib0/map.js
 /**
 	* Utility module to work with key-value stores.
 	*
@@ -476,7 +476,7 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 		return false;
 	};
 
-// node_modules/.store/lib0@0.2.117-AWthJenbqlRhwK8dg2Xkww/node_modules/lib0/set.js
+// node_modules/.store/lib0@0.2.120-vwG2VsDdzgspfNNxTQ33aw/node_modules/lib0/set.js
 /**
 	* Utility module to work with sets.
 	*
@@ -484,7 +484,7 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 	*/
 	const create$6 = () => /* @__PURE__ */ new Set();
 
-// node_modules/.store/lib0@0.2.117-AWthJenbqlRhwK8dg2Xkww/node_modules/lib0/array.js
+// node_modules/.store/lib0@0.2.120-vwG2VsDdzgspfNNxTQ33aw/node_modules/lib0/array.js
 /**
 	* Return the last element of an array. The element must exist
 	*
@@ -553,7 +553,7 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 	};
 	const isArray = Array.isArray;
 
-// node_modules/.store/lib0@0.2.117-AWthJenbqlRhwK8dg2Xkww/node_modules/lib0/observable.js
+// node_modules/.store/lib0@0.2.120-vwG2VsDdzgspfNNxTQ33aw/node_modules/lib0/observable.js
 /**
 	* Observable class prototype.
 	*
@@ -694,7 +694,7 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 	};
 	/* c8 ignore end */
 
-// node_modules/.store/lib0@0.2.117-AWthJenbqlRhwK8dg2Xkww/node_modules/lib0/math.js
+// node_modules/.store/lib0@0.2.120-vwG2VsDdzgspfNNxTQ33aw/node_modules/lib0/math.js
 /**
 	* Common Math expressions.
 	*
@@ -725,7 +725,7 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 	*/
 	const isNegativeZero = (n) => n !== 0 ? n < 0 : 1 / n < 0;
 
-// node_modules/.store/lib0@0.2.117-AWthJenbqlRhwK8dg2Xkww/node_modules/lib0/binary.js
+// node_modules/.store/lib0@0.2.120-vwG2VsDdzgspfNNxTQ33aw/node_modules/lib0/binary.js
 /**
 	* Binary data constants.
 	*
@@ -751,7 +751,7 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 	*/
 	const BITS31 = 0x7fffffff;
 
-// node_modules/.store/lib0@0.2.117-AWthJenbqlRhwK8dg2Xkww/node_modules/lib0/number.js
+// node_modules/.store/lib0@0.2.120-vwG2VsDdzgspfNNxTQ33aw/node_modules/lib0/number.js
 /**
 	* Utility helpers for working with numbers.
 	*
@@ -764,7 +764,7 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 	const isNaN$1 = Number.isNaN;
 	const parseInt$1 = Number.parseInt;
 
-// node_modules/.store/lib0@0.2.117-AWthJenbqlRhwK8dg2Xkww/node_modules/lib0/string.js
+// node_modules/.store/lib0@0.2.120-vwG2VsDdzgspfNNxTQ33aw/node_modules/lib0/string.js
 /**
 	* Utility module to work with strings.
 	*
@@ -834,7 +834,7 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 	*/
 	const repeat = (source, n) => unfold(n, () => source).join("");
 
-// node_modules/.store/lib0@0.2.117-AWthJenbqlRhwK8dg2Xkww/node_modules/lib0/encoding.js
+// node_modules/.store/lib0@0.2.120-vwG2VsDdzgspfNNxTQ33aw/node_modules/lib0/encoding.js
 /**
 	* Efficient schema-less binary encoding with support for variable length encoding.
 	*
@@ -1400,7 +1400,7 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 		}
 	};
 
-// node_modules/.store/lib0@0.2.117-AWthJenbqlRhwK8dg2Xkww/node_modules/lib0/error.js
+// node_modules/.store/lib0@0.2.120-vwG2VsDdzgspfNNxTQ33aw/node_modules/lib0/error.js
 /**
 	* Error helpers.
 	*
@@ -1429,7 +1429,7 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 		throw create$5("Unexpected case");
 	};
 
-// node_modules/.store/lib0@0.2.117-AWthJenbqlRhwK8dg2Xkww/node_modules/lib0/decoding.js
+// node_modules/.store/lib0@0.2.120-vwG2VsDdzgspfNNxTQ33aw/node_modules/lib0/decoding.js
 /**
 	* Efficient schema-less binary decoding with support for variable length encoding.
 	*
@@ -1455,10 +1455,44 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 	* decoding.hasContent(decoder) // => false - all data is read
 	* ```
 	*
+	* Security: Decoders process untrusted input, and `decoder.arr` may be a view on a larger (possibly pooled) ArrayBuffer.
+	* Never create views via `new Uint8Array(arr.buffer, ..)` / `new DataView(arr.buffer, ..)`; use the private `subarray` /
+	* `subdataview` helpers, which throw on out-of-bounds access instead of exposing foreign memory.
+	*
 	* @module decoding
 	*/
 	const errorUnexpectedEndOfArray = create$5("Unexpected end of array");
 	const errorIntegerOutOfRange = create$5("Integer out of Range");
+	/**
+	* Create a view of `len` bytes of `arr`, starting at `begin`. Throws if the range exceeds `arr`.
+	*
+	* Security: Always use this (or `subdataview`) instead of `new Uint8Array(arr.buffer, ..)`. `arr` may be a view on a
+	* larger (possibly shared/pooled) ArrayBuffer. An unchecked view could expose memory outside of `arr`.
+	*
+	* @template {ArrayBufferLike} Buf
+	* @param {Uint8Array<Buf>} arr
+	* @param {number} begin
+	* @param {number} len
+	* @return {Uint8Array<Buf>}
+	*/
+	const subarray = (arr, begin, len) => {
+		if (begin < 0 || len < 0 || begin + len > arr.length) throw errorUnexpectedEndOfArray;
+		return new Uint8Array(arr.buffer, arr.byteOffset + begin, len);
+	};
+	/**
+	* Create a DataView of `len` bytes of `arr`, starting at `begin`. Throws if the range exceeds `arr`.
+	*
+	* Security: See `subarray`.
+	*
+	* @param {Uint8Array} arr
+	* @param {number} begin
+	* @param {number} len
+	* @return {DataView}
+	*/
+	const subdataview = (arr, begin, len) => {
+		if (begin < 0 || len < 0 || begin + len > arr.length) throw errorUnexpectedEndOfArray;
+		return new DataView(arr.buffer, arr.byteOffset + begin, len);
+	};
 	/**
 	* A Decoder handles the decoding of an Uint8Array.
 	* @template {ArrayBufferLike} [Buf=ArrayBufferLike]
@@ -1508,7 +1542,7 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 	* @return {Uint8Array<Buf>}
 	*/
 	const readUint8Array = (decoder, len) => {
-		const view = new Uint8Array(decoder.arr.buffer, decoder.pos + decoder.arr.byteOffset, len);
+		const view = subarray(decoder.arr, decoder.pos, len);
 		decoder.pos += len;
 		return view;
 	};
@@ -1637,7 +1671,7 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 	* @return {DataView}
 	*/
 	const readFromDataView = (decoder, len) => {
-		const dv = new DataView(decoder.arr.buffer, decoder.arr.byteOffset + decoder.pos, len);
+		const dv = subdataview(decoder.arr, decoder.pos, len);
 		decoder.pos += len;
 		return dv;
 	};
@@ -1801,11 +1835,11 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 		}
 	};
 
-// node_modules/.store/lib0@0.2.117-AWthJenbqlRhwK8dg2Xkww/node_modules/lib0/webcrypto.js
+// node_modules/.store/lib0@0.2.120-vwG2VsDdzgspfNNxTQ33aw/node_modules/lib0/webcrypto.js
 	const subtle = crypto.subtle;
 	const getRandomValues = crypto.getRandomValues.bind(crypto);
 
-// node_modules/.store/lib0@0.2.117-AWthJenbqlRhwK8dg2Xkww/node_modules/lib0/random.js
+// node_modules/.store/lib0@0.2.120-vwG2VsDdzgspfNNxTQ33aw/node_modules/lib0/random.js
 	const uint32 = () => getRandomValues(/* @__PURE__ */ new Uint32Array(1))[0];
 	const uuidv4Template = "10000000-1000-4000-8000-100000000000";
 	/**
@@ -1817,7 +1851,7 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 		(c) => (c ^ uint32() & 15 >> c / 4).toString(16)
 	);
 
-// node_modules/.store/lib0@0.2.117-AWthJenbqlRhwK8dg2Xkww/node_modules/lib0/time.js
+// node_modules/.store/lib0@0.2.120-vwG2VsDdzgspfNNxTQ33aw/node_modules/lib0/time.js
 /**
 	* Return current unix time.
 	*
@@ -1825,7 +1859,7 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 	*/
 	const getUnixTime = Date.now;
 
-// node_modules/.store/lib0@0.2.117-AWthJenbqlRhwK8dg2Xkww/node_modules/lib0/promise.js
+// node_modules/.store/lib0@0.2.120-vwG2VsDdzgspfNNxTQ33aw/node_modules/lib0/promise.js
 /**
 	* @template T
 	* @callback PromiseResolve
@@ -1846,7 +1880,7 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 	*/
 	const all = Promise.all.bind(Promise);
 
-// node_modules/.store/lib0@0.2.117-AWthJenbqlRhwK8dg2Xkww/node_modules/lib0/conditions.js
+// node_modules/.store/lib0@0.2.120-vwG2VsDdzgspfNNxTQ33aw/node_modules/lib0/conditions.js
 /**
 	* Often used conditions.
 	*
@@ -1860,7 +1894,7 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 	/* c8 ignore next */
 	const undefinedToNull = (v) => v === void 0 ? null : v;
 
-// node_modules/.store/lib0@0.2.117-AWthJenbqlRhwK8dg2Xkww/node_modules/lib0/storage.js
+// node_modules/.store/lib0@0.2.120-vwG2VsDdzgspfNNxTQ33aw/node_modules/lib0/storage.js
 /**
 	* Isomorphic variable storage.
 	*
@@ -1895,7 +1929,7 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 	let usePolyfill = true;
 	/* c8 ignore start */
 	try {
-		if (typeof localStorage !== "undefined" && localStorage) {
+		if (typeof window !== "undefined" && typeof localStorage !== "undefined" && localStorage) {
 			_localStorage = localStorage;
 			usePolyfill = false;
 		}
@@ -1907,7 +1941,7 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 	/* c8 ignore next */
 	const varStorage = _localStorage;
 
-// node_modules/.store/lib0@0.2.117-AWthJenbqlRhwK8dg2Xkww/node_modules/lib0/trait/equality.js
+// node_modules/.store/lib0@0.2.120-vwG2VsDdzgspfNNxTQ33aw/node_modules/lib0/trait/equality.js
 	const EqualityTraitSymbol = Symbol("Equality");
 	/**
 	* @typedef {{ [EqualityTraitSymbol]:(other:EqualityTrait)=>boolean }} EqualityTrait
@@ -1933,7 +1967,7 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 	*/
 	const equals = (a, b) => a === b || !!a?.[EqualityTraitSymbol]?.(b) || false;
 
-// node_modules/.store/lib0@0.2.117-AWthJenbqlRhwK8dg2Xkww/node_modules/lib0/object.js
+// node_modules/.store/lib0@0.2.120-vwG2VsDdzgspfNNxTQ33aw/node_modules/lib0/object.js
 /**
 	* @param {any} o
 	* @return {o is { [k:string]:any }}
@@ -2012,7 +2046,7 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 		return freeze(o);
 	};
 
-// node_modules/.store/lib0@0.2.117-AWthJenbqlRhwK8dg2Xkww/node_modules/lib0/function.js
+// node_modules/.store/lib0@0.2.120-vwG2VsDdzgspfNNxTQ33aw/node_modules/lib0/function.js
 /**
 	* Calls all functions in `fs` with args. Only throws after all functions were called.
 	*
@@ -2081,7 +2115,7 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 	*/
 	const isOneOf = (value, options) => options.includes(value);
 
-// node_modules/.store/lib0@0.2.117-AWthJenbqlRhwK8dg2Xkww/node_modules/lib0/environment.js
+// node_modules/.store/lib0@0.2.120-vwG2VsDdzgspfNNxTQ33aw/node_modules/lib0/environment.js
 /**
 	* Isomorphic module to work access the environment (query params, env variables).
 	*
@@ -2167,7 +2201,7 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 	const supportsColor = forceColor || !hasParam("--no-colors") && !hasConf("no-color") && (!isNode || process.stdout.isTTY) && (!isNode || hasParam("--color") || getVariable("COLORTERM") !== null || (getVariable("TERM") || "").includes("color"));
 	/* c8 ignore stop */
 
-// node_modules/.store/lib0@0.2.117-AWthJenbqlRhwK8dg2Xkww/node_modules/lib0/buffer.js
+// node_modules/.store/lib0@0.2.120-vwG2VsDdzgspfNNxTQ33aw/node_modules/lib0/buffer.js
 /**
 	* Utility functions to work with buffers (Uint8Array).
 	*
@@ -2177,14 +2211,6 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 	* @param {number} len
 	*/
 	const createUint8ArrayFromLen = (len) => new Uint8Array(len);
-	/**
-	* Create Uint8Array with initial content from buffer
-	*
-	* @param {ArrayBuffer} buffer
-	* @param {number} byteOffset
-	* @param {number} length
-	*/
-	const createUint8ArrayViewFromArrayBuffer = (buffer, byteOffset, length) => new Uint8Array(buffer, byteOffset, length);
 	/* c8 ignore start */
 	/**
 	* @param {Uint8Array} bytes
@@ -2214,12 +2240,13 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 	};
 	/* c8 ignore stop */
 	/**
+	* Copies the result: small Buffers are allocated from Node's shared pool, and a view on it would expose unrelated
+	* memory via `.buffer`.
+	*
 	* @param {string} s
+	* @return {Uint8Array<ArrayBuffer>}
 	*/
-	const fromBase64Node = (s) => {
-		const buf = Buffer.from(s, "base64");
-		return createUint8ArrayViewFromArrayBuffer(buf.buffer, buf.byteOffset, buf.byteLength);
-	};
+	const fromBase64Node = (s) => new Uint8Array(Buffer.from(s, "base64"));
 	/* c8 ignore next */
 	const toBase64 = isBrowser ? toBase64Browser : toBase64Node;
 	/* c8 ignore next */
@@ -2236,7 +2263,7 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 		return newBuf;
 	};
 
-// node_modules/.store/lib0@0.2.117-AWthJenbqlRhwK8dg2Xkww/node_modules/lib0/pair.js
+// node_modules/.store/lib0@0.2.120-vwG2VsDdzgspfNNxTQ33aw/node_modules/lib0/pair.js
 /**
 	* Working with value pairs.
 	*
@@ -2263,7 +2290,7 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 	*/
 	const create$3 = (left, right) => new Pair(left, right);
 
-// node_modules/.store/lib0@0.2.117-AWthJenbqlRhwK8dg2Xkww/node_modules/lib0/prng.js
+// node_modules/.store/lib0@0.2.120-vwG2VsDdzgspfNNxTQ33aw/node_modules/lib0/prng.js
 /**
 	* Generates a single random bool.
 	*
@@ -2328,7 +2355,7 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 	const oneOf = (gen, array) => array[int31(gen, 0, array.length - 1)];
 	/* c8 ignore stop */
 
-// node_modules/.store/lib0@0.2.117-AWthJenbqlRhwK8dg2Xkww/node_modules/lib0/schema.js
+// node_modules/.store/lib0@0.2.120-vwG2VsDdzgspfNNxTQ33aw/node_modules/lib0/schema.js
 /**
 	* @experimental WIP
 	*
@@ -3288,7 +3315,7 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 	*/
 	const random = (gen, schema) => _random($(schema), gen);
 
-// node_modules/.store/lib0@0.2.117-AWthJenbqlRhwK8dg2Xkww/node_modules/lib0/dom.js
+// node_modules/.store/lib0@0.2.120-vwG2VsDdzgspfNNxTQ33aw/node_modules/lib0/dom.js
 /* c8 ignore start */
 	/**
 	* @type {Document}
@@ -3325,7 +3352,7 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 	const $node = $custom((el) => el.nodeType === DOCUMENT_NODE);
 	/* c8 ignore stop */
 
-// node_modules/.store/lib0@0.2.117-AWthJenbqlRhwK8dg2Xkww/node_modules/lib0/symbol.js
+// node_modules/.store/lib0@0.2.120-vwG2VsDdzgspfNNxTQ33aw/node_modules/lib0/symbol.js
 /**
 	* Utility module to work with EcmaScript Symbols.
 	*
@@ -3336,7 +3363,7 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 	*/
 	const create$2 = Symbol;
 
-// node_modules/.store/lib0@0.2.117-AWthJenbqlRhwK8dg2Xkww/node_modules/lib0/logging.common.js
+// node_modules/.store/lib0@0.2.120-vwG2VsDdzgspfNNxTQ33aw/node_modules/lib0/logging.common.js
 	const BOLD = create$2();
 	const UNBOLD = create$2();
 	const BLUE = create$2();
@@ -3372,7 +3399,7 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 	let lastLoggingTime = getUnixTime();
 	/* c8 ignore stop */
 
-// node_modules/.store/lib0@0.2.117-AWthJenbqlRhwK8dg2Xkww/node_modules/lib0/logging.js
+// node_modules/.store/lib0@0.2.120-vwG2VsDdzgspfNNxTQ33aw/node_modules/lib0/logging.js
 /**
 	* Isomorphic logging module with support for colors!
 	*
@@ -3455,7 +3482,7 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 	};
 	const vconsoles = create$6();
 
-// node_modules/.store/lib0@0.2.117-AWthJenbqlRhwK8dg2Xkww/node_modules/lib0/iterator.js
+// node_modules/.store/lib0@0.2.120-vwG2VsDdzgspfNNxTQ33aw/node_modules/lib0/iterator.js
 /**
 	* @template T
 	* @param {function():IteratorResult<T>} next
@@ -3495,7 +3522,7 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 		};
 	});
 
-// node_modules/.store/yjs@13.6.29-TJYJpNVE3l2_hFsy5BI5FA/node_modules/yjs/dist/yjs.mjs
+// node_modules/.store/yjs@13.6.33-lX-eBAyoxYw018wHt_HwvA/node_modules/yjs/dist/yjs.mjs
 	var yjs_exports = /* @__PURE__ */ __exportAll({
 		AbsolutePosition: () => AbsolutePosition,
 		AbstractConnector: () => AbstractConnector,
@@ -3715,7 +3742,7 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 			for (i = 1, j = 1; i < dels.length; i++) {
 				const left = dels[j - 1];
 				const right = dels[i];
-				if (left.clock + left.len >= right.clock) left.len = max(left.len, right.clock + right.len - left.clock);
+				if (left.clock + left.len >= right.clock) dels[j - 1] = new DeleteItem(left.clock, max(left.len, right.clock + right.len - left.clock));
 				else {
 					if (j < i) dels[j] = right;
 					j++;
@@ -6311,17 +6338,15 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 				}));
 				fs.push(() => {
 					transaction.changedParentTypes.forEach((events, type) => {
-						if (type._dEH.l.length > 0 && (type._item === null || !type._item.deleted)) {
+						if (type._dEH.l.length > 0 && (type._item === null || !type._item.deleted)) fs.push(() => {
 							events = events.filter((event) => event.target._item === null || !event.target._item.deleted);
 							events.forEach((event) => {
 								event.currentTarget = type;
 								event._path = null;
 							});
 							events.sort((event1, event2) => event1.path.length - event2.path.length);
-							fs.push(() => {
-								callEventHandlerListeners(type._dEH, events, transaction);
-							});
-						}
+							callEventHandlerListeners(type._dEH, events, transaction);
+						});
 					});
 					fs.push(() => doc.emit("afterTransaction", [transaction, doc]));
 					fs.push(() => {
@@ -6644,10 +6669,9 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 				if (didAdd) this.emit("stack-item-added", changeEvent);
 				else this.emit("stack-item-updated", changeEvent);
 			};
+			this.destroy = this.destroy.bind(this);
 			this.doc.on("afterTransaction", this.afterTransactionHandler);
-			this.doc.on("destroy", () => {
-				this.destroy();
-			});
+			this.doc.on("destroy", this.destroy);
 		}
 		/**
 		* Extend the scope.
@@ -6765,6 +6789,7 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 		destroy() {
 			this.trackedOrigins.delete(this);
 			this.doc.off("afterTransaction", this.afterTransactionHandler);
+			this.doc.off("destroy", this.destroy);
 			super.destroy();
 		}
 	};
@@ -11739,6 +11764,7 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 				}
 				if (left && left.right !== null) return null;
 			} else left = parentType._map.get(item.parentSub) || null;
+			if (left !== null && left.parent._item !== parentItem) left = parentType._map.get(item.parentSub) || null;
 		}
 		const nextClock = getState(store, ownClientID);
 		const nextId = createID(ownClientID, nextClock);
@@ -12168,7 +12194,7 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 	console.error("Yjs was already imported. This breaks constructor checks and will lead to issues! - https://github.com/yjs/yjs/issues/438");
 	glo[importIdentifier] = true;
 
-// node_modules/.store/y-protocols@1.0.7-LCrc4ked9I2BIv1vBZfNXw/node_modules/y-protocols/awareness.js
+// node_modules/.store/y-protocols@1.0.7-XY3DbTg9sd-g3r8bU6rSDg/node_modules/y-protocols/awareness.js
 	const outdatedTimeout = 3e4;
 	/**
 	* @typedef {Object} MetaClientState
@@ -12457,7 +12483,7 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 		};
 	}
 
-// node_modules/.store/y-protocols@1.0.7-LCrc4ked9I2BIv1vBZfNXw/node_modules/y-protocols/sync.js
+// node_modules/.store/y-protocols@1.0.7-XY3DbTg9sd-g3r8bU6rSDg/node_modules/y-protocols/sync.js
 /**
 	* @module sync-protocol
 	*/

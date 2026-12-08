@@ -66,7 +66,7 @@ function __wpWarnCompat(key) {var w = __wpWarnCompat.warned || (__wpWarnCompat.w
 		warned = /* @__PURE__ */ new Set();
 	}));
 
-// ../../node_modules/.store/react@19.3.0-tJRCs5toIV1MwFohgXUjkg/node_modules/react/cjs/react.development.js
+// ../../node_modules/.store/react@19.3.1-xdoTpR6T8HhAZUjC8_9x8A/node_modules/react/cjs/react.development.js
 /**
 	* @license React
 	* react.development.js
@@ -841,12 +841,12 @@ function __wpWarnCompat(key) {var w = __wpWarnCompat.warned || (__wpWarnCompat.w
 			exports.useTransition = function() {
 				return resolveDispatcher().useTransition();
 			};
-			exports.version = "19.3.0";
+			exports.version = "19.3.1";
 			"undefined" !== typeof __REACT_DEVTOOLS_GLOBAL_HOOK__ && "function" === typeof __REACT_DEVTOOLS_GLOBAL_HOOK__.registerInternalModuleStop && __REACT_DEVTOOLS_GLOBAL_HOOK__.registerInternalModuleStop(Error());
 		})();
 	}));
 
-// ../../node_modules/.store/react@19.3.0-tJRCs5toIV1MwFohgXUjkg/node_modules/react/index.js
+// ../../node_modules/.store/react@19.3.1-xdoTpR6T8HhAZUjC8_9x8A/node_modules/react/index.js
 	var require_react$1 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 		module.exports = require_react_development();
 	}));

@@ -178,7 +178,7 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 		}
 	};
 
-// node_modules/.store/react-is@19.3.0-h9DBeE4BCfrMSfxZZXEDFw/node_modules/react-is/cjs/react-is.development.js
+// node_modules/.store/react-is@19.3.1-a6vtAoun5Wv_PZNIn_HMjw/node_modules/react-is/cjs/react-is.development.js
 /**
 	* @license React
 	* react-is.development.js
@@ -270,7 +270,7 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 		})();
 	}));
 
-// node_modules/.store/react-is@19.3.0-h9DBeE4BCfrMSfxZZXEDFw/node_modules/react-is/index.js
+// node_modules/.store/react-is@19.3.1-a6vtAoun5Wv_PZNIn_HMjw/node_modules/react-is/index.js
 	var require_react_is = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 		module.exports = require_react_is_development();
 	}));

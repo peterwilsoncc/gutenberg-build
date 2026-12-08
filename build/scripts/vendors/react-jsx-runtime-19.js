@@ -48,7 +48,7 @@ var ReactJSXRuntime = (function() {
 		module.exports = globalThis.React;
 	}));
 
-// ../../node_modules/.store/react@19.3.0-tJRCs5toIV1MwFohgXUjkg/node_modules/react/cjs/react-jsx-runtime.development.js
+// ../../node_modules/.store/react@19.3.1-xdoTpR6T8HhAZUjC8_9x8A/node_modules/react/cjs/react-jsx-runtime.development.js
 /**
 	* @license React
 	* react-jsx-runtime.development.js
@@ -260,7 +260,7 @@ var ReactJSXRuntime = (function() {
 		})();
 	}));
 
-// ../../node_modules/.store/react@19.3.0-tJRCs5toIV1MwFohgXUjkg/node_modules/react/jsx-runtime.js
+// ../../node_modules/.store/react@19.3.1-xdoTpR6T8HhAZUjC8_9x8A/node_modules/react/jsx-runtime.js
 	var require_jsx_runtime = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 		module.exports = require_react_jsx_runtime_development();
 	}));
