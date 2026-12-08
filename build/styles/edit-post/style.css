@@ -128,7 +128,7 @@ body.admin-color-fresh {
 }
 
 .edit-post-meta-boxes-main {
-  filter: drop-shadow(0 -1px rgba(0, 0, 0, 0.133));
+  filter: drop-shadow(0 -1px var(--wpds-color-stroke-surface-neutral, #dbdbdb));
   outline: 1px solid transparent;
   background-color: #fff;
   display: flex;

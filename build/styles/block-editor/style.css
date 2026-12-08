@@ -3890,7 +3890,7 @@ div.block-editor-bindings__panel button:hover .block-editor-bindings__item span 
   flex-shrink: 3;
 }
 .block-editor-block-contextual-toolbar.is-unstyled {
-  box-shadow: 0 1px 0 0 rgba(0, 0, 0, 0.133);
+  box-shadow: 0 1px 0 0 var(--wpds-color-stroke-surface-neutral, #dbdbdb);
 }
 .block-editor-block-contextual-toolbar .block-editor-block-toolbar {
   overflow: auto;
