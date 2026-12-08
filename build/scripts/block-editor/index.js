@@ -61824,7 +61824,7 @@ Icon: ButtonIcon });
 					const backId = backNode.id;
 					const backClone = backNode.cloneNode();
 					backClone.style.display = "none";
-					backNode.id = null;
+					backNode.removeAttribute("id");
 					backNode.after(backClone);
 					backNode.dataset.dragPile = "true";
 					restoreBackNode = () => {
@@ -61919,7 +61919,7 @@ Icon: ButtonIcon });
 				const id = node.id;
 				const clone = node.cloneNode();
 				clone.style.display = "none";
-				node.id = null;
+				node.removeAttribute("id");
 				node.after(clone);
 				let _scale = 1;
 				if (!useGridGeometry) {
