@@ -7811,6 +7811,7 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 			anchor.removeAttribute("rel");
 			if (anchor.name && !anchor.id) anchor.id = anchor.name;
 			if (anchor.id && !anchor.ownerDocument.querySelector(`[href="#${anchor.id}"]`)) anchor.removeAttribute("id");
+			if (!anchor.hasAttribute("href") && !anchor.id) (0, _wordpress_dom.unwrap)(anchor);
 		}
 	}
 
