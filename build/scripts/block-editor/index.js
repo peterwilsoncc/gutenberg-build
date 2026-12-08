@@ -62320,7 +62320,7 @@ Icon: ButtonIcon });
 	* @return {Object} Props to pass to the element to mark as a block.
 	*/
 	function useBlockProps(props = {}, { __unstableIsHtml } = {}) {
-		const { clientId, className, wrapperProps = {}, isAligned, index, mode, name, blockApiVersion, blockTitle, isSelected, isSubtreeDisabled, hasOverlay, initialPosition, blockEditingMode, isHighlighted, isMultiSelected, isPartiallySelected, isReusable, isDragging, hasChildSelected, isEditingDisabled, hasEditableOutline, isEditingContentOnlySection, defaultClassName, isSectionBlock, isWithinSectionBlock, canMove, isBlockCurrentlyHidden, ariaLabel, ghostBlock, rootClientId } = (0, _wordpress_element.useContext)(PrivateBlockContext);
+		const { clientId, className, wrapperProps = {}, isAligned, index, mode, name, blockApiVersion, blockTitle, isSelected, isSubtreeDisabled, hasOverlay, initialPosition, blockEditingMode, isHighlighted, isMultiSelected, isPartiallySelected, isReusable, isDragging, hasChildSelected, isEditingDisabled, hasEditableOutline, isEditingContentOnlySection, isSectionBlock, isWithinSectionBlock, canMove, isBlockCurrentlyHidden, ariaLabel, ghostBlock, rootClientId } = (0, _wordpress_element.useContext)(PrivateBlockContext);
 		const ghostRef = useGhostMaterialize(rootClientId, ghostBlock);
 		useRegisterBlockEventHandlers(clientId, wrapperProps);
 		const blockLabel = (0, _wordpress_i18n.sprintf)(
@@ -62396,7 +62396,7 @@ Icon: ButtonIcon });
 				"has-negative-margin": hasNegativeMargin,
 				"is-editing-content-only-section": isEditingContentOnlySection,
 				"is-block-hidden": isBlockCurrentlyHidden
-			}, className, props.className, wrapperProps.className, defaultClassName),
+			}, className, props.className, wrapperProps.className, blockApiVersion > 1 && (0, _wordpress_blocks.getBlockDefaultClassName)(name)),
 			style: {
 				...wrapperProps.style,
 				...props.style,
@@ -62834,9 +62834,9 @@ Icon: ButtonIcon });
 				isValid,
 				themeSupportsLayout: supportsLayout,
 				index: getBlockIndex(clientId),
+				blockApiVersion: blockType?.apiVersion || 1,
 				isReusable: (0, _wordpress_blocks.isReusableBlock)(blockType),
 				className: hasLightBlockWrapper ? attributes.className : void 0,
-				defaultClassName: hasLightBlockWrapper ? (0, _wordpress_blocks.getBlockDefaultClassName)(blockName) : void 0,
 				blockTitle: blockType?.title,
 				bindableAttributes,
 				blockBindingsSources: getAllBlockBindingsSources(),
@@ -62873,7 +62873,6 @@ Icon: ButtonIcon });
 				blockEditingMode,
 				mayDisplayControls: _isSelected || isFirstMultiSelectedBlock(clientId) && getMultiSelectedBlockClientIds().every((id) => getBlockName(id) === blockName),
 				mayDisplayParentControls: _hasBlockSupport(getBlockName(clientId), "__experimentalExposeControlsToChildren", false) && hasSelectedInnerBlock(clientId),
-				blockApiVersion: blockType?.apiVersion || 1,
 				blockTitle: match?.title || blockType?.title,
 				isSubtreeDisabled: blockEditingMode === "disabled" && isBlockSubtreeDisabled(clientId),
 				hasOverlay: __unstableHasActiveBlockOverlayActive(clientId) && !isDragging(),
@@ -62901,7 +62900,7 @@ Icon: ButtonIcon });
 			attributes: selectedProps?.attributes
 		}), [selectedProps?.blockWithoutAttributes, selectedProps?.attributes]);
 		if (!selectedProps) return null;
-		const { isPreviewMode, mode = "visual", isSelectionEnabled = false, isLocked = false, canRemove = false, canMove = false, name, attributes, isValid, isSelected = false, themeSupportsLayout, isEditingContentOnlySection, blockEditingMode, mayDisplayControls, mayDisplayParentControls, index, blockApiVersion, blockType, blockTitle, isSubtreeDisabled, hasOverlay, initialPosition, isHighlighted, isMultiSelected, isPartiallySelected, isReusable, isDragging, hasChildSelected, isSectionBlock, isWithinSectionBlock, isSelectionWithinCurrentSection, isEditingDisabled, hasEditableOutline, className, defaultClassName, originalBlockClientId, bindableAttributes, blockBindingsSources, supportsSplitting } = selectedProps;
+		const { isPreviewMode, mode = "visual", isSelectionEnabled = false, isLocked = false, canRemove = false, canMove = false, name, attributes, isValid, isSelected = false, themeSupportsLayout, isEditingContentOnlySection, blockEditingMode, mayDisplayControls, mayDisplayParentControls, index, blockApiVersion, blockType, blockTitle, isSubtreeDisabled, hasOverlay, initialPosition, isHighlighted, isMultiSelected, isPartiallySelected, isReusable, isDragging, hasChildSelected, isSectionBlock, isWithinSectionBlock, isSelectionWithinCurrentSection, isEditingDisabled, hasEditableOutline, className, originalBlockClientId, bindableAttributes, blockBindingsSources, supportsSplitting } = selectedProps;
 		const isBlockCurrentlyHidden = isBlockHidden(selectedProps.blockVisibility, currentViewport);
 		const privateContext = {
 			isPreviewMode,
@@ -62932,7 +62931,6 @@ Icon: ButtonIcon });
 			isEditingDisabled,
 			hasEditableOutline,
 			isEditingContentOnlySection,
-			defaultClassName,
 			mayDisplayControls,
 			mayDisplayParentControls,
 			originalBlockClientId,
