@@ -16363,6 +16363,7 @@ Icon: ButtonIcon });
 			className: clsx("customize-widgets-header", { "is-fixed-toolbar-active": isFixedToolbarActive }),
 			children: [/* @__PURE__ */ (0, react_jsx_runtime.jsxs)(_wordpress_block_editor.NavigableToolbar, {
 				className: "customize-widgets-header-toolbar",
+				variant: "unstyled",
 				"aria-label": (0, _wordpress_i18n.__)("Document tools"),
 				children: [
 					/* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.ToolbarItem, {

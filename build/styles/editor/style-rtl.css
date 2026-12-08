@@ -5888,28 +5888,22 @@ mark.wp-note {
 }
 .editor-collapsible-block-toolbar::after {
   content: "";
-  width: 1px;
-  height: 24px;
-  background-color: #ddd;
+  width: var(--wpds-border-width-xs, 1px);
+  height: var(--wpds-dimension-size-sm, 24px);
+  background-color: var(--wpds-color-stroke-surface-neutral-weak, #f0f0f0);
   margin-left: 7px;
 }
-.editor-collapsible-block-toolbar .components-toolbar-group,
-.editor-collapsible-block-toolbar .components-toolbar {
-  border-left: none;
-  position: relative;
-}
-.editor-collapsible-block-toolbar .components-toolbar-group::after,
-.editor-collapsible-block-toolbar .components-toolbar::after {
+.editor-collapsible-block-toolbar .block-editor-block-toolbar .components-toolbar-group::after,
+.editor-collapsible-block-toolbar .block-editor-block-toolbar .components-toolbar::after {
   content: "";
-  width: 1px;
-  height: 24px;
-  background-color: #ddd;
-  top: 4px;
   position: absolute;
-  left: -1px;
+  inset: auto;
+  margin: 0;
+  top: 4px;
+  inset-inline-end: calc(var(--wpds-border-width-xs, 1px) * -1);
 }
-.editor-collapsible-block-toolbar .components-toolbar-group .components-toolbar-group.components-toolbar-group::after,
-.editor-collapsible-block-toolbar .components-toolbar .components-toolbar-group.components-toolbar-group::after {
+.editor-collapsible-block-toolbar .block-editor-block-toolbar .components-toolbar-group .components-toolbar-group.components-toolbar-group::after,
+.editor-collapsible-block-toolbar .block-editor-block-toolbar .components-toolbar .components-toolbar-group.components-toolbar-group::after {
   display: none;
 }
 .editor-collapsible-block-toolbar .block-editor-block-mover.is-horizontal .block-editor-block-mover-button {

@@ -646,21 +646,15 @@ body.is-dragging-components-draggable .wp-block[data-type="core/widget-area"] .c
 .edit-widgets-header .selected-block-tools-wrapper .block-editor-block-toolbar .components-button:not(.block-editor-block-mover-button) {
   height: 32px;
 }
-.edit-widgets-header .selected-block-tools-wrapper .components-toolbar-group,
-.edit-widgets-header .selected-block-tools-wrapper .components-toolbar {
-  border-right: none;
-}
-.edit-widgets-header .selected-block-tools-wrapper .components-toolbar-group::after,
-.edit-widgets-header .selected-block-tools-wrapper .components-toolbar::after {
+.edit-widgets-header .selected-block-tools-wrapper .block-editor-block-toolbar .components-toolbar-group::after,
+.edit-widgets-header .selected-block-tools-wrapper .block-editor-block-toolbar .components-toolbar::after {
   content: "";
-  width: 1px;
-  height: 24px;
-  background-color: var(--wpds-color-stroke-surface-neutral, #dbdbdb);
-  margin-top: 4px;
-  margin-left: 8px;
+  position: static;
+  inset: auto;
+  margin: 4px 0 0 8px;
 }
-.edit-widgets-header .selected-block-tools-wrapper .components-toolbar-group .components-toolbar-group.components-toolbar-group::after,
-.edit-widgets-header .selected-block-tools-wrapper .components-toolbar .components-toolbar-group.components-toolbar-group::after {
+.edit-widgets-header .selected-block-tools-wrapper .block-editor-block-toolbar .components-toolbar-group .components-toolbar-group.components-toolbar-group::after,
+.edit-widgets-header .selected-block-tools-wrapper .block-editor-block-toolbar .components-toolbar .components-toolbar-group.components-toolbar-group::after {
   display: none;
 }
 .edit-widgets-header .selected-block-tools-wrapper .block-editor-block-mover.is-horizontal .block-editor-block-mover-button {

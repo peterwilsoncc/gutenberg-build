@@ -97905,7 +97905,7 @@ If there's a particular need for this, please submit a feature request at https:
 	* @param props.focusOnMount                Focus the toolbar when mounted.
 	* @param props.__experimentalInitialIndex  The initial index of the toolbar item to focus.
 	* @param props.__experimentalOnIndexChange Callback function to be called when the index of the focused toolbar item changes.
-	* @param props.variant                     Style variant of the toolbar, also passed to the Dropdowns rendered from Block Toolbar Buttons.
+	* @param props.variant                     Style variant of the toolbar: `toolbar` for the floating surface, `unstyled` for a flat bar.
 	* @param props.showPlaceholder             While no block is selected, show the default block's icon and the mover, disabled.
 	*/
 	function PrivateBlockToolbar({ hideDragHandle, focusOnMount, __experimentalInitialIndex, __experimentalOnIndexChange, variant = "unstyled", showPlaceholder = false }) {
@@ -98047,7 +98047,7 @@ If there's a particular need for this, please submit a feature request at https:
 	*
 	* @param {Object}  props                Components props.
 	* @param {boolean} props.hideDragHandle Show or hide the Drag Handle for drag and drop functionality.
-	* @param {string}  props.variant        Style variant of the toolbar, also passed to the Dropdowns rendered from Block Toolbar Buttons.
+	* @param {string}  props.variant        Style variant of the toolbar: `toolbar` for the floating surface, `unstyled` for a flat bar.
 	*/
 	function BlockToolbar(props) {
 		const { hideDragHandle, variant } = props;
@@ -107319,7 +107319,7 @@ If there's a particular need for this, please submit a feature request at https:
 		return /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.Dropdown, {
 			popoverProps: mergedPopoverProps,
 			className,
-			contentClassName: clsx("block-editor-media-replace-flow__options", variant && `is-variant-${variant}`),
+			contentClassName: "block-editor-media-replace-flow__options",
 			renderToggle: ({ isOpen, onToggle }) => {
 				if (renderToggle) return renderToggle({
 					"aria-expanded": isOpen,
@@ -107762,7 +107762,6 @@ If there's a particular need for this, please submit a feature request at https:
 			focusOnMount,
 			placement: computedPlacement,
 			shift: true,
-			variant: "toolbar",
 			...popoverProps,
 			children: [
 				/* @__PURE__ */ (0, react_jsx_runtime.jsx)("div", {

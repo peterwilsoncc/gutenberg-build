@@ -32053,8 +32053,7 @@ Icon: ButtonIcon });
 				onSelectURL,
 				onError: onUploadError,
 				onReset: onResetAudio,
-				name: src ? (0, _wordpress_i18n.__)("Replace") : (0, _wordpress_i18n.__)("Add audio"),
-				variant: "toolbar"
+				name: src ? (0, _wordpress_i18n.__)("Replace") : (0, _wordpress_i18n.__)("Add audio")
 			})
 		});
 		const mediaInspectorPanel = isSingleSelected && /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_block_editor.InspectorControls, {
@@ -41624,7 +41623,6 @@ Icon: ButtonIcon });
 				useFeaturedImage,
 				name: !url ? (0, _wordpress_i18n.__)("Add media") : (0, _wordpress_i18n.__)("Replace"),
 				onReset: onClearMedia,
-				variant: "toolbar",
 				children: ({ onClose }) => onOpenEmbedUrlInput ? /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.MenuItem, {
 					icon: link_default,
 					onClick: () => {
@@ -51013,8 +51011,7 @@ Icon: ButtonIcon });
 					name: (0, _wordpress_i18n.__)("Add"),
 					multiple: true,
 					mediaIds: innerBlockImages.filter((block) => block.attributes.id).map((block) => block.attributes.id),
-					addToGallery: hasImageIds,
-					variant: "toolbar"
+					addToGallery: hasImageIds
 				})
 			}),
 			/* @__PURE__ */ (0, react_jsx_runtime.jsx)(GalleryStyles, {
@@ -53958,7 +53955,6 @@ Icon: ButtonIcon });
 			}), isContentOnlyMode && icon && /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.DropdownMenu, {
 				icon: "",
 				toggleProps: { as: _wordpress_components.ToolbarButton },
-				popoverProps: { className: "is-alternate" },
 				text: (0, _wordpress_i18n.__)("Label"),
 				children: () => /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.TextControl, {
 					className: "wp-block-icon__toolbar-content",
@@ -55419,7 +55415,6 @@ Icon: ButtonIcon });
 				anchor: popoverAnchor,
 				onClose: () => setIsAltDialogOpen(false),
 				offset: 13,
-				variant: "toolbar",
 				children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)("div", {
 					className: "wp-block-image__toolbar_content_textarea__container",
 					children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.TextareaControl, {
@@ -55446,7 +55441,6 @@ Icon: ButtonIcon });
 				anchor: popoverAnchor,
 				onClose: () => setIsTitleDialogOpen(false),
 				offset: 13,
-				variant: "toolbar",
 				children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)("div", {
 					className: "wp-block-image__toolbar_content_textarea__container",
 					children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.TextControl, {
@@ -55795,8 +55789,7 @@ Icon: ButtonIcon });
 				onSelectURL,
 				onError: onUploadError,
 				name: !url ? (0, _wordpress_i18n.__)("Add image") : (0, _wordpress_i18n.__)("Replace"),
-				onReset: onResetImage,
-				variant: "toolbar"
+				onReset: onResetImage
 			})
 		}) });
 		const controls = /* @__PURE__ */ (0, react_jsx_runtime.jsxs)(react_jsx_runtime.Fragment, { children: [
@@ -71069,8 +71062,7 @@ Icon: ButtonIcon });
 					mediaId: id,
 					mediaURL: src,
 					allowedTypes: ALLOWED_MEDIA_TYPES$3,
-					onError: onUploadError,
-					variant: "toolbar"
+					onError: onUploadError
 				})
 			}),
 			/* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_block_editor.InspectorControls, { children: /* @__PURE__ */ (0, react_jsx_runtime.jsxs)(_wordpress_components.PanelBody, {
@@ -82827,8 +82819,7 @@ Icon: ButtonIcon });
 			group: "other",
 			children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_block_editor.MediaReplaceFlow, {
 				...mediaReplaceFlowProps,
-				allowedTypes: ALLOWED_MEDIA_TYPES$1,
-				variant: "toolbar"
+				allowedTypes: ALLOWED_MEDIA_TYPES$1
 			})
 		});
 		let logoImage;
@@ -92706,8 +92697,7 @@ Icon: ButtonIcon });
 				onSelectURL,
 				onError: onUploadError,
 				onReset: onResetVideo,
-				name: src ? (0, _wordpress_i18n.__)("Replace") : (0, _wordpress_i18n.__)("Add video"),
-				variant: "toolbar"
+				name: src ? (0, _wordpress_i18n.__)("Replace") : (0, _wordpress_i18n.__)("Add video")
 			})
 		});
 		const mediaInspectorPanel = isSingleSelected && /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_block_editor.InspectorControls, {

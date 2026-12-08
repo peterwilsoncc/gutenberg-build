@@ -1275,9 +1275,6 @@ input.components-combobox-control__input[type=text]:focus {
 .components-dropdown__content .components-menu-group + .components-menu-group.has-hidden-separator::before {
   content: none;
 }
-.components-dropdown__content.is-alternate .components-menu-group + .components-menu-group::before {
-  border-top-color: #1e1e1e;
-}
 .components-dropdown__content .components-menu-group__label {
   display: flex;
   align-items: center;
@@ -2896,10 +2893,6 @@ body.rtl .components-panel__body-toggle.components-button .dashicons-arrow-right
   box-sizing: border-box;
   width: min-content;
 }
-.is-alternate .components-popover__content {
-  box-shadow: 0 0 0 1px #1e1e1e;
-  border-radius: var(--wpds-border-radius-sm, 2px);
-}
 .is-unstyled .components-popover__content {
   background: none;
   border-radius: 0;
@@ -2911,9 +2904,6 @@ body.rtl .components-panel__body-toggle.components-button .dashicons-arrow-right
   overflow-y: visible;
   width: auto;
   box-shadow: 0 calc(var(--wpds-border-width-xs, 1px) * -1) 0 0 var(--wpds-color-stroke-surface-neutral, #dbdbdb);
-}
-.components-popover.is-expanded.is-alternate .components-popover__content {
-  box-shadow: 0 -1px 0 #1e1e1e;
 }
 @media (forced-colors: active) {
   .components-popover:where(:not(.is-unstyled):not(.is-expanded)) .components-popover__content {
@@ -2994,9 +2984,6 @@ body.rtl .components-panel__body-toggle.components-button .dashicons-arrow-right
   fill: transparent;
   stroke-width: var(--wpds-border-width-xs, 1px);
   stroke: var(--wpds-color-stroke-surface-neutral, #dbdbdb);
-}
-.is-alternate .components-popover__triangle-border {
-  stroke: #1e1e1e;
 }
 @media (forced-colors: active) {
   .components-popover:not(.is-unstyled) .components-popover__triangle-border {
@@ -3786,18 +3773,68 @@ body.lockscroll {
 
 .components-accessible-toolbar {
   display: inline-flex;
-  border: 1px solid var(--wpds-color-stroke-surface-neutral-strong, #8b8b8b);
-  border-radius: var(--wpds-border-radius-sm, 2px);
+  border: var(--wpds-border-width-xs, 1px) solid var(--wpds-color-stroke-surface-neutral, #dbdbdb);
+  border-radius: var(--wpds-border-radius-md, 4px);
+  box-shadow: var(--wpds-shadow-outer-md, 0px 2px 3px #0000000d, 0px 4px 5px #0000000a, 0px 12px 12px #00000008, 0px 16px 16px #00000005);
   flex-shrink: 0;
 }
-.components-accessible-toolbar > .components-toolbar-group:last-child {
-  border-left: none;
+.components-accessible-toolbar > .components-toolbar-group:first-child,
+.components-accessible-toolbar > .components-toolbar:first-child {
+  border-start-start-radius: var(--wpds-border-radius-md, 4px);
+  border-end-start-radius: var(--wpds-border-radius-md, 4px);
+}
+.components-accessible-toolbar > .components-toolbar-group:last-child,
+.components-accessible-toolbar > .components-toolbar:last-child {
+  border-start-end-radius: var(--wpds-border-radius-md, 4px);
+  border-end-end-radius: var(--wpds-border-radius-md, 4px);
+}
+.components-accessible-toolbar[aria-orientation=vertical]:not(.is-unstyled) > .components-toolbar-group:first-child, .components-accessible-toolbar[aria-orientation=vertical]:not(.is-unstyled) > .components-toolbar-group:last-child,
+.components-accessible-toolbar[aria-orientation=vertical]:not(.is-unstyled) > .components-toolbar:first-child,
+.components-accessible-toolbar[aria-orientation=vertical]:not(.is-unstyled) > .components-toolbar:last-child {
+  border-radius: 0;
+}
+.components-accessible-toolbar[aria-orientation=vertical]:not(.is-unstyled) > .components-toolbar-group:first-child,
+.components-accessible-toolbar[aria-orientation=vertical]:not(.is-unstyled) > .components-toolbar:first-child {
+  border-start-start-radius: var(--wpds-border-radius-md, 4px);
+  border-start-end-radius: var(--wpds-border-radius-md, 4px);
+}
+.components-accessible-toolbar[aria-orientation=vertical]:not(.is-unstyled) > .components-toolbar-group:last-child,
+.components-accessible-toolbar[aria-orientation=vertical]:not(.is-unstyled) > .components-toolbar:last-child {
+  border-end-start-radius: var(--wpds-border-radius-md, 4px);
+  border-end-end-radius: var(--wpds-border-radius-md, 4px);
+}
+.components-accessible-toolbar[aria-orientation=vertical] .components-toolbar-group:not(:last-child)::after,
+.components-accessible-toolbar[aria-orientation=vertical] .components-toolbar:not(:last-child)::after {
+  inset-block: auto;
+  inset-inline: 0;
+  inset-block-end: 0;
+  margin-block: 0;
+  margin-inline: auto;
+  width: var(--wpds-dimension-size-sm, 24px);
+  height: var(--wpds-border-width-xs, 1px);
+}
+.components-accessible-toolbar:where(:not(.is-unstyled)) {
+  background-color: var(--wp-components-color-background, var(--wpds-color-background-surface-neutral-strong, #fff));
+}
+.components-accessible-toolbar .components-accessible-toolbar {
+  position: relative;
+  border: none;
+  border-radius: 0;
+  background-color: transparent;
+  box-shadow: none;
 }
 .components-accessible-toolbar.is-unstyled {
   border: none;
+  border-radius: 0;
+  box-shadow: none;
 }
-.components-accessible-toolbar.is-unstyled > .components-toolbar-group {
-  border-left: none;
+.components-accessible-toolbar.is-unstyled > .components-toolbar-group,
+.components-accessible-toolbar.is-unstyled > .components-toolbar {
+  border-radius: 0;
+}
+.components-accessible-toolbar.is-unstyled > .components-toolbar-group::after,
+.components-accessible-toolbar.is-unstyled > .components-toolbar::after {
+  content: none;
 }
 
 .components-accessible-toolbar[aria-orientation=vertical],
@@ -3910,9 +3947,30 @@ body.lockscroll {
   bottom: 10px;
 }
 
+.components-toolbar-group::after,
+.components-toolbar::after,
+.components-accessible-toolbar .components-accessible-toolbar::after {
+  position: absolute;
+  z-index: 1;
+  inset-block: 0;
+  inset-inline-end: 0;
+  margin-block: auto;
+  width: var(--wpds-border-width-xs, 1px);
+  height: var(--wpds-dimension-size-sm, 24px);
+  background-color: var(--wpds-color-stroke-surface-neutral-weak, #f0f0f0);
+  pointer-events: none;
+}
+@media (forced-colors: active) {
+  .components-toolbar-group::after,
+  .components-toolbar::after,
+  .components-accessible-toolbar .components-accessible-toolbar::after {
+    background-color: CanvasText;
+  }
+}
+
 .components-toolbar-group {
+  position: relative;
   min-height: 48px;
-  border-left: 1px solid var(--wp-components-color-foreground, var(--wpds-color-foreground-content-neutral, #1e1e1e));
   background-color: var(--wp-components-color-background, var(--wpds-color-background-surface-neutral-strong, #fff));
   display: inline-flex;
   flex-shrink: 0;
@@ -3920,9 +3978,15 @@ body.lockscroll {
   padding-right: 6px;
   padding-left: 6px;
 }
+.components-toolbar-group:not(:last-child)::after {
+  content: "";
+}
 .components-toolbar-group .components-toolbar-group.components-toolbar-group {
   border-width: 0;
   margin: 0;
+}
+.components-toolbar-group .components-toolbar-group.components-toolbar-group::after {
+  content: none;
 }
 .components-toolbar-group {
   line-height: 0;
@@ -3945,17 +4009,32 @@ body.lockscroll {
 }
 
 .components-toolbar {
+  position: relative;
   min-height: 48px;
   margin: 0;
-  border: 1px solid var(--wp-components-color-foreground, var(--wpds-color-foreground-content-neutral, #1e1e1e));
+  border: var(--wpds-border-width-xs, 1px) solid var(--wpds-color-stroke-surface-neutral, #dbdbdb);
+  border-radius: var(--wpds-border-radius-md, 4px);
   background-color: var(--wp-components-color-background, var(--wpds-color-background-surface-neutral-strong, #fff));
+  box-shadow: var(--wpds-shadow-outer-md, 0px 2px 3px #0000000d, 0px 4px 5px #0000000a, 0px 12px 12px #00000008, 0px 16px 16px #00000005);
   display: inline-flex;
   flex-shrink: 0;
   flex-wrap: wrap;
 }
+.components-accessible-toolbar .components-toolbar {
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+.components-accessible-toolbar .components-toolbar:not(:last-child)::after {
+  content: "";
+}
 .components-toolbar .components-toolbar.components-toolbar {
   border-width: 0;
   margin: 0;
+  box-shadow: none;
+}
+.components-toolbar .components-toolbar.components-toolbar::after {
+  content: none;
 }
 
 div.components-toolbar > div {
@@ -3971,7 +4050,7 @@ div.components-toolbar > div + div.has-left-divider::before {
   display: inline-block;
   content: "";
   box-sizing: content-box;
-  background-color: var(--wpds-color-stroke-surface-neutral, #dbdbdb);
+  background-color: var(--wpds-color-stroke-surface-neutral-weak, #f0f0f0);
   position: absolute;
   top: 8px;
   right: -3px;
