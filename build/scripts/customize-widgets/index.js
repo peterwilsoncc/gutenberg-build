@@ -15853,8 +15853,8 @@ Icon: ButtonIcon });
 /**
 	* Reducer tracking whether the inserter is open.
 	*
-	* @param {boolean|Object} state
-	* @param {Object}         action
+	* @param state
+	* @param action
 	*/
 	function blockInserterPanel(state = false, action) {
 		switch (action.type) {
@@ -15876,7 +15876,7 @@ Icon: ButtonIcon });
 	/**
 	* Returns true if the inserter is opened.
 	*
-	* @param {Object} state Global application state.
+	* @param state Global application state.
 	*
 	* @example
 	* ```js
@@ -15896,7 +15896,7 @@ Icon: ButtonIcon });
 	* };
 	* ```
 	*
-	* @return {boolean} Whether the inserter is opened.
+	* @return Whether the inserter is opened.
 	*/
 	function isInserterOpened(state) {
 		return !!state.blockInserterPanel;
@@ -15904,9 +15904,9 @@ Icon: ButtonIcon });
 	/**
 	* Get the insertion point for the inserter.
 	*
-	* @param {Object} state Global application state.
+	* @param state Global application state.
 	*
-	* @return {Object} The root client ID and index to insert at.
+	* @return The root client ID and index to insert at.
 	*/
 	function __experimentalGetInsertionPoint(state) {
 		if (typeof state.blockInserterPanel === "boolean") return EMPTY_INSERTION_POINT;
@@ -15918,12 +15918,12 @@ Icon: ButtonIcon });
 	/**
 	* Returns an action object used to open/close the inserter.
 	*
-	* @param {boolean|Object} value                Whether the inserter should be
-	*                                              opened (true) or closed (false).
-	*                                              To specify an insertion point,
-	*                                              use an object.
-	* @param {string}         value.rootClientId   The root client ID to insert at.
-	* @param {number}         value.insertionIndex The index to insert at.
+	* @param          value                Whether the inserter should be
+	*                                      opened (true) or closed (false).
+	*                                      To specify an insertion point,
+	*                                      use an object.
+	* @param {string} value.rootClientId   The root client ID to insert at.
+	* @param {number} value.insertionIndex The index to insert at.
 	*
 	* @example
 	* ```js
@@ -15950,7 +15950,7 @@ Icon: ButtonIcon });
 	* };
 	* ```
 	*
-	* @return {Object} Action object.
+	* @return Action object.
 	*/
 	function setIsInserterOpened(value) {
 		return {
@@ -15970,8 +15970,6 @@ Icon: ButtonIcon });
 	* Store definition for the edit widgets namespace.
 	*
 	* @see https://github.com/WordPress/gutenberg/blob/HEAD/packages/data/README.md#createReduxStore
-	*
-	* @type {Object}
 	*/
 	const store = (0, _wordpress_data.createReduxStore)(STORE_NAME, {
 		reducer: reducer_default,
@@ -16476,8 +16474,8 @@ Icon: ButtonIcon });
 	/**
 	* Convert settingId to widgetId.
 	*
-	* @param {string} settingId The setting id.
-	* @return {string} The widget id.
+	* @param settingId The setting id.
+	* @return The widget id.
 	*/
 	function settingIdToWidgetId(settingId) {
 		const matches = settingId.match(/^widget_(.+)(?:\[(\d+)\])$/);
@@ -16487,9 +16485,9 @@ Icon: ButtonIcon });
 	/**
 	* Transform a block to a customizable widget.
 	*
-	* @param {WPBlock} block          The block to be transformed from.
-	* @param {Object}  existingWidget The widget to be extended from.
-	* @return {Object} The transformed widget.
+	* @param block          The block to be transformed from.
+	* @param existingWidget The widget to be extended from.
+	* @return The transformed widget.
 	*/
 	function blockToWidget(block, existingWidget = null) {
 		let widget;
@@ -16523,12 +16521,12 @@ Icon: ButtonIcon });
 	/**
 	* Transform a widget to a block.
 	*
-	* @param {Object} widget          The widget to be transformed from.
-	* @param {string} widget.id       The widget id.
-	* @param {string} widget.idBase   The id base of the widget.
-	* @param {number} widget.number   The number/index of the widget.
-	* @param {Object} widget.instance The instance of the widget.
-	* @return {WPBlock} The transformed block.
+	* @param widget          The widget to be transformed from.
+	* @param widget.id       The widget id.
+	* @param widget.idBase   The id base of the widget.
+	* @param widget.number   The number/index of the widget.
+	* @param widget.instance The instance of the widget.
+	* @return The transformed block.
 	*/
 	function widgetToBlock({ id, idBase, number, instance }) {
 		let block;
