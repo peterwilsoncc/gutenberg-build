@@ -80210,7 +80210,7 @@ Icon: ButtonIcon });
 				type: "string",
 				source: "html"
 			} }
-		}).map(({ content }) => (0, _wordpress_blocks.createBlock)("core/paragraph", { content })) : (0, _wordpress_blocks.createBlock)("core/paragraph")];
+		}).map(({ content }) => (0, _wordpress_blocks.createBlock)("core/paragraph", { content })) : [(0, _wordpress_blocks.createBlock)("core/paragraph")]];
 	};
 	const TEXT_ALIGN_OPTIONS = [
 		"left",
