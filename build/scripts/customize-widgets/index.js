@@ -16887,7 +16887,7 @@ Icon: ButtonIcon });
 	}
 
 // packages/customize-widgets/build-module/components/sidebar-controls/index.mjs
-	const SidebarControlsContext = (0, _wordpress_element.createContext)();
+	const SidebarControlsContext = (0, _wordpress_element.createContext)(void 0);
 	SidebarControlsContext.displayName = "SidebarControlsContext";
 	function SidebarControls({ sidebarControls, activeSidebarControl, children }) {
 		const context = (0, _wordpress_element.useMemo)(() => ({
@@ -16922,8 +16922,8 @@ Icon: ButtonIcon });
 	* These cases are normally triggered by user interactions from the editor,
 	* not by explicitly focusing outside the editor, hence no need for clearing.
 	*
-	* @param {Object} sidebarControl The sidebar control instance.
-	* @param {Object} popoverRef     The ref object of the popover node container.
+	* @param sidebarControl The sidebar control instance.
+	* @param popoverRef     The ref object of the popover node container.
 	*/
 	function useClearSelectedBlock(sidebarControl, popoverRef) {
 		const { hasSelectedBlock, hasMultiSelection } = (0, _wordpress_data.useSelect)(_wordpress_block_editor.store);
@@ -16963,7 +16963,7 @@ Icon: ButtonIcon });
 	function CustomizeWidgets({ api, sidebarControls, blockEditorSettings }) {
 		const [activeSidebarControl, setActiveSidebarControl] = (0, _wordpress_element.useState)(null);
 		const parentContainer = document.getElementById("customize-theme-controls");
-		const popoverRef = (0, _wordpress_element.useRef)();
+		const popoverRef = (0, _wordpress_element.useRef)(void 0);
 		const adminPrimary = (0, _wordpress_element.useMemo)(() => getAdminThemeColors().primary, []);
 		useEnableWpCompatOverlaySlot();
 		useClearSelectedBlock(activeSidebarControl, popoverRef);
