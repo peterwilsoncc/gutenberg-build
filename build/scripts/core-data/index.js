@@ -24383,7 +24383,7 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 			content
 		]);
 		const onChange = (0, _wordpress_element.useCallback)((newBlocks, options) => {
-			if (blocks === newBlocks) return __unstableCreateUndoLevel(kind, name, id);
+			if (blocks === newBlocks) return __unstableCreateUndoLevel();
 			const { selection, ...rest } = options;
 			const edits = {
 				selection,
