@@ -61471,7 +61471,6 @@ Icon: ButtonIcon });
 		/** translators: %s: The name of a menu. */
 		const createActionLabel = (0, _wordpress_i18n.__)("Create from '%s'");
 		const [isUpdatingMenuRef, setIsUpdatingMenuRef] = (0, _wordpress_element.useState)(false);
-		actionLabel = actionLabel || createActionLabel;
 		const { records: classicMenus } = (0, _wordpress_core_data.useEntityRecords)("root", "menu", {
 			per_page: -1,
 			context: "view"
@@ -61485,10 +61484,11 @@ Icon: ButtonIcon });
 		const menuChoices = (0, _wordpress_element.useMemo)(() => {
 			return navigationMenus?.map(({ id, title, status }, index) => {
 				const label = buildMenuLabel(title?.rendered, index + 1, status);
+				const format = actionLabel;
 				return {
 					value: id,
 					label,
-					"aria-label": (0, _wordpress_i18n.sprintf)(actionLabel, label),
+					"aria-label": format ? (0, _wordpress_i18n.sprintf)(format, label) : void 0,
 					disabled: isUpdatingMenuRef || isResolvingNavigationMenus || !hasResolvedNavigationMenus
 				};
 			}) || [];
@@ -61550,7 +61550,7 @@ Icon: ButtonIcon });
 						onClick: async () => {
 							setIsUpdatingMenuRef(true);
 							try {
-								await onCreateNew();
+								await onCreateNew?.();
 							} finally {
 								setIsUpdatingMenuRef(false);
 							}
@@ -61602,7 +61602,8 @@ Icon: ButtonIcon });
 							currentMenuId,
 							clientId,
 							onSelectNavigationMenu,
-							onSelectClassicMenu
+							onSelectClassicMenu,
+							onCreateNew: onCreateEmpty
 						}),
 						/* @__PURE__ */ (0, react_jsx_runtime.jsx)("hr", {}),
 						canUserCreateNavigationMenus && /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.Button, {
