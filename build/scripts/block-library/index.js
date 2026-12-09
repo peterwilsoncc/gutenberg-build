@@ -62522,6 +62522,20 @@ Icon: ButtonIcon });
 		} };
 	}
 	/**
+	* Returns the core-data entity kind and name for a navigation link.
+	*
+	* Shared by the hooks that fetch a link's entity record, so they all use the
+	* same selector arguments and core-data only requests the record once.
+	*
+	* @param kind - The kind of link ('post-type' or 'taxonomy').
+	* @param type - The post type or taxonomy of the link.
+	* @return     The `[ kind, name ]` pair for `getEntityRecord`.
+	*/
+	function getNavigationLinkEntity(kind, type) {
+		if (kind === "taxonomy") return ["taxonomy", type === "tag" ? "post_tag" : type];
+		return ["postType", type];
+	}
+	/**
 	* Shared hook for entity binding functionality in Navigation blocks.
 	*
 	* This hook provides common entity binding logic that can be used by both
@@ -62544,9 +62558,7 @@ Icon: ButtonIcon });
 				isBoundEntityAvailable: false,
 				entityRecord: null
 			};
-			const isPostType = kind === "post-type";
-			const isTaxonomy = kind === "taxonomy";
-			if (!isPostType && !isTaxonomy) return {
+			if (!(kind === "post-type") && !(kind === "taxonomy")) return {
 				isBoundEntityAvailable: false,
 				entityRecord: null
 			};
@@ -62555,8 +62567,7 @@ Icon: ButtonIcon });
 				entityRecord: null
 			};
 			const { getEntityRecord, hasFinishedResolution } = select(_wordpress_core_data.store);
-			const entityType = isTaxonomy ? "taxonomy" : "postType";
-			const typeForAPI = type === "tag" ? "post_tag" : type;
+			const [entityType, typeForAPI] = getNavigationLinkEntity(kind, type);
 			const record = getEntityRecord(entityType, typeForAPI, id);
 			return {
 				isBoundEntityAvailable: hasFinishedResolution("getEntityRecord", [
@@ -63338,11 +63349,12 @@ Icon: ButtonIcon });
 	* @return Array containing [isInvalid, isDraft] booleans.
 	*/
 	const useIsInvalidLink = (kind, type, id, enabled) => {
-		const isPostType = kind === "post-type" || type === "post" || type === "page";
+		const isTaxonomy = kind === "taxonomy";
+		const isPostType = !isTaxonomy && (kind === "post-type" || type === "post" || type === "page");
 		const hasId = Number.isInteger(id);
 		const blockEditingMode = (0, _wordpress_block_editor.useBlockEditingMode)();
 		const { postStatus, isDeleted } = (0, _wordpress_data.useSelect)((select) => {
-			if (!isPostType) return {
+			if (!isPostType && !isTaxonomy) return {
 				postStatus: null,
 				isDeleted: false
 			};
@@ -63351,24 +63363,27 @@ Icon: ButtonIcon });
 				isDeleted: false
 			};
 			const { getEntityRecord, hasFinishedResolution } = select(_wordpress_core_data.store);
-			const entityRecord = getEntityRecord("postType", type, id);
+			const [entityKind, entityName] = getNavigationLinkEntity(kind, type);
+			const entityRecord = getEntityRecord(entityKind, entityName, id);
 			const deleted = hasFinishedResolution("getEntityRecord", [
-				"postType",
-				type,
+				entityKind,
+				entityName,
 				id
 			]) && entityRecord === void 0;
 			return {
-				postStatus: entityRecord?.status,
+				postStatus: isPostType ? entityRecord?.status : null,
 				isDeleted: deleted
 			};
 		}, [
 			isPostType,
+			isTaxonomy,
 			blockEditingMode,
 			enabled,
+			kind,
 			type,
 			id
 		]);
-		return [isPostType && hasId && (isDeleted || postStatus && "trash" === postStatus), "draft" === postStatus];
+		return [(isPostType || isTaxonomy) && hasId && (isDeleted || "trash" === postStatus), "draft" === postStatus];
 	};
 
 // packages/block-library/build-module/navigation-link/shared/controls.mjs
