@@ -93273,12 +93273,13 @@ If there's a particular need for this, please submit a feature request at https:
 	function Items({ placeholder, rootClientId, renderAppender: CustomAppender, __experimentalAppenderTagName, layout = defaultLayout }) {
 		const hasAppender = CustomAppender !== false;
 		const hasCustomAppender = !!CustomAppender;
-		const { order, isZoomOut, selectedBlocks, visibleBlocks, ghostBlockName, ghostBlockAttributes, bodyPlaceholder, shouldRenderAppender } = (0, _wordpress_data.useSelect)((select) => {
-			const { getSettings, getBlockOrder, getSelectedBlockClientIds, __unstableGetVisibleBlocks, getTemplateLock, getBlockEditingMode, isSectionBlock, isContainerInsertableToInContentOnlyMode, getBlockName, getBlockListSettings, isZoomOut: _isZoomOut, canInsertBlockType } = unlock$1(select(store));
+		const { order, isZoomOut, selectedBlocks, selectionAncestor, visibleBlocks, ghostBlockName, ghostBlockAttributes, bodyPlaceholder, shouldRenderAppender } = (0, _wordpress_data.useSelect)((select) => {
+			const { getSettings, getBlockOrder, getSelectedBlockClientIds, getBlockParents, __unstableGetVisibleBlocks, getTemplateLock, getBlockEditingMode, isSectionBlock, isContainerInsertableToInContentOnlyMode, getBlockName, getBlockListSettings, isZoomOut: _isZoomOut, canInsertBlockType } = unlock$1(select(store));
 			const _order = getBlockOrder(rootClientId);
 			if (getSettings().isPreviewMode) return {
 				order: _order,
 				selectedBlocks: EMPTY_ARRAY$9,
+				selectionAncestor: void 0,
 				visibleBlocks: EMPTY_SET
 			};
 			let _ghostBlockName;
@@ -93296,9 +93297,12 @@ If there's a particular need for this, please submit a feature request at https:
 			const hasSelectedRoot = !!(rootClientId && selectedBlockClientId && rootClientId === selectedBlockClientId);
 			const templateLock = getTemplateLock(rootClientId);
 			const appenderAllowed = (!isSectionBlock(rootClientId) || isContainerInsertableToInContentOnlyMode(getBlockName(selectedBlockClientId), rootClientId)) && getBlockEditingMode(rootClientId) !== "disabled" && (!templateLock || templateLock === "contentOnly") && hasAppender && !_isZoomOut();
+			const selectionAncestors = selectedBlockClientId ? getBlockParents(selectedBlockClientId) : EMPTY_ARRAY$9;
+			const rootIndex = rootClientId ? selectionAncestors.indexOf(rootClientId) : -1;
 			return {
 				order: _order,
 				selectedBlocks: selectedBlockClientIds,
+				selectionAncestor: !rootClientId || rootIndex !== -1 ? selectionAncestors[rootIndex + 1] : void 0,
 				visibleBlocks: __unstableGetVisibleBlocks(),
 				isZoomOut: _isZoomOut(),
 				ghostBlockName: appenderAllowed ? _ghostBlockName : void 0,
@@ -93331,7 +93335,7 @@ If there's a particular need for this, please submit a feature request at https:
 			value: layout,
 			children: [
 				items.map((clientId) => /* @__PURE__ */ (0, react_jsx_runtime.jsxs)(_wordpress_data.AsyncModeProvider, {
-					value: clientId !== ghostBlock?.clientId && !visibleBlocks.has(clientId) && !selectedBlocks.includes(clientId),
+					value: clientId !== ghostBlock?.clientId && !visibleBlocks.has(clientId) && !selectedBlocks.includes(clientId) && clientId !== selectionAncestor,
 					children: [
 						isZoomOut && /* @__PURE__ */ (0, react_jsx_runtime.jsx)(ZoomOutSeparator, {
 							clientId,
