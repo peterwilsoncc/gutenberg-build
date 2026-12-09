@@ -5,12 +5,12 @@ This is a duplicate of the [WordPress/Gutenberg](https://github.com/WordPress/gu
 You are currently viewing the version build from the source:
 
 * Branch: `release/24.6`
-* Commit: [WordPress/Gutenberg@`2a00be57ef5`](https://github.com/WordPress/gutenberg/commit/2a00be57ef5049e9a779823c67eb93fdf3f734b5), [Browse files](https://github.com/WordPress/gutenberg/tree/2a00be57ef5049e9a779823c67eb93fdf3f734b5)
+* Commit: [WordPress/Gutenberg@`e110a04ce9b`](https://github.com/WordPress/gutenberg/commit/e110a04ce9b824b7d582fe682a72ab5eb72ef47c), [Browse files](https://github.com/WordPress/gutenberg/tree/e110a04ce9b824b7d582fe682a72ab5eb72ef47c)
 
 > [!NOTE]
 > This readme file has replaced the original version included in the upstream repository.
 >
-> The [original `README.md` file](https://github.com/WordPress/gutenberg/blob/2a00be57ef5049e9a779823c67eb93fdf3f734b5/README.md) file for this commit can be found in the upstream repository.
+> The [original `README.md` file](https://github.com/WordPress/gutenberg/blob/e110a04ce9b824b7d582fe682a72ab5eb72ef47c/README.md) file for this commit can be found in the upstream repository.
 
 ## Pupose
 
