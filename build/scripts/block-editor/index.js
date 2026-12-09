@@ -108539,6 +108539,14 @@ If there's a particular need for this, please submit a feature request at https:
 	const { subscribeOwnedListener: subscribeOwnedListener$1, ownsSelection } = unlock$1(_wordpress_rich_text.privateApis);
 	const { subscribeDelegatedListener } = unlock$1(_wordpress_compose.privateApis);
 	const enter = (props) => (element) => {
+		let isShiftHeld = false;
+		function onKeyDown(event) {
+			isShiftHeld = event.key === "Shift" || isShiftHeld && event.shiftKey;
+			if (event.key !== "Enter" || !isShiftHeld || event.defaultPrevented) return;
+			event.preventDefault();
+			const { disableLineBreaks, onChange, getValue } = props.current;
+			if (!disableLineBreaks) onChange((0, _wordpress_rich_text.insert)(getValue(), "\n"));
+		}
 		function onBeforeInput(event) {
 			const { inputType } = event;
 			if (inputType !== "insertParagraph" && inputType !== "insertLineBreak") return;
@@ -108573,9 +108581,11 @@ If there's a particular need for this, please submit a feature request at https:
 		const { defaultView } = element.ownerDocument;
 		const unsubscribeDefaultBeforeInput = subscribeDelegatedListener(defaultView, "beforeinput", onDefaultBeforeInput);
 		const unsubscribeBeforeInput = subscribeOwnedListener$1(element, "beforeinput", onBeforeInput, true);
+		const unsubscribeKeyDown = subscribeOwnedListener$1(element, "keydown", onKeyDown, true);
 		return () => {
 			unsubscribeDefaultBeforeInput();
 			unsubscribeBeforeInput();
+			unsubscribeKeyDown();
 		};
 	};
 
