@@ -90968,7 +90968,7 @@ If there's a particular need for this, please submit a feature request at https:
 		function renderContent({ onClose }) {
 			if (isQuick) return /* @__PURE__ */ (0, react_jsx_runtime.jsx)(QuickInserter, {
 				onSelect: (blocks) => {
-					const firstBlock = Array.isArray(blocks) && blocks?.length ? blocks[0] : blocks;
+					const firstBlock = Array.isArray(blocks) ? blocks[0] : blocks;
 					if (onSelectOrClose && typeof onSelectOrClose === "function") onSelectOrClose(firstBlock);
 					onClose();
 				},
