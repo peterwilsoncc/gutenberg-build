@@ -53161,7 +53161,7 @@ Icon: ButtonIcon });
 				label: (0, _wordpress_i18n.__)("Settings"),
 				resetAll: () => {
 					setAttributes({
-						label: "",
+						label: void 0,
 						opensInNewTab: false,
 						description: ""
 					});
@@ -53171,14 +53171,15 @@ Icon: ButtonIcon });
 					/* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.__experimentalToolsPanelItem, {
 						hasValue: () => !!label,
 						label: (0, _wordpress_i18n.__)("Text"),
-						onDeselect: () => setAttributes({ label: "" }),
+						onDeselect: () => setAttributes({ label: void 0 }),
 						isShownByDefault: true,
 						children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.TextControl, {
 							label: (0, _wordpress_i18n.__)("Text"),
 							value: label ? (0, _wordpress_dom.__unstableStripHTML)(label) : "",
 							onChange: (labelValue) => {
-								setAttributes({ label: labelValue });
+								setAttributes({ label: labelValue || void 0 });
 							},
+							placeholder: (0, _wordpress_i18n.__)("Home"),
 							autoComplete: "off"
 						})
 					}),
@@ -53244,12 +53245,12 @@ Icon: ButtonIcon });
 				children: [/* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_block_editor.RichText, {
 					identifier: "label",
 					className: "wp-block-home-link__label",
-					value: label ?? (0, _wordpress_i18n.__)("Home"),
+					value: label,
 					onChange: (labelValue) => {
-						setAttributes({ label: labelValue });
+						setAttributes({ label: labelValue || void 0 });
 					},
 					"aria-label": (0, _wordpress_i18n.__)("Home link text"),
-					placeholder: (0, _wordpress_i18n.__)("Add label…"),
+					placeholder: (0, _wordpress_i18n.__)("Home"),
 					withoutInteractiveFormatting: true
 				}), description && /* @__PURE__ */ (0, react_jsx_runtime.jsx)("span", {
 					className: "wp-block-navigation-item__description",
