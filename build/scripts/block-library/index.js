@@ -82647,6 +82647,15 @@ Icon: ButtonIcon });
 		return /* @__PURE__ */ (0, react_jsx_runtime.jsxs)(react_jsx_runtime.Fragment, { children: [
 			/* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_block_editor.InspectorControls, { children: /* @__PURE__ */ (0, react_jsx_runtime.jsxs)(_wordpress_components.__experimentalToolsPanel, {
 				label: (0, _wordpress_i18n.__)("Settings"),
+				resetAll: () => {
+					setAttributes({
+						width: void 0,
+						isLink: true,
+						linkTarget: "_self",
+						...canUserEdit ? { shouldSyncIcon: false } : {}
+					});
+					if (canUserEdit && shouldSyncIcon) setIcon(void 0);
+				},
 				dropdownMenuProps,
 				children: [
 					/* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.__experimentalToolsPanelItem, {
@@ -82886,6 +82895,9 @@ Icon: ButtonIcon });
 		const blockProps = (0, _wordpress_block_editor.useBlockProps)({ className: classes });
 		const mediaInspectorPanel = (canUserEdit || logoUrl) && /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_block_editor.InspectorControls, { children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.__experimentalToolsPanel, {
 			label: (0, _wordpress_i18n.__)("Media"),
+			resetAll: () => {
+				if (canUserEdit) onRemoveLogo();
+			},
 			dropdownMenuProps,
 			children: !canUserEdit ? /* @__PURE__ */ (0, react_jsx_runtime.jsx)("div", {
 				className: "block-library-site-logo__inspector-media-replace-container",
