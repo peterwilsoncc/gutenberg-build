@@ -79265,12 +79265,32 @@ Icon: ButtonIcon });
 	}
 
 // packages/block-library/build-module/query-pagination/deprecated.mjs
-	const deprecated$5 = [{ save() {
-		return /* @__PURE__ */ (0, react_jsx_runtime.jsx)("div", {
-			..._wordpress_block_editor.useBlockProps.save(),
-			children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_block_editor.InnerBlocks.Content, {})
-		});
-	} }];
+	const deprecated$5 = [{
+		attributes: { paginationArrow: {
+			type: "string",
+			default: "none"
+		} },
+		supports: {
+			align: true,
+			reusable: false,
+			html: false,
+			color: {
+				gradients: true,
+				link: true
+			},
+			__experimentalLayout: {
+				allowSwitching: false,
+				allowInheriting: false,
+				default: { type: "flex" }
+			}
+		},
+		save() {
+			return /* @__PURE__ */ (0, react_jsx_runtime.jsx)("div", {
+				..._wordpress_block_editor.useBlockProps.save(),
+				children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_block_editor.InnerBlocks.Content, {})
+			});
+		}
+	}];
 
 // packages/block-library/build-module/query-pagination/index.mjs
 	var query_pagination_exports = /* @__PURE__ */ __exportAll({
