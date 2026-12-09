@@ -104418,12 +104418,24 @@ If there's a particular need for this, please submit a feature request at https:
 			addFiles(trackingFiles);
 		}
 		let lastCompletedCount = 0;
+		let failedCount = 0;
+		let hasPendingFiles = false;
+		let lastEntityFiles = [];
+		let hasCalledOnSuccess = false;
+		const maybeCallOnSuccess = () => {
+			if (!hasCalledOnSuccess && !hasPendingFiles && lastEntityFiles.length > 0 && lastEntityFiles.length + failedCount >= filesList.length) {
+				hasCalledOnSuccess = true;
+				onSuccess?.(lastEntityFiles);
+			}
+		};
 		(0, _wordpress_media_utils.uploadMedia)({
 			allowedTypes,
 			filesList,
 			onFileChange: (files) => {
 				onFileChange?.(files);
 				const entityFiles = files.filter((_file) => _file?.id);
+				hasPendingFiles = entityFiles.length !== files.length;
+				lastEntityFiles = entityFiles;
 				if (entityFiles?.length) receiveEntityRecords("postType", "attachment", entityFiles, void 0, true);
 				if (!isTransportOnly && entityFiles.length === files.length) clearSaveLock();
 				if (!isTransportOnly) {
@@ -104433,19 +104445,21 @@ If there's a particular need for this, please submit a feature request at https:
 						lastCompletedCount = completedCount;
 					}
 				}
+				maybeCallOnSuccess();
 			},
-			onSuccess,
 			additionalData: {
 				...postData,
 				...additionalData
 			},
 			maxUploadFileSize,
 			onError: ({ message }) => {
+				failedCount++;
 				if (!isTransportOnly) {
 					clearSaveLock();
 					advanceFailed(1);
 				}
 				onError(message);
+				maybeCallOnSuccess();
 			},
 			wpAllowedMimeTypes,
 			multiple
