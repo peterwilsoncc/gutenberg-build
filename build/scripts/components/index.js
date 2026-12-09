@@ -51554,11 +51554,11 @@ VisualLabel });
 		runtime.styles.set(hash, css);
 		for (const targetDocument of runtime.documents.keys()) injectStyle$92(targetDocument, hash, css);
 	}
-	registerStyle$91("6aee76b382", "._50df9d09d1adfa91__circle-root{border:var(--wpds-border-width-xs,1px) solid var(--wpds-color-stroke-interactive-neutral,#8b8b8b);border-radius:50%;box-sizing:border-box;cursor:grab;height:32px;overflow:hidden;width:32px}._50df9d09d1adfa91__circle-root:active,._50df9d09d1adfa91__circle-root:hover{border-color:var(--wpds-color-stroke-interactive-neutral-active,#6c6c6c)}._50df9d09d1adfa91__circle-root:active{cursor:grabbing}._08b2af39980a9564__circle-indicator-wrapper{box-sizing:border-box;height:100%;position:relative;width:100%}._08b2af39980a9564__circle-indicator-wrapper:focus-visible{outline:none}.cc317ac3e7998a57__circle-indicator{background:var(--wp-components-color-accent,var(--wp-admin-theme-color,#3858e9));border-radius:50%;box-sizing:border-box;display:block;height:6px;left:50%;position:absolute;top:4px;transform:translateX(-50%);width:6px}");
+	registerStyle$91("c3b067790a", "._9a9c1eea8ce6ede2__circle-root{background:var(--wpds-color-background-interactive-neutral,#fff);border:var(--wpds-border-width-xs,1px) solid var(--wpds-color-stroke-interactive-neutral,#8b8b8b);border-radius:50%;box-sizing:border-box;cursor:grab;height:32px;overflow:hidden;width:32px}._9a9c1eea8ce6ede2__circle-root:active,._9a9c1eea8ce6ede2__circle-root:hover{border-color:var(--wpds-color-stroke-interactive-neutral-active,#6c6c6c)}._9a9c1eea8ce6ede2__circle-root:active{cursor:grabbing}.f04d911bddb6095e__circle-indicator-wrapper{box-sizing:border-box;height:100%;position:relative;width:100%}.f04d911bddb6095e__circle-indicator-wrapper:focus-visible{outline:none}._427e1ed97616aa41__circle-indicator{background:var(--wp-components-color-accent,var(--wp-admin-theme-color,#3858e9));border-radius:50%;box-sizing:border-box;display:block;height:6px;left:50%;position:absolute;top:4px;transform:translateX(-50%);width:6px}@media (forced-colors:active){._427e1ed97616aa41__circle-indicator{background:CanvasText}}");
 	var style_module_default$91 = {
-		"circle-root": "_50df9d09d1adfa91__circle-root",
-		"circle-indicator-wrapper": "_08b2af39980a9564__circle-indicator-wrapper",
-		"circle-indicator": "cc317ac3e7998a57__circle-indicator"
+		"circle-root": "_9a9c1eea8ce6ede2__circle-root",
+		"circle-indicator-wrapper": "f04d911bddb6095e__circle-indicator-wrapper",
+		"circle-indicator": "_427e1ed97616aa41__circle-indicator"
 	};
 	function AngleCircle({ value, onChange, className, ...props }) {
 		const angleCircleRef = (0, _wordpress_element.useRef)(null);
