@@ -9477,7 +9477,7 @@ ListboxSeparator.displayName = "ListboxSeparator";
 *
 * Documentation: [Base UI Button](https://base-ui.com/react/components/button)
 */
-const Button$17 = /*#__PURE__*/ import__wp_global_react.forwardRef(function Button(componentProps, forwardedRef) {
+const Button$14 = /*#__PURE__*/ import__wp_global_react.forwardRef(function Button(componentProps, forwardedRef) {
 	const { render, className, disabled = false, focusableWhenDisabled = false, nativeButton = true, style, ...elementProps } = componentProps;
 	const { getButtonProps, buttonRef } = useButton({
 		disabled,
@@ -9490,7 +9490,7 @@ const Button$17 = /*#__PURE__*/ import__wp_global_react.forwardRef(function Butt
 		props: [elementProps, getButtonProps]
 	});
 });
-Button$17.displayName = "Button";
+Button$14.displayName = "Button";
 
 // node_modules/.store/@base-ui/utils@0.5.0-gGk-knFQOMLc7RquzpC70w/node_modules/@base-ui/utils/getDefaultFormSubmitter.mjs
 /**
@@ -15057,12 +15057,12 @@ var global_css_defense_module_default$12 = {
 * See the [Usage Guidelines](https://wordpress.github.io/gutenberg/?path=/docs/design-system-components-button-usage-guidelines--docs)
 * for when to use `Button`, `IconButton`, `Link`, or `ButtonLink`.
 */
-const Button$16 = (0, import_element.forwardRef)(function UnforwardedButton({ tone = "brand", variant = "solid", size = "default", className, focusableWhenDisabled = true, disabled, loading, loadingAnnouncement = (0, import_i18n.__)("Loading"), children, ...props }, ref) {
+const Button$13 = (0, import_element.forwardRef)(function UnforwardedButton({ tone = "brand", variant = "solid", size = "default", className, focusableWhenDisabled = true, disabled, loading, loadingAnnouncement = (0, import_i18n.__)("Loading"), children, ...props }, ref) {
 	const mergedClassName = clsx(global_css_defense_module_default$12.button, resets_module_default$12["box-sizing"], focus_module_default$5["outset-ring--focus-except-active"], variant !== "unstyled" && style_module_default$33.button, style_module_default$33[`is-${tone}`], style_module_default$33[`is-${variant}`], style_module_default$33[`is-${size}`], loading && style_module_default$33["is-loading"], className);
 	(0, import_element.useEffect)(() => {
 		if (loading && loadingAnnouncement) speak(loadingAnnouncement);
 	}, [loading, loadingAnnouncement]);
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Button$17, {
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Button$14, {
 		ref,
 		className: mergedClassName,
 		focusableWhenDisabled,
@@ -15238,7 +15238,7 @@ ButtonIcon.displayName = "Button.Icon";
 * See the [Usage Guidelines](https://wordpress.github.io/gutenberg/?path=/docs/design-system-components-button-usage-guidelines--docs)
 * for when to use `Button`, `IconButton`, `Link`, or `ButtonLink`.
 */
-const Button$15 = Object.assign(Button$16, { 
+const Button$12 = Object.assign(Button$13, { 
 /**
 * An icon component specifically designed to work well when rendered inside
 * a `Button` component.
@@ -19343,7 +19343,7 @@ const IconButton = (0, import_element.forwardRef)(function UnforwardedIconButton
 		ref,
 		...targetProps,
 		disabled: disabled && !focusableWhenDisabled,
-		render: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button$15, {
+		render: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button$12, {
 			...restProps,
 			size,
 			"aria-label": label,
@@ -33398,7 +33398,7 @@ function BulkSelectionCheckbox({ selection, onChangeSelection, data, actions, ge
 }
 function ActionTrigger({ action, onClick, isBusy, items }) {
 	const label = getActionLabel(action, items);
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button$15, {
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button$12, {
 		variant: "outline",
 		tone: "neutral",
 		size: "compact",
@@ -33489,12 +33489,12 @@ function renderBulkActionsContent(data, actions, getItemId, isInfiniteScroll, se
 				justify: "start",
 				children: isMobile ? actionsToShow.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Root$5, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Trigger$3, {
 					disabled: !!actionInProgress,
-					render: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Button$15, {
+					render: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Button$12, {
 						variant: "outline",
 						tone: "neutral",
 						size: "compact",
 						loading: !!actionInProgress,
-						children: [(0, import_i18n.__)("Actions"), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button$15.Icon, { icon: chevron_down_default })]
+						children: [(0, import_i18n.__)("Actions"), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button$12.Icon, { icon: chevron_down_default })]
 					})
 				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Popup$2, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Group$1, { children: renderActions(true) }) })] }) : renderActions()
 			}),
