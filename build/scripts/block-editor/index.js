@@ -93193,8 +93193,11 @@ If there's a particular need for this, please submit a feature request at https:
 		const registry = (0, _wordpress_data.useRegistry)();
 		const { setBlockVisibility } = (0, _wordpress_data.useDispatch)(store);
 		const delayedBlockVisibilityUpdates = (0, _wordpress_compose.useDebounce)((0, _wordpress_element.useCallback)(() => {
+			const pending = pendingBlockVisibilityUpdatesPerRegistry.get(registry);
+			if (!pending?.length) return;
+			pendingBlockVisibilityUpdatesPerRegistry.set(registry, []);
 			const updates = {};
-			pendingBlockVisibilityUpdatesPerRegistry.get(registry).forEach(([id, isIntersecting]) => {
+			pending.forEach(([id, isIntersecting]) => {
 				updates[id] = isIntersecting;
 			});
 			setBlockVisibility(updates);
