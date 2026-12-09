@@ -56389,6 +56389,7 @@ Icon: ButtonIcon });
 	*/
 	function getAvailableAlignments(controls, layout, { wideControlsEnabled, themeSupportsLayout, isBlockBasedTheme }) {
 		const layoutType = getLayoutType(layout?.type);
+		if (!layoutType) return EMPTY_ARRAY$17;
 		if (themeSupportsLayout) {
 			const alignments = layoutType.getAlignments(layout, isBlockBasedTheme).filter((alignment) => controls.includes(alignment.name));
 			if (alignments.length === 1 && alignments[0].name === "none") return EMPTY_ARRAY$17;
@@ -91785,7 +91786,7 @@ If there's a particular need for this, please submit a feature request at https:
 			const layoutType = getLayoutType(layout?.type);
 			if (captureToolbars !== void 0) newSettings.__experimentalCaptureToolbars = captureToolbars || !!layoutType?.capturesToolbars?.(layout ?? void 0);
 			if (orientation !== void 0) newSettings.orientation = orientation;
-			else newSettings.orientation = layoutType.getOrientation(layout);
+			else newSettings.orientation = layoutType?.getOrientation(layout);
 			if (__experimentalDefaultBlock !== void 0) {
 				(0, _wordpress_deprecated.default)("__experimentalDefaultBlock", {
 					alternative: "defaultBlock",
