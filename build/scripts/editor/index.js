@@ -109440,10 +109440,9 @@ If there's a particular need for this, please submit a feature request at https:
 						}, choice.value))
 					}),
 					isResponsiveEditingEnabled && /* @__PURE__ */ (0, react_jsx_runtime.jsxs)(react_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, react_jsx_runtime.jsx)(Separator$2, {}), /* @__PURE__ */ (0, react_jsx_runtime.jsx)(Group$2, { children: /* @__PURE__ */ (0, react_jsx_runtime.jsxs)(CheckboxItem, {
-						disabled: deviceType === "Desktop",
 						checked: isResponsiveEditing,
 						onCheckedChange: handleResponsiveEditingChange,
-						children: [/* @__PURE__ */ (0, react_jsx_runtime.jsx)(ItemLabel$1, { children: (0, _wordpress_i18n.__)("Responsive styles") }), /* @__PURE__ */ (0, react_jsx_runtime.jsx)(ItemDescription$1, { children: deviceType === "Desktop" ? (0, _wordpress_i18n.__)("Select Tablet or Mobile to style a specific viewport.") : (0, _wordpress_i18n.__)("Style changes apply only to the selected viewport.") })]
+						children: [/* @__PURE__ */ (0, react_jsx_runtime.jsx)(ItemLabel$1, { children: (0, _wordpress_i18n.__)("Responsive styles") }), /* @__PURE__ */ (0, react_jsx_runtime.jsx)(ItemDescription$1, { children: deviceType === "Desktop" ? (0, _wordpress_i18n.__)("On Desktop, style changes apply to all viewports.") : (0, _wordpress_i18n.__)("Style changes apply only to the selected viewport.") })]
 					}) })] }),
 					isTemplate && /* @__PURE__ */ (0, react_jsx_runtime.jsxs)(react_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, react_jsx_runtime.jsx)(Separator$2, {}), /* @__PURE__ */ (0, react_jsx_runtime.jsx)(Group$2, { children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(LinkItem, {
 						href: homeUrl,
