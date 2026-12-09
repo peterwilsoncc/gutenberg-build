@@ -128,6 +128,7 @@
 .preferences__tabs-tablist {
   position: absolute !important;
   top: 88px;
+  max-height: calc(100% - 112px);
   left: 16px;
   width: 160px;
 }

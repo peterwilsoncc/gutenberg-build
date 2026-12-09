@@ -117103,6 +117103,7 @@ If there's a particular need for this, please submit a feature request at https:
 				indeterminate: isIndeterminate,
 				label: /* @__PURE__ */ (0, react_jsx_runtime.jsx)("span", {
 					id: titleId,
+					className: "block-editor-block-manager__category-title-label",
 					children: title
 				})
 			}), /* @__PURE__ */ (0, react_jsx_runtime.jsx)(BlockTypesChecklist, {

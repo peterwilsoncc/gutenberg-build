@@ -718,6 +718,9 @@ iframe[name=editor-canvas] {
 .block-editor-block-allowed-blocks-modal {
   z-index: 1000001;
 }
+.block-editor-block-allowed-blocks-modal .block-editor-block-manager__content {
+  --wp-block-editor-block-manager-obscured-bottom: 73px;
+}
 
 .block-editor-block-allowed-blocks-modal__actions {
   background-color: #fff;
@@ -730,6 +733,14 @@ iframe[name=editor-canvas] {
   z-index: 1;
 }
 
+@media (max-height: 399px) {
+  .block-editor-block-allowed-blocks-modal .block-editor-block-manager__content {
+    --wp-block-editor-block-manager-obscured-bottom: 0px;
+  }
+  .block-editor-block-allowed-blocks-modal__actions {
+    position: static;
+  }
+}
 .block-editor-block-card {
   color: var(--wpds-color-foreground-content-neutral, #1e1e1e);
   padding: 16px;
@@ -949,7 +960,8 @@ iframe[name=editor-canvas] {
   background-color: #fff;
   z-index: 1;
 }
-.block-editor-block-manager__category-title .components-checkbox-control__label {
+
+.block-editor-block-manager__category-title-label {
   font-weight: var(--wpds-typography-font-weight-emphasis, 600);
 }
 
@@ -969,9 +981,6 @@ iframe[name=editor-canvas] {
   margin-bottom: 0;
   padding: 8px 16px 8px 0;
 }
-.components-modal__content .block-editor-block-manager__checklist-item.components-checkbox-control__input-container {
-  margin: 0 8px;
-}
 .block-editor-block-manager__checklist-item .block-editor-block-icon {
   margin-left: 10px;
   fill: #1e1e1e;
@@ -984,6 +993,20 @@ iframe[name=editor-canvas] {
 
 .block-editor-block-manager__disabled-blocks-count + .block-editor-block-manager__results {
   border-top-width: 0;
+}
+
+.block-editor-block-manager__content :focus {
+  scroll-margin-top: var(--wp-block-editor-block-manager-obscured-top, 0px);
+  scroll-margin-bottom: var(--wp-block-editor-block-manager-obscured-bottom, 0px);
+}
+
+.block-editor-block-manager__category-title :focus {
+  scroll-margin-bottom: calc(var(--wp-block-editor-block-manager-obscured-bottom, 0px) + 17px);
+}
+
+.block-editor-block-manager__checklist-item :focus {
+  scroll-margin-top: calc(var(--wp-block-editor-block-manager-obscured-top, 0px) + 61px);
+  scroll-margin-bottom: calc(var(--wp-block-editor-block-manager-obscured-bottom, 0px) + 13px);
 }
 
 .block-editor-block-mover__move-button-container {

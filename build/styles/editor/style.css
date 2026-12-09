@@ -5944,6 +5944,9 @@ mark.wp-note {
 .editor-block-visibility__disabled-blocks-count ~ .block-editor-block-manager__content .block-editor-block-manager__category-title {
   top: 31px;
 }
+.editor-block-visibility__disabled-blocks-count ~ .block-editor-block-manager__content {
+  --wp-block-editor-block-manager-obscured-top: 35px;
+}
 .editor-block-visibility__disabled-blocks-count .is-link {
   margin-left: 12px;
 }
