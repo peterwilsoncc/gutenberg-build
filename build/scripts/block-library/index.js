@@ -57517,11 +57517,9 @@ Icon: ButtonIcon });
 		}, {}) ?? {};
 		const selectCategories = (tokens) => {
 			if (tokens.some((token) => typeof token === "string" && !categorySuggestions[token])) return;
-			const allCategories = tokens.map((token) => {
+			setAttributes({ categories: tokens.map((token) => {
 				return typeof token === "string" ? categorySuggestions[token] : token;
-			});
-			if (allCategories.includes(null)) return;
-			setAttributes({ categories: allCategories });
+			}) });
 		};
 		return /* @__PURE__ */ (0, react_jsx_runtime.jsxs)(react_jsx_runtime.Fragment, { children: [
 			/* @__PURE__ */ (0, react_jsx_runtime.jsxs)(_wordpress_components.__experimentalToolsPanel, {
