@@ -61468,7 +61468,7 @@ Icon: ButtonIcon });
 				return {
 					value: id,
 					label,
-					ariaLabel: (0, _wordpress_i18n.sprintf)(actionLabel, label),
+					"aria-label": (0, _wordpress_i18n.sprintf)(actionLabel, label),
 					disabled: isUpdatingMenuRef || isResolvingNavigationMenus || !hasResolvedNavigationMenus
 				};
 			}) || [];
