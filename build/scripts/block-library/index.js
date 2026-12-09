@@ -73229,9 +73229,14 @@ Icon: ButtonIcon });
 						}
 					});
 				}
+				return migrate_text_align_default({
+					...otherAttributes,
+					className,
+					metadata
+				});
 			},
 			isEligible(attributes) {
-				return !attributes.datetime && !attributes?.metadata?.bindings?.datetime;
+				return (attributes.displayType === void 0 || attributes.displayType === "date" || attributes.displayType === "modified") && !attributes.datetime && !attributes?.metadata?.bindings?.datetime;
 			}
 		},
 		{
