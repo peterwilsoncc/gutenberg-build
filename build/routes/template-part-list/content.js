@@ -1583,7 +1583,7 @@ const maybeReactUseId = SafeReact.useId;
 * @param {string | undefined} prefix prefixes the generated id when provided
 * @returns {string | undefined}
 */
-function useId$7(idOverride, prefix) {
+function useId$8(idOverride, prefix) {
 	if (maybeReactUseId !== void 0) {
 		const reactId = maybeReactUseId();
 		return idOverride ?? (prefix ? `${prefix}-${reactId}` : reactId);
@@ -1598,7 +1598,7 @@ function useId$7(idOverride, prefix) {
 * @returns {string | undefined}
 */
 function useBaseUiId(idOverride) {
-	return useId$7(idOverride, "base-ui");
+	return useId$8(idOverride, "base-ui");
 }
 
 // node_modules/.store/@base-ui/react@1.9.0-_uE95PoFH9cb9dS8BL7S4g/node_modules/@base-ui/react/internals/createBaseUIEventDetails.mjs
@@ -3195,7 +3195,7 @@ const usePortalContext = () => import__wp_global_react.useContext(PortalContext)
 const attr = createAttribute("portal");
 function useFloatingPortalNode(props = {}) {
 	const { ref, container: containerProp, componentProps = EMPTY_OBJECT, elementProps } = props;
-	const uniqueId = useId$7();
+	const uniqueId = useId$8();
 	const parentPortalNode = usePortalContext()?.portalNode;
 	const [containerElement, setContainerElement] = import__wp_global_react.useState(null);
 	const [portalNode, setPortalNode] = import__wp_global_react.useState(null);
@@ -3386,7 +3386,7 @@ const useFloatingTree = (externalTree) => {
 * @see https://floating-ui.com/docs/FloatingTree
 */
 function useFloatingNodeId(externalTree) {
-	const id = useId$7();
+	const id = useId$8();
 	const tree = useFloatingTree(externalTree);
 	const parentId = useFloatingParentNodeId();
 	useIsoLayoutEffect(() => {
@@ -4596,7 +4596,7 @@ const FOCUSABLE_POPUP_PROPS = {
 * floating element instead of the default positioner.
 */
 function usePopupRootStore(createStore, treatPopupAsFloatingElement = false) {
-	const floatingId = useId$7();
+	const floatingId = useId$8();
 	const nested = useFloatingParentNodeId() != null;
 	const store = useRefWithInit(() => createStore(floatingId, nested)).current;
 	useSyncedFloatingRootContext({
@@ -5807,7 +5807,7 @@ function usePopupHandleStore(handle) {
 // node_modules/.store/@base-ui/react@1.9.0-_uE95PoFH9cb9dS8BL7S4g/node_modules/@base-ui/react/floating-ui-react/hooks/useFloatingRootContext.mjs
 function useFloatingRootContext(options) {
 	const { open = false, onOpenChange, elements = {} } = options;
-	const floatingId = useId$7();
+	const floatingId = useId$8();
 	const nested = useFloatingParentNodeId() != null;
 	{
 		const optionDomReference = elements.reference;
@@ -32812,6 +32812,59 @@ function DataViewsSelectionCheckbox({ selection, onChangeSelection, item, getIte
 	});
 }
 
+// packages/dataviews/build-module/components/dataviews-truncated-value/index.mjs
+/**
+* Whether the field values rendered inside are clamped to a few lines. The
+* table layout sets it for the cells of its columns. Elsewhere values keep
+* their own layout, so the same render works in every layout.
+*/
+const TruncateValuesContext = (0, import_element.createContext)(false);
+function useIsClamped(element, isExpanded, content) {
+	const [isClamped, setIsClamped] = (0, import_element.useState)(false);
+	(0, import_compose.useIsomorphicLayoutEffect)(() => {
+		if (!element || isExpanded) return;
+		const measure = () => setIsClamped(element.scrollHeight > element.clientHeight);
+		measure();
+		const resizeObserver = typeof ResizeObserver === "function" ? new ResizeObserver(measure) : void 0;
+		resizeObserver?.observe(element);
+		return () => resizeObserver?.disconnect();
+	}, [
+		element,
+		isExpanded,
+		content
+	]);
+	return isClamped;
+}
+/**
+* Clamps a field value to a few lines when it is longer, and adds a button
+* that shows the rest of the value in place. Outside of
+* `TruncateValuesContext`, it renders the value as is.
+*/
+function TruncatedValue({ children }) {
+	const shouldTruncate = (0, import_element.useContext)(TruncateValuesContext);
+	const [element, setElement] = (0, import_element.useState)(null);
+	const [isExpanded, setIsExpanded] = (0, import_element.useState)(false);
+	const isClamped = useIsClamped(element, isExpanded, children);
+	const id = (0, import_element.useId)();
+	if (!shouldTruncate) return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_jsx_runtime.Fragment, { children });
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+		className: "dataviews-truncated-value",
+		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+			ref: setElement,
+			id,
+			className: clsx("dataviews-truncated-value__text", { "is-expanded": isExpanded }),
+			children
+		}), (isClamped || isExpanded) && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+			type: "button",
+			className: "dataviews-truncated-value__toggle",
+			"aria-expanded": isExpanded,
+			"aria-controls": id,
+			onClick: () => setIsExpanded(!isExpanded),
+			children: isExpanded ? (0, import_i18n.__)("Show less") : (0, import_i18n.__)("Show more")
+		})]
+	});
+}
+
 // node_modules/.store/tslib@2.8.1-LT-dxu1EkVy7OUDyVf5glQ/node_modules/tslib/tslib.es6.mjs
 var __assign = function() {
 	__assign = Object.assign || function __assign(t) {
@@ -33915,9 +33968,12 @@ function TableColumnField$1({ item, fields, column, align }) {
 	});
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 		className,
-		children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(field.render, {
-			item,
-			field
+		children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(TruncateValuesContext.Provider, {
+			value: true,
+			children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(field.render, {
+				item,
+				field
+			})
 		})
 	});
 }
@@ -46714,14 +46770,13 @@ function RenderFromElements({ item, field }) {
 
 // packages/dataviews/build-module/field-types/utils/render-default.mjs
 function render$2({ item, field }) {
-	if (field.hasElements) return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(RenderFromElements, {
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(TruncatedValue, { children: field.hasElements ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(RenderFromElements, {
 		item,
 		field
-	});
-	return field.getValueFormatted({
+	}) : field.getValueFormatted({
 		item,
 		field
-	});
+	}) });
 }
 
 // packages/dataviews/build-module/field-types/utils/sort-text.mjs
@@ -47325,10 +47380,10 @@ function getValueFormatted$1({ item, field }) {
 	return (Array.isArray(value) ? value : []).join(", ");
 }
 function render$1({ item, field }) {
-	return getValueFormatted$1({
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(TruncatedValue, { children: getValueFormatted$1({
 		item,
 		field
-	});
+	}) });
 }
 function isValidCustom$1(item, field) {
 	const value = field.getValue({ item });

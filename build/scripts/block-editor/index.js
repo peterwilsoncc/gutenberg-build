@@ -15125,7 +15125,7 @@ react_dom = __toESM(react_dom, 1);
 	* @param {string | undefined} prefix prefixes the generated id when provided
 	* @returns {string | undefined}
 	*/
-	function useId$10(idOverride, prefix) {
+	function useId$11(idOverride, prefix) {
 		if (maybeReactUseId !== void 0) {
 			const reactId = maybeReactUseId();
 			return idOverride ?? (prefix ? `${prefix}-${reactId}` : reactId);
@@ -15140,7 +15140,7 @@ react_dom = __toESM(react_dom, 1);
 	* @returns {string | undefined}
 	*/
 	function useBaseUiId(idOverride) {
-		return useId$10(idOverride, "base-ui");
+		return useId$11(idOverride, "base-ui");
 	}
 
 // node_modules/.store/@base-ui/react@1.9.0-_uE95PoFH9cb9dS8BL7S4g/node_modules/@base-ui/react/internals/createBaseUIEventDetails.mjs
@@ -17129,7 +17129,7 @@ react_dom = __toESM(react_dom, 1);
 	const attr = createAttribute("portal");
 	function useFloatingPortalNode(props = {}) {
 		const { ref, container: containerProp, componentProps = EMPTY_OBJECT$4, elementProps } = props;
-		const uniqueId = useId$10();
+		const uniqueId = useId$11();
 		const parentPortalNode = usePortalContext()?.portalNode;
 		const [containerElement, setContainerElement] = react$1.useState(null);
 		const [portalNode, setPortalNode] = react$1.useState(null);
@@ -17320,7 +17320,7 @@ react_dom = __toESM(react_dom, 1);
 	* @see https://floating-ui.com/docs/FloatingTree
 	*/
 	function useFloatingNodeId(externalTree) {
-		const id = useId$10();
+		const id = useId$11();
 		const tree = useFloatingTree(externalTree);
 		const parentId = useFloatingParentNodeId();
 		useIsoLayoutEffect(() => {
@@ -18538,7 +18538,7 @@ react_dom = __toESM(react_dom, 1);
 	* floating element instead of the default positioner.
 	*/
 	function usePopupRootStore(createStore, treatPopupAsFloatingElement = false) {
-		const floatingId = useId$10();
+		const floatingId = useId$11();
 		const nested = useFloatingParentNodeId() != null;
 		const store = useRefWithInit(() => createStore(floatingId, nested)).current;
 		useSyncedFloatingRootContext({
@@ -19762,7 +19762,7 @@ react_dom = __toESM(react_dom, 1);
 // node_modules/.store/@base-ui/react@1.9.0-_uE95PoFH9cb9dS8BL7S4g/node_modules/@base-ui/react/floating-ui-react/hooks/useFloatingRootContext.mjs
 	function useFloatingRootContext(options) {
 		const { open = false, onOpenChange, elements = {} } = options;
-		const floatingId = useId$10();
+		const floatingId = useId$11();
 		const nested = useFloatingParentNodeId() != null;
 		{
 			const optionDomReference = elements.reference;
@@ -58800,10 +58800,10 @@ Icon: ButtonIcon });
 	* synchronously in the browser, before the browser has
 	* a chance to paint.
 	*/
-	const useIsomorphicLayoutEffect = isSSR() ? react$1.useEffect : react$1.useLayoutEffect;
+	const useIsomorphicLayoutEffect$1 = isSSR() ? react$1.useEffect : react$1.useLayoutEffect;
 	const useIsMounted = () => {
 		const isMounted = (0, react$1.useRef)(false);
-		useIsomorphicLayoutEffect(() => {
+		useIsomorphicLayoutEffect$1(() => {
 			isMounted.current = true;
 			return () => {
 				isMounted.current = false;
@@ -58995,7 +58995,7 @@ Icon: ButtonIcon });
 			};
 			const observer = new PropsObserver(callback, deps);
 			const observerRef = (0, react$1.useRef)(void 0);
-			useIsomorphicLayoutEffect(() => {
+			useIsomorphicLayoutEffect$1(() => {
 				observerRef.current = observer;
 				each(deps, (dep) => addFluidObserver(dep, observer));
 				return () => {
@@ -73517,6 +73517,59 @@ Icon: ButtonIcon });
 		});
 	}
 
+// packages/dataviews/build-module/components/dataviews-truncated-value/index.mjs
+/**
+	* Whether the field values rendered inside are clamped to a few lines. The
+	* table layout sets it for the cells of its columns. Elsewhere values keep
+	* their own layout, so the same render works in every layout.
+	*/
+	const TruncateValuesContext = (0, _wordpress_element.createContext)(false);
+	function useIsClamped(element, isExpanded, content) {
+		const [isClamped, setIsClamped] = (0, _wordpress_element.useState)(false);
+		(0, _wordpress_compose.useIsomorphicLayoutEffect)(() => {
+			if (!element || isExpanded) return;
+			const measure = () => setIsClamped(element.scrollHeight > element.clientHeight);
+			measure();
+			const resizeObserver = typeof ResizeObserver === "function" ? new ResizeObserver(measure) : void 0;
+			resizeObserver?.observe(element);
+			return () => resizeObserver?.disconnect();
+		}, [
+			element,
+			isExpanded,
+			content
+		]);
+		return isClamped;
+	}
+	/**
+	* Clamps a field value to a few lines when it is longer, and adds a button
+	* that shows the rest of the value in place. Outside of
+	* `TruncateValuesContext`, it renders the value as is.
+	*/
+	function TruncatedValue({ children }) {
+		const shouldTruncate = (0, _wordpress_element.useContext)(TruncateValuesContext);
+		const [element, setElement] = (0, _wordpress_element.useState)(null);
+		const [isExpanded, setIsExpanded] = (0, _wordpress_element.useState)(false);
+		const isClamped = useIsClamped(element, isExpanded, children);
+		const id = (0, _wordpress_element.useId)();
+		if (!shouldTruncate) return /* @__PURE__ */ (0, react_jsx_runtime.jsx)(react_jsx_runtime.Fragment, { children });
+		return /* @__PURE__ */ (0, react_jsx_runtime.jsxs)("div", {
+			className: "dataviews-truncated-value",
+			children: [/* @__PURE__ */ (0, react_jsx_runtime.jsx)("div", {
+				ref: setElement,
+				id,
+				className: clsx("dataviews-truncated-value__text", { "is-expanded": isExpanded }),
+				children
+			}), (isClamped || isExpanded) && /* @__PURE__ */ (0, react_jsx_runtime.jsx)("button", {
+				type: "button",
+				className: "dataviews-truncated-value__toggle",
+				"aria-expanded": isExpanded,
+				"aria-controls": id,
+				onClick: () => setIsExpanded(!isExpanded),
+				children: isExpanded ? (0, _wordpress_i18n.__)("Show less") : (0, _wordpress_i18n.__)("Show more")
+			})]
+		});
+	}
+
 // packages/kebab-case/build-module/index.mjs
 /**
 	* Converts any string to kebab case.
@@ -74560,9 +74613,12 @@ Icon: ButtonIcon });
 		});
 		return /* @__PURE__ */ (0, react_jsx_runtime.jsx)("div", {
 			className,
-			children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(field.render, {
-				item,
-				field
+			children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(TruncateValuesContext.Provider, {
+				value: true,
+				children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(field.render, {
+					item,
+					field
+				})
 			})
 		});
 	}
@@ -86510,14 +86566,13 @@ If there's a particular need for this, please submit a feature request at https:
 
 // packages/dataviews/build-module/field-types/utils/render-default.mjs
 	function render$2({ item, field }) {
-		if (field.hasElements) return /* @__PURE__ */ (0, react_jsx_runtime.jsx)(RenderFromElements, {
+		return /* @__PURE__ */ (0, react_jsx_runtime.jsx)(TruncatedValue, { children: field.hasElements ? /* @__PURE__ */ (0, react_jsx_runtime.jsx)(RenderFromElements, {
 			item,
 			field
-		});
-		return field.getValueFormatted({
+		}) : field.getValueFormatted({
 			item,
 			field
-		});
+		}) });
 	}
 
 // packages/dataviews/build-module/field-types/utils/sort-text.mjs
@@ -87121,10 +87176,10 @@ If there's a particular need for this, please submit a feature request at https:
 		return (Array.isArray(value) ? value : []).join(", ");
 	}
 	function render$1({ item, field }) {
-		return getValueFormatted$1({
+		return /* @__PURE__ */ (0, react_jsx_runtime.jsx)(TruncatedValue, { children: getValueFormatted$1({
 			item,
 			field
-		});
+		}) });
 	}
 	function isValidCustom$1(item, field) {
 		const value = field.getValue({ item });
