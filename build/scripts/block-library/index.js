@@ -70341,7 +70341,7 @@ Icon: ButtonIcon });
 	function getTrackAttributes(media) {
 		const mediaUrl = getMediaUrl(media);
 		return {
-			id: media.id || mediaUrl,
+			id: media.id,
 			src: mediaUrl,
 			title: getMediaTitle(media),
 			artist: media.artist || media?.meta?.artist || media?.media_details?.artist || (0, _wordpress_i18n.__)("Unknown artist"),
