@@ -7458,7 +7458,7 @@ function isAbsoluteUrl(value) {
 ajv.addFormat("uri", isAbsoluteUrl);
 /**
 * Formats AJV errors into a simple error message.
-* The Abilities API will wrap this with ability_invalid_input/output to match the server side format.
+* The Abilities API will wrap this with ability_invalid_input or ability_output_schema_mismatch to match the server side format.
 *
 * @param ajvError The AJV validation error.
 * @param param    The base parameter name.
@@ -7704,8 +7704,9 @@ async function executeAbility(name, input) {
 	if (ability.output_schema) {
 		const outputValidation = validateValueFromSchema(result, ability.output_schema, "output");
 		if (outputValidation !== true) {
-			const error = new Error((0, import_i18n.sprintf)("Ability \"%1$s\" has invalid output. Reason: %2$s", ability.name, outputValidation));
-			error.code = "ability_invalid_output";
+			const message = ability.meta?.annotations?.readonly === true ? "Ability \"%1$s\" returned a result that failed validation. Reason: %2$s" : "Ability \"%1$s\" ran, but its result failed validation. The requested action may already have taken effect. Check the outcome before retrying. Reason: %2$s";
+			const error = new Error((0, import_i18n.sprintf)(message, ability.name, outputValidation));
+			error.code = "ability_output_schema_mismatch";
 			throw error;
 		}
 	}
