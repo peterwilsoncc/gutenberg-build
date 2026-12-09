@@ -2624,26 +2624,6 @@ react_dom = __toESM(react_dom, 1);
 		children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_primitives.Path, { d: "M10.5 17H8C5.23858 17 3 14.7614 3 12C3 9.23858 5.23858 7 8 7H11M8.5 19.5L10.5 17L8.5 14.5M13.5 12H21.5M13.5 7H21.5M13.5 17H21.5" })
 	});
 
-// packages/icons/build-module/library/align-center.mjs
-	var align_center_default = /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_primitives.SVG, {
-		xmlns: "http://www.w3.org/2000/svg",
-		viewBox: "0 0 24 24",
-		style: { fill: "none" },
-		stroke: "currentColor",
-		strokeWidth: "1.5",
-		children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_primitives.Path, { d: "M7.5 5H16.5M4 12H20M7.5 19H16.5" })
-	});
-
-// packages/icons/build-module/library/align-left.mjs
-	var align_left_default = /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_primitives.SVG, {
-		xmlns: "http://www.w3.org/2000/svg",
-		viewBox: "0 0 24 24",
-		style: { fill: "none" },
-		stroke: "currentColor",
-		strokeWidth: "1.5",
-		children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_primitives.Path, { d: "M4 5H13M4 12H20M4 19H13" })
-	});
-
 // packages/icons/build-module/library/align-none.mjs
 	var align_none_default = /* @__PURE__ */ (0, react_jsx_runtime.jsxs)(_wordpress_primitives.SVG, {
 		xmlns: "http://www.w3.org/2000/svg",
@@ -2659,16 +2639,6 @@ react_dom = __toESM(react_dom, 1);
 			fill: "currentColor",
 			stroke: "none"
 		})]
-	});
-
-// packages/icons/build-module/library/align-right.mjs
-	var align_right_default = /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_primitives.SVG, {
-		xmlns: "http://www.w3.org/2000/svg",
-		viewBox: "0 0 24 24",
-		style: { fill: "none" },
-		stroke: "currentColor",
-		strokeWidth: "1.5",
-		children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_primitives.Path, { d: "M11 5H20M4 12H20M11 19H20" })
 	});
 
 // packages/icons/build-module/library/archive.mjs
@@ -3480,6 +3450,57 @@ react_dom = __toESM(react_dom, 1);
 		stroke: "currentColor",
 		strokeWidth: "1.5",
 		children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_primitives.Path, { d: "M19.25 14.2513L16.0707 11.0707C16.0317 11.0317 15.9683 11.0317 15.9293 11.0707L12.0584 14.9416C12.0245 14.9755 11.9713 14.9806 11.9316 14.9537L8.65791 12.7392C8.62313 12.7156 8.57736 12.7163 8.54332 12.7409L4.75 15.4808M19.25 14.2513V6C19.25 5.30964 18.6904 4.75 18 4.75H6C5.30964 4.75 4.75 5.30964 4.75 6V15.4808M19.25 14.2513V18C19.25 18.6904 18.6904 19.25 18 19.25H6C5.30964 19.25 4.75 18.6904 4.75 18V15.4808" })
+	});
+
+// packages/icons/build-module/library/justify-center.mjs
+	var justify_center_default = /* @__PURE__ */ (0, react_jsx_runtime.jsxs)(_wordpress_primitives.SVG, {
+		xmlns: "http://www.w3.org/2000/svg",
+		viewBox: "0 0 24 24",
+		style: { fill: "none" },
+		stroke: "currentColor",
+		strokeWidth: "1.5",
+		children: [/* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_primitives.Path, { d: "M12 20V4" }), /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_primitives.Rect, {
+			x: "4",
+			y: "9",
+			width: "16",
+			height: "6",
+			fill: "currentColor",
+			stroke: "none"
+		})]
+	});
+
+// packages/icons/build-module/library/justify-left.mjs
+	var justify_left_default = /* @__PURE__ */ (0, react_jsx_runtime.jsxs)(_wordpress_primitives.SVG, {
+		xmlns: "http://www.w3.org/2000/svg",
+		viewBox: "0 0 24 24",
+		style: { fill: "none" },
+		stroke: "currentColor",
+		strokeWidth: "1.5",
+		children: [/* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_primitives.Path, { d: "M4.75 4V20" }), /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_primitives.Rect, {
+			x: "9",
+			y: "9",
+			width: "11",
+			height: "6",
+			fill: "currentColor",
+			stroke: "none"
+		})]
+	});
+
+// packages/icons/build-module/library/justify-right.mjs
+	var justify_right_default = /* @__PURE__ */ (0, react_jsx_runtime.jsxs)(_wordpress_primitives.SVG, {
+		xmlns: "http://www.w3.org/2000/svg",
+		viewBox: "0 0 24 24",
+		style: { fill: "none" },
+		stroke: "currentColor",
+		strokeWidth: "1.5",
+		children: [/* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_primitives.Rect, {
+			x: "4",
+			y: "9",
+			width: "11",
+			height: "6",
+			fill: "currentColor",
+			stroke: "none"
+		}), /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_primitives.Path, { d: "M19.25 20V4" })]
 	});
 
 // packages/icons/build-module/library/keyboard-return.mjs
@@ -13275,7 +13296,7 @@ react_dom = __toESM(react_dom, 1);
 			}
 		};
 	};
-	function isRTL$14(element) {
+	function isRTL$15(element) {
 		return getComputedStyle$3(element).direction === "rtl";
 	}
 	const platform = {
@@ -13288,7 +13309,7 @@ react_dom = __toESM(react_dom, 1);
 		getDimensions,
 		getScale: getScale$1,
 		isElement,
-		isRTL: isRTL$14
+		isRTL: isRTL$15
 	};
 	function rectsAreEqual(a, b) {
 		return a.x === b.x && a.y === b.y && a.width === b.width && a.height === b.height;
@@ -87051,17 +87072,17 @@ Icon: ButtonIcon });
 // packages/block-library/build-module/table/edit.mjs
 	const ALIGNMENT_CONTROLS = [
 		{
-			icon: align_left_default,
+			icon: justify_left_default,
 			title: (0, _wordpress_i18n.__)("Align column left"),
 			align: "left"
 		},
 		{
-			icon: align_center_default,
+			icon: justify_center_default,
 			title: (0, _wordpress_i18n.__)("Align column center"),
 			align: "center"
 		},
 		{
-			icon: align_right_default,
+			icon: justify_right_default,
 			title: (0, _wordpress_i18n.__)("Align column right"),
 			align: "right"
 		}
@@ -87340,16 +87361,27 @@ Icon: ButtonIcon });
 			}) }, rowIndex))
 		}, name));
 		const isEmpty = !sections.length;
+		const cellAlignment = getCellAlignment();
+		const columnAlignmentIcon = ALIGNMENT_CONTROLS.find(({ align }) => align === cellAlignment)?.icon ?? ((0, _wordpress_i18n.isRTL)() ? justify_right_default : justify_left_default);
+		const columnAlignmentControls = ALIGNMENT_CONTROLS.map((control) => {
+			const isActive = control.align === cellAlignment;
+			return {
+				...control,
+				isActive,
+				role: "menuitemradio",
+				onClick: () => onChangeColumnAlignment(isActive ? void 0 : control.align)
+			};
+		});
 		return /* @__PURE__ */ (0, react_jsx_runtime.jsxs)("figure", {
 			...(0, _wordpress_block_editor.useBlockProps)({ ref: tableRef }),
 			children: [
 				!isEmpty && blockEditingMode === "default" && /* @__PURE__ */ (0, react_jsx_runtime.jsxs)(react_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_block_editor.BlockControls, {
 					group: "block",
-					children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_block_editor.AlignmentControl, {
+					children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.ToolbarDropdownMenu, {
+						icon: columnAlignmentIcon,
 						label: (0, _wordpress_i18n.__)("Align column content"),
-						alignmentControls: ALIGNMENT_CONTROLS,
-						value: getCellAlignment(),
-						onChange: (nextAlign) => onChangeColumnAlignment(nextAlign)
+						controls: columnAlignmentControls,
+						popoverProps: { placement: "bottom-start" }
 					})
 				}), /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_block_editor.BlockControls, {
 					group: "other",
