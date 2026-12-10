@@ -93455,7 +93455,8 @@ If there's a particular need for this, please submit a feature request at https:
 			const previewWindow = window.open("", target);
 			previewWindow.focus();
 			await writeInterstitialIntoPreviewWindow(previewWindow);
-			previewWindow.location = await __unstableSaveForPreview({ forceIsAutosaveable });
+			const link = await __unstableSaveForPreview({ forceIsAutosaveable });
+			if (link) previewWindow.location = link;
 			onPreview?.();
 		};
 		return {
