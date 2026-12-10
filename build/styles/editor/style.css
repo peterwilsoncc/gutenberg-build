@@ -5955,6 +5955,22 @@ mark.wp-note {
 .editor-collapsible-block-toolbar .block-editor-block-toolbar .components-toolbar .components-toolbar-group.components-toolbar-group::after {
   display: none;
 }
+.show-icon-labels .editor-collapsible-block-toolbar .block-editor-block-toolbar__block-controls .block-editor-block-lock-toolbar::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  top: 4px;
+  inset-inline-start: -3px;
+  width: var(--wpds-border-width-xs, 1px);
+  height: var(--wpds-dimension-size-sm, 24px);
+  background-color: var(--wpds-color-stroke-surface-neutral-weak, #f0f0f0);
+  pointer-events: none;
+}
+@media (forced-colors: active) {
+  .show-icon-labels .editor-collapsible-block-toolbar .block-editor-block-toolbar__block-controls .block-editor-block-lock-toolbar::before {
+    background-color: CanvasText;
+  }
+}
 .editor-collapsible-block-toolbar .block-editor-block-mover.is-horizontal .block-editor-block-mover-button {
   height: 32px;
   overflow: visible;

@@ -701,7 +701,6 @@ iframe[name=editor-canvas] {
 }
 
 .show-icon-labels .block-editor-block-toolbar__block-controls .block-editor-block-lock-toolbar {
-  border-left: 1px solid #1e1e1e;
   margin-left: 6px !important;
   margin-right: -6px;
 }
@@ -4040,6 +4039,14 @@ div.block-editor-bindings__panel button:hover .block-editor-bindings__item span 
 .show-icon-labels .block-editor-block-contextual-toolbar:not(.editor-header__toolbar *) .block-editor-block-toolbar .block-editor-block-mover:not(.is-horizontal) .block-editor-block-mover__move-button-container {
   border-inline-start: var(--wpds-border-width-xs, 1px) solid var(--wpds-color-stroke-surface-neutral, #dbdbdb);
 }
+.show-icon-labels .block-editor-block-contextual-toolbar:not(.editor-header__toolbar *) .block-editor-block-toolbar .block-editor-block-toolbar__block-controls .block-editor-block-lock-toolbar,
+.show-icon-labels .block-editor-block-contextual-toolbar:not(.editor-header__toolbar *) .block-editor-block-toolbar .block-editor-block-toolbar__block-controls .block-editor-block-mover {
+  border-inline-start: var(--wpds-border-width-xs, 1px) solid var(--wpds-color-stroke-surface-neutral, #dbdbdb);
+}
+.show-icon-labels .block-editor-block-contextual-toolbar:not(.editor-header__toolbar *) .block-editor-block-toolbar .block-editor-block-toolbar__block-controls .block-editor-block-lock-toolbar::after,
+.show-icon-labels .block-editor-block-contextual-toolbar:not(.editor-header__toolbar *) .block-editor-block-toolbar .block-editor-block-toolbar__block-controls .block-editor-block-mover::after {
+  content: none;
+}
 .show-icon-labels .block-editor-block-contextual-toolbar:not(.editor-header__toolbar *) .block-editor-block-toolbar .block-editor-block-parent-selector,
 .show-icon-labels .block-editor-block-contextual-toolbar:not(.editor-header__toolbar *) .block-editor-block-toolbar .block-editor-block-parent-selector__button {
   border: none;
@@ -4085,7 +4092,7 @@ div.block-editor-bindings__panel button:hover .block-editor-bindings__item span 
     content: "";
     height: 1px;
     width: 100%;
-    background: var(--wpds-color-stroke-surface-neutral-weak, #f0f0f0);
+    background: var(--wpds-color-stroke-surface-neutral, #dbdbdb);
     position: absolute;
     top: 50%;
     left: 50%;
