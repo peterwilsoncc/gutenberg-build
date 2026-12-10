@@ -98778,16 +98778,14 @@ If there's a particular need for this, please submit a feature request at https:
 			name: "add-before",
 			label: (0, _wordpress_i18n.__)("Add before"),
 			callback: () => {
-				const clientId = Array.isArray(clientIds) ? clientIds[0] : clientId;
-				insertBeforeBlock(clientId);
+				insertBeforeBlock(clientIds[0]);
 			},
 			icon: plus_default
 		}, {
 			name: "add-after",
 			label: (0, _wordpress_i18n.__)("Add after"),
 			callback: () => {
-				const clientId = Array.isArray(clientIds) ? clientIds[clientIds.length - 1] : clientId;
-				insertAfterBlock(clientId);
+				insertAfterBlock(clientIds[clientIds.length - 1]);
 			},
 			icon: plus_default
 		});
