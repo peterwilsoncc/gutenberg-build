@@ -98254,7 +98254,7 @@ If there's a particular need for this, please submit a feature request at https:
 			const block = getBlock(clientId);
 			const hasSelectedBlock = !!clientId && !!block;
 			const isEmptyDefaultBlock = hasSelectedBlock && (0, _wordpress_blocks.isUnmodifiedDefaultBlock)(block, "content") && getBlockMode(clientId) !== "html";
-			const _showEmptyBlockSideInserter = clientId && !isTyping() && isEmptyDefaultBlock;
+			const _showEmptyBlockSideInserter = clientId && !isTyping() && isEmptyDefaultBlock && !getSettings().isDistractionFree;
 			return {
 				showEmptyBlockSideInserter: _showEmptyBlockSideInserter,
 				showBlockToolbarPopover: !isBlockInterfaceHidden() && !getSettings().hasFixedToolbar && !_showEmptyBlockSideInserter && hasSelectedBlock && !isEmptyDefaultBlock
