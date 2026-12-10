@@ -31118,7 +31118,7 @@ Icon: ButtonIcon });
 	const ResizableAvatar = ({ setAttributes, attributes, avatar, blockProps, isSelected }) => {
 		const borderProps = (0, _wordpress_block_editor.__experimentalUseBorderProps)(attributes);
 		const shadowProps = (0, _wordpress_block_editor.__experimentalGetShadowClassesAndStyles)(attributes);
-		const doubledSizedSrc = (0, _wordpress_url.addQueryArgs)((0, _wordpress_url.removeQueryArgs)(avatar?.src, ["s"]), { s: attributes?.size * 2 });
+		const doubledSizedSrc = (0, _wordpress_url.addQueryArgs)((0, _wordpress_url.removeQueryArgs)(avatar?.src, "s"), { s: attributes?.size * 2 });
 		return /* @__PURE__ */ (0, react_jsx_runtime.jsx)("div", {
 			...blockProps,
 			children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(AvatarLinkWrapper, {
@@ -88389,7 +88389,7 @@ Icon: ButtonIcon });
 		for (const block of allBlocks) if (block.name === "core/nextpage") {
 			headingPage++;
 			if (onlyIncludeCurrentPage && headingPage > tocPage) break;
-			if (typeof permalink === "string") headingPageLink = (0, _wordpress_url.addQueryArgs)((0, _wordpress_url.removeQueryArgs)(permalink, ["page"]), { page: headingPage });
+			if (typeof permalink === "string") headingPageLink = (0, _wordpress_url.addQueryArgs)((0, _wordpress_url.removeQueryArgs)(permalink, "page"), { page: headingPage });
 		} else if (!onlyIncludeCurrentPage || headingPage === tocPage) {
 			if (block.name === "core/heading") {
 				const headingAttributes = block.attributes;
