@@ -72131,23 +72131,18 @@ Icon: ButtonIcon });
 		const blockProps = (0, _wordpress_block_editor.useBlockProps)();
 		const blockEditingMode = (0, _wordpress_block_editor.useBlockEditingMode)();
 		const dropdownMenuProps = useToolsPanelDropdownMenuProps();
-		let titleElement = /* @__PURE__ */ (0, react_jsx_runtime.jsx)(TagName, {
-			...blockProps,
-			children: placeholder || (0, _wordpress_i18n.__)("Title")
-		});
-		if (postType && postId) titleElement = userCanEdit ? /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_block_editor.PlainText, {
-			tagName: TagName,
-			placeholder: (0, _wordpress_i18n.__)("(no title)"),
-			value: rawTitle,
-			onChange: setTitle,
-			__experimentalVersion: 2,
-			disableLineBreaks: true,
-			...blockProps
-		}) : /* @__PURE__ */ (0, react_jsx_runtime.jsx)(TagName, {
-			...blockProps,
-			dangerouslySetInnerHTML: { __html: fullTitle?.rendered || (0, _wordpress_i18n.__)("(no title)") }
-		});
-		if (isLink && postType && postId) titleElement = userCanEdit ? /* @__PURE__ */ (0, react_jsx_runtime.jsx)(TagName, {
+		let titleElement;
+		if (!postType || !postId) {
+			const placeholderText = placeholder || (0, _wordpress_i18n.__)("Title");
+			titleElement = /* @__PURE__ */ (0, react_jsx_runtime.jsx)(TagName, {
+				...blockProps,
+				children: isLink ? /* @__PURE__ */ (0, react_jsx_runtime.jsx)("a", {
+					href: "#post-title-pseudo-link",
+					onClick: (event) => event.preventDefault(),
+					children: placeholderText
+				}) : placeholderText
+			});
+		} else if (userCanEdit) titleElement = isLink ? /* @__PURE__ */ (0, react_jsx_runtime.jsx)(TagName, {
 			...blockProps,
 			children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_block_editor.PlainText, {
 				tagName: "a",
@@ -72161,16 +72156,31 @@ Icon: ButtonIcon });
 				disableLineBreaks: true,
 				style: { whiteSpace: fitText ? "inherit" : "pre-wrap" }
 			})
-		}) : /* @__PURE__ */ (0, react_jsx_runtime.jsx)(TagName, {
-			...blockProps,
-			children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)("a", {
-				href: link,
-				target: linkTarget,
-				rel,
-				onClick: (event) => event.preventDefault(),
-				dangerouslySetInnerHTML: { __html: fullTitle?.rendered || (0, _wordpress_i18n.__)("(no title)") }
-			})
+		}) : /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_block_editor.PlainText, {
+			tagName: TagName,
+			placeholder: (0, _wordpress_i18n.__)("(no title)"),
+			value: rawTitle,
+			onChange: setTitle,
+			__experimentalVersion: 2,
+			disableLineBreaks: true,
+			...blockProps
 		});
+		else {
+			const renderedTitle = { __html: fullTitle?.rendered || (0, _wordpress_i18n.__)("(no title)") };
+			titleElement = isLink ? /* @__PURE__ */ (0, react_jsx_runtime.jsx)(TagName, {
+				...blockProps,
+				children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)("a", {
+					href: link,
+					target: linkTarget,
+					rel,
+					onClick: (event) => event.preventDefault(),
+					dangerouslySetInnerHTML: renderedTitle
+				})
+			}) : /* @__PURE__ */ (0, react_jsx_runtime.jsx)(TagName, {
+				...blockProps,
+				dangerouslySetInnerHTML: renderedTitle
+			});
+		}
 		return /* @__PURE__ */ (0, react_jsx_runtime.jsxs)(react_jsx_runtime.Fragment, { children: [blockEditingMode === "default" && /* @__PURE__ */ (0, react_jsx_runtime.jsxs)(react_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_block_editor.BlockControls, {
 			group: "block",
 			children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_block_editor.HeadingLevelDropdown, {
