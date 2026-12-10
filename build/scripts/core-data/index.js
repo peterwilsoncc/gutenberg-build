@@ -21262,6 +21262,7 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 			undoManager.addRecord();
 			return;
 		}
+		if (isStaged && !undoManager.hasUndo() && !undoManager.hasRedo()) return;
 		if (isStaged && undoManager.hasRedo()) undoManager.addRecord();
 		undoManager.addRecord(record, isStaged);
 	}
