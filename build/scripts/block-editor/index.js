@@ -72775,7 +72775,6 @@ Icon: ButtonIcon });
 				children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.__experimentalItemGroup, { children: categories.map((category) => /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.Navigator.Button, {
 					path: `/category/${category.name}`,
 					as: _wordpress_components.__experimentalItem,
-					isAction: true,
 					children: /* @__PURE__ */ (0, react_jsx_runtime.jsxs)(_wordpress_components.__experimentalHStack, { children: [/* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.FlexBlock, { children: category.label }), /* @__PURE__ */ (0, react_jsx_runtime.jsx)(icon_default, { icon: (0, _wordpress_i18n.isRTL)() ? chevron_left_default : chevron_right_default })] })
 				}, category.name)) })
 			}), categories.map((category) => /* @__PURE__ */ (0, react_jsx_runtime.jsxs)(_wordpress_components.Navigator.Screen, {
@@ -72979,7 +72978,6 @@ Icon: ButtonIcon });
 			category: category.name,
 			isDraggable: true,
 			showTitlesAsTooltip,
-			patternFilter: patternSourceFilter,
 			pagingProps
 		})] })] });
 	}
@@ -90502,7 +90500,6 @@ If there's a particular need for this, please submit a feature request at https:
 		const [filterValue, setFilterValue, delayedFilterValue] = (0, _wordpress_compose.useDebouncedInput)(__experimentalFilterValue);
 		const [hoveredItem, setHoveredItem] = (0, _wordpress_element.useState)(null);
 		const [selectedPatternCategory, setSelectedPatternCategory] = (0, _wordpress_element.useState)(__experimentalInitialCategory);
-		const [patternFilter, setPatternFilter] = (0, _wordpress_element.useState)("all");
 		const isLargeViewport = (0, _wordpress_compose.useViewportMatch)("large");
 		const maybeCloseInserter = (0, _wordpress_compose.useViewportMatch)("medium", "<") ? onClose : NOOP;
 		function getInitialTab() {
@@ -90552,9 +90549,8 @@ If there's a particular need for this, please submit a feature request at https:
 			onToggleInsertionPoint(item);
 			setHoveredItem(item);
 		}, [onToggleInsertionPoint, setHoveredItem]);
-		const onClickPatternCategory = (0, _wordpress_element.useCallback)((patternCategory, filter) => {
+		const onClickPatternCategory = (0, _wordpress_element.useCallback)((patternCategory) => {
 			setSelectedPatternCategory(patternCategory);
-			setPatternFilter(filter);
 			onPatternCategorySelection?.();
 		}, [setSelectedPatternCategory, onPatternCategorySelection]);
 		const showPatternPanel = selectedTab === "patterns" && !delayedFilterValue && !!selectedPatternCategory;
@@ -90649,7 +90645,6 @@ If there's a particular need for this, please submit a feature request at https:
 					rootClientId: destinationRootClientId,
 					onInsert: onInsertPattern,
 					category: selectedPatternCategory,
-					patternFilter,
 					showTitlesAsTooltip: true
 				})
 			});
@@ -90657,7 +90652,6 @@ If there's a particular need for this, please submit a feature request at https:
 			destinationRootClientId,
 			onInsertPattern,
 			onClickPatternCategory,
-			patternFilter,
 			selectedPatternCategory,
 			showPatternPanel
 		]);
