@@ -93516,7 +93516,7 @@ If there's a particular need for this, please submit a feature request at https:
 	function usePostPreviewProps({ forceIsAutosaveable, onPreview }) {
 		const { postId, currentPostLink, previewLink, isSaveable, isViewable } = (0, _wordpress_data.useSelect)((select) => {
 			const editor = select(store);
-			const canView = select(_wordpress_core_data.store).getPostType(editor.getCurrentPostType("type"))?.viewable ?? false;
+			const canView = select(_wordpress_core_data.store).getPostType(editor.getCurrentPostType())?.viewable ?? false;
 			if (!canView) return { isViewable: canView };
 			return {
 				postId: editor.getCurrentPostId(),

@@ -8854,7 +8854,7 @@ react_dom = __toESM(react_dom, 1);
 			since: "6.0",
 			alternative: `select( 'core/preferences' ).get`
 		});
-		const value = getPreferences(state)[preferenceKey];
+		const value = getPreferences()[preferenceKey];
 		return value === void 0 ? defaultValue : value;
 	}
 	/**
