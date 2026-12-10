@@ -390,12 +390,12 @@ html :where(img[class*=wp-image-]) {
   margin: 0 0 1em 0;
 }
 
-html :where(.is-position-sticky) {
+html :where(.is-position-sticky, .wp-block-template-part:has(> .is-position-sticky:only-child)) {
   --wp-admin--admin-bar--position-offset: var(--wp-admin--admin-bar--height, 0px);
 }
 
 @media screen and (max-width: 600px) {
-  html :where(.is-position-sticky) {
+  html :where(.is-position-sticky, .wp-block-template-part:has(> .is-position-sticky:only-child)) {
     --wp-admin--admin-bar--position-offset: 0px;
   }
 }

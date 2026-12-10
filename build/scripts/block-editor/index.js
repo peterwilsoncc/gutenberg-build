@@ -6712,7 +6712,7 @@ react_dom = __toESM(react_dom, 1);
 	* @param configOrSettings Global styles config or viewport settings.
 	* @return Sanitized viewport breakpoints.
 	*/
-	function getViewportBreakpoints$4(configOrSettings) {
+	function getViewportBreakpoints$5(configOrSettings) {
 		const viewportSettings = getViewportSettings(configOrSettings);
 		const breakpoints = {};
 		const breakpointValuesInPixels = {};
@@ -6744,7 +6744,7 @@ react_dom = __toESM(react_dom, 1);
 	* @return Responsive media queries keyed by alias.
 	*/
 	function getResponsiveMediaQueries$5(configOrSettings) {
-		const breakpoints = getViewportBreakpoints$4(configOrSettings);
+		const breakpoints = getViewportBreakpoints$5(configOrSettings);
 		const mediaQueries = {};
 		if (breakpoints.mobile) mediaQueries["@mobile"] = `@media (width <= ${breakpoints.mobile})`;
 		if (breakpoints.tablet) mediaQueries["@tablet"] = breakpoints.mobile ? `@media (${breakpoints.mobile} < width <= ${breakpoints.tablet})` : `@media (width <= ${breakpoints.tablet})`;
@@ -7976,7 +7976,7 @@ react_dom = __toESM(react_dom, 1);
 	const privateApis$32 = {};
 	lock(privateApis$32, {
 		getResponsiveMediaQueries: getResponsiveMediaQueries$5,
-		getViewportBreakpoints: getViewportBreakpoints$4,
+		getViewportBreakpoints: getViewportBreakpoints$5,
 		getViewportBreakpointValueInPixels,
 		getDuotoneFilter: getDuotoneFilter$2,
 		getDuotoneStylesheet: getDuotoneStylesheet$1,
@@ -8231,7 +8231,7 @@ react_dom = __toESM(react_dom, 1);
 		shouldRenderBlockListView: () => shouldRenderBlockListView
 	}, 1);
 	const { isContentBlock: isContentBlock$2, editableRootKey: editableRootKey$1 } = unlock$1(_wordpress_blocks.privateApis);
-	const { getViewportBreakpoints: getViewportBreakpoints$3 } = unlock$1(privateApis$32);
+	const { getViewportBreakpoints: getViewportBreakpoints$4 } = unlock$1(privateApis$32);
 	/**
 	* Checks that every block permits visibility edits.
 	*
@@ -8247,7 +8247,7 @@ react_dom = __toESM(react_dom, 1);
 	}
 	function isViewportAvailable(state, viewport) {
 		if (viewport === BLOCK_VISIBILITY_VIEWPORTS.desktop.key) return true;
-		return getViewportBreakpoints$3(getSettings$7(state)?.__experimentalFeatures?.viewport)[viewport] !== void 0;
+		return getViewportBreakpoints$4(getSettings$7(state)?.__experimentalFeatures?.viewport)[viewport] !== void 0;
 	}
 	/**
 	* Returns true if the block interface is hidden, or false otherwise.
@@ -62523,7 +62523,7 @@ Icon: ButtonIcon });
 	}
 
 // packages/block-editor/build-module/components/block-visibility/use-block-visibility.mjs
-	const { getViewportBreakpoints: getViewportBreakpoints$2 } = unlock$1(privateApis$32);
+	const { getViewportBreakpoints: getViewportBreakpoints$3 } = unlock$1(privateApis$32);
 	/**
 	* Returns the viewport the block visibility rules apply to.
 	*
@@ -62534,7 +62534,7 @@ Icon: ButtonIcon });
 	* @return The current viewport.
 	*/
 	function useCurrentViewport({ deviceType = "desktop", viewportSettings, view = window } = {}) {
-		const viewportBreakpoints = getViewportBreakpoints$2(viewportSettings);
+		const viewportBreakpoints = getViewportBreakpoints$3(viewportSettings);
 		const mobileMediaQuery = viewportBreakpoints.mobile ? `(width <= ${viewportBreakpoints.mobile})` : void 0;
 		const isMobileViewport = (0, _wordpress_compose.useMediaQuery)(mobileMediaQuery, view);
 		let tabletMediaQuery;
@@ -93798,7 +93798,7 @@ If there's a particular need for this, please submit a feature request at https:
 	}
 
 // packages/block-editor/build-module/hooks/position.mjs
-	const { getResponsiveMediaQueries: getResponsiveMediaQueries$4 } = unlock$1(privateApis$32);
+	const { getResponsiveMediaQueries: getResponsiveMediaQueries$4, getViewportBreakpoints: getViewportBreakpoints$2 } = unlock$1(privateApis$32);
 	const POSITION_SUPPORT_KEY = "position";
 	const DEFAULT_OPTION = {
 		value: "__default",
@@ -93843,6 +93843,19 @@ If there's a particular need for this, please submit a feature request at https:
 		return output;
 	}
 	/**
+	* Returns the position set in a viewport state of a style object, if any.
+	*
+	* @param style    Style object.
+	* @param viewport Viewport state name, e.g. `@mobile`.
+	* @return The viewport state's position configuration.
+	*/
+	function getViewportPosition(style, viewport) {
+		return getStyleForState(style, {
+			viewport,
+			pseudo: DEFAULT_BLOCK_STYLE_STATE.pseudo
+		})?.position;
+	}
+	/**
 	* Get calculated position CSS for responsive viewport states.
 	*
 	* Viewport states inherit any values they do not set from the default
@@ -93857,10 +93870,7 @@ If there's a particular need for this, please submit a feature request at https:
 	*/
 	function getResponsivePositionCSS({ selector, style, viewportSettings }) {
 		return Object.entries(getResponsiveMediaQueries$4(viewportSettings)).map(([viewport, mediaQuery]) => {
-			const viewportPosition = getStyleForState(style, {
-				viewport,
-				pseudo: DEFAULT_BLOCK_STYLE_STATE.pseudo
-			})?.position;
+			const viewportPosition = getViewportPosition(style, viewport);
 			if (!viewportPosition) return "";
 			const css = getPositionCSS({
 				selector,
@@ -93875,6 +93885,49 @@ If there's a particular need for this, please submit a feature request at https:
 		}).filter(Boolean).join("");
 	}
 	/**
+	* Get CSS that makes a template part stick in place of its only child block.
+	*
+	* A sticky block can only stick within its parent. A template part wrapper has
+	* no height of its own, so when the block is its only child, the block has
+	* nowhere to move. This gives the template part the block's sticky position
+	* instead, in each viewport range where the block resolves to sticky. Template
+	* parts don't support position, so there's no rule of their own to conflict
+	* with.
+	*
+	* The template part selector has the same specificity as the block's own
+	* selector.
+	*
+	* @param props                  Component props.
+	* @param props.selector         Selector for the block.
+	* @param props.style            Style object.
+	* @param props.viewportSettings Viewport breakpoint settings.
+	* @return The generated CSS rules.
+	*/
+	function getStickyTemplatePartPositionCSS({ selector, style, viewportSettings }) {
+		const templatePartSelector = `:where(.wp-block-template-part):has(> ${selector}:where(:only-child),> ${selector}:where(:first-child) + :where(.block-list-appender:last-child))`;
+		const mediaQueries = getResponsiveMediaQueries$4(viewportSettings);
+		const viewportPositions = Object.fromEntries(Object.keys(mediaQueries).map((viewport) => [viewport, getViewportPosition(style, viewport)]).filter(([, position]) => !!position));
+		const getStickyCSS = (position) => position?.type === "sticky" ? getPositionCSS({
+			selector: templatePartSelector,
+			style: { position }
+		}) : "";
+		if (!Object.keys(viewportPositions).length) return getStickyCSS(style?.position);
+		const breakpoints = getViewportBreakpoints$2(viewportSettings);
+		const desktopBreakpoint = breakpoints.tablet ?? breakpoints.mobile;
+		const ranges = {
+			...mediaQueries,
+			"@desktop": `@media (width > ${desktopBreakpoint})`
+		};
+		return Object.entries(ranges).map(([viewport, mediaQuery]) => {
+			const position = viewportPositions[viewport] ? {
+				...style?.position,
+				...viewportPositions[viewport]
+			} : style?.position;
+			const css = getStickyCSS(position);
+			return css ? `${mediaQuery}{${css}}` : "";
+		}).join("");
+	}
+	/**
 	* Returns the position types used across the default and responsive viewport
 	* states of a style object.
 	*
@@ -93886,10 +93939,7 @@ If there's a particular need for this, please submit a feature request at https:
 		const types = /* @__PURE__ */ new Set();
 		if (VALID_POSITION_TYPES.includes(style?.position?.type)) types.add(style.position.type);
 		Object.keys(getResponsiveMediaQueries$4(viewportSettings)).forEach((viewport) => {
-			const viewportPosition = getStyleForState(style, {
-				viewport,
-				pseudo: DEFAULT_BLOCK_STYLE_STATE.pseudo
-			})?.position;
+			const viewportPosition = getViewportPosition(style, viewport);
 			const type = viewportPosition ? {
 				...style?.position,
 				...viewportPosition
@@ -94045,14 +94095,22 @@ If there's a particular need for this, please submit a feature request at https:
 		const id = (0, _wordpress_compose.useInstanceId)(POSITION_BLOCK_PROPS_REFERENCE);
 		const positionSelector = `.wp-container-${id}.wp-container-${id}`;
 		let css;
-		if (allowPositionStyles) css = [getPositionCSS({
-			selector: positionSelector,
-			style
-		}) || "", getResponsivePositionCSS({
-			selector: positionSelector,
-			style,
-			viewportSettings
-		})].join("");
+		if (allowPositionStyles) css = [
+			getPositionCSS({
+				selector: positionSelector,
+				style
+			}) || "",
+			getResponsivePositionCSS({
+				selector: positionSelector,
+				style,
+				viewportSettings
+			}),
+			getStickyTemplatePartPositionCSS({
+				selector: positionSelector,
+				style,
+				viewportSettings
+			})
+		].join("");
 		const className = clsx(allowPositionStyles && !!css ? `wp-container-${id}` : void 0, allowPositionStyles && !!css ? getPositionTypes(style, viewportSettings).map((type) => `is-position-${type}`) : void 0);
 		useStyleOverride({ css });
 		return { className };
