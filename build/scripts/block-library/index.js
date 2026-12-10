@@ -37282,7 +37282,6 @@ Icon: ButtonIcon });
 						name: "submit",
 						type: "submit",
 						className: clsx("wp-block-button__link", (0, _wordpress_block_editor.__experimentalGetElementClassName)("button")),
-						label: (0, _wordpress_i18n.__)("Post Comment"),
 						value: (0, _wordpress_i18n.__)("Post Comment"),
 						"aria-disabled": "true"
 					})
