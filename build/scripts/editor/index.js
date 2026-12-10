@@ -98947,6 +98947,67 @@ If there's a particular need for this, please submit a feature request at https:
 		});
 	}
 
+// packages/editor/build-module/components/post-transform-panel/hooks.mjs
+	const { EXCLUDED_PATTERN_SOURCES, PATTERN_TYPES: PATTERN_TYPES$1 } = unlock$4(_wordpress_patterns.privateApis);
+	function injectThemeAttributeInBlockTemplateContent(block, currentThemeStylesheet) {
+		block.innerBlocks = block.innerBlocks.map((innerBlock) => {
+			return injectThemeAttributeInBlockTemplateContent(innerBlock, currentThemeStylesheet);
+		});
+		if (block.name === "core/template-part" && block.attributes.theme === void 0) block.attributes.theme = currentThemeStylesheet;
+		return block;
+	}
+	/**
+	* Filter all patterns and return only the ones that are compatible with the current template.
+	*
+	* @param patterns An array of patterns.
+	* @param template The current template. Required values are `area`, `name`, and `slug`.
+	* @return Array of patterns that are compatible with the current template.
+	*/
+	function filterPatterns(patterns, template) {
+		const filterOutDuplicatesByName = (currentItem, index, items) => index === items.findIndex((item) => currentItem.name === item.name);
+		const filterOutExcludedPatternSources = (pattern) => {
+			if (template.area === "navigation-overlay" && pattern.blockTypes?.includes("core/template-part/navigation-overlay")) return true;
+			return !EXCLUDED_PATTERN_SOURCES.includes(pattern.source);
+		};
+		const filterCompatiblePatterns = (pattern) => pattern.templateTypes?.includes(template.slug) || pattern.blockTypes?.includes("core/template-part/" + template.area);
+		return patterns.filter((pattern, index, items) => {
+			return filterOutDuplicatesByName(pattern, index, items) && filterOutExcludedPatternSources(pattern) && filterCompatiblePatterns(pattern);
+		});
+	}
+	function preparePatterns(patterns, currentThemeStylesheet) {
+		return patterns.map((pattern) => ({
+			...pattern,
+			keywords: pattern.keywords || [],
+			type: PATTERN_TYPES$1.theme,
+			blocks: (0, _wordpress_blocks.parse)(pattern.content, { __unstableSkipMigrationLogs: true }).map((block) => injectThemeAttributeInBlockTemplateContent(block, currentThemeStylesheet))
+		}));
+	}
+	function useAvailablePatterns({ area, name, slug }) {
+		const { blockPatterns, restBlockPatterns, currentThemeStylesheet } = (0, _wordpress_data.useSelect)((select) => {
+			const { getEditorSettings } = select(store);
+			const settings = getEditorSettings();
+			return {
+				blockPatterns: settings.__experimentalAdditionalBlockPatterns ?? settings.__experimentalBlockPatterns,
+				restBlockPatterns: select(_wordpress_core_data.store).getBlockPatterns(),
+				currentThemeStylesheet: select(_wordpress_core_data.store).getCurrentTheme().stylesheet
+			};
+		}, []);
+		return (0, _wordpress_element.useMemo)(() => {
+			return preparePatterns(filterPatterns([...blockPatterns || [], ...restBlockPatterns || []], {
+				area,
+				name,
+				slug
+			}), currentThemeStylesheet);
+		}, [
+			area,
+			name,
+			slug,
+			blockPatterns,
+			restBlockPatterns,
+			currentThemeStylesheet
+		]);
+	}
+
 // packages/editor/build-module/components/start-template-options/index.mjs
 	function useFallbackTemplateContent(slug, isCustom = false) {
 		return (0, _wordpress_data.useSelect)((select) => {
@@ -98970,14 +99031,6 @@ If there's a particular need for this, please submit a feature request at https:
 			};
 		}, []);
 		const currentThemeStylesheet = (0, _wordpress_data.useSelect)((select) => select(_wordpress_core_data.store).getCurrentTheme().stylesheet);
-		function injectThemeAttributeInBlockTemplateContent(block) {
-			if (block.innerBlocks.find((innerBlock) => innerBlock.name === "core/template-part")) block.innerBlocks = block.innerBlocks.map((innerBlock) => {
-				if (innerBlock.name === "core/template-part" && innerBlock.attributes.theme === void 0) innerBlock.attributes.theme = currentThemeStylesheet;
-				return innerBlock;
-			});
-			if (block.name === "core/template-part" && block.attributes.theme === void 0) block.attributes.theme = currentThemeStylesheet;
-			return block;
-		}
 		return (0, _wordpress_element.useMemo)(() => {
 			return [{
 				name: "fallback",
@@ -98988,13 +99041,14 @@ If there's a particular need for this, please submit a feature request at https:
 			}).map((pattern) => {
 				return {
 					...pattern,
-					blocks: (0, _wordpress_blocks.parse)(pattern.content).map((block) => injectThemeAttributeInBlockTemplateContent(block))
+					blocks: (0, _wordpress_blocks.parse)(pattern.content).map((block) => injectThemeAttributeInBlockTemplateContent(block, currentThemeStylesheet))
 				};
 			})];
 		}, [
 			fallbackContent,
 			slug,
-			patterns
+			patterns,
+			currentThemeStylesheet
 		]);
 	}
 	function PatternSelection({ fallbackContent, onChoosePattern, postType }) {
@@ -100127,7 +100181,7 @@ If there's a particular need for this, please submit a feature request at https:
 	});
 
 // packages/editor/build-module/hooks/pattern-overrides.mjs
-	const { PatternOverridesControls, ResetOverridesControl, PATTERN_TYPES: PATTERN_TYPES$1, PATTERN_SYNC_TYPES } = unlock$4(_wordpress_patterns.privateApis);
+	const { PatternOverridesControls, ResetOverridesControl, PATTERN_TYPES, PATTERN_SYNC_TYPES } = unlock$4(_wordpress_patterns.privateApis);
 	/**
 	* Override the default edit UI to include a new block inspector control for
 	* assigning a partial syncing controls to supported blocks in the pattern editor.
@@ -100145,7 +100199,7 @@ If there's a particular need for this, please submit a feature request at https:
 			return {
 				isSupportedBlock: !!__experimentalBlockBindingsSupportedAttributes?.[props.name],
 				hasPatternOverridesSource: !!(0, _wordpress_blocks.getBlockBindingsSource)("core/pattern-overrides"),
-				isEditingSyncedPattern: getCurrentPostType() === PATTERN_TYPES$1.user && getEditedPostAttribute("meta")?.wp_pattern_sync_status !== PATTERN_SYNC_TYPES.unsynced && getEditedPostAttribute("wp_pattern_sync_status") !== PATTERN_SYNC_TYPES.unsynced
+				isEditingSyncedPattern: getCurrentPostType() === PATTERN_TYPES.user && getEditedPostAttribute("meta")?.wp_pattern_sync_status !== PATTERN_SYNC_TYPES.unsynced && getEditedPostAttribute("wp_pattern_sync_status") !== PATTERN_SYNC_TYPES.unsynced
 			};
 		}, [props.name]);
 		const bindings = props.attributes.metadata?.bindings;
@@ -106854,67 +106908,6 @@ If there's a particular need for this, please submit a feature request at https:
 			/* @__PURE__ */ (0, react_jsx_runtime.jsx)(RevisionFieldsDiffPanel, {}),
 			!isViewingBrowserBackup && /* @__PURE__ */ (0, react_jsx_runtime.jsx)(PostRevisionsTimeline, {})
 		] });
-	}
-
-// packages/editor/build-module/components/post-transform-panel/hooks.mjs
-	const { EXCLUDED_PATTERN_SOURCES, PATTERN_TYPES } = unlock$4(_wordpress_patterns.privateApis);
-	function injectThemeAttributeInBlockTemplateContent(block, currentThemeStylesheet) {
-		block.innerBlocks = block.innerBlocks.map((innerBlock) => {
-			return injectThemeAttributeInBlockTemplateContent(innerBlock, currentThemeStylesheet);
-		});
-		if (block.name === "core/template-part" && block.attributes.theme === void 0) block.attributes.theme = currentThemeStylesheet;
-		return block;
-	}
-	/**
-	* Filter all patterns and return only the ones that are compatible with the current template.
-	*
-	* @param patterns An array of patterns.
-	* @param template The current template. Required values are `area`, `name`, and `slug`.
-	* @return Array of patterns that are compatible with the current template.
-	*/
-	function filterPatterns(patterns, template) {
-		const filterOutDuplicatesByName = (currentItem, index, items) => index === items.findIndex((item) => currentItem.name === item.name);
-		const filterOutExcludedPatternSources = (pattern) => {
-			if (template.area === "navigation-overlay" && pattern.blockTypes?.includes("core/template-part/navigation-overlay")) return true;
-			return !EXCLUDED_PATTERN_SOURCES.includes(pattern.source);
-		};
-		const filterCompatiblePatterns = (pattern) => pattern.templateTypes?.includes(template.slug) || pattern.blockTypes?.includes("core/template-part/" + template.area);
-		return patterns.filter((pattern, index, items) => {
-			return filterOutDuplicatesByName(pattern, index, items) && filterOutExcludedPatternSources(pattern) && filterCompatiblePatterns(pattern);
-		});
-	}
-	function preparePatterns(patterns, currentThemeStylesheet) {
-		return patterns.map((pattern) => ({
-			...pattern,
-			keywords: pattern.keywords || [],
-			type: PATTERN_TYPES.theme,
-			blocks: (0, _wordpress_blocks.parse)(pattern.content, { __unstableSkipMigrationLogs: true }).map((block) => injectThemeAttributeInBlockTemplateContent(block, currentThemeStylesheet))
-		}));
-	}
-	function useAvailablePatterns({ area, name, slug }) {
-		const { blockPatterns, restBlockPatterns, currentThemeStylesheet } = (0, _wordpress_data.useSelect)((select) => {
-			const { getEditorSettings } = select(store);
-			const settings = getEditorSettings();
-			return {
-				blockPatterns: settings.__experimentalAdditionalBlockPatterns ?? settings.__experimentalBlockPatterns,
-				restBlockPatterns: select(_wordpress_core_data.store).getBlockPatterns(),
-				currentThemeStylesheet: select(_wordpress_core_data.store).getCurrentTheme().stylesheet
-			};
-		}, []);
-		return (0, _wordpress_element.useMemo)(() => {
-			return preparePatterns(filterPatterns([...blockPatterns || [], ...restBlockPatterns || []], {
-				area,
-				name,
-				slug
-			}), currentThemeStylesheet);
-		}, [
-			area,
-			name,
-			slug,
-			blockPatterns,
-			restBlockPatterns,
-			currentThemeStylesheet
-		]);
 	}
 
 // packages/editor/build-module/components/post-transform-panel/index.mjs

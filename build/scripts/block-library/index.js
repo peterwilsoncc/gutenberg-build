@@ -63390,9 +63390,8 @@ Icon: ButtonIcon });
 		const [hasRecursionError, setHasRecursionError] = (0, _wordpress_element.useState)(false);
 		const parsePatternDependencies = useParsePatternDependencies();
 		function injectThemeAttributeInBlockTemplateContent(block) {
-			if (block.innerBlocks.find((innerBlock) => innerBlock.name === "core/template-part")) block.innerBlocks = block.innerBlocks.map((innerBlock) => {
-				if (innerBlock.name === "core/template-part" && innerBlock.attributes.theme === void 0) innerBlock.attributes.theme = currentThemeStylesheet;
-				return innerBlock;
+			block.innerBlocks = block.innerBlocks.map((innerBlock) => {
+				return injectThemeAttributeInBlockTemplateContent(innerBlock);
 			});
 			if (block.name === "core/template-part" && block.attributes.theme === void 0) block.attributes.theme = currentThemeStylesheet;
 			return block;
