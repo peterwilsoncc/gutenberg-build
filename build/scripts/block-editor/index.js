@@ -89762,7 +89762,26 @@ If there's a particular need for this, please submit a feature request at https:
 	}
 
 // packages/block-editor/build-module/components/inserter/media-tab/use-media-insert.mjs
-	const ALLOWED_MEDIA_TYPES$1 = ["image"];
+	const BLOCK_MEDIA_CONFIG = {
+		"core/audio": {
+			urlAttribute: "src",
+			allowedTypes: ["audio"],
+			fallbackFileName: "audio.mp3",
+			getSuccessMessage: () => (0, _wordpress_i18n.__)("Audio uploaded and inserted.")
+		},
+		"core/video": {
+			urlAttribute: "src",
+			allowedTypes: ["video"],
+			fallbackFileName: "video.mp4",
+			getSuccessMessage: () => (0, _wordpress_i18n.__)("Video uploaded and inserted.")
+		},
+		"core/image": {
+			urlAttribute: "url",
+			allowedTypes: ["image"],
+			fallbackFileName: "image.jpg",
+			getSuccessMessage: () => (0, _wordpress_i18n.__)("Image uploaded and inserted.")
+		}
+	};
 	/**
 	* Inserts a media block from the inserter, uploading external media into the
 	* library first where possible.
@@ -89790,7 +89809,9 @@ If there's a particular need for this, please submit a feature request at https:
 				if (insertingId !== void 0) return;
 				const settings = getSettings();
 				const clonedBlock = (0, _wordpress_blocks.cloneBlock)(previewBlock);
-				const { id, url, caption } = clonedBlock.attributes;
+				const { id, url, src, caption } = clonedBlock.attributes;
+				const mediaConfig = BLOCK_MEDIA_CONFIG[clonedBlock.name];
+				const mediaUrl = mediaConfig && (mediaConfig.urlAttribute === "src" ? src : url);
 				if (!id && !settings.mediaUpload) {
 					setPendingExternalBlock(previewBlock);
 					return;
@@ -89799,36 +89820,37 @@ If there's a particular need for this, please submit a feature request at https:
 					onInsert(clonedBlock);
 					return;
 				}
+				if (!mediaConfig || !mediaUrl) {
+					setPendingExternalBlock(previewBlock);
+					return;
+				}
 				setInsertingId(itemId);
-				window.fetch(url).then((response) => response.blob()).then((blob) => {
-					const fileName = (0, _wordpress_url.getFilename)(url) || "image.jpg";
+				window.fetch(mediaUrl).then((response) => response.blob()).then((blob) => {
+					const fileName = (0, _wordpress_url.getFilename)(mediaUrl) || mediaConfig.fallbackFileName;
 					const file = new File([blob], fileName, { type: blob.type });
 					settings.mediaUpload({
 						filesList: [file],
 						additionalData: { caption },
-						onFileChange([img]) {
-							if ((0, _wordpress_blob.isBlobURL)(img.url)) return;
+						onFileChange([uploadedMedia]) {
+							if (typeof uploadedMedia?.url !== "string" || !uploadedMedia.url || (0, _wordpress_blob.isBlobURL)(uploadedMedia.url)) return;
+							const updatedAttributes = {
+								...clonedBlock.attributes,
+								id: uploadedMedia.id,
+								[mediaConfig.urlAttribute]: uploadedMedia.url
+							};
 							if (!getBlock(clonedBlock.clientId)) {
 								onInsert({
 									...clonedBlock,
-									attributes: {
-										...clonedBlock.attributes,
-										id: img.id,
-										url: img.url
-									}
+									attributes: updatedAttributes
 								});
-								createSuccessNotice((0, _wordpress_i18n.__)("Image uploaded and inserted."), {
+								createSuccessNotice(mediaConfig.getSuccessMessage(), {
 									type: "snackbar",
 									id: "inserter-notice"
 								});
-							} else updateBlockAttributes(clonedBlock.clientId, {
-								...clonedBlock.attributes,
-								id: img.id,
-								url: img.url
-							});
+							} else updateBlockAttributes(clonedBlock.clientId, updatedAttributes);
 							setInsertingId(void 0);
 						},
-						allowedTypes: ALLOWED_MEDIA_TYPES$1,
+						allowedTypes: mediaConfig.allowedTypes,
 						onError(message) {
 							createErrorNotice(message, {
 								type: "snackbar",
