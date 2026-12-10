@@ -90588,7 +90588,7 @@ If there's a particular need for this, please submit a feature request at https:
 
 // packages/block-editor/build-module/components/inserter/menu.mjs
 	const NOOP = () => {};
-	function InserterMenu({ rootClientId, clientId, isAppender, __experimentalInsertionIndex, onSelect, showInserterHelpPanel, showMostUsedBlocks, __experimentalFilterValue = "", shouldFocusBlock = true, onPatternCategorySelection, onClose, __experimentalInitialTab, __experimentalInitialCategory }, ref) {
+	function InserterMenu({ rootClientId, clientId, isAppender, __experimentalInsertionIndex, onSelect, showInserterHelpPanel, showMostUsedBlocks, __experimentalFilterValue = "", shouldFocusBlock = true, onPatternCategorySelection, onClose = NOOP, __experimentalInitialTab, __experimentalInitialCategory }, ref) {
 		const { isZoomOutMode, hasSectionRootClientId, hasPatternSource, hasMediaCategories } = (0, _wordpress_data.useSelect)((select) => {
 			const { isZoomOut, getSectionRootClientId, getSettings, getInserterMediaCategories } = unlock$1(select(store));
 			const settings = getSettings();
@@ -90628,7 +90628,7 @@ If there's a particular need for this, please submit a feature request at https:
 			maybeCloseInserter();
 			if (!shouldFocusBlock) window.requestAnimationFrame(() => {
 				const tab = blockTypesTabRef.current;
-				if (tab && tab.ownerDocument.activeElement === tab.ownerDocument.body) tab.querySelector("button").focus();
+				if (tab && tab.ownerDocument.activeElement === tab.ownerDocument.body) tab.querySelector("button")?.focus();
 			});
 		}, [
 			hideInsertionPoint,
