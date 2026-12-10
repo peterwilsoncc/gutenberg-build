@@ -9961,7 +9961,7 @@ react_dom = __toESM(react_dom, 1);
 			if (isPersistent) setPreference("core/edit-post", "metaBoxesMainOpenHeight", candidateHeight);
 			else {
 				metaBoxesMainRef.current.style.height = styleHeight;
-				if (!isShort) separatorRef.current.ariaValueNow = String(getAriaValueNow(candidateHeight));
+				if (!isShort && candidateHeight !== "auto") separatorRef.current.ariaValueNow = String(getAriaValueNow(candidateHeight));
 			}
 		};
 		const bindDragGesture = useDrag(({ movement, first, last, memo, tap, args }) => {
