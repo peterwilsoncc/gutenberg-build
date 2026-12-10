@@ -12673,12 +12673,6 @@ var require_primitives = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 var import_primitives = require_primitives();
 /**
 * Renders an SVG icon with a 24px default size.
-*
-* ```jsx
-* import { wordpress } from '@wordpress/icons';
-*
-* <Icon icon={ wordpress } />
-* ```
 */
 const Icon$1 = (0, import_element.forwardRef)(function UnforwardedIcon({ icon, size = 24, style, ...restProps }, ref) {
 	const mergedStyle = icon.props.style || style ? {
@@ -13109,14 +13103,7 @@ var style_module_default$26 = { "visually-hidden": "e2c3cbe6ada7d785__visually-h
 * pattern, keep `VisuallyHidden` as the **host** (outer component) and
 * pass the other component via `render`. This keeps the other
 * component's HTML element and semantics intact, while `VisuallyHidden`
-* only adds its hiding styles:
-*
-* ```jsx
-* // OtherComponent keeps its semantic element (e.g. <h2>).
-* <VisuallyHidden render={ <OtherComponent /> }>
-*   Accessible text
-* </VisuallyHidden>
-* ```
+* only adds its hiding styles.
 */
 const VisuallyHidden = (0, import_element.forwardRef)(function UnforwardedVisuallyHidden({ render, ...restProps }, ref) {
 	return useRender({
@@ -14338,23 +14325,6 @@ var style_module_default$21 = {
 };
 /**
 * A visually contained surface that groups related content and actions.
-*
-* ```jsx
-* import { Card } from '@wordpress/ui';
-*
-* function MyComponent() {
-* 	return (
-* 		<Card.Root>
-* 			<Card.Header>
-* 				<Card.Title>Heading</Card.Title>
-* 			</Card.Header>
-* 			<Card.Content>
-* 				<p>Main content here.</p>
-* 			</Card.Content>
-* 		</Card.Root>
-* 	);
-* }
-* ```
 */
 const Root$6 = (0, import_element.forwardRef)(function Card({ render, ...restProps }, ref) {
 	const mergedClassName = clsx(style_module_default$21.root, resets_module_default$5["box-sizing"]);
@@ -14672,23 +14642,6 @@ const Trigger$2 = (0, import_element.forwardRef)(function CollapsibleTrigger$1(p
 /**
 * A card that can be expanded and collapsed. When collapsed, only the
 * header is visible.
-*
-* ```jsx
-* import { CollapsibleCard, Card } from '@wordpress/ui';
-*
-* function MyComponent() {
-* 	return (
-* 		<CollapsibleCard.Root defaultOpen>
-* 			<CollapsibleCard.Header>
-* 				<Card.Title>Heading</Card.Title>
-* 			</CollapsibleCard.Header>
-* 			<CollapsibleCard.Content>
-* 				<p>Collapsible content here.</p>
-* 			</CollapsibleCard.Content>
-* 		</CollapsibleCard.Root>
-* 	);
-* }
-* ```
 */
 const Root$4 = (0, import_element.forwardRef)(function CollapsibleCardRoot({ render, ...restProps }, ref) {
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Root$5, {

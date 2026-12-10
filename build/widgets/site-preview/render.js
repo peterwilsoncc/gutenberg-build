@@ -1111,12 +1111,6 @@ const Button$2 = (0, import_element.forwardRef)(function UnforwardedButton({ ton
 // packages/ui/build-module/icon/icon.mjs
 /**
 * Renders an SVG icon with a 24px default size.
-*
-* ```jsx
-* import { wordpress } from '@wordpress/icons';
-*
-* <Icon icon={ wordpress } />
-* ```
 */
 const Icon = (0, import_element.forwardRef)(function UnforwardedIcon({ icon, size = 24, style, ...restProps }, ref) {
 	const mergedStyle = icon.props.style || style ? {

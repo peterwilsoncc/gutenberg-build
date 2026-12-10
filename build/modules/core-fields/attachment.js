@@ -1300,10 +1300,6 @@ var style_module_default$11 = {
 * Avatar has the image role by default. A custom `render` element supplies its
 * own role. For an action, render an unstyled Button. If you render a custom
 * `span` as an image, set `role="img"` on Avatar.
-*
-* ```jsx
-* <Avatar name="Alex Morgan" src="/alex.jpg" color="#008a20" active />
-* ```
 */
 const Avatar = (0, import_element.forwardRef)(function UnforwardedAvatar({ name, src, crossOrigin, locale, size = "md", shape = "circle", color, active = false, className, style, ...props }, ref) {
 	const segmenter = (0, import_element.useMemo)(() => new Intl.Segmenter(locale, { granularity: "grapheme" }), [locale]);
@@ -7374,12 +7370,6 @@ var require_primitives = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 var import_primitives = require_primitives();
 /**
 * Renders an SVG icon with a 24px default size.
-*
-* ```jsx
-* import { wordpress } from '@wordpress/icons';
-*
-* <Icon icon={ wordpress } />
-* ```
 */
 const Icon = (0, import_element.forwardRef)(function UnforwardedIcon({ icon, size = 24, style, ...restProps }, ref) {
 	const mergedStyle = icon.props.style || style ? {

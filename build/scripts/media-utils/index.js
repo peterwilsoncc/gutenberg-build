@@ -15507,12 +15507,6 @@ react_dom = __toESM(react_dom, 1);
 // packages/ui/build-module/icon/icon.mjs
 /**
 	* Renders an SVG icon with a 24px default size.
-	*
-	* ```jsx
-	* import { wordpress } from '@wordpress/icons';
-	*
-	* <Icon icon={ wordpress } />
-	* ```
 	*/
 	const Icon$7 = (0, _wordpress_element.forwardRef)(function UnforwardedIcon({ icon, size = 24, style, ...restProps }, ref) {
 		const mergedStyle = icon.props.style || style ? {
@@ -15794,14 +15788,7 @@ Icon: ButtonIcon });
 	* pattern, keep `VisuallyHidden` as the **host** (outer component) and
 	* pass the other component via `render`. This keeps the other
 	* component's HTML element and semantics intact, while `VisuallyHidden`
-	* only adds its hiding styles:
-	*
-	* ```jsx
-	* // OtherComponent keeps its semantic element (e.g. <h2>).
-	* <VisuallyHidden render={ <OtherComponent /> }>
-	*   Accessible text
-	* </VisuallyHidden>
-	* ```
+	* only adds its hiding styles.
 	*/
 	const VisuallyHidden = (0, _wordpress_element.forwardRef)(function UnforwardedVisuallyHidden({ render, ...restProps }, ref) {
 		return useRender({
@@ -18029,17 +18016,6 @@ Icon: ButtonIcon });
 	* popups, and items. Compose it with `Menu.Trigger` and `Menu.Popup` to build
 	* a menu button, and with `Menu.SubmenuRoot` / `Menu.SubmenuTrigger` to build
 	* nested menus.
-	*
-	* ```jsx
-	* <Menu.Root>
-	*   <Menu.Trigger>Open menu</Menu.Trigger>
-	*   <Menu.Popup>
-	*     <Menu.Item>
-	*       <Menu.ItemLabel>Action</Menu.ItemLabel>
-	*     </Menu.Item>
-	*   </Menu.Popup>
-	* </Menu.Root>
-	* ```
 	*/
 	function Root$5(props) {
 		const { onOpenChange } = props;

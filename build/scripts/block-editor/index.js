@@ -31401,12 +31401,6 @@ react_dom = __toESM(react_dom, 1);
 // packages/ui/build-module/icon/icon.mjs
 /**
 	* Renders an SVG icon with a 24px default size.
-	*
-	* ```jsx
-	* import { wordpress } from '@wordpress/icons';
-	*
-	* <Icon icon={ wordpress } />
-	* ```
 	*/
 	const Icon$13 = (0, _wordpress_element.forwardRef)(function UnforwardedIcon({ icon, size = 24, style, ...restProps }, ref) {
 		const mergedStyle = icon.props.style || style ? {
@@ -31688,14 +31682,7 @@ Icon: ButtonIcon });
 	* pattern, keep `VisuallyHidden` as the **host** (outer component) and
 	* pass the other component via `render`. This keeps the other
 	* component's HTML element and semantics intact, while `VisuallyHidden`
-	* only adds its hiding styles:
-	*
-	* ```jsx
-	* // OtherComponent keeps its semantic element (e.g. <h2>).
-	* <VisuallyHidden render={ <OtherComponent /> }>
-	*   Accessible text
-	* </VisuallyHidden>
-	* ```
+	* only adds its hiding styles.
 	*/
 	const VisuallyHidden = (0, _wordpress_element.forwardRef)(function UnforwardedVisuallyHidden({ render, ...restProps }, ref) {
 		return useRender({
@@ -34439,17 +34426,6 @@ Icon: ButtonIcon });
 	* popups, and items. Compose it with `Menu.Trigger` and `Menu.Popup` to build
 	* a menu button, and with `Menu.SubmenuRoot` / `Menu.SubmenuTrigger` to build
 	* nested menus.
-	*
-	* ```jsx
-	* <Menu.Root>
-	*   <Menu.Trigger>Open menu</Menu.Trigger>
-	*   <Menu.Popup>
-	*     <Menu.Item>
-	*       <Menu.ItemLabel>Action</Menu.ItemLabel>
-	*     </Menu.Item>
-	*   </Menu.Popup>
-	* </Menu.Root>
-	* ```
 	*/
 	function Root$13(props) {
 		const { onOpenChange } = props;
@@ -36690,13 +36666,6 @@ Icon: ButtonIcon });
 	/**
 	* Renders a labelled page-navigation landmark or hierarchy-selection list.
 	* Automatically moves ancestors that do not fit into an accessible overflow menu.
-	*
-	* ```jsx
-	* <Breadcrumb.Root aria-label="Breadcrumbs">
-	*   <Breadcrumb.LinkItem href="/">Dashboard</Breadcrumb.LinkItem>
-	*   <Breadcrumb.CurrentItem>Settings</Breadcrumb.CurrentItem>
-	* </Breadcrumb.Root>
-	* ```
 	*/
 	const Root$11 = (0, _wordpress_element.forwardRef)(function BreadcrumbRoot({ "aria-label": ariaLabel, "aria-labelledby": ariaLabelledBy, children, className, render, role: _role, ...props }, forwardedRef) {
 		const items = (0, _wordpress_element.useMemo)(() => getBreadcrumbItems(children), [children]);
@@ -37139,23 +37108,6 @@ Icon: ButtonIcon });
 	};
 	/**
 	* A visually contained surface that groups related content and actions.
-	*
-	* ```jsx
-	* import { Card } from '@wordpress/ui';
-	*
-	* function MyComponent() {
-	* 	return (
-	* 		<Card.Root>
-	* 			<Card.Header>
-	* 				<Card.Title>Heading</Card.Title>
-	* 			</Card.Header>
-	* 			<Card.Content>
-	* 				<p>Main content here.</p>
-	* 			</Card.Content>
-	* 		</Card.Root>
-	* 	);
-	* }
-	* ```
 	*/
 	const Root$10 = (0, _wordpress_element.forwardRef)(function Card({ render, ...restProps }, ref) {
 		const mergedClassName = clsx(style_module_default$30.root, resets_module_default$9["box-sizing"]);
@@ -37473,23 +37425,6 @@ Icon: ButtonIcon });
 /**
 	* A card that can be expanded and collapsed. When collapsed, only the
 	* header is visible.
-	*
-	* ```jsx
-	* import { CollapsibleCard, Card } from '@wordpress/ui';
-	*
-	* function MyComponent() {
-	* 	return (
-	* 		<CollapsibleCard.Root defaultOpen>
-	* 			<CollapsibleCard.Header>
-	* 				<Card.Title>Heading</Card.Title>
-	* 			</CollapsibleCard.Header>
-	* 			<CollapsibleCard.Content>
-	* 				<p>Collapsible content here.</p>
-	* 			</CollapsibleCard.Content>
-	* 		</CollapsibleCard.Root>
-	* 	);
-	* }
-	* ```
 	*/
 	const Root$8 = (0, _wordpress_element.forwardRef)(function CollapsibleCardRoot({ render, ...restProps }, ref) {
 		return /* @__PURE__ */ (0, react_jsx_runtime.jsx)(Root$9, {
@@ -38844,23 +38779,6 @@ Icon: ButtonIcon });
 	* A notice component that communicates system status and provides actions.
 	* Render inside `Notice.List` to announce added or changed messages. Outside
 	* a list, it does not announce its content to assistive technology.
-	*
-	* ```jsx
-	* import { Notice } from '@wordpress/ui';
-	*
-	* function MyComponent() {
-	* 	return (
-	* 		<Notice.Root intent="info">
-	* 			<Notice.Title>Heading</Notice.Title>
-	* 			<Notice.Description>Body text</Notice.Description>
-	* 			<Notice.Actions>
-	* 				<Notice.ActionButton>Action</Notice.ActionButton>
-	* 			</Notice.Actions>
-	* 			<Notice.CloseIconButton onClick={() => {}} />
-	* 		</Notice.Root>
-	* 	);
-	* }
-	* ```
 	*/
 	const Root$7 = (0, _wordpress_element.forwardRef)(function Notice({ intent = "neutral", children, icon, render, politeness = "polite", spokenMessage, ...restProps }, ref) {
 		const iconElement = icon === null ? null : icon ?? icons$1[intent];
@@ -39513,18 +39431,6 @@ Icon: ButtonIcon });
 	* - `Popover.Close` — a button that closes the popover when clicked.
 	*   **Required** when `modal` is `true` or `'trap-focus'` so that focus
 	*   can cycle correctly and the user can dismiss the popover.
-	*
-	* ```jsx
-	* <Popover.Root>
-	*   <Popover.Trigger>Open</Popover.Trigger>
-	*   <Popover.Popup>
-	*     <Popover.Arrow />
-	*     <Popover.Title>Popover title</Popover.Title>
-	*     <Popover.Description>Popover description</Popover.Description>
-	*     <Popover.Close>Close</Popover.Close>
-	*   </Popover.Popup>
-	* </Popover.Root>
-	* ```
 	*/
 	function Root$6(props) {
 		const frameFocusProps = useCloseOnFrameFocus(props);
@@ -39654,14 +39560,8 @@ Icon: ButtonIcon });
 	* visually hidden. The rendered element is linked to the popup via
 	* `aria-labelledby`. Uses the `heading-xl` text variant, matching Dialog.
 	*
-	* To visually hide the title while keeping it accessible, wrap it with
-	* `VisuallyHidden` using the `render` prop:
-	*
-	* ```jsx
-	* <VisuallyHidden render={ <Popover.Title /> }>
-	*   Accessible title text
-	* </VisuallyHidden>
-	* ```
+	* To visually hide the title while keeping it accessible, render
+	* `VisuallyHidden` with `<Popover.Title />` as its `render` prop.
 	*/
 	const Title = (0, _wordpress_element.forwardRef)(function PopoverTitle$1({ children, ...props }, forwardedRef) {
 		const validationContext = usePopoverValidationContext();

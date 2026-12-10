@@ -515,12 +515,6 @@ var import_primitives = require_primitives();
 var import_jsx_runtime = require_jsx_runtime();
 /**
 * Renders an SVG icon with a 24px default size.
-*
-* ```jsx
-* import { wordpress } from '@wordpress/icons';
-*
-* <Icon icon={ wordpress } />
-* ```
 */
 const Icon = (0, import_element.forwardRef)(function UnforwardedIcon({ icon, size = 24, style, ...restProps }, ref) {
 	const mergedStyle = icon.props.style || style ? {
@@ -1173,23 +1167,6 @@ const icons = {
 * A notice component that communicates system status and provides actions.
 * Render inside `Notice.List` to announce added or changed messages. Outside
 * a list, it does not announce its content to assistive technology.
-*
-* ```jsx
-* import { Notice } from '@wordpress/ui';
-*
-* function MyComponent() {
-* 	return (
-* 		<Notice.Root intent="info">
-* 			<Notice.Title>Heading</Notice.Title>
-* 			<Notice.Description>Body text</Notice.Description>
-* 			<Notice.Actions>
-* 				<Notice.ActionButton>Action</Notice.ActionButton>
-* 			</Notice.Actions>
-* 			<Notice.CloseIconButton onClick={() => {}} />
-* 		</Notice.Root>
-* 	);
-* }
-* ```
 */
 const Root = (0, import_element.forwardRef)(function Notice({ intent = "neutral", children, icon, render, politeness = "polite", spokenMessage, ...restProps }, ref) {
 	const iconElement = icon === null ? null : icon ?? icons[intent];

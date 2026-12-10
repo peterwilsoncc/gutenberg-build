@@ -21158,12 +21158,6 @@ var require_primitives = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 var import_primitives = require_primitives();
 /**
 * Renders an SVG icon with a 24px default size.
-*
-* ```jsx
-* import { wordpress } from '@wordpress/icons';
-*
-* <Icon icon={ wordpress } />
-* ```
 */
 const Icon$5 = (0, import_element.forwardRef)(function UnforwardedIcon({ icon, size = 24, style, ...restProps }, ref) {
 	const mergedStyle = icon.props.style || style ? {
@@ -21986,14 +21980,7 @@ var style_module_default$63 = { "visually-hidden": "e2c3cbe6ada7d785__visually-h
 * pattern, keep `VisuallyHidden` as the **host** (outer component) and
 * pass the other component via `render`. This keeps the other
 * component's HTML element and semantics intact, while `VisuallyHidden`
-* only adds its hiding styles:
-*
-* ```jsx
-* // OtherComponent keeps its semantic element (e.g. <h2>).
-* <VisuallyHidden render={ <OtherComponent /> }>
-*   Accessible text
-* </VisuallyHidden>
-* ```
+* only adds its hiding styles.
 */
 const VisuallyHidden = (0, import_element.forwardRef)(function UnforwardedVisuallyHidden({ render, ...restProps }, ref) {
 	return useRender({
@@ -24553,17 +24540,6 @@ const ROOT_CONTEXT_VALUE = { isSubmenu: false };
 * popups, and items. Compose it with `Menu.Trigger` and `Menu.Popup` to build
 * a menu button, and with `Menu.SubmenuRoot` / `Menu.SubmenuTrigger` to build
 * nested menus.
-*
-* ```jsx
-* <Menu.Root>
-*   <Menu.Trigger>Open menu</Menu.Trigger>
-*   <Menu.Popup>
-*     <Menu.Item>
-*       <Menu.ItemLabel>Action</Menu.ItemLabel>
-*     </Menu.Item>
-*   </Menu.Popup>
-* </Menu.Root>
-* ```
 */
 function Root$15(props) {
 	const { onOpenChange } = props;
@@ -25537,23 +25513,6 @@ var style_module_default$45 = {
 };
 /**
 * A visually contained surface that groups related content and actions.
-*
-* ```jsx
-* import { Card } from '@wordpress/ui';
-*
-* function MyComponent() {
-* 	return (
-* 		<Card.Root>
-* 			<Card.Header>
-* 				<Card.Title>Heading</Card.Title>
-* 			</Card.Header>
-* 			<Card.Content>
-* 				<p>Main content here.</p>
-* 			</Card.Content>
-* 		</Card.Root>
-* 	);
-* }
-* ```
 */
 const Root$13 = (0, import_element.forwardRef)(function Card({ render, ...restProps }, ref) {
 	const mergedClassName = clsx(style_module_default$45.root, resets_module_default$10["box-sizing"]);
@@ -25871,23 +25830,6 @@ const Trigger$3 = (0, import_element.forwardRef)(function CollapsibleTrigger$1(p
 /**
 * A card that can be expanded and collapsed. When collapsed, only the
 * header is visible.
-*
-* ```jsx
-* import { CollapsibleCard, Card } from '@wordpress/ui';
-*
-* function MyComponent() {
-* 	return (
-* 		<CollapsibleCard.Root defaultOpen>
-* 			<CollapsibleCard.Header>
-* 				<Card.Title>Heading</Card.Title>
-* 			</CollapsibleCard.Header>
-* 			<CollapsibleCard.Content>
-* 				<p>Collapsible content here.</p>
-* 			</CollapsibleCard.Content>
-* 		</CollapsibleCard.Root>
-* 	);
-* }
-* ```
 */
 const Root$11 = (0, import_element.forwardRef)(function CollapsibleCardRoot({ render, ...restProps }, ref) {
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Root$12, {
@@ -28337,14 +28279,8 @@ var style_module_default$33 = {
 * visually hidden. The rendered element is linked to the popup via
 * `aria-labelledby`. Renders an `<h2>` by default.
 *
-* To visually hide the title while keeping it accessible, wrap it with
-* `VisuallyHidden` using the `render` prop:
-*
-* ```jsx
-* <VisuallyHidden render={ <Dialog.Title /> }>
-*   Accessible title text
-* </VisuallyHidden>
-* ```
+* To visually hide the title while keeping it accessible, render
+* `VisuallyHidden` with `<Dialog.Title />` as its `render` prop.
 */
 const Title$3 = (0, import_element.forwardRef)(function DialogTitle$1({ children, ...props }, forwardedRef) {
 	const validationContext = useDialogValidationContext();
@@ -29161,14 +29097,8 @@ var style_module_default$28 = {
 * visually hidden. The rendered element is linked to the popup via
 * `aria-labelledby`. Renders an `<h2>` by default.
 *
-* To visually hide the title while keeping it accessible, wrap it with
-* `VisuallyHidden` using the `render` prop:
-*
-* ```jsx
-* <VisuallyHidden render={ <Drawer.Title /> }>
-*   Accessible title text
-* </VisuallyHidden>
-* ```
+* To visually hide the title while keeping it accessible, render
+* `VisuallyHidden` with `<Drawer.Title />` as its `render` prop.
 */
 const Title$2 = (0, import_element.forwardRef)(function DrawerTitle$1({ children, ...props }, forwardedRef) {
 	const validationContext = useDrawerValidationContext();
@@ -29944,23 +29874,6 @@ const icons = {
 * A notice component that communicates system status and provides actions.
 * Render inside `Notice.List` to announce added or changed messages. Outside
 * a list, it does not announce its content to assistive technology.
-*
-* ```jsx
-* import { Notice } from '@wordpress/ui';
-*
-* function MyComponent() {
-* 	return (
-* 		<Notice.Root intent="info">
-* 			<Notice.Title>Heading</Notice.Title>
-* 			<Notice.Description>Body text</Notice.Description>
-* 			<Notice.Actions>
-* 				<Notice.ActionButton>Action</Notice.ActionButton>
-* 			</Notice.Actions>
-* 			<Notice.CloseIconButton onClick={() => {}} />
-* 		</Notice.Root>
-* 	);
-* }
-* ```
 */
 const Root$6 = (0, import_element.forwardRef)(function Notice({ intent = "neutral", children, icon, render, politeness = "polite", spokenMessage, ...restProps }, ref) {
 	const iconElement = icon === null ? null : icon ?? icons[intent];
@@ -30773,18 +30686,6 @@ const Popup$2 = (0, import_element.forwardRef)(function PopoverPopup$1({ backdro
 * - `Popover.Close` — a button that closes the popover when clicked.
 *   **Required** when `modal` is `true` or `'trap-focus'` so that focus
 *   can cycle correctly and the user can dismiss the popover.
-*
-* ```jsx
-* <Popover.Root>
-*   <Popover.Trigger>Open</Popover.Trigger>
-*   <Popover.Popup>
-*     <Popover.Arrow />
-*     <Popover.Title>Popover title</Popover.Title>
-*     <Popover.Description>Popover description</Popover.Description>
-*     <Popover.Close>Close</Popover.Close>
-*   </Popover.Popup>
-* </Popover.Root>
-* ```
 */
 function Root$5(props) {
 	const frameFocusProps = useCloseOnFrameFocus(props);
@@ -30914,14 +30815,8 @@ var style_module_default$16 = {
 * visually hidden. The rendered element is linked to the popup via
 * `aria-labelledby`. Uses the `heading-xl` text variant, matching Dialog.
 *
-* To visually hide the title while keeping it accessible, wrap it with
-* `VisuallyHidden` using the `render` prop:
-*
-* ```jsx
-* <VisuallyHidden render={ <Popover.Title /> }>
-*   Accessible title text
-* </VisuallyHidden>
-* ```
+* To visually hide the title while keeping it accessible, render
+* `VisuallyHidden` with `<Popover.Title />` as its `render` prop.
 */
 const Title = (0, import_element.forwardRef)(function PopoverTitle$1({ children, ...props }, forwardedRef) {
 	const validationContext = usePopoverValidationContext();
