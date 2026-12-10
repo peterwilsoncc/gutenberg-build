@@ -75710,7 +75710,7 @@ Icon: ButtonIcon });
 				href: link,
 				target: linkTarget,
 				rel,
-				placeholder: !rawTitle.length ? (0, _wordpress_i18n.__)("(no title)") : null,
+				placeholder: !rawTitle.length ? (0, _wordpress_i18n.__)("(no title)") : void 0,
 				value: rawTitle,
 				onChange: setTitle,
 				__experimentalVersion: 2,
