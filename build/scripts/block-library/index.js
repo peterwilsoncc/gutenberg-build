@@ -74029,18 +74029,28 @@ Icon: ButtonIcon });
 	function PostFeaturedImageEdit({ clientId, attributes, setAttributes, context: { postId, postType: postTypeSlug, queryId } }) {
 		const isDescendentOfQueryLoop = Number.isFinite(queryId);
 		const { isLink, aspectRatio, height, width, scale, sizeSlug, rel, linkTarget, useFirstImageFromPost } = attributes;
+		const canUseFirstImageFromPost = isDescendentOfQueryLoop || !!useFirstImageFromPost;
 		const [temporaryURL, setTemporaryURL] = (0, _wordpress_element.useState)();
 		const [storedFeaturedImage, setFeaturedImage] = (0, _wordpress_core_data.useEntityProp)("postType", postTypeSlug, "featured_media", postId);
 		const [postContent] = (0, _wordpress_core_data.useEntityProp)("postType", postTypeSlug, "content", postId);
-		const featuredImage = (0, _wordpress_element.useMemo)(() => {
-			if (storedFeaturedImage) return storedFeaturedImage;
-			if (!useFirstImageFromPost) return;
-			const imageOpener = /<!--\s+wp:(?:core\/)?image\s+(?<attrs>{(?:(?:[^}]+|}+(?=})|(?!}\s+\/?-->).)*)?}\s+)?-->/.exec(postContent || "");
-			return imageOpener?.groups?.attrs && JSON.parse(imageOpener.groups.attrs)?.id;
+		const [postBlocks] = (0, _wordpress_core_data.useEntityProp)("postType", postTypeSlug, "blocks", postId);
+		const featuredImage = storedFeaturedImage || void 0;
+		const fallbackImage = (0, _wordpress_element.useMemo)(() => {
+			if (storedFeaturedImage || !useFirstImageFromPost) return;
+			const content = typeof postContent === "function" ? postContent({ blocks: postBlocks }) : postContent;
+			if (!content) return;
+			const img = new window.DOMParser().parseFromString(content, "text/html").querySelector("img");
+			const src = img?.getAttribute("src");
+			if (!img || !src) return;
+			return {
+				src,
+				alt: img.getAttribute("alt") ?? ""
+			};
 		}, [
 			storedFeaturedImage,
 			useFirstImageFromPost,
-			postContent
+			postContent,
+			postBlocks
 		]);
 		const { media, postType, postPermalink, selectedStyleState, hasSelectedStyleState } = (0, _wordpress_data.useSelect)((select) => {
 			const { getEntityRecord, getPostType, getEditedEntityRecord } = select(_wordpress_core_data.store);
@@ -74142,14 +74152,15 @@ Icon: ButtonIcon });
 					hasSelectedStyleState
 				})
 			}),
-			(featuredImage || isDescendentOfQueryLoop || !postId) && /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_block_editor.InspectorControls, { children: /* @__PURE__ */ (0, react_jsx_runtime.jsxs)(_wordpress_components.__experimentalToolsPanel, {
+			(featuredImage || fallbackImage || isDescendentOfQueryLoop || canUseFirstImageFromPost || !postId) && /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_block_editor.InspectorControls, { children: /* @__PURE__ */ (0, react_jsx_runtime.jsxs)(_wordpress_components.__experimentalToolsPanel, {
 				label: (0, _wordpress_i18n.__)("Settings"),
 				resetAll: () => {
 					setAttributes({
 						isLink: false,
 						linkTarget: "_self",
 						rel: "",
-						sizeSlug: DEFAULT_MEDIA_SIZE_SLUG
+						sizeSlug: DEFAULT_MEDIA_SIZE_SLUG,
+						useFirstImageFromPost: false
 					});
 				},
 				dropdownMenuProps,
@@ -74192,6 +74203,18 @@ Icon: ButtonIcon });
 							onChange: (newRel) => setAttributes({ rel: newRel })
 						})
 					}),
+					canUseFirstImageFromPost && /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.__experimentalToolsPanelItem, {
+						label: (0, _wordpress_i18n.__)("Feature the first image"),
+						isShownByDefault: true,
+						hasValue: () => !!useFirstImageFromPost,
+						onDeselect: () => setAttributes({ useFirstImageFromPost: false }),
+						children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.ToggleControl, {
+							label: (0, _wordpress_i18n.__)("Feature the first image"),
+							help: (0, _wordpress_i18n.__)("Show the first image in the post content when a post has no featured image."),
+							onChange: (value) => setAttributes({ useFirstImageFromPost: value }),
+							checked: !!useFirstImageFromPost
+						})
+					}),
 					!!media && /* @__PURE__ */ (0, react_jsx_runtime.jsx)(FeaturedImageResolutionTool, {
 						image: media,
 						value: sizeSlug,
@@ -74210,7 +74233,7 @@ Icon: ButtonIcon });
 		* - Is in a context where it does not have a postId (for example
 		* in a template or template part).
 		*/
-		if (!featuredImage && (isDescendentOfQueryLoop || !postId)) return /* @__PURE__ */ (0, react_jsx_runtime.jsxs)(react_jsx_runtime.Fragment, { children: [controls, /* @__PURE__ */ (0, react_jsx_runtime.jsxs)("div", {
+		if (!featuredImage && !fallbackImage && (isDescendentOfQueryLoop || !postId)) return /* @__PURE__ */ (0, react_jsx_runtime.jsxs)(react_jsx_runtime.Fragment, { children: [controls, /* @__PURE__ */ (0, react_jsx_runtime.jsxs)("div", {
 			...blockProps,
 			children: [!!isLink ? /* @__PURE__ */ (0, react_jsx_runtime.jsx)("a", {
 				href: postPermalink,
@@ -74238,7 +74261,9 @@ Icon: ButtonIcon });
 		* - It has no image assigned yet
 		* Then display the placeholder with the image upload option.
 		*/
-		if (!featuredImage && !temporaryURL) image = /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_block_editor.MediaPlaceholder, {
+		const imageSrc = temporaryURL || mediaUrl || fallbackImage?.src;
+		const imageAlt = media?.alt_text || fallbackImage?.alt;
+		if (!featuredImage && !fallbackImage && !temporaryURL) image = /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_block_editor.MediaPlaceholder, {
 			onSelect: onSelectImage,
 			accept: "image/*",
 			allowedTypes: ALLOWED_MEDIA_TYPES$2,
@@ -74258,13 +74283,13 @@ Icon: ButtonIcon });
 				});
 			}
 		});
-		else image = !media && !temporaryURL ? placeholder() : /* @__PURE__ */ (0, react_jsx_runtime.jsxs)(react_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, react_jsx_runtime.jsx)("img", {
+		else image = !imageSrc ? placeholder() : /* @__PURE__ */ (0, react_jsx_runtime.jsxs)(react_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, react_jsx_runtime.jsx)("img", {
 			className: borderProps.className,
-			src: temporaryURL || mediaUrl,
-			alt: media && media?.alt_text ? (0, _wordpress_i18n.sprintf)(
+			src: imageSrc,
+			alt: imageAlt ? (0, _wordpress_i18n.sprintf)(
 				/** translators: %s: The image's alt text. */
 				(0, _wordpress_i18n.__)("Featured image: %s"),
-				media.alt_text
+				imageAlt
 			) : (0, _wordpress_i18n.__)("Featured image"),
 			style: imageStyles
 		}), temporaryURL && /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.Spinner, {})] });
@@ -74276,21 +74301,21 @@ Icon: ButtonIcon });
 		*/
 		return /* @__PURE__ */ (0, react_jsx_runtime.jsxs)(react_jsx_runtime.Fragment, { children: [
 			!temporaryURL && controls,
-			!!media && !isDescendentOfQueryLoop && /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_block_editor.BlockControls, {
+			(!!media || !!fallbackImage) && !isDescendentOfQueryLoop && /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_block_editor.BlockControls, {
 				group: "other",
 				children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_block_editor.MediaReplaceFlow, {
 					mediaId: featuredImage,
-					mediaURL: mediaUrl,
+					mediaURL: mediaUrl || fallbackImage?.src,
 					allowedTypes: ALLOWED_MEDIA_TYPES$2,
 					accept: "image/*",
 					onSelect: onSelectImage,
 					onError: onUploadError,
-					onReset: onResetImage
+					onReset: media ? onResetImage : void 0
 				})
 			}),
 			/* @__PURE__ */ (0, react_jsx_runtime.jsxs)("figure", {
 				...blockProps,
-				children: [!!isLink && (featuredImage || temporaryURL) ? /* @__PURE__ */ (0, react_jsx_runtime.jsx)("a", {
+				children: [!!isLink && (featuredImage || fallbackImage || temporaryURL) ? /* @__PURE__ */ (0, react_jsx_runtime.jsx)("a", {
 					href: postPermalink,
 					target: linkTarget,
 					children: image
