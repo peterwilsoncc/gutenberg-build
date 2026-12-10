@@ -6125,10 +6125,9 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 	*/
 	function maybeCheckTransformIsMatch(transform, blocks) {
 		if (typeof transform.isMatch !== "function") return true;
+		if (transform.isMultiBlock) return transform.isMatch(blocks.map((block) => block.attributes), blocks);
 		const sourceBlock = blocks[0];
-		const attributes = transform.isMultiBlock ? blocks.map((block) => block.attributes) : sourceBlock.attributes;
-		const block = transform.isMultiBlock ? blocks : sourceBlock;
-		return transform.isMatch(attributes, block);
+		return transform.isMatch(sourceBlock.attributes, sourceBlock);
 	}
 	/**
 	* Switch one or more blocks into one or more blocks of the new block type.
