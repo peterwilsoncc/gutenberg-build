@@ -96996,7 +96996,7 @@ If there's a particular need for this, please submit a feature request at https:
 			popoverProps: POPOVER_PROPS$2,
 			renderToggle: ({ onToggle, isOpen }) => {
 				return /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.ToolbarGroup, { children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.ToolbarButton, {
-					onClick: () => onToggle(!isOpen),
+					onClick: () => onToggle(),
 					"aria-expanded": isOpen,
 					children: (0, _wordpress_i18n.__)("Change design")
 				}) });
@@ -98152,7 +98152,7 @@ If there's a particular need for this, please submit a feature request at https:
 		const isToolbarForcedRef = (0, _wordpress_element.useRef)(false);
 		(0, _wordpress_keyboard_shortcuts.useShortcut)("core/block-editor/focus-toolbar", () => {
 			isToolbarForcedRef.current = true;
-			stopTyping(true);
+			stopTyping();
 		});
 		(0, _wordpress_element.useEffect)(() => {
 			isToolbarForcedRef.current = false;
@@ -99054,7 +99054,6 @@ If there's a particular need for this, please submit a feature request at https:
 	const ListViewLeaf = (0, _wordpress_element.forwardRef)(({ isDragged, isSelected, position, level, rowCount, children, className, path, ...props }, ref) => {
 		const animationRef = useMovingAnimation({
 			clientId: props["data-block"],
-			enableAnimation: true,
 			triggerAnimationOnChange: path
 		});
 		const mergedRef = (0, _wordpress_compose.useMergeRefs)([ref, animationRef]);
