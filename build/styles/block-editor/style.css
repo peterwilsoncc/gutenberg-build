@@ -3964,14 +3964,14 @@ div.block-editor-bindings__panel button:hover .block-editor-bindings__item span 
 }
 .block-editor-block-contextual-toolbar .block-editor-block-parent-selector::after {
   align-items: center;
-  background-color: #1e1e1e;
+  border: var(--wpds-border-width-xs, 1px) solid var(--wpds-color-stroke-surface-neutral-strong, #8b8b8b);
   border-radius: 100%;
   content: "";
   display: inline-flex;
-  height: 2px;
+  height: 0;
   position: absolute;
   top: 15px;
-  width: 2px;
+  width: 0;
 }
 
 .block-editor-block-toolbar__block-controls .components-toolbar-group {
