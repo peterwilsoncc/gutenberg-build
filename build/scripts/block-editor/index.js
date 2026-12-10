@@ -6670,6 +6670,19 @@ _wordpress_theme = __toESM(_wordpress_theme, 1);
 		return mediaQueries;
 	}
 
+// packages/global-styles-engine/build-module/utils/transform.mjs
+	const ZERO_ANGLE_PATTERN = /^[+-]?(?:0+(?:\.0+)?|\.0+)(?:deg|grad|rad|turn)?$/i;
+	/**
+	* Checks whether a rotation is a zero angle, such as `0`, `0deg` or `-0turn`,
+	* which turns nothing.
+	*
+	* @param rotate Rotation value.
+	* @return Whether the rotation is a zero angle.
+	*/
+	function isZeroRotation$1(rotate) {
+		return typeof rotate === "string" && ZERO_ANGLE_PATTERN.test(rotate);
+	}
+
 // packages/global-styles-engine/build-module/core/render.mjs
 	const ELEMENT_CLASS_NAMES$1 = {
 		button: "wp-element-button",
@@ -7287,6 +7300,48 @@ _wordpress_theme = __toESM(_wordpress_theme, 1);
 		});
 		return nodes;
 	};
+	const FIT_CONTENT_EXCLUSIONS = ":not(.alignwide):not(.alignfull):not(.is-layout-flex > *):not(.is-layout-grid > *):not(.has-fit-text):where(.is-layout-flow > *, .wp-site-blocks > *, .wp-block-media-text__content > *)";
+	const TEXT_ALIGN_MARGINS = {
+		center: "margin-left: auto !important;margin-right: auto !important;",
+		right: "margin-left: auto !important;",
+		left: "margin-right: auto !important;"
+	};
+	/**
+	* Returns a ruleset that fits a rotated block to its content, like the
+	* `.has-rotation` rule in the block library common styles. Only children
+	* of a flow layout fit, since other layouts and classic themes set margins
+	* that would move the narrower box. A block with its own rotation is
+	* skipped: `.has-rotation` fits it, and `0deg` keeps its full width.
+	* The fitted box moves to where its text alignment puts the text.
+	* Mirror of `get_rotation_fit_content_ruleset()` in PHP.
+	*
+	* @param selector     Block or block style variation selector.
+	* @param declarations The node's declarations.
+	* @param nodes        The node and the nodes it layers over, nearest first.
+	* @param blockName    Block name, whose `transform.fitContent` support opts in.
+	* @return The ruleset, or an empty string.
+	*/
+	function getRotationFitContentRuleset(selector, declarations, nodes, blockName) {
+		const getDeclaration = (property) => declarations.find((declaration) => declaration.startsWith(`${property}:`))?.slice(property.length + 1).trim();
+		const rotate = getDeclaration("rotate");
+		if (!rotate && !getDeclaration("text-align") || nodes.some((node) => node?.dimensions?.width !== void 0) || !(0, _wordpress_blocks.getBlockSupport)(blockName, "transform.fitContent", false)) return "";
+		let ruleset = "";
+		if (rotate && !isZeroRotation$1(rotate)) {
+			const fitSelector = `:root :where(${appendToSelector(selector, `${FIT_CONTENT_EXCLUSIONS}:not([style*="rotate:"])`)})`;
+			ruleset += `${fitSelector}{width: fit-content;}`;
+			Object.entries(TEXT_ALIGN_MARGINS).forEach(([textAlign, margins]) => {
+				ruleset += `${fitSelector}:where(.has-text-align-${textAlign}){${margins}}`;
+			});
+		}
+		const findNearest = (getValue) => nodes.map(getValue).find((value) => value !== void 0);
+		const textAlign = findNearest((node) => node?.typography?.textAlign);
+		if (typeof textAlign === "string" && Object.hasOwn(TEXT_ALIGN_MARGINS, textAlign)) {
+			const nearestRotate = rotate ?? findNearest((node) => node?.transform?.rotate);
+			const rotated = nearestRotate !== void 0 && !isZeroRotation$1(nearestRotate) ? ":where(.has-rotation, :not([style*=\"rotate:\"]))" : ".has-rotation";
+			ruleset += `:root :where(${appendToSelector(selector, `${FIT_CONTENT_EXCLUSIONS}:not(.has-text-align-left):not(.has-text-align-center):not(.has-text-align-right)${rotated}`)}){${TEXT_ALIGN_MARGINS[textAlign]}}`;
+		}
+		return ruleset;
+	}
 	/**
 	* Renders CSS rules for a single style node.
 	*
@@ -7305,7 +7360,7 @@ _wordpress_theme = __toESM(_wordpress_theme, 1);
 	* @return Rendered CSS rules for the node.
 	*/
 	function renderStylesNode(node, { tree, useRootPaddingAlign, disableLayoutStyles, hasBlockGapSupport, hasFallbackGapSupport, disableRootPadding }) {
-		const { selector, selectorSuffix, mediaQuery, duotoneSelector, styles, baseStyles, sourceStyles, fallbackGapValue, hasLayoutSupport, featureSelectors, layoutSelector, layoutHasBlockGapSupport, skipSelectorWrapper, name, variationName } = node;
+		const { selector, selectorSuffix, mediaQuery, duotoneSelector, styles, baseStyles, sourceStyles, fallbackGapValue, hasLayoutSupport, featureSelectors, layoutSelector, layoutHasBlockGapSupport, skipSelectorWrapper, name, elementName, variationName } = node;
 		let ruleset = "";
 		const effectiveSelector = selectorSuffix ? appendToSelector(selector, selectorSuffix) : selector;
 		const textClipEscapes = getStateTextClipEscapes(sourceStyles ?? styles, baseStyles);
@@ -7350,13 +7405,15 @@ _wordpress_theme = __toESM(_wordpress_theme, 1);
 			hasFallbackGapSupport,
 			fallbackGapValue
 		});
-		const styleDeclarations = [...getStylesDeclarations(styles, effectiveSelector, useRootPaddingAlign, tree, disableRootPadding), ...ownTextClipEscapes];
+		const declarations = getStylesDeclarations(styles, effectiveSelector, useRootPaddingAlign, tree, disableRootPadding);
+		const styleDeclarations = [...declarations, ...ownTextClipEscapes];
 		if (styleDeclarations?.length) {
 			let generalSelector = `:root :where(${effectiveSelector})`;
 			if (skipSelectorWrapper) generalSelector = effectiveSelector;
 			else if (selectorSuffix) generalSelector = getPseudoRuleSelector(selector, selectorSuffix);
 			ruleset += `${generalSelector}{${styleDeclarations.join(";")};}`;
 		}
+		if (name && !elementName && !selectorSuffix) ruleset += getRotationFitContentRuleset(effectiveSelector, declarations, [sourceStyles ?? styles, ...baseStyles ?? []], name);
 		if (styles?.css) {
 			const cssFeatureSelector = featureSelectors && typeof featureSelectors === "object" ? featureSelectors.css : void 0;
 			let resolvedCssSelector;
@@ -7845,7 +7902,8 @@ _wordpress_theme = __toESM(_wordpress_theme, 1);
 		getDuotoneUnsetStylesheet: getDuotoneUnsetStylesheet$1,
 		resolveStyle: resolveStyle$2,
 		getVariationStyle: getVariationStyle$2,
-		transformToStylesWithTextClipBase: transformToStylesWithTextClipBase$1
+		transformToStylesWithTextClipBase: transformToStylesWithTextClipBase$1,
+		isZeroRotation: isZeroRotation$1
 	});
 
 // packages/block-editor/build-module/components/block-visibility/constants.mjs
@@ -93538,14 +93596,14 @@ If there's a particular need for this, please submit a feature request at https:
 			if (useIsPositionDisabled(props)) return null;
 			return /* @__PURE__ */ (0, react_jsx_runtime.jsx)(PositionPanelPure, { ...props });
 		},
-		useBlockProps: useBlockProps$15,
+		useBlockProps: useBlockProps$16,
 		attributeKeys: ["style"],
 		hasSupport(name) {
 			return (0, _wordpress_blocks.hasBlockSupport)(name, POSITION_SUPPORT_KEY);
 		}
 	};
 	const POSITION_BLOCK_PROPS_REFERENCE = {};
-	function useBlockProps$15({ name, style }) {
+	function useBlockProps$16({ name, style }) {
 		const hasPositionBlockSupport = (0, _wordpress_blocks.hasBlockSupport)(name, POSITION_SUPPORT_KEY);
 		const isPositionDisabled = useIsPositionDisabled({ name });
 		const allowPositionStyles = hasPositionBlockSupport && !isPositionDisabled;
@@ -110536,7 +110594,7 @@ If there's a particular need for this, please submit a feature request at https:
 			name
 		]);
 	}
-	function useBlockProps$14({ name, className, clientId }) {
+	function useBlockProps$15({ name, className, clientId }) {
 		const { getBlockStyles } = (0, _wordpress_data.useSelect)(_wordpress_blocks.store);
 		const variation = getVariationNameFromClass(className, getBlockStyles(name));
 		const variationClass = `${VARIATION_PREFIX$1}${variation}-${clientId}`;
@@ -110577,7 +110635,7 @@ If there's a particular need for this, please submit a feature request at https:
 		hasSupport: () => true,
 		attributeKeys: ["className"],
 		isMatch: ({ className }) => getVariationMatches(className).length > 0,
-		useBlockProps: useBlockProps$14
+		useBlockProps: useBlockProps$15
 	};
 
 // packages/block-editor/build-module/components/global-styles/inherited-value-context.mjs
@@ -112184,7 +112242,7 @@ If there's a particular need for this, please submit a feature request at https:
 		if ("contain" === backgroundStyle?.backgroundSize && !backgroundStyle?.backgroundPosition) backgroundStylesWithDefaults = { backgroundPosition: BACKGROUND_BLOCK_DEFAULT_VALUES.backgroundPosition };
 		return backgroundStylesWithDefaults;
 	}
-	function useBlockProps$13({ name, style }) {
+	function useBlockProps$14({ name, style }) {
 		if (!hasBackgroundSupport(name) || !style?.background?.backgroundImage) return;
 		const skipSerialization = (0, _wordpress_blocks.getBlockSupport)(name, [BACKGROUND_SUPPORT_KEY, "__experimentalSkipSerialization"]);
 		if (skipSerialization === true || Array.isArray(skipSerialization) && skipSerialization.includes("backgroundImage")) return;
@@ -112330,7 +112388,7 @@ If there's a particular need for this, please submit a feature request at https:
 		});
 	}
 	var background_default = {
-		useBlockProps: useBlockProps$13,
+		useBlockProps: useBlockProps$14,
 		attributeKeys: ["style"],
 		hasSupport: hasBackgroundSupport
 	};
@@ -112382,7 +112440,7 @@ If there's a particular need for this, please submit a feature request at https:
 	*
 	* @return Filtered props applied to save element.
 	*/
-	function addSaveProps$10(props, blockNameOrType, attributes) {
+	function addSaveProps$11(props, blockNameOrType, attributes) {
 		if (!hasColorSupport(blockNameOrType) || shouldSkipSerialization(blockNameOrType, "color")) return props;
 		const hasGradient = hasGradientSupport(blockNameOrType);
 		const { backgroundColor, textColor, gradient, style } = attributes;
@@ -112410,7 +112468,7 @@ If there's a particular need for this, please submit a feature request at https:
 			backgroundClip: shouldSerialize("backgroundClip") ? style?.background?.backgroundClip : void 0
 		} });
 	}
-	function useBlockProps$12({ name, backgroundColor, textColor, gradient, style }) {
+	function useBlockProps$13({ name, backgroundColor, textColor, gradient, style }) {
 		const [userPalette, themePalette, defaultPalette] = useSettings("color.palette.custom", "color.palette.theme", "color.palette.default");
 		const colors = (0, _wordpress_element.useMemo)(() => [
 			...userPalette || [],
@@ -112427,7 +112485,7 @@ If there's a particular need for this, please submit a feature request at https:
 		const extraStyles = {};
 		if (textColor && !shouldSkipSerialization(name, "color", "text")) extraStyles.color = getColorObjectByAttributeValues(colors, textColor)?.color;
 		if (backgroundColor && !shouldSkipSerialization(name, "color", "background")) extraStyles.backgroundColor = getColorObjectByAttributeValues(colors, backgroundColor)?.color;
-		const saveProps = addSaveProps$10({ style: extraStyles }, name, {
+		const saveProps = addSaveProps$11({ style: extraStyles }, name, {
 			textColor,
 			backgroundColor,
 			gradient,
@@ -112440,8 +112498,8 @@ If there's a particular need for this, please submit a feature request at https:
 		};
 	}
 	var color_default = {
-		useBlockProps: useBlockProps$12,
-		addSaveProps: addSaveProps$10,
+		useBlockProps: useBlockProps$13,
+		addSaveProps: addSaveProps$11,
 		attributeKeys: [
 			"backgroundColor",
 			"textColor",
@@ -113683,7 +113741,7 @@ If there's a particular need for this, please submit a feature request at https:
 	* @param attributes.fontFamily Font family preset slug
 	* @return Filtered props applied to save element
 	*/
-	function addSaveProps$9(props, blockType, attributes) {
+	function addSaveProps$10(props, blockType, attributes) {
 		if (!(0, _wordpress_blocks.hasBlockSupport)(blockType, "typography.__experimentalFontFamily")) return props;
 		if (shouldSkipSerialization(blockType, "typography", "fontFamily")) return props;
 		if (!attributes?.fontFamily) return props;
@@ -113693,12 +113751,12 @@ If there's a particular need for this, please submit a feature request at https:
 		props.className = newClassName ? newClassName : void 0;
 		return props;
 	}
-	function useBlockProps$11({ name, fontFamily }) {
-		return addSaveProps$9({}, name, { fontFamily });
+	function useBlockProps$12({ name, fontFamily }) {
+		return addSaveProps$10({}, name, { fontFamily });
 	}
 	var font_family_default = {
-		useBlockProps: useBlockProps$11,
-		addSaveProps: addSaveProps$9,
+		useBlockProps: useBlockProps$12,
+		addSaveProps: addSaveProps$10,
 		attributeKeys: ["fontFamily"],
 		hasSupport(name) {
 			return (0, _wordpress_blocks.hasBlockSupport)(name, FONT_FAMILY_SUPPORT_KEY);
@@ -114005,7 +114063,7 @@ If there's a particular need for this, please submit a feature request at https:
 	*
 	* @return Filtered props applied to save element.
 	*/
-	function addSaveProps$8(props, blockNameOrType, attributes) {
+	function addSaveProps$9(props, blockNameOrType, attributes) {
 		if (!(0, _wordpress_blocks.hasBlockSupport)(blockNameOrType, "typography.fontSize")) return props;
 		if (shouldSkipSerialization(blockNameOrType, "typography", "fontSize")) return props;
 		const classes = new _wordpress_token_list.default(props.className);
@@ -114014,7 +114072,7 @@ If there's a particular need for this, please submit a feature request at https:
 		props.className = newClassName ? newClassName : void 0;
 		return props;
 	}
-	function useBlockProps$10({ name, fontSize, style }) {
+	function useBlockProps$11({ name, fontSize, style }) {
 		const [fontSizes, fluidTypographySettings, layoutSettings] = useSettings("typography.fontSizes", "typography.fluid", "layout");
 		if (!(0, _wordpress_blocks.hasBlockSupport)(name, "typography.fontSize") || shouldSkipSerialization(name, "typography", "fontSize") || !fontSize && !style?.typography?.fontSize) return;
 		let props;
@@ -114024,11 +114082,11 @@ If there's a particular need for this, please submit a feature request at https:
 		}) } };
 		if (fontSize) props = { style: { fontSize: getFontSize(fontSizes, fontSize, style?.typography?.fontSize).size } };
 		if (!props) return;
-		return addSaveProps$8(props, name, { fontSize });
+		return addSaveProps$9(props, name, { fontSize });
 	}
 	var font_size_default = {
-		useBlockProps: useBlockProps$10,
-		addSaveProps: addSaveProps$8,
+		useBlockProps: useBlockProps$11,
+		addSaveProps: addSaveProps$9,
 		attributeKeys: ["fontSize", "style"],
 		hasSupport(name) {
 			return (0, _wordpress_blocks.hasBlockSupport)(name, FONT_SIZE_SUPPORT_KEY);
@@ -114178,14 +114236,14 @@ If there's a particular need for this, please submit a feature request at https:
 	}
 	var text_align_default = {
 		edit: BlockEditTextAlignmentToolbarControlsPure,
-		useBlockProps: useBlockProps$9,
+		useBlockProps: useBlockProps$10,
 		addSaveProps: addAssignedTextAlign,
 		attributeKeys: ["style"],
 		hasSupport(name) {
 			return (0, _wordpress_blocks.hasBlockSupport)(name, TEXT_ALIGN_SUPPORT_KEY, false);
 		}
 	};
-	function useBlockProps$9({ name, style }) {
+	function useBlockProps$10({ name, style }) {
 		if (!style?.typography?.textAlign) return null;
 		if (!getValidTextAlignments((0, _wordpress_blocks.getBlockSupport)(name, "typography.textAlign")).length) return null;
 		if (shouldSkipSerialization(name, "typography", "textAlign")) return null;
@@ -114461,7 +114519,7 @@ If there's a particular need for this, please submit a feature request at https:
 	* @param attributes Block attributes.
 	* @return Filtered props applied to the block element.
 	*/
-	function addSaveProps$7(props, blockType, attributes) {
+	function addSaveProps$8(props, blockType, attributes) {
 		if (!(0, _wordpress_blocks.hasBlockSupport)(blockType, "typography.fitText")) return props;
 		const { fitText } = attributes;
 		if (!fitText) return props;
@@ -114479,7 +114537,7 @@ If there's a particular need for this, please submit a feature request at https:
 	* @param props.fitText Whether fit text is enabled.
 	* @return Filtered props applied to the block element.
 	*/
-	function useBlockProps$8({ name, fitText }) {
+	function useBlockProps$9({ name, fitText }) {
 		if (fitText && (0, _wordpress_blocks.hasBlockSupport)(name, "typography.fitText")) return { className: "has-fit-text" };
 		return {};
 	}
@@ -114539,8 +114597,8 @@ If there's a particular need for this, please submit a feature request at https:
 	}, "addFitTextControl");
 	(0, _wordpress_hooks.addFilter)("editor.BlockEdit", "core/fit-text/add-fit-text-control", addFitTextControl);
 	var fit_text_default = {
-		useBlockProps: useBlockProps$8,
-		addSaveProps: addSaveProps$7,
+		useBlockProps: useBlockProps$9,
+		addSaveProps: addSaveProps$8,
 		attributeKeys: [
 			"fitText",
 			"fontSize",
@@ -116593,14 +116651,14 @@ If there's a particular need for this, please submit a feature request at https:
 	var align_default = {
 		shareWithChildBlocks: true,
 		edit: BlockEditAlignmentToolbarControlsPure,
-		useBlockProps: useBlockProps$7,
+		useBlockProps: useBlockProps$8,
 		addSaveProps: addAssignedAlign,
 		attributeKeys: ["align"],
 		hasSupport(name) {
 			return (0, _wordpress_blocks.hasBlockSupport)(name, "align", false);
 		}
 	};
-	function useBlockProps$7({ name, align }) {
+	function useBlockProps$8({ name, align }) {
 		const blockAllowedAlignments = getValidAlignments((0, _wordpress_blocks.getBlockSupport)(name, "align"), (0, _wordpress_blocks.hasBlockSupport)(name, "alignWide", true));
 		if (useAvailableAlignments(blockAllowedAlignments).some((alignment) => alignment.name === align)) return { "data-align": align };
 		return {};
@@ -116984,7 +117042,7 @@ If there's a particular need for this, please submit a feature request at https:
 		});
 	}
 	var anchor_default = {
-		addSaveProps: addSaveProps$6,
+		addSaveProps: addSaveProps$7,
 		edit: BlockEditAnchorControlPure,
 		attributeKeys: ["anchor"],
 		hasSupport(name) {
@@ -117002,7 +117060,7 @@ If there's a particular need for this, please submit a feature request at https:
 	*
 	* @return Filtered props applied to save element.
 	*/
-	function addSaveProps$6(extraProps, blockType, attributes) {
+	function addSaveProps$7(extraProps, blockType, attributes) {
 		if ((0, _wordpress_blocks.hasBlockSupport)(blockType, "anchor")) extraProps.id = attributes.anchor === "" ? null : attributes.anchor;
 		return extraProps;
 	}
@@ -117036,12 +117094,12 @@ If there's a particular need for this, please submit a feature request at https:
 	*
 	* @return Filtered props applied to save element.
 	*/
-	function addSaveProps$5(extraProps, blockType, attributes) {
+	function addSaveProps$6(extraProps, blockType, attributes) {
 		if ((0, _wordpress_blocks.hasBlockSupport)(blockType, "ariaLabel") && !shouldSkipSerialization(blockType, "ariaLabel", "ariaLabel")) extraProps["aria-label"] = attributes.ariaLabel === "" ? null : attributes.ariaLabel;
 		return extraProps;
 	}
 	var aria_label_default = {
-		addSaveProps: addSaveProps$5,
+		addSaveProps: addSaveProps$6,
 		attributeKeys: ["ariaLabel"],
 		hasSupport(name) {
 			return (0, _wordpress_blocks.hasBlockSupport)(name, "ariaLabel");
@@ -117081,7 +117139,7 @@ If there's a particular need for this, please submit a feature request at https:
 	}
 	var custom_class_name_default = {
 		edit: CustomClassNameControlsPure,
-		addSaveProps: addSaveProps$4,
+		addSaveProps: addSaveProps$5,
 		attributeKeys: ["className"],
 		hasSupport(name) {
 			return (0, _wordpress_blocks.hasBlockSupport)(name, "customClassName", true);
@@ -117098,7 +117156,7 @@ If there's a particular need for this, please submit a feature request at https:
 	*
 	* @return Filtered props applied to save element.
 	*/
-	function addSaveProps$4(extraProps, blockType, attributes) {
+	function addSaveProps$5(extraProps, blockType, attributes) {
 		if ((0, _wordpress_blocks.hasBlockSupport)(blockType, "customClassName", true) && attributes.className) extraProps.className = clsx(extraProps.className, attributes.className);
 		return extraProps;
 	}
@@ -119327,7 +119385,7 @@ If there's a particular need for this, please submit a feature request at https:
 	*
 	* @return Filtered props to apply to save element.
 	*/
-	function addSaveProps$3(props, blockNameOrType, attributes) {
+	function addSaveProps$4(props, blockNameOrType, attributes) {
 		if (!hasBorderSupport(blockNameOrType, "color") || shouldSkipSerialization(blockNameOrType, "__experimentalBorder", "color")) return props;
 		const borderClasses = getBorderClasses(attributes);
 		const newClassName = clsx(props.className, borderClasses);
@@ -119350,7 +119408,7 @@ If there's a particular need for this, please submit a feature request at https:
 			[borderColorClass]: !!borderColorClass
 		});
 	}
-	function useBlockProps$6({ name, borderColor, style }) {
+	function useBlockProps$7({ name, borderColor, style }) {
 		const { colors } = useMultipleOriginColorsAndGradients();
 		if (!hasBorderSupport(name, "color") || shouldSkipSerialization(name, "__experimentalBorder", "color")) return {};
 		const { color: borderColorValue } = getMultiOriginColor({
@@ -119373,7 +119431,7 @@ If there's a particular need for this, please submit a feature request at https:
 			colors,
 			namedColor: getColorSlugFromVariable(style?.border?.left?.color)
 		});
-		return addSaveProps$3({ style: cleanEmptyObject({
+		return addSaveProps$4({ style: cleanEmptyObject({
 			borderTopColor: borderTopColor || borderColorValue,
 			borderRightColor: borderRightColor || borderColorValue,
 			borderBottomColor: borderBottomColor || borderColorValue,
@@ -119384,14 +119442,32 @@ If there's a particular need for this, please submit a feature request at https:
 		});
 	}
 	var border_default = {
-		useBlockProps: useBlockProps$6,
-		addSaveProps: addSaveProps$3,
+		useBlockProps: useBlockProps$7,
+		addSaveProps: addSaveProps$4,
 		attributeKeys: ["borderColor", "style"],
 		hasSupport(name) {
 			return hasBorderSupport(name, "color");
 		}
 	};
 	(0, _wordpress_hooks.addFilter)("blocks.registerBlockType", "core/border/addAttributes", addAttributes$1);
+
+// packages/block-editor/build-module/hooks/use-transform-props.mjs
+	const { isZeroRotation } = unlock$2(privateApis$32);
+	/**
+	* Provides the class name and inline styles for a block's transform support
+	* attributes.
+	*
+	* @param attributes Block attributes.
+	* @return Transform block support derived class name and inline styles.
+	*/
+	function getTransformClassesAndStyles(attributes) {
+		const transform = attributes.style?.transform || {};
+		const style = getInlineStyles({ transform });
+		return {
+			className: style.rotate && !isZeroRotation(style.rotate) ? "has-rotation" : void 0,
+			style
+		};
+	}
 
 // packages/block-editor/build-module/hooks/transform.mjs
 	const TRANSFORM_SUPPORT_KEY = "transform";
@@ -119476,6 +119552,36 @@ If there's a particular need for this, please submit a feature request at https:
 			inheritedValue
 		});
 	}
+	/**
+	* Adds the transform support class names to the props of a saved block.
+	*
+	* @param props      Additional props applied to the save element.
+	* @param blockType  Block type or name.
+	* @param attributes Block attributes.
+	* @return Filtered props applied to the save element.
+	*/
+	function addSaveProps$3(props, blockType, attributes) {
+		if (shouldSkipSerialization(blockType, "transform", "rotate")) return props;
+		const { className } = getTransformClassesAndStyles(attributes);
+		if (!className) return props;
+		const classes = new _wordpress_token_list.default(props.className);
+		classes.add(className);
+		return {
+			...props,
+			className: classes.value
+		};
+	}
+	function useBlockProps$6({ name, style }) {
+		return addSaveProps$3({}, name, { style });
+	}
+	var transform_default = {
+		useBlockProps: useBlockProps$6,
+		addSaveProps: addSaveProps$3,
+		attributeKeys: ["style"],
+		hasSupport(name) {
+			return (0, _wordpress_blocks.hasBlockSupport)(name, [TRANSFORM_SUPPORT_KEY, "fitContent"]);
+		}
+	};
 
 // packages/block-editor/build-module/hooks/spacing-visualizer.mjs
 	function SpacingVisualizer({ clientId, value, computeStyle, forceShow }) {
@@ -123786,18 +123892,6 @@ If there's a particular need for this, please submit a feature request at https:
 		};
 	}
 
-// packages/block-editor/build-module/hooks/use-transform-props.mjs
-/**
-	* Provides the inline styles for a block's transform support attributes.
-	*
-	* @param attributes Block attributes.
-	* @return Transform block support derived inline styles.
-	*/
-	function getTransformClassesAndStyles(attributes) {
-		const transform = attributes.style?.transform || {};
-		return { style: getInlineStyles({ transform }) };
-	}
-
 // packages/block-editor/build-module/hooks/use-cached-truthy.mjs
 /**
 	* Keeps an up-to-date copy of the passed value and returns it. If value becomes falsy, it will return the last truthy copy.
@@ -123845,6 +123939,7 @@ If there's a particular need for this, please submit a feature request at https:
 		text_shadow_default,
 		fit_text_default,
 		border_default,
+		transform_default,
 		custom_css_default,
 		position_default,
 		block_style_variation_default,
@@ -123857,6 +123952,7 @@ If there's a particular need for this, please submit a feature request at https:
 		aria_label_default,
 		custom_class_name_default,
 		border_default,
+		transform_default,
 		custom_css_default,
 		fit_text_default,
 		color_default,

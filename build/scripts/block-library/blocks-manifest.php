@@ -3394,7 +3394,8 @@ return array(
 			'transform' => array(
 				'rotate' => true,
 				'translate' => true,
-				'scale' => true
+				'scale' => true,
+				'fitContent' => true
 			),
 			'spacing' => array(
 				'margin' => true,
