@@ -1261,8 +1261,8 @@ function FallbackWithLoadingDelay({ children, className }) {
 	});
 }
 
-// packages/ui/build-module/avatar/avatar.mjs
-const STYLE_HASH_ATTRIBUTE$9 = "data-wp-hash";
+// packages/ui/build-module/utils/css/resets.module.css.mjs
+const STYLE_HASH_ATTRIBUTE$8 = "data-wp-hash";
 /**
 * Returns the shared style runtime registry.
 *
@@ -1271,7 +1271,7 @@ const STYLE_HASH_ATTRIBUTE$9 = "data-wp-hash";
 *
 * @return The shared runtime registry.
 */
-function getRuntime$9() {
+function getRuntime$8() {
 	const globalScope = globalThis;
 	if (globalScope.__wpStyleRuntime) return globalScope.__wpStyleRuntime;
 	globalScope.__wpStyleRuntime = {
@@ -1279,7 +1279,7 @@ function getRuntime$9() {
 		styles: /* @__PURE__ */ new Map(),
 		injectedStyles: /* @__PURE__ */ new WeakMap()
 	};
-	if (typeof document !== "undefined") registerDocument$9(document);
+	if (typeof document !== "undefined") registerDocument$8(document);
 	return globalScope.__wpStyleRuntime;
 }
 /**
@@ -1290,9 +1290,9 @@ function getRuntime$9() {
 *
 * @return Whether the style hash already exists in the document.
 */
-function documentContainsStyleHash$9(targetDocument, hash) {
+function documentContainsStyleHash$8(targetDocument, hash) {
 	if (!targetDocument.head) return false;
-	for (const style of targetDocument.head.querySelectorAll(`style[${STYLE_HASH_ATTRIBUTE$9}]`)) if (style.getAttribute(STYLE_HASH_ATTRIBUTE$9) === hash) return true;
+	for (const style of targetDocument.head.querySelectorAll(`style[${STYLE_HASH_ATTRIBUTE$8}]`)) if (style.getAttribute(STYLE_HASH_ATTRIBUTE$8) === hash) return true;
 	return false;
 }
 /**
@@ -1303,21 +1303,21 @@ function documentContainsStyleHash$9(targetDocument, hash) {
 * @param hash           Stable hash for the transformed CSS.
 * @param css            CSS text to inject.
 */
-function injectStyle$9(targetDocument, hash, css) {
+function injectStyle$8(targetDocument, hash, css) {
 	if (!targetDocument.head) return;
-	const runtime = getRuntime$9();
+	const runtime = getRuntime$8();
 	let injectedStyles = runtime.injectedStyles.get(targetDocument);
 	if (!injectedStyles) {
 		injectedStyles = /* @__PURE__ */ new Set();
 		runtime.injectedStyles.set(targetDocument, injectedStyles);
 	}
 	if (injectedStyles.has(hash)) return;
-	if (documentContainsStyleHash$9(targetDocument, hash)) {
+	if (documentContainsStyleHash$8(targetDocument, hash)) {
 		injectedStyles.add(hash);
 		return;
 	}
 	const style = targetDocument.createElement("style");
-	style.setAttribute(STYLE_HASH_ATTRIBUTE$9, hash);
+	style.setAttribute(STYLE_HASH_ATTRIBUTE$8, hash);
 	style.appendChild(targetDocument.createTextNode(css));
 	targetDocument.head.appendChild(style);
 	injectedStyles.add(hash);
@@ -1333,10 +1333,10 @@ function injectStyle$9(targetDocument, hash, css) {
 * @param targetDocument Document to receive registered styles.
 * @return Cleanup function that unregisters this document registration.
 */
-function registerDocument$9(targetDocument) {
-	const runtime = getRuntime$9();
+function registerDocument$8(targetDocument) {
+	const runtime = getRuntime$8();
 	runtime.documents.set(targetDocument, (runtime.documents.get(targetDocument) ?? 0) + 1);
-	for (const [hash, css] of runtime.styles) injectStyle$9(targetDocument, hash, css);
+	for (const [hash, css] of runtime.styles) injectStyle$8(targetDocument, hash, css);
 	return () => {
 		const count = runtime.documents.get(targetDocument);
 		if (count === void 0) return;
@@ -1358,14 +1358,117 @@ function registerDocument$9(targetDocument) {
 * @param hash Stable hash for the transformed CSS.
 * @param css  CSS text to inject.
 */
-function registerStyle$9(hash, css) {
-	const runtime = getRuntime$9();
+function registerStyle$8(hash, css) {
+	const runtime = getRuntime$8();
 	runtime.styles.set(hash, css);
-	for (const targetDocument of runtime.documents.keys()) injectStyle$9(targetDocument, hash, css);
+	for (const targetDocument of runtime.documents.keys()) injectStyle$8(targetDocument, hash, css);
 }
-registerStyle$9("37477070fb", "@layer wp-ui{@layer utilities, components, compositions, overrides;@layer utilities{.ccc29f9575c4c758__box-sizing{box-sizing:border-box;*,:after,:before{box-sizing:inherit}}}}");
-var resets_module_default$1 = { "box-sizing": "ccc29f9575c4c758__box-sizing" };
-registerStyle$9("71071f7e56", "._3a25942ed1264d55__button{box-sizing:var(--_gcd-button-box-sizing,border-box);font-family:var(--_gcd-button-font-family,inherit);font-size:var(--_gcd-button-font-size,inherit);font-weight:var(--_gcd-button-font-weight,inherit)}._19f7efe583261016__input{box-sizing:var(--_gcd-input-box-sizing,border-box);font-family:var(--_gcd-input-font-family,inherit);font-size:var(--_gcd-input-font-size,inherit);font-weight:var(--_gcd-input-font-weight,inherit);margin:var(--_gcd-input-margin,0);&::placeholder{color:var(--_gcd-input-placeholder-color,var(--wpds-color-foreground-interactive-neutral-weak,#6e6e6e))}&:is(textarea,[type=text],[type=password],[type=color],[type=date],[type=datetime],[type=datetime-local],[type=email],[type=month],[type=number],[type=search],[type=tel],[type=time],[type=url],[type=week]){background-color:var(--_gcd-input-background-color,transparent);border:var(--_gcd-input-border,none);border-radius:var(--_gcd-input-border-radius,0);box-shadow:var(--_gcd-input-box-shadow,0 0 0 transparent);color:var(--_gcd-input-color,var(--wpds-color-foreground-interactive-neutral,#1e1e1e));&:focus{border-color:var(--_gcd-input-border-color-focus,var(--wp-admin-theme-color));box-shadow:var(--_gcd-input-box-shadow-focus,none);outline:var(--_gcd-input-outline-focus,none)}&:disabled{background:var(--_gcd-input-background-disabled,transparent);border-color:var(--_gcd-input-border-color-disabled,transparent);box-shadow:var(--_gcd-input-box-shadow-disabled,none);color:var(--_gcd-input-color-disabled,var(--wpds-color-foreground-interactive-neutral-disabled,#8b8b8b))}}&:is(textarea,[type=text],[type=password],[type=date],[type=datetime],[type=datetime-local],[type=email],[type=month],[type=number],[type=search],[type=tel],[type=time],[type=url],[type=week]){line-height:var(--_gcd-input-line-height,inherit);min-height:var(--_gcd-input-min-height,auto);padding:var(--_gcd-input-padding,0)}&:is(input):not([type]){&[readonly]{background-color:var(--_gcd-input-background-color,transparent)}&:disabled{background:var(--_gcd-input-background-disabled,transparent);color:var(--_gcd-input-color-disabled,var(--wpds-color-foreground-interactive-neutral-disabled,#8b8b8b))}}}._9977682e6c13bbd7__textarea{box-sizing:var(--_gcd-textarea-box-sizing,border-box);overflow:var(--_gcd-textarea-overflow,auto);resize:var(--_gcd-textarea-resize,block)}@property --_gcd-div-outline{syntax:\"*\";inherits:false}@property --_gcd-a-outline{syntax:\"*\";inherits:false}._965abb1cb04930af__div{outline:var(--_gcd-div-outline,0 solid transparent)}p._9569dfdc7a90ce3c__p{font-size:var(--_gcd-p-font-size,13px);line-height:var(--_gcd-p-line-height,1.5);margin:var(--_gcd-p-margin,0)}:is(h1,h2,h3,h4,h5,h6)._8bb2f81d3bc8f2df__heading{color:var(--_gcd-heading-color,var(--wpds-color-foreground-content-neutral,#1e1e1e));font-size:var(--_gcd-heading-font-size,inherit);font-weight:var(--_gcd-heading-font-weight,var(--wpds-typography-font-weight-emphasis,600));margin:var(--_gcd-heading-margin,0)}._3693832dad9b2695__a,._3693832dad9b2695__a:is(:hover,:focus,:active){border-radius:var(--_gcd-a-border-radius,0);box-shadow:var(--_gcd-a-box-shadow,none);color:var(--_gcd-a-color,inherit);outline:var(--_gcd-a-outline,0 solid transparent);transition:var(--_gcd-a-transition,none)}._1d1a39170c47f00f__ol{list-style:var(--_gcd-ol-list-style,none);margin:var(--_gcd-ol-margin,0);padding-block:var(--_gcd-ol-padding-block,0);padding-inline:var(--_gcd-ol-padding-inline,0)}._8123f9c0ccf4f342__ul{list-style:var(--_gcd-ul-list-style,none);margin:var(--_gcd-ul-margin,0);padding-block:var(--_gcd-ul-padding-block,0);padding-inline:var(--_gcd-ul-padding-inline,0)}.abefa23a2bbcd406__li{margin:var(--_gcd-li-margin,0)}[role=treeitem] span._25d7fa87ee25b851__span[aria-hidden]{display:var(--_gcd-span-display,inline);font-family:var(--_gcd-span-font-family,inherit);font-size:var(--_gcd-span-font-size,inherit);line-height:var(--_gcd-span-line-height,1);pointer-events:var(--_gcd-span-pointer-events,auto);position:var(--_gcd-span-position,static)}");
+registerStyle$8("37477070fb", "@layer wp-ui{@layer utilities, components, compositions, overrides;@layer utilities{.ccc29f9575c4c758__box-sizing{box-sizing:border-box;*,:after,:before{box-sizing:inherit}}}}");
+var resets_module_default = { "box-sizing": "ccc29f9575c4c758__box-sizing" };
+
+// packages/ui/build-module/utils/css/global-css-defense.module.css.mjs
+const STYLE_HASH_ATTRIBUTE$7 = "data-wp-hash";
+/**
+* Returns the shared style runtime registry.
+*
+* The registry is stored on `globalThis` so separately bundled copies of this
+* package can coordinate through the same document and style maps.
+*
+* @return The shared runtime registry.
+*/
+function getRuntime$7() {
+	const globalScope = globalThis;
+	if (globalScope.__wpStyleRuntime) return globalScope.__wpStyleRuntime;
+	globalScope.__wpStyleRuntime = {
+		documents: /* @__PURE__ */ new Map(),
+		styles: /* @__PURE__ */ new Map(),
+		injectedStyles: /* @__PURE__ */ new WeakMap()
+	};
+	if (typeof document !== "undefined") registerDocument$7(document);
+	return globalScope.__wpStyleRuntime;
+}
+/**
+* Checks whether a document already contains a style tag for a hash.
+*
+* @param targetDocument Document to inspect.
+* @param hash           Stable hash for the transformed CSS.
+*
+* @return Whether the style hash already exists in the document.
+*/
+function documentContainsStyleHash$7(targetDocument, hash) {
+	if (!targetDocument.head) return false;
+	for (const style of targetDocument.head.querySelectorAll(`style[${STYLE_HASH_ATTRIBUTE$7}]`)) if (style.getAttribute(STYLE_HASH_ATTRIBUTE$7) === hash) return true;
+	return false;
+}
+/**
+* Injects a registered style into a document, unless that document already
+* contains a style tag for the same hash.
+*
+* @param targetDocument Document to inject the style into.
+* @param hash           Stable hash for the transformed CSS.
+* @param css            CSS text to inject.
+*/
+function injectStyle$7(targetDocument, hash, css) {
+	if (!targetDocument.head) return;
+	const runtime = getRuntime$7();
+	let injectedStyles = runtime.injectedStyles.get(targetDocument);
+	if (!injectedStyles) {
+		injectedStyles = /* @__PURE__ */ new Set();
+		runtime.injectedStyles.set(targetDocument, injectedStyles);
+	}
+	if (injectedStyles.has(hash)) return;
+	if (documentContainsStyleHash$7(targetDocument, hash)) {
+		injectedStyles.add(hash);
+		return;
+	}
+	const style = targetDocument.createElement("style");
+	style.setAttribute(STYLE_HASH_ATTRIBUTE$7, hash);
+	style.appendChild(targetDocument.createTextNode(css));
+	targetDocument.head.appendChild(style);
+	injectedStyles.add(hash);
+}
+/**
+* Registers a document as a style injection target.
+*
+* Existing registered styles are replayed into the document immediately.
+* Documents are reference-counted so multiple providers can safely register the
+* same document without one cleanup removing it while another registration is
+* still active.
+*
+* @param targetDocument Document to receive registered styles.
+* @return Cleanup function that unregisters this document registration.
+*/
+function registerDocument$7(targetDocument) {
+	const runtime = getRuntime$7();
+	runtime.documents.set(targetDocument, (runtime.documents.get(targetDocument) ?? 0) + 1);
+	for (const [hash, css] of runtime.styles) injectStyle$7(targetDocument, hash, css);
+	return () => {
+		const count = runtime.documents.get(targetDocument);
+		if (count === void 0) return;
+		if (count <= 1) {
+			runtime.documents.delete(targetDocument);
+			return;
+		}
+		runtime.documents.set(targetDocument, count - 1);
+	};
+}
+/**
+* Registers a style and injects it into all registered documents.
+*
+* The hash is used as the deduplication key, so calling this repeatedly with
+* the same hash will not add duplicate style tags to a document.
+* Registered styles are retained for the lifetime of the page so they can be
+* replayed into documents that are registered later.
+*
+* @param hash Stable hash for the transformed CSS.
+* @param css  CSS text to inject.
+*/
+function registerStyle$7(hash, css) {
+	const runtime = getRuntime$7();
+	runtime.styles.set(hash, css);
+	for (const targetDocument of runtime.documents.keys()) injectStyle$7(targetDocument, hash, css);
+}
+registerStyle$7("71071f7e56", "._3a25942ed1264d55__button{box-sizing:var(--_gcd-button-box-sizing,border-box);font-family:var(--_gcd-button-font-family,inherit);font-size:var(--_gcd-button-font-size,inherit);font-weight:var(--_gcd-button-font-weight,inherit)}._19f7efe583261016__input{box-sizing:var(--_gcd-input-box-sizing,border-box);font-family:var(--_gcd-input-font-family,inherit);font-size:var(--_gcd-input-font-size,inherit);font-weight:var(--_gcd-input-font-weight,inherit);margin:var(--_gcd-input-margin,0);&::placeholder{color:var(--_gcd-input-placeholder-color,var(--wpds-color-foreground-interactive-neutral-weak,#6e6e6e))}&:is(textarea,[type=text],[type=password],[type=color],[type=date],[type=datetime],[type=datetime-local],[type=email],[type=month],[type=number],[type=search],[type=tel],[type=time],[type=url],[type=week]){background-color:var(--_gcd-input-background-color,transparent);border:var(--_gcd-input-border,none);border-radius:var(--_gcd-input-border-radius,0);box-shadow:var(--_gcd-input-box-shadow,0 0 0 transparent);color:var(--_gcd-input-color,var(--wpds-color-foreground-interactive-neutral,#1e1e1e));&:focus{border-color:var(--_gcd-input-border-color-focus,var(--wp-admin-theme-color));box-shadow:var(--_gcd-input-box-shadow-focus,none);outline:var(--_gcd-input-outline-focus,none)}&:disabled{background:var(--_gcd-input-background-disabled,transparent);border-color:var(--_gcd-input-border-color-disabled,transparent);box-shadow:var(--_gcd-input-box-shadow-disabled,none);color:var(--_gcd-input-color-disabled,var(--wpds-color-foreground-interactive-neutral-disabled,#8b8b8b))}}&:is(textarea,[type=text],[type=password],[type=date],[type=datetime],[type=datetime-local],[type=email],[type=month],[type=number],[type=search],[type=tel],[type=time],[type=url],[type=week]){line-height:var(--_gcd-input-line-height,inherit);min-height:var(--_gcd-input-min-height,auto);padding:var(--_gcd-input-padding,0)}&:is(input):not([type]){&[readonly]{background-color:var(--_gcd-input-background-color,transparent)}&:disabled{background:var(--_gcd-input-background-disabled,transparent);color:var(--_gcd-input-color-disabled,var(--wpds-color-foreground-interactive-neutral-disabled,#8b8b8b))}}}._9977682e6c13bbd7__textarea{box-sizing:var(--_gcd-textarea-box-sizing,border-box);overflow:var(--_gcd-textarea-overflow,auto);resize:var(--_gcd-textarea-resize,block)}@property --_gcd-div-outline{syntax:\"*\";inherits:false}@property --_gcd-a-outline{syntax:\"*\";inherits:false}._965abb1cb04930af__div{outline:var(--_gcd-div-outline,0 solid transparent)}p._9569dfdc7a90ce3c__p{font-size:var(--_gcd-p-font-size,13px);line-height:var(--_gcd-p-line-height,1.5);margin:var(--_gcd-p-margin,0)}:is(h1,h2,h3,h4,h5,h6)._8bb2f81d3bc8f2df__heading{color:var(--_gcd-heading-color,var(--wpds-color-foreground-content-neutral,#1e1e1e));font-size:var(--_gcd-heading-font-size,inherit);font-weight:var(--_gcd-heading-font-weight,var(--wpds-typography-font-weight-emphasis,600));margin:var(--_gcd-heading-margin,0)}._3693832dad9b2695__a,._3693832dad9b2695__a:is(:hover,:focus,:active){border-radius:var(--_gcd-a-border-radius,0);box-shadow:var(--_gcd-a-box-shadow,none);color:var(--_gcd-a-color,inherit);outline:var(--_gcd-a-outline,0 solid transparent);transition:var(--_gcd-a-transition,none)}._1d1a39170c47f00f__ol{list-style:var(--_gcd-ol-list-style,none);margin:var(--_gcd-ol-margin,0);padding-block:var(--_gcd-ol-padding-block,0);padding-inline:var(--_gcd-ol-padding-inline,0)}._8123f9c0ccf4f342__ul{list-style:var(--_gcd-ul-list-style,none);margin:var(--_gcd-ul-margin,0);padding-block:var(--_gcd-ul-padding-block,0);padding-inline:var(--_gcd-ul-padding-inline,0)}.abefa23a2bbcd406__li{margin:var(--_gcd-li-margin,0)}[role=treeitem] span._25d7fa87ee25b851__span[aria-hidden]{display:var(--_gcd-span-display,inline);font-family:var(--_gcd-span-font-family,inherit);font-size:var(--_gcd-span-font-size,inherit);line-height:var(--_gcd-span-line-height,1);pointer-events:var(--_gcd-span-pointer-events,auto);position:var(--_gcd-span-position,static)}");
 var global_css_defense_module_default = {
 	"button": "_3a25942ed1264d55__button",
 	"input": "_19f7efe583261016__input",
@@ -1379,8 +1482,111 @@ var global_css_defense_module_default = {
 	"li": "abefa23a2bbcd406__li",
 	"span": "_25d7fa87ee25b851__span"
 };
-registerStyle$9("08cf20f26e", "@property --_wp-ui-avatar-background{syntax:\"<color>\";inherits:true;initial-value:transparent}@property --_wp-ui-avatar-foreground{syntax:\"<color>\";inherits:true;initial-value:#000}@property --_wp-ui-avatar-ring{syntax:\"<color>\";inherits:true;initial-value:transparent}@layer wp-ui{@layer utilities, components, compositions, overrides;@layer components{.a33ee7cdd21ca560__root{--_wp-ui-avatar-size:var(--wpds-dimension-size-md,32px);--_wp-ui-avatar-track-space:3px;--_wp-ui-avatar-radius:50%;--_wp-ui-avatar-background:var(--wpds-color-background-surface-neutral-weak,#f3f3f3);--_wp-ui-avatar-foreground:var(--wpds-color-foreground-content-neutral-weak,#6e6e6e);--_wp-ui-avatar-ring:var(--wpds-color-stroke-surface-neutral-strong,#8b8b8b);--_wp-ui-avatar-font-size:var(--wpds-typography-font-size-sm,12px);--_wp-ui-avatar-font-scale:1;--_wp-ui-avatar-content-size:calc(var(--_wp-ui-avatar-size) + var(--_wp-ui-avatar-track-space) - var(--wpds-border-width-focus, var(--wp-admin-border-width-focus, 2px))*2);--_wp-ui-avatar-fitted-font-size:min(var(--_wp-ui-avatar-font-size),calc(var(--_wp-ui-avatar-content-size)/2.5));--_gcd-span-position:relative;--_gcd-span-display:inline-flex;--_gcd-span-font-family:var(--wpds-typography-font-family-body,-apple-system,system-ui,\"Segoe UI\",\"Roboto\",\"Oxygen-Sans\",\"Ubuntu\",\"Cantarell\",\"Helvetica Neue\",sans-serif);--_gcd-span-font-size:calc(var(--_wp-ui-avatar-fitted-font-size)*var(--_wp-ui-avatar-font-scale));--_gcd-button-font-family:var(--_gcd-span-font-family);--_gcd-button-font-size:var(--_gcd-span-font-size);--_gcd-button-font-weight:var(--wpds-typography-font-weight-emphasis,600);block-size:calc(var(--_wp-ui-avatar-size) + var(--_wp-ui-avatar-track-space));border-radius:var(--_wp-ui-avatar-radius);display:inline-flex;flex-shrink:0;font-family:var(--wpds-typography-font-family-body,-apple-system,system-ui,\"Segoe UI\",\"Roboto\",\"Oxygen-Sans\",\"Ubuntu\",\"Cantarell\",\"Helvetica Neue\",sans-serif);font-size:calc(var(--_wp-ui-avatar-fitted-font-size)*var(--_wp-ui-avatar-font-scale));font-weight:var(--wpds-typography-font-weight-emphasis,600);inline-size:calc(var(--_wp-ui-avatar-size) + var(--_wp-ui-avatar-track-space));isolation:isolate;line-height:1;position:relative;vertical-align:middle}._36e2693432ca611d__content{--_gcd-span-position:absolute;--_gcd-span-display:block;border-radius:50%;color:var(--_wp-ui-avatar-foreground);inset:0;position:absolute}._36e2693432ca611d__content:before,._97ef81775b80a299__image,.e6807b39a4e7cc60__fallback{block-size:var(--_wp-ui-avatar-content-size);border-radius:inherit;inline-size:var(--_wp-ui-avatar-content-size);left:0;position:absolute;top:0;translate:var(--wpds-border-width-focus,var(--wp-admin-border-width-focus,2px)) var(--wpds-border-width-focus,var(--wp-admin-border-width-focus,2px))}._36e2693432ca611d__content:before{background-color:var(--_wp-ui-avatar-background);box-sizing:border-box;content:\"\";pointer-events:none;z-index:-1}._97ff7fd3bccea6b1__is-active>._36e2693432ca611d__content:before{block-size:100%;border-radius:var(--_wp-ui-avatar-radius);box-shadow:inset 0 0 0 var(--wpds-border-width-focus,var(--wp-admin-border-width-focus,2px)) var(--_wp-ui-avatar-ring);inline-size:100%;translate:none;@media (forced-colors:active){background:none;border:var(--wpds-border-width-focus,var(--wp-admin-border-width-focus,2px)) solid CanvasText;box-shadow:none}}.c944b3f7d6ab4ff6__is-square{--_wp-ui-avatar-radius:calc(var(--wpds-border-radius-sm, 2px) + var(--wpds-border-width-focus, var(--wp-admin-border-width-focus, 2px)));>._36e2693432ca611d__content{border-radius:var(--wpds-border-radius-sm,2px)}}._272333f2ddc4e849__has-single-initial{--_wp-ui-avatar-font-scale:1.25}._4184a7344051b960__is-xs{--_wp-ui-avatar-size:var(--wpds-dimension-size-2xs,16px);--_wp-ui-avatar-font-size:calc(var(--_wp-ui-avatar-size)/2)}.b6d9334ad345147c__is-sm{--_wp-ui-avatar-size:var(--wpds-dimension-size-sm,24px);--_wp-ui-avatar-font-size:var(--wpds-typography-font-size-xs,11px)}.aaa4204e860a0f88__is-lg{--_wp-ui-avatar-size:var(--wpds-dimension-size-lg,40px);--_wp-ui-avatar-font-size:var(--wpds-typography-font-size-md,13px)}._9d62a56ed4bf715a__is-xl{--_wp-ui-avatar-size:calc(var(--wpds-dimension-size-md, 32px)*2);--_wp-ui-avatar-font-size:var(--wpds-typography-font-size-xl,20px)}._97ef81775b80a299__image{object-fit:cover;@media not (prefers-reduced-motion){transition:opacity var(--wpds-motion-duration-sm,.1s) var(--wpds-motion-easing-subtle,cubic-bezier(.15,0,.15,1));&[data-error],&[data-loading],&[data-starting-style]{opacity:0}}&[data-ending-style],&[data-error],&[data-loading]{visibility:hidden}}.e6807b39a4e7cc60__fallback{--_gcd-span-position:absolute;--_gcd-span-display:flex;align-items:center;background-color:var(--_wp-ui-avatar-background);display:flex;justify-content:center;overflow:hidden;white-space:nowrap}@media not (forced-colors:active){@supports (color:rgb(from green r g b/1)) and (color:color(from green srgb-linear round(up,r) g b/1)){._1c237d972fded0fd__has-color>._36e2693432ca611d__content{--_wp-ui-avatar-tint-source:rgb(from var(--_wp-ui-avatar-color) clamp(0,r,255) clamp(0,g,255) clamp(0,b,255)/1);--_wp-ui-avatar-ring:var(--_wp-ui-avatar-tint-source);--_wp-ui-avatar-contrast-target:3.05;--_wp-ui-avatar-fill:var(--_wp-ui-avatar-contrasting-tint);--_wp-ui-avatar-background:var(--_wp-ui-avatar-fill)}._1c237d972fded0fd__has-color>._36e2693432ca611d__content>.e6807b39a4e7cc60__fallback{--_wp-ui-avatar-tint-source:var(--_wp-ui-avatar-fill);--_wp-ui-avatar-contrast-target:4.55;--_wp-ui-avatar-foreground:var(--_wp-ui-avatar-contrasting-tint);color:var(--_wp-ui-avatar-foreground)}._1c237d972fded0fd__has-color>._36e2693432ca611d__content,._1c237d972fded0fd__has-color>._36e2693432ca611d__content>.e6807b39a4e7cc60__fallback{--_wp-ui-avatar-luminance:calc(0.2126 * r + 0.7152 * g + 0.0722 * b);--_wp-ui-avatar-light-contrast:round(up,clamp(0,calc(0.17913 - var(--_wp-ui-avatar-luminance)),1));--_wp-ui-avatar-dark-tint:clamp(0,calc(((var(--_wp-ui-avatar-luminance) + 0.05)/var(--_wp-ui-avatar-contrast-target) - 0.05)/max(0.000001, var(--_wp-ui-avatar-luminance))),1);--_wp-ui-avatar-light-tint:clamp(0,calc((1.05 - var(--_wp-ui-avatar-contrast-target)*(var(--_wp-ui-avatar-luminance) + 0.05))/max(0.000001, 1 - var(--_wp-ui-avatar-luminance))),1);--_wp-ui-avatar-tint:calc(var(--_wp-ui-avatar-light-contrast)*var(--_wp-ui-avatar-light-tint) + (1 - var(--_wp-ui-avatar-light-contrast))*var(--_wp-ui-avatar-dark-tint));--_wp-ui-avatar-contrasting-tint:color(from var(--_wp-ui-avatar-tint-source) srgb-linear calc(var(--_wp-ui-avatar-light-contrast) + (r - var(--_wp-ui-avatar-light-contrast)) * var(--_wp-ui-avatar-tint)) calc(var(--_wp-ui-avatar-light-contrast) + (g - var(--_wp-ui-avatar-light-contrast)) * var(--_wp-ui-avatar-tint)) calc(var(--_wp-ui-avatar-light-contrast) + (b - var(--_wp-ui-avatar-light-contrast)) * var(--_wp-ui-avatar-tint))/1)}}}}}");
-var style_module_default$8 = {
+
+// packages/ui/build-module/avatar/style.module.css.mjs
+const STYLE_HASH_ATTRIBUTE$6 = "data-wp-hash";
+/**
+* Returns the shared style runtime registry.
+*
+* The registry is stored on `globalThis` so separately bundled copies of this
+* package can coordinate through the same document and style maps.
+*
+* @return The shared runtime registry.
+*/
+function getRuntime$6() {
+	const globalScope = globalThis;
+	if (globalScope.__wpStyleRuntime) return globalScope.__wpStyleRuntime;
+	globalScope.__wpStyleRuntime = {
+		documents: /* @__PURE__ */ new Map(),
+		styles: /* @__PURE__ */ new Map(),
+		injectedStyles: /* @__PURE__ */ new WeakMap()
+	};
+	if (typeof document !== "undefined") registerDocument$6(document);
+	return globalScope.__wpStyleRuntime;
+}
+/**
+* Checks whether a document already contains a style tag for a hash.
+*
+* @param targetDocument Document to inspect.
+* @param hash           Stable hash for the transformed CSS.
+*
+* @return Whether the style hash already exists in the document.
+*/
+function documentContainsStyleHash$6(targetDocument, hash) {
+	if (!targetDocument.head) return false;
+	for (const style of targetDocument.head.querySelectorAll(`style[${STYLE_HASH_ATTRIBUTE$6}]`)) if (style.getAttribute(STYLE_HASH_ATTRIBUTE$6) === hash) return true;
+	return false;
+}
+/**
+* Injects a registered style into a document, unless that document already
+* contains a style tag for the same hash.
+*
+* @param targetDocument Document to inject the style into.
+* @param hash           Stable hash for the transformed CSS.
+* @param css            CSS text to inject.
+*/
+function injectStyle$6(targetDocument, hash, css) {
+	if (!targetDocument.head) return;
+	const runtime = getRuntime$6();
+	let injectedStyles = runtime.injectedStyles.get(targetDocument);
+	if (!injectedStyles) {
+		injectedStyles = /* @__PURE__ */ new Set();
+		runtime.injectedStyles.set(targetDocument, injectedStyles);
+	}
+	if (injectedStyles.has(hash)) return;
+	if (documentContainsStyleHash$6(targetDocument, hash)) {
+		injectedStyles.add(hash);
+		return;
+	}
+	const style = targetDocument.createElement("style");
+	style.setAttribute(STYLE_HASH_ATTRIBUTE$6, hash);
+	style.appendChild(targetDocument.createTextNode(css));
+	targetDocument.head.appendChild(style);
+	injectedStyles.add(hash);
+}
+/**
+* Registers a document as a style injection target.
+*
+* Existing registered styles are replayed into the document immediately.
+* Documents are reference-counted so multiple providers can safely register the
+* same document without one cleanup removing it while another registration is
+* still active.
+*
+* @param targetDocument Document to receive registered styles.
+* @return Cleanup function that unregisters this document registration.
+*/
+function registerDocument$6(targetDocument) {
+	const runtime = getRuntime$6();
+	runtime.documents.set(targetDocument, (runtime.documents.get(targetDocument) ?? 0) + 1);
+	for (const [hash, css] of runtime.styles) injectStyle$6(targetDocument, hash, css);
+	return () => {
+		const count = runtime.documents.get(targetDocument);
+		if (count === void 0) return;
+		if (count <= 1) {
+			runtime.documents.delete(targetDocument);
+			return;
+		}
+		runtime.documents.set(targetDocument, count - 1);
+	};
+}
+/**
+* Registers a style and injects it into all registered documents.
+*
+* The hash is used as the deduplication key, so calling this repeatedly with
+* the same hash will not add duplicate style tags to a document.
+* Registered styles are retained for the lifetime of the page so they can be
+* replayed into documents that are registered later.
+*
+* @param hash Stable hash for the transformed CSS.
+* @param css  CSS text to inject.
+*/
+function registerStyle$6(hash, css) {
+	const runtime = getRuntime$6();
+	runtime.styles.set(hash, css);
+	for (const targetDocument of runtime.documents.keys()) injectStyle$6(targetDocument, hash, css);
+}
+registerStyle$6("08cf20f26e", "@property --_wp-ui-avatar-background{syntax:\"<color>\";inherits:true;initial-value:transparent}@property --_wp-ui-avatar-foreground{syntax:\"<color>\";inherits:true;initial-value:#000}@property --_wp-ui-avatar-ring{syntax:\"<color>\";inherits:true;initial-value:transparent}@layer wp-ui{@layer utilities, components, compositions, overrides;@layer components{.a33ee7cdd21ca560__root{--_wp-ui-avatar-size:var(--wpds-dimension-size-md,32px);--_wp-ui-avatar-track-space:3px;--_wp-ui-avatar-radius:50%;--_wp-ui-avatar-background:var(--wpds-color-background-surface-neutral-weak,#f3f3f3);--_wp-ui-avatar-foreground:var(--wpds-color-foreground-content-neutral-weak,#6e6e6e);--_wp-ui-avatar-ring:var(--wpds-color-stroke-surface-neutral-strong,#8b8b8b);--_wp-ui-avatar-font-size:var(--wpds-typography-font-size-sm,12px);--_wp-ui-avatar-font-scale:1;--_wp-ui-avatar-content-size:calc(var(--_wp-ui-avatar-size) + var(--_wp-ui-avatar-track-space) - var(--wpds-border-width-focus, var(--wp-admin-border-width-focus, 2px))*2);--_wp-ui-avatar-fitted-font-size:min(var(--_wp-ui-avatar-font-size),calc(var(--_wp-ui-avatar-content-size)/2.5));--_gcd-span-position:relative;--_gcd-span-display:inline-flex;--_gcd-span-font-family:var(--wpds-typography-font-family-body,-apple-system,system-ui,\"Segoe UI\",\"Roboto\",\"Oxygen-Sans\",\"Ubuntu\",\"Cantarell\",\"Helvetica Neue\",sans-serif);--_gcd-span-font-size:calc(var(--_wp-ui-avatar-fitted-font-size)*var(--_wp-ui-avatar-font-scale));--_gcd-button-font-family:var(--_gcd-span-font-family);--_gcd-button-font-size:var(--_gcd-span-font-size);--_gcd-button-font-weight:var(--wpds-typography-font-weight-emphasis,600);block-size:calc(var(--_wp-ui-avatar-size) + var(--_wp-ui-avatar-track-space));border-radius:var(--_wp-ui-avatar-radius);display:inline-flex;flex-shrink:0;font-family:var(--wpds-typography-font-family-body,-apple-system,system-ui,\"Segoe UI\",\"Roboto\",\"Oxygen-Sans\",\"Ubuntu\",\"Cantarell\",\"Helvetica Neue\",sans-serif);font-size:calc(var(--_wp-ui-avatar-fitted-font-size)*var(--_wp-ui-avatar-font-scale));font-weight:var(--wpds-typography-font-weight-emphasis,600);inline-size:calc(var(--_wp-ui-avatar-size) + var(--_wp-ui-avatar-track-space));isolation:isolate;line-height:1;position:relative;vertical-align:middle}._36e2693432ca611d__content{--_gcd-span-position:absolute;--_gcd-span-display:block;border-radius:50%;color:var(--_wp-ui-avatar-foreground);inset:0;position:absolute}._36e2693432ca611d__content:before,._97ef81775b80a299__image,.e6807b39a4e7cc60__fallback{block-size:var(--_wp-ui-avatar-content-size);border-radius:inherit;inline-size:var(--_wp-ui-avatar-content-size);left:0;position:absolute;top:0;translate:var(--wpds-border-width-focus,var(--wp-admin-border-width-focus,2px)) var(--wpds-border-width-focus,var(--wp-admin-border-width-focus,2px))}._36e2693432ca611d__content:before{background-color:var(--_wp-ui-avatar-background);box-sizing:border-box;content:\"\";pointer-events:none;z-index:-1}._97ff7fd3bccea6b1__is-active>._36e2693432ca611d__content:before{block-size:100%;border-radius:var(--_wp-ui-avatar-radius);box-shadow:inset 0 0 0 var(--wpds-border-width-focus,var(--wp-admin-border-width-focus,2px)) var(--_wp-ui-avatar-ring);inline-size:100%;translate:none;@media (forced-colors:active){background:none;border:var(--wpds-border-width-focus,var(--wp-admin-border-width-focus,2px)) solid CanvasText;box-shadow:none}}.c944b3f7d6ab4ff6__is-square{--_wp-ui-avatar-radius:calc(var(--wpds-border-radius-sm, 2px) + var(--wpds-border-width-focus, var(--wp-admin-border-width-focus, 2px)));>._36e2693432ca611d__content{border-radius:var(--wpds-border-radius-sm,2px)}}._272333f2ddc4e849__has-single-initial{--_wp-ui-avatar-font-scale:1.25}._4184a7344051b960__is-xs{--_wp-ui-avatar-size:var(--wpds-dimension-size-2xs,16px);--_wp-ui-avatar-font-size:calc(var(--_wp-ui-avatar-size)/2)}.b6d9334ad345147c__is-sm{--_wp-ui-avatar-size:var(--wpds-dimension-size-sm,24px);--_wp-ui-avatar-font-size:var(--wpds-typography-font-size-xs,11px)}.aaa4204e860a0f88__is-lg{--_wp-ui-avatar-size:var(--wpds-dimension-size-lg,40px);--_wp-ui-avatar-font-size:var(--wpds-typography-font-size-md,13px)}._9d62a56ed4bf715a__is-xl{--_wp-ui-avatar-size:calc(var(--wpds-dimension-size-md, 32px)*2);--_wp-ui-avatar-font-size:var(--wpds-typography-font-size-xl,20px)}._97ef81775b80a299__image{object-fit:cover;@media not (prefers-reduced-motion){transition:opacity var(--wpds-motion-duration-sm,.1s) var(--wpds-motion-easing-subtle,cubic-bezier(.15,0,.15,1));&[data-error],&[data-loading],&[data-starting-style]{opacity:0}}&[data-ending-style],&[data-error],&[data-loading]{visibility:hidden}}.e6807b39a4e7cc60__fallback{--_gcd-span-position:absolute;--_gcd-span-display:flex;align-items:center;background-color:var(--_wp-ui-avatar-background);display:flex;justify-content:center;overflow:hidden;white-space:nowrap}@media not (forced-colors:active){@supports (color:rgb(from green r g b/1)) and (color:color(from green srgb-linear round(up,r) g b/1)){._1c237d972fded0fd__has-color>._36e2693432ca611d__content{--_wp-ui-avatar-tint-source:rgb(from var(--_wp-ui-avatar-color) clamp(0,r,255) clamp(0,g,255) clamp(0,b,255)/1);--_wp-ui-avatar-ring:var(--_wp-ui-avatar-tint-source);--_wp-ui-avatar-contrast-target:3.05;--_wp-ui-avatar-fill:var(--_wp-ui-avatar-contrasting-tint);--_wp-ui-avatar-background:var(--_wp-ui-avatar-fill)}._1c237d972fded0fd__has-color>._36e2693432ca611d__content>.e6807b39a4e7cc60__fallback{--_wp-ui-avatar-tint-source:var(--_wp-ui-avatar-fill);--_wp-ui-avatar-contrast-target:4.55;--_wp-ui-avatar-foreground:var(--_wp-ui-avatar-contrasting-tint);color:var(--_wp-ui-avatar-foreground)}._1c237d972fded0fd__has-color>._36e2693432ca611d__content,._1c237d972fded0fd__has-color>._36e2693432ca611d__content>.e6807b39a4e7cc60__fallback{--_wp-ui-avatar-luminance:calc(0.2126 * r + 0.7152 * g + 0.0722 * b);--_wp-ui-avatar-light-contrast:round(up,clamp(0,calc(0.17913 - var(--_wp-ui-avatar-luminance)),1));--_wp-ui-avatar-dark-tint:clamp(0,calc(((var(--_wp-ui-avatar-luminance) + 0.05)/var(--_wp-ui-avatar-contrast-target) - 0.05)/max(0.000001, var(--_wp-ui-avatar-luminance))),1);--_wp-ui-avatar-light-tint:clamp(0,calc((1.05 - var(--_wp-ui-avatar-contrast-target)*(var(--_wp-ui-avatar-luminance) + 0.05))/max(0.000001, 1 - var(--_wp-ui-avatar-luminance))),1);--_wp-ui-avatar-tint:calc(var(--_wp-ui-avatar-light-contrast)*var(--_wp-ui-avatar-light-tint) + (1 - var(--_wp-ui-avatar-light-contrast))*var(--_wp-ui-avatar-dark-tint));--_wp-ui-avatar-contrasting-tint:color(from var(--_wp-ui-avatar-tint-source) srgb-linear calc(var(--_wp-ui-avatar-light-contrast) + (r - var(--_wp-ui-avatar-light-contrast)) * var(--_wp-ui-avatar-tint)) calc(var(--_wp-ui-avatar-light-contrast) + (g - var(--_wp-ui-avatar-light-contrast)) * var(--_wp-ui-avatar-tint)) calc(var(--_wp-ui-avatar-light-contrast) + (b - var(--_wp-ui-avatar-light-contrast)) * var(--_wp-ui-avatar-tint))/1)}}}}}");
+var style_module_default$5 = {
 	"root": "a33ee7cdd21ca560__root",
 	"content": "_36e2693432ca611d__content",
 	"image": "_97ef81775b80a299__image",
@@ -1394,6 +1600,8 @@ var style_module_default$8 = {
 	"is-xl": "_9d62a56ed4bf715a__is-xl",
 	"has-color": "_1c237d972fded0fd__has-color"
 };
+
+// packages/ui/build-module/avatar/avatar.mjs
 /**
 * Displays a profile image with initials as its fallback.
 * The required name supplies both the initials and the default accessible label.
@@ -1415,12 +1623,12 @@ const Avatar = (0, import_element.forwardRef)(function UnforwardedAvatar({ name,
 			...style,
 			"--_wp-ui-avatar-color": avatarColor
 		},
-		className: clsx(resets_module_default$1["box-sizing"], global_css_defense_module_default.span, style_module_default$8.root, style_module_default$8[`is-${size}`], shape === "square" && style_module_default$8["is-square"], avatarColor !== void 0 && style_module_default$8["has-color"], active && style_module_default$8["is-active"], initials.length === 1 && style_module_default$8["has-single-initial"], className),
+		className: clsx(resets_module_default["box-sizing"], global_css_defense_module_default.span, style_module_default$5.root, style_module_default$5[`is-${size}`], shape === "square" && style_module_default$5["is-square"], avatarColor !== void 0 && style_module_default$5["has-color"], active && style_module_default$5["is-active"], initials.length === 1 && style_module_default$5["has-single-initial"], className),
 		...props,
 		children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
-			className: clsx(style_module_default$8.content, global_css_defense_module_default.span),
+			className: clsx(style_module_default$5.content, global_css_defense_module_default.span),
 			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FallbackWithLoadingDelay, {
-				className: clsx(style_module_default$8.fallback, global_css_defense_module_default.span),
+				className: clsx(style_module_default$5.fallback, global_css_defense_module_default.span),
 				children: initials.join("")
 			}), src && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(AvatarImage, {
 				crossOrigin,
@@ -1428,7 +1636,7 @@ const Avatar = (0, import_element.forwardRef)(function UnforwardedAvatar({ name,
 				alt: "",
 				"aria-hidden": "true",
 				keepMounted: true,
-				className: style_module_default$8.image
+				className: style_module_default$5.image
 			})]
 		})
 	});
@@ -7481,473 +7689,7 @@ const Icon = (0, import_element.forwardRef)(function UnforwardedIcon({ icon, siz
 	});
 });
 
-// packages/ui/build-module/visually-hidden/visually-hidden.mjs
-const STYLE_HASH_ATTRIBUTE$8 = "data-wp-hash";
-/**
-* Returns the shared style runtime registry.
-*
-* The registry is stored on `globalThis` so separately bundled copies of this
-* package can coordinate through the same document and style maps.
-*
-* @return The shared runtime registry.
-*/
-function getRuntime$8() {
-	const globalScope = globalThis;
-	if (globalScope.__wpStyleRuntime) return globalScope.__wpStyleRuntime;
-	globalScope.__wpStyleRuntime = {
-		documents: /* @__PURE__ */ new Map(),
-		styles: /* @__PURE__ */ new Map(),
-		injectedStyles: /* @__PURE__ */ new WeakMap()
-	};
-	if (typeof document !== "undefined") registerDocument$8(document);
-	return globalScope.__wpStyleRuntime;
-}
-/**
-* Checks whether a document already contains a style tag for a hash.
-*
-* @param targetDocument Document to inspect.
-* @param hash           Stable hash for the transformed CSS.
-*
-* @return Whether the style hash already exists in the document.
-*/
-function documentContainsStyleHash$8(targetDocument, hash) {
-	if (!targetDocument.head) return false;
-	for (const style of targetDocument.head.querySelectorAll(`style[${STYLE_HASH_ATTRIBUTE$8}]`)) if (style.getAttribute(STYLE_HASH_ATTRIBUTE$8) === hash) return true;
-	return false;
-}
-/**
-* Injects a registered style into a document, unless that document already
-* contains a style tag for the same hash.
-*
-* @param targetDocument Document to inject the style into.
-* @param hash           Stable hash for the transformed CSS.
-* @param css            CSS text to inject.
-*/
-function injectStyle$8(targetDocument, hash, css) {
-	if (!targetDocument.head) return;
-	const runtime = getRuntime$8();
-	let injectedStyles = runtime.injectedStyles.get(targetDocument);
-	if (!injectedStyles) {
-		injectedStyles = /* @__PURE__ */ new Set();
-		runtime.injectedStyles.set(targetDocument, injectedStyles);
-	}
-	if (injectedStyles.has(hash)) return;
-	if (documentContainsStyleHash$8(targetDocument, hash)) {
-		injectedStyles.add(hash);
-		return;
-	}
-	const style = targetDocument.createElement("style");
-	style.setAttribute(STYLE_HASH_ATTRIBUTE$8, hash);
-	style.appendChild(targetDocument.createTextNode(css));
-	targetDocument.head.appendChild(style);
-	injectedStyles.add(hash);
-}
-/**
-* Registers a document as a style injection target.
-*
-* Existing registered styles are replayed into the document immediately.
-* Documents are reference-counted so multiple providers can safely register the
-* same document without one cleanup removing it while another registration is
-* still active.
-*
-* @param targetDocument Document to receive registered styles.
-* @return Cleanup function that unregisters this document registration.
-*/
-function registerDocument$8(targetDocument) {
-	const runtime = getRuntime$8();
-	runtime.documents.set(targetDocument, (runtime.documents.get(targetDocument) ?? 0) + 1);
-	for (const [hash, css] of runtime.styles) injectStyle$8(targetDocument, hash, css);
-	return () => {
-		const count = runtime.documents.get(targetDocument);
-		if (count === void 0) return;
-		if (count <= 1) {
-			runtime.documents.delete(targetDocument);
-			return;
-		}
-		runtime.documents.set(targetDocument, count - 1);
-	};
-}
-/**
-* Registers a style and injects it into all registered documents.
-*
-* The hash is used as the deduplication key, so calling this repeatedly with
-* the same hash will not add duplicate style tags to a document.
-* Registered styles are retained for the lifetime of the page so they can be
-* replayed into documents that are registered later.
-*
-* @param hash Stable hash for the transformed CSS.
-* @param css  CSS text to inject.
-*/
-function registerStyle$8(hash, css) {
-	const runtime = getRuntime$8();
-	runtime.styles.set(hash, css);
-	for (const targetDocument of runtime.documents.keys()) injectStyle$8(targetDocument, hash, css);
-}
-registerStyle$8("7caae29f9e", ".e2c3cbe6ada7d785__visually-hidden{border:0;clip-path:inset(50%);height:1px;margin:-1px;overflow:hidden;overflow-wrap:normal;padding:0;position:absolute;width:1px;word-break:normal}");
-var style_module_default$7 = { "visually-hidden": "e2c3cbe6ada7d785__visually-hidden" };
-/**
-* Visually hides content while keeping it accessible to screen readers.
-* Useful when providing context that's only meaningful to assistive technology.
-*
-* Renders a `<div>` by default. Use the `render` prop to swap the
-* underlying element while preserving the visually-hidden behavior.
-*
-* When composing with another component that uses the `render` prop
-* pattern, keep `VisuallyHidden` as the **host** (outer component) and
-* pass the other component via `render`. This keeps the other
-* component's HTML element and semantics intact, while `VisuallyHidden`
-* only adds its hiding styles.
-*/
-const VisuallyHidden = (0, import_element.forwardRef)(function UnforwardedVisuallyHidden({ render, ...restProps }, ref) {
-	return useRender({
-		render,
-		ref,
-		props: mergeProps({ className: style_module_default$7["visually-hidden"] }, restProps, { "data-visually-hidden": "" })
-	});
-});
-
-// packages/ui/build-module/utils/render-slot-with-children.mjs
-/**
-* Fills an optional "slot" element prop with content by cloning it and
-* injecting the given `children`. When `slot` is undefined, the provided
-* `defaultSlot` is used in its place.
-*
-* Shared by overlay `Popup` components for their slot-shaped customization
-* props (e.g. `portal`, `positioner`), so the merge behavior — defaults,
-* children injection — stays consistent across all of them.
-*
-* Callers should type the slot prop as `ReactElement<Omit<Props, 'children'>>`:
-* any subtree passed on the slot element is overwritten by `children`.
-*
-* @param slot        Optional element from the slot prop (e.g. `<Tooltip.Portal … />`
-*                    or `<Tooltip.Positioner … />`). When omitted, `defaultSlot`
-*                    is used. Injected `children` replace any subtree the caller
-*                    may have passed on the slot element.
-* @param defaultSlot Unpopulated default element used when `slot` is omitted
-*                    (e.g. `<Tooltip.Portal />`).
-* @param children    Content to inject as the slot's children (backdrop,
-*                    positioner, popup subtree, etc.).
-*/
-function renderSlotWithChildren(slot, defaultSlot, children) {
-	return (0, import_element.cloneElement)(slot ?? defaultSlot, { children });
-}
-
-// packages/ui/build-module/utils/wp-compat-overlay-slot.mjs
-const STYLE_HASH_ATTRIBUTE$7 = "data-wp-hash";
-/**
-* Returns the shared style runtime registry.
-*
-* The registry is stored on `globalThis` so separately bundled copies of this
-* package can coordinate through the same document and style maps.
-*
-* @return The shared runtime registry.
-*/
-function getRuntime$7() {
-	const globalScope = globalThis;
-	if (globalScope.__wpStyleRuntime) return globalScope.__wpStyleRuntime;
-	globalScope.__wpStyleRuntime = {
-		documents: /* @__PURE__ */ new Map(),
-		styles: /* @__PURE__ */ new Map(),
-		injectedStyles: /* @__PURE__ */ new WeakMap()
-	};
-	if (typeof document !== "undefined") registerDocument$7(document);
-	return globalScope.__wpStyleRuntime;
-}
-/**
-* Checks whether a document already contains a style tag for a hash.
-*
-* @param targetDocument Document to inspect.
-* @param hash           Stable hash for the transformed CSS.
-*
-* @return Whether the style hash already exists in the document.
-*/
-function documentContainsStyleHash$7(targetDocument, hash) {
-	if (!targetDocument.head) return false;
-	for (const style of targetDocument.head.querySelectorAll(`style[${STYLE_HASH_ATTRIBUTE$7}]`)) if (style.getAttribute(STYLE_HASH_ATTRIBUTE$7) === hash) return true;
-	return false;
-}
-/**
-* Injects a registered style into a document, unless that document already
-* contains a style tag for the same hash.
-*
-* @param targetDocument Document to inject the style into.
-* @param hash           Stable hash for the transformed CSS.
-* @param css            CSS text to inject.
-*/
-function injectStyle$7(targetDocument, hash, css) {
-	if (!targetDocument.head) return;
-	const runtime = getRuntime$7();
-	let injectedStyles = runtime.injectedStyles.get(targetDocument);
-	if (!injectedStyles) {
-		injectedStyles = /* @__PURE__ */ new Set();
-		runtime.injectedStyles.set(targetDocument, injectedStyles);
-	}
-	if (injectedStyles.has(hash)) return;
-	if (documentContainsStyleHash$7(targetDocument, hash)) {
-		injectedStyles.add(hash);
-		return;
-	}
-	const style = targetDocument.createElement("style");
-	style.setAttribute(STYLE_HASH_ATTRIBUTE$7, hash);
-	style.appendChild(targetDocument.createTextNode(css));
-	targetDocument.head.appendChild(style);
-	injectedStyles.add(hash);
-}
-/**
-* Registers a document as a style injection target.
-*
-* Existing registered styles are replayed into the document immediately.
-* Documents are reference-counted so multiple providers can safely register the
-* same document without one cleanup removing it while another registration is
-* still active.
-*
-* @param targetDocument Document to receive registered styles.
-* @return Cleanup function that unregisters this document registration.
-*/
-function registerDocument$7(targetDocument) {
-	const runtime = getRuntime$7();
-	runtime.documents.set(targetDocument, (runtime.documents.get(targetDocument) ?? 0) + 1);
-	for (const [hash, css] of runtime.styles) injectStyle$7(targetDocument, hash, css);
-	return () => {
-		const count = runtime.documents.get(targetDocument);
-		if (count === void 0) return;
-		if (count <= 1) {
-			runtime.documents.delete(targetDocument);
-			return;
-		}
-		runtime.documents.set(targetDocument, count - 1);
-	};
-}
-/**
-* Registers a style and injects it into all registered documents.
-*
-* The hash is used as the deduplication key, so calling this repeatedly with
-* the same hash will not add duplicate style tags to a document.
-* Registered styles are retained for the lifetime of the page so they can be
-* replayed into documents that are registered later.
-*
-* @param hash Stable hash for the transformed CSS.
-* @param css  CSS text to inject.
-*/
-function registerStyle$7(hash, css) {
-	const runtime = getRuntime$7();
-	runtime.styles.set(hash, css);
-	for (const targetDocument of runtime.documents.keys()) injectStyle$7(targetDocument, hash, css);
-}
-registerStyle$7("40df669685", "._9e7887c25dedb459__slot{inset:0;isolation:isolate;pointer-events:none;position:fixed;z-index:1000000003}@layer wp-ui{@layer utilities, components, compositions, overrides;@layer utilities{._9e7887c25dedb459__slot>*{pointer-events:auto}}}");
-var wp_compat_overlay_slot_module_default = { "slot": "_9e7887c25dedb459__slot" };
-/**
-* Marker attribute on the compat overlay slot element.
-*/
-const WP_COMPAT_OVERLAY_SLOT_ATTRIBUTE = "data-wp-compat-overlay-slot";
-function resolveOwnerDocument() {
-	return typeof document === "undefined" ? null : document;
-}
-function isInWordPressEnvironment() {
-	let topWp;
-	try {
-		topWp = window.top?.wp;
-	} catch {}
-	const wp = topWp ?? window.wp;
-	return typeof wp?.components === "object" && wp.components !== null;
-}
-let cachedSlot = null;
-function ensureSlotIsAccessible(element) {
-	element.setAttribute("aria-hidden", "false");
-	return element;
-}
-function createSlot(ownerDocument) {
-	const element = ownerDocument.createElement("div");
-	element.setAttribute(WP_COMPAT_OVERLAY_SLOT_ATTRIBUTE, "");
-	if (wp_compat_overlay_slot_module_default.slot) element.classList.add(wp_compat_overlay_slot_module_default.slot);
-	ownerDocument.body.appendChild(element);
-	return element;
-}
-/**
-* Returns the body-level compat overlay slot when the runtime opts in,
-* lazily creating it on first call. Returns `undefined` otherwise — so the
-* return value can be forwarded straight to a `container` prop, leaving the
-* default portal container in effect.
-*
-* Two opt-in paths:
-*
-* - Auto-detected when `window.wp.components` is on the global — the
-*   typical script-loader setup for WordPress plugins and admin screens.
-* - Explicit, via `useEnableWpCompatOverlaySlot()` — for hosts that bundle
-*   `@wordpress/components` (or only `@wordpress/ui`) directly rather than
-*   relying on the global.
-*
-* The slot is a single `<div data-wp-compat-overlay-slot>` appended to the
-* local document's body. Subsequent calls return the same element; if it's
-* been removed it's recreated, and a slot created by another
-* `@wordpress/ui` instance in the same document is adopted rather than
-* duplicated.
-*/
-function getWpCompatOverlaySlot() {
-	if (typeof window === "undefined") return;
-	if (!isInWordPressEnvironment() && window.__wpUiCompatOverlaySlotEnabled !== true) return;
-	const ownerDocument = resolveOwnerDocument();
-	if (!ownerDocument || !ownerDocument.body) return;
-	if (cachedSlot && cachedSlot.ownerDocument === ownerDocument && cachedSlot.isConnected) return ensureSlotIsAccessible(cachedSlot);
-	const existing = ownerDocument.querySelector(`[${WP_COMPAT_OVERLAY_SLOT_ATTRIBUTE}]`);
-	if (existing instanceof HTMLDivElement) {
-		cachedSlot = ensureSlotIsAccessible(existing);
-		return cachedSlot;
-	}
-	if (cachedSlot?.isConnected) cachedSlot.remove();
-	cachedSlot = ensureSlotIsAccessible(createSlot(ownerDocument));
-	return cachedSlot;
-}
-
-// packages/ui/build-module/utils/direction-provider.mjs
-var import_i18n = require_i18n();
-/**
-* Provides WordPress's text direction to Base UI components.
-*/
-function DirectionProvider({ children }) {
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(DirectionProvider$1, {
-		direction: (0, import_i18n.isRTL)() ? "rtl" : "ltr",
-		children
-	});
-}
-
-// packages/ui/build-module/tooltip/portal.mjs
-/**
-* Used to apply custom portal behavior to `Tooltip`'s floating content.
-* `container` defaults to the `@wordpress/ui` compat overlay slot.
-*/
-const Portal = (0, import_element.forwardRef)(function TooltipPortal$1({ container, ...restProps }, ref) {
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(TooltipPortal, {
-		container: container === void 0 ? getWpCompatOverlaySlot() : container,
-		...restProps,
-		ref
-	});
-});
-
-// packages/ui/build-module/tooltip/positioner.mjs
-const STYLE_HASH_ATTRIBUTE$6 = "data-wp-hash";
-/**
-* Returns the shared style runtime registry.
-*
-* The registry is stored on `globalThis` so separately bundled copies of this
-* package can coordinate through the same document and style maps.
-*
-* @return The shared runtime registry.
-*/
-function getRuntime$6() {
-	const globalScope = globalThis;
-	if (globalScope.__wpStyleRuntime) return globalScope.__wpStyleRuntime;
-	globalScope.__wpStyleRuntime = {
-		documents: /* @__PURE__ */ new Map(),
-		styles: /* @__PURE__ */ new Map(),
-		injectedStyles: /* @__PURE__ */ new WeakMap()
-	};
-	if (typeof document !== "undefined") registerDocument$6(document);
-	return globalScope.__wpStyleRuntime;
-}
-/**
-* Checks whether a document already contains a style tag for a hash.
-*
-* @param targetDocument Document to inspect.
-* @param hash           Stable hash for the transformed CSS.
-*
-* @return Whether the style hash already exists in the document.
-*/
-function documentContainsStyleHash$6(targetDocument, hash) {
-	if (!targetDocument.head) return false;
-	for (const style of targetDocument.head.querySelectorAll(`style[${STYLE_HASH_ATTRIBUTE$6}]`)) if (style.getAttribute(STYLE_HASH_ATTRIBUTE$6) === hash) return true;
-	return false;
-}
-/**
-* Injects a registered style into a document, unless that document already
-* contains a style tag for the same hash.
-*
-* @param targetDocument Document to inject the style into.
-* @param hash           Stable hash for the transformed CSS.
-* @param css            CSS text to inject.
-*/
-function injectStyle$6(targetDocument, hash, css) {
-	if (!targetDocument.head) return;
-	const runtime = getRuntime$6();
-	let injectedStyles = runtime.injectedStyles.get(targetDocument);
-	if (!injectedStyles) {
-		injectedStyles = /* @__PURE__ */ new Set();
-		runtime.injectedStyles.set(targetDocument, injectedStyles);
-	}
-	if (injectedStyles.has(hash)) return;
-	if (documentContainsStyleHash$6(targetDocument, hash)) {
-		injectedStyles.add(hash);
-		return;
-	}
-	const style = targetDocument.createElement("style");
-	style.setAttribute(STYLE_HASH_ATTRIBUTE$6, hash);
-	style.appendChild(targetDocument.createTextNode(css));
-	targetDocument.head.appendChild(style);
-	injectedStyles.add(hash);
-}
-/**
-* Registers a document as a style injection target.
-*
-* Existing registered styles are replayed into the document immediately.
-* Documents are reference-counted so multiple providers can safely register the
-* same document without one cleanup removing it while another registration is
-* still active.
-*
-* @param targetDocument Document to receive registered styles.
-* @return Cleanup function that unregisters this document registration.
-*/
-function registerDocument$6(targetDocument) {
-	const runtime = getRuntime$6();
-	runtime.documents.set(targetDocument, (runtime.documents.get(targetDocument) ?? 0) + 1);
-	for (const [hash, css] of runtime.styles) injectStyle$6(targetDocument, hash, css);
-	return () => {
-		const count = runtime.documents.get(targetDocument);
-		if (count === void 0) return;
-		if (count <= 1) {
-			runtime.documents.delete(targetDocument);
-			return;
-		}
-		runtime.documents.set(targetDocument, count - 1);
-	};
-}
-/**
-* Registers a style and injects it into all registered documents.
-*
-* The hash is used as the deduplication key, so calling this repeatedly with
-* the same hash will not add duplicate style tags to a document.
-* Registered styles are retained for the lifetime of the page so they can be
-* replayed into documents that are registered later.
-*
-* @param hash Stable hash for the transformed CSS.
-* @param css  CSS text to inject.
-*/
-function registerStyle$6(hash, css) {
-	const runtime = getRuntime$6();
-	runtime.styles.set(hash, css);
-	for (const targetDocument of runtime.documents.keys()) injectStyle$6(targetDocument, hash, css);
-}
-registerStyle$6("37477070fb", "@layer wp-ui{@layer utilities, components, compositions, overrides;@layer utilities{.ccc29f9575c4c758__box-sizing{box-sizing:border-box;*,:after,:before{box-sizing:inherit}}}}");
-var resets_module_default = { "box-sizing": "ccc29f9575c4c758__box-sizing" };
-registerStyle$6("88d71adb32", "@layer wp-ui{@layer utilities, components, compositions, overrides;@layer components{.fc53d1fc32e5ed51__positioner{z-index:var(--wp-ui-tooltip-z-index,initial)}._93083e29ed74d1c6__popup{background-color:var(--wpds-color-background-surface-neutral-strong,#fff);border:var(--wpds-border-width-xs,1px) solid var(--wpds-color-stroke-surface-neutral,#dbdbdb);border-radius:var(--wpds-border-radius-md,4px);box-shadow:var(--wpds-shadow-outer-sm,0 1px 2px #0000000d,0 2px 3px #0000000a,0 6px 6px #00000008,0 8px 8px #00000005);color:var(--wpds-color-foreground-content-neutral,#1e1e1e);font-family:var(--wpds-typography-font-family-body,-apple-system,system-ui,\"Segoe UI\",\"Roboto\",\"Oxygen-Sans\",\"Ubuntu\",\"Cantarell\",\"Helvetica Neue\",sans-serif);font-size:var(--wpds-typography-font-size-sm,12px);line-height:1.4;max-width:min(var(--available-width),var(--wpds-dimension-surface-width-xs,240px));overflow-wrap:anywhere;padding:var(--wpds-dimension-padding-xs,4px) var(--wpds-dimension-padding-sm,8px)}}}");
-var style_module_default$6 = {
-	"positioner": "fc53d1fc32e5ed51__positioner",
-	"popup": "_93083e29ed74d1c6__popup"
-};
-/**
-* Used to apply custom positioning to `Tooltip`'s floating content.
-*/
-const Positioner = (0, import_element.forwardRef)(function TooltipPositioner$1({ align = "center", className, side = "top", sideOffset = 4, ...props }, ref) {
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(TooltipPositioner, {
-		ref,
-		align,
-		side,
-		sideOffset,
-		...props,
-		className: clsx(resets_module_default["box-sizing"], style_module_default$6.positioner, className)
-	});
-});
-
-// packages/ui/build-module/tooltip/popup.mjs
+// packages/ui/build-module/visually-hidden/style.module.css.mjs
 const STYLE_HASH_ATTRIBUTE$5 = "data-wp-hash";
 /**
 * Returns the shared style runtime registry.
@@ -8049,49 +7791,58 @@ function registerStyle$5(hash, css) {
 	runtime.styles.set(hash, css);
 	for (const targetDocument of runtime.documents.keys()) injectStyle$5(targetDocument, hash, css);
 }
-registerStyle$5("88d71adb32", "@layer wp-ui{@layer utilities, components, compositions, overrides;@layer components{.fc53d1fc32e5ed51__positioner{z-index:var(--wp-ui-tooltip-z-index,initial)}._93083e29ed74d1c6__popup{background-color:var(--wpds-color-background-surface-neutral-strong,#fff);border:var(--wpds-border-width-xs,1px) solid var(--wpds-color-stroke-surface-neutral,#dbdbdb);border-radius:var(--wpds-border-radius-md,4px);box-shadow:var(--wpds-shadow-outer-sm,0 1px 2px #0000000d,0 2px 3px #0000000a,0 6px 6px #00000008,0 8px 8px #00000005);color:var(--wpds-color-foreground-content-neutral,#1e1e1e);font-family:var(--wpds-typography-font-family-body,-apple-system,system-ui,\"Segoe UI\",\"Roboto\",\"Oxygen-Sans\",\"Ubuntu\",\"Cantarell\",\"Helvetica Neue\",sans-serif);font-size:var(--wpds-typography-font-size-sm,12px);line-height:1.4;max-width:min(var(--available-width),var(--wpds-dimension-surface-width-xs,240px));overflow-wrap:anywhere;padding:var(--wpds-dimension-padding-xs,4px) var(--wpds-dimension-padding-sm,8px)}}}");
-var style_module_default$5 = {
-	"positioner": "fc53d1fc32e5ed51__positioner",
-	"popup": "_93083e29ed74d1c6__popup"
-};
-const Popup = (0, import_element.forwardRef)(function TooltipPopup$1({ portal, positioner, children, className, ...props }, ref) {
-	const popupContent = /* @__PURE__ */ (0, import_jsx_runtime.jsx)(TooltipPopup, {
-		ref,
-		className: clsx(style_module_default$5.popup, className),
-		...props,
-		children
-	});
-	const positionedPopup = renderSlotWithChildren(positioner, /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Positioner, {}), popupContent);
-	return renderSlotWithChildren(portal, /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Portal, {}), positionedPopup);
-});
+registerStyle$5("7caae29f9e", ".e2c3cbe6ada7d785__visually-hidden{border:0;clip-path:inset(50%);height:1px;margin:-1px;overflow:hidden;overflow-wrap:normal;padding:0;position:absolute;width:1px;word-break:normal}");
+var style_module_default$4 = { "visually-hidden": "e2c3cbe6ada7d785__visually-hidden" };
 
-// packages/ui/build-module/tooltip/trigger.mjs
-const Trigger = (0, import_element.forwardRef)(function TooltipTrigger$1(props, ref) {
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(TooltipTrigger, {
-		ref,
-		...props
-	});
-});
-
-// packages/ui/build-module/tooltip/root.mjs
+// packages/ui/build-module/visually-hidden/visually-hidden.mjs
 /**
-* `Tooltip` is used to visually show the label of an icon button, or other such
-* interactive controls that don't have a visual text label.
+* Visually hides content while keeping it accessible to screen readers.
+* Useful when providing context that's only meaningful to assistive technology.
 *
-* Tooltip popups are visual-only and not exposed to assistive technologies.
-* The trigger's accessible name (e.g. `aria-label`) is the source of truth
-* for screen reader users. Tooltips are not available on touch devices,
-* and thus should not be used for infotips, descriptions, or dynamic status
-* messages.
+* Renders a `<div>` by default. Use the `render` prop to swap the
+* underlying element while preserving the visually-hidden behavior.
 *
-* @see {@link https://wordpress.github.io/gutenberg/?path=/docs/design-system-components-tooltip-usage-guidelines--docs Usage Guidelines}
-* @see {@link https://wordpress.github.io/gutenberg/?path=/docs/design-system-components-iconbutton--docs IconButton}
+* When composing with another component that uses the `render` prop
+* pattern, keep `VisuallyHidden` as the **host** (outer component) and
+* pass the other component via `render`. This keeps the other
+* component's HTML element and semantics intact, while `VisuallyHidden`
+* only adds its hiding styles.
 */
-function Root(props) {
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(DirectionProvider, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(TooltipRoot, { ...props }) });
+const VisuallyHidden = (0, import_element.forwardRef)(function UnforwardedVisuallyHidden({ render, ...restProps }, ref) {
+	return useRender({
+		render,
+		ref,
+		props: mergeProps({ className: style_module_default$4["visually-hidden"] }, restProps, { "data-visually-hidden": "" })
+	});
+});
+
+// packages/ui/build-module/utils/render-slot-with-children.mjs
+/**
+* Fills an optional "slot" element prop with content by cloning it and
+* injecting the given `children`. When `slot` is undefined, the provided
+* `defaultSlot` is used in its place.
+*
+* Shared by overlay `Popup` components for their slot-shaped customization
+* props (e.g. `portal`, `positioner`), so the merge behavior — defaults,
+* children injection — stays consistent across all of them.
+*
+* Callers should type the slot prop as `ReactElement<Omit<Props, 'children'>>`:
+* any subtree passed on the slot element is overwritten by `children`.
+*
+* @param slot        Optional element from the slot prop (e.g. `<Tooltip.Portal … />`
+*                    or `<Tooltip.Positioner … />`). When omitted, `defaultSlot`
+*                    is used. Injected `children` replace any subtree the caller
+*                    may have passed on the slot element.
+* @param defaultSlot Unpopulated default element used when `slot` is omitted
+*                    (e.g. `<Tooltip.Portal />`).
+* @param children    Content to inject as the slot's children (backdrop,
+*                    positioner, popup subtree, etc.).
+*/
+function renderSlotWithChildren(slot, defaultSlot, children) {
+	return (0, import_element.cloneElement)(slot ?? defaultSlot, { children });
 }
 
-// packages/ui/build-module/stack/stack.mjs
+// packages/ui/build-module/utils/css/wp-compat-overlay-slot.module.css.mjs
 const STYLE_HASH_ATTRIBUTE$4 = "data-wp-hash";
 /**
 * Returns the shared style runtime registry.
@@ -8193,40 +7944,99 @@ function registerStyle$4(hash, css) {
 	runtime.styles.set(hash, css);
 	for (const targetDocument of runtime.documents.keys()) injectStyle$4(targetDocument, hash, css);
 }
-registerStyle$4("67591fa198", "@layer wp-ui{@layer utilities, components, compositions, overrides;@layer components{._8e8e79c1a2eec43b__stack{display:flex}}}");
-var style_module_default$4 = { "stack": "_8e8e79c1a2eec43b__stack" };
-const gapTokens = {
-	xs: "var(--wpds-dimension-gap-xs, 4px)",
-	sm: "var(--wpds-dimension-gap-sm, 8px)",
-	md: "var(--wpds-dimension-gap-md, 12px)",
-	lg: "var(--wpds-dimension-gap-lg, 16px)",
-	xl: "var(--wpds-dimension-gap-xl, 24px)",
-	"2xl": "var(--wpds-dimension-gap-2xl, 32px)",
-	"3xl": "var(--wpds-dimension-gap-3xl, 40px)"
-};
+registerStyle$4("40df669685", "._9e7887c25dedb459__slot{inset:0;isolation:isolate;pointer-events:none;position:fixed;z-index:1000000003}@layer wp-ui{@layer utilities, components, compositions, overrides;@layer utilities{._9e7887c25dedb459__slot>*{pointer-events:auto}}}");
+var wp_compat_overlay_slot_module_default = { "slot": "_9e7887c25dedb459__slot" };
+
+// packages/ui/build-module/utils/wp-compat-overlay-slot.mjs
 /**
-* A flexible layout component using CSS Flexbox for consistent spacing and alignment.
-* Built on design tokens for predictable spacing values.
+* Marker attribute on the compat overlay slot element.
 */
-const Stack = (0, import_element.forwardRef)(function UnforwardedStack({ direction, gap, align, justify, wrap, render, ...props }, ref) {
-	const style = {
-		gap: gap && gapTokens[gap],
-		alignItems: align,
-		justifyContent: justify,
-		flexDirection: direction,
-		flexWrap: wrap
-	};
-	return useRender({
-		render,
-		ref,
-		props: mergeProps(props, {
-			style,
-			className: style_module_default$4.stack
-		})
+const WP_COMPAT_OVERLAY_SLOT_ATTRIBUTE = "data-wp-compat-overlay-slot";
+function resolveOwnerDocument() {
+	return typeof document === "undefined" ? null : document;
+}
+function isInWordPressEnvironment() {
+	let topWp;
+	try {
+		topWp = window.top?.wp;
+	} catch {}
+	const wp = topWp ?? window.wp;
+	return typeof wp?.components === "object" && wp.components !== null;
+}
+let cachedSlot = null;
+function ensureSlotIsAccessible(element) {
+	element.setAttribute("aria-hidden", "false");
+	return element;
+}
+function createSlot(ownerDocument) {
+	const element = ownerDocument.createElement("div");
+	element.setAttribute(WP_COMPAT_OVERLAY_SLOT_ATTRIBUTE, "");
+	if (wp_compat_overlay_slot_module_default.slot) element.classList.add(wp_compat_overlay_slot_module_default.slot);
+	ownerDocument.body.appendChild(element);
+	return element;
+}
+/**
+* Returns the body-level compat overlay slot when the runtime opts in,
+* lazily creating it on first call. Returns `undefined` otherwise — so the
+* return value can be forwarded straight to a `container` prop, leaving the
+* default portal container in effect.
+*
+* Two opt-in paths:
+*
+* - Auto-detected when `window.wp.components` is on the global — the
+*   typical script-loader setup for WordPress plugins and admin screens.
+* - Explicit, via `useEnableWpCompatOverlaySlot()` — for hosts that bundle
+*   `@wordpress/components` (or only `@wordpress/ui`) directly rather than
+*   relying on the global.
+*
+* The slot is a single `<div data-wp-compat-overlay-slot>` appended to the
+* local document's body. Subsequent calls return the same element; if it's
+* been removed it's recreated, and a slot created by another
+* `@wordpress/ui` instance in the same document is adopted rather than
+* duplicated.
+*/
+function getWpCompatOverlaySlot() {
+	if (typeof window === "undefined") return;
+	if (!isInWordPressEnvironment() && window.__wpUiCompatOverlaySlotEnabled !== true) return;
+	const ownerDocument = resolveOwnerDocument();
+	if (!ownerDocument || !ownerDocument.body) return;
+	if (cachedSlot && cachedSlot.ownerDocument === ownerDocument && cachedSlot.isConnected) return ensureSlotIsAccessible(cachedSlot);
+	const existing = ownerDocument.querySelector(`[${WP_COMPAT_OVERLAY_SLOT_ATTRIBUTE}]`);
+	if (existing instanceof HTMLDivElement) {
+		cachedSlot = ensureSlotIsAccessible(existing);
+		return cachedSlot;
+	}
+	if (cachedSlot?.isConnected) cachedSlot.remove();
+	cachedSlot = ensureSlotIsAccessible(createSlot(ownerDocument));
+	return cachedSlot;
+}
+
+// packages/ui/build-module/utils/direction-provider.mjs
+var import_i18n = require_i18n();
+/**
+* Provides WordPress's text direction to Base UI components.
+*/
+function DirectionProvider({ children }) {
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(DirectionProvider$1, {
+		direction: (0, import_i18n.isRTL)() ? "rtl" : "ltr",
+		children
+	});
+}
+
+// packages/ui/build-module/tooltip/portal.mjs
+/**
+* Used to apply custom portal behavior to `Tooltip`'s floating content.
+* `container` defaults to the `@wordpress/ui` compat overlay slot.
+*/
+const Portal = (0, import_element.forwardRef)(function TooltipPortal$1({ container, ...restProps }, ref) {
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(TooltipPortal, {
+		container: container === void 0 ? getWpCompatOverlaySlot() : container,
+		...restProps,
+		ref
 	});
 });
 
-// packages/core-fields/build-module/shared/author/avatar.mjs
+// packages/ui/build-module/tooltip/style.module.scss.mjs
 const STYLE_HASH_ATTRIBUTE$3 = "data-wp-hash";
 /**
 * Returns the shared style runtime registry.
@@ -8328,25 +8138,66 @@ function registerStyle$3(hash, css) {
 	runtime.styles.set(hash, css);
 	for (const targetDocument of runtime.documents.keys()) injectStyle$3(targetDocument, hash, css);
 }
-registerStyle$3("49ace5f3ae", "._4d295b73ac678749__avatar,.bf8e1f291e04c1f4__icon{align-items:center;block-size:1lh;display:flex;flex-shrink:0;inline-size:var(--wpds-dimension-size-2xs,16px);justify-content:center}.bf8e1f291e04c1f4__icon svg{fill:currentColor;flex-shrink:0}.ed2c065460ae4844__name{overflow:hidden;text-overflow:ellipsis}");
+registerStyle$3("88d71adb32", "@layer wp-ui{@layer utilities, components, compositions, overrides;@layer components{.fc53d1fc32e5ed51__positioner{z-index:var(--wp-ui-tooltip-z-index,initial)}._93083e29ed74d1c6__popup{background-color:var(--wpds-color-background-surface-neutral-strong,#fff);border:var(--wpds-border-width-xs,1px) solid var(--wpds-color-stroke-surface-neutral,#dbdbdb);border-radius:var(--wpds-border-radius-md,4px);box-shadow:var(--wpds-shadow-outer-sm,0 1px 2px #0000000d,0 2px 3px #0000000a,0 6px 6px #00000008,0 8px 8px #00000005);color:var(--wpds-color-foreground-content-neutral,#1e1e1e);font-family:var(--wpds-typography-font-family-body,-apple-system,system-ui,\"Segoe UI\",\"Roboto\",\"Oxygen-Sans\",\"Ubuntu\",\"Cantarell\",\"Helvetica Neue\",sans-serif);font-size:var(--wpds-typography-font-size-sm,12px);line-height:1.4;max-width:min(var(--available-width),var(--wpds-dimension-surface-width-xs,240px));overflow-wrap:anywhere;padding:var(--wpds-dimension-padding-xs,4px) var(--wpds-dimension-padding-sm,8px)}}}");
 var style_module_default$3 = {
-	"avatar": "_4d295b73ac678749__avatar",
-	"icon": "bf8e1f291e04c1f4__icon",
-	"name": "ed2c065460ae4844__name"
+	"positioner": "fc53d1fc32e5ed51__positioner",
+	"popup": "_93083e29ed74d1c6__popup"
 };
-function AuthorAvatar({ src, name }) {
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-		className: style_module_default$3.avatar,
-		children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Avatar, {
-			name,
-			src,
-			size: "xs",
-			"aria-hidden": "true"
-		})
+
+// packages/ui/build-module/tooltip/positioner.mjs
+/**
+* Used to apply custom positioning to `Tooltip`'s floating content.
+*/
+const Positioner = (0, import_element.forwardRef)(function TooltipPositioner$1({ align = "center", className, side = "top", sideOffset = 4, ...props }, ref) {
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(TooltipPositioner, {
+		ref,
+		align,
+		side,
+		sideOffset,
+		...props,
+		className: clsx(resets_module_default["box-sizing"], style_module_default$3.positioner, className)
 	});
+});
+
+// packages/ui/build-module/tooltip/popup.mjs
+const Popup = (0, import_element.forwardRef)(function TooltipPopup$1({ portal, positioner, children, className, ...props }, ref) {
+	const popupContent = /* @__PURE__ */ (0, import_jsx_runtime.jsx)(TooltipPopup, {
+		ref,
+		className: clsx(style_module_default$3.popup, className),
+		...props,
+		children
+	});
+	const positionedPopup = renderSlotWithChildren(positioner, /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Positioner, {}), popupContent);
+	return renderSlotWithChildren(portal, /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Portal, {}), positionedPopup);
+});
+
+// packages/ui/build-module/tooltip/trigger.mjs
+const Trigger = (0, import_element.forwardRef)(function TooltipTrigger$1(props, ref) {
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(TooltipTrigger, {
+		ref,
+		...props
+	});
+});
+
+// packages/ui/build-module/tooltip/root.mjs
+/**
+* `Tooltip` is used to visually show the label of an icon button, or other such
+* interactive controls that don't have a visual text label.
+*
+* Tooltip popups are visual-only and not exposed to assistive technologies.
+* The trigger's accessible name (e.g. `aria-label`) is the source of truth
+* for screen reader users. Tooltips are not available on touch devices,
+* and thus should not be used for infotips, descriptions, or dynamic status
+* messages.
+*
+* @see {@link https://wordpress.github.io/gutenberg/?path=/docs/design-system-components-tooltip-usage-guidelines--docs Usage Guidelines}
+* @see {@link https://wordpress.github.io/gutenberg/?path=/docs/design-system-components-iconbutton--docs IconButton}
+*/
+function Root(props) {
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(DirectionProvider, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(TooltipRoot, { ...props }) });
 }
 
-// packages/core-fields/build-module/wp_template/author/view.mjs
+// packages/ui/build-module/stack/style.module.css.mjs
 const STYLE_HASH_ATTRIBUTE$2 = "data-wp-hash";
 /**
 * Returns the shared style runtime registry.
@@ -8448,118 +8299,42 @@ function registerStyle$2(hash, css) {
 	runtime.styles.set(hash, css);
 	for (const targetDocument of runtime.documents.keys()) injectStyle$2(targetDocument, hash, css);
 }
-registerStyle$2("49ace5f3ae", "._4d295b73ac678749__avatar,.bf8e1f291e04c1f4__icon{align-items:center;block-size:1lh;display:flex;flex-shrink:0;inline-size:var(--wpds-dimension-size-2xs,16px);justify-content:center}.bf8e1f291e04c1f4__icon svg{fill:currentColor;flex-shrink:0}.ed2c065460ae4844__name{overflow:hidden;text-overflow:ellipsis}");
-var style_module_default$2 = {
-	"avatar": "_4d295b73ac678749__avatar",
-	"icon": "bf8e1f291e04c1f4__icon",
-	"name": "ed2c065460ae4844__name"
+registerStyle$2("67591fa198", "@layer wp-ui{@layer utilities, components, compositions, overrides;@layer components{._8e8e79c1a2eec43b__stack{display:flex}}}");
+var style_module_default$2 = { "stack": "_8e8e79c1a2eec43b__stack" };
+
+// packages/ui/build-module/stack/stack.mjs
+const gapTokens = {
+	xs: "var(--wpds-dimension-gap-xs, 4px)",
+	sm: "var(--wpds-dimension-gap-sm, 8px)",
+	md: "var(--wpds-dimension-gap-md, 12px)",
+	lg: "var(--wpds-dimension-gap-lg, 16px)",
+	xl: "var(--wpds-dimension-gap-xl, 24px)",
+	"2xl": "var(--wpds-dimension-gap-2xl, 32px)",
+	"3xl": "var(--wpds-dimension-gap-3xl, 40px)"
 };
-function getIconForSource(originalSource) {
-	switch (originalSource) {
-		case "theme": return layout_default;
-		case "plugin": return plugins_default;
-		case "site": return globe_default;
-		default: return comment_author_avatar_default;
-	}
-}
-function TemplateAuthorView({ item }) {
-	const originalSource = item.original_source;
-	const icon = getIconForSource(originalSource);
-	const text = item.author_text;
-	const authorId = item.author;
-	const imageUrl = (0, import_data.useSelect)((select) => {
-		if (originalSource === "site") {
-			const logoId = select(import_core_data.store).getEntityRecord("root", "__unstableBase")?.site_logo;
-			if (!logoId) return;
-			return select(import_core_data.store).getEntityRecord("postType", "attachment", logoId)?.source_url;
-		}
-		if (originalSource !== "user" || !authorId) return;
-		return select(import_core_data.store).getUser(authorId)?.avatar_urls?.[48];
-	}, [originalSource, authorId]);
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Stack, {
-		direction: "row",
-		gap: "xs",
-		align: "flex-start",
-		children: [
-			imageUrl && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(AuthorAvatar, {
-				src: imageUrl,
-				name: text
-			}),
-			!imageUrl && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-				className: style_module_default$2.icon,
-				children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Icon, { icon })
-			}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-				className: style_module_default$2.name,
-				children: text
-			})
-		]
+/**
+* A flexible layout component using CSS Flexbox for consistent spacing and alignment.
+* Built on design tokens for predictable spacing values.
+*/
+const Stack = (0, import_element.forwardRef)(function UnforwardedStack({ direction, gap, align, justify, wrap, render, ...props }, ref) {
+	const style = {
+		gap: gap && gapTokens[gap],
+		alignItems: align,
+		justifyContent: justify,
+		flexDirection: direction,
+		flexWrap: wrap
+	};
+	return useRender({
+		render,
+		ref,
+		props: mergeProps(props, {
+			style,
+			className: style_module_default$2.stack
+		})
 	});
-}
+});
 
-// packages/core-fields/build-module/wp_template/author/get-author-elements.mjs
-/**
-* The authors of the templates or template parts, deduplicated: several of
-* them usually come from the same theme or plugin.
-*
-* @param postType `wp_template` or `wp_template_part`.
-* @return The elements to filter the author by.
-*/
-async function getAuthorElements(postType) {
-	const records = await (0, import_data.resolveSelect)(import_core_data.store).getEntityRecords("postType", postType, {
-		per_page: -1,
-		_fields: "id,author_text"
-	});
-	const seen = /* @__PURE__ */ new Set();
-	const elements = [];
-	for (const record of records ?? []) {
-		const value = record.author_text;
-		if (value && !seen.has(value)) {
-			seen.add(value);
-			elements.push({
-				value,
-				label: value
-			});
-		}
-	}
-	return elements;
-}
-
-// packages/core-fields/build-module/wp_template_part/author/field.mjs
-/**
-* The JavaScript parts of the author field of template parts, which shares
-* the view of the author field of templates; its data is in `field.php`.
-*/
-const fieldExtensions$1 = {
-	getValue: ({ item }) => item.author_text,
-	render: TemplateAuthorView,
-	getElements: () => getAuthorElements("wp_template_part")
-};
-
-// \0wp-global:@wordpress/html-entities
-var require_html_entities = /* @__PURE__ */ __commonJSMin(((exports, module) => {
-	module.exports = window.wp.htmlEntities;
-}));
-
-// packages/core-fields/build-module/shared/title/get-item-title.mjs
-var import_html_entities = require_html_entities();
-/**
-* The decoded title of an entity, whether the REST API returns it as a string or as `rendered` and
-* `raw`.
-*
-* @param item     The entity.
-* @param fallback The title of an entity without one.
-* @return The title.
-*/
-function getItemTitle(item, fallback = (0, import_i18n.__)("(no title)")) {
-	let title = "";
-	if (typeof item.title === "string") title = (0, import_html_entities.decodeEntities)(item.title);
-	else if (item.title && "rendered" in item.title) title = (0, import_html_entities.decodeEntities)(item.title.rendered ?? "");
-	else if (item.title && "raw" in item.title) title = (0, import_html_entities.decodeEntities)(item.title.raw ?? "");
-	return title || fallback;
-}
-
-// packages/core-fields/build-module/shared/title/view.mjs
+// packages/core-fields/build-module/shared/author/style.module.css.mjs
 const STYLE_HASH_ATTRIBUTE$1 = "data-wp-hash";
 /**
 * Returns the shared style runtime registry.
@@ -8661,24 +8436,133 @@ function registerStyle$1(hash, css) {
 	runtime.styles.set(hash, css);
 	for (const targetDocument of runtime.documents.keys()) injectStyle$1(targetDocument, hash, css);
 }
-registerStyle$1("a4585ee5f7", "._6f88745c59f7b1df__title>span:first-child{display:block;flex-grow:0;overflow:hidden;text-decoration:none;text-overflow:ellipsis;white-space:nowrap}.bfcb43aba334e5f0__pattern-title>span:first-child{flex:1}");
+registerStyle$1("49ace5f3ae", "._4d295b73ac678749__avatar,.bf8e1f291e04c1f4__icon{align-items:center;block-size:1lh;display:flex;flex-shrink:0;inline-size:var(--wpds-dimension-size-2xs,16px);justify-content:center}.bf8e1f291e04c1f4__icon svg{fill:currentColor;flex-shrink:0}.ed2c065460ae4844__name{overflow:hidden;text-overflow:ellipsis}");
 var style_module_default$1 = {
-	"title": "_6f88745c59f7b1df__title",
-	"pattern-title": "bfcb43aba334e5f0__pattern-title"
+	"avatar": "_4d295b73ac678749__avatar",
+	"icon": "bf8e1f291e04c1f4__icon",
+	"name": "ed2c065460ae4844__name"
 };
-function BaseTitleView({ item, className, children }) {
-	const renderedTitle = getItemTitle(item);
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Stack, {
-		direction: "row",
-		align: "center",
-		justify: "flex-start",
-		gap: "sm",
-		className: clsx("fields-field__title", style_module_default$1.title, className),
-		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: renderedTitle || (0, import_i18n.__)("(no title)") }), children]
+
+// packages/core-fields/build-module/shared/author/avatar.mjs
+function AuthorAvatar({ src, name }) {
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+		className: style_module_default$1.avatar,
+		children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Avatar, {
+			name,
+			src,
+			size: "xs",
+			"aria-hidden": "true"
+		})
 	});
 }
 
-// packages/core-fields/build-module/shared/title/pattern-view.mjs
+// packages/core-fields/build-module/wp_template/author/view.mjs
+function getIconForSource(originalSource) {
+	switch (originalSource) {
+		case "theme": return layout_default;
+		case "plugin": return plugins_default;
+		case "site": return globe_default;
+		default: return comment_author_avatar_default;
+	}
+}
+function TemplateAuthorView({ item }) {
+	const originalSource = item.original_source;
+	const icon = getIconForSource(originalSource);
+	const text = item.author_text;
+	const authorId = item.author;
+	const imageUrl = (0, import_data.useSelect)((select) => {
+		if (originalSource === "site") {
+			const logoId = select(import_core_data.store).getEntityRecord("root", "__unstableBase")?.site_logo;
+			if (!logoId) return;
+			return select(import_core_data.store).getEntityRecord("postType", "attachment", logoId)?.source_url;
+		}
+		if (originalSource !== "user" || !authorId) return;
+		return select(import_core_data.store).getUser(authorId)?.avatar_urls?.[48];
+	}, [originalSource, authorId]);
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Stack, {
+		direction: "row",
+		gap: "xs",
+		align: "flex-start",
+		children: [
+			imageUrl && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(AuthorAvatar, {
+				src: imageUrl,
+				name: text
+			}),
+			!imageUrl && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+				className: style_module_default$1.icon,
+				children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Icon, { icon })
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+				className: style_module_default$1.name,
+				children: text
+			})
+		]
+	});
+}
+
+// packages/core-fields/build-module/wp_template/author/get-author-elements.mjs
+/**
+* The authors of the templates or template parts, deduplicated: several of
+* them usually come from the same theme or plugin.
+*
+* @param postType `wp_template` or `wp_template_part`.
+* @return The elements to filter the author by.
+*/
+async function getAuthorElements(postType) {
+	const records = await (0, import_data.resolveSelect)(import_core_data.store).getEntityRecords("postType", postType, {
+		per_page: -1,
+		_fields: "id,author_text"
+	});
+	const seen = /* @__PURE__ */ new Set();
+	const elements = [];
+	for (const record of records ?? []) {
+		const value = record.author_text;
+		if (value && !seen.has(value)) {
+			seen.add(value);
+			elements.push({
+				value,
+				label: value
+			});
+		}
+	}
+	return elements;
+}
+
+// packages/core-fields/build-module/wp_template_part/author/field.mjs
+/**
+* The JavaScript parts of the author field of template parts, which shares
+* the view of the author field of templates; its data is in `field.php`.
+*/
+const fieldExtensions$1 = {
+	getValue: ({ item }) => item.author_text,
+	render: TemplateAuthorView,
+	getElements: () => getAuthorElements("wp_template_part")
+};
+
+// \0wp-global:@wordpress/html-entities
+var require_html_entities = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+	module.exports = window.wp.htmlEntities;
+}));
+
+// packages/core-fields/build-module/shared/title/get-item-title.mjs
+var import_html_entities = require_html_entities();
+/**
+* The decoded title of an entity, whether the REST API returns it as a string or as `rendered` and
+* `raw`.
+*
+* @param item     The entity.
+* @param fallback The title of an entity without one.
+* @return The title.
+*/
+function getItemTitle(item, fallback = (0, import_i18n.__)("(no title)")) {
+	let title = "";
+	if (typeof item.title === "string") title = (0, import_html_entities.decodeEntities)(item.title);
+	else if (item.title && "rendered" in item.title) title = (0, import_html_entities.decodeEntities)(item.title.rendered ?? "");
+	else if (item.title && "raw" in item.title) title = (0, import_html_entities.decodeEntities)(item.title.raw ?? "");
+	return title || fallback;
+}
+
+// packages/core-fields/build-module/shared/title/style.module.css.mjs
 const STYLE_HASH_ATTRIBUTE = "data-wp-hash";
 /**
 * Returns the shared style runtime registry.
@@ -8785,6 +8669,21 @@ var style_module_default = {
 	"title": "_6f88745c59f7b1df__title",
 	"pattern-title": "bfcb43aba334e5f0__pattern-title"
 };
+
+// packages/core-fields/build-module/shared/title/view.mjs
+function BaseTitleView({ item, className, children }) {
+	const renderedTitle = getItemTitle(item);
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Stack, {
+		direction: "row",
+		align: "center",
+		justify: "flex-start",
+		gap: "sm",
+		className: clsx("fields-field__title", style_module_default.title, className),
+		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: renderedTitle || (0, import_i18n.__)("(no title)") }), children]
+	});
+}
+
+// packages/core-fields/build-module/shared/title/pattern-view.mjs
 /**
 * The title of a pattern, with a lock icon for the patterns that cannot be
 * edited, shared by the pattern and template part collections.

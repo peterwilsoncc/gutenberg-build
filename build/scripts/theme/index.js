@@ -6649,7 +6649,7 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 		};
 	}
 
-// packages/theme/build-module/theme-provider.mjs
+// packages/theme/build-module/style.module.css.mjs
 	const STYLE_HASH_ATTRIBUTE = "data-wp-hash";
 	/**
 	* Returns the shared style runtime registry.
@@ -6753,6 +6753,8 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 	}
 	registerStyle("a4c4016022", "._469c5f47eb2ba16a__wrapper{display:contents}");
 	var style_module_default = { "wrapper": "_469c5f47eb2ba16a__wrapper" };
+
+// packages/theme/build-module/theme-provider.mjs
 	const rootProviderCountByDocument = /* @__PURE__ */ new WeakMap();
 	/**
 	* Context provider that generates a theme from a set of seed color values and
