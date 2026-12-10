@@ -34941,6 +34941,7 @@ Icon: ButtonIcon });
 			});
 		}
 	}, {
+		attributes: {},
 		supports: {
 			align: [
 				"center",
