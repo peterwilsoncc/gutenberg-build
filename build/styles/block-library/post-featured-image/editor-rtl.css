@@ -132,11 +132,9 @@
 .wp-block-post-featured-image img:where([style*=border-left-width]) {
   border-right-style: solid;
 }
-.wp-block-post-featured-image[style*=height] .components-placeholder {
+.wp-block-post-featured-image .components-placeholder.has-custom-size {
   min-height: 48px;
   min-width: 48px;
-  height: 100%;
-  width: 100%;
 }
 .wp-block-post-featured-image > a {
   pointer-events: none;

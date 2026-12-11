@@ -70698,7 +70698,7 @@ Icon: ButtonIcon });
 		const dimensionWidth = hasDimensionValue(width) ? width : defaultWidth;
 		const placeholder = (content) => {
 			return /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.Placeholder, {
-				className: clsx("block-editor-media-placeholder", borderProps.className),
+				className: clsx("block-editor-media-placeholder", { "has-custom-size": hasDimensionValue(height) || !!aspectRatioStyle }, borderProps.className),
 				withIllustration: true,
 				style: {
 					aspectRatio: aspectRatioStyle,
