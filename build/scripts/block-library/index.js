@@ -36297,6 +36297,7 @@ Icon: ButtonIcon });
 			id: media.id,
 			alt: media?.alt,
 			backgroundType: mediaType,
+			...media.id ? {} : { sizeSlug: void 0 },
 			...mediaType === "video" ? { hasParallax: void 0 } : {}
 		};
 	}
@@ -37801,6 +37802,81 @@ Icon: ButtonIcon });
 		}
 	];
 
+// packages/block-library/build-module/cover/edit/get-media-type-from-url.mjs
+	const IMAGE_EXTENSIONS = [
+		"avif",
+		"bmp",
+		"gif",
+		"heic",
+		"heif",
+		"ico",
+		"jpeg",
+		"jpg",
+		"png",
+		"svg",
+		"webp"
+	];
+	const VIDEO_EXTENSIONS = [
+		"avi",
+		"flv",
+		"m4v",
+		"mov",
+		"mp4",
+		"mpeg",
+		"mpg",
+		"ogv",
+		"webm",
+		"wmv"
+	];
+	/**
+	* Reads the lowercased file extension of a URL, ignoring any query string and
+	* fragment.
+	*
+	* @param url The URL to read.
+	*
+	* @return The extension, or an empty string when the URL has none.
+	*/
+	function getExtension(url) {
+		const filename = (0, import__wp_global_wp$15.getFilename)(url) ?? "";
+		const lastDot = filename.lastIndexOf(".");
+		return lastDot > 0 ? filename.slice(lastDot + 1).toLowerCase() : "";
+	}
+	/**
+	* Resolves whether the URL can be displayed by an image element.
+	*
+	* @param url The URL to load.
+	*
+	* @return Whether the image loaded.
+	*/
+	function canLoadAsImage(url) {
+		return new Promise((resolve) => {
+			const image = new window.Image();
+			image.onload = () => resolve(true);
+			image.onerror = () => resolve(false);
+			image.src = url;
+		});
+	}
+	/**
+	* Determines whether a URL points at an image or a video, so that a background
+	* added from a URL gets the right `backgroundType`.
+	*
+	* The file extension answers this for most URLs. When it doesn't, the URL is
+	* loaded in an image element: that isn't subject to CORS — it is how the block
+	* renders the background anyway — so it also works for media served without
+	* CORS headers, and the browser caches the response for the render that
+	* follows.
+	*
+	* @param url The URL of the media.
+	*
+	* @return Either `image` or `video`.
+	*/
+	async function getMediaTypeFromUrl(url) {
+		const extension = getExtension(url);
+		if (IMAGE_EXTENSIONS.includes(extension)) return IMAGE_BACKGROUND_TYPE;
+		if (VIDEO_EXTENSIONS.includes(extension)) return VIDEO_BACKGROUND_TYPE;
+		return await canLoadAsImage(url) ? IMAGE_BACKGROUND_TYPE : VIDEO_BACKGROUND_TYPE;
+	}
+
 // packages/block-library/build-module/cover/constants.mjs
 	const DEFAULT_MEDIA_SIZE_SLUG$4 = "full";
 
@@ -37910,7 +37986,7 @@ Icon: ButtonIcon });
 
 // packages/block-library/build-module/cover/edit/inspector-controls.mjs
 	const { ResolutionTool: ResolutionTool$3, HTMLElementControl: HTMLElementControl$5 } = unlock$1(import__wp_global_wp$27.privateApis);
-	function CoverInspectorControls({ attributes, setAttributes, clientId, setOverlayColor, coverRef, currentSettings, onSelectMedia, onUploadError, toggleUseFeaturedImage, updateDimRatio, onClearMedia, onOpenEmbedUrlInput, featuredImage, isSelected }) {
+	function CoverInspectorControls({ attributes, setAttributes, clientId, setOverlayColor, coverRef, currentSettings, onSelectMedia, onUploadError, toggleUseFeaturedImage, updateDimRatio, onClearMedia, onSelectURL, onOpenEmbedUrlInput, featuredImage, isSelected }) {
 		const { useFeaturedImage, id, dimRatio, focalPoint, hasParallax, isRepeated, alt, tagName, poster } = attributes;
 		const { isVideoBackground, isImageBackground, mediaElement, url, overlayColor } = currentSettings;
 		const sizeSlug = attributes.sizeSlug || "full";
@@ -37972,6 +38048,7 @@ Icon: ButtonIcon });
 						filename: image?.media_details?.sizes?.full?.file || image?.slug || (0, import__wp_global_wp$15.getFilename)(url),
 						allowedTypes: ALLOWED_MEDIA_TYPES$8,
 						onSelect: onSelectMedia,
+						onSelectURL,
 						onError: onUploadError,
 						onReset: onClearMedia,
 						useFeaturedImage,
@@ -38163,7 +38240,7 @@ Icon: ButtonIcon });
 // packages/block-library/build-module/cover/edit/block-controls.mjs
 	const { cleanEmptyObject: cleanEmptyObject$5 } = unlock$1(import__wp_global_wp$27.privateApis);
 	const FULL_HEIGHT = "100vh";
-	function CoverBlockControls({ attributes, setAttributes, onSelectMedia, currentSettings, toggleUseFeaturedImage, onClearMedia, onOpenEmbedUrlInput, onEditMedia, editMediaButtonRef, showEditMediaButton, isEditMediaDisabled, blockEditingMode }) {
+	function CoverBlockControls({ attributes, setAttributes, onSelectMedia, onSelectURL, currentSettings, toggleUseFeaturedImage, onClearMedia, onOpenEmbedUrlInput, onEditMedia, editMediaButtonRef, showEditMediaButton, isEditMediaDisabled, blockEditingMode }) {
 		const { contentPosition, id, useFeaturedImage, style } = attributes;
 		const { hasInnerBlocks, url } = currentSettings;
 		const [isMinHeightEnabled] = (0, import__wp_global_wp$27.useSettings)("dimensions.minHeight");
@@ -38214,6 +38291,7 @@ Icon: ButtonIcon });
 				mediaURL: url,
 				allowedTypes: ALLOWED_MEDIA_TYPES$8,
 				onSelect: onSelectMedia,
+				onSelectURL,
 				onToggleFeaturedImage: toggleUseFeaturedImage,
 				useFeaturedImage,
 				name: !url ? (0, import__wp_global_wp$20.__)("Add media") : (0, import__wp_global_wp$20.__)("Replace"),
@@ -38231,7 +38309,7 @@ Icon: ButtonIcon });
 	}
 
 // packages/block-library/build-module/cover/edit/cover-placeholder.mjs
-	function CoverPlaceholder({ disableMediaButtons = false, children, onSelectMedia, onError, style, toggleUseFeaturedImage }) {
+	function CoverPlaceholder({ disableMediaButtons = false, children, onSelectMedia, onSelectURL, onError, style, toggleUseFeaturedImage }) {
 		const onFilesPreUpload = (files) => {
 			if (files.length === 1) onSelectMedia({ url: (0, import__wp_global_wp$26.createBlobURL)(files[0]) });
 		};
@@ -38239,6 +38317,7 @@ Icon: ButtonIcon });
 			icon: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$27.BlockIcon, { icon: cover_default }),
 			labels: { title: (0, import__wp_global_wp$20.__)("Cover") },
 			onSelect: onSelectMedia,
+			onSelectURL,
 			allowedTypes: ALLOWED_MEDIA_TYPES$8,
 			disableMediaButtons,
 			onToggleFeaturedImage: toggleUseFeaturedImage,
@@ -39451,6 +39530,18 @@ Icon: ButtonIcon });
 		return findVideoEmbedProvider(url, allowedProviders) !== null;
 	}
 	/**
+	* Finds the embed provider for a given URL if it's an allowed video provider.
+	*
+	* @param url                The URL to check.
+	* @param [allowedProviders] The allowed providers, Defaults to all
+	*                           supported providers.
+	* @return The provider name slug (e.g., 'youtube') or null if not found.
+	*/
+	function getVideoEmbedProvider(url, allowedProviders) {
+		const embedBlock = findVideoEmbedProvider(url, allowedProviders);
+		return embedBlock ? embedBlock.name : null;
+	}
+	/**
 	* Finds a matching video embed block variation for the given URL.
 	*
 	* @param url                The URL to match against provider patterns.
@@ -39680,10 +39771,13 @@ Icon: ButtonIcon });
 			const hasFontSizes = fontSizes?.length > 0;
 			replaceInnerBlocks(clientId, (0, import__wp_global_wp$22.createBlocksFromInnerBlocksTemplate)(getInnerBlocksTemplate({ fontSize: hasFontSizes ? "large" : void 0 })), isBlockSelected(clientId), getSelectedBlocksInitialCaretPosition());
 		};
+		const mediaChangeCountRef = (0, import__wp_global_wp$25.useRef)(0);
 		const onSelectMedia = async (newMedia) => {
+			const changeCount = ++mediaChangeCountRef.current;
 			const mediaAttributes = attributesFromMedia$1(newMedia);
-			const isImage = [newMedia?.type, newMedia?.media_type].includes(IMAGE_BACKGROUND_TYPE);
+			const isImage = mediaAttributes?.backgroundType === IMAGE_BACKGROUND_TYPE;
 			const averageBackgroundColor = await getMediaColor(isImage ? newMedia?.url : void 0);
+			if (changeCount !== mediaChangeCountRef.current) return;
 			const { attributes: currentAttrs, overlayColor: currentOverlay } = getLatestProps();
 			let newOverlayColor = currentOverlay.color;
 			if (!currentAttrs.isUserOverlayColor) {
@@ -39715,7 +39809,29 @@ Icon: ButtonIcon });
 				scaffoldInnerBlocks();
 			});
 		};
+		const onSelectURL = async (enteredURL) => {
+			const trimmedURL = enteredURL.trim();
+			const newURL = (0, import__wp_global_wp$15.getProtocol)(trimmedURL) ? trimmedURL : (0, import__wp_global_wp$15.prependHTTPS)(trimmedURL);
+			if (!newURL || newURL === url) return;
+			const provider = getVideoEmbedProvider(newURL);
+			if (provider) {
+				if (!filteredVideoProviders.includes(provider)) {
+					createErrorNotice((0, import__wp_global_wp$20.__)("Videos from this provider can’t be used as a background for this block. Try a link to a video file instead."), { type: "snackbar" });
+					return;
+				}
+				onSelectEmbedUrl(newURL);
+				return;
+			}
+			const changeCount = ++mediaChangeCountRef.current;
+			const type = await getMediaTypeFromUrl(newURL);
+			if (changeCount !== mediaChangeCountRef.current) return;
+			await onSelectMedia({
+				url: newURL,
+				type
+			});
+		};
 		const onClearMedia = () => {
+			mediaChangeCountRef.current++;
 			let newOverlayColor = overlayColor.color;
 			if (!isUserOverlayColor && overlayColor.color) {
 				newOverlayColor = DEFAULT_OVERLAY_COLOR;
@@ -39759,6 +39875,7 @@ Icon: ButtonIcon });
 			createErrorNotice(message, { type: "snackbar" });
 		};
 		const onSelectEmbedUrl = (embedUrl) => {
+			mediaChangeCountRef.current++;
 			setAttributes({
 				url: embedUrl,
 				backgroundType: EMBED_VIDEO_BACKGROUND_TYPE,
@@ -39897,8 +40014,10 @@ Icon: ButtonIcon });
 		]);
 		const showEditMediaButton = hasNonContentControls && !useFeaturedImage && isImageBackground && !!id && !!url && !isUploadingMedia && !!openMediaEditorModal;
 		const toggleUseFeaturedImage = async () => {
+			const changeCount = ++mediaChangeCountRef.current;
 			const newUseFeaturedImage = !useFeaturedImage;
 			const averageBackgroundColor = newUseFeaturedImage ? await getMediaColor(mediaUrl) : DEFAULT_BACKGROUND_COLOR;
+			if (changeCount !== mediaChangeCountRef.current) return;
 			const { attributes: currentAttrs, overlayColor: currentOverlay } = getLatestProps();
 			const newOverlayColor = !currentAttrs.isUserOverlayColor ? averageBackgroundColor : currentOverlay.color;
 			if (!currentAttrs.isUserOverlayColor) {
@@ -39924,6 +40043,7 @@ Icon: ButtonIcon });
 			attributes,
 			setAttributes,
 			onSelectMedia,
+			onSelectURL,
 			onOpenEmbedUrlInput: openEmbedUrlInput,
 			currentSettings,
 			toggleUseFeaturedImage,
@@ -39946,6 +40066,7 @@ Icon: ButtonIcon });
 			toggleUseFeaturedImage,
 			updateDimRatio: onUpdateDimRatio,
 			onClearMedia,
+			onSelectURL,
 			onOpenEmbedUrlInput: openEmbedUrlInput,
 			featuredImage: media,
 			isSelected
@@ -39997,6 +40118,7 @@ Icon: ButtonIcon });
 				className: clsx("is-placeholder", blockProps.className),
 				children: [resizeListener, /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(CoverPlaceholder, {
 					onSelectMedia,
+					onSelectURL,
 					onError: onUploadError,
 					toggleUseFeaturedImage,
 					children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("div", {
