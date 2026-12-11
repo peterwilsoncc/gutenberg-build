@@ -9312,24 +9312,23 @@ react_dom = __toESM(react_dom, 1);
 			return Number.isInteger(revision) && revision > 0 ? revision : null;
 		});
 		const hasHandledInitialRevisionRef = (0, _wordpress_element.useRef)(false);
-		const { postId, postStatus, currentRevisionId } = (0, _wordpress_data.useSelect)((select) => {
+		const { postId, postStatus, currentRevisionId, isTemplate } = (0, _wordpress_data.useSelect)((select) => {
 			const { getCurrentPost } = select(_wordpress_editor.store);
 			const { getCurrentRevisionId } = unlock(select(_wordpress_editor.store));
-			const post = getCurrentPost();
-			let { id, status, type } = post;
-			const isTemplate = ["wp_template", "wp_template_part"].includes(type);
-			if (isTemplate) id = post.wp_id;
+			const { id, status, type } = getCurrentPost();
+			const _isTemplate = ["wp_template", "wp_template_part"].includes(type);
 			return {
 				postId: id,
 				postStatus: status,
-				currentRevisionId: isTemplate ? null : getCurrentRevisionId()
+				isTemplate: _isTemplate,
+				currentRevisionId: _isTemplate ? null : getCurrentRevisionId()
 			};
 		}, []);
 		const { openRevision } = unlock((0, _wordpress_data.useDispatch)(_wordpress_editor.store));
 		const lastURLWriteTimeRef = (0, _wordpress_element.useRef)(null);
 		const lastPostIdRef = (0, _wordpress_element.useRef)(null);
 		(0, _wordpress_element.useEffect)(() => {
-			if (!postId) return;
+			if (!postId || isTemplate) return;
 			if (initialRevisionId && !hasHandledInitialRevisionRef.current) {
 				hasHandledInitialRevisionRef.current = true;
 				openRevision(initialRevisionId);
@@ -9363,6 +9362,7 @@ react_dom = __toESM(react_dom, 1);
 			postId,
 			postStatus,
 			currentRevisionId,
+			isTemplate,
 			initialRevisionId,
 			openRevision
 		]);
