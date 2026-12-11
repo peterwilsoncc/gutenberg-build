@@ -483,7 +483,8 @@
 				if (!canEditCSS || !isBlockBasedTheme) return [];
 				return [{
 					name: "core/open-styles-css",
-					label: (0, import__wp_global_wp$6.__)("Open custom CSS"),
+					label: (0, import__wp_global_wp$6.__)("Open additional CSS"),
+					keywords: [(0, import__wp_global_wp$6.__)("custom CSS")],
 					category: "view",
 					callback: ({ close }) => {
 						close();
