@@ -97842,7 +97842,7 @@ If there's a particular need for this, please submit a feature request at https:
 		*/
 		const createPageEntity = (0, import__wp_global_wp$29.useCallback)((options) => {
 			if (!userCanCreatePages) return Promise.reject({ message: (0, import__wp_global_wp$30.__)("You do not have permission to create Pages.") });
-			return saveEntityRecord("postType", "page", options);
+			return saveEntityRecord("postType", "page", options, { throwOnError: true });
 		}, [saveEntityRecord, userCanCreatePages]);
 		const allowedBlockTypes = (0, import__wp_global_wp$29.useMemo)(() => {
 			if (hiddenBlockTypes && hiddenBlockTypes.length > 0) return (true === settings.allowedBlockTypes ? blockTypes.map(({ name }) => name) : settings.allowedBlockTypes || []).filter((type) => !hiddenBlockTypes.includes(type));

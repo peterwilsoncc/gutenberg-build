@@ -13446,7 +13446,6 @@
 				title: pageTitle,
 				status: "draft"
 			});
-			if (!page) throw new Error();
 			return {
 				id: page.id,
 				type: page.type,
