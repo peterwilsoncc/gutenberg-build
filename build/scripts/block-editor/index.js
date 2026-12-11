@@ -103178,6 +103178,7 @@ If there's a particular need for this, please submit a feature request at https:
 
 // packages/block-editor/build-module/components/rich-text/event-listeners/input-rules.mjs
 	const { subscribeOwnedListener: subscribeOwnedListener$7 } = unlock$1(import__wp_global_wp$16.privateApis);
+	const LITERAL_TEXT_TAGS = ["code", "kbd"];
 	function findSelection(blocks) {
 		let i = blocks.length;
 		while (i--) {
@@ -103222,8 +103223,9 @@ If there's a particular need for this, please submit a feature request at https:
 			const { inputType, type } = event;
 			const { getValue, onChange, __unstableAllowPrefixTransformations, formatTypes, registry, onReplace } = props.current;
 			if (inputType !== "insertText" && type !== "compositionend") return;
-			if (__unstableAllowPrefixTransformations && inputRule()) return;
 			const value = getValue();
+			if (element.closest(LITERAL_TEXT_TAGS.join()) || value.activeFormats?.some((format) => formatTypes.some(({ name, tagName }) => name === format.type && LITERAL_TEXT_TAGS.includes(tagName)))) return;
+			if (__unstableAllowPrefixTransformations && inputRule()) return;
 			if (onReplace) {
 				const transforms = (0, import__wp_global_wp$24.getBlockTransforms)("from").filter((transform) => transform.type === "input");
 				const transformation = (0, import__wp_global_wp$24.findTransform)(transforms, (item) => item.regExp.test(value.text));
