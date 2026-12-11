@@ -16997,6 +16997,7 @@ const SlugEdit = ({ field, onChange, data }) => {
 	const [permalinkPrefix, permalinkSuffix] = permalinkTemplate.split(PERMALINK_POSTNAME_REGEX);
 	const isEditable = PERMALINK_POSTNAME_REGEX.test(permalinkTemplate) && hasActionLink(data, "wp:action-publish");
 	const permalink = isEditable && slug ? `${permalinkPrefix}${slug}${permalinkSuffix}` : (0, import__wp_global_wp$2.safeDecodeURIComponent)(data.link || "");
+	const permalinkHref = data.link || permalink;
 	const onChangeControl = (0, import__wp_global_wp$14.useCallback)((newValue) => {
 		onChange({ [id]: newValue });
 		setForceEmptyField(!newValue);
@@ -17059,7 +17060,7 @@ const SlugEdit = ({ field, onChange, data }) => {
 					className: style_module_default$2.help,
 					children: [/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("span", { children: (0, import__wp_global_wp$12.__)("Permalink:") }), /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Link, {
 						className: style_module_default$2["help-link"],
-						href: permalink,
+						href: permalinkHref,
 						openInNewTab: true,
 						children: slug ? /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(import__wp_global_ReactJSXRuntime.Fragment, { children: [
 							/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("span", { children: permalinkPrefix }),
