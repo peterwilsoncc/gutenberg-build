@@ -354,7 +354,7 @@
   text-align: center;
 }
 .wp-block-buttons {
-  /* stylelint-disable @stylistic/indentation -- Disable the stylelint rule, otherwise this selector is ugly! */
+  /* stylelint-disable @stylistic/scss/indentation -- Disable the stylelint rule, otherwise this selector is ugly! */
 }
 .wp-block-buttons:not(.is-content-justification-space-between,
 .is-content-justification-space-around,
@@ -362,7 +362,7 @@
 .is-content-justification-right,
 .is-content-justification-left,
 .is-content-justification-center) .wp-block-button.aligncenter {
-  /* stylelint-enable @stylistic/indentation */
+  /* stylelint-enable @stylistic/scss/indentation */
   margin-left: auto;
   margin-right: auto;
   width: 100%;
@@ -5559,7 +5559,7 @@ body.admin-color-fresh {
   color: #313131;
 }
 :root {
-  /* stylelint-disable @stylistic/function-comma-space-after -- We can not use spacing because of WP multi site kses rule. */
+  /* stylelint-disable @stylistic/scss/function-comma-space-after -- We can not use spacing because of WP multi site kses rule. */
 }
 :root .has-vivid-green-cyan-to-vivid-cyan-blue-gradient-background {
   background: linear-gradient(135deg, rgb(0, 208, 132) 0%, rgb(6, 147, 227) 100%);
@@ -5583,7 +5583,7 @@ body.admin-color-fresh {
   background: linear-gradient(135deg, rgb(2, 3, 129) 0%, rgb(40, 116, 252) 100%);
 }
 :root {
-  /* stylelint-enable @stylistic/function-comma-space-after */
+  /* stylelint-enable @stylistic/scss/function-comma-space-after */
   --wp--preset--font-size--normal: 16px;
   --wp--preset--font-size--huge: 42px;
 }

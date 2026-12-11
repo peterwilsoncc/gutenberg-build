@@ -231,7 +231,7 @@ div[data-type="core/button"] {
   box-shadow: none;
 }
 .wp-block-buttons {
-  /* stylelint-disable @stylistic/indentation -- Disable the stylelint rule, otherwise this selector is ugly! */
+  /* stylelint-disable @stylistic/scss/indentation -- Disable the stylelint rule, otherwise this selector is ugly! */
 }
 .wp-block-buttons:not(.is-content-justification-space-between,
 .is-content-justification-space-around,
@@ -239,7 +239,7 @@ div[data-type="core/button"] {
 .is-content-justification-right,
 .is-content-justification-left,
 .is-content-justification-center) .wp-block[data-align=center] {
-  /* stylelint-enable @stylistic/indentation */
+  /* stylelint-enable @stylistic/scss/indentation */
   margin-right: auto;
   margin-left: auto;
   margin-top: 0;
@@ -2876,7 +2876,7 @@ div[data-type="core/post-featured-image"] img {
   color: #313131;
 }
 :root .editor-styles-wrapper {
-  /* stylelint-disable @stylistic/function-comma-space-after -- We can not use spacing because of WP multi site kses rule. */
+  /* stylelint-disable @stylistic/scss/function-comma-space-after -- We can not use spacing because of WP multi site kses rule. */
 }
 :root .editor-styles-wrapper .has-vivid-green-cyan-to-vivid-cyan-blue-gradient-background {
   background: linear-gradient(-135deg, rgb(0, 208, 132) 0%, rgb(6, 147, 227) 100%);
@@ -2900,7 +2900,7 @@ div[data-type="core/post-featured-image"] img {
   background: linear-gradient(-135deg, rgb(2, 3, 129) 0%, rgb(40, 116, 252) 100%);
 }
 :root .editor-styles-wrapper {
-  /* stylelint-enable @stylistic/function-comma-space-after */
+  /* stylelint-enable @stylistic/scss/function-comma-space-after */
 }
 
 :where(.editor-styles-wrapper) .has-regular-font-size {
