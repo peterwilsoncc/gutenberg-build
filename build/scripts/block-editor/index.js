@@ -110722,7 +110722,6 @@ If there's a particular need for this, please submit a feature request at https:
 		const hasMultipleTabs = availableTabs?.length > 1;
 		const blockInspectorAnimationSettings = useBlockInspectorAnimationSettings(blockType);
 		const hasSelectedBlocks = selectedBlockCount > 1;
-		const isBlockStyleStateSelected = !isDefaultBlockStyleState(selectedBlockStyleState);
 		if (hasSelectedBlocks && !isSectionBlockInSelection) return /* @__PURE__ */ (0, react_jsx_runtime.jsxs)("div", {
 			className: "block-editor-block-inspector",
 			children: [/* @__PURE__ */ (0, react_jsx_runtime.jsx)(MultiSelectionInspector, {}), hasMultipleTabs ? /* @__PURE__ */ (0, react_jsx_runtime.jsx)(InspectorControlsTabs, { tabs: availableTabs }) : /* @__PURE__ */ (0, react_jsx_runtime.jsx)(StyleInspectorSlots, {
@@ -110759,8 +110758,7 @@ If there's a particular need for this, please submit a feature request at https:
 				selectedBlockStyleState,
 				showStateOnCanvas,
 				isResponsiveEditing,
-				blockStatesEditingEnabled,
-				isBlockStyleStateSelected
+				blockStatesEditingEnabled
 			})
 		});
 	}
@@ -114438,7 +114436,7 @@ If there's a particular need for this, please submit a feature request at https:
 			}
 		};
 	}
-	function BordersInspectorControl({ label, children, resetAllFilter }) {
+	function BordersInspectorControl({ children, resetAllFilter }) {
 		const attributesResetAllFilter = (0, _wordpress_element.useCallback)((attributes) => {
 			const updatedStyle = resetAllFilter(attributesToStyle(attributes));
 			return {
@@ -114449,7 +114447,6 @@ If there's a particular need for this, please submit a feature request at https:
 		return /* @__PURE__ */ (0, react_jsx_runtime.jsx)(InspectorControls, {
 			group: "border",
 			resetAllFilter: attributesResetAllFilter,
-			label,
 			children
 		});
 	}
@@ -115905,8 +115902,7 @@ If there's a particular need for this, please submit a feature request at https:
 						}
 					};
 					setAttributes({ style: cleanEmptyObject(newStyle) });
-				},
-				settings
+				}
 			})
 		})] });
 	}
