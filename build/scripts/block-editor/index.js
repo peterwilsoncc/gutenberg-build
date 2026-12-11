@@ -91409,7 +91409,7 @@ If there's a particular need for this, please submit a feature request at https:
 				selectedClientIds
 			},
 			children: (fills) => {
-				if (!fills?.length > 0 && !showConvertToGroupButton && !showLockButton) return null;
+				if (!_wordpress_element.Children.count(fills) && !showConvertToGroupButton && !showLockButton) return null;
 				return /* @__PURE__ */ (0, react_jsx_runtime.jsxs)(_wordpress_components.MenuGroup, { children: [
 					showConvertToGroupButton && /* @__PURE__ */ (0, react_jsx_runtime.jsx)(ConvertToGroupButton, {
 						...convertToGroupButtonProps,
