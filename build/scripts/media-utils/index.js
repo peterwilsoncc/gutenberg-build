@@ -31695,26 +31695,26 @@ Icon: ButtonIcon });
 						isCompact: true
 					})
 				}),
-				showTitle && /* @__PURE__ */ (0, react_jsx_runtime.jsx)("div", {
-					className: "dataviews-view-grid__title-actions",
-					children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(ItemClickWrapper, {
-						item,
-						isItemClickable,
-						onClickItem,
-						renderItemLink,
-						className: "dataviews-view-grid__title-field dataviews-title-field",
-						...titleA11yProps,
-						title: titleField?.getValueFormatted({
-							item,
-							field: titleField
-						}) || void 0,
-						children: renderedTitleField
-					})
-				}),
 				/* @__PURE__ */ (0, react_jsx_runtime.jsxs)(Stack, {
 					direction: "column",
 					gap: "xs",
 					children: [
+						showTitle && /* @__PURE__ */ (0, react_jsx_runtime.jsx)("div", {
+							className: "dataviews-view-grid__title-actions",
+							children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(ItemClickWrapper, {
+								item,
+								isItemClickable,
+								onClickItem,
+								renderItemLink,
+								className: "dataviews-view-grid__title-field dataviews-title-field",
+								...titleA11yProps,
+								title: titleField?.getValueFormatted({
+									item,
+									field: titleField
+								}) || void 0,
+								children: renderedTitleField
+							})
+						}),
 						showDescription && descriptionField?.render && /* @__PURE__ */ (0, react_jsx_runtime.jsx)(descriptionField.render, {
 							item,
 							field: descriptionField
@@ -32848,11 +32848,12 @@ Icon: ButtonIcon });
 		const elementRef = (0, _wordpress_element.useRef)(null);
 		const isSelected = selection.includes(id);
 		useIntersectionObserver(elementRef, posinset);
-		const renderedMediaField = mediaField?.render ? /* @__PURE__ */ (0, react_jsx_runtime.jsx)(mediaField.render, {
+		const rendersMediaField = showMedia && mediaField?.render;
+		const renderedMediaField = rendersMediaField ? /* @__PURE__ */ (0, react_jsx_runtime.jsx)(mediaField.render, {
 			item,
 			field: mediaField,
 			config
-		}) : null;
+		}) : /* @__PURE__ */ (0, react_jsx_runtime.jsx)("span", { className: "dataviews-view-picker-grid__media-placeholder" });
 		const renderedTitleField = showTitle && titleField?.render ? /* @__PURE__ */ (0, react_jsx_runtime.jsx)(titleField.render, {
 			item,
 			field: titleField
@@ -32872,11 +32873,11 @@ Icon: ButtonIcon });
 			"aria-selected": isSelected,
 			...selectionProps,
 			children: [
-				showMedia && renderedMediaField && /* @__PURE__ */ (0, react_jsx_runtime.jsx)("div", {
-					className: "dataviews-view-picker-grid__media",
+				/* @__PURE__ */ (0, react_jsx_runtime.jsx)("div", {
+					className: clsx("dataviews-view-picker-grid__media", { "dataviews-view-picker-grid__media--placeholder": !rendersMediaField }),
 					children: renderedMediaField
 				}),
-				showMedia && renderedMediaField && /* @__PURE__ */ (0, react_jsx_runtime.jsx)(DataViewsSelectionCheckbox, {
+				/* @__PURE__ */ (0, react_jsx_runtime.jsx)(DataViewsSelectionCheckbox, {
 					item,
 					selection,
 					onChangeSelection,
@@ -32886,19 +32887,19 @@ Icon: ButtonIcon });
 					"aria-hidden": true,
 					tabIndex: -1
 				}),
-				showTitle && /* @__PURE__ */ (0, react_jsx_runtime.jsx)(Stack, {
-					direction: "row",
-					justify: "space-between",
-					className: "dataviews-view-picker-grid__title-actions",
-					children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)("div", {
-						className: "dataviews-view-picker-grid__title-field dataviews-title-field",
-						children: renderedTitleField
-					})
-				}),
 				/* @__PURE__ */ (0, react_jsx_runtime.jsxs)(Stack, {
 					direction: "column",
 					gap: "xs",
 					children: [
+						showTitle && /* @__PURE__ */ (0, react_jsx_runtime.jsx)(Stack, {
+							direction: "row",
+							justify: "space-between",
+							className: "dataviews-view-picker-grid__title-actions",
+							children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)("div", {
+								className: "dataviews-view-picker-grid__title-field dataviews-title-field",
+								children: renderedTitleField
+							})
+						}),
 						showDescription && descriptionField?.render && /* @__PURE__ */ (0, react_jsx_runtime.jsx)(descriptionField.render, {
 							item,
 							field: descriptionField

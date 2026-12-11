@@ -2209,7 +2209,7 @@ button.font-library__upload-area {
   gap: var(--wpds-dimension-gap-xl, 24px);
   grid-template-rows: max-content;
   grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
-  padding: calc(var(--wpds-border-width-sm, 2px) + var(--wpds-border-width-xs, 1px) + 2 * var(--wpds-border-width-focus, var(--wp-admin-border-width-focus, 2px))) var(--wpds-dimension-padding-2xl, 24px) var(--wpds-dimension-padding-2xl, 24px);
+  padding: calc(var(--wpds-dimension-padding-sm, 8px) + 2 * var(--wpds-border-width-focus, var(--wp-admin-border-width-focus, 2px))) var(--wpds-dimension-padding-2xl, 24px) var(--wpds-dimension-padding-2xl, 24px);
   container-type: inline-size;
 }
 
@@ -2227,7 +2227,7 @@ button.font-library__upload-area {
 }
 
 .dataviews-view-grid {
-  padding: calc(var(--wpds-border-width-sm, 2px) + var(--wpds-border-width-xs, 1px) + 2 * var(--wpds-border-width-focus, var(--wp-admin-border-width-focus, 2px))) var(--wpds-dimension-padding-2xl, 24px) var(--wpds-dimension-padding-2xl, 24px);
+  padding: calc(var(--wpds-dimension-padding-sm, 8px) + 2 * var(--wpds-border-width-focus, var(--wp-admin-border-width-focus, 2px))) var(--wpds-dimension-padding-2xl, 24px) var(--wpds-dimension-padding-2xl, 24px);
   display: flex;
   flex-direction: column;
   gap: var(--wpds-dimension-gap-xl, 24px);
@@ -2261,31 +2261,48 @@ button.font-library__upload-area {
   gap: var(--wpds-dimension-gap-xl, 24px);
 }
 
-.dataviews-view-grid .dataviews-view-grid__row .dataviews-view-grid__row__gridcell {
-  scroll-margin-block: calc(var(--wpds-border-width-sm, 2px) + var(--wpds-border-width-xs, 1px) + 2 * var(--wpds-border-width-focus, var(--wp-admin-border-width-focus, 2px)));
-  border-radius: var(--wpds-border-radius-md, 4px);
-}
-
-.dataviews-view-grid .dataviews-view-grid__row .dataviews-view-grid__row__gridcell[data-focus-visible] {
-  outline: var(--wpds-border-width-focus, var(--wp-admin-border-width-focus, 2px)) solid var(--focus-color, var(--wpds-color-stroke-focus, var(--wp-admin-theme-color, #3858e9)));
-  outline-offset: var(--wpds-border-width-focus, var(--wp-admin-border-width-focus, 2px));
-}
-
-.dataviews-view-grid .dataviews-view-grid__row .dataviews-view-grid__row__gridcell.is-selected[data-focus-visible] {
-  outline-offset: calc(var(--wpds-border-width-sm, 2px) + var(--wpds-border-width-xs, 1px) + var(--wpds-border-width-focus, var(--wp-admin-border-width-focus, 2px)));
-}
-
 .dataviews-view-grid .dataviews-view-grid__card,
 .dataviews-view-grid-infinite-scroll .dataviews-view-grid__card {
+  --dataviews-view-grid-card-selection-outset: var(--wpds-dimension-padding-sm, 8px);
   height: 100%;
   justify-content: flex-start;
   position: relative;
   isolation: isolate;
+  scroll-margin-block: calc(var(--wpds-dimension-padding-sm, 8px) + 2 * var(--wpds-border-width-focus, var(--wp-admin-border-width-focus, 2px)));
+  scroll-margin-top: calc(var(--dataviews-view-grid-sticky-offset, 0px) + var(--wpds-dimension-padding-sm, 8px) + 2 * var(--wpds-border-width-focus, var(--wp-admin-border-width-focus, 2px)));
+  border-radius: var(--wpds-border-radius-md, 4px);
+}
+
+.dataviews-view-grid .dataviews-view-grid__card:is([data-focus-visible], :focus-visible),
+.dataviews-view-grid-infinite-scroll .dataviews-view-grid__card:is([data-focus-visible], :focus-visible) {
+  outline: var(--wpds-border-width-focus, var(--wp-admin-border-width-focus, 2px)) solid var(--focus-color, var(--wpds-color-stroke-focus, var(--wp-admin-theme-color, #3858e9)));
+  outline-offset: var(--wpds-border-width-focus, var(--wp-admin-border-width-focus, 2px));
+}
+
+.dataviews-view-grid .dataviews-view-grid__card.is-selected:is([data-focus-visible], :focus-visible),
+.dataviews-view-grid-infinite-scroll .dataviews-view-grid__card.is-selected:is([data-focus-visible], :focus-visible) {
+  outline-offset: max(var(--dataviews-view-grid-card-selection-outset) + var(--wpds-border-width-focus, var(--wp-admin-border-width-focus, 2px)), 2 * var(--wpds-border-width-focus, var(--wp-admin-border-width-focus, 2px)) + 3 * var(--wpds-border-width-xs, 1px));
+}
+
+.dataviews-view-grid .dataviews-view-grid__card::before,
+.dataviews-view-grid-infinite-scroll .dataviews-view-grid__card::before {
+  content: "";
+  position: absolute;
+  inset: calc(-1 * var(--dataviews-view-grid-card-selection-outset));
+  z-index: -1;
+  border-radius: calc(var(--wpds-border-radius-md, 4px) + min(1000 * var(--wpds-border-radius-md, 4px), var(--dataviews-view-grid-card-selection-outset)));
+}
+
+.dataviews-view-grid .dataviews-view-grid__card.is-selected::before,
+.dataviews-view-grid-infinite-scroll .dataviews-view-grid__card.is-selected::before {
+  background-color: var(--wpds-color-background-interactive-neutral-weak-active, #ececec);
+  outline: var(--wpds-border-width-xs, 1px) solid transparent;
+  outline-offset: calc(2 * var(--wpds-border-width-focus, var(--wp-admin-border-width-focus, 2px)) + var(--wpds-border-width-xs, 1px) - var(--dataviews-view-grid-card-selection-outset));
 }
 
 .dataviews-view-grid .dataviews-view-grid__card .dataviews-view-grid__title-actions,
 .dataviews-view-grid-infinite-scroll .dataviews-view-grid__card .dataviews-view-grid__title-actions {
-  padding: var(--wpds-dimension-padding-sm, 8px) 0 var(--wpds-dimension-padding-xs, 4px);
+  padding-top: var(--wpds-dimension-padding-sm, 8px);
 }
 
 .dataviews-view-grid .dataviews-view-grid__card .dataviews-view-grid__title-field,
@@ -2308,15 +2325,14 @@ button.font-library__upload-area {
   width: fit-content;
 }
 
-.dataviews-view-grid .dataviews-view-grid__card.is-selected .dataviews-view-grid__fields .dataviews-view-grid__field .dataviews-view-grid__field-value,
-.dataviews-view-grid-infinite-scroll .dataviews-view-grid__card.is-selected .dataviews-view-grid__fields .dataviews-view-grid__field .dataviews-view-grid__field-value {
-  color: var(--wpds-color-foreground-content-neutral, #1e1e1e);
+.dataviews-view-grid .dataviews-view-grid__card.is-selected,
+.dataviews-view-grid-infinite-scroll .dataviews-view-grid__card.is-selected {
+  color: var(--wpds-color-foreground-interactive-neutral-active, #1e1e1e);
 }
 
-.dataviews-view-grid .dataviews-view-grid__card.is-selected .dataviews-view-grid__media,
-.dataviews-view-grid-infinite-scroll .dataviews-view-grid__card.is-selected .dataviews-view-grid__media {
-  outline: var(--wpds-border-width-xs, 1px) solid var(--wpds-color-foreground-interactive-neutral, #1e1e1e);
-  outline-offset: var(--wpds-border-width-sm, 2px);
+.dataviews-view-grid .dataviews-view-grid__card.is-selected .dataviews-view-grid__fields .dataviews-view-grid__field .dataviews-view-grid__field-name,
+.dataviews-view-grid-infinite-scroll .dataviews-view-grid__card.is-selected .dataviews-view-grid__fields .dataviews-view-grid__field .dataviews-view-grid__field-name {
+  color: var(--wpds-color-foreground-interactive-neutral-weak-active, #1e1e1e);
 }
 
 .dataviews-view-grid .dataviews-view-grid__card .dataviews-view-grid__media:focus,
@@ -2326,15 +2342,14 @@ button.font-library__upload-area {
   box-shadow: none;
 }
 
-.dataviews-view-grid .dataviews-view-grid__card.is-selected .dataviews-view-grid__media:focus,
-.dataviews-view-grid-infinite-scroll .dataviews-view-grid__card.is-selected .dataviews-view-grid__media:focus {
-  outline-offset: calc(var(--wpds-border-width-sm, 2px) + var(--wpds-border-width-xs, 1px) + var(--wpds-border-width-focus, var(--wp-admin-border-width-focus, 2px)));
-  box-shadow: 0 0 0 var(--wpds-border-width-sm, 2px) var(--wp-dataviews-color-background, var(--wpds-color-background-surface-neutral-strong, #fff)), 0 0 0 calc(var(--wpds-border-width-sm, 2px) + var(--wpds-border-width-xs, 1px)) var(--wpds-color-foreground-interactive-neutral, #1e1e1e);
+.dataviews-view-grid.has-compact-density .dataviews-view-grid__card,
+.dataviews-view-grid-infinite-scroll.has-compact-density .dataviews-view-grid__card {
+  --dataviews-view-grid-card-selection-outset: var(--wpds-dimension-padding-xs, 4px);
 }
 
 .dataviews-view-grid .dataviews-view-grid__media,
 .dataviews-view-grid-infinite-scroll .dataviews-view-grid__media {
-  scroll-margin-block: calc(var(--wpds-border-width-sm, 2px) + var(--wpds-border-width-xs, 1px) + 2 * var(--wpds-border-width-focus, var(--wp-admin-border-width-focus, 2px)));
+  scroll-margin-block: var(--wpds-dimension-padding-sm, 8px);
   width: 100%;
   aspect-ratio: var(--wp-dataviews-media-aspect-ratio, 1/1);
   background-color: var(--wpds-color-background-surface-neutral-strong, #fff);
@@ -2395,9 +2410,9 @@ button.font-library__upload-area {
   line-height: 16px;
 }
 
-.dataviews-view-grid .dataviews-view-grid__fields:not(:empty),
-.dataviews-view-grid-infinite-scroll .dataviews-view-grid__fields:not(:empty) {
-  padding: 0 0 var(--wpds-dimension-padding-md, 12px);
+.dataviews-view-grid .dataviews-view-grid__fields:not(:has(.dataviews-view-grid__field-value:not(:empty))),
+.dataviews-view-grid-infinite-scroll .dataviews-view-grid__fields:not(:has(.dataviews-view-grid__field-value:not(:empty))) {
+  display: none;
 }
 
 .dataviews-view-grid .dataviews-view-grid__fields .dataviews-view-grid__field-value:not(:empty),
@@ -2418,7 +2433,7 @@ button.font-library__upload-area {
   width: 35%;
   min-height: var(--wpds-dimension-size-sm, 24px);
   align-content: center;
-  color: var(--wpds-color-foreground-content-neutral-weak, #6e6e6e);
+  color: var(--wpds-color-foreground-interactive-neutral-weak, #6e6e6e);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -2437,8 +2452,13 @@ button.font-library__upload-area {
   display: none;
 }
 
-.dataviews-view-grid .dataviews-view-grid__badge-fields:not(:empty),
-.dataviews-view-grid-infinite-scroll .dataviews-view-grid__badge-fields:not(:empty) {
+.dataviews-view-grid .dataviews-view-grid__badge-fields:not(:has(> .dataviews-view-grid__field-value > :not(:empty))),
+.dataviews-view-grid-infinite-scroll .dataviews-view-grid__badge-fields:not(:has(> .dataviews-view-grid__field-value > :not(:empty))) {
+  display: none;
+}
+
+.dataviews-view-grid .dataviews-view-grid__badge-fields:has(+ .dataviews-view-grid__fields .dataviews-view-grid__field-value:not(:empty)),
+.dataviews-view-grid-infinite-scroll .dataviews-view-grid__badge-fields:has(+ .dataviews-view-grid__fields .dataviews-view-grid__field-value:not(:empty)) {
   padding-bottom: var(--wpds-dimension-padding-md, 12px);
 }
 
@@ -2539,8 +2559,12 @@ button.font-library__upload-area {
   margin-bottom: var(--wpds-dimension-gap-lg, 16px);
 }
 
+.dataviews-view-grid__bulk-actions-header ~ * {
+  --dataviews-view-grid-sticky-offset: 52px;
+}
+
 .dataviews-view-grid__bulk-actions-header ~ * :focus {
-  scroll-margin-top: calc(52px + var(--wpds-border-width-sm, 2px) + var(--wpds-border-width-xs, 1px) + 2 * var(--wpds-border-width-focus, var(--wp-admin-border-width-focus, 2px)));
+  scroll-margin-top: calc(var(--dataviews-view-grid-sticky-offset) + 2 * var(--wpds-dimension-padding-sm, 8px));
 }
 
 div.dataviews-view-list {
@@ -3266,8 +3290,13 @@ div.dataviews-view-list {
   gap: var(--wpds-dimension-gap-2xl, 32px);
 }
 
+.dataviews-view-picker-grid.has-compact-density .dataviews-view-picker-grid__card {
+  --dataviews-view-picker-grid-card-selection-outset: var(--wpds-dimension-padding-xs, 4px);
+}
+
 .dataviews-view-picker-grid .dataviews-view-picker-grid__card {
-  scroll-margin-block: calc(var(--wpds-border-width-sm, 2px) + var(--wpds-border-width-xs, 1px) + 2 * var(--wpds-border-width-focus, var(--wp-admin-border-width-focus, 2px)));
+  --dataviews-view-picker-grid-card-selection-outset: var(--wpds-dimension-padding-sm, 8px);
+  scroll-margin-block: calc(var(--wpds-dimension-padding-sm, 8px) + 2 * var(--wpds-border-width-focus, var(--wp-admin-border-width-focus, 2px)));
   height: 100%;
   justify-content: flex-start;
   position: relative;
@@ -3275,8 +3304,22 @@ div.dataviews-view-list {
   border-radius: var(--wpds-border-radius-md, 4px);
 }
 
+.dataviews-view-picker-grid .dataviews-view-picker-grid__card::before {
+  content: "";
+  position: absolute;
+  inset: calc(-1 * var(--dataviews-view-picker-grid-card-selection-outset));
+  z-index: -1;
+  border-radius: calc(var(--wpds-border-radius-md, 4px) + min(1000 * var(--wpds-border-radius-md, 4px), var(--dataviews-view-picker-grid-card-selection-outset)));
+}
+
+.dataviews-view-picker-grid .dataviews-view-picker-grid__card.is-selected::before {
+  background-color: var(--wpds-color-background-interactive-neutral-weak-active, #ececec);
+  outline: var(--wpds-border-width-xs, 1px) solid transparent;
+  outline-offset: calc(-2 * var(--wpds-border-width-xs, 1px));
+}
+
 .dataviews-view-picker-grid .dataviews-view-picker-grid__card .dataviews-view-picker-grid__title-actions {
-  padding: var(--wpds-dimension-padding-sm, 8px) 0 var(--wpds-dimension-padding-xs, 4px);
+  padding-top: var(--wpds-dimension-padding-sm, 8px);
 }
 
 .dataviews-view-picker-grid .dataviews-view-picker-grid__card .dataviews-view-picker-grid__title-field {
@@ -3290,13 +3333,12 @@ div.dataviews-view-list {
   width: fit-content;
 }
 
-.dataviews-view-picker-grid .dataviews-view-picker-grid__card.is-selected .dataviews-view-picker-grid__fields .dataviews-view-picker-grid__field .dataviews-view-picker-grid__field-value {
-  color: var(--wpds-color-foreground-content-neutral, #1e1e1e);
+.dataviews-view-picker-grid .dataviews-view-picker-grid__card.is-selected {
+  color: var(--wpds-color-foreground-interactive-neutral-active, #1e1e1e);
 }
 
-.dataviews-view-picker-grid .dataviews-view-picker-grid__card.is-selected .dataviews-view-picker-grid__media {
-  outline: var(--wpds-border-width-xs, 1px) solid var(--wpds-color-foreground-interactive-neutral, #1e1e1e);
-  outline-offset: var(--wpds-border-width-sm, 2px);
+.dataviews-view-picker-grid .dataviews-view-picker-grid__card.is-selected .dataviews-view-picker-grid__fields .dataviews-view-picker-grid__field .dataviews-view-picker-grid__field-name {
+  color: var(--wpds-color-foreground-interactive-neutral-weak-active, #1e1e1e);
 }
 
 .dataviews-view-picker-grid:focus-visible[aria-activedescendant] {
@@ -3308,8 +3350,8 @@ div.dataviews-view-list {
   outline-offset: var(--wpds-border-width-focus, var(--wp-admin-border-width-focus, 2px));
 }
 
-.dataviews-view-picker-grid:focus-visible [data-active-item=true].is-selected:has(.dataviews-view-picker-grid__media) {
-  outline-offset: calc(var(--wpds-border-width-sm, 2px) + var(--wpds-border-width-xs, 1px) + var(--wpds-border-width-focus, var(--wp-admin-border-width-focus, 2px)));
+.dataviews-view-picker-grid:focus-visible [data-active-item=true].is-selected {
+  outline-offset: calc(var(--dataviews-view-picker-grid-card-selection-outset) + var(--wpds-border-width-focus, var(--wp-admin-border-width-focus, 2px)));
 }
 
 .dataviews-view-picker-grid .dataviews-selection-checkbox {
@@ -3325,6 +3367,17 @@ div.dataviews-view-list {
   border-radius: var(--wpds-border-radius-md, 4px);
   overflow: hidden;
   position: relative;
+}
+
+.dataviews-view-picker-grid .dataviews-view-picker-grid__media.dataviews-view-picker-grid__media--placeholder {
+  aspect-ratio: 3/1;
+}
+
+.dataviews-view-picker-grid .dataviews-view-picker-grid__media .dataviews-view-picker-grid__media-placeholder {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--wpds-color-background-surface-neutral, #fcfcfc);
 }
 
 .dataviews-view-picker-grid .dataviews-view-picker-grid__media img {
@@ -3359,8 +3412,8 @@ div.dataviews-view-list {
   line-height: 16px;
 }
 
-.dataviews-view-picker-grid .dataviews-view-picker-grid__fields:not(:empty) {
-  padding: 0 0 var(--wpds-dimension-padding-md, 12px);
+.dataviews-view-picker-grid .dataviews-view-picker-grid__fields:not(:has(.dataviews-view-picker-grid__field-value:not(:empty))) {
+  display: none;
 }
 
 .dataviews-view-picker-grid .dataviews-view-picker-grid__fields .dataviews-view-picker-grid__field-value:not(:empty) {
@@ -3378,7 +3431,7 @@ div.dataviews-view-list {
   width: 35%;
   min-height: var(--wpds-dimension-size-sm, 24px);
   align-content: center;
-  color: var(--wpds-color-foreground-content-neutral-weak, #6e6e6e);
+  color: var(--wpds-color-foreground-interactive-neutral-weak, #6e6e6e);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -3395,7 +3448,11 @@ div.dataviews-view-list {
   display: none;
 }
 
-.dataviews-view-picker-grid .dataviews-view-picker-grid__badge-fields:not(:empty) {
+.dataviews-view-picker-grid .dataviews-view-picker-grid__badge-fields:not(:has(> .dataviews-view-picker-grid__field-value > :not(:empty))) {
+  display: none;
+}
+
+.dataviews-view-picker-grid .dataviews-view-picker-grid__badge-fields:has(+ .dataviews-view-picker-grid__fields .dataviews-view-picker-grid__field-value:not(:empty)) {
   padding-bottom: var(--wpds-dimension-padding-md, 12px);
 }
 
