@@ -1,4 +1,4 @@
-(function(exports, _wordpress_blocks, _wordpress_compose, _wordpress_data, _wordpress_block_editor, _wordpress_server_side_render, _wordpress_i18n, _wordpress_dom, react_jsx_runtime, _wordpress_element, _wordpress_blob, _wordpress_core_data, _wordpress_primitives, _wordpress_components, react, _wordpress_warning, _wordpress_url, _wordpress_html_entities, _wordpress_notices, _wordpress_private_apis, _wordpress_keycodes, _wordpress_deprecated, _wordpress_rich_text, _wordpress_date, _wordpress_hooks, _wordpress_escape_html, _wordpress_style_engine, _wordpress_upload_media, _wordpress_a11y, _wordpress_api_fetch, _wordpress_wordcount, _wordpress_patterns, _wordpress_autop, _wordpress_shortcode, react_dom) {
+(function(exports, _wordpress_blocks, _wordpress_compose, _wordpress_data, _wordpress_block_editor, _wordpress_server_side_render, _wordpress_i18n, _wordpress_dom, react_jsx_runtime, _wordpress_element, _wordpress_blob, _wordpress_core_data, _wordpress_primitives, _wordpress_components, react, _wordpress_warning, _wordpress_url, _wordpress_html_entities, _wordpress_notices, _wordpress_private_apis, _wordpress_keycodes, _wordpress_deprecated, _wordpress_rich_text, _wordpress_date, _wordpress_hooks, _wordpress_escape_html, _wordpress_upload_media, _wordpress_a11y, _wordpress_style_engine, _wordpress_api_fetch, _wordpress_wordcount, _wordpress_patterns, _wordpress_autop, _wordpress_shortcode, react_dom) {
 
 "use strict";
 // \0rolldown/runtime.js
@@ -43640,334 +43640,6 @@ Icon: ButtonIcon });
 		}
 	];
 
-// packages/block-library/build-module/gallery/shared-icon.mjs
-	const sharedIcon = /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_block_editor.BlockIcon, { icon: gallery_default });
-
-// packages/block-library/build-module/image/constants.mjs
-	const LINK_DESTINATION_NONE$1 = "none";
-	const LINK_DESTINATION_MEDIA$1 = "media";
-	const LINK_DESTINATION_ATTACHMENT$1 = "attachment";
-	const LINK_DESTINATION_CUSTOM = "custom";
-	const NEW_TAB_REL = ["noopener"];
-	const ALLOWED_MEDIA_TYPES$7 = ["image"];
-	const SIZED_LAYOUTS = ["flex", "grid"];
-	const DEFAULT_MEDIA_SIZE_SLUG$2 = "full";
-
-// packages/block-library/build-module/image/utils.mjs
-/**
-	* Returns the site's default link destination for newly added images, from the
-	* `image_default_link_type` option.
-	*
-	* @return Block link destination.
-	*/
-	function getDefaultLinkDestination() {
-		switch (window.wp?.media?.view?.settings?.defaultProps?.link) {
-			case "file": return LINK_DESTINATION_MEDIA$1;
-			case "post": return LINK_DESTINATION_ATTACHMENT$1;
-			case LINK_DESTINATION_CUSTOM: return LINK_DESTINATION_CUSTOM;
-			default: return LINK_DESTINATION_NONE$1;
-		}
-	}
-	/**
-	* Evaluates a CSS aspect-ratio property value as a number.
-	*
-	* Degenerate or invalid ratios behave as 'auto'. And 'auto' ratios return NaN.
-	*
-	* @see https://drafts.csswg.org/css-sizing-4/#aspect-ratio
-	*
-	* @param value CSS aspect-ratio property value.
-	* @return Numerical aspect ratio or NaN if invalid.
-	*/
-	function evalAspectRatio(value) {
-		const [width, height = 1] = value.split("/").map(Number);
-		const aspectRatio = width / height;
-		return aspectRatio === 1e400 || aspectRatio === 0 ? NaN : aspectRatio;
-	}
-	function removeNewTabRel(currentRel) {
-		let newRel = currentRel;
-		if (currentRel !== void 0 && newRel) {
-			NEW_TAB_REL.forEach((relVal) => {
-				const regExp = new RegExp("\\b" + relVal + "\\b", "gi");
-				newRel = newRel.replace(regExp, "");
-			});
-			if (newRel !== currentRel) newRel = newRel.trim();
-			if (!newRel) newRel = void 0;
-		}
-		return newRel;
-	}
-	/**
-	* Helper to get the link target settings to be stored.
-	*
-	* @param value          The new link target value.
-	* @param attributes     Block attributes.
-	* @param attributes.rel Image block's rel attribute.
-	*
-	* @return Updated link target settings.
-	*/
-	function getUpdatedLinkTargetSettings(value, { rel }) {
-		const linkTarget = value ? "_blank" : void 0;
-		let updatedRel;
-		if (!linkTarget && !rel) updatedRel = void 0;
-		else updatedRel = removeNewTabRel(rel);
-		return {
-			linkTarget,
-			rel: updatedRel
-		};
-	}
-	/**
-	* Determines new Image block attributes size selection.
-	*
-	* @param image Media file object for gallery image.
-	* @param size  Selected size slug to apply.
-	*/
-	function getImageSizeAttributes(image, size) {
-		const url = image?.media_details?.sizes?.[size]?.source_url;
-		if (url) return {
-			url,
-			width: void 0,
-			height: void 0,
-			sizeSlug: size
-		};
-		return {};
-	}
-	/**
-	* Checks if the file has a valid file type.
-	*
-	* @param file - The file to check.
-	* @return - Returns true if the file has a valid file type, otherwise false.
-	*/
-	function isValidFileType(file) {
-		return ALLOWED_MEDIA_TYPES$7.some((mediaType) => file.type.indexOf(mediaType) === 0);
-	}
-	function mediaPosition({ x, y } = {
-		x: .5,
-		y: .5
-	}) {
-		return `${Math.round(x * 100)}% ${Math.round(y * 100)}%`;
-	}
-
-// packages/block-library/build-module/gallery/utils.mjs
-/**
-	* Determines new href and linkDestination values for an Image block from the
-	* supplied Gallery link destination, or falls back to the Image blocks link.
-	*
-	* @param image                   Gallery image.
-	* @param galleryDestination      Gallery's selected link destination.
-	* @param imageDestination        Image block link destination attribute.
-	* @param attributes              Block attributes.
-	* @param lightboxSetting         Lightbox setting.
-	* @param lightboxSetting.enabled Whether lightbox is enabled.
-	*
-	* @return New attributes to assign to image block.
-	*/
-	function getHrefAndDestination(image, galleryDestination, imageDestination, attributes, lightboxSetting) {
-		switch (imageDestination ? imageDestination : galleryDestination) {
-			case LINK_DESTINATION_MEDIA_WP_CORE:
-			case LINK_DESTINATION_MEDIA$2: return {
-				href: image?.source_url || image?.url,
-				linkDestination: LINK_DESTINATION_MEDIA$1,
-				lightbox: lightboxSetting?.enabled ? {
-					...attributes?.lightbox,
-					enabled: false
-				} : void 0
-			};
-			case LINK_DESTINATION_ATTACHMENT_WP_CORE:
-			case LINK_DESTINATION_ATTACHMENT$2: return {
-				href: image?.link,
-				linkDestination: LINK_DESTINATION_ATTACHMENT$1,
-				lightbox: lightboxSetting?.enabled ? {
-					...attributes?.lightbox,
-					enabled: false
-				} : void 0
-			};
-			case LINK_DESTINATION_LIGHTBOX: return {
-				href: void 0,
-				lightbox: !lightboxSetting?.enabled ? {
-					...attributes?.lightbox,
-					enabled: true
-				} : void 0,
-				linkDestination: LINK_DESTINATION_NONE$1
-			};
-			case LINK_DESTINATION_NONE$2: return {
-				href: void 0,
-				linkDestination: LINK_DESTINATION_NONE$1,
-				lightbox: void 0
-			};
-		}
-		return {};
-	}
-
-// packages/block-library/build-module/gallery/shared.mjs
-	function defaultColumnsNumber(imageCount) {
-		return imageCount ? Math.min(3, imageCount) : 3;
-	}
-	/**
-	* Whether a value is a plain object (and not an array).
-	*
-	* @param value The value to check.
-	* @return Whether the value is a plain object.
-	*/
-	function isObject$2(value) {
-		return !!value && typeof value === "object" && !Array.isArray(value);
-	}
-	/**
-	* Whether the Gallery should use its default Flex layout behavior.
-	*
-	* Gallery blocks created before layout variations existed do not have an
-	* explicit layout attribute. Treat missing and malformed layout data as Flex
-	* so existing galleries keep their current appearance.
-	*
-	* @param layout The Gallery layout attribute.
-	* @return Whether the Gallery uses its Flex layout.
-	*/
-	function isGalleryFlexLayout(layout) {
-		const layoutType = isObject$2(layout) ? layout.type : void 0;
-		return typeof layoutType !== "string" || layoutType === "" || layoutType === "flex";
-	}
-	const pickRelevantMediaFiles$1 = (image, sizeSlug = "large") => {
-		const imageProps = Object.fromEntries(Object.entries(image ?? {}).filter(([key]) => [
-			"alt",
-			"id",
-			"link"
-		].includes(key)));
-		imageProps.url = image?.sizes?.[sizeSlug]?.url || image?.media_details?.sizes?.[sizeSlug]?.source_url || image?.url || image?.source_url;
-		const fullUrl = image?.sizes?.full?.url || image?.media_details?.sizes?.full?.source_url;
-		if (fullUrl) imageProps.fullUrl = fullUrl;
-		return imageProps;
-	};
-	/**
-	* Returns the image attributes for a gallery aspect ratio.
-	*
-	* @param aspectRatio The gallery aspect ratio.
-	* @return The `aspectRatio` and `scale` attributes.
-	*/
-	function getAspectRatioAttributes(aspectRatio) {
-		const hasAspectRatio = !!aspectRatio && aspectRatio !== "auto";
-		return {
-			aspectRatio: hasAspectRatio ? aspectRatio : void 0,
-			scale: hasAspectRatio ? "cover" : void 0
-		};
-	}
-	/**
-	* Returns the attributes that apply the gallery settings to an added image.
-	*
-	* @param gallery    The gallery attributes, with the resolved `linkTo`.
-	* @param attributes The image block attributes.
-	* @param media      The image attachment.
-	* @return The attributes to set on the image block.
-	*/
-	function getImageAttributes(gallery, attributes, media) {
-		const linkTargetAttributes = attributes.linkTarget || attributes.rel ? {
-			linkTarget: attributes.linkTarget,
-			rel: attributes.rel
-		} : getUpdatedLinkTargetSettings(gallery.linkTarget, gallery);
-		return {
-			...pickRelevantMediaFiles$1(media, gallery.sizeSlug),
-			...getHrefAndDestination(media, gallery.linkTo, attributes.linkDestination),
-			...linkTargetAttributes,
-			className: attributes.className || void 0,
-			sizeSlug: gallery.sizeSlug,
-			caption: attributes.caption.length > 0 ? attributes.caption : media.caption?.raw,
-			alt: attributes.alt || media.alt_text,
-			...getAspectRatioAttributes(gallery.aspectRatio)
-		};
-	}
-
-// packages/block-library/build-module/gallery/gallery.mjs
-	function Gallery(props) {
-		const { attributes, isSelected, setAttributes, insertBlocksAfter, blockProps, __unstableLayoutClassNames: layoutClassNames, multiGallerySelection, children } = props;
-		const { align, columns, imageCrop, layout } = attributes;
-		const isFlexLayout = isGalleryFlexLayout(layout);
-		return /* @__PURE__ */ (0, react_jsx_runtime.jsxs)("figure", {
-			...blockProps,
-			className: clsx(blockProps.className, layoutClassNames, "blocks-gallery-grid", {
-				[`align${align}`]: align,
-				[`columns-${columns}`]: isFlexLayout && columns !== void 0,
-				"columns-default": isFlexLayout && columns === void 0,
-				"is-cropped": isFlexLayout && imageCrop
-			}),
-			children: [children, /* @__PURE__ */ (0, react_jsx_runtime.jsx)(Caption, {
-				attributes,
-				setAttributes,
-				isSelected,
-				insertBlocksAfter,
-				showToolbarButton: !multiGallerySelection,
-				className: "blocks-gallery-caption",
-				label: (0, _wordpress_i18n.__)("Gallery caption text"),
-				placeholder: (0, _wordpress_i18n.__)("Add gallery caption")
-			})]
-		});
-	}
-
-// packages/block-library/build-module/gallery/use-get-media.mjs
-	const EMPTY_IMAGE_MEDIA = [];
-	/**
-	* Retrieves the extended media info for each gallery image from the store. This is used to
-	* determine which image size options are available for the current gallery.
-	*
-	* @param innerBlockImages An array of the innerBlock images currently in the gallery.
-	*
-	* @return An array of media info options for each gallery image.
-	*/
-	function useGetMedia(innerBlockImages) {
-		return (0, _wordpress_data.useSelect)((select) => {
-			const imageIds = innerBlockImages.map((imageBlock) => imageBlock.attributes.id).filter((id) => id !== void 0).sort((a, b) => a - b);
-			if (imageIds.length === 0) return EMPTY_IMAGE_MEDIA;
-			return select(_wordpress_core_data.store).getEntityRecords("postType", "attachment", {
-				include: imageIds.join(","),
-				per_page: -1
-			}) ?? EMPTY_IMAGE_MEDIA;
-		}, [innerBlockImages]);
-	}
-
-// packages/block-library/build-module/gallery/use-apply-gallery-settings.mjs
-/**
-	* Applies the gallery settings to images added to the gallery.
-	*
-	* An image block uploads its own file and sets its own size and link, so the
-	* gallery settings can only be applied once the attachment loads.
-	*
-	* @param images               The gallery's image blocks.
-	* @param mediaById            The loaded attachments, by id.
-	* @param buildImageAttributes Returns the attributes to set on an image block.
-	*/
-	function useApplyGallerySettings(images, mediaById, buildImageAttributes) {
-		const { __unstableMarkNextChangeAsNotPersistent, updateBlockAttributes } = (0, _wordpress_data.useDispatch)(_wordpress_block_editor.store);
-		const handledImagesRef = (0, _wordpress_element.useRef)(/* @__PURE__ */ new Set());
-		const applyGallerySettings = (0, _wordpress_compose.useEvent)((blocks) => {
-			const changedAttributes = Object.fromEntries(blocks.map((block) => [block.clientId, {
-				...buildImageAttributes(block.attributes),
-				id: block.attributes.id,
-				align: void 0
-			}]));
-			__unstableMarkNextChangeAsNotPersistent();
-			updateBlockAttributes(blocks.map((block) => block.clientId), changedAttributes, { uniqueByBlock: true });
-		});
-		(0, _wordpress_element.useEffect)(() => {
-			const handledImages = handledImagesRef.current;
-			const clientIds = new Set(images.map((block) => block.clientId));
-			handledImages.forEach((clientId) => {
-				if (!clientIds.has(clientId)) handledImages.delete(clientId);
-			});
-			const newImages = [];
-			images.forEach((block) => {
-				if (handledImages.has(block.clientId)) return;
-				if (block.originalContent) {
-					handledImages.add(block.clientId);
-					return;
-				}
-				if (!mediaById.has(block.attributes.id)) return;
-				handledImages.add(block.clientId);
-				newImages.push(block);
-			});
-			if (newImages.length > 0) applyGallerySettings(newImages);
-		}, [
-			images,
-			mediaById,
-			applyGallerySettings
-		]);
-	}
-
 // packages/global-styles-engine/build-module/utils/object.mjs
 /**
 	* Immutably sets a value inside an object. Like `lodash#set`, but returning a
@@ -44886,12 +44558,21 @@ Icon: ButtonIcon });
 	* @param configOrSettings Global styles config or viewport settings.
 	* @return Responsive media queries keyed by alias.
 	*/
-	function getResponsiveMediaQueries$2(configOrSettings) {
+	function getResponsiveMediaQueries$1(configOrSettings) {
 		const breakpoints = getViewportBreakpoints(configOrSettings);
 		const mediaQueries = {};
 		if (breakpoints.mobile) mediaQueries["@mobile"] = `@media (width <= ${breakpoints.mobile})`;
 		if (breakpoints.tablet) mediaQueries["@tablet"] = breakpoints.mobile ? `@media (${breakpoints.mobile} < width <= ${breakpoints.tablet})` : `@media (width <= ${breakpoints.tablet})`;
 		return mediaQueries;
+	}
+	/**
+	* Returns responsive media query aliases for viewport settings.
+	*
+	* @param viewportSettings Viewport settings.
+	* @return Responsive media queries keyed by alias.
+	*/
+	function getViewportMediaQueries(viewportSettings) {
+		return getResponsiveMediaQueries$1(viewportSettings);
 	}
 
 // packages/global-styles-engine/build-module/utils/transform.mjs
@@ -45382,7 +45063,7 @@ Icon: ButtonIcon });
 	const getNodesWithStyles = (tree, blockSelectors, textClipBaseBlocks) => {
 		const nodes = [];
 		if (!tree?.styles) return nodes;
-		const responsiveMediaQueries = getResponsiveMediaQueries$2(tree);
+		const responsiveMediaQueries = getResponsiveMediaQueries$1(tree);
 		const styles = pickStyleKeys(tree.styles, responsiveMediaQueries);
 		if (styles) nodes.push({
 			styles,
@@ -45694,7 +45375,7 @@ Icon: ButtonIcon });
 			ruleset += "}";
 		}
 		if (options.blockStyles) {
-			const responsiveMediaQueries = getResponsiveMediaQueries$2(tree);
+			const responsiveMediaQueries = getResponsiveMediaQueries$1(tree);
 			nodesWithStyles.forEach((node) => {
 				if (node.isStyleVariation && !options.variationStyles) return;
 				const responsiveNodes = getResponsiveStyleNodes(node, responsiveMediaQueries);
@@ -45808,7 +45489,7 @@ Icon: ButtonIcon });
 		if (isDefaultBlockStyleState(selectedState)) return [];
 		return [selectedState.viewport, selectedState.pseudoState].filter((state) => !!state && state !== DEFAULT_STATE_VALUE);
 	}
-	function getStyleForState$1(style, selectedState) {
+	function getStyleForState$3(style, selectedState) {
 		const path = getStyleStatePath(selectedState);
 		if (!path.length) return style;
 		return getValueFromObjectPath$1(style, path);
@@ -45925,7 +45606,7 @@ Icon: ButtonIcon });
 	}
 	function getStateSlice(layerObject, selectedState) {
 		if (!layerObject) return null;
-		const slice = getStyleForState$1(layerObject, selectedState);
+		const slice = getStyleForState$3(layerObject, selectedState);
 		return slice && typeof slice === "object" && !Array.isArray(slice) ? slice : null;
 	}
 	/**
@@ -46065,7 +45746,7 @@ Icon: ButtonIcon });
 // packages/global-styles-engine/build-module/private-apis.mjs
 	const privateApis$39 = {};
 	lock(privateApis$39, {
-		getResponsiveMediaQueries: getResponsiveMediaQueries$2,
+		getResponsiveMediaQueries: getResponsiveMediaQueries$1,
 		getViewportBreakpoints,
 		getViewportBreakpointValueInPixels,
 		getDuotoneFilter,
@@ -46076,6 +45757,343 @@ Icon: ButtonIcon });
 		transformToStylesWithTextClipBase,
 		isZeroRotation
 	});
+
+// packages/block-library/build-module/gallery/shared-icon.mjs
+	const sharedIcon = /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_block_editor.BlockIcon, { icon: gallery_default });
+
+// packages/block-library/build-module/image/constants.mjs
+	const LINK_DESTINATION_NONE$1 = "none";
+	const LINK_DESTINATION_MEDIA$1 = "media";
+	const LINK_DESTINATION_ATTACHMENT$1 = "attachment";
+	const LINK_DESTINATION_CUSTOM = "custom";
+	const NEW_TAB_REL = ["noopener"];
+	const ALLOWED_MEDIA_TYPES$7 = ["image"];
+	const SIZED_LAYOUTS = ["flex", "grid"];
+	const DEFAULT_MEDIA_SIZE_SLUG$2 = "full";
+
+// packages/block-library/build-module/image/utils.mjs
+/**
+	* Returns the site's default link destination for newly added images, from the
+	* `image_default_link_type` option.
+	*
+	* @return Block link destination.
+	*/
+	function getDefaultLinkDestination() {
+		switch (window.wp?.media?.view?.settings?.defaultProps?.link) {
+			case "file": return LINK_DESTINATION_MEDIA$1;
+			case "post": return LINK_DESTINATION_ATTACHMENT$1;
+			case LINK_DESTINATION_CUSTOM: return LINK_DESTINATION_CUSTOM;
+			default: return LINK_DESTINATION_NONE$1;
+		}
+	}
+	/**
+	* Evaluates a CSS aspect-ratio property value as a number.
+	*
+	* Degenerate or invalid ratios behave as 'auto'. And 'auto' ratios return NaN.
+	*
+	* @see https://drafts.csswg.org/css-sizing-4/#aspect-ratio
+	*
+	* @param value CSS aspect-ratio property value.
+	* @return Numerical aspect ratio or NaN if invalid.
+	*/
+	function evalAspectRatio(value) {
+		const [width, height = 1] = value.split("/").map(Number);
+		const aspectRatio = width / height;
+		return aspectRatio === 1e400 || aspectRatio === 0 ? NaN : aspectRatio;
+	}
+	function removeNewTabRel(currentRel) {
+		let newRel = currentRel;
+		if (currentRel !== void 0 && newRel) {
+			NEW_TAB_REL.forEach((relVal) => {
+				const regExp = new RegExp("\\b" + relVal + "\\b", "gi");
+				newRel = newRel.replace(regExp, "");
+			});
+			if (newRel !== currentRel) newRel = newRel.trim();
+			if (!newRel) newRel = void 0;
+		}
+		return newRel;
+	}
+	/**
+	* Helper to get the link target settings to be stored.
+	*
+	* @param value          The new link target value.
+	* @param attributes     Block attributes.
+	* @param attributes.rel Image block's rel attribute.
+	*
+	* @return Updated link target settings.
+	*/
+	function getUpdatedLinkTargetSettings(value, { rel }) {
+		const linkTarget = value ? "_blank" : void 0;
+		let updatedRel;
+		if (!linkTarget && !rel) updatedRel = void 0;
+		else updatedRel = removeNewTabRel(rel);
+		return {
+			linkTarget,
+			rel: updatedRel
+		};
+	}
+	/**
+	* Determines new Image block attributes size selection.
+	*
+	* @param image Media file object for gallery image.
+	* @param size  Selected size slug to apply.
+	*/
+	function getImageSizeAttributes(image, size) {
+		const url = image?.media_details?.sizes?.[size]?.source_url;
+		if (url) return {
+			url,
+			width: void 0,
+			height: void 0,
+			sizeSlug: size
+		};
+		return {};
+	}
+	/**
+	* Checks if the file has a valid file type.
+	*
+	* @param file - The file to check.
+	* @return - Returns true if the file has a valid file type, otherwise false.
+	*/
+	function isValidFileType(file) {
+		return ALLOWED_MEDIA_TYPES$7.some((mediaType) => file.type.indexOf(mediaType) === 0);
+	}
+	function mediaPosition({ x, y } = {
+		x: .5,
+		y: .5
+	}) {
+		return `${Math.round(x * 100)}% ${Math.round(y * 100)}%`;
+	}
+
+// packages/block-library/build-module/gallery/utils.mjs
+/**
+	* Determines new href and linkDestination values for an Image block from the
+	* supplied Gallery link destination, or falls back to the Image blocks link.
+	*
+	* @param image                   Gallery image.
+	* @param galleryDestination      Gallery's selected link destination.
+	* @param imageDestination        Image block link destination attribute.
+	* @param attributes              Block attributes.
+	* @param lightboxSetting         Lightbox setting.
+	* @param lightboxSetting.enabled Whether lightbox is enabled.
+	*
+	* @return New attributes to assign to image block.
+	*/
+	function getHrefAndDestination(image, galleryDestination, imageDestination, attributes, lightboxSetting) {
+		switch (imageDestination ? imageDestination : galleryDestination) {
+			case LINK_DESTINATION_MEDIA_WP_CORE:
+			case LINK_DESTINATION_MEDIA$2: return {
+				href: image?.source_url || image?.url,
+				linkDestination: LINK_DESTINATION_MEDIA$1,
+				lightbox: lightboxSetting?.enabled ? {
+					...attributes?.lightbox,
+					enabled: false
+				} : void 0
+			};
+			case LINK_DESTINATION_ATTACHMENT_WP_CORE:
+			case LINK_DESTINATION_ATTACHMENT$2: return {
+				href: image?.link,
+				linkDestination: LINK_DESTINATION_ATTACHMENT$1,
+				lightbox: lightboxSetting?.enabled ? {
+					...attributes?.lightbox,
+					enabled: false
+				} : void 0
+			};
+			case LINK_DESTINATION_LIGHTBOX: return {
+				href: void 0,
+				lightbox: !lightboxSetting?.enabled ? {
+					...attributes?.lightbox,
+					enabled: true
+				} : void 0,
+				linkDestination: LINK_DESTINATION_NONE$1
+			};
+			case LINK_DESTINATION_NONE$2: return {
+				href: void 0,
+				linkDestination: LINK_DESTINATION_NONE$1,
+				lightbox: void 0
+			};
+		}
+		return {};
+	}
+
+// packages/block-library/build-module/gallery/shared.mjs
+	function defaultColumnsNumber(imageCount) {
+		return imageCount ? Math.min(3, imageCount) : 3;
+	}
+	/**
+	* Whether a value is a plain object (and not an array).
+	*
+	* @param value The value to check.
+	* @return Whether the value is a plain object.
+	*/
+	function isObject$2(value) {
+		return !!value && typeof value === "object" && !Array.isArray(value);
+	}
+	/**
+	* Whether the Gallery should use its default Flex layout behavior.
+	*
+	* Gallery blocks created before layout variations existed do not have an
+	* explicit layout attribute. Treat missing and malformed layout data as Flex
+	* so existing galleries keep their current appearance.
+	*
+	* @param layout The Gallery layout attribute.
+	* @return Whether the Gallery uses its Flex layout.
+	*/
+	function isGalleryFlexLayout(layout) {
+		const layoutType = isObject$2(layout) ? layout.type : void 0;
+		return typeof layoutType !== "string" || layoutType === "" || layoutType === "flex";
+	}
+	const pickRelevantMediaFiles$1 = (image, sizeSlug = "large") => {
+		const imageProps = Object.fromEntries(Object.entries(image ?? {}).filter(([key]) => [
+			"alt",
+			"id",
+			"link"
+		].includes(key)));
+		imageProps.url = image?.sizes?.[sizeSlug]?.url || image?.media_details?.sizes?.[sizeSlug]?.source_url || image?.url || image?.source_url;
+		const fullUrl = image?.sizes?.full?.url || image?.media_details?.sizes?.full?.source_url;
+		if (fullUrl) imageProps.fullUrl = fullUrl;
+		return imageProps;
+	};
+	/**
+	* Returns the image attributes for a gallery aspect ratio.
+	*
+	* @param aspectRatio The gallery aspect ratio.
+	* @return The `aspectRatio` and `scale` attributes.
+	*/
+	function getAspectRatioAttributes(aspectRatio) {
+		const hasAspectRatio = !!aspectRatio && aspectRatio !== "auto";
+		return {
+			aspectRatio: hasAspectRatio ? aspectRatio : void 0,
+			scale: hasAspectRatio ? "cover" : void 0
+		};
+	}
+	/**
+	* Returns the attributes that apply the gallery settings to an added image.
+	*
+	* @param gallery    The gallery attributes, with the resolved `linkTo`.
+	* @param attributes The image block attributes.
+	* @param media      The image attachment.
+	* @return The attributes to set on the image block.
+	*/
+	function getImageAttributes(gallery, attributes, media) {
+		const linkTargetAttributes = attributes.linkTarget || attributes.rel ? {
+			linkTarget: attributes.linkTarget,
+			rel: attributes.rel
+		} : getUpdatedLinkTargetSettings(gallery.linkTarget, gallery);
+		return {
+			...pickRelevantMediaFiles$1(media, gallery.sizeSlug),
+			...getHrefAndDestination(media, gallery.linkTo, attributes.linkDestination),
+			...linkTargetAttributes,
+			className: attributes.className || void 0,
+			sizeSlug: gallery.sizeSlug,
+			caption: attributes.caption.length > 0 ? attributes.caption : media.caption?.raw,
+			alt: attributes.alt || media.alt_text,
+			...getAspectRatioAttributes(gallery.aspectRatio)
+		};
+	}
+
+// packages/block-library/build-module/gallery/gallery.mjs
+	function Gallery(props) {
+		const { attributes, isSelected, setAttributes, insertBlocksAfter, blockProps, __unstableLayoutClassNames: layoutClassNames, multiGallerySelection, children } = props;
+		const { align, columns, imageCrop, layout } = attributes;
+		const isFlexLayout = isGalleryFlexLayout(layout);
+		return /* @__PURE__ */ (0, react_jsx_runtime.jsxs)("figure", {
+			...blockProps,
+			className: clsx(blockProps.className, layoutClassNames, "blocks-gallery-grid", {
+				[`align${align}`]: align,
+				[`columns-${columns}`]: isFlexLayout && columns !== void 0,
+				"columns-default": isFlexLayout && columns === void 0,
+				"is-cropped": isFlexLayout && imageCrop
+			}),
+			children: [children, /* @__PURE__ */ (0, react_jsx_runtime.jsx)(Caption, {
+				attributes,
+				setAttributes,
+				isSelected,
+				insertBlocksAfter,
+				showToolbarButton: !multiGallerySelection,
+				className: "blocks-gallery-caption",
+				label: (0, _wordpress_i18n.__)("Gallery caption text"),
+				placeholder: (0, _wordpress_i18n.__)("Add gallery caption")
+			})]
+		});
+	}
+
+// packages/block-library/build-module/gallery/use-get-media.mjs
+	const EMPTY_IMAGE_MEDIA = [];
+	/**
+	* Retrieves the extended media info for each gallery image from the store. This is used to
+	* determine which image size options are available for the current gallery.
+	*
+	* @param innerBlockImages An array of the innerBlock images currently in the gallery.
+	*
+	* @return An array of media info options for each gallery image.
+	*/
+	function useGetMedia(innerBlockImages) {
+		return (0, _wordpress_data.useSelect)((select) => {
+			const imageIds = innerBlockImages.map((imageBlock) => imageBlock.attributes.id).filter((id) => id !== void 0).sort((a, b) => a - b);
+			if (imageIds.length === 0) return EMPTY_IMAGE_MEDIA;
+			return select(_wordpress_core_data.store).getEntityRecords("postType", "attachment", {
+				include: imageIds.join(","),
+				per_page: -1
+			}) ?? EMPTY_IMAGE_MEDIA;
+		}, [innerBlockImages]);
+	}
+
+// packages/block-library/build-module/gallery/use-apply-gallery-settings.mjs
+/**
+	* Applies the gallery settings to images added to the gallery.
+	*
+	* An image block uploads its own file and sets its own size and link, so the
+	* gallery settings can only be applied once the attachment loads.
+	*
+	* @param images               The gallery's image blocks.
+	* @param mediaById            The loaded attachments, by id.
+	* @param buildImageAttributes Returns the attributes to set on an image block.
+	*/
+	function useApplyGallerySettings(images, mediaById, buildImageAttributes) {
+		const { __unstableMarkNextChangeAsNotPersistent, updateBlockAttributes } = (0, _wordpress_data.useDispatch)(_wordpress_block_editor.store);
+		const handledImagesRef = (0, _wordpress_element.useRef)(/* @__PURE__ */ new Set());
+		const applyGallerySettings = (0, _wordpress_compose.useEvent)((blocks) => {
+			const changedAttributes = Object.fromEntries(blocks.map((block) => [block.clientId, {
+				...buildImageAttributes(block.attributes),
+				id: block.attributes.id,
+				align: void 0
+			}]));
+			__unstableMarkNextChangeAsNotPersistent();
+			updateBlockAttributes(blocks.map((block) => block.clientId), changedAttributes, { uniqueByBlock: true });
+		});
+		(0, _wordpress_element.useEffect)(() => {
+			const handledImages = handledImagesRef.current;
+			const clientIds = new Set(images.map((block) => block.clientId));
+			handledImages.forEach((clientId) => {
+				if (!clientIds.has(clientId)) handledImages.delete(clientId);
+			});
+			const newImages = [];
+			images.forEach((block) => {
+				if (handledImages.has(block.clientId)) return;
+				if (block.originalContent) {
+					handledImages.add(block.clientId);
+					return;
+				}
+				if (!mediaById.has(block.attributes.id)) return;
+				handledImages.add(block.clientId);
+				newImages.push(block);
+			});
+			if (newImages.length > 0) applyGallerySettings(newImages);
+		}, [
+			images,
+			mediaById,
+			applyGallerySettings
+		]);
+	}
+
+// packages/block-library/build-module/utils/image-caption-position.mjs
+	function isValidImageCaptionPosition(value) {
+		return value === "overlay" || value === "outside";
+	}
+	function getGalleryCaptionPosition(basePosition, viewportPosition) {
+		if (isValidImageCaptionPosition(viewportPosition)) return viewportPosition;
+		return basePosition === "outside" ? "outside" : "overlay";
+	}
 
 // packages/block-library/build-module/gallery/responsive-styles.mjs
 	function isObject$1(value) {
@@ -46151,7 +46169,7 @@ Icon: ButtonIcon });
 		const wrapperSelector = `${imageSelector} > div:not(.components-drop-zone)`;
 		const linkSelector = `${imageSelector} > a`;
 		const mediaSelector = `${imageSelector} a,${imageSelector} img`;
-		if (imageCrop) return `${imageSelector}{align-self:inherit !important;margin-bottom:0 !important;}${wrapperSelector},${linkSelector}{display:flex !important;}${mediaSelector}{width:100% !important;flex:1 0 0% !important;height:100% !important;object-fit:cover !important;}`;
+		if (imageCrop) return `${imageSelector}{align-self:inherit !important;margin-bottom:0 !important;}${wrapperSelector},${linkSelector}{display:flex !important;}${mediaSelector}{width:100% !important;flex:var(--wp--gallery-image-crop-flex, 1 0 0%) !important;height:var(--wp--gallery-image-crop-height, 100%) !important;object-fit:cover !important;}`;
 		return `${imageSelector}{align-self:auto !important;margin-top:0 !important;margin-bottom:auto !important;}${wrapperSelector}{display:block !important;}${linkSelector}{display:inline-block !important;}${mediaSelector}{width:auto !important;flex:0 1 auto !important;height:auto !important;object-fit:fill !important;}`;
 	}
 	function getAspectRatioCSS(selector, aspectRatio) {
@@ -46177,12 +46195,12 @@ Icon: ButtonIcon });
 			if (isValidGalleryColumns(viewportStyle.columns)) css += getColumnsCSS(selector, viewportStyle.columns);
 			if (typeof viewportStyle.imageCrop === "boolean") css += getImageCropCSS(selector, viewportStyle.imageCrop);
 			if (isValidGalleryAspectRatio(viewportStyle.aspectRatio)) css += getAspectRatioCSS(selector, viewportStyle.aspectRatio);
+			if (isValidImageCaptionPosition(viewportStyle.captionPosition)) css += `${getGallerySelector(selector)}{--wp--gallery-caption-position:${viewportStyle.captionPosition} !important;}`;
 			return css ? `${mediaQuery}{${css}}` : "";
 		}).join("");
 	}
 
 // packages/block-library/build-module/gallery/gallery-styles.mjs
-	const { getResponsiveMediaQueries: getResponsiveMediaQueries$1 } = unlock$1(privateApis$39);
 	const { globalStylesDataKey } = unlock$1(_wordpress_block_editor.privateApis);
 	const GALLERY_BLOCK_NAME = "core/gallery";
 	const FALLBACK_VALUE = `var( --wp--style--gallery-gap-default, var( --gallery-block--gutter-size, var( --wp--style--block-gap, 0.5em ) ) )`;
@@ -46203,15 +46221,14 @@ Icon: ButtonIcon });
 	* viewport CSS.
 	*
 	* @param props
-	* @param props.style        Gallery block style attribute.
-	* @param props.clientId     Gallery block client ID.
-	* @param props.isFlexLayout Whether the Gallery uses the Flex layout.
+	* @param props.style                  Gallery block style attribute.
+	* @param props.clientId               Gallery block client ID.
+	* @param props.isFlexLayout           Whether the Gallery uses the Flex layout.
+	* @param props.responsiveMediaQueries Map of viewport keys to media queries.
 	*/
-	function GalleryStyles({ style, clientId, isFlexLayout }) {
+	function GalleryStyles({ style, clientId, isFlexLayout, responsiveMediaQueries }) {
 		const selector = `.wp-block-gallery-${clientId}`;
-		const [viewportSettings] = (0, _wordpress_block_editor.useSettings)("viewport");
 		const globalStyles = (0, _wordpress_data.useSelect)((select) => select(_wordpress_block_editor.store).getSettings()?.[globalStylesDataKey], []);
-		const responsiveMediaQueries = getResponsiveMediaQueries$1(viewportSettings);
 		let css = "";
 		if (isFlexLayout) {
 			const globalGalleryStyles = globalStyles?.blocks?.[GALLERY_BLOCK_NAME] || {};
@@ -46229,6 +46246,27 @@ Icon: ButtonIcon });
 		css += getGalleryResponsiveCSS(selector, style, responsiveMediaQueries);
 		(0, _wordpress_block_editor.useStyleOverride)({ css });
 		return null;
+	}
+
+// packages/block-library/build-module/utils/image-caption-position-control.mjs
+	function ImageCaptionPositionControl({ value, onChange, help, disabled }) {
+		return /* @__PURE__ */ (0, react_jsx_runtime.jsxs)(_wordpress_components.__experimentalToggleGroupControl, {
+			label: (0, _wordpress_i18n.__)("Image caption position"),
+			value,
+			disabled,
+			onChange: (nextValue) => {
+				if (isValidImageCaptionPosition(nextValue)) onChange(nextValue);
+			},
+			help,
+			isBlock: true,
+			children: [/* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.__experimentalToggleGroupControlOption, {
+				value: "overlay",
+				label: (0, _wordpress_i18n._x)("Overlay", "Image caption position")
+			}), /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.__experimentalToggleGroupControlOption, {
+				value: "outside",
+				label: (0, _wordpress_i18n.__)("Outside image")
+			})]
+		});
 	}
 
 // packages/block-library/build-module/gallery/order-options.mjs
@@ -46585,10 +46623,9 @@ Icon: ButtonIcon });
 			return options;
 		}, []);
 	}
-	function GalleryControls({ attributes, setAttributes, clientId, viewport, innerBlockImages, mediaById, dynamic, updateInnerImages, appliedSort, setAppliedSort, multiGallerySelection }) {
-		const { navigationButtonType, columns, imageCrop, randomOrder, linkTarget, linkTo, sizeSlug, aspectRatio, layout } = attributes;
+	function GalleryControls({ attributes, setAttributes, clientId, viewport, innerBlockImages, mediaById, dynamic, updateInnerImages, appliedSort, setAppliedSort, multiGallerySelection, showFlexLayoutControls }) {
+		const { navigationButtonType, columns, captionPosition, imageCrop, randomOrder, linkTarget, linkTo, sizeSlug, aspectRatio } = attributes;
 		const isDynamic = !!attributes.dynamicContent;
-		const isFlexLayout = isGalleryFlexLayout(layout);
 		const isViewportStyleState = !!viewport;
 		const [lightboxSetting, defaultRatios, themeRatios, showDefaultRatios] = (0, _wordpress_block_editor.useSettings)("blocks.core/image.lightbox", "dimensions.aspectRatios.default", "dimensions.aspectRatios.theme", "dimensions.defaultAspectRatios");
 		const imageSizes = (0, _wordpress_data.useSelect)((select) => select(_wordpress_block_editor.store).getSettings().imageSizes, []);
@@ -46618,9 +46655,11 @@ Icon: ButtonIcon });
 		const activeAspectRatio = hasViewportAspectRatio ? viewportStyle.aspectRatio : baseAspectRatio;
 		const aspectRatioItems = addUnavailableItem(aspectRatioOptions, activeAspectRatio);
 		const canSetAspectRatio = !multiGallerySelection && (aspectRatioItems.length > 1 || hasViewportAspectRatio);
-		if (isViewportStyleState && !(isFlexLayout || canSetAspectRatio)) return null;
 		const baseColumns = isValidGalleryColumns(columns) ? columns : void 0;
 		const baseImageCrop = typeof imageCrop === "boolean" ? imageCrop : true;
+		const baseCaptionPosition = getGalleryCaptionPosition(captionPosition);
+		const viewportCaptionPosition = isValidImageCaptionPosition(viewportStyle.captionPosition) ? viewportStyle.captionPosition : void 0;
+		const activeCaptionPosition = viewportCaptionPosition ?? baseCaptionPosition;
 		const hasViewportColumns = isViewportStyleState && Object.hasOwn(viewportStyle, "columns") && isValidGalleryColumns(viewportStyle.columns);
 		const hasViewportImageCrop = isViewportStyleState && Object.hasOwn(viewportStyle, "imageCrop") && typeof viewportStyle.imageCrop === "boolean";
 		const activeColumns = hasViewportColumns ? viewportStyle.columns : baseColumns;
@@ -46631,7 +46670,6 @@ Icon: ButtonIcon });
 		if (isDynamic) hasLightboxImages = linkTo === LINK_DESTINATION_LIGHTBOX;
 		else if (lightboxSetting?.enabled) hasLightboxImages = innerBlockImages.some((block) => block.attributes?.lightbox?.enabled === void 0 || block.attributes?.lightbox?.enabled === true);
 		else hasLightboxImages = innerBlockImages.some((block) => block.attributes.lightbox?.enabled);
-		if (multiGallerySelection && !isFlexLayout && !(lightboxSetting?.allowEditing && hasLightboxImages)) return null;
 		const canSortImages = hasSortableImages(innerBlockImages, mediaById);
 		const imageSizeOptions = getImageSizeOptions(isDynamic ? dynamic.dynamicMedia : Array.from(mediaById.values()), imageSizes);
 		const canSetResolution = !multiGallerySelection && imageSizeOptions.length > 0;
@@ -46673,7 +46711,8 @@ Icon: ButtonIcon });
 				baseSettings: {
 					columns: baseColumns,
 					imageCrop: baseImageCrop,
-					aspectRatio: baseAspectRatio
+					aspectRatio: baseAspectRatio,
+					captionPosition: baseCaptionPosition
 				},
 				settings
 			}) });
@@ -46745,16 +46784,20 @@ Icon: ButtonIcon });
 		function resetAll() {
 			if (isViewportStyleState) {
 				setGallerySettings({
-					columns: void 0,
-					imageCrop: void 0,
+					...showFlexLayoutControls && {
+						columns: void 0,
+						imageCrop: void 0
+					},
+					captionPosition: void 0,
 					...!multiGallerySelection && { aspectRatio: void 0 }
 				});
 				return;
 			}
 			setAttributes({
 				navigationButtonType: "icon",
+				captionPosition: void 0,
 				...!multiGallerySelection && { randomOrder: false },
-				...isFlexLayout && {
+				...showFlexLayoutControls && {
 					columns: void 0,
 					imageCrop: true
 				}
@@ -46771,7 +46814,7 @@ Icon: ButtonIcon });
 			resetAll,
 			dropdownMenuProps,
 			children: [
-				isFlexLayout && displayedImageCount > 1 && /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.__experimentalToolsPanelItem, {
+				showFlexLayoutControls && displayedImageCount > 1 && /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.__experimentalToolsPanelItem, {
 					isShownByDefault: true,
 					label: (0, _wordpress_i18n.__)("Columns"),
 					hasValue: () => isViewportStyleState ? hasViewportColumns : !!activeColumns && activeColumns !== displayedImageCount,
@@ -46859,7 +46902,7 @@ Icon: ButtonIcon });
 						}, `${item.value}-${index}`))
 					})
 				}),
-				isFlexLayout && /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.__experimentalToolsPanelItem, {
+				showFlexLayoutControls && /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.__experimentalToolsPanelItem, {
 					isShownByDefault: true,
 					label: (0, _wordpress_i18n.__)("Crop images to fit"),
 					hasValue: () => isViewportStyleState ? hasViewportImageCrop : !activeImageCrop,
@@ -46868,6 +46911,16 @@ Icon: ButtonIcon });
 						label: (0, _wordpress_i18n.__)("Crop images to fit"),
 						checked: activeImageCrop,
 						onChange: toggleImageCrop
+					})
+				}),
+				/* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.__experimentalToolsPanelItem, {
+					isShownByDefault: true,
+					label: (0, _wordpress_i18n.__)("Image caption position"),
+					hasValue: () => isViewportStyleState ? viewportCaptionPosition !== void 0 : baseCaptionPosition === "outside",
+					onDeselect: () => setGallerySettings({ captionPosition: void 0 }),
+					children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(ImageCaptionPositionControl, {
+						value: activeCaptionPosition,
+						onChange: (value) => setGallerySettings({ captionPosition: value })
 					})
 				}),
 				!isViewportStyleState && lightboxSetting?.allowEditing && hasLightboxImages && /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.__experimentalToolsPanelItem, {
@@ -47297,6 +47350,8 @@ Icon: ButtonIcon });
 		const postType = context?.postType;
 		const blockEditingMode = (0, _wordpress_block_editor.useBlockEditingMode)();
 		const [lightboxSetting] = (0, _wordpress_block_editor.useSettings)("blocks.core/image.lightbox");
+		const [viewportSettings] = (0, _wordpress_block_editor.useSettings)("viewport");
+		const responsiveMediaQueries = getViewportMediaQueries(viewportSettings);
 		const linkOptions = !lightboxSetting?.allowEditing ? LINK_OPTIONS.filter((option) => option.value !== LINK_DESTINATION_LIGHTBOX) : LINK_OPTIONS;
 		const { layout } = attributes;
 		const isDynamic = !!attributes.dynamicContent;
@@ -47309,15 +47364,17 @@ Icon: ButtonIcon });
 		const { getBlocks } = (0, _wordpress_data.useSelect)(_wordpress_block_editor.store);
 		const { replaceInnerBlocks, updateBlockAttributes, selectBlock } = (0, _wordpress_data.useDispatch)(_wordpress_block_editor.store);
 		const { createSuccessNotice, createErrorNotice } = (0, _wordpress_data.useDispatch)(_wordpress_notices.store);
-		const { innerBlockImages, multiGallerySelection, selectedStyleState } = (0, _wordpress_data.useSelect)((select) => {
-			const { getBlockName, getMultiSelectedBlockClientIds, getBlocks: _getBlocks, getSelectedBlockStyleState } = select(_wordpress_block_editor.store);
+		const { innerBlockImages, multiGallerySelection, showFlexLayoutControls, selectedStyleState } = (0, _wordpress_data.useSelect)((select) => {
+			const { getBlockAttributes, getBlockName, getMultiSelectedBlockClientIds, getBlocks: _getBlocks, getSelectedBlockStyleState } = select(_wordpress_block_editor.store);
 			const multiSelectedClientIds = getMultiSelectedBlockClientIds();
+			const isMultiGallerySelection = multiSelectedClientIds.length > 0 && multiSelectedClientIds.every((id) => getBlockName(id) === "core/gallery");
 			return {
 				innerBlockImages: _getBlocks(clientId),
-				multiGallerySelection: multiSelectedClientIds.length && multiSelectedClientIds.every((_clientId) => getBlockName(_clientId) === "core/gallery"),
+				multiGallerySelection: isMultiGallerySelection,
+				showFlexLayoutControls: isFlexLayout && (!isMultiGallerySelection || multiSelectedClientIds.every((id) => isGalleryFlexLayout(getBlockAttributes(id)?.layout))),
 				selectedStyleState: getSelectedBlockStyleState(clientId)
 			};
-		}, [clientId]);
+		}, [clientId, isFlexLayout]);
 		const isViewportStyleState = selectedStyleState?.viewport && selectedStyleState.viewport !== "default";
 		const imageData = useGetMedia(innerBlockImages);
 		const mediaById = (0, _wordpress_element.useMemo)(() => new Map(imageData.map((media) => [media.id, media])), [imageData]);
@@ -47385,7 +47442,10 @@ Icon: ButtonIcon });
 			disableMediaButtons: innerBlockImages.some((block) => !block.attributes.id && block.attributes.url?.indexOf("blob:") === 0),
 			value: {}
 		};
-		const blockProps = (0, _wordpress_block_editor.useBlockProps)({ className: clsx(className, "has-nested-images", `wp-block-gallery-${clientId}`) });
+		const blockProps = (0, _wordpress_block_editor.useBlockProps)({
+			className: clsx(className, "has-nested-images", `wp-block-gallery-${clientId}`),
+			...attributes.captionPosition === "outside" && { style: { "--wp--gallery-caption-position": "outside" } }
+		});
 		const innerBlocksProps = (0, _wordpress_block_editor.useInnerBlocksProps)(blockProps, {
 			defaultBlock: DEFAULT_BLOCK$3,
 			directInsert: true,
@@ -47432,7 +47492,8 @@ Icon: ButtonIcon });
 					updateInnerImages,
 					appliedSort,
 					setAppliedSort,
-					multiGallerySelection
+					multiGallerySelection,
+					showFlexLayoutControls
 				})]
 			}),
 			!multiGallerySelection && /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_block_editor.BlockControls, {
@@ -47473,7 +47534,8 @@ Icon: ButtonIcon });
 			/* @__PURE__ */ (0, react_jsx_runtime.jsx)(GalleryStyles, {
 				style: attributes.style,
 				clientId,
-				isFlexLayout
+				isFlexLayout,
+				responsiveMediaQueries
 			}),
 			isDynamic ? /* @__PURE__ */ (0, react_jsx_runtime.jsx)(GalleryDynamicView, {
 				...props,
@@ -47582,6 +47644,10 @@ Icon: ButtonIcon });
 				"source": "rich-text",
 				"selector": ".blocks-gallery-caption",
 				"role": "content"
+			},
+			"captionPosition": {
+				"type": "string",
+				"enum": ["overlay", "outside"]
 			},
 			"imageCrop": {
 				"type": "boolean",
@@ -51576,6 +51642,53 @@ Icon: ButtonIcon });
 		}
 	];
 
+// packages/block-library/build-module/image/caption-position.mjs
+	function getPixelSize(dimension) {
+		const value = typeof dimension === "number" ? `${dimension}px` : dimension;
+		return typeof value === "string" && /^(?:\d*\.)?\d+px$/.test(value) ? value : void 0;
+	}
+	function getImageCaptionPositionStyles({ captionPosition: position, width, height, sizeSlug }, sizeCaption) {
+		if (!isValidImageCaptionPosition(position)) return;
+		const captionWidth = sizeCaption && position === "overlay" ? getPixelSize(width) : void 0;
+		const usesResolutionWidth = typeof sizeSlug === "string" && sizeSlug !== "" && (width === void 0 || width === null || width === "" || width === "auto");
+		return {
+			"--wp--image-caption-position": position,
+			...position === "overlay" && {
+				position: "relative",
+				...captionWidth && { "--wp--image-caption-width": captionWidth },
+				...sizeCaption && !captionWidth && (getPixelSize(height) || usesResolutionWidth) && { "--wp--image-caption-display": "grid" }
+			}
+		};
+	}
+	function getImageCaptionViewportCSS(selector, attributes, mediaQueries, canSizeCaption) {
+		const { width, height, sizeSlug, style, captionPosition } = attributes;
+		let css = "";
+		const defaults = {
+			"--wp--image-caption-width": "initial",
+			"--wp--image-caption-display": "initial"
+		};
+		const base = {
+			...defaults,
+			...getImageCaptionPositionStyles(attributes, canSizeCaption)
+		};
+		for (const [viewport, mediaQuery] of Object.entries(mediaQueries)) {
+			const viewportPosition = (0, _wordpress_block_editor.getStyleForState)(style, { viewport })?.captionPosition;
+			const dimensions = getStateDimensions(style, { viewport });
+			const declarations = getImageCaptionPositionStyles({
+				captionPosition: isValidImageCaptionPosition(viewportPosition) ? viewportPosition : captionPosition,
+				width: dimensions.width ?? width,
+				height: dimensions.height ?? height,
+				sizeSlug
+			}, canSizeCaption);
+			const overrides = Object.entries({
+				...defaults,
+				...declarations
+			}).filter(([property, value]) => value !== base[property]).map(([property, value]) => `${property}:${value}${property === "position" ? "" : " !important"};`).join("");
+			if (overrides) css += `${mediaQuery}{${selector}{${overrides}}}`;
+		}
+		return css;
+	}
+
 // packages/block-library/build-module/image/use-open-image-media-editor-modal.mjs
 	function normalizeImageBlockCaption(caption) {
 		if (typeof caption !== "string") return "";
@@ -51934,14 +52047,13 @@ Icon: ButtonIcon });
 			})
 		] });
 	}
-	function Image$1({ temporaryURL, isSideloading, attributes, setAttributes, isSingleSelected, insertBlocksAfter, onReplace, onSelectImage, onSelectURL, onUploadError, onResetImage, context, clientId, blockEditingMode, parentLayoutType, maxContentWidth }) {
-		const { url = "", alt, align, id, href, rel, linkClass, linkDestination, title, width, height, aspectRatio, scale, focalPoint, linkTarget, sizeSlug, lightbox, metadata, isDecorative } = attributes;
+	function Image$1({ temporaryURL, isSideloading, isCaptionForcedOutside, attributes, setAttributes, isSingleSelected, insertBlocksAfter, onReplace, onSelectImage, onSelectURL, onUploadError, onResetImage, context, clientId, blockEditingMode, parentLayoutType, maxContentWidth, resizeSize, setResizeSize }) {
+		const { url = "", alt, align, id, href, rel, linkClass, linkDestination, title, width, height, aspectRatio, scale, focalPoint, linkTarget, sizeSlug, lightbox, metadata, isDecorative, captionPosition } = attributes;
 		const [imageElement, setImageElement] = (0, _wordpress_element.useState)();
-		const [resizeDelta, setResizeDelta] = (0, _wordpress_element.useState)(null);
 		const [pixelSize, setPixelSize] = (0, _wordpress_element.useState)({});
 		const [offsetTop, setOffsetTop] = (0, _wordpress_element.useState)(0);
 		const setResizeObserved = (0, _wordpress_compose.useResizeObserver)(([entry]) => {
-			if (!resizeDelta) {
+			if (!resizeSize) {
 				const [box] = entry.borderBoxSize;
 				setPixelSize({
 					width: box.inlineSize,
@@ -51967,8 +52079,8 @@ Icon: ButtonIcon });
 				]) : null
 			};
 		}, [id, isSingleSelected]);
-		const { canInsertCover, imageEditing, imageSizes, maxWidth, editMediaEntity } = (0, _wordpress_data.useSelect)((select) => {
-			const { getBlockRootClientId, canInsertBlockType, getSettings } = select(_wordpress_block_editor.store);
+		const { canInsertCover, galleryAttributes, imageEditing, imageSizes, maxWidth, editMediaEntity } = (0, _wordpress_data.useSelect)((select) => {
+			const { getBlockAttributes, getBlockName, getBlockRootClientId, canInsertBlockType, getSettings } = select(_wordpress_block_editor.store);
 			const rootClientId = getBlockRootClientId(clientId);
 			const settings = getSettings();
 			return {
@@ -51976,6 +52088,7 @@ Icon: ButtonIcon });
 				imageSizes: settings.imageSizes,
 				maxWidth: settings.maxWidth,
 				editMediaEntity: settings?.[mediaEditKey$1],
+				galleryAttributes: rootClientId && getBlockName(rootClientId) === "core/gallery" ? getBlockAttributes(rootClientId) : null,
 				canInsertCover: canInsertBlockType("core/cover", rootClientId)
 			};
 		}, [clientId]);
@@ -52000,6 +52113,7 @@ Icon: ButtonIcon });
 		const hasNonContentControls = blockEditingMode === "default";
 		const isContentOnlyMode = blockEditingMode === "contentOnly";
 		const showDimensionsControls = allowResize && hasNonContentControls;
+		const showCaptionPosition = !!url && hasNonContentControls && !isDecorative;
 		const isResizable = allowResize && hasNonContentControls && !isWideAligned && isLargeViewport;
 		const isUploading = !!temporaryURL || isSideloading;
 		const imageSizeOptions = imageSizes.filter(({ slug }) => image?.media_details?.sizes?.[slug]?.source_url).map(({ name, slug }) => ({
@@ -52131,6 +52245,31 @@ Icon: ButtonIcon });
 			};
 		}, [clientId, isSingleSelected]);
 		const selectedStyleStateKey = getStyleStateKey(selectedStyleState);
+		const viewport = selectedStyleState?.viewport === "default" ? void 0 : selectedStyleState?.viewport;
+		const captionViewportStyle = viewport ? (0, _wordpress_block_editor.getStyleForState)(attributes.style, { viewport }) : void 0;
+		const captionPositionOverride = viewport ? captionViewportStyle?.captionPosition : captionPosition;
+		const hasCaptionPosition = isValidImageCaptionPosition(captionPositionOverride);
+		const defaultCaptionPosition = galleryAttributes ? void 0 : "outside";
+		const inheritedCaptionPosition = viewport && isValidImageCaptionPosition(captionPosition) ? captionPosition : defaultCaptionPosition;
+		const galleryViewportStyle = viewport ? getViewportGalleryStyle(galleryAttributes?.style, viewport) : void 0;
+		const galleryCaptionPosition = getGalleryCaptionPosition(galleryAttributes?.captionPosition, galleryViewportStyle?.captionPosition);
+		const activeCaptionPosition = isCaptionForcedOutside ? "outside" : hasCaptionPosition ? captionPositionOverride : inheritedCaptionPosition ?? galleryCaptionPosition;
+		let captionPositionHelp;
+		if (isCaptionForcedOutside) captionPositionHelp = (0, _wordpress_i18n.__)("Captions appear outside images with a custom border or the Rounded style.");
+		else if (!hasCaptionPosition && inheritedCaptionPosition === void 0) captionPositionHelp = (0, _wordpress_i18n.__)("Uses the Gallery setting.");
+		const showResolution = !viewport && !!imageSizeOptions.length;
+		function setCaptionPosition(value) {
+			const position = value === inheritedCaptionPosition ? void 0 : value;
+			if (viewport) {
+				const viewportStyle = captionViewportStyle && typeof captionViewportStyle === "object" && !Array.isArray(captionViewportStyle) ? captionViewportStyle : {};
+				setAttributes({ style: (0, _wordpress_block_editor.setStyleForState)(attributes.style, { viewport }, {
+					...viewportStyle,
+					captionPosition: position
+				}) });
+				return;
+			}
+			setAttributes({ captionPosition: position });
+		}
 		const activeWidth = getActiveDimensionValue({
 			attributes,
 			selectedState: selectedStyleState,
@@ -52209,7 +52348,10 @@ Icon: ButtonIcon });
 			]
 		}, selectedStyleStateKey));
 		const resetSettings = () => {
-			setAttributes({ lightbox: void 0 });
+			setAttributes({
+				lightbox: void 0,
+				captionPosition: void 0
+			});
 			updateImage(DEFAULT_MEDIA_SIZE_SLUG$2);
 		};
 		const arePatternOverridesEnabled = metadata?.bindings?.__default?.source === "core/pattern-overrides";
@@ -52439,17 +52581,31 @@ Icon: ButtonIcon });
 					})
 				]
 			}),
-			!!imageSizeOptions.length && /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_block_editor.InspectorControls, { children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.__experimentalToolsPanel, {
-				label: (0, _wordpress_i18n.__)("Settings"),
-				resetAll: resetSettings,
-				dropdownMenuProps,
-				children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(ResolutionTool$2, {
-					value: sizeSlug,
-					defaultValue: "full",
-					onChange: updateImage,
-					options: imageSizeOptions
-				})
-			}) }),
+			(showResolution || showCaptionPosition) && /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_block_editor.InspectorControls, {
+				group: viewport ? "style-state" : "default",
+				children: /* @__PURE__ */ (0, react_jsx_runtime.jsxs)(_wordpress_components.__experimentalToolsPanel, {
+					label: (0, _wordpress_i18n.__)("Settings"),
+					resetAll: viewport ? () => setCaptionPosition() : resetSettings,
+					dropdownMenuProps,
+					children: [showResolution && /* @__PURE__ */ (0, react_jsx_runtime.jsx)(ResolutionTool$2, {
+						value: sizeSlug,
+						defaultValue: "full",
+						onChange: updateImage,
+						options: imageSizeOptions
+					}), showCaptionPosition && /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.__experimentalToolsPanelItem, {
+						label: (0, _wordpress_i18n.__)("Image caption position"),
+						isShownByDefault: true,
+						hasValue: () => hasCaptionPosition,
+						onDeselect: () => setCaptionPosition(),
+						children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(ImageCaptionPositionControl, {
+							value: activeCaptionPosition,
+							disabled: isCaptionForcedOutside,
+							help: captionPositionHelp,
+							onChange: setCaptionPosition
+						})
+					})]
+				}, selectedStyleStateKey)
+			}),
 			/* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_block_editor.InspectorControls, {
 				group: "advanced",
 				children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.TextControl, {
@@ -52496,10 +52652,7 @@ Icon: ButtonIcon });
 				height: naturalHeight,
 				style: {
 					aspectRatio,
-					...resizeDelta ? {
-						width: pixelSize.width + resizeDelta.width,
-						height: pixelSize.height + resizeDelta.height
-					} : (() => {
+					...resizeSize ? resizeSize : (() => {
 						const style = {};
 						if (width === "auto") style.width = "auto";
 						else if (width !== void 0 && width !== null) style.width = typeof width === "number" ? `${width}px` : width;
@@ -52557,11 +52710,14 @@ Icon: ButtonIcon });
 					toggleSelection(false);
 				},
 				onResize: (event, direction, elt, delta) => {
-					setResizeDelta(delta);
+					setResizeSize({
+						width: pixelSize.width + delta.width,
+						height: pixelSize.height + delta.height
+					});
 				},
 				onResizeStop: (event, direction, elt, delta) => {
 					toggleSelection(true);
-					setResizeDelta(null);
+					setResizeSize(null);
 					setPixelSize((current) => ({
 						width: current.width + delta.width,
 						height: current.height + delta.height
@@ -52665,6 +52821,7 @@ Icon: ButtonIcon });
 	function ImageEdit({ attributes, setAttributes, isSelected: isSingleSelected, className, insertBlocksAfter, onReplace, context, clientId, __unstableParentLayout: parentLayout }) {
 		const { url = "", id, width, height, sizeSlug, aspectRatio, scale, align, metadata } = attributes;
 		const [temporaryURL, setTemporaryURL] = (0, _wordpress_element.useState)(attributes.blob);
+		const [resizeSize, setResizeSize] = (0, _wordpress_element.useState)(null);
 		const containerRef = (0, _wordpress_element.useRef)(null);
 		const layoutType = parentLayout?.type || parentLayout?.default?.type;
 		const isMaxWidthContainerWidth = !layoutType || layoutType !== "flex" && layoutType !== "grid";
@@ -52803,15 +52960,25 @@ Icon: ButtonIcon });
 		});
 		const borderProps = (0, _wordpress_block_editor.__experimentalUseBorderProps)(attributes);
 		const shadowProps = (0, _wordpress_block_editor.__experimentalGetShadowClassesAndStyles)(attributes);
+		const [viewportSettings] = (0, _wordpress_block_editor.useSettings)("viewport");
+		const hasCustomBorder = !!borderProps.className || Object.keys(borderProps.style).length > 0;
+		const isCaptionForcedOutside = hasCustomBorder || typeof attributes.className === "string" && attributes.className.split(/\s+/).includes("is-style-rounded");
+		const canSizeCaption = !isCaptionForcedOutside && context.imageCrop === void 0 && align !== "wide" && align !== "full";
+		const captionAttributes = resizeSize ? {
+			...attributes,
+			...resizeSize
+		} : attributes;
+		(0, _wordpress_block_editor.useStyleOverride)({ css: getImageCaptionViewportCSS(`figure[data-block="${clientId}"]`, captionAttributes, getViewportMediaQueries(viewportSettings), canSizeCaption) });
 		const classes = clsx(className, {
 			"is-transient": !!temporaryURL || isSideloading,
 			"is-resized": !!width || !!height,
 			[`size-${sizeSlug}`]: sizeSlug,
-			"has-custom-border": !!borderProps.className || borderProps.style && Object.keys(borderProps.style).length > 0
+			"has-custom-border": hasCustomBorder
 		});
 		const blockProps = (0, _wordpress_block_editor.useBlockProps)({
 			ref: containerRef,
-			className: classes
+			className: classes,
+			style: getImageCaptionPositionStyles(captionAttributes, canSizeCaption)
 		});
 		const { lockUrlControls = false, lockUrlControlsMessage } = (0, _wordpress_data.useSelect)((select) => {
 			if (!isSingleSelected) return {};
@@ -52861,6 +53028,7 @@ Icon: ButtonIcon });
 			children: [/* @__PURE__ */ (0, react_jsx_runtime.jsx)(Image$1, {
 				temporaryURL,
 				isSideloading,
+				isCaptionForcedOutside,
 				attributes,
 				setAttributes,
 				isSingleSelected,
@@ -52874,7 +53042,9 @@ Icon: ButtonIcon });
 				clientId,
 				blockEditingMode,
 				parentLayoutType: layoutType,
-				maxContentWidth
+				maxContentWidth,
+				resizeSize,
+				setResizeSize
 			}), /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_block_editor.MediaPlaceholder, {
 				icon: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_block_editor.BlockIcon, { icon: image_default }),
 				onSelect: onSelectImage,
@@ -52943,6 +53113,10 @@ Icon: ButtonIcon });
 				"source": "rich-text",
 				"selector": "figcaption",
 				"role": "content"
+			},
+			"captionPosition": {
+				"type": "string",
+				"enum": ["overlay", "outside"]
 			},
 			"lightbox": {
 				"type": "object",
@@ -90059,5 +90233,5 @@ exports.registerCoreBlocks = registerCoreBlocks;
 Object.defineProperty(exports, '__esModule', { value: true });
 (window.wp ||= {}).blockLibrary = exports;
 return exports;
-})({}, window.wp.blocks, window.wp.compose, window.wp.data, window.wp.blockEditor, window.wp.serverSideRender, window.wp.i18n, window.wp.dom, window.ReactJSXRuntime, window.wp.element, window.wp.blob, window.wp.coreData, window.wp.primitives, window.wp.components, window.React, window.wp.warning, window.wp.url, window.wp.htmlEntities, window.wp.notices, window.wp.privateApis, window.wp.keycodes, window.wp.deprecated, window.wp.richText, window.wp.date, window.wp.hooks, window.wp.escapeHtml, window.wp.styleEngine, window.wp.uploadMedia, window.wp.a11y, window.wp.apiFetch, window.wp.wordcount, window.wp.patterns, window.wp.autop, window.wp.shortcode, window.ReactDOM);
+})({}, window.wp.blocks, window.wp.compose, window.wp.data, window.wp.blockEditor, window.wp.serverSideRender, window.wp.i18n, window.wp.dom, window.ReactJSXRuntime, window.wp.element, window.wp.blob, window.wp.coreData, window.wp.primitives, window.wp.components, window.React, window.wp.warning, window.wp.url, window.wp.htmlEntities, window.wp.notices, window.wp.privateApis, window.wp.keycodes, window.wp.deprecated, window.wp.richText, window.wp.date, window.wp.hooks, window.wp.escapeHtml, window.wp.uploadMedia, window.wp.a11y, window.wp.styleEngine, window.wp.apiFetch, window.wp.wordcount, window.wp.patterns, window.wp.autop, window.wp.shortcode, window.ReactDOM);
 //# sourceMappingURL=index.js.map

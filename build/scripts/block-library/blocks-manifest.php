@@ -3076,6 +3076,13 @@ return array(
 				'selector' => '.blocks-gallery-caption',
 				'role' => 'content'
 			),
+			'captionPosition' => array(
+				'type' => 'string',
+				'enum' => array(
+					'overlay',
+					'outside'
+				)
+			),
 			'imageCrop' => array(
 				'type' => 'boolean',
 				'default' => true
@@ -3706,6 +3713,13 @@ return array(
 				'source' => 'rich-text',
 				'selector' => 'figcaption',
 				'role' => 'content'
+			),
+			'captionPosition' => array(
+				'type' => 'string',
+				'enum' => array(
+					'overlay',
+					'outside'
+				)
 			),
 			'lightbox' => array(
 				'type' => 'object',

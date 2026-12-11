@@ -1,4 +1,7 @@
 /**
+ * Colors
+ */
+/**
  * Typography
  */
 /**
@@ -7,9 +10,6 @@
  * Please use variables from this sheet to ensure consistency across the UI.
  * Don't add to this sheet unless you're pretty sure the value will be reused in many places.
  * For example, don't add rules to this sheet that affect block visuals. It's purely for UI.
- */
-/**
- * Colors
  */
 /**
  * Fonts & basic variables.
@@ -195,9 +195,136 @@
   margin: 0;
 }
 
+:where(figure.wp-block-image, .wp-block-image > figure) {
+  --wp--image-caption-position: var(--wp--gallery-caption-position, outside);
+  display: var(--wp--image-caption-display, revert-layer);
+  grid-template: "wp-image-caption" auto/minmax(0, max-content);
+}
+
+:where(.is-layout-grid > figure.wp-block-image:has(> figcaption)) {
+  align-self: start;
+}
+
+@container style(--wp--image-caption-position: overlay) {
+  :is(figure.wp-block-image, .wp-block-image > figure):has(> figcaption)::before,
+  :is(figure.wp-block-image, .wp-block-image > figure) > figcaption,
+  .wp-block-gallery.has-nested-images figure.wp-block-image:has(> figcaption)::before,
+  .wp-block-gallery.has-nested-images figure.wp-block-image > figcaption {
+    -ms-grid-row: 1;
+    -ms-grid-column: 1;
+    position: absolute;
+    grid-area: wp-image-caption;
+    bottom: 0;
+    inset-inline: 0;
+    width: var(--wp--image-caption-width, auto);
+    max-width: 100%;
+    max-height: 100%;
+  }
+  :is(figure.wp-block-image, .wp-block-image > figure):has(> figcaption)::before,
+  .wp-block-gallery.has-nested-images figure.wp-block-image:has(> figcaption)::before {
+    content: "";
+    height: 100%;
+    max-height: 3em;
+    pointer-events: none;
+    backdrop-filter: blur(3px);
+    mask-image: linear-gradient(0deg, #000 20%, transparent 100%);
+  }
+  :is(figure.wp-block-image, .wp-block-image > figure) > figcaption,
+  .wp-block-gallery.has-nested-images figure.wp-block-image > figcaption {
+    color: #fff;
+    text-shadow: 0 0 1.5px #000;
+    font-size: 13px;
+    margin: 0;
+    overflow: auto;
+    padding: 1em;
+    text-align: center;
+    box-sizing: border-box;
+  }
+  :is(figure.wp-block-image, .wp-block-image > figure) > figcaption::-webkit-scrollbar,
+  .wp-block-gallery.has-nested-images figure.wp-block-image > figcaption::-webkit-scrollbar {
+    width: 12px;
+    height: 12px;
+  }
+  :is(figure.wp-block-image, .wp-block-image > figure) > figcaption::-webkit-scrollbar-track,
+  .wp-block-gallery.has-nested-images figure.wp-block-image > figcaption::-webkit-scrollbar-track {
+    background-color: transparent;
+  }
+  :is(figure.wp-block-image, .wp-block-image > figure) > figcaption::-webkit-scrollbar-thumb,
+  .wp-block-gallery.has-nested-images figure.wp-block-image > figcaption::-webkit-scrollbar-thumb {
+    background-color: transparent;
+    border-radius: 8px;
+    border: 3px solid transparent;
+    background-clip: padding-box;
+  }
+  :is(figure.wp-block-image, .wp-block-image > figure) > figcaption:hover::-webkit-scrollbar-thumb, :is(figure.wp-block-image, .wp-block-image > figure) > figcaption:focus::-webkit-scrollbar-thumb, :is(figure.wp-block-image, .wp-block-image > figure) > figcaption:focus-within::-webkit-scrollbar-thumb,
+  .wp-block-gallery.has-nested-images figure.wp-block-image > figcaption:hover::-webkit-scrollbar-thumb,
+  .wp-block-gallery.has-nested-images figure.wp-block-image > figcaption:focus::-webkit-scrollbar-thumb,
+  .wp-block-gallery.has-nested-images figure.wp-block-image > figcaption:focus-within::-webkit-scrollbar-thumb {
+    background-color: rgba(255, 255, 255, 0.8);
+  }
+  :is(figure.wp-block-image, .wp-block-image > figure) > figcaption,
+  .wp-block-gallery.has-nested-images figure.wp-block-image > figcaption {
+    scrollbar-width: thin;
+    scrollbar-gutter: stable both-edges;
+    scrollbar-color: transparent transparent;
+  }
+  :is(figure.wp-block-image, .wp-block-image > figure) > figcaption:hover, :is(figure.wp-block-image, .wp-block-image > figure) > figcaption:focus, :is(figure.wp-block-image, .wp-block-image > figure) > figcaption:focus-within,
+  .wp-block-gallery.has-nested-images figure.wp-block-image > figcaption:hover,
+  .wp-block-gallery.has-nested-images figure.wp-block-image > figcaption:focus,
+  .wp-block-gallery.has-nested-images figure.wp-block-image > figcaption:focus-within {
+    scrollbar-color: rgba(255, 255, 255, 0.8) transparent;
+  }
+  :is(figure.wp-block-image, .wp-block-image > figure) > figcaption,
+  .wp-block-gallery.has-nested-images figure.wp-block-image > figcaption {
+    will-change: transform;
+  }
+  @media (hover: none) {
+    :is(figure.wp-block-image, .wp-block-image > figure) > figcaption,
+    .wp-block-gallery.has-nested-images figure.wp-block-image > figcaption {
+      scrollbar-color: rgba(255, 255, 255, 0.8) transparent;
+    }
+  }
+  :is(figure.wp-block-image, .wp-block-image > figure) > figcaption,
+  .wp-block-gallery.has-nested-images figure.wp-block-image > figcaption {
+    background: linear-gradient(0deg, rgba(0, 0, 0, 0.4) 0%, transparent 100%);
+  }
+  :is(figure.wp-block-image, .wp-block-image > figure) > figcaption img,
+  .wp-block-gallery.has-nested-images figure.wp-block-image > figcaption img {
+    display: inline;
+  }
+  :is(figure.wp-block-image, .wp-block-image > figure) > figcaption a,
+  .wp-block-gallery.has-nested-images figure.wp-block-image > figcaption a {
+    color: inherit;
+  }
+  :is(figure.wp-block-image, .wp-block-image > figure).is-style-rounded > div,
+  :is(figure.wp-block-image, .wp-block-image > figure).is-style-rounded > a, :is(figure.wp-block-image, .wp-block-image > figure).has-custom-border > div,
+  :is(figure.wp-block-image, .wp-block-image > figure).has-custom-border > a,
+  .wp-block-gallery.has-nested-images figure.wp-block-image.is-style-rounded > div,
+  .wp-block-gallery.has-nested-images figure.wp-block-image.is-style-rounded > a,
+  .wp-block-gallery.has-nested-images figure.wp-block-image.has-custom-border > div,
+  .wp-block-gallery.has-nested-images figure.wp-block-image.has-custom-border > a {
+    flex: 1 1 auto;
+  }
+  :is(figure.wp-block-image, .wp-block-image > figure).is-style-rounded > figcaption, :is(figure.wp-block-image, .wp-block-image > figure).has-custom-border > figcaption,
+  .wp-block-gallery.has-nested-images figure.wp-block-image.is-style-rounded > figcaption,
+  .wp-block-gallery.has-nested-images figure.wp-block-image.has-custom-border > figcaption {
+    flex: initial;
+    background: none;
+    color: inherit;
+    margin: 0;
+    padding: 10px 10px 9px;
+    position: relative;
+    text-shadow: none;
+  }
+  :is(figure.wp-block-image, .wp-block-image > figure).is-style-rounded::before, :is(figure.wp-block-image, .wp-block-image > figure).has-custom-border::before,
+  .wp-block-gallery.has-nested-images figure.wp-block-image.is-style-rounded::before,
+  .wp-block-gallery.has-nested-images figure.wp-block-image.has-custom-border::before {
+    content: none;
+  }
+}
 .wp-lightbox-container {
   position: relative;
-  display: flex;
+  display: var(--wp--image-caption-display, flex);
   flex-direction: column;
 }
 .wp-lightbox-container img {
