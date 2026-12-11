@@ -1,8 +1,17 @@
-(function(exports, _wordpress_is_shallow_equal) {
+(function(exports) {
 
 "use strict";
+// \0rolldown/runtime.js
+	var __commonJSMin = (cb, mod) => () => (mod || (cb((mod = { exports: {} }).exports, mod, mod.exports), cb = null), mod.exports);
+
+// \0wp-global:wp.isShallowEqual
+	var require__wp_global_wp = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+		module.exports = window.wp.isShallowEqual;
+	}));
+
 // packages/undo-manager/build-module/index.mjs
-/**
+	var import__wp_global_wp = require__wp_global_wp();
+	/**
 	* Merge changes for a single item into a record of changes.
 	*
 	* @param changes1 Previous changes
@@ -29,7 +38,7 @@
 	*/
 	const addHistoryChangesIntoRecord = (record, changes) => {
 		const existingChangesIndex = record?.findIndex(({ id: recordIdentifier }) => {
-			return typeof recordIdentifier === "string" ? recordIdentifier === changes.id : (0, _wordpress_is_shallow_equal.isShallowEqual)(recordIdentifier, changes.id);
+			return typeof recordIdentifier === "string" ? recordIdentifier === changes.id : (0, import__wp_global_wp.isShallowEqual)(recordIdentifier, changes.id);
 		});
 		const nextRecord = [...record];
 		if (existingChangesIndex !== -1) nextRecord[existingChangesIndex] = {
@@ -71,7 +80,7 @@
 		*/
 		const isRecordEmpty = (record) => {
 			return !record.filter(({ changes }) => {
-				return Object.values(changes).some(({ from, to }) => typeof from !== "function" && typeof to !== "function" && !(0, _wordpress_is_shallow_equal.isShallowEqual)(from, to));
+				return Object.values(changes).some(({ from, to }) => typeof from !== "function" && typeof to !== "function" && !(0, import__wp_global_wp.isShallowEqual)(from, to));
 			}).length;
 		};
 		return {
@@ -118,5 +127,5 @@ exports.createUndoManager = createUndoManager;
 Object.defineProperty(exports, '__esModule', { value: true });
 (window.wp ||= {}).undoManager = exports;
 return exports;
-})({}, window.wp.isShallowEqual);
+})({});
 //# sourceMappingURL=index.js.map

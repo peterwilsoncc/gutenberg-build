@@ -1,4 +1,4 @@
-(function(exports, moment, _wordpress_deprecated) {
+(function(exports) {
 
 "use strict";
 // \0rolldown/runtime.js
@@ -27,9 +27,6 @@
 		value: mod,
 		enumerable: true
 	}) : target, mod));
-
-moment = __toESM(moment, 1);
-_wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 
 // \0wp-global:moment
 	var require__wp_global_moment = /* @__PURE__ */ __commonJSMin(((exports, module) => {
@@ -1650,9 +1647,16 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 		});
 	}));
 
+// \0wp-global:wp.deprecated
+	var require__wp_global_wp = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+		module.exports = window.wp.deprecated;
+	}));
+
 // packages/date/build-module/index.mjs
+	var import__wp_global_moment = /* @__PURE__ */ __toESM(require__wp_global_moment(), 1);
 	var import_moment_timezone_with_data_1970_2030 = require_moment_timezone_with_data_1970_2030();
 	var import_moment_timezone_utils = require_moment_timezone_utils();
+	var import__wp_global_wp = /* @__PURE__ */ __toESM(require__wp_global_wp(), 1);
 	const WP_ZONE = "WP";
 	const VALID_UTC_OFFSET = /^[+-][0-1][0-9](:?[0-9][0-9])?$/;
 	let settings = {
@@ -1749,12 +1753,12 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 	function setSettings(dateSettings) {
 		settings = dateSettings;
 		setupWPTimezone();
-		if (moment.default.locales().includes(dateSettings.l10n.locale)) {
-			if (moment.default.localeData(dateSettings.l10n.locale).longDateFormat("LTS") === null) moment.default.defineLocale(dateSettings.l10n.locale, null);
+		if (import__wp_global_moment.default.locales().includes(dateSettings.l10n.locale)) {
+			if (import__wp_global_moment.default.localeData(dateSettings.l10n.locale).longDateFormat("LTS") === null) import__wp_global_moment.default.defineLocale(dateSettings.l10n.locale, null);
 			else return;
 		}
-		const currentLocale = moment.default.locale();
-		moment.default.defineLocale(dateSettings.l10n.locale, {
+		const currentLocale = import__wp_global_moment.default.locale();
+		import__wp_global_moment.default.defineLocale(dateSettings.l10n.locale, {
 			parentLocale: "en",
 			months: dateSettings.l10n.months,
 			monthsShort: dateSettings.l10n.monthsShort,
@@ -1766,15 +1770,15 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 			},
 			longDateFormat: {
 				LT: dateSettings.formats.time,
-				LTS: moment.default.localeData("en").longDateFormat("LTS"),
-				L: moment.default.localeData("en").longDateFormat("L"),
+				LTS: import__wp_global_moment.default.localeData("en").longDateFormat("LTS"),
+				L: import__wp_global_moment.default.localeData("en").longDateFormat("L"),
 				LL: dateSettings.formats.date,
 				LLL: dateSettings.formats.datetime,
-				LLLL: moment.default.localeData("en").longDateFormat("LLLL")
+				LLLL: import__wp_global_moment.default.localeData("en").longDateFormat("LLLL")
 			},
 			relativeTime: dateSettings.l10n.relative
 		});
-		moment.default.locale(currentLocale);
+		import__wp_global_moment.default.locale(currentLocale);
 	}
 	/**
 	* Returns the currently defined date settings.
@@ -1791,7 +1795,7 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 	* @return {DateSettings} Settings, including locale data.
 	*/
 	function __experimentalGetSettings() {
-		(0, _wordpress_deprecated.default)("wp.date.__experimentalGetSettings", {
+		(0, import__wp_global_wp.default)("wp.date.__experimentalGetSettings", {
 			since: "6.1",
 			alternative: "wp.date.getSettings"
 		});
@@ -1807,28 +1811,28 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 	* existence and re-creates it if necessary.
 	*/
 	function ensureWPTimezone() {
-		if (!moment.default.tz.zone(WP_ZONE)) {
-			if (wpZonePacked) moment.default.tz.add(wpZonePacked);
+		if (!import__wp_global_moment.default.tz.zone(WP_ZONE)) {
+			if (wpZonePacked) import__wp_global_moment.default.tz.add(wpZonePacked);
 			else setupWPTimezone();
 		}
 	}
 	function setupWPTimezone() {
-		const currentTimezone = moment.default.tz.zone(settings.timezone.string);
+		const currentTimezone = import__wp_global_moment.default.tz.zone(settings.timezone.string);
 		let packed;
-		if (currentTimezone) packed = moment.default.tz.pack({
+		if (currentTimezone) packed = import__wp_global_moment.default.tz.pack({
 			name: WP_ZONE,
 			abbrs: currentTimezone.abbrs,
 			untils: currentTimezone.untils,
 			offsets: currentTimezone.offsets
 		});
-		else packed = moment.default.tz.pack({
+		else packed = import__wp_global_moment.default.tz.pack({
 			name: WP_ZONE,
 			abbrs: [WP_ZONE],
 			untils: [1e400],
 			offsets: [-settings.timezone.offset * 60 || 0]
 		});
 		wpZonePacked = packed;
-		moment.default.tz.add(packed);
+		import__wp_global_moment.default.tz.add(packed);
 	}
 	/**
 	* Number of seconds in one minute.
@@ -1918,7 +1922,7 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 		* @return Formatted date.
 		*/
 		B(momentDate) {
-			const timezoned = (0, moment.default)(momentDate).utcOffset(60);
+			const timezoned = (0, import__wp_global_moment.default)(momentDate).utcOffset(60);
 			const seconds = parseInt(timezoned.format("s"), 10), minutes = parseInt(timezoned.format("m"), 10), hours = parseInt(timezoned.format("H"), 10);
 			return parseInt(((seconds + minutes * MINUTE_IN_SECONDS + hours * HOUR_IN_SECONDS) / 86.4).toString(), 10);
 		},
@@ -1983,7 +1987,7 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 	function format(dateFormat, dateValue = /* @__PURE__ */ new Date()) {
 		let i, char;
 		const newFormat = [];
-		const momentDate = (0, moment.default)(dateValue);
+		const momentDate = (0, import__wp_global_moment.default)(dateValue);
 		for (i = 0; i < dateFormat.length; i++) {
 			char = dateFormat[i];
 			if ("\\" === char) {
@@ -2029,7 +2033,7 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 	* @return Formatted date in English.
 	*/
 	function gmdate(dateFormat, dateValue = /* @__PURE__ */ new Date()) {
-		return format(dateFormat, (0, moment.default)(dateValue).utc());
+		return format(dateFormat, (0, import__wp_global_moment.default)(dateValue).utc());
 	}
 	/**
 	* Formats a date (like `wp_date()` in PHP), translating it into site's locale.
@@ -2071,7 +2075,7 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 	* @return Formatted date.
 	*/
 	function gmdateI18n(dateFormat, dateValue = /* @__PURE__ */ new Date()) {
-		const dateMoment = (0, moment.default)(dateValue).utc();
+		const dateMoment = (0, import__wp_global_moment.default)(dateValue).utc();
 		dateMoment.locale(settings.l10n.locale);
 		return format(dateFormat, dateMoment);
 	}
@@ -2084,8 +2088,8 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 	*/
 	function isInTheFuture(dateValue) {
 		ensureWPTimezone();
-		const now = moment.default.tz(WP_ZONE);
-		return moment.default.tz(dateValue, WP_ZONE).isAfter(now);
+		const now = import__wp_global_moment.default.tz(WP_ZONE);
+		return import__wp_global_moment.default.tz(dateValue, WP_ZONE).isAfter(now);
 	}
 	/**
 	* Create and return a JavaScript Date Object from a date string in the WP timezone.
@@ -2096,8 +2100,8 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 	*/
 	function getDate(dateString) {
 		ensureWPTimezone();
-		if (!dateString) return moment.default.tz(WP_ZONE).toDate();
-		return moment.default.tz(dateString, WP_ZONE).toDate();
+		if (!dateString) return import__wp_global_moment.default.tz(WP_ZONE).toDate();
+		return import__wp_global_moment.default.tz(dateString, WP_ZONE).toDate();
 	}
 	/**
 	* Returns a human-readable time difference between two dates, like human_time_diff() in PHP.
@@ -2109,8 +2113,8 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 	*/
 	function humanTimeDiff(from, to) {
 		ensureWPTimezone();
-		const fromMoment = moment.default.tz(from, WP_ZONE);
-		const toMoment = to ? moment.default.tz(to, WP_ZONE) : moment.default.tz(WP_ZONE);
+		const fromMoment = import__wp_global_moment.default.tz(from, WP_ZONE);
+		const toMoment = to ? import__wp_global_moment.default.tz(to, WP_ZONE) : import__wp_global_moment.default.tz(WP_ZONE);
 		return fromMoment.from(toMoment);
 	}
 	/**
@@ -2128,7 +2132,7 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 	* @return A moment instance.
 	*/
 	function buildMoment(dateValue, timezone = "") {
-		const dateMoment = (0, moment.default)(dateValue);
+		const dateMoment = (0, import__wp_global_moment.default)(dateValue);
 		if (timezone !== "") return isUTCOffset(timezone) ? dateMoment.utcOffset(timezone) : dateMoment.tz(timezone);
 		if (settings.timezone.string) return dateMoment.tz(settings.timezone.string);
 		return dateMoment.utcOffset(+settings.timezone.offset);
@@ -2160,5 +2164,5 @@ exports.setSettings = setSettings;
 Object.defineProperty(exports, '__esModule', { value: true });
 (window.wp ||= {}).date = exports;
 return exports;
-})({}, window.moment, window.wp.deprecated);
+})({});
 //# sourceMappingURL=index.js.map

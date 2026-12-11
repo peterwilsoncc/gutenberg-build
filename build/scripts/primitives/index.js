@@ -1,6 +1,9 @@
-(function(exports, _wordpress_element, react_jsx_runtime) {
+(function(exports) {
 
 "use strict";
+// \0rolldown/runtime.js
+	var __commonJSMin = (cb, mod) => () => (mod || (cb((mod = { exports: {} }).exports, mod, mod.exports), cb = null), mod.exports);
+
 // node_modules/.store/clsx@2.1.1-XOLP1vUL9vEGfpiXm37fAw/node_modules/clsx/dist/clsx.mjs
 	function r(e) {
 		var t, f, n = "";
@@ -16,68 +19,80 @@
 		return n;
 	}
 
+// \0wp-global:wp.element
+	var require__wp_global_wp = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+		module.exports = window.wp.element;
+	}));
+
+// \0wp-global:ReactJSXRuntime
+	var require__wp_global_ReactJSXRuntime = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+		module.exports = window.ReactJSXRuntime;
+	}));
+
 // packages/primitives/build-module/svg/index.mjs
-/**
+	var import__wp_global_wp = require__wp_global_wp();
+	var import__wp_global_ReactJSXRuntime = require__wp_global_ReactJSXRuntime();
+	/**
 	* @param {React.ComponentPropsWithoutRef<'circle'>} props
 	*
 	* @return {React.JSX.Element} Circle component
 	*/
-	const Circle = (props) => (0, _wordpress_element.createElement)("circle", props);
+	const Circle = (props) => (0, import__wp_global_wp.createElement)("circle", props);
 	/**
 	* @param {React.ComponentPropsWithoutRef<'g'>} props
 	*
 	* @return {React.JSX.Element} G component
 	*/
-	const G = (props) => (0, _wordpress_element.createElement)("g", props);
+	const G = (props) => (0, import__wp_global_wp.createElement)("g", props);
 	/**
 	* @param {React.ComponentPropsWithoutRef<'line'>} props
 	*
 	* @return {React.JSX.Element} Path component
 	*/
-	const Line = (props) => (0, _wordpress_element.createElement)("line", props);
+	const Line = (props) => (0, import__wp_global_wp.createElement)("line", props);
 	/**
 	* @param {React.ComponentPropsWithoutRef<'path'>} props
 	*
 	* @return {React.JSX.Element} Path component
 	*/
-	const Path = (props) => (0, _wordpress_element.createElement)("path", props);
+	const Path = (props) => (0, import__wp_global_wp.createElement)("path", props);
 	/**
 	* @param {React.ComponentPropsWithoutRef<'polygon'>} props
 	*
 	* @return {React.JSX.Element} Polygon component
 	*/
-	const Polygon = (props) => (0, _wordpress_element.createElement)("polygon", props);
+	const Polygon = (props) => (0, import__wp_global_wp.createElement)("polygon", props);
 	/**
 	* @param {React.ComponentPropsWithoutRef<'rect'>} props
 	*
 	* @return {React.JSX.Element} Rect component
 	*/
-	const Rect = (props) => (0, _wordpress_element.createElement)("rect", props);
+	const Rect = (props) => (0, import__wp_global_wp.createElement)("rect", props);
 	/**
 	* @param {React.ComponentPropsWithoutRef<'defs'>} props
 	*
 	* @return {React.JSX.Element} Defs component
 	*/
-	const Defs = (props) => (0, _wordpress_element.createElement)("defs", props);
+	const Defs = (props) => (0, import__wp_global_wp.createElement)("defs", props);
 	/**
 	* @param {React.ComponentPropsWithoutRef<'radialGradient'>} props
 	*
 	* @return {React.JSX.Element} RadialGradient component
 	*/
-	const RadialGradient = (props) => (0, _wordpress_element.createElement)("radialGradient", props);
+	const RadialGradient = (props) => (0, import__wp_global_wp.createElement)("radialGradient", props);
 	/**
 	* @param {React.ComponentPropsWithoutRef<'linearGradient'>} props
 	*
 	* @return {React.JSX.Element} LinearGradient component
 	*/
-	const LinearGradient = (props) => (0, _wordpress_element.createElement)("linearGradient", props);
+	const LinearGradient = (props) => (0, import__wp_global_wp.createElement)("linearGradient", props);
 	/**
 	* @param {React.ComponentPropsWithoutRef<'stop'>} props
 	*
 	* @return {React.JSX.Element} Stop component
 	*/
-	const Stop = (props) => (0, _wordpress_element.createElement)("stop", props);
-	const SVG = (0, _wordpress_element.forwardRef)(
+	const Stop = (props) => (0, import__wp_global_wp.createElement)("stop", props);
+	const SVG = (0, import__wp_global_wp.forwardRef)(
 		/**
 		* @param {SVGProps}                          props isPressed indicates whether the SVG should appear as pressed.
 		*                                                  Other props will be passed through to svg component.
@@ -92,7 +107,7 @@
 				"aria-hidden": true,
 				focusable: false
 			};
-			return /* @__PURE__ */ (0, react_jsx_runtime.jsx)("svg", {
+			return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("svg", {
 				...appliedProps,
 				ref
 			});
@@ -126,5 +141,5 @@ exports.View = View;
 Object.defineProperty(exports, '__esModule', { value: true });
 (window.wp ||= {}).primitives = exports;
 return exports;
-})({}, window.wp.element, window.ReactJSXRuntime);
+})({});
 //# sourceMappingURL=index.js.map

@@ -1,4 +1,4 @@
-(function(_wordpress_element, _wordpress_i18n, _wordpress_components, _wordpress_compose, _wordpress_api_fetch, react_jsx_runtime, _wordpress_blob) {
+(function() {
 
 "use strict";
 // \0rolldown/runtime.js
@@ -28,10 +28,38 @@
 		enumerable: true
 	}) : target, mod));
 
-_wordpress_api_fetch = __toESM(_wordpress_api_fetch, 1);
+// \0wp-global:wp.element
+	var require__wp_global_wp$5 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+		module.exports = window.wp.element;
+	}));
+
+// \0wp-global:wp.i18n
+	var require__wp_global_wp$4 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+		module.exports = window.wp.i18n;
+	}));
+
+// \0wp-global:wp.components
+	var require__wp_global_wp$3 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+		module.exports = window.wp.components;
+	}));
+
+// \0wp-global:wp.compose
+	var require__wp_global_wp$2 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+		module.exports = window.wp.compose;
+	}));
+
+// \0wp-global:wp.apiFetch
+	var require__wp_global_wp$1 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+		module.exports = window.wp.apiFetch;
+	}));
 
 // packages/list-reusable-blocks/build-module/utils/file.mjs
-/**
+	var import__wp_global_wp$3 = require__wp_global_wp$5();
+	var import__wp_global_wp$4 = require__wp_global_wp$4();
+	var import__wp_global_wp$1 = require__wp_global_wp$3();
+	var import__wp_global_wp$2 = require__wp_global_wp$2();
+	var import__wp_global_wp$5 = /* @__PURE__ */ __toESM(require__wp_global_wp$1(), 1);
+	/**
 	* Reads the textual content of the given file.
 	*
 	* @param file - File to read
@@ -63,8 +91,8 @@ _wordpress_api_fetch = __toESM(_wordpress_api_fetch, 1);
 			throw new Error("Invalid JSON file");
 		}
 		if (parsedContent.__file !== "wp_block" || !parsedContent.title || !parsedContent.content || typeof parsedContent.title !== "string" || typeof parsedContent.content !== "string" || parsedContent.syncStatus && typeof parsedContent.syncStatus !== "string") throw new Error("Invalid pattern JSON file");
-		const postType = await (0, _wordpress_api_fetch.default)({ path: `/wp/v2/types/wp_block` });
-		return await (0, _wordpress_api_fetch.default)({
+		const postType = await (0, import__wp_global_wp$5.default)({ path: `/wp/v2/types/wp_block` });
+		return await (0, import__wp_global_wp$5.default)({
 			path: `/wp/v2/${postType.rest_base}`,
 			data: {
 				title: parsedContent.title,
@@ -76,13 +104,19 @@ _wordpress_api_fetch = __toESM(_wordpress_api_fetch, 1);
 		});
 	}
 
+// \0wp-global:ReactJSXRuntime
+	var require__wp_global_ReactJSXRuntime = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+		module.exports = window.ReactJSXRuntime;
+	}));
+
 // packages/list-reusable-blocks/build-module/components/import-form/index.mjs
+	var import__wp_global_ReactJSXRuntime = require__wp_global_ReactJSXRuntime();
 	function ImportForm({ instanceId, onUpload }) {
 		const inputId = "list-reusable-blocks-import-form-" + instanceId;
-		const formRef = (0, _wordpress_element.useRef)(null);
-		const [isLoading, setIsLoading] = (0, _wordpress_element.useState)(false);
-		const [error, setError] = (0, _wordpress_element.useState)(null);
-		const [file, setFile] = (0, _wordpress_element.useState)(null);
+		const formRef = (0, import__wp_global_wp$3.useRef)(null);
+		const [isLoading, setIsLoading] = (0, import__wp_global_wp$3.useState)(false);
+		const [error, setError] = (0, import__wp_global_wp$3.useState)(null);
+		const [file, setFile] = (0, import__wp_global_wp$3.useState)(null);
 		const onChangeFile = (event) => {
 			setFile(event.target.files?.[0] || null);
 			setError(null);
@@ -100,12 +134,12 @@ _wordpress_api_fetch = __toESM(_wordpress_api_fetch, 1);
 				let uiMessage;
 				switch (errors.message) {
 					case "Invalid JSON file":
-						uiMessage = (0, _wordpress_i18n.__)("Invalid JSON file");
+						uiMessage = (0, import__wp_global_wp$4.__)("Invalid JSON file");
 						break;
 					case "Invalid pattern JSON file":
-						uiMessage = (0, _wordpress_i18n.__)("Invalid pattern JSON file");
+						uiMessage = (0, import__wp_global_wp$4.__)("Invalid pattern JSON file");
 						break;
-					default: uiMessage = (0, _wordpress_i18n.__)("Unknown error");
+					default: uiMessage = (0, import__wp_global_wp$4.__)("Unknown error");
 				}
 				setIsLoading(false);
 				setError(uiMessage);
@@ -114,27 +148,27 @@ _wordpress_api_fetch = __toESM(_wordpress_api_fetch, 1);
 		const onDismissError = () => {
 			setError(null);
 		};
-		return /* @__PURE__ */ (0, react_jsx_runtime.jsxs)("form", {
+		return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)("form", {
 			className: "list-reusable-blocks-import-form",
 			onSubmit,
 			ref: formRef,
 			children: [
-				error && /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.Notice, {
+				error && /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$1.Notice, {
 					status: "error",
 					onRemove: () => onDismissError(),
 					children: error
 				}),
-				/* @__PURE__ */ (0, react_jsx_runtime.jsx)("label", {
+				/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("label", {
 					htmlFor: inputId,
 					className: "list-reusable-blocks-import-form__label",
-					children: (0, _wordpress_i18n.__)("File")
+					children: (0, import__wp_global_wp$4.__)("File")
 				}),
-				/* @__PURE__ */ (0, react_jsx_runtime.jsx)("input", {
+				/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("input", {
 					id: inputId,
 					type: "file",
 					onChange: onChangeFile
 				}),
-				/* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.Button, {
+				/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$1.Button, {
 					__next40pxDefaultSize: true,
 					type: "submit",
 					isBusy: isLoading,
@@ -142,27 +176,27 @@ _wordpress_api_fetch = __toESM(_wordpress_api_fetch, 1);
 					disabled: !file || isLoading,
 					variant: "secondary",
 					className: "list-reusable-blocks-import-form__button",
-					children: (0, _wordpress_i18n._x)("Import", "button label")
+					children: (0, import__wp_global_wp$4._x)("Import", "button label")
 				})
 			]
 		});
 	}
-	var import_form_default = (0, _wordpress_compose.withInstanceId)(ImportForm);
+	var import_form_default = (0, import__wp_global_wp$2.withInstanceId)(ImportForm);
 
 // packages/list-reusable-blocks/build-module/components/import-dropdown/index.mjs
 	function ImportDropdown({ onUpload }) {
-		return /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.Dropdown, {
+		return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$1.Dropdown, {
 			popoverProps: { placement: "bottom-start" },
 			contentClassName: "list-reusable-blocks-import-dropdown__content",
-			renderToggle: ({ isOpen, onToggle }) => /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.Button, {
+			renderToggle: ({ isOpen, onToggle }) => /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$1.Button, {
 				size: "compact",
 				className: "list-reusable-blocks-import-dropdown__button",
 				"aria-expanded": isOpen,
 				onClick: onToggle,
 				variant: "primary",
-				children: (0, _wordpress_i18n.__)("Import from JSON")
+				children: (0, import__wp_global_wp$4.__)("Import from JSON")
 			}),
-			renderContent: ({ onClose }) => /* @__PURE__ */ (0, react_jsx_runtime.jsx)(import_form_default, { onUpload: (0, _wordpress_compose.pipe)(onClose, onUpload) })
+			renderContent: ({ onClose }) => /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import_form_default, { onUpload: (0, import__wp_global_wp$2.pipe)(onClose, onUpload) })
 		});
 	}
 
@@ -704,16 +738,22 @@ _wordpress_api_fetch = __toESM(_wordpress_api_fetch, 1);
 		module.exports.remove = removeAccents;
 	}));
 
+// \0wp-global:wp.blob
+	var require__wp_global_wp = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+		module.exports = window.wp.blob;
+	}));
+
 // packages/list-reusable-blocks/build-module/utils/export.mjs
 	var import_remove_accents = /* @__PURE__ */ __toESM(require_remove_accents(), 1);
+	var import__wp_global_wp = require__wp_global_wp();
 	/**
 	* Export a reusable block as a JSON file.
 	*
 	* @param id - The ID of the reusable block to export
 	*/
 	async function exportReusableBlock(id) {
-		const postType = await (0, _wordpress_api_fetch.default)({ path: `/wp/v2/types/wp_block` });
-		const post = await (0, _wordpress_api_fetch.default)({ path: `/wp/v2/${postType.rest_base}/${id}?context=edit` });
+		const postType = await (0, import__wp_global_wp$5.default)({ path: `/wp/v2/types/wp_block` });
+		const post = await (0, import__wp_global_wp$5.default)({ path: `/wp/v2/${postType.rest_base}/${id}?context=edit` });
 		const title = post.title.raw;
 		const content = post.content.raw;
 		const syncStatus = post.wp_pattern_sync_status;
@@ -724,7 +764,7 @@ _wordpress_api_fetch = __toESM(_wordpress_api_fetch, 1);
 			syncStatus
 		}, null, 2);
 		const fileName = paramCase((0, import_remove_accents.default)(title)) + ".json";
-		(0, _wordpress_blob.downloadBlob)(fileName, fileContent, "application/json");
+		(0, import__wp_global_wp.downloadBlob)(fileName, fileContent, "application/json");
 	}
 
 // packages/list-reusable-blocks/build-module/index.mjs
@@ -741,7 +781,7 @@ _wordpress_api_fetch = __toESM(_wordpress_api_fetch, 1);
 		const showNotice = () => {
 			const notice = document.createElement("div");
 			notice.className = "notice notice-success is-dismissible";
-			notice.innerHTML = `<p>${(0, _wordpress_i18n.__)("Pattern imported successfully!")}</p>`;
+			notice.innerHTML = `<p>${(0, import__wp_global_wp$4.__)("Pattern imported successfully!")}</p>`;
 			const headerEnd = document.querySelector(".wp-header-end");
 			if (!headerEnd || !headerEnd.parentNode) return;
 			headerEnd.parentNode.insertBefore(notice, headerEnd);
@@ -750,9 +790,9 @@ _wordpress_api_fetch = __toESM(_wordpress_api_fetch, 1);
 		container.className = "list-reusable-blocks__container";
 		if (!button.parentNode) return;
 		button.parentNode.insertBefore(container, button);
-		(0, _wordpress_element.createRoot)(container).render(/* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_element.StrictMode, { children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(ImportDropdown, { onUpload: showNotice }) }));
+		(0, import__wp_global_wp$3.createRoot)(container).render(/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$3.StrictMode, { children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(ImportDropdown, { onUpload: showNotice }) }));
 	});
 
 (window.wp ||= {}).listReusableBlocks = undefined;
-})(window.wp.element, window.wp.i18n, window.wp.components, window.wp.compose, window.wp.apiFetch, window.ReactJSXRuntime, window.wp.blob);
+})();
 //# sourceMappingURL=index.js.map

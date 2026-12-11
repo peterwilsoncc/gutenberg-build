@@ -1,6 +1,9 @@
-(function(exports, _wordpress_hooks) {
+(function(exports) {
 
 "use strict";
+// \0rolldown/runtime.js
+	var __commonJSMin = (cb, mod) => () => (mod || (cb((mod = { exports: {} }).exports, mod, mod.exports), cb = null), mod.exports);
+
 // node_modules/.store/@tannin/sprintf@1.3.4-2GEZGjRHdxj5NkDkKY-CZA/node_modules/@tannin/sprintf/src/index.js
 /**
 	* Regular expression matching format placeholder syntax.
@@ -139,7 +142,13 @@
 		return sprintf$1(format, ...args);
 	}
 
+// \0wp-global:wp.hooks
+	var require__wp_global_wp = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+		module.exports = window.wp.hooks;
+	}));
+
 // node_modules/.store/@tannin/postfix@1.1.0-W6ibRltZusNW1WsbQOcTdQ/node_modules/@tannin/postfix/index.js
+	var import__wp_global_wp = require__wp_global_wp();
 	var PRECEDENCE = {
 		"(": 9,
 		"!": 8,
@@ -697,7 +706,7 @@
 	};
 
 // packages/i18n/build-module/default-i18n.mjs
-	const i18n = createI18n(void 0, void 0, _wordpress_hooks.defaultHooks);
+	const i18n = createI18n(void 0, void 0, import__wp_global_wp.defaultHooks);
 	/**
 	* Returns locale data by domain in a Jed-formatted JSON object shape.
 	*
@@ -837,5 +846,5 @@ exports.subscribe = subscribe;
 Object.defineProperty(exports, '__esModule', { value: true });
 (window.wp ||= {}).i18n = exports;
 return exports;
-})({}, window.wp.hooks);
+})({});
 //# sourceMappingURL=index.js.map

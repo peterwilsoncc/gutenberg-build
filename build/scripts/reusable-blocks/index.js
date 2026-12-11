@@ -1,4 +1,4 @@
-(function(exports, _wordpress_data, _wordpress_deprecated) {
+(function(exports) {
 
 "use strict";
 // \0rolldown/runtime.js
@@ -8,6 +8,7 @@
 	var __getOwnPropNames = Object.getOwnPropertyNames;
 	var __getProtoOf = Object.getPrototypeOf;
 	var __hasOwnProp = Object.prototype.hasOwnProperty;
+	var __commonJSMin = (cb, mod) => () => (mod || (cb((mod = { exports: {} }).exports, mod, mod.exports), cb = null), mod.exports);
 	var __exportAll = (all, flags) => {
 		let target = Object.setPrototypeOf({}, null);
 		for (var name in all) {
@@ -40,22 +41,32 @@
 		enumerable: true
 	}) : target, mod));
 
-_wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
+// \0wp-global:wp.data
+	var require__wp_global_wp$1 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+		module.exports = window.wp.data;
+	}));
+
+// \0wp-global:wp.deprecated
+	var require__wp_global_wp = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+		module.exports = window.wp.deprecated;
+	}));
 
 // packages/reusable-blocks/build-module/store/actions.mjs
+	var import__wp_global_wp = require__wp_global_wp$1();
 	var actions_exports = /* @__PURE__ */ __exportAll({
 		__experimentalConvertBlockToStatic: () => __experimentalConvertBlockToStatic,
 		__experimentalConvertBlocksToReusable: () => __experimentalConvertBlocksToReusable,
 		__experimentalDeleteReusableBlock: () => __experimentalDeleteReusableBlock,
 		__experimentalSetEditingReusableBlock: () => __experimentalSetEditingReusableBlock
 	}, 1);
+	var import__wp_global_wp$1 = /* @__PURE__ */ __toESM(require__wp_global_wp(), 1);
 	/**
 	* Returns a no-op thunk. This package is deprecated and converting reusable
 	* blocks is now handled elsewhere, but the action remains for backward
 	* compatibility.
 	*/
 	const __experimentalConvertBlockToStatic = () => () => {
-		(0, _wordpress_deprecated.default)("wp.data.dispatch( 'core/reusable-blocks' ).__experimentalConvertBlockToStatic", { since: "7.1" });
+		(0, import__wp_global_wp$1.default)("wp.data.dispatch( 'core/reusable-blocks' ).__experimentalConvertBlockToStatic", { since: "7.1" });
 	};
 	/**
 	* Returns a no-op thunk. This package is deprecated and converting blocks into
@@ -63,7 +74,7 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 	* compatibility.
 	*/
 	const __experimentalConvertBlocksToReusable = () => async () => {
-		(0, _wordpress_deprecated.default)("wp.data.dispatch( 'core/reusable-blocks' ).__experimentalConvertBlocksToReusable", { since: "7.1" });
+		(0, import__wp_global_wp$1.default)("wp.data.dispatch( 'core/reusable-blocks' ).__experimentalConvertBlocksToReusable", { since: "7.1" });
 	};
 	/**
 	* Returns a no-op thunk. This package is deprecated and deleting reusable
@@ -71,7 +82,7 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 	* compatibility.
 	*/
 	const __experimentalDeleteReusableBlock = () => async () => {
-		(0, _wordpress_deprecated.default)("wp.data.dispatch( 'core/reusable-blocks' ).__experimentalDeleteReusableBlock", { since: "7.1" });
+		(0, import__wp_global_wp$1.default)("wp.data.dispatch( 'core/reusable-blocks' ).__experimentalDeleteReusableBlock", { since: "7.1" });
 	};
 	/**
 	* Returns a no-op action object. This package is deprecated and tracking the
@@ -84,7 +95,7 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 	* @return {Object} Action object.
 	*/
 	function __experimentalSetEditingReusableBlock(clientId, isEditing) {
-		(0, _wordpress_deprecated.default)("wp.data.dispatch( 'core/reusable-blocks' ).__experimentalSetEditingReusableBlock", { since: "7.1" });
+		(0, import__wp_global_wp$1.default)("wp.data.dispatch( 'core/reusable-blocks' ).__experimentalSetEditingReusableBlock", { since: "7.1" });
 		return {
 			type: "SET_EDITING_REUSABLE_BLOCK",
 			clientId,
@@ -119,7 +130,7 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 	* @return {boolean} Whether the reusable block is in the editing state.
 	*/
 	function __experimentalIsEditingReusableBlock() {
-		(0, _wordpress_deprecated.default)("wp.data.select( 'core/reusable-blocks' ).__experimentalIsEditingReusableBlock", { since: "7.1" });
+		(0, import__wp_global_wp$1.default)("wp.data.select( 'core/reusable-blocks' ).__experimentalIsEditingReusableBlock", { since: "7.1" });
 		return false;
 	}
 
@@ -131,12 +142,12 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 	*
 	* @type {Object}
 	*/
-	const store = (0, _wordpress_data.createReduxStore)("core/reusable-blocks", {
+	const store = (0, import__wp_global_wp.createReduxStore)("core/reusable-blocks", {
 		actions: actions_exports,
 		reducer,
 		selectors: selectors_exports
 	});
-	(0, _wordpress_data.register)(store);
+	(0, import__wp_global_wp.register)(store);
 
 // packages/reusable-blocks/build-module/components/reusable-blocks-menu-items/index.mjs
 /**
@@ -145,7 +156,7 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 	* @return {null} Nothing.
 	*/
 	function ReusableBlocksMenuItems() {
-		(0, _wordpress_deprecated.default)("wp.reusableBlocks.ReusableBlocksMenuItems", { since: "7.1" });
+		(0, import__wp_global_wp$1.default)("wp.reusableBlocks.ReusableBlocksMenuItems", { since: "7.1" });
 		return null;
 	}
 
@@ -154,5 +165,5 @@ exports.store = store;
 Object.defineProperty(exports, '__esModule', { value: true });
 (window.wp ||= {}).reusableBlocks = exports;
 return exports;
-})({}, window.wp.data, window.wp.deprecated);
+})({});
 //# sourceMappingURL=index.js.map

@@ -1,4 +1,4 @@
-(function(exports, _wordpress_data, _wordpress_escape_html, _wordpress_a11y, _wordpress_i18n, _wordpress_private_apis, _wordpress_element, _wordpress_compose, _wordpress_deprecated, _wordpress_keycodes, _wordpress_dom) {
+(function(exports) {
 
 "use strict";
 // \0rolldown/runtime.js
@@ -8,6 +8,7 @@
 	var __getOwnPropNames = Object.getOwnPropertyNames;
 	var __getProtoOf = Object.getPrototypeOf;
 	var __hasOwnProp = Object.prototype.hasOwnProperty;
+	var __commonJSMin = (cb, mod) => () => (mod || (cb((mod = { exports: {} }).exports, mod, mod.exports), cb = null), mod.exports);
 	var __exportAll = (all, flags) => {
 		let target = Object.setPrototypeOf({}, null);
 		for (var name in all) {
@@ -40,10 +41,14 @@
 		enumerable: true
 	}) : target, mod));
 
-_wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
+// \0wp-global:wp.data
+	var require__wp_global_wp$9 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+		module.exports = window.wp.data;
+	}));
 
 // packages/rich-text/build-module/store/reducer.mjs
-/**
+	var import__wp_global_wp$9 = require__wp_global_wp$9();
+	/**
 	* Reducer managing the format types
 	*
 	* @param state  Current state.
@@ -64,7 +69,7 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 		}
 		return state;
 	}
-	var reducer_default = (0, _wordpress_data.combineReducers)({ formatTypes });
+	var reducer_default = (0, import__wp_global_wp$9.combineReducers)({ formatTypes });
 
 // packages/rich-text/build-module/store/selectors.mjs
 	var selectors_exports = /* @__PURE__ */ __exportAll({
@@ -106,7 +111,7 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 	*
 	* @return Format types.
 	*/
-	const getFormatTypes = (0, _wordpress_data.createSelector)((state) => Object.values(state.formatTypes), (state) => [state.formatTypes]);
+	const getFormatTypes = (0, import__wp_global_wp$9.createSelector)((state) => Object.values(state.formatTypes), (state) => [state.formatTypes]);
 	/**
 	* Returns a format type by name.
 	*
@@ -262,12 +267,12 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 	*
 	* @see https://github.com/WordPress/gutenberg/blob/HEAD/packages/data/README.md#createReduxStore
 	*/
-	const store = (0, _wordpress_data.createReduxStore)("core/rich-text", {
+	const store = (0, import__wp_global_wp$9.createReduxStore)("core/rich-text", {
 		reducer: reducer_default,
 		selectors: selectors_exports,
 		actions: actions_exports
 	});
-	(0, _wordpress_data.register)(store);
+	(0, import__wp_global_wp$9.register)(store);
 
 // packages/rich-text/build-module/is-format-equal.mjs
 /**
@@ -419,8 +424,14 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 		return body;
 	}
 
+// \0wp-global:wp.escapeHtml
+	var require__wp_global_wp$8 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+		module.exports = window.wp.escapeHtml;
+	}));
+
 // packages/rich-text/build-module/get-active-formats.mjs
-/**
+	var import__wp_global_wp$8 = require__wp_global_wp$8();
+	/**
 	* Gets the all format objects at the start of the selection.
 	*
 	* @param value                Value to inspect.
@@ -464,7 +475,7 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 	* @return {FormatType|undefined} Format type.
 	*/
 	function getFormatType(name) {
-		return (0, _wordpress_data.select)(store).getFormatType(name);
+		return (0, import__wp_global_wp$9.select)(store).getFormatType(name);
 	}
 
 // packages/rich-text/build-module/to-tree.mjs
@@ -745,8 +756,8 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 		if (type === "#comment") return `<!--${attributes["data-rich-text-comment"]}-->`;
 		let attributeString = "";
 		for (const key in attributes) {
-			if (!(0, _wordpress_escape_html.isValidAttributeName)(key)) continue;
-			attributeString += ` ${key}="${(0, _wordpress_escape_html.escapeAttribute)(String(attributes[key]))}"`;
+			if (!(0, import__wp_global_wp$8.isValidAttributeName)(key)) continue;
+			attributeString += ` ${key}="${(0, import__wp_global_wp$8.escapeAttribute)(String(attributes[key]))}"`;
 		}
 		if (object) return `<${type}${attributeString}>`;
 		return `<${type}${attributeString}>${createChildrenHTML(children)}</${type}>`;
@@ -754,7 +765,7 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 	function createChildrenHTML(children = []) {
 		return children.map((child) => {
 			if (child.html !== void 0) return child.html;
-			return child.text === void 0 ? createElementHTML(child) : (0, _wordpress_escape_html.escapeEditableHTML)(child.text);
+			return child.text === void 0 ? createElementHTML(child) : (0, import__wp_global_wp$8.escapeEditableHTML)(child.text);
 		}).join("");
 	}
 
@@ -782,13 +793,13 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 	function toFormat({ tagName, attributes }) {
 		let formatType;
 		if (attributes && attributes.class) {
-			formatType = (0, _wordpress_data.select)(store).getFormatTypeForClassName(attributes.class);
+			formatType = (0, import__wp_global_wp$9.select)(store).getFormatTypeForClassName(attributes.class);
 			if (formatType) {
 				attributes.class = ` ${attributes.class} `.replace(` ${formatType.className} `, " ").trim();
 				if (!attributes.class) delete attributes.class;
 			}
 		}
-		if (!formatType) formatType = (0, _wordpress_data.select)(store).getFormatTypeForBareElement(tagName);
+		if (!formatType) formatType = (0, import__wp_global_wp$9.select)(store).getFormatTypeForBareElement(tagName);
 		if (!formatType) return attributes ? {
 			type: tagName,
 			attributes
@@ -1333,7 +1344,7 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 			window.console.error("Format names must contain a namespace prefix, include only lowercase alphanumeric characters or dashes, and start with a letter. Example: my-plugin/my-custom-format");
 			return;
 		}
-		if ((0, _wordpress_data.select)(store).getFormatType(formatType.name)) {
+		if ((0, import__wp_global_wp$9.select)(store).getFormatType(formatType.name)) {
 			window.console.error("Format \"" + formatType.name + "\" is already registered.");
 			return;
 		}
@@ -1350,13 +1361,13 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 			return;
 		}
 		if (formatType.className === null) {
-			const formatTypeForBareElement = (0, _wordpress_data.select)(store).getFormatTypeForBareElement(formatType.tagName);
+			const formatTypeForBareElement = (0, import__wp_global_wp$9.select)(store).getFormatTypeForBareElement(formatType.tagName);
 			if (formatTypeForBareElement && formatTypeForBareElement.name !== "core/unknown") {
 				window.console.error(`Format "${formatTypeForBareElement.name}" is already registered to handle bare tag name "${formatType.tagName}".`);
 				return;
 			}
 		} else {
-			const formatTypeForClassName = (0, _wordpress_data.select)(store).getFormatTypeForClassName(formatType.className);
+			const formatTypeForClassName = (0, import__wp_global_wp$9.select)(store).getFormatTypeForClassName(formatType.className);
 			if (formatTypeForClassName) {
 				window.console.error(`Format "${formatTypeForClassName.name}" is already registered to handle class name "${formatType.className}".`);
 				return;
@@ -1374,7 +1385,7 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 			window.console.error("Format titles must be strings.");
 			return;
 		}
-		(0, _wordpress_data.dispatch)(store).addFormatTypes(formatType);
+		(0, import__wp_global_wp$9.dispatch)(store).addFormatTypes(formatType);
 		return formatType;
 	}
 
@@ -1855,8 +1866,20 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 		}
 	}
 
+// \0wp-global:wp.a11y
+	var require__wp_global_wp$7 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+		module.exports = window.wp.a11y;
+	}));
+
+// \0wp-global:wp.i18n
+	var require__wp_global_wp$6 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+		module.exports = window.wp.i18n;
+	}));
+
 // packages/rich-text/build-module/toggle-format.mjs
-/**
+	var import__wp_global_wp$6 = require__wp_global_wp$7();
+	var import__wp_global_wp$7 = require__wp_global_wp$6();
+	/**
 	* Toggles a format object to a Rich Text value at the current selection.
 	*
 	* @param value  Value to modify.
@@ -1868,12 +1891,12 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 		if (getActiveFormat(value, format.type)) {
 			if (format.title)
  /** translators: %s: title of the formatting control */
-			(0, _wordpress_a11y.speak)((0, _wordpress_i18n.sprintf)((0, _wordpress_i18n.__)("%s removed."), format.title), "assertive");
+			(0, import__wp_global_wp$6.speak)((0, import__wp_global_wp$7.sprintf)((0, import__wp_global_wp$7.__)("%s removed."), format.title), "assertive");
 			return removeFormat(value, format.type);
 		}
 		if (format.title)
  /** translators: %s: title of the formatting control */
-		(0, _wordpress_a11y.speak)((0, _wordpress_i18n.sprintf)((0, _wordpress_i18n.__)("%s applied."), format.title), "assertive");
+		(0, import__wp_global_wp$6.speak)((0, import__wp_global_wp$7.sprintf)((0, import__wp_global_wp$7.__)("%s applied."), format.title), "assertive");
 		return applyFormat(value, format);
 	}
 
@@ -1888,20 +1911,44 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 	*                                        otherwise `undefined`.
 	*/
 	function unregisterFormatType(name) {
-		const oldFormat = (0, _wordpress_data.select)(store).getFormatType(name);
+		const oldFormat = (0, import__wp_global_wp$9.select)(store).getFormatType(name);
 		if (!oldFormat) {
 			window.console.error(`Format ${name} is not registered.`);
 			return;
 		}
-		(0, _wordpress_data.dispatch)(store).removeFormatTypes(name);
+		(0, import__wp_global_wp$9.dispatch)(store).removeFormatTypes(name);
 		return oldFormat;
 	}
 
+// \0wp-global:wp.privateApis
+	var require__wp_global_wp$5 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+		module.exports = window.wp.privateApis;
+	}));
+
 // packages/rich-text/build-module/lock-unlock.mjs
-	const { lock, unlock } = (0, _wordpress_private_apis.__dangerousOptInToUnstableAPIsOnlyForCoreModules)("I acknowledge private features are not for use in themes or plugins and doing so will break in the next version of WordPress.", "@wordpress/rich-text");
+	var import__wp_global_wp$5 = require__wp_global_wp$5();
+	const { lock, unlock } = (0, import__wp_global_wp$5.__dangerousOptInToUnstableAPIsOnlyForCoreModules)("I acknowledge private features are not for use in themes or plugins and doing so will break in the next version of WordPress.", "@wordpress/rich-text");
+
+// \0wp-global:wp.element
+	var require__wp_global_wp$4 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+		module.exports = window.wp.element;
+	}));
+
+// \0wp-global:wp.compose
+	var require__wp_global_wp$3 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+		module.exports = window.wp.compose;
+	}));
+
+// \0wp-global:wp.deprecated
+	var require__wp_global_wp$2 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+		module.exports = window.wp.deprecated;
+	}));
 
 // packages/rich-text/build-module/hook/default-style.mjs
-/**
+	var import__wp_global_wp$4 = require__wp_global_wp$4();
+	var import__wp_global_wp$1 = require__wp_global_wp$3();
+	var import__wp_global_wp$2 = /* @__PURE__ */ __toESM(require__wp_global_wp$2(), 1);
+	/**
 	* In HTML, leading and trailing spaces are not visible, and multiple spaces
 	* elsewhere are visually reduced to one space. This rule prevents spaces from
 	* collapsing so all space is visible in the editor and can be removed. It also
@@ -2242,7 +2289,7 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 	function useBoundaryStyle({ record, ref }) {
 		const { activeFormats = [], replacements, start } = record.current;
 		const activeReplacement = start === void 0 ? void 0 : replacements[start];
-		(0, _wordpress_element.useEffect)(() => {
+		(0, import__wp_global_wp$4.useEffect)(() => {
 			if ((!activeFormats || !activeFormats.length) && !activeReplacement) return;
 			const boundarySelector = "*[data-rich-text-format-boundary]";
 			const element = ref.current.querySelector(boundarySelector);
@@ -2300,17 +2347,23 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 		if (event.relatedTarget && !field.element.contains(event.relatedTarget)) onClick(field, event);
 	}
 
+// \0wp-global:wp.keycodes
+	var require__wp_global_wp$1 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+		module.exports = window.wp.keycodes;
+	}));
+
 // packages/rich-text/build-module/hook/event-listeners/format-boundaries.mjs
+	var import__wp_global_wp$3 = require__wp_global_wp$1();
 	const EMPTY_ACTIVE_FORMATS$1 = [];
 	function onKeyDown(field, event) {
 		const { keyCode, shiftKey, altKey, metaKey, ctrlKey } = event;
-		if (shiftKey || altKey || metaKey || ctrlKey || keyCode !== _wordpress_keycodes.LEFT && keyCode !== _wordpress_keycodes.RIGHT) return;
+		if (shiftKey || altKey || metaKey || ctrlKey || keyCode !== import__wp_global_wp$3.LEFT && keyCode !== import__wp_global_wp$3.RIGHT) return;
 		const { record, applyRecord, forceRender } = field.props.current;
 		const { text, formats, start, end, activeFormats: currentActiveFormats = [] } = record.current;
 		const collapsed = isCollapsed(record.current);
 		const { defaultView } = field.element.ownerDocument;
 		const { direction } = defaultView.getComputedStyle(field.element);
-		const reverseKey = direction === "rtl" ? _wordpress_keycodes.RIGHT : _wordpress_keycodes.LEFT;
+		const reverseKey = direction === "rtl" ? import__wp_global_wp$3.RIGHT : import__wp_global_wp$3.LEFT;
 		const isReverse = event.keyCode === reverseKey;
 		if (collapsed && currentActiveFormats.length === 0) {
 			if (start === 0 && isReverse) return;
@@ -2617,8 +2670,8 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 		}, capture);
 	}
 	function useEventListenerProps(props) {
-		const propsRef = (0, _wordpress_element.useRef)(props);
-		(0, _wordpress_element.useInsertionEffect)(() => {
+		const propsRef = (0, import__wp_global_wp$4.useRef)(props);
+		(0, import__wp_global_wp$4.useInsertionEffect)(() => {
 			propsRef.current = props;
 		});
 		return propsRef;
@@ -2685,7 +2738,7 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 	* @param {Object}  options.__unstableFormatTypeHandlerContext Context object passed to experimental format type methods.
 	*/
 	function useFormatTypes({ allowedFormats, withoutInteractiveFormatting, __unstableFormatTypeHandlerContext }) {
-		const { [FORMAT_TYPES_KEY]: allFormatTypes, ...keyedSelected } = (0, _wordpress_data.useSelect)((select) => {
+		const { [FORMAT_TYPES_KEY]: allFormatTypes, ...keyedSelected } = (0, import__wp_global_wp$9.useSelect)((select) => {
 			const selected = { [FORMAT_TYPES_KEY]: select(store).getFormatTypes() };
 			if (!__unstableFormatTypeHandlerContext) return selected;
 			for (const type of selected[FORMAT_TYPES_KEY]) if (type.__experimentalGetPropsForEditableTreePreparation && isFormatTypeAllowed(type, allowedFormats, withoutInteractiveFormatting)) Object.assign(selected, prefixSelectKeys(type.__experimentalGetPropsForEditableTreePreparation(select, __unstableFormatTypeHandlerContext), type.name));
@@ -2695,12 +2748,12 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 			withoutInteractiveFormatting,
 			__unstableFormatTypeHandlerContext
 		]);
-		const formatTypes = (0, _wordpress_element.useMemo)(() => allFormatTypes.filter((type) => isFormatTypeAllowed(type, allowedFormats, withoutInteractiveFormatting)), [
+		const formatTypes = (0, import__wp_global_wp$4.useMemo)(() => allFormatTypes.filter((type) => isFormatTypeAllowed(type, allowedFormats, withoutInteractiveFormatting)), [
 			allFormatTypes,
 			allowedFormats,
 			withoutInteractiveFormatting
 		]);
-		const dispatch = (0, _wordpress_data.useDispatch)();
+		const dispatch = (0, import__wp_global_wp$9.useDispatch)();
 		const prepareHandlers = [];
 		const valueHandlers = [];
 		const changeHandlers = [];
@@ -2748,9 +2801,9 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 	}
 	function useRichTextBase({ value = "", selectionStart, selectionEnd, placeholder, onSelectionChange, preserveWhiteSpace, onChange, __unstableDisableFormats: disableFormats, __unstableDependencies = [], __unstableAfterParse, __unstableBeforeSerialize, __unstableAddInvisibleFormats }) {
 		const isSelected = selectionStart !== void 0 && selectionEnd !== void 0;
-		const registry = (0, _wordpress_data.useRegistry)();
-		const [, forceRender] = (0, _wordpress_element.useReducer)(() => ({}), void 0);
-		const ref = (0, _wordpress_element.useRef)(void 0);
+		const registry = (0, import__wp_global_wp$9.useRegistry)();
+		const [, forceRender] = (0, import__wp_global_wp$4.useReducer)(() => ({}), void 0);
+		const ref = (0, import__wp_global_wp$4.useRef)(void 0);
 		function createRecord() {
 			const { ownerDocument: { defaultView } } = ref.current;
 			const selection = defaultView.getSelection();
@@ -2770,8 +2823,8 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 				placeholder
 			});
 		}
-		const _valueRef = (0, _wordpress_element.useRef)(value);
-		const recordRef = (0, _wordpress_element.useRef)(void 0);
+		const _valueRef = (0, import__wp_global_wp$4.useRef)(value);
+		const recordRef = (0, import__wp_global_wp$4.useRef)(void 0);
 		function setRecordFromProps() {
 			const activeFormats = recordRef.current?.activeFormats;
 			_valueRef.current = value;
@@ -2798,7 +2851,7 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 			end: selectionEnd,
 			activeFormats: void 0
 		};
-		const sentSelectionRef = (0, _wordpress_element.useRef)([]);
+		const sentSelectionRef = (0, import__wp_global_wp$4.useRef)([]);
 		function sendSelection(start, end) {
 			sentSelectionRef.current = [start, end];
 			onSelectionChange(start, end);
@@ -2835,13 +2888,13 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 			});
 			forceRender();
 		}
-		(0, _wordpress_element.useLayoutEffect)(() => {
+		(0, import__wp_global_wp$4.useLayoutEffect)(() => {
 			if (value === _valueRef.current) return;
 			setRecordFromProps();
 			applyRecord(recordRef.current, { domOnly: !hasFocus(ref.current) });
 			forceRender();
 		}, [value]);
-		(0, _wordpress_element.useLayoutEffect)(() => {
+		(0, import__wp_global_wp$4.useLayoutEffect)(() => {
 			const [sentStart, sentEnd] = sentSelectionRef.current;
 			sentSelectionRef.current = [];
 			if (isSelected && (selectionStart !== sentStart || selectionEnd !== sentEnd) && hasFocus(ref.current)) applyRecord(recordRef.current);
@@ -2864,7 +2917,7 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 			onSelectionChange: sendSelection,
 			forceRender
 		});
-		const richTextRef = (0, _wordpress_compose.useRefEffect)((element) => {
+		const richTextRef = (0, import__wp_global_wp$1.useRefEffect)((element) => {
 			ref.current = element;
 			setDefaultStyle(element);
 			const removeField = addField(element, eventListenerProps);
@@ -2877,7 +2930,7 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 			getValue: () => recordRef.current,
 			onChange: handleChange,
 			ref: richTextRef,
-			[getDomPositionKey]: (0, _wordpress_element.useCallback)((offset) => getDomPosition({
+			[getDomPositionKey]: (0, import__wp_global_wp$4.useCallback)((offset) => getDomPosition({
 				value: recordRef.current,
 				offset: Math.min(offset, recordRef.current.text.length),
 				element: ref.current,
@@ -2925,7 +2978,7 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 		};
 	}
 	function useDeprecatedRichText(props) {
-		(0, _wordpress_deprecated.default)("`__unstableUseRichText` hook", { since: "7.0" });
+		(0, import__wp_global_wp$2.default)("`__unstableUseRichText` hook", { since: "7.0" });
 		return useRichTextBase(props);
 	}
 
@@ -2936,7 +2989,7 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 	* provides the Set and dispatches the callbacks on `keydown`. Outside a field,
 	* callbacks go to a default Set that nothing dispatches.
 	*/
-	const KeyboardShortcutContext = (0, _wordpress_element.createContext)(/* @__PURE__ */ new Set());
+	const KeyboardShortcutContext = (0, import__wp_global_wp$4.createContext)(/* @__PURE__ */ new Set());
 	KeyboardShortcutContext.displayName = "KeyboardShortcutContext";
 	/**
 	* Holds a Set of `InputEvent` callbacks registered by format types (via
@@ -2944,16 +2997,16 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 	* provides the Set and dispatches the callbacks on `input`. Outside a field,
 	* callbacks go to a default Set that nothing dispatches.
 	*/
-	const InputEventContext = (0, _wordpress_element.createContext)(/* @__PURE__ */ new Set());
+	const InputEventContext = (0, import__wp_global_wp$4.createContext)(/* @__PURE__ */ new Set());
 	InputEventContext.displayName = "InputEventContext";
 
 // packages/rich-text/build-module/keyboard-shortcut.mjs
 	function RichTextShortcut({ character, type, onUse }) {
-		const keyboardShortcuts = (0, _wordpress_element.useContext)(KeyboardShortcutContext);
-		const stableOnUse = (0, _wordpress_compose.useEvent)(onUse);
-		(0, _wordpress_element.useEffect)(() => {
+		const keyboardShortcuts = (0, import__wp_global_wp$4.useContext)(KeyboardShortcutContext);
+		const stableOnUse = (0, import__wp_global_wp$1.useEvent)(onUse);
+		(0, import__wp_global_wp$4.useEffect)(() => {
 			function callback(event) {
-				if (_wordpress_keycodes.isKeyboardEvent[type](event, character)) {
+				if (import__wp_global_wp$3.isKeyboardEvent[type](event, character)) {
 					stableOnUse();
 					event.preventDefault();
 				}
@@ -2973,9 +3026,9 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 
 // packages/rich-text/build-module/input-event.mjs
 	function RichTextInputEvent({ inputType, onInput }) {
-		const callbacks = (0, _wordpress_element.useContext)(InputEventContext);
-		const stableOnInput = (0, _wordpress_compose.useEvent)(onInput);
-		(0, _wordpress_element.useEffect)(() => {
+		const callbacks = (0, import__wp_global_wp$4.useContext)(InputEventContext);
+		const stableOnInput = (0, import__wp_global_wp$1.useEvent)(onInput);
+		(0, import__wp_global_wp$4.useEffect)(() => {
 			function callback(event) {
 				if (event.inputType === inputType) {
 					stableOnInput();
@@ -3033,7 +3086,7 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 	};
 
 // packages/rich-text/build-module/subscribe-owned-listener.mjs
-	const { subscribeDelegatedListener } = unlock(_wordpress_compose.privateApis);
+	const { subscribeDelegatedListener } = unlock(import__wp_global_wp$1.privateApis);
 	const registries = /* @__PURE__ */ new WeakMap();
 	/**
 	* Listens for events on the element. Unlike an element listener, it also
@@ -3113,13 +3166,13 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 	* @return {Element|Range} The active element or selection range.
 	*/
 	function useAnchorRef({ ref, value, settings = {} }) {
-		(0, _wordpress_deprecated.default)("`useAnchorRef` hook", {
+		(0, import__wp_global_wp$2.default)("`useAnchorRef` hook", {
 			since: "6.1",
 			alternative: "`useAnchor` hook"
 		});
 		const { tagName, className, name } = settings;
 		const activeFormat = name ? getActiveFormat(value, name) : void 0;
-		return (0, _wordpress_element.useMemo)(() => {
+		return (0, import__wp_global_wp$4.useMemo)(() => {
 			if (!ref.current) return;
 			const { ownerDocument: { defaultView } } = ref.current;
 			const selection = defaultView.getSelection();
@@ -3139,8 +3192,14 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 		]);
 	}
 
+// \0wp-global:wp.dom
+	var require__wp_global_wp = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+		module.exports = window.wp.dom;
+	}));
+
 // packages/rich-text/build-module/hook/use-anchor.mjs
-/**
+	var import__wp_global_wp = require__wp_global_wp();
+	/**
 	* Given a range and a format tag name and class name, returns the closest
 	* format element.
 	*
@@ -3182,7 +3241,7 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 		return {
 			contextElement: editableContentElement,
 			getBoundingClientRect() {
-				if (editableContentElement.contains(range.startContainer)) return (0, _wordpress_dom.getRectangleFromRange)(range) ?? range.getBoundingClientRect();
+				if (editableContentElement.contains(range.startContainer)) return (0, import__wp_global_wp.getRectangleFromRange)(range) ?? range.getBoundingClientRect();
 				return editableContentElement.getBoundingClientRect();
 			}
 		};
@@ -3227,9 +3286,9 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 	*/
 	function useAnchor({ editableContentElement, settings }) {
 		const { tagName, className, isActive = false } = settings ?? DEFAULT_SETTINGS;
-		const [anchor, setAnchor] = (0, _wordpress_element.useState)(() => getAnchor(editableContentElement, tagName, className ?? ""));
-		const wasActive = (0, _wordpress_compose.usePrevious)(isActive);
-		(0, _wordpress_element.useLayoutEffect)(() => {
+		const [anchor, setAnchor] = (0, import__wp_global_wp$4.useState)(() => getAnchor(editableContentElement, tagName, className ?? ""));
+		const wasActive = (0, import__wp_global_wp$1.usePrevious)(isActive);
+		(0, import__wp_global_wp$4.useLayoutEffect)(() => {
 			if (!editableContentElement) return;
 			function callback() {
 				setAnchor(getAnchor(editableContentElement, tagName, className ?? ""));
@@ -3298,5 +3357,5 @@ exports.useAnchorRef = useAnchorRef;
 Object.defineProperty(exports, '__esModule', { value: true });
 (window.wp ||= {}).richText = exports;
 return exports;
-})({}, window.wp.data, window.wp.escapeHtml, window.wp.a11y, window.wp.i18n, window.wp.privateApis, window.wp.element, window.wp.compose, window.wp.deprecated, window.wp.keycodes, window.wp.dom);
+})({});
 //# sourceMappingURL=index.js.map

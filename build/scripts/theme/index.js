@@ -1,4 +1,4 @@
-(function(exports, _wordpress_deprecated, _wordpress_private_apis, _wordpress_element, _wordpress_compose, react_jsx_runtime) {
+(function(exports) {
 
 "use strict";
 // \0rolldown/runtime.js
@@ -8,6 +8,7 @@
 	var __getOwnPropNames = Object.getOwnPropertyNames;
 	var __getProtoOf = Object.getPrototypeOf;
 	var __hasOwnProp = Object.prototype.hasOwnProperty;
+	var __commonJSMin = (cb, mod) => () => (mod || (cb((mod = { exports: {} }).exports, mod, mod.exports), cb = null), mod.exports);
 	var __copyProps = (to, from, except, desc) => {
 		if (from && typeof from === "object" || typeof from === "function") {
 			for (let key of __getOwnPropNames(from)) {
@@ -26,8 +27,6 @@
 		value: mod,
 		enumerable: true
 	}) : target, mod));
-
-_wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 
 // node_modules/.store/colorjs.io@0.7.1-METd09ReG36PFivDyznZ-w/node_modules/colorjs.io/src/multiply-matrices.js
 /**
@@ -4689,11 +4688,35 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 		cornerRadius: "subtle"
 	});
 
+// \0wp-global:wp.deprecated
+	var require__wp_global_wp$3 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+		module.exports = window.wp.deprecated;
+	}));
+
+// \0wp-global:wp.privateApis
+	var require__wp_global_wp$2 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+		module.exports = window.wp.privateApis;
+	}));
+
 // packages/theme/build-module/lock-unlock.mjs
-	const { lock, unlock } = (0, _wordpress_private_apis.__dangerousOptInToUnstableAPIsOnlyForCoreModules)("I acknowledge private features are not for use in themes or plugins and doing so will break in the next version of WordPress.", "@wordpress/theme");
+	var import__wp_global_wp = /* @__PURE__ */ __toESM(require__wp_global_wp$3(), 1);
+	var import__wp_global_wp$3 = require__wp_global_wp$2();
+	const { lock, unlock } = (0, import__wp_global_wp$3.__dangerousOptInToUnstableAPIsOnlyForCoreModules)("I acknowledge private features are not for use in themes or plugins and doing so will break in the next version of WordPress.", "@wordpress/theme");
+
+// \0wp-global:wp.element
+	var require__wp_global_wp$1 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+		module.exports = window.wp.element;
+	}));
+
+// \0wp-global:wp.compose
+	var require__wp_global_wp = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+		module.exports = window.wp.compose;
+	}));
 
 // packages/theme/build-module/context.mjs
-	const ThemeContext = (0, _wordpress_element.createContext)({ resolvedSettings: {
+	var import__wp_global_wp$1 = require__wp_global_wp();
+	var import__wp_global_wp$2 = require__wp_global_wp$1();
+	const ThemeContext = (0, import__wp_global_wp$2.createContext)({ resolvedSettings: {
 		color: {},
 		cursor: void 0,
 		cornerRadius: void 0
@@ -6613,13 +6636,13 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 		};
 	}
 	function useThemeProviderStyles({ color = {}, cursor, cornerRadius } = {}) {
-		const { resolvedSettings: inheritedSettings } = (0, _wordpress_element.useContext)(ThemeContext);
+		const { resolvedSettings: inheritedSettings } = (0, import__wp_global_wp$2.useContext)(ThemeContext);
 		const hasColor = color.primary !== void 0 || color.background !== void 0 || inheritedSettings.color?.primary !== void 0 || inheritedSettings.color?.background !== void 0;
 		const primary = hasColor ? color.primary ?? inheritedSettings.color?.primary ?? DEFAULT_SEED_COLORS.primary : void 0;
 		const background = hasColor ? color.background ?? inheritedSettings.color?.background ?? DEFAULT_SEED_COLORS.background : void 0;
 		const cursorControl = cursor?.control ?? inheritedSettings.cursor?.control;
 		const cornerRadiusPreset = cornerRadius ?? inheritedSettings.cornerRadius ?? DEFAULT_THEME_SETTINGS.cornerRadius;
-		const resolvedSettings = (0, _wordpress_element.useMemo)(() => ({
+		const resolvedSettings = (0, import__wp_global_wp$2.useMemo)(() => ({
 			color: {
 				primary,
 				background
@@ -6632,7 +6655,7 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 			cursorControl,
 			cornerRadiusPreset
 		]);
-		const generatedColors = (0, _wordpress_element.useMemo)(() => {
+		const generatedColors = (0, import__wp_global_wp$2.useMemo)(() => {
 			if (primary === void 0 || background === void 0) return {
 				styles: {},
 				warnings: void 0
@@ -6641,7 +6664,7 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 		}, [primary, background]);
 		return {
 			resolvedSettings,
-			themeProviderStyles: (0, _wordpress_element.useMemo)(() => ({
+			themeProviderStyles: (0, import__wp_global_wp$2.useMemo)(() => ({
 				...generatedColors.styles,
 				...cursorControl && { "--wpds-cursor-control": cursorControl }
 			}), [generatedColors.styles, cursorControl]),
@@ -6754,7 +6777,13 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 	registerStyle("a4c4016022", "._469c5f47eb2ba16a__wrapper{display:contents}");
 	var style_module_default = { "wrapper": "_469c5f47eb2ba16a__wrapper" };
 
+// \0wp-global:ReactJSXRuntime
+	var require__wp_global_ReactJSXRuntime = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+		module.exports = window.ReactJSXRuntime;
+	}));
+
 // packages/theme/build-module/theme-provider.mjs
+	var import__wp_global_ReactJSXRuntime = require__wp_global_ReactJSXRuntime();
 	const rootProviderCountByDocument = /* @__PURE__ */ new WeakMap();
 	/**
 	* Context provider that generates a theme from a set of seed color values and
@@ -6768,13 +6797,13 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 			cornerRadius
 		});
 		const cornerRadiusPreset = resolvedSettings.cornerRadius ?? DEFAULT_THEME_SETTINGS.cornerRadius;
-		const onColorWarningsEvent = (0, _wordpress_compose.useEvent)(onColorWarnings);
-		const contextValue = (0, _wordpress_element.useMemo)(() => ({ resolvedSettings }), [resolvedSettings]);
-		const wrapperRef = (0, _wordpress_element.useRef)(null);
-		(0, _wordpress_element.useEffect)(() => {
+		const onColorWarningsEvent = (0, import__wp_global_wp$1.useEvent)(onColorWarnings);
+		const contextValue = (0, import__wp_global_wp$2.useMemo)(() => ({ resolvedSettings }), [resolvedSettings]);
+		const wrapperRef = (0, import__wp_global_wp$2.useRef)(null);
+		(0, import__wp_global_wp$2.useEffect)(() => {
 			if (colorWarnings !== void 0) onColorWarningsEvent(colorWarnings);
 		}, [colorWarnings, onColorWarningsEvent]);
-		(0, _wordpress_compose.useIsomorphicLayoutEffect)(() => {
+		(0, import__wp_global_wp$1.useIsomorphicLayoutEffect)(() => {
 			if (!isRoot) return;
 			const doc = wrapperRef.current?.ownerDocument;
 			if (!doc) return;
@@ -6819,13 +6848,13 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 			isRoot,
 			themeProviderStyles
 		]);
-		return /* @__PURE__ */ (0, react_jsx_runtime.jsx)("div", {
+		return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("div", {
 			ref: wrapperRef,
 			"data-wpds-root-provider": isRoot || void 0,
 			"data-wpds-corner-radius": cornerRadiusPreset,
 			className: style_module_default.wrapper,
 			style: themeProviderStyles,
-			children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(ThemeContext.Provider, {
+			children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(ThemeContext.Provider, {
 				value: contextValue,
 				children
 			})
@@ -6834,7 +6863,7 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 
 // packages/theme/build-module/private-apis.mjs
 	function warnPrivateApi(apiName, options = {}) {
-		(0, _wordpress_deprecated.default)(`\`privateApis.${apiName}\` from \`@wordpress/theme\``, {
+		(0, import__wp_global_wp.default)(`\`privateApis.${apiName}\` from \`@wordpress/theme\``, {
 			since: "7.1",
 			version: "7.3",
 			...options
@@ -6865,5 +6894,5 @@ exports.privateApis = privateApis;
 Object.defineProperty(exports, '__esModule', { value: true });
 (window.wp ||= {}).theme = exports;
 return exports;
-})({}, window.wp.deprecated, window.wp.privateApis, window.wp.element, window.wp.compose, window.ReactJSXRuntime);
+})({});
 //# sourceMappingURL=index.js.map

@@ -1,37 +1,37 @@
 // \0rolldown/runtime.js
 var __commonJSMin = (cb, mod) => () => (mod || (cb((mod = { exports: {} }).exports, mod, mod.exports), cb = null), mod.exports);
 
-// \0wp-global:@wordpress/editor
-var require_editor = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+// \0wp-global:wp.editor
+var require__wp_global_wp$9 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	module.exports = window.wp.editor;
 }));
 
-// \0wp-global:@wordpress/core-data
-var require_core_data = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+// \0wp-global:wp.coreData
+var require__wp_global_wp$8 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	module.exports = window.wp.coreData;
 }));
 
-// \0wp-global:@wordpress/data
-var require_data = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+// \0wp-global:wp.data
+var require__wp_global_wp$7 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	module.exports = window.wp.data;
 }));
 
-// \0wp-global:@wordpress/components
-var require_components = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+// \0wp-global:wp.components
+var require__wp_global_wp$6 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	module.exports = window.wp.components;
 }));
 
-// \0wp-global:@wordpress/element
-var require_element = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+// \0wp-global:wp.element
+var require__wp_global_wp$5 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	module.exports = window.wp.element;
 }));
 
 // packages/lazy-editor/build-module/hooks/use-styles-id.mjs
-var import_editor = require_editor();
-var import_components = require_components();
-var import_element = require_element();
-var import_core_data = require_core_data();
-var import_data = require_data();
+var import__wp_global_wp$2 = require__wp_global_wp$9();
+var import__wp_global_wp$3 = require__wp_global_wp$6();
+var import__wp_global_wp$5 = require__wp_global_wp$5();
+var import__wp_global_wp$8 = require__wp_global_wp$8();
+var import__wp_global_wp$9 = require__wp_global_wp$7();
 /**
 * This is a React hook that provides the styles ID.
 * Styles ID can be associated with a template.
@@ -42,8 +42,8 @@ var import_data = require_data();
 * @return The styles ID.
 */
 function useStylesId({ templateId } = {}) {
-	const { globalStylesId, stylesId } = (0, import_data.useSelect)((select) => {
-		const coreDataSelect = select(import_core_data.store);
+	const { globalStylesId, stylesId } = (0, import__wp_global_wp$9.useSelect)((select) => {
+		const coreDataSelect = select(import__wp_global_wp$8.store);
 		const template = templateId ? coreDataSelect.getEntityRecord("postType", "wp_template", templateId) : null;
 		return {
 			globalStylesId: coreDataSelect.__experimentalGetCurrentGlobalStylesId(),
@@ -192,8 +192,8 @@ function getSetting(globalStyles, path, blockName) {
 	return result;
 }
 
-// \0wp-global:@wordpress/style-engine
-var require_style_engine = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+// \0wp-global:wp.styleEngine
+var require__wp_global_wp$4 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	module.exports = window.wp.styleEngine;
 }));
 
@@ -395,7 +395,7 @@ function getTypographyFontSizeValue(preset, settings) {
 }
 
 // packages/global-styles-engine/build-module/utils/common.mjs
-var import_style_engine = require_style_engine();
+var import__wp_global_wp$7 = require__wp_global_wp$4();
 const ROOT_BLOCK_SELECTOR = "body";
 const ROOT_CSS_PROPERTIES_SELECTOR = ":root";
 function splitSelectorList(selector) {
@@ -648,7 +648,7 @@ function getBlockStyleVariationFeatureSelector(variation, featureSelector) {
 function getResolvedRefValue(ruleValue, tree) {
 	if (!ruleValue || !tree) return ruleValue;
 	if (typeof ruleValue === "object" && "ref" in ruleValue && ruleValue?.ref) {
-		const resolvedRuleValue = (0, import_style_engine.getCSSValueFromRawStyle)(getValueFromObjectPath(tree, ruleValue.ref));
+		const resolvedRuleValue = (0, import__wp_global_wp$7.getCSSValueFromRawStyle)(getValueFromObjectPath(tree, ruleValue.ref));
 		if (typeof resolvedRuleValue === "object" && resolvedRuleValue !== null && "ref" in resolvedRuleValue && resolvedRuleValue?.ref) return;
 		if (resolvedRuleValue === void 0) return ruleValue;
 		return resolvedRuleValue;
@@ -685,13 +685,13 @@ function getResolvedValue(ruleValue, tree) {
 	return resolvedValue;
 }
 
-// \0wp-global:@wordpress/i18n
-var require_i18n = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+// \0wp-global:wp.i18n
+var require__wp_global_wp$3 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	module.exports = window.wp.i18n;
 }));
 
-// \0wp-global:@wordpress/blocks
-var require_blocks = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+// \0wp-global:wp.blocks
+var require__wp_global_wp$2 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	module.exports = window.wp.blocks;
 }));
 
@@ -1433,7 +1433,7 @@ function isZeroRotation(rotate) {
 }
 
 // packages/global-styles-engine/build-module/core/render.mjs
-var import_blocks = require_blocks();
+var import__wp_global_wp$6 = require__wp_global_wp$2();
 const ELEMENT_CLASS_NAMES = {
 	button: "wp-element-button",
 	caption: "wp-element-caption"
@@ -1695,7 +1695,7 @@ function getTextClipEscapeSelector(featureSelectors, feature) {
 */
 function getStylesDeclarations(blockStyles = {}, selector = "", useRootPaddingAlign, tree = {}, disableRootPadding = false) {
 	const isRoot = ROOT_BLOCK_SELECTOR === selector;
-	const output = Object.entries(import_blocks.__EXPERIMENTAL_STYLE_PROPERTY).reduce((declarations, [key, { value, properties, useEngine, rootOnly }]) => {
+	const output = Object.entries(import__wp_global_wp$6.__EXPERIMENTAL_STYLE_PROPERTY).reduce((declarations, [key, { value, properties, useEngine, rootOnly }]) => {
 		if (rootOnly && !isRoot) return declarations;
 		const pathToValue = value;
 		if (pathToValue[0] === "elements" || useEngine) return declarations;
@@ -1705,11 +1705,11 @@ function getStylesDeclarations(blockStyles = {}, selector = "", useRootPaddingAl
 			const [name, prop] = entry;
 			if (!getValueFromObjectPath(styleValue, [prop], false)) return;
 			const cssProperty = name.startsWith("--") ? name : kebabCase(name);
-			declarations.push(`${cssProperty}: ${(0, import_style_engine.getCSSValueFromRawStyle)(getValueFromObjectPath(styleValue, [prop]))}`);
+			declarations.push(`${cssProperty}: ${(0, import__wp_global_wp$7.getCSSValueFromRawStyle)(getValueFromObjectPath(styleValue, [prop]))}`);
 		});
 		else if (getValueFromObjectPath(blockStyles, pathToValue, false)) {
 			const cssProperty = key.startsWith("--") ? key : kebabCase(key);
-			declarations.push(`${cssProperty}: ${(0, import_style_engine.getCSSValueFromRawStyle)(getValueFromObjectPath(blockStyles, pathToValue))}`);
+			declarations.push(`${cssProperty}: ${(0, import__wp_global_wp$7.getCSSValueFromRawStyle)(getValueFromObjectPath(blockStyles, pathToValue))}`);
 		}
 		return declarations;
 	}, []);
@@ -1723,7 +1723,7 @@ function getStylesDeclarations(blockStyles = {}, selector = "", useRootPaddingAl
 			}
 		};
 	}
-	(0, import_style_engine.getCSSRules)(blockStyles).forEach((rule) => {
+	(0, import__wp_global_wp$7.getCSSRules)(blockStyles).forEach((rule) => {
 		if (isRoot && (useRootPaddingAlign || disableRootPadding) && rule.key.startsWith("padding")) return;
 		const cssProperty = rule.key.startsWith("-") ? rule.key : kebabCase(rule.key);
 		let ruleValue = getResolvedValue(rule.value, tree);
@@ -1944,7 +1944,7 @@ const getNodesWithStyles = (tree, blockSelectors, textClipBaseBlocks) => {
 		selector: ROOT_BLOCK_SELECTOR,
 		skipSelectorWrapper: true
 	});
-	Object.entries(import_blocks.__EXPERIMENTAL_ELEMENTS).forEach(([name, selector]) => {
+	Object.entries(import__wp_global_wp$6.__EXPERIMENTAL_ELEMENTS).forEach(([name, selector]) => {
 		if (tree.styles?.elements?.[name]) nodes.push({
 			styles: tree.styles?.elements?.[name] ?? {},
 			selector,
@@ -1981,9 +1981,9 @@ const getNodesWithStyles = (tree, blockSelectors, textClipBaseBlocks) => {
 				});
 			}
 			Object.entries(getElementStylesByName(typedVariation, responsiveMediaQueries)).forEach(([element, elementStyles]) => {
-				if (elementStyles && import_blocks.__EXPERIMENTAL_ELEMENTS[element]) variationNodesToAdd.push({
+				if (elementStyles && import__wp_global_wp$6.__EXPERIMENTAL_ELEMENTS[element]) variationNodesToAdd.push({
 					styles: elementStyles,
-					selector: scopeSelector(variationSelector, import_blocks.__EXPERIMENTAL_ELEMENTS[element]),
+					selector: scopeSelector(variationSelector, import__wp_global_wp$6.__EXPERIMENTAL_ELEMENTS[element]),
 					elementName: element,
 					isStyleVariation: true
 				});
@@ -2008,9 +2008,9 @@ const getNodesWithStyles = (tree, blockSelectors, textClipBaseBlocks) => {
 					sourceStyles: variationBlockStyles
 				});
 				Object.entries(getElementStylesByName(variationBlockStyles, responsiveMediaQueries)).forEach(([variationBlockElement, variationBlockElementStyles]) => {
-					if (variationBlockElementStyles && import_blocks.__EXPERIMENTAL_ELEMENTS[variationBlockElement]) variationNodesToAdd.push({
+					if (variationBlockElementStyles && import__wp_global_wp$6.__EXPERIMENTAL_ELEMENTS[variationBlockElement]) variationNodesToAdd.push({
 						styles: variationBlockElementStyles,
-						selector: scopeSelector(variationBlockSelector, import_blocks.__EXPERIMENTAL_ELEMENTS[variationBlockElement]),
+						selector: scopeSelector(variationBlockSelector, import__wp_global_wp$6.__EXPERIMENTAL_ELEMENTS[variationBlockElement]),
 						elementName: variationBlockElement,
 						isStyleVariation: true
 					});
@@ -2029,10 +2029,10 @@ const getNodesWithStyles = (tree, blockSelectors, textClipBaseBlocks) => {
 		});
 		nodes.push(...variationStyleNodesToAdd);
 		Object.entries(getElementStylesByName(typedNode, responsiveMediaQueries)).forEach(([elementName, value]) => {
-			if (typeof blockSelectors !== "string" && value && blockSelectors?.[blockName] && import_blocks.__EXPERIMENTAL_ELEMENTS[elementName]) nodes.push({
+			if (typeof blockSelectors !== "string" && value && blockSelectors?.[blockName] && import__wp_global_wp$6.__EXPERIMENTAL_ELEMENTS[elementName]) nodes.push({
 				styles: value,
 				selector: blockSelectors[blockName]?.selector.split(",").map((sel) => {
-					return import_blocks.__EXPERIMENTAL_ELEMENTS[elementName].split(",").map((elementSelector) => sel + " " + elementSelector);
+					return import__wp_global_wp$6.__EXPERIMENTAL_ELEMENTS[elementName].split(",").map((elementSelector) => sel + " " + elementSelector);
 				}).join(","),
 				elementName
 			});
@@ -2160,7 +2160,7 @@ const TEXT_ALIGN_MARGINS = {
 function getRotationFitContentRuleset(selector, declarations, nodes, blockName) {
 	const getDeclaration = (property) => declarations.find((declaration) => declaration.startsWith(`${property}:`))?.slice(property.length + 1).trim();
 	const rotate = getDeclaration("rotate");
-	if (!rotate && !getDeclaration("text-align") || nodes.some((node) => node?.dimensions?.width !== void 0) || !(0, import_blocks.getBlockSupport)(blockName, "transform.fitContent", false)) return "";
+	if (!rotate && !getDeclaration("text-align") || nodes.some((node) => node?.dimensions?.width !== void 0) || !(0, import__wp_global_wp$6.getBlockSupport)(blockName, "transform.fitContent", false)) return "";
 	let ruleset = "";
 	if (rotate && !isZeroRotation(rotate)) {
 		const fitSelector = `:root :where(${appendToSelector(selector, `${FIT_CONTENT_EXCLUSIONS}:not([style*="rotate:"])`)})`;
@@ -2368,7 +2368,7 @@ const getSelectorsConfig = (blockType, rootSelector) => {
 	return config;
 };
 const getBlockSelectors = (blockTypes, variationInstanceId) => {
-	const { getBlockStyles } = (0, import_data.select)(import_blocks.store);
+	const { getBlockStyles } = (0, import__wp_global_wp$9.select)(import__wp_global_wp$6.store);
 	const result = {};
 	blockTypes.forEach((blockType) => {
 		const name = blockType.name;
@@ -2377,7 +2377,7 @@ const getBlockSelectors = (blockTypes, variationInstanceId) => {
 		let duotoneSelector = getBlockSelector(blockType, "filter.duotone");
 		if (!duotoneSelector) {
 			const rootSelector = getBlockSelector(blockType);
-			const duotoneSupport = (0, import_blocks.getBlockSupport)(blockType, "color.__experimentalDuotone", false);
+			const duotoneSupport = (0, import__wp_global_wp$6.getBlockSupport)(blockType, "color.__experimentalDuotone", false);
 			if (typeof duotoneSupport === "string" && rootSelector) duotoneSelector = scopeSelector(rootSelector, duotoneSupport);
 		}
 		const hasLayoutSupport = !!blockType?.supports?.layout || !!blockType?.supports?.__experimentalLayout;
@@ -2463,7 +2463,7 @@ function processCSSNesting(css, blockSelector) {
 */
 function generateGlobalStyles(config = {}, blockTypes = [], options = {}) {
 	const { hasBlockGapSupport: hasBlockGapSupportOption, hasFallbackGapSupport: hasFallbackGapSupportOption, disableLayoutStyles = false, disableRootPadding = false, styleOptions = {} } = options;
-	const blocks = blockTypes.length > 0 ? blockTypes : (0, import_blocks.getBlockTypes)();
+	const blocks = blockTypes.length > 0 ? blockTypes : (0, import__wp_global_wp$6.getBlockTypes)();
 	const blockGap = getSetting(config, "spacing.blockGap");
 	const hasBlockGapSupport = hasBlockGapSupportOption ?? (blockGap !== null && blockGap !== void 0);
 	const hasFallbackGapSupport = hasFallbackGapSupportOption ?? !hasBlockGapSupport;
@@ -2494,16 +2494,16 @@ function generateGlobalStyles(config = {}, blockTypes = [], options = {}) {
 	], updatedConfig.settings];
 }
 
-// \0wp-global:@wordpress/private-apis
-var require_private_apis = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+// \0wp-global:wp.privateApis
+var require__wp_global_wp$1 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	module.exports = window.wp.privateApis;
 }));
 
 // packages/lazy-editor/build-module/hooks/use-global-styles.mjs
 function useUserGlobalStyles(id) {
-	const { userGlobalStyles } = (0, import_data.useSelect)((select) => {
+	const { userGlobalStyles } = (0, import__wp_global_wp$9.useSelect)((select) => {
 		if (id === void 0) return { userGlobalStyles: void 0 };
-		const { getEntityRecord, getEditedEntityRecord, canUser } = select(import_core_data.store);
+		const { getEntityRecord, getEditedEntityRecord, canUser } = select(import__wp_global_wp$8.store);
 		const userCanEditGlobalStyles = canUser("update", {
 			kind: "root",
 			name: "globalStyles",
@@ -2516,15 +2516,15 @@ function useUserGlobalStyles(id) {
 		}
 		return { userGlobalStyles: record };
 	}, [id]);
-	return (0, import_element.useMemo)(() => {
+	return (0, import__wp_global_wp$5.useMemo)(() => {
 		if (!userGlobalStyles) return { user: void 0 };
 		return { user: userGlobalStyles };
 	}, [userGlobalStyles]);
 }
 
 // packages/lazy-editor/build-module/lock-unlock.mjs
-var import_private_apis = require_private_apis();
-const { unlock } = (0, import_private_apis.__dangerousOptInToUnstableAPIsOnlyForCoreModules)("I acknowledge private features are not for use in themes or plugins and doing so will break in the next version of WordPress.", "@wordpress/lazy-editor");
+var import__wp_global_wp$4 = require__wp_global_wp$1();
+const { unlock } = (0, import__wp_global_wp$4.__dangerousOptInToUnstableAPIsOnlyForCoreModules)("I acknowledge private features are not for use in themes or plugins and doing so will break in the next version of WordPress.", "@wordpress/lazy-editor");
 
 // packages/lazy-editor/build-module/hooks/use-editor-settings.mjs
 /**
@@ -2535,14 +2535,14 @@ const { unlock } = (0, import_private_apis.__dangerousOptInToUnstableAPIsOnlyFor
 * @return Editor settings.
 */
 function useEditorSettings({ stylesId }) {
-	const { editorSettings, blockTypes } = (0, import_data.useSelect)((select) => ({
-		editorSettings: unlock(select(import_core_data.store)).getEditorSettings(),
-		blockTypes: select(import_blocks.store).getBlockTypes()
+	const { editorSettings, blockTypes } = (0, import__wp_global_wp$9.useSelect)((select) => ({
+		editorSettings: unlock(select(import__wp_global_wp$8.store)).getEditorSettings(),
+		blockTypes: select(import__wp_global_wp$6.store).getBlockTypes()
 	}), []);
 	const { user: globalStyles } = useUserGlobalStyles(stylesId);
-	const [globalStylesCSS] = (0, import_element.useMemo)(() => generateGlobalStyles(globalStyles, blockTypes), [globalStyles, blockTypes]);
+	const [globalStylesCSS] = (0, import__wp_global_wp$5.useMemo)(() => generateGlobalStyles(globalStyles, blockTypes), [globalStyles, blockTypes]);
 	const hasEditorSettings = !!editorSettings;
-	const styles = (0, import_element.useMemo)(() => {
+	const styles = (0, import__wp_global_wp$5.useMemo)(() => {
 		if (!hasEditorSettings) return [];
 		return [...editorSettings?.styles ?? [], ...globalStylesCSS];
 	}, [
@@ -2552,7 +2552,7 @@ function useEditorSettings({ stylesId }) {
 	]);
 	return {
 		isReady: hasEditorSettings,
-		editorSettings: (0, import_element.useMemo)(() => ({
+		editorSettings: (0, import__wp_global_wp$5.useMemo)(() => ({
 			...editorSettings ?? {},
 			styles
 		}), [editorSettings, styles])
@@ -2730,7 +2730,7 @@ async function loadAssets(scriptsData, inlineScripts, stylesData, inlineStyles, 
 let loadAssetsPromise;
 async function loadEditorAssets() {
 	const load = async () => {
-		const editorAssets = await unlock((0, import_data.resolveSelect)(import_core_data.store)).getEditorAssets();
+		const editorAssets = await unlock((0, import__wp_global_wp$9.resolveSelect)(import__wp_global_wp$8.store)).getEditorAssets();
 		await loadAssets(editorAssets.scripts || {}, editorAssets.inline_scripts || {
 			before: {},
 			after: {}
@@ -2748,11 +2748,11 @@ async function loadEditorAssets() {
 * @return Editor assets loading state.
 */
 function useEditorAssets() {
-	const editorAssets = (0, import_data.useSelect)((select) => {
-		return unlock(select(import_core_data.store)).getEditorAssets();
+	const editorAssets = (0, import__wp_global_wp$9.useSelect)((select) => {
+		return unlock(select(import__wp_global_wp$8.store)).getEditorAssets();
 	}, []);
-	const [assetsLoaded, setAssetsLoaded] = (0, import_element.useState)(false);
-	(0, import_element.useEffect)(() => {
+	const [assetsLoaded, setAssetsLoaded] = (0, import__wp_global_wp$5.useState)(false);
+	(0, import__wp_global_wp$5.useEffect)(() => {
 		if (editorAssets && !assetsLoaded) loadEditorAssets().then(() => {
 			setAssetsLoaded(true);
 		}).catch((error) => {
@@ -2765,14 +2765,14 @@ function useEditorAssets() {
 	};
 }
 
-// \0wp-global:react/jsx-runtime
-var require_jsx_runtime = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+// \0wp-global:ReactJSXRuntime
+var require__wp_global_ReactJSXRuntime = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	module.exports = window.ReactJSXRuntime;
 }));
 
 // packages/lazy-editor/build-module/components/editor/index.mjs
-var import_jsx_runtime = require_jsx_runtime();
-const { Editor: PrivateEditor, BackButton, PreferencesModal, ToolsMoreMenuGroup, SiteExport, UploadProgressSnackbar } = unlock(import_editor.privateApis);
+var import__wp_global_ReactJSXRuntime = require__wp_global_ReactJSXRuntime();
+const { Editor: PrivateEditor, BackButton, PreferencesModal, ToolsMoreMenuGroup, SiteExport, UploadProgressSnackbar } = unlock(import__wp_global_wp$2.privateApis);
 /**
 * Lazy-loading editor component that handles asset loading and settings initialization.
 *
@@ -2787,36 +2787,36 @@ const { Editor: PrivateEditor, BackButton, PreferencesModal, ToolsMoreMenuGroup,
 * @return The editor component with loading states
 */
 function Editor({ postType, postId, settings, backButton, onActionPerformed, initialViewport, renderingMode }) {
-	const homePage = (0, import_data.useSelect)((select) => {
+	const homePage = (0, import__wp_global_wp$9.useSelect)((select) => {
 		if (postType || postId) return null;
-		const { getHomePage } = unlock(select(import_core_data.store));
+		const { getHomePage } = unlock(select(import__wp_global_wp$8.store));
 		return getHomePage();
 	}, [postType, postId]);
 	const resolvedPostType = postType || homePage?.postType;
 	const resolvedPostId = postId || homePage?.postId;
-	const templateId = (0, import_data.useSelect)((select) => {
+	const templateId = (0, import__wp_global_wp$9.useSelect)((select) => {
 		if (!resolvedPostType || !resolvedPostId) return;
 		if (resolvedPostType === "wp_template") return resolvedPostId;
-		return unlock(select(import_core_data.store)).getTemplateId(resolvedPostType, resolvedPostId);
+		return unlock(select(import__wp_global_wp$8.store)).getTemplateId(resolvedPostType, resolvedPostId);
 	}, [resolvedPostType, resolvedPostId]);
 	const stylesId = useStylesId({ templateId });
 	const { isReady: settingsReady, editorSettings } = useEditorSettings({ stylesId });
 	const { isReady: assetsReady } = useEditorAssets();
-	const finalSettings = (0, import_element.useMemo)(() => ({
+	const finalSettings = (0, import__wp_global_wp$5.useMemo)(() => ({
 		...editorSettings,
 		...settings,
 		styles: [...editorSettings.styles ?? [], ...settings?.styles ?? []]
 	}), [editorSettings, settings]);
-	if (!settingsReady || !assetsReady) return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+	if (!settingsReady || !assetsReady) return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("div", {
 		style: {
 			display: "flex",
 			justifyContent: "center",
 			alignItems: "center",
 			height: "100vh"
 		},
-		children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_components.Spinner, {})
+		children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$3.Spinner, {})
 	});
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(PrivateEditor, {
+	return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(import__wp_global_ReactJSXRuntime.Fragment, { children: [/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(PrivateEditor, {
 		postType: resolvedPostType,
 		postId: resolvedPostId,
 		templateId,
@@ -2826,43 +2826,43 @@ function Editor({ postType, postId, settings, backButton, onActionPerformed, ini
 		initialViewport,
 		renderingMode,
 		children: [
-			backButton && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(BackButton, { children: backButton }),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(PreferencesModal, {}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ToolsMoreMenuGroup, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SiteExport, {}) })
+			backButton && /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(BackButton, { children: backButton }),
+			/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(PreferencesModal, {}),
+			/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(ToolsMoreMenuGroup, { children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(SiteExport, {}) })
 		]
-	}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(UploadProgressSnackbar, {})] });
+	}), /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(UploadProgressSnackbar, {})] });
 }
 
-// \0wp-global:@wordpress/block-editor
-var require_block_editor = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+// \0wp-global:wp.blockEditor
+var require__wp_global_wp = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	module.exports = window.wp.blockEditor;
 }));
 
 // packages/lazy-editor/build-module/components/preview/index.mjs
-var import_i18n = require_i18n();
-var import_block_editor = require_block_editor();
+var import__wp_global_wp = require__wp_global_wp$3();
+var import__wp_global_wp$1 = require__wp_global_wp();
 if (typeof document !== "undefined" && !document.head.querySelector("style[data-wp-hash='9e223e6fe2']")) {
 	const style = document.createElement("style");
 	style.setAttribute("data-wp-hash", "9e223e6fe2");
 	style.appendChild(document.createTextNode(".lazy-editor-block-preview__container{align-items:center;border-radius:var(--wpds-border-radius-md,4px);display:flex;flex-direction:column;height:100%;justify-content:center}.dataviews-view-grid .lazy-editor-block-preview__container .block-editor-block-preview__container{height:100%}.dataviews-view-table .lazy-editor-block-preview__container{text-wrap:balance;text-wrap:pretty;flex-grow:0;width:96px}"));
 	document.head.appendChild(style);
 }
-const { useStyle } = unlock(import_editor.privateApis);
+const { useStyle } = unlock(import__wp_global_wp$2.privateApis);
 function PreviewContent({ blocks, content, description }) {
-	const descriptionId = (0, import_element.useId)();
+	const descriptionId = (0, import__wp_global_wp$5.useId)();
 	const backgroundColor = useStyle("color.background");
-	const actualBlocks = (0, import_element.useMemo)(() => {
-		return blocks ?? (0, import_blocks.parse)(content, { __unstableSkipMigrationLogs: true });
+	const actualBlocks = (0, import__wp_global_wp$5.useMemo)(() => {
+		return blocks ?? (0, import__wp_global_wp$6.parse)(content, { __unstableSkipMigrationLogs: true });
 	}, [content, blocks]);
 	const isEmpty = !actualBlocks?.length;
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+	return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)("div", {
 		className: "lazy-editor-block-preview__container",
 		style: { backgroundColor },
 		"aria-describedby": !!description ? descriptionId : void 0,
 		children: [
-			isEmpty && (0, import_i18n.__)("Empty."),
-			!isEmpty && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_block_editor.BlockPreview.Async, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_block_editor.BlockPreview, { blocks: actualBlocks }) }),
-			!!description && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+			isEmpty && (0, import__wp_global_wp.__)("Empty."),
+			!isEmpty && /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$1.BlockPreview.Async, { children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$1.BlockPreview, { blocks: actualBlocks }) }),
+			!!description && /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("div", {
 				hidden: true,
 				id: descriptionId,
 				children: description
@@ -2874,14 +2874,14 @@ function Preview({ blocks, content, description }) {
 	const stylesId = useStylesId();
 	const { isReady: settingsReady, editorSettings } = useEditorSettings({ stylesId });
 	const { isReady: assetsReady } = useEditorAssets();
-	const finalSettings = (0, import_element.useMemo)(() => ({
+	const finalSettings = (0, import__wp_global_wp$5.useMemo)(() => ({
 		...editorSettings,
 		isPreviewMode: true
 	}), [editorSettings]);
 	if (!settingsReady || !assetsReady) return null;
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_block_editor.BlockEditorProvider, {
+	return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$1.BlockEditorProvider, {
 		settings: finalSettings,
-		children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(PreviewContent, {
+		children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(PreviewContent, {
 			blocks,
 			content,
 			description

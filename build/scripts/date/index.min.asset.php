@@ -1,1 +1,1 @@
-<?php return array('dependencies' => array('moment', 'wp-deprecated'), 'version' => '52f6fddae2e580f4b11f');
+<?php return array('dependencies' => array('moment', 'wp-deprecated'), 'version' => '2ab13c7084e3bc4c4a64');

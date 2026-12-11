@@ -25,35 +25,35 @@ var __toESM = (mod, isNodeMode, target) => (target = mod != null ? __create(__ge
 	enumerable: true
 }) : target, mod));
 
-// \0wp-global:@wordpress/i18n
-var require_i18n = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+// \0wp-global:wp.i18n
+var require__wp_global_wp$5 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	module.exports = window.wp.i18n;
 }));
 
-// \0wp-global:@wordpress/patterns
-var require_patterns = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+// \0wp-global:wp.patterns
+var require__wp_global_wp$4 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	module.exports = window.wp.patterns;
 }));
 
-// \0wp-global:@wordpress/private-apis
-var require_private_apis = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+// \0wp-global:wp.privateApis
+var require__wp_global_wp$3 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	module.exports = window.wp.privateApis;
 }));
 
 // packages/core-actions/build-module/lock-unlock.mjs
-var import_i18n = require_i18n();
-var import_patterns = require_patterns();
-var import_private_apis = require_private_apis();
-const { lock, unlock } = (0, import_private_apis.__dangerousOptInToUnstableAPIsOnlyForCoreModules)("I acknowledge private features are not for use in themes or plugins and doing so will break in the next version of WordPress.", "@wordpress/core-actions");
+var import__wp_global_wp$3 = require__wp_global_wp$5();
+var import__wp_global_wp$4 = require__wp_global_wp$4();
+var import__wp_global_wp$5 = require__wp_global_wp$3();
+const { lock, unlock } = (0, import__wp_global_wp$5.__dangerousOptInToUnstableAPIsOnlyForCoreModules)("I acknowledge private features are not for use in themes or plugins and doing so will break in the next version of WordPress.", "@wordpress/core-actions");
 
-// \0wp-global:react/jsx-runtime
-var require_jsx_runtime = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+// \0wp-global:ReactJSXRuntime
+var require__wp_global_ReactJSXRuntime = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	module.exports = window.ReactJSXRuntime;
 }));
 
 // packages/core-actions/build-module/wp_block/duplicate-pattern/action.mjs
-var import_jsx_runtime = require_jsx_runtime();
-const { CreatePatternModalContents, useDuplicatePatternProps } = unlock(import_patterns.privateApis);
+var import__wp_global_ReactJSXRuntime = require__wp_global_ReactJSXRuntime();
+const { CreatePatternModalContents, useDuplicatePatternProps } = unlock(import__wp_global_wp$4.privateApis);
 const duplicatePattern = {
 	isEligible: (item) => item.type !== "wp_template_part",
 	RenderModal: ({ items, closeModal }) => {
@@ -62,9 +62,9 @@ const duplicatePattern = {
 			pattern: item,
 			onSuccess: () => closeModal?.()
 		});
-		return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CreatePatternModalContents, {
+		return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(CreatePatternModalContents, {
 			onClose: closeModal,
-			confirmLabel: (0, import_i18n._x)("Duplicate", "action label"),
+			confirmLabel: (0, import__wp_global_wp$3._x)("Duplicate", "action label"),
 			...duplicatedProps
 		});
 	}
@@ -852,41 +852,41 @@ var require_remove_accents = /* @__PURE__ */ __commonJSMin(((exports, module) =>
 	module.exports.remove = removeAccents;
 }));
 
-// \0wp-global:@wordpress/blob
-var require_blob = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+// \0wp-global:wp.blob
+var require__wp_global_wp$2 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	module.exports = window.wp.blob;
 }));
 
-// \0wp-global:@wordpress/primitives
-var require_primitives = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+// \0wp-global:wp.primitives
+var require__wp_global_wp$1 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	module.exports = window.wp.primitives;
 }));
 
 // packages/icons/build-module/library/download.mjs
-var import_primitives = require_primitives();
-var download_default = /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_primitives.SVG, {
+var import__wp_global_wp$2 = require__wp_global_wp$1();
+var download_default = /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$2.SVG, {
 	xmlns: "http://www.w3.org/2000/svg",
 	viewBox: "0 0 24 24",
 	style: { fill: "none" },
 	stroke: "currentColor",
 	strokeWidth: "1.5",
-	children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_primitives.Path, { d: "M12 3V16M6 10.5L12 16L17.5 10.5M4.75 15V19.25H19.25V15" })
+	children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$2.Path, { d: "M12 3V16M6 10.5L12 16L17.5 10.5M4.75 15V19.25H19.25V15" })
 });
 
-// \0wp-global:@wordpress/html-entities
-var require_html_entities = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+// \0wp-global:wp.htmlEntities
+var require__wp_global_wp = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	module.exports = window.wp.htmlEntities;
 }));
 
 // packages/core-actions/build-module/shared/utils.mjs
 var import_remove_accents = /* @__PURE__ */ __toESM(require_remove_accents(), 1);
-var import_blob = require_blob();
-var import_html_entities = require_html_entities();
-function getItemTitle(item, fallback = (0, import_i18n.__)("(no title)")) {
+var import__wp_global_wp = require__wp_global_wp$2();
+var import__wp_global_wp$1 = require__wp_global_wp();
+function getItemTitle(item, fallback = (0, import__wp_global_wp$3.__)("(no title)")) {
 	let title = "";
-	if (typeof item.title === "string") title = (0, import_html_entities.decodeEntities)(item.title);
-	else if (item.title && "rendered" in item.title) title = (0, import_html_entities.decodeEntities)(item.title.rendered);
-	else if (item.title && "raw" in item.title) title = (0, import_html_entities.decodeEntities)(item.title.raw);
+	if (typeof item.title === "string") title = (0, import__wp_global_wp$1.decodeEntities)(item.title);
+	else if (item.title && "rendered" in item.title) title = (0, import__wp_global_wp$1.decodeEntities)(item.title.rendered);
+	else if (item.title && "raw" in item.title) title = (0, import__wp_global_wp$1.decodeEntities)(item.title.raw);
 	return title || fallback;
 }
 
@@ -903,7 +903,7 @@ const exportPattern = {
 	icon: download_default,
 	isEligible: (item) => item.type === "wp_block",
 	callback: async (items) => {
-		if (items.length === 1) return (0, import_blob.downloadBlob)(`${paramCase((0, import_remove_accents.default)(getItemTitle(items[0]) || items[0].slug))}.json`, getJsonFromItem(items[0]), "application/json");
+		if (items.length === 1) return (0, import__wp_global_wp.downloadBlob)(`${paramCase((0, import_remove_accents.default)(getItemTitle(items[0]) || items[0].slug))}.json`, getJsonFromItem(items[0]), "application/json");
 		const nameCount = {};
 		const filesToZip = items.map((item) => {
 			const name = paramCase((0, import_remove_accents.default)(getItemTitle(item) || item.slug));
@@ -914,7 +914,7 @@ const exportPattern = {
 				input: getJsonFromItem(item)
 			};
 		});
-		return (0, import_blob.downloadBlob)((0, import_i18n.__)("patterns-export") + ".zip", await A(filesToZip).blob(), "application/zip");
+		return (0, import__wp_global_wp.downloadBlob)((0, import__wp_global_wp$3.__)("patterns-export") + ".zip", await A(filesToZip).blob(), "application/zip");
 	}
 };
 

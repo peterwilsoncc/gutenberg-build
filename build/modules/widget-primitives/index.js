@@ -1,13 +1,13 @@
 // \0rolldown/runtime.js
 var __commonJSMin = (cb, mod) => () => (mod || (cb((mod = { exports: {} }).exports, mod, mod.exports), cb = null), mod.exports);
 
-// \0wp-global:@wordpress/element
-var require_element = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+// \0wp-global:wp.element
+var require__wp_global_wp = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	module.exports = window.wp.element;
 }));
 
 // packages/widget-primitives/build-module/tools/get-lazy-widget-component/get-lazy-widget-component.mjs
-var import_element = require_element();
+var import__wp_global_wp = require__wp_global_wp();
 function isValidWidgetModule(module) {
 	return typeof module === "object" && module !== null && "default" in module && typeof module.default === "function";
 }
@@ -15,7 +15,7 @@ const componentCache = /* @__PURE__ */ new Map();
 function getLazyWidgetComponent(renderModule, resolveWidgetModule) {
 	const cached = componentCache.get(renderModule);
 	if (cached) return cached;
-	const lazyComponent = (0, import_element.lazy)(async () => {
+	const lazyComponent = (0, import__wp_global_wp.lazy)(async () => {
 		const module = await resolveWidgetModule(renderModule);
 		if (!isValidWidgetModule(module)) throw new Error(`Invalid widget module: ${renderModule}`);
 		return module;
@@ -24,14 +24,14 @@ function getLazyWidgetComponent(renderModule, resolveWidgetModule) {
 	return lazyComponent;
 }
 
-// \0wp-global:react/jsx-runtime
-var require_jsx_runtime = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+// \0wp-global:ReactJSXRuntime
+var require__wp_global_ReactJSXRuntime = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	module.exports = window.ReactJSXRuntime;
 }));
 
 // packages/widget-primitives/build-module/widget-host/widget-host.mjs
-var import_jsx_runtime = require_jsx_runtime();
-const WidgetHostContext = (0, import_element.createContext)({});
+var import__wp_global_ReactJSXRuntime = require__wp_global_ReactJSXRuntime();
+const WidgetHostContext = (0, import__wp_global_wp.createContext)({});
 /**
 * Provides host capabilities to the widgets below it. Merges over the
 * inherited value, so capabilities can layer per subtree.
@@ -39,12 +39,12 @@ const WidgetHostContext = (0, import_element.createContext)({});
 * @param {WidgetHostProviderProps} props Component props.
 */
 function WidgetHostProvider({ value, children }) {
-	const inherited = (0, import_element.useContext)(WidgetHostContext);
-	const merged = (0, import_element.useMemo)(() => ({
+	const inherited = (0, import__wp_global_wp.useContext)(WidgetHostContext);
+	const merged = (0, import__wp_global_wp.useMemo)(() => ({
 		...inherited,
 		...value
 	}), [inherited, value]);
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(WidgetHostContext.Provider, {
+	return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(WidgetHostContext.Provider, {
 		value: merged,
 		children
 	});
@@ -54,13 +54,13 @@ function WidgetHostProvider({ value, children }) {
 * capability and fall back to host-agnostic behavior when it is absent.
 */
 function useWidgetHost() {
-	return (0, import_element.useContext)(WidgetHostContext);
+	return (0, import__wp_global_wp.useContext)(WidgetHostContext);
 }
 
 // packages/widget-primitives/build-module/widget-host/widget-actions-collector.mjs
-const WidgetActionsCollectorContext = (0, import_element.createContext)(null);
+const WidgetActionsCollectorContext = (0, import__wp_global_wp.createContext)(null);
 function useWidgetActionsCollector() {
-	return (0, import_element.useContext)(WidgetActionsCollectorContext);
+	return (0, import__wp_global_wp.useContext)(WidgetActionsCollectorContext);
 }
 function joinDeclarations(declarations) {
 	const byId = /* @__PURE__ */ new Map();
@@ -76,8 +76,8 @@ function joinDeclarations(declarations) {
 */
 function WidgetActionsCollector({ children }) {
 	const hostDeclare = useWidgetHost().actions?.declare;
-	const [declarations] = (0, import_element.useState)(() => /* @__PURE__ */ new Map());
-	const value = (0, import_element.useMemo)(() => ({
+	const [declarations] = (0, import__wp_global_wp.useState)(() => /* @__PURE__ */ new Map());
+	const value = (0, import__wp_global_wp.useMemo)(() => ({
 		hosted: !!hostDeclare,
 		declare: (callId, actions) => {
 			if (actions.length > 0) declarations.set(callId, actions);
@@ -85,14 +85,14 @@ function WidgetActionsCollector({ children }) {
 			hostDeclare?.(joinDeclarations(declarations));
 		}
 	}), [hostDeclare, declarations]);
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(WidgetActionsCollectorContext.Provider, {
+	return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(WidgetActionsCollectorContext.Provider, {
 		value,
 		children
 	});
 }
 
 // packages/widget-primitives/build-module/widget-identity/widget-identity.mjs
-const WidgetIdentityContext = (0, import_element.createContext)({});
+const WidgetIdentityContext = (0, import__wp_global_wp.createContext)({});
 /**
 * Provides widget-type identity to the render below it. Mounted by
 * `WidgetRender` from the `widgetType` it already holds; not part of the
@@ -101,7 +101,7 @@ const WidgetIdentityContext = (0, import_element.createContext)({});
 * @param {WidgetIdentityProviderProps} props Component props.
 */
 function WidgetIdentityProvider({ value, children }) {
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(WidgetIdentityContext.Provider, {
+	return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(WidgetIdentityContext.Provider, {
 		value,
 		children
 	});
@@ -111,16 +111,16 @@ function WidgetIdentityProvider({ value, children }) {
 * to `{}` when no provider is above: consumers guard each field.
 */
 function useWidgetIdentity() {
-	return (0, import_element.useContext)(WidgetIdentityContext);
+	return (0, import__wp_global_wp.useContext)(WidgetIdentityContext);
 }
 
 // packages/widget-primitives/build-module/components/widget-render/widget-render.mjs
 function WidgetRender({ widgetType, attributes, setAttributes, resolveWidgetModule }) {
 	const WidgetComponent = getLazyWidgetComponent(widgetType.renderModule, resolveWidgetModule);
-	const identity = (0, import_element.useMemo)(() => ({ title: widgetType.title }), [widgetType.title]);
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(WidgetIdentityProvider, {
+	const identity = (0, import__wp_global_wp.useMemo)(() => ({ title: widgetType.title }), [widgetType.title]);
+	return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(WidgetIdentityProvider, {
 		value: identity,
-		children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(WidgetActionsCollector, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(WidgetComponent, {
+		children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(WidgetActionsCollector, { children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(WidgetComponent, {
 			attributes,
 			setAttributes
 		}) })
@@ -138,18 +138,18 @@ function WidgetRender({ widgetType, attributes, setAttributes, resolveWidgetModu
 *
 * @param {HostLinkProps} props Component props.
 */
-const HostLink = (0, import_element.forwardRef)(function UnforwardedHostLink({ href, children, ...props }, ref) {
+const HostLink = (0, import__wp_global_wp.forwardRef)(function UnforwardedHostLink({ href, children, ...props }, ref) {
 	const { links } = useWidgetHost();
 	const { download, target } = props;
 	const opensNewDocument = download !== void 0 && download !== false || /^_blank$/i.test(target ?? "");
 	const path = links && !opensNewDocument ? links.match(href) : null;
-	if (links && path !== null) return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(links.Link, {
+	if (links && path !== null) return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(links.Link, {
 		ref,
 		path,
 		...props,
 		children
 	});
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("a", {
+	return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("a", {
 		ref,
 		href,
 		...props,
@@ -181,15 +181,15 @@ function isSameList(a, b) {
 function useWidgetActions(actions) {
 	const hostDeclare = useWidgetHost().actions?.declare;
 	const collector = useWidgetActionsCollector();
-	const callId = (0, import_element.useId)();
-	const declare = (0, import_element.useMemo)(() => collector ? (next) => collector.declare(callId, next) : hostDeclare, [
+	const callId = (0, import__wp_global_wp.useId)();
+	const declare = (0, import__wp_global_wp.useMemo)(() => collector ? (next) => collector.declare(callId, next) : hostDeclare, [
 		collector,
 		hostDeclare,
 		callId
 	]);
-	const latestRef = (0, import_element.useRef)(actions);
-	const declaredRef = (0, import_element.useRef)(null);
-	(0, import_element.useLayoutEffect)(() => {
+	const latestRef = (0, import__wp_global_wp.useRef)(actions);
+	const declaredRef = (0, import__wp_global_wp.useRef)(null);
+	(0, import__wp_global_wp.useLayoutEffect)(() => {
 		latestRef.current = actions;
 		if (!declare || declaredRef.current && isSameList(declaredRef.current, actions)) return;
 		declaredRef.current = actions;
@@ -204,7 +204,7 @@ function useWidgetActions(actions) {
 			};
 		}));
 	});
-	(0, import_element.useLayoutEffect)(() => () => {
+	(0, import__wp_global_wp.useLayoutEffect)(() => () => {
 		declaredRef.current = null;
 		declare?.(NO_ACTIONS);
 	}, [declare]);
@@ -287,7 +287,7 @@ async function resolveIcon(reference) {
 }
 
 // packages/widget-primitives/build-module/hooks/use-widget-types.mjs
-const pendingIcon = (0, import_element.createElement)("svg", { viewBox: "0 0 24 24" });
+const pendingIcon = (0, import__wp_global_wp.createElement)("svg", { viewBox: "0 0 24 24" });
 /**
 * Emitted actions carry only renderable icons: a wire reference holds the
 * slot with the stand-in while it resolves; anything else non-renderable
@@ -298,7 +298,7 @@ const pendingIcon = (0, import_element.createElement)("svg", { viewBox: "0 0 24 
 */
 function withRenderableIcons(actions, holdPending) {
 	return actions.map(({ icon, ...action }) => {
-		if ((0, import_element.isValidElement)(icon)) return {
+		if ((0, import__wp_global_wp.isValidElement)(icon)) return {
 			...action,
 			icon
 		};
@@ -362,9 +362,9 @@ function recordOverlay(record) {
 * @param records Host-supplied records, or `null`/`undefined` while loading.
 */
 function useWidgetTypes(records) {
-	const [widgetTypes, setWidgetTypes] = (0, import_element.useState)([]);
-	const [isResolvingWidgetTypes, setIsResolvingWidgetTypes] = (0, import_element.useState)(true);
-	(0, import_element.useEffect)(() => {
+	const [widgetTypes, setWidgetTypes] = (0, import__wp_global_wp.useState)([]);
+	const [isResolvingWidgetTypes, setIsResolvingWidgetTypes] = (0, import__wp_global_wp.useState)(true);
+	(0, import__wp_global_wp.useEffect)(() => {
 		if (records === null || records === void 0) {
 			setIsResolvingWidgetTypes(true);
 			return;
@@ -397,7 +397,7 @@ function useWidgetTypes(records) {
 );
 				if (!module?.default) return null;
 				const metadata = module.default;
-				const icon = ((0, import_element.isValidElement)(metadata.icon) ? metadata.icon : void 0) ?? (record.icon ? pendingIcon : void 0);
+				const icon = ((0, import__wp_global_wp.isValidElement)(metadata.icon) ? metadata.icon : void 0) ?? (record.icon ? pendingIcon : void 0);
 				const actions = record.actions ?? metadata.actions;
 				const attributes = mergeAttributes(record.attributes, metadata.attributes);
 				const example = metadata.example ?? record.example;

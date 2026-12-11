@@ -1,6 +1,9 @@
-(function(exports, _wordpress_element, _wordpress_url, _wordpress_compose, react_jsx_runtime, _wordpress_private_apis) {
+(function(exports) {
 
 "use strict";
+// \0rolldown/runtime.js
+	var __commonJSMin = (cb, mod) => () => (mod || (cb((mod = { exports: {} }).exports, mod, mod.exports), cb = null), mod.exports);
+
 // node_modules/.store/route-recognizer@0.3.4-RwhJW8EEgnmEzbaiS0nEQg/node_modules/route-recognizer/dist/route-recognizer.es.js
 	var createObject = Object.create;
 	function createMap() {
@@ -763,11 +766,35 @@
 		return parsedPath;
 	}
 
+// \0wp-global:wp.element
+	var require__wp_global_wp$3 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+		module.exports = window.wp.element;
+	}));
+
+// \0wp-global:wp.url
+	var require__wp_global_wp$2 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+		module.exports = window.wp.url;
+	}));
+
+// \0wp-global:wp.compose
+	var require__wp_global_wp$1 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+		module.exports = window.wp.compose;
+	}));
+
+// \0wp-global:ReactJSXRuntime
+	var require__wp_global_ReactJSXRuntime = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+		module.exports = window.ReactJSXRuntime;
+	}));
+
 // packages/router/build-module/router.mjs
+	var import__wp_global_wp$1 = require__wp_global_wp$3();
+	var import__wp_global_wp$2 = require__wp_global_wp$2();
+	var import__wp_global_wp$3 = require__wp_global_wp$1();
+	var import__wp_global_ReactJSXRuntime = require__wp_global_ReactJSXRuntime();
 	const history = createBrowserHistory();
-	const RoutesContext = (0, _wordpress_element.createContext)(null);
+	const RoutesContext = (0, import__wp_global_wp$1.createContext)(null);
 	RoutesContext.displayName = "RoutesContext";
-	const ConfigContext = (0, _wordpress_element.createContext)({ pathArg: "p" });
+	const ConfigContext = (0, import__wp_global_wp$1.createContext)({ pathArg: "p" });
 	ConfigContext.displayName = "ConfigContext";
 	const locationMemo = /* @__PURE__ */ new WeakMap();
 	function getLocationWithQuery() {
@@ -783,15 +810,15 @@
 		return locationWithQuery;
 	}
 	function useLocation() {
-		const context = (0, _wordpress_element.useContext)(RoutesContext);
+		const context = (0, import__wp_global_wp$1.useContext)(RoutesContext);
 		if (!context) throw new Error("useLocation must be used within a RouterProvider");
 		return context;
 	}
 	function useHistory() {
-		const { pathArg, beforeNavigate } = (0, _wordpress_element.useContext)(ConfigContext);
-		const navigate = (0, _wordpress_compose.useEvent)(async (rawPath, options = {}) => {
-			const query = (0, _wordpress_url.getQueryArgs)(rawPath);
-			const path = (0, _wordpress_url.getPath)("http://domain.com/" + rawPath) ?? "";
+		const { pathArg, beforeNavigate } = (0, import__wp_global_wp$1.useContext)(ConfigContext);
+		const navigate = (0, import__wp_global_wp$3.useEvent)(async (rawPath, options = {}) => {
+			const query = (0, import__wp_global_wp$2.getQueryArgs)(rawPath);
+			const path = (0, import__wp_global_wp$2.getPath)("http://domain.com/" + rawPath) ?? "";
 			const performPush = () => {
 				const result = beforeNavigate ? beforeNavigate({
 					path,
@@ -800,7 +827,7 @@
 					path,
 					query
 				};
-				return history[options.replace ? "replace" : "push"]({ search: (0, _wordpress_url.buildQueryString)({
+				return history[options.replace ? "replace" : "push"]({ search: (0, import__wp_global_wp$2.buildQueryString)({
 					[pathArg]: result.path,
 					...result.query
 				}) }, options.state);
@@ -818,7 +845,7 @@
 				});
 			});
 		});
-		return (0, _wordpress_element.useMemo)(() => ({
+		return (0, import__wp_global_wp$1.useMemo)(() => ({
 			navigate,
 			back: history.back,
 			invalidate: () => {
@@ -828,8 +855,8 @@
 	}
 	function useMatch(location, matcher, pathArg, matchResolverArgs) {
 		const { query: rawQuery = {} } = location;
-		const [resolvedMatch, setMatch] = (0, _wordpress_element.useState)();
-		(0, _wordpress_element.useEffect)(() => {
+		const [resolvedMatch, setMatch] = (0, import__wp_global_wp$1.useState)();
+		(0, import__wp_global_wp$1.useEffect)(() => {
 			const { [pathArg]: path = "/", ...query } = rawQuery;
 			const ret = matcher.recognize(path)?.[0];
 			async function resolveMatch(result) {
@@ -852,12 +879,12 @@
 					widths: resolvedWidths,
 					params: result.params,
 					query,
-					path: (0, _wordpress_url.addQueryArgs)(path, query)
+					path: (0, import__wp_global_wp$2.addQueryArgs)(path, query)
 				});
 			}
 			if (!ret) setMatch({
 				name: "404",
-				path: (0, _wordpress_url.addQueryArgs)(path, query),
+				path: (0, import__wp_global_wp$2.addQueryArgs)(path, query),
 				areas: {},
 				widths: {},
 				query,
@@ -874,7 +901,7 @@
 		return resolvedMatch;
 	}
 	function RouterProvider({ routes, pathArg, beforeNavigate, children, matchResolverArgs }) {
-		const match = useMatch((0, _wordpress_element.useSyncExternalStore)(history.listen, getLocationWithQuery, getLocationWithQuery), (0, _wordpress_element.useMemo)(() => {
+		const match = useMatch((0, import__wp_global_wp$1.useSyncExternalStore)(history.listen, getLocationWithQuery, getLocationWithQuery), (0, import__wp_global_wp$1.useMemo)(() => {
 			const ret = new RouteRecognizer();
 			(routes ?? []).forEach((route) => {
 				ret.add([{
@@ -884,16 +911,16 @@
 			});
 			return ret;
 		}, [routes]), pathArg, matchResolverArgs);
-		const previousMatch = (0, _wordpress_compose.usePrevious)(match);
-		const config = (0, _wordpress_element.useMemo)(() => ({
+		const previousMatch = (0, import__wp_global_wp$3.usePrevious)(match);
+		const config = (0, import__wp_global_wp$1.useMemo)(() => ({
 			beforeNavigate,
 			pathArg
 		}), [beforeNavigate, pathArg]);
 		const renderedMatch = match || previousMatch;
 		if (!renderedMatch) return null;
-		return /* @__PURE__ */ (0, react_jsx_runtime.jsx)(ConfigContext.Provider, {
+		return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(ConfigContext.Provider, {
 			value: config,
-			children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(RoutesContext.Provider, {
+			children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(RoutesContext.Provider, {
 				value: renderedMatch,
 				children
 			})
@@ -903,14 +930,14 @@
 // packages/router/build-module/link.mjs
 	function useLink(to, options = {}) {
 		const history = useHistory();
-		const { pathArg, beforeNavigate } = (0, _wordpress_element.useContext)(ConfigContext);
+		const { pathArg, beforeNavigate } = (0, import__wp_global_wp$1.useContext)(ConfigContext);
 		function onClick(event) {
 			event?.preventDefault();
 			history.navigate(to, options);
 		}
-		const query = (0, _wordpress_url.getQueryArgs)(to);
-		const path = (0, _wordpress_url.getPath)("http://domain.com/" + to) ?? "";
-		const link = (0, _wordpress_element.useMemo)(() => {
+		const query = (0, import__wp_global_wp$2.getQueryArgs)(to);
+		const path = (0, import__wp_global_wp$2.getPath)("http://domain.com/" + to) ?? "";
+		const link = (0, import__wp_global_wp$1.useMemo)(() => {
 			return beforeNavigate ? beforeNavigate({
 				path,
 				query
@@ -925,7 +952,7 @@
 		]);
 		const [before] = window.location.href.split("?");
 		return {
-			href: `${before}?${(0, _wordpress_url.buildQueryString)({
+			href: `${before}?${(0, import__wp_global_wp$2.buildQueryString)({
 				[pathArg]: link.path,
 				...link.query
 			})}`,
@@ -934,7 +961,7 @@
 	}
 	function Link({ to, options, children, ...props }) {
 		const { href, onClick } = useLink(to, options);
-		return /* @__PURE__ */ (0, react_jsx_runtime.jsx)("a", {
+		return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("a", {
 			href,
 			onClick,
 			...props,
@@ -942,8 +969,14 @@
 		});
 	}
 
+// \0wp-global:wp.privateApis
+	var require__wp_global_wp = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+		module.exports = window.wp.privateApis;
+	}));
+
 // packages/router/build-module/lock-unlock.mjs
-	const { lock, unlock } = (0, _wordpress_private_apis.__dangerousOptInToUnstableAPIsOnlyForCoreModules)("I acknowledge private features are not for use in themes or plugins and doing so will break in the next version of WordPress.", "@wordpress/router");
+	var import__wp_global_wp = require__wp_global_wp();
+	const { lock, unlock } = (0, import__wp_global_wp.__dangerousOptInToUnstableAPIsOnlyForCoreModules)("I acknowledge private features are not for use in themes or plugins and doing so will break in the next version of WordPress.", "@wordpress/router");
 
 // packages/router/build-module/private-apis.mjs
 	const lockedApis = {
@@ -960,5 +993,5 @@ exports.privateApis = privateApis;
 Object.defineProperty(exports, '__esModule', { value: true });
 (window.wp ||= {}).router = exports;
 return exports;
-})({}, window.wp.element, window.wp.url, window.wp.compose, window.ReactJSXRuntime, window.wp.privateApis);
+})({});
 //# sourceMappingURL=index.js.map

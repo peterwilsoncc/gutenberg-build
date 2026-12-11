@@ -1,4 +1,4 @@
-(function(exports, _wordpress_data, _wordpress_i18n, _wordpress_element, _wordpress_dom, _wordpress_rich_text, _wordpress_deprecated, _wordpress_warning, _wordpress_private_apis, _wordpress_hooks, _wordpress_block_serialization_default_parser, _wordpress_autop, _wordpress_is_shallow_equal, react_jsx_runtime, _wordpress_html_entities, _wordpress_shortcode, _wordpress_blob) {
+(function(exports) {
 
 "use strict";
 // \0rolldown/runtime.js
@@ -41,8 +41,10 @@
 		enumerable: true
 	}) : target, mod));
 
-_wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
-_wordpress_warning = __toESM(_wordpress_warning, 1);
+// \0wp-global:wp.data
+	var require__wp_global_wp$14 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+		module.exports = window.wp.data;
+	}));
 
 // node_modules/.store/tslib@2.8.1-LT-dxu1EkVy7OUDyVf5glQ/node_modules/tslib/tslib.es6.mjs
 	var __assign = function() {
@@ -115,7 +117,14 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 		return pascalCase(input, __assign({ transform: camelCaseTransform }, options));
 	}
 
+// \0wp-global:wp.i18n
+	var require__wp_global_wp$13 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+		module.exports = window.wp.i18n;
+	}));
+
 // node_modules/.store/colord@2.14.0-l37iZ_K9lPRna74pjFTSEA/node_modules/colord/index.mjs
+	var import__wp_global_wp$11 = require__wp_global_wp$14();
+	var import__wp_global_wp$12 = require__wp_global_wp$13();
 	for (var r$1 = {
 		grad: .9,
 		turn: 360,
@@ -631,7 +640,31 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 		};
 	};
 
+// \0wp-global:wp.element
+	var require__wp_global_wp$12 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+		module.exports = window.wp.element;
+	}));
+
+// \0wp-global:wp.dom
+	var require__wp_global_wp$11 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+		module.exports = window.wp.dom;
+	}));
+
+// \0wp-global:wp.richText
+	var require__wp_global_wp$10 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+		module.exports = window.wp.richText;
+	}));
+
+// \0wp-global:wp.deprecated
+	var require__wp_global_wp$9 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+		module.exports = window.wp.deprecated;
+	}));
+
 // packages/blocks/build-module/api/constants.mjs
+	var import__wp_global_wp$7 = require__wp_global_wp$12();
+	var import__wp_global_wp$8 = require__wp_global_wp$11();
+	var import__wp_global_wp$9 = require__wp_global_wp$10();
+	var import__wp_global_wp$10 = /* @__PURE__ */ __toESM(require__wp_global_wp$9(), 1);
 	const BLOCK_ICON_DEFAULT = "block-default";
 	/**
 	* Array of valid keys in a block type settings deprecation object.
@@ -1052,6 +1085,11 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 		"spacing.spacingSizes": true
 	};
 
+// \0wp-global:wp.warning
+	var require__wp_global_wp$8 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+		module.exports = window.wp.warning;
+	}));
+
 // packages/blocks/build-module/api/i18n-block.json
 	var i18n_block_default = {
 		title: "block title",
@@ -1065,8 +1103,15 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 		}]
 	};
 
+// \0wp-global:wp.privateApis
+	var require__wp_global_wp$7 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+		module.exports = window.wp.privateApis;
+	}));
+
 // packages/blocks/build-module/lock-unlock.mjs
-	const { lock, unlock } = (0, _wordpress_private_apis.__dangerousOptInToUnstableAPIsOnlyForCoreModules)("I acknowledge private features are not for use in themes or plugins and doing so will break in the next version of WordPress.", "@wordpress/blocks");
+	var import__wp_global_wp$13 = /* @__PURE__ */ __toESM(require__wp_global_wp$8(), 1);
+	var import__wp_global_wp$14 = require__wp_global_wp$7();
+	const { lock, unlock } = (0, import__wp_global_wp$14.__dangerousOptInToUnstableAPIsOnlyForCoreModules)("I acknowledge private features are not for use in themes or plugins and doing so will break in the next version of WordPress.", "@wordpress/blocks");
 
 // packages/blocks/build-module/api/registration.mjs
 	function isObject$2(object) {
@@ -1082,7 +1127,7 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 	* @param definitions Server-side block definitions
 	*/
 	function unstable__bootstrapServerSideBlockDefinitions(definitions) {
-		const { addBootstrappedBlockType } = unlock((0, _wordpress_data.dispatch)(store));
+		const { addBootstrappedBlockType } = unlock((0, import__wp_global_wp$11.dispatch)(store));
 		for (const [name, blockType] of Object.entries(definitions)) addBootstrappedBlockType(name, blockType);
 	}
 	/**
@@ -1124,21 +1169,21 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 	function registerBlockType(blockNameOrMetadata, settings) {
 		const name = isObject$2(blockNameOrMetadata) ? blockNameOrMetadata.name : blockNameOrMetadata;
 		if (typeof name !== "string") {
-			(0, _wordpress_warning.default)("Block names must be strings.");
+			(0, import__wp_global_wp$13.default)("Block names must be strings.");
 			return;
 		}
 		if (!/^[a-z][a-z0-9-]*\/[a-z][a-z0-9-]*$/.test(name)) {
-			(0, _wordpress_warning.default)("Block names must contain a namespace prefix, include only lowercase alphanumeric characters or dashes, and start with a letter. Example: my-plugin/my-custom-block");
+			(0, import__wp_global_wp$13.default)("Block names must contain a namespace prefix, include only lowercase alphanumeric characters or dashes, and start with a letter. Example: my-plugin/my-custom-block");
 			return;
 		}
-		if ((0, _wordpress_data.select)(store).getBlockType(name)) {
-			(0, _wordpress_warning.default)("Block \"" + name + "\" is already registered.");
+		if ((0, import__wp_global_wp$11.select)(store).getBlockType(name)) {
+			(0, import__wp_global_wp$13.default)("Block \"" + name + "\" is already registered.");
 			return;
 		}
-		const { addBootstrappedBlockType, addUnprocessedBlockType } = unlock((0, _wordpress_data.dispatch)(store));
+		const { addBootstrappedBlockType, addUnprocessedBlockType } = unlock((0, import__wp_global_wp$11.dispatch)(store));
 		if (isObject$2(blockNameOrMetadata)) addBootstrappedBlockType(name, getBlockSettingsFromMetadata(blockNameOrMetadata));
 		addUnprocessedBlockType(name, settings);
-		return (0, _wordpress_data.select)(store).getBlockType(name);
+		return (0, import__wp_global_wp$11.select)(store).getBlockType(name);
 	}
 	/**
 	* Translates block settings provided with metadata using the i18n schema.
@@ -1150,7 +1195,7 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 	* @return Translated setting.
 	*/
 	function translateBlockSettingUsingI18nSchema(i18nSchema, settingValue, textdomain) {
-		if (typeof i18nSchema === "string" && typeof settingValue === "string") return (0, _wordpress_i18n._x)(settingValue, i18nSchema, textdomain);
+		if (typeof i18nSchema === "string" && typeof settingValue === "string") return (0, import__wp_global_wp$12._x)(settingValue, i18nSchema, textdomain);
 		if (Array.isArray(i18nSchema) && i18nSchema.length && Array.isArray(settingValue)) return settingValue.map((value) => translateBlockSettingUsingI18nSchema(i18nSchema[0], value, textdomain));
 		if (isObject$2(i18nSchema) && Object.entries(i18nSchema).length && isObject$2(settingValue)) return Object.keys(settingValue).reduce((accumulator, key) => {
 			if (!i18nSchema[key]) {
@@ -1189,7 +1234,7 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 	* ```
 	*/
 	function registerBlockCollection(namespace, { title, icon }) {
-		(0, _wordpress_data.dispatch)(store).addBlockCollection(namespace, title, icon);
+		(0, import__wp_global_wp$11.dispatch)(store).addBlockCollection(namespace, title, icon);
 	}
 	/**
 	* Unregisters a block.
@@ -1218,12 +1263,12 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 	*         unregistered; otherwise `undefined`.
 	*/
 	function unregisterBlockType(name) {
-		const oldBlock = (0, _wordpress_data.select)(store).getBlockType(name);
+		const oldBlock = (0, import__wp_global_wp$11.select)(store).getBlockType(name);
 		if (!oldBlock) {
-			(0, _wordpress_warning.default)("Block \"" + name + "\" is not registered.");
+			(0, import__wp_global_wp$13.default)("Block \"" + name + "\" is not registered.");
 			return;
 		}
-		(0, _wordpress_data.dispatch)(store).removeBlockTypes(name);
+		(0, import__wp_global_wp$11.dispatch)(store).removeBlockTypes(name);
 		return oldBlock;
 	}
 	/**
@@ -1232,7 +1277,7 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 	* @param blockName Block name.
 	*/
 	function setFreeformContentHandlerName(blockName) {
-		(0, _wordpress_data.dispatch)(store).setFreeformFallbackBlockName(blockName);
+		(0, import__wp_global_wp$11.dispatch)(store).setFreeformFallbackBlockName(blockName);
 	}
 	/**
 	* Retrieves name of block handling non-block content, or undefined if no
@@ -1241,7 +1286,7 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 	* @return Block name.
 	*/
 	function getFreeformContentHandlerName() {
-		return (0, _wordpress_data.select)(store).getFreeformFallbackBlockName();
+		return (0, import__wp_global_wp$11.select)(store).getFreeformFallbackBlockName();
 	}
 	/**
 	* Retrieves name of block used for handling grouping interactions.
@@ -1249,7 +1294,7 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 	* @return Block name.
 	*/
 	function getGroupingBlockName() {
-		return (0, _wordpress_data.select)(store).getGroupingBlockName();
+		return (0, import__wp_global_wp$11.select)(store).getGroupingBlockName();
 	}
 	/**
 	* Assigns name of block handling unregistered block types.
@@ -1257,7 +1302,7 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 	* @param blockName Block name.
 	*/
 	function setUnregisteredTypeHandlerName(blockName) {
-		(0, _wordpress_data.dispatch)(store).setUnregisteredFallbackBlockName(blockName);
+		(0, import__wp_global_wp$11.dispatch)(store).setUnregisteredFallbackBlockName(blockName);
 	}
 	/**
 	* Retrieves name of block handling unregistered block types, or undefined if no
@@ -1266,7 +1311,7 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 	* @return Block name.
 	*/
 	function getUnregisteredTypeHandlerName() {
-		return (0, _wordpress_data.select)(store).getUnregisteredFallbackBlockName();
+		return (0, import__wp_global_wp$11.select)(store).getUnregisteredFallbackBlockName();
 	}
 	/**
 	* Assigns the default block name.
@@ -1288,7 +1333,7 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 	* ```
 	*/
 	function setDefaultBlockName(name) {
-		(0, _wordpress_data.dispatch)(store).setDefaultBlockName(name);
+		(0, import__wp_global_wp$11.dispatch)(store).setDefaultBlockName(name);
 	}
 	/**
 	* Assigns name of block for handling block grouping interactions.
@@ -1314,7 +1359,7 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 	* ```
 	*/
 	function setGroupingBlockName(name) {
-		(0, _wordpress_data.dispatch)(store).setGroupingBlockName(name);
+		(0, import__wp_global_wp$11.dispatch)(store).setGroupingBlockName(name);
 	}
 	/**
 	* Retrieves the default block name.
@@ -1322,7 +1367,7 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 	* @return Block name.
 	*/
 	function getDefaultBlockName() {
-		return (0, _wordpress_data.select)(store).getDefaultBlockName();
+		return (0, import__wp_global_wp$11.select)(store).getDefaultBlockName();
 	}
 	/**
 	* Returns a registered block type.
@@ -1332,7 +1377,7 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 	* @return Block type.
 	*/
 	function getBlockType(name) {
-		return (0, _wordpress_data.select)(store)?.getBlockType(name);
+		return (0, import__wp_global_wp$11.select)(store)?.getBlockType(name);
 	}
 	/**
 	* Returns all registered blocks.
@@ -1340,7 +1385,7 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 	* @return Block settings.
 	*/
 	function getBlockTypes() {
-		return (0, _wordpress_data.select)(store).getBlockTypes();
+		return (0, import__wp_global_wp$11.select)(store).getBlockTypes();
 	}
 	/**
 	* Returns the block support value for a feature, if defined.
@@ -1354,7 +1399,7 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 	* @return Block support value
 	*/
 	function getBlockSupport(nameOrType, feature, defaultSupports) {
-		return (0, _wordpress_data.select)(store).getBlockSupport(nameOrType, feature, defaultSupports);
+		return (0, import__wp_global_wp$11.select)(store).getBlockSupport(nameOrType, feature, defaultSupports);
 	}
 	/**
 	* Returns true if the block defines support for a feature, or false otherwise.
@@ -1368,7 +1413,7 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 	* @return Whether block supports feature.
 	*/
 	function hasBlockSupport(nameOrType, feature, defaultSupports) {
-		return (0, _wordpress_data.select)(store).hasBlockSupport(nameOrType, feature, defaultSupports);
+		return (0, import__wp_global_wp$11.select)(store).hasBlockSupport(nameOrType, feature, defaultSupports);
 	}
 	/**
 	* Determines whether or not the given block is a reusable block. This is a
@@ -1402,7 +1447,7 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 	* @return Array of child block names.
 	*/
 	const getChildBlockNames = (blockName) => {
-		return (0, _wordpress_data.select)(store).getChildBlockNames(blockName);
+		return (0, import__wp_global_wp$11.select)(store).getChildBlockNames(blockName);
 	};
 	/**
 	* Returns a boolean indicating if a block has child blocks or not.
@@ -1412,7 +1457,7 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 	* @return True if a block contains child blocks and false otherwise.
 	*/
 	const hasChildBlocks = (blockName) => {
-		return (0, _wordpress_data.select)(store).hasChildBlocks(blockName);
+		return (0, import__wp_global_wp$11.select)(store).hasChildBlocks(blockName);
 	};
 	/**
 	* Returns a boolean indicating if a block has at least one child block with inserter support.
@@ -1423,7 +1468,7 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 	*         and false otherwise.
 	*/
 	const hasChildBlocksWithInserterSupport = (blockName) => {
-		return (0, _wordpress_data.select)(store).hasChildBlocksWithInserterSupport(blockName);
+		return (0, import__wp_global_wp$11.select)(store).hasChildBlocksWithInserterSupport(blockName);
 	};
 	/**
 	* Registers a new block style for the given block types.
@@ -1458,7 +1503,7 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 	* ```
 	*/
 	const registerBlockStyle = (blockNames, styleVariation) => {
-		(0, _wordpress_data.dispatch)(store).addBlockStyles(blockNames, styleVariation);
+		(0, import__wp_global_wp$11.dispatch)(store).addBlockStyles(blockNames, styleVariation);
 	};
 	/**
 	* Unregisters a block style for the given block.
@@ -1486,7 +1531,7 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 	* ```
 	*/
 	const unregisterBlockStyle = (blockName, styleVariationName) => {
-		(0, _wordpress_data.dispatch)(store).removeBlockStyles(blockName, styleVariationName);
+		(0, import__wp_global_wp$11.dispatch)(store).removeBlockStyles(blockName, styleVariationName);
 	};
 	/**
 	* Returns an array with the variations of a given block type.
@@ -1500,7 +1545,7 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 	* @return Block variations.
 	*/
 	const getBlockVariations = (blockName, scope) => {
-		return (0, _wordpress_data.select)(store).getBlockVariations(blockName, scope);
+		return (0, import__wp_global_wp$11.select)(store).getBlockVariations(blockName, scope);
 	};
 	/**
 	* Registers a new block variation for the given block type.
@@ -1536,9 +1581,9 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 	*/
 	const registerBlockVariation = (blockName, variation) => {
 		if (Array.isArray(variation)) {
-			for (const v of variation) if (typeof v.name !== "string") (0, _wordpress_warning.default)("Variation names must be unique strings.");
-		} else if (typeof variation.name !== "string") (0, _wordpress_warning.default)("Variation names must be unique strings.");
-		(0, _wordpress_data.dispatch)(store).addBlockVariations(blockName, variation);
+			for (const v of variation) if (typeof v.name !== "string") (0, import__wp_global_wp$13.default)("Variation names must be unique strings.");
+		} else if (typeof variation.name !== "string") (0, import__wp_global_wp$13.default)("Variation names must be unique strings.");
+		(0, import__wp_global_wp$11.dispatch)(store).addBlockVariations(blockName, variation);
 	};
 	/**
 	* Unregisters a block variation defined for the given block type.
@@ -1566,7 +1611,7 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 	* ```
 	*/
 	const unregisterBlockVariation = (blockName, variationName) => {
-		(0, _wordpress_data.dispatch)(store).removeBlockVariations(blockName, variationName);
+		(0, import__wp_global_wp$11.dispatch)(store).removeBlockVariations(blockName, variationName);
 	};
 	/**
 	* Registers a new block bindings source with an object defining its
@@ -1594,62 +1639,62 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 	*/
 	const registerBlockBindingsSource = (source) => {
 		const { name, label, usesContext, getValues, setValues, canUserEditValue, getFieldsList } = source;
-		const existingSource = unlock((0, _wordpress_data.select)(store)).getBlockBindingsSource(name);
+		const existingSource = unlock((0, import__wp_global_wp$11.select)(store)).getBlockBindingsSource(name);
 		const serverProps = ["label", "usesContext"];
 		for (const prop in existingSource) if (!serverProps.includes(prop) && existingSource[prop]) {
-			(0, _wordpress_warning.default)("Block bindings source \"" + name + "\" is already registered.");
+			(0, import__wp_global_wp$13.default)("Block bindings source \"" + name + "\" is already registered.");
 			return;
 		}
 		if (!name) {
-			(0, _wordpress_warning.default)("Block bindings source must contain a name.");
+			(0, import__wp_global_wp$13.default)("Block bindings source must contain a name.");
 			return;
 		}
 		if (typeof name !== "string") {
-			(0, _wordpress_warning.default)("Block bindings source name must be a string.");
+			(0, import__wp_global_wp$13.default)("Block bindings source name must be a string.");
 			return;
 		}
 		if (/[A-Z]+/.test(name)) {
-			(0, _wordpress_warning.default)("Block bindings source name must not contain uppercase characters.");
+			(0, import__wp_global_wp$13.default)("Block bindings source name must not contain uppercase characters.");
 			return;
 		}
 		if (!/^[a-z0-9/-]+$/.test(name)) {
-			(0, _wordpress_warning.default)("Block bindings source name must contain only valid characters: lowercase characters, hyphens, or digits. Example: my-plugin/my-custom-source.");
+			(0, import__wp_global_wp$13.default)("Block bindings source name must contain only valid characters: lowercase characters, hyphens, or digits. Example: my-plugin/my-custom-source.");
 			return;
 		}
 		if (!/^[a-z0-9-]+\/[a-z0-9-]+$/.test(name)) {
-			(0, _wordpress_warning.default)("Block bindings source name must contain a namespace and valid characters. Example: my-plugin/my-custom-source.");
+			(0, import__wp_global_wp$13.default)("Block bindings source name must contain a namespace and valid characters. Example: my-plugin/my-custom-source.");
 			return;
 		}
 		if (!label && !existingSource?.label) {
-			(0, _wordpress_warning.default)("Block bindings source must contain a label.");
+			(0, import__wp_global_wp$13.default)("Block bindings source must contain a label.");
 			return;
 		}
 		if (label && typeof label !== "string") {
-			(0, _wordpress_warning.default)("Block bindings source label must be a string.");
+			(0, import__wp_global_wp$13.default)("Block bindings source label must be a string.");
 			return;
 		}
-		if (label && existingSource?.label && label !== existingSource?.label) (0, _wordpress_warning.default)("Block bindings \"" + name + "\" source label was overridden.");
+		if (label && existingSource?.label && label !== existingSource?.label) (0, import__wp_global_wp$13.default)("Block bindings \"" + name + "\" source label was overridden.");
 		if (usesContext && !Array.isArray(usesContext)) {
-			(0, _wordpress_warning.default)("Block bindings source usesContext must be an array.");
+			(0, import__wp_global_wp$13.default)("Block bindings source usesContext must be an array.");
 			return;
 		}
 		if (getValues && typeof getValues !== "function") {
-			(0, _wordpress_warning.default)("Block bindings source getValues must be a function.");
+			(0, import__wp_global_wp$13.default)("Block bindings source getValues must be a function.");
 			return;
 		}
 		if (setValues && typeof setValues !== "function") {
-			(0, _wordpress_warning.default)("Block bindings source setValues must be a function.");
+			(0, import__wp_global_wp$13.default)("Block bindings source setValues must be a function.");
 			return;
 		}
 		if (canUserEditValue && typeof canUserEditValue !== "function") {
-			(0, _wordpress_warning.default)("Block bindings source canUserEditValue must be a function.");
+			(0, import__wp_global_wp$13.default)("Block bindings source canUserEditValue must be a function.");
 			return;
 		}
 		if (getFieldsList && typeof getFieldsList !== "function") {
-			(0, _wordpress_warning.default)("Block bindings source getFieldsList must be a function.");
+			(0, import__wp_global_wp$13.default)("Block bindings source getFieldsList must be a function.");
 			return;
 		}
-		return unlock((0, _wordpress_data.dispatch)(store)).addBlockBindingsSource(source);
+		return unlock((0, import__wp_global_wp$11.dispatch)(store)).addBlockBindingsSource(source);
 	};
 	/**
 	* Unregisters a block bindings source by providing its name.
@@ -1667,10 +1712,10 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 	*/
 	function unregisterBlockBindingsSource(name) {
 		if (!getBlockBindingsSource(name)) {
-			(0, _wordpress_warning.default)("Block bindings source \"" + name + "\" is not registered.");
+			(0, import__wp_global_wp$13.default)("Block bindings source \"" + name + "\" is not registered.");
 			return;
 		}
-		unlock((0, _wordpress_data.dispatch)(store)).removeBlockBindingsSource(name);
+		unlock((0, import__wp_global_wp$11.dispatch)(store)).removeBlockBindingsSource(name);
 	}
 	/**
 	* Returns a registered block bindings source by its name.
@@ -1682,7 +1727,7 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 	* @return Block bindings source.
 	*/
 	function getBlockBindingsSource(name) {
-		return unlock((0, _wordpress_data.select)(store)).getBlockBindingsSource(name);
+		return unlock((0, import__wp_global_wp$11.select)(store)).getBlockBindingsSource(name);
 	}
 	/**
 	* Returns all registered block bindings sources.
@@ -1692,7 +1737,7 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 	* @return Block bindings sources.
 	*/
 	function getBlockBindingsSources() {
-		return unlock((0, _wordpress_data.select)(store)).getAllBlockBindingsSources();
+		return unlock((0, import__wp_global_wp$11.select)(store)).getAllBlockBindingsSources();
 	}
 
 // packages/blocks/build-module/api/utils.mjs
@@ -1744,7 +1789,7 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 	* @return True if the parameter is a valid icon and false otherwise.
 	*/
 	function isValidIcon(icon) {
-		return !!icon && (typeof icon === "string" || (0, _wordpress_element.isValidElement)(icon) || typeof icon === "function" || icon instanceof _wordpress_element.Component);
+		return !!icon && (typeof icon === "string" || (0, import__wp_global_wp$7.isValidElement)(icon) || typeof icon === "function" || icon instanceof import__wp_global_wp$7.Component);
 	}
 	/**
 	* Function that receives an icon as set by the blocks during the registration
@@ -1799,7 +1844,7 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 		const { title } = blockType;
 		let getLabel = blockType.label;
 		if (!getLabel && blockType.__experimentalLabel) {
-			(0, _wordpress_deprecated.default)("__experimentalLabel block type property", {
+			(0, import__wp_global_wp$10.default)("__experimentalLabel block type property", {
 				since: "7.3",
 				version: "7.5",
 				alternative: "label",
@@ -1809,8 +1854,8 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 		}
 		const label = getLabel && getLabel(attributes, { context });
 		if (!label) return title;
-		if (label instanceof _wordpress_rich_text.RichTextData) return label.toPlainText();
-		return (0, _wordpress_dom.__unstableStripHTML)(label);
+		if (label instanceof import__wp_global_wp$9.RichTextData) return label.toPlainText();
+		return (0, import__wp_global_wp$8.__unstableStripHTML)(label);
 	}
 	/**
 	* Get a label for the block for use by screenreaders, this is more descriptive
@@ -1830,43 +1875,43 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 		const hasPosition = position !== void 0;
 		const hasLabel = label && label !== title;
 		if (hasPosition && direction === "vertical") {
-			if (hasLabel) return (0, _wordpress_i18n.sprintf)(
+			if (hasLabel) return (0, import__wp_global_wp$12.sprintf)(
 				/** translators: accessibility text. 1: The block title. 2: The block row number. 3: The block label.. */
-				(0, _wordpress_i18n.__)("%1$s Block. Row %2$d. %3$s"),
+				(0, import__wp_global_wp$12.__)("%1$s Block. Row %2$d. %3$s"),
 				title,
 				position,
 				label
 			);
-			return (0, _wordpress_i18n.sprintf)(
+			return (0, import__wp_global_wp$12.sprintf)(
 				/** translators: accessibility text. 1: The block title. 2: The block row number. */
-				(0, _wordpress_i18n.__)("%1$s Block. Row %2$d"),
+				(0, import__wp_global_wp$12.__)("%1$s Block. Row %2$d"),
 				title,
 				position
 			);
 		} else if (hasPosition && direction === "horizontal") {
-			if (hasLabel) return (0, _wordpress_i18n.sprintf)(
+			if (hasLabel) return (0, import__wp_global_wp$12.sprintf)(
 				/** translators: accessibility text. 1: The block title. 2: The block column number. 3: The block label.. */
-				(0, _wordpress_i18n.__)("%1$s Block. Column %2$d. %3$s"),
+				(0, import__wp_global_wp$12.__)("%1$s Block. Column %2$d. %3$s"),
 				title,
 				position,
 				label
 			);
-			return (0, _wordpress_i18n.sprintf)(
+			return (0, import__wp_global_wp$12.sprintf)(
 				/** translators: accessibility text. 1: The block title. 2: The block column number. */
-				(0, _wordpress_i18n.__)("%1$s Block. Column %2$d"),
+				(0, import__wp_global_wp$12.__)("%1$s Block. Column %2$d"),
 				title,
 				position
 			);
 		}
-		if (hasLabel) return (0, _wordpress_i18n.sprintf)(
+		if (hasLabel) return (0, import__wp_global_wp$12.sprintf)(
 			/** translators: accessibility text. 1: The block title. 2: The block label. */
-			(0, _wordpress_i18n.__)("%1$s Block. %2$s"),
+			(0, import__wp_global_wp$12.__)("%1$s Block. %2$s"),
 			title,
 			label
 		);
-		return (0, _wordpress_i18n.sprintf)(
+		return (0, import__wp_global_wp$12.sprintf)(
 			/** translators: accessibility text. %s: The block title. */
-			(0, _wordpress_i18n.__)("%s Block"),
+			(0, import__wp_global_wp$12.__)("%s Block"),
 			title
 		);
 	}
@@ -1880,7 +1925,7 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 	* @return The block label.
 	*/
 	function __experimentalGetBlockLabel(...args) {
-		(0, _wordpress_deprecated.default)("__experimentalGetBlockLabel", {
+		(0, import__wp_global_wp$10.default)("__experimentalGetBlockLabel", {
 			since: "7.3",
 			version: "7.5",
 			alternative: "getBlockLabel"
@@ -1897,7 +1942,7 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 	* @return The block label.
 	*/
 	function __experimentalGetAccessibleBlockLabel(...args) {
-		(0, _wordpress_deprecated.default)("__experimentalGetAccessibleBlockLabel", {
+		(0, import__wp_global_wp$10.default)("__experimentalGetAccessibleBlockLabel", {
 			since: "7.3",
 			version: "7.5",
 			alternative: "getAccessibleBlockLabel"
@@ -1906,7 +1951,7 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 	}
 	function getDefault(attributeSchema) {
 		if (attributeSchema.default !== void 0) return attributeSchema.default;
-		if (attributeSchema.type === "rich-text") return new _wordpress_rich_text.RichTextData();
+		if (attributeSchema.type === "rich-text") return new import__wp_global_wp$9.RichTextData();
 	}
 	/**
 	* Check if a block is registered.
@@ -1933,9 +1978,9 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 			const value = attributes[key];
 			if (void 0 !== value) {
 				if (schema.type === "rich-text") {
-					if (value instanceof _wordpress_rich_text.RichTextData) accumulator[key] = value;
-					else if (typeof value === "string") accumulator[key] = _wordpress_rich_text.RichTextData.fromHTMLString(value);
-				} else if (schema.type === "string" && value instanceof _wordpress_rich_text.RichTextData) accumulator[key] = value.toHTMLString();
+					if (value instanceof import__wp_global_wp$9.RichTextData) accumulator[key] = value;
+					else if (typeof value === "string") accumulator[key] = import__wp_global_wp$9.RichTextData.fromHTMLString(value);
+				} else if (schema.type === "string" && value instanceof import__wp_global_wp$9.RichTextData) accumulator[key] = value.toHTMLString();
 				else accumulator[key] = value;
 			} else {
 				const _default = getDefault(schema);
@@ -1949,7 +1994,7 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 		}, {});
 	}
 	function __experimentalSanitizeBlockAttributes(name, attributes) {
-		(0, _wordpress_deprecated.default)("__experimentalSanitizeBlockAttributes", {
+		(0, import__wp_global_wp$10.default)("__experimentalSanitizeBlockAttributes", {
 			since: "7.1",
 			alternative: "sanitizeBlockAttributes"
 		});
@@ -1972,7 +2017,7 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 			const attribute = attributes[attributeName];
 			if (attribute?.role === role) return true;
 			if (attribute?.__experimentalRole === role) {
-				(0, _wordpress_deprecated.default)("__experimentalRole attribute", {
+				(0, import__wp_global_wp$10.default)("__experimentalRole attribute", {
 					since: "6.7",
 					version: "6.8",
 					alternative: "role attribute",
@@ -1984,7 +2029,7 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 		});
 	}
 	const __experimentalGetBlockAttributesNamesByRole = (...args) => {
-		(0, _wordpress_deprecated.default)("__experimentalGetBlockAttributesNamesByRole", {
+		(0, import__wp_global_wp$10.default)("__experimentalGetBlockAttributesNamesByRole", {
 			since: "6.7",
 			version: "6.8",
 			alternative: "getBlockAttributesNamesByRole"
@@ -2029,31 +2074,31 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 	const DEFAULT_CATEGORIES = [
 		{
 			slug: "text",
-			title: (0, _wordpress_i18n.__)("Text")
+			title: (0, import__wp_global_wp$12.__)("Text")
 		},
 		{
 			slug: "media",
-			title: (0, _wordpress_i18n.__)("Media")
+			title: (0, import__wp_global_wp$12.__)("Media")
 		},
 		{
 			slug: "design",
-			title: (0, _wordpress_i18n.__)("Design")
+			title: (0, import__wp_global_wp$12.__)("Design")
 		},
 		{
 			slug: "widgets",
-			title: (0, _wordpress_i18n.__)("Widgets")
+			title: (0, import__wp_global_wp$12.__)("Widgets")
 		},
 		{
 			slug: "theme",
-			title: (0, _wordpress_i18n.__)("Theme")
+			title: (0, import__wp_global_wp$12.__)("Theme")
 		},
 		{
 			slug: "embed",
-			title: (0, _wordpress_i18n.__)("Embeds")
+			title: (0, import__wp_global_wp$12.__)("Embeds")
 		},
 		{
 			slug: "reusable",
-			title: (0, _wordpress_i18n.__)("Reusable blocks")
+			title: (0, import__wp_global_wp$12.__)("Reusable blocks")
 		}
 	];
 	function keyBlockTypesByName(types) {
@@ -2276,7 +2321,7 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 		}
 		return state;
 	}
-	var reducer_default = (0, _wordpress_data.combineReducers)({
+	var reducer_default = (0, import__wp_global_wp$11.combineReducers)({
 		bootstrappedBlockTypes,
 		unprocessedBlockTypes,
 		blockTypes,
@@ -2954,7 +2999,7 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 	/**
 	* Returns the list of supported styles for a given block name and element.
 	*/
-	const getSupportedStyles = (0, _wordpress_data.createSelector)((state, name, element) => {
+	const getSupportedStyles = (0, import__wp_global_wp$11.createSelector)((state, name, element) => {
 		if (!name) return filterElementBlockSupports(!!element && element in __EXPERIMENTAL_ELEMENTS ? ELEMENT_BLOCK_SUPPORTS : ROOT_BLOCK_SUPPORTS, name, element);
 		const blockType = getBlockType$1(state, name);
 		if (!blockType) return [];
@@ -3039,7 +3084,7 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 	*
 	* @return List of fields for the specific source.
 	*/
-	const getBlockBindingsSourceFieldsList = (0, _wordpress_data.createRegistrySelector)((select) => (0, _wordpress_data.createSelector)((state, source, blockContext) => {
+	const getBlockBindingsSourceFieldsList = (0, import__wp_global_wp$11.createRegistrySelector)((select) => (0, import__wp_global_wp$11.createSelector)((state, source, blockContext) => {
 		if (!source.getFieldsList) return [];
 		const context = {};
 		if (source?.usesContext?.length) for (const key of source.usesContext) context[key] = blockContext[key];
@@ -3060,7 +3105,7 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 	*
 	* @return The declared shortcuts, each paired with the block change it makes.
 	*/
-	const getBlockKeyboardShortcuts = (0, _wordpress_data.createSelector)((state) => {
+	const getBlockKeyboardShortcuts = (0, import__wp_global_wp$11.createSelector)((state) => {
 		const shortcuts = [];
 		for (const blockName of Object.keys(state.blockTypes)) {
 			for (const variation of state.blockVariations[blockName] ?? []) {
@@ -3110,7 +3155,7 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 		return Object.values(blockType.attributes).some(({ role, __experimentalRole }) => {
 			if (role === "content") return true;
 			if (__experimentalRole === "content") {
-				(0, _wordpress_deprecated.default)("__experimentalRole attribute", {
+				(0, import__wp_global_wp$10.default)("__experimentalRole attribute", {
 					since: "6.7",
 					version: "6.8",
 					alternative: "role attribute",
@@ -3182,7 +3227,7 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 	*
 	* @return Block Types.
 	*/
-	const getBlockTypes$1 = (0, _wordpress_data.createSelector)((state) => Object.values(state.blockTypes), (state) => [state.blockTypes]);
+	const getBlockTypes$1 = (0, import__wp_global_wp$11.createSelector)((state) => Object.values(state.blockTypes), (state) => [state.blockTypes]);
 	/**
 	* Returns a block type by name.
 	*
@@ -3287,7 +3332,7 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 	*
 	* @return Block variations.
 	*/
-	const getBlockVariations$1 = (0, _wordpress_data.createSelector)((state, blockName, scope) => {
+	const getBlockVariations$1 = (0, import__wp_global_wp$11.createSelector)((state, blockName, scope) => {
 		const variations = state.blockVariations[blockName];
 		if (!variations || !scope) return variations;
 		return variations.filter((variation) => {
@@ -3368,7 +3413,7 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 					const variationAttributeValue = getValueFromObjectPath(variation.attributes, attribute);
 					if (variationAttributeValue === void 0) return false;
 					let blockAttributeValue = getValueFromObjectPath(attributes, attribute);
-					if (blockAttributeValue instanceof _wordpress_rich_text.RichTextData) blockAttributeValue = blockAttributeValue.toHTMLString();
+					if (blockAttributeValue instanceof import__wp_global_wp$9.RichTextData) blockAttributeValue = blockAttributeValue.toHTMLString();
 					return matchesAttributes(blockAttributeValue, variationAttributeValue);
 				}) && definedAttributesLength > maxMatchedAttributes) {
 					match = variation;
@@ -3650,7 +3695,7 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 	*
 	* @return Array of child block names.
 	*/
-	const getChildBlockNames$1 = (0, _wordpress_data.createSelector)((state, blockName) => {
+	const getChildBlockNames$1 = (0, import__wp_global_wp$11.createSelector)((state, blockName) => {
 		return getBlockTypes$1(state).filter((blockType) => {
 			return blockType.parent?.includes(blockName);
 		}).map(({ name }) => name);
@@ -3859,7 +3904,7 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 		});
 	};
 	const __experimentalHasContentRoleAttribute = (...args) => {
-		(0, _wordpress_deprecated.default)("__experimentalHasContentRoleAttribute", {
+		(0, import__wp_global_wp$10.default)("__experimentalHasContentRoleAttribute", {
 			since: "6.7",
 			version: "6.8",
 			hint: "This is a private selector."
@@ -3985,8 +4030,14 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 		module.exports = require_react_is_development();
 	}));
 
+// \0wp-global:wp.hooks
+	var require__wp_global_wp$6 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+		module.exports = window.wp.hooks;
+	}));
+
 // packages/blocks/build-module/store/process-block-type.mjs
 	var import_react_is = require_react_is();
+	var import__wp_global_wp$6 = require__wp_global_wp$6();
 	/**
 	* Mapping of legacy category slugs to their latest normal values, used to
 	* accommodate updates of the default set of block categories.
@@ -4047,61 +4098,61 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 			variations: mergeBlockVariations(Array.isArray(bootstrappedBlockType?.variations) ? bootstrappedBlockType.variations : [], Array.isArray(blockSettings?.variations) ? blockSettings.variations : [])
 		};
 		if (!blockType.attributes || typeof blockType.attributes !== "object") {
-			(0, _wordpress_warning.default)("The block \"" + name + "\" is registering attributes as `null` or `undefined`. Use an empty object (`attributes: {}`) or exclude the `attributes` key.");
+			(0, import__wp_global_wp$13.default)("The block \"" + name + "\" is registering attributes as `null` or `undefined`. Use an empty object (`attributes: {}`) or exclude the `attributes` key.");
 			blockType.attributes = {};
 		}
-		const settings = (0, _wordpress_hooks.applyFilters)("blocks.registerBlockType", blockType, name, null);
-		if (settings.apiVersion <= 2) (0, _wordpress_deprecated.default)("Block with API version 2 or lower", {
+		const settings = (0, import__wp_global_wp$6.applyFilters)("blocks.registerBlockType", blockType, name, null);
+		if (settings.apiVersion <= 2) (0, import__wp_global_wp$10.default)("Block with API version 2 or lower", {
 			since: "6.9",
 			hint: `The block "${name}" is registered with API version ${settings.apiVersion}. This means that the post editor may work as a non-iframe editor. Since all editors are planned to work as iframes in the future, set the \`apiVersion\` field to 3 and test the block inside the iframe editor.`,
 			link: "https://developer.wordpress.org/block-editor/reference-guides/block-api/block-api-versions/block-migration-for-iframe-editor-compatibility/"
 		});
-		if (settings.description && typeof settings.description !== "string") (0, _wordpress_deprecated.default)("Declaring non-string block descriptions", { since: "6.2" });
-		if (settings.deprecated) settings.deprecated = settings.deprecated.map((deprecation) => Object.fromEntries(Object.entries((0, _wordpress_hooks.applyFilters)("blocks.registerBlockType", {
+		if (settings.description && typeof settings.description !== "string") (0, import__wp_global_wp$10.default)("Declaring non-string block descriptions", { since: "6.2" });
+		if (settings.deprecated) settings.deprecated = settings.deprecated.map((deprecation) => Object.fromEntries(Object.entries((0, import__wp_global_wp$6.applyFilters)("blocks.registerBlockType", {
 			...omit(blockType, DEPRECATED_ENTRY_KEYS),
 			...deprecation
 		}, blockType.name, deprecation)).filter(([key]) => DEPRECATED_ENTRY_KEYS.includes(key))));
 		if (!isPlainObject(settings)) {
-			(0, _wordpress_warning.default)("Block settings must be a valid object.");
+			(0, import__wp_global_wp$13.default)("Block settings must be a valid object.");
 			return;
 		}
 		if (typeof settings.save !== "function") {
-			(0, _wordpress_warning.default)("The \"save\" property must be a valid function.");
+			(0, import__wp_global_wp$13.default)("The \"save\" property must be a valid function.");
 			return;
 		}
 		if ("edit" in settings && !(0, import_react_is.isValidElementType)(settings.edit)) {
-			(0, _wordpress_warning.default)("The \"edit\" property must be a valid component.");
+			(0, import__wp_global_wp$13.default)("The \"edit\" property must be a valid component.");
 			return;
 		}
 		if (typeof settings.category === "string" && LEGACY_CATEGORY_MAPPING.hasOwnProperty(settings.category)) settings.category = LEGACY_CATEGORY_MAPPING[settings.category];
 		if ("category" in settings && !select.getCategories().some(({ slug }) => slug === settings.category)) {
-			(0, _wordpress_warning.default)("The block \"" + name + "\" is registered with an invalid category \"" + settings.category + "\".");
+			(0, import__wp_global_wp$13.default)("The block \"" + name + "\" is registered with an invalid category \"" + settings.category + "\".");
 			delete settings.category;
 		}
 		if (!("title" in settings) || settings.title === "") {
-			(0, _wordpress_warning.default)("The block \"" + name + "\" must have a title.");
+			(0, import__wp_global_wp$13.default)("The block \"" + name + "\" must have a title.");
 			return;
 		}
 		if (typeof settings.title !== "string") {
-			(0, _wordpress_warning.default)("Block titles must be strings.");
+			(0, import__wp_global_wp$13.default)("Block titles must be strings.");
 			return;
 		}
 		const icon = normalizeIconObject(settings.icon);
 		settings.icon = icon;
 		if (!isValidIcon(icon.src)) {
-			(0, _wordpress_warning.default)("The icon passed is invalid. The icon should be a string, an element, a function, or an object following the specifications documented in https://developer.wordpress.org/block-editor/developers/block-api/block-registration/#icon-optional");
+			(0, import__wp_global_wp$13.default)("The icon passed is invalid. The icon should be a string, an element, a function, or an object following the specifications documented in https://developer.wordpress.org/block-editor/developers/block-api/block-registration/#icon-optional");
 			return;
 		}
 		if (typeof settings?.parent === "string" || settings?.parent instanceof String) {
 			settings.parent = [settings.parent];
-			(0, _wordpress_warning.default)("Parent must be undefined or an array of strings (block types), but it is a string.");
+			(0, import__wp_global_wp$13.default)("Parent must be undefined or an array of strings (block types), but it is a string.");
 		}
 		if (!Array.isArray(settings?.parent) && settings?.parent !== void 0) {
-			(0, _wordpress_warning.default)("Parent must be undefined or an array of block types, but it is " + settings.parent);
+			(0, import__wp_global_wp$13.default)("Parent must be undefined or an array of block types, but it is " + settings.parent);
 			return;
 		}
 		if (1 === settings?.parent?.length && name === settings.parent[0]) {
-			(0, _wordpress_warning.default)("Block \"" + name + "\" cannot be a parent of itself. Please remove the block name from the parent list.");
+			(0, import__wp_global_wp$13.default)("Block \"" + name + "\" cannot be a parent of itself. Please remove the block name from the parent list.");
 			return;
 		}
 		return settings;
@@ -4168,7 +4219,7 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 		};
 	}
 	function __experimentalReapplyBlockFilters() {
-		(0, _wordpress_deprecated.default)("wp.data.dispatch( \"core/blocks\" ).__experimentalReapplyBlockFilters", {
+		(0, import__wp_global_wp$10.default)("wp.data.dispatch( \"core/blocks\" ).__experimentalReapplyBlockFilters", {
 			since: "6.4",
 			alternative: "reapplyBlockFilters"
 		});
@@ -4480,17 +4531,35 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 	*
 	* @see https://github.com/WordPress/gutenberg/blob/HEAD/packages/data/README.md#createReduxStore
 	*/
-	const store = (0, _wordpress_data.createReduxStore)(STORE_NAME, {
+	const store = (0, import__wp_global_wp$11.createReduxStore)(STORE_NAME, {
 		reducer: reducer_default,
 		selectors: selectors_exports,
 		actions: actions_exports
 	});
-	(0, _wordpress_data.register)(store);
+	(0, import__wp_global_wp$11.register)(store);
 	unlock(store).registerPrivateSelectors(private_selectors_exports);
 	unlock(store).registerPrivateActions(private_actions_exports);
 
+// \0wp-global:wp.blockSerializationDefaultParser
+	var require__wp_global_wp$5 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+		module.exports = window.wp.blockSerializationDefaultParser;
+	}));
+
+// \0wp-global:wp.autop
+	var require__wp_global_wp$4 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+		module.exports = window.wp.autop;
+	}));
+
+// \0wp-global:wp.isShallowEqual
+	var require__wp_global_wp$3 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+		module.exports = window.wp.isShallowEqual;
+	}));
+
 // packages/blocks/build-module/api/parser/serialize-raw-block.mjs
-/**
+	var import__wp_global_wp$2 = require__wp_global_wp$5();
+	var import__wp_global_wp$5 = require__wp_global_wp$4();
+	var import__wp_global_wp$4 = require__wp_global_wp$3();
+	/**
 	* Serializes a block node into the native HTML-comment-powered block format.
 	* CAVEAT: This function is intended for re-serializing blocks as parsed by
 	* valid parsers and skips any validation steps. This is NOT a generic
@@ -4518,8 +4587,14 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 		return isCommentDelimited ? getCommentDelimitedContent(blockName ?? void 0, attrs, content) : content;
 	}
 
+// \0wp-global:ReactJSXRuntime
+	var require__wp_global_ReactJSXRuntime = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+		module.exports = window.ReactJSXRuntime;
+	}));
+
 // packages/blocks/build-module/api/serializer.mjs
-/**
+	var import__wp_global_ReactJSXRuntime = require__wp_global_ReactJSXRuntime();
+	/**
 	* Returns the block's default classname from its name.
 	*
 	* @param blockName The block name.
@@ -4528,7 +4603,7 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 	*/
 	function getBlockDefaultClassName(blockName) {
 		const className = "wp-block-" + blockName.replace(/\//, "-").replace(/^core-/, "");
-		return (0, _wordpress_hooks.applyFilters)("blocks.getBlockDefaultClassName", className, blockName);
+		return (0, import__wp_global_wp$6.applyFilters)("blocks.getBlockDefaultClassName", className, blockName);
 	}
 	/**
 	* Returns the block's default menu item classname from its name.
@@ -4539,7 +4614,7 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 	*/
 	function getBlockMenuDefaultClassName(blockName) {
 		const className = "editor-block-list-item-" + blockName.replace(/\//, "-").replace(/^core-/, "");
-		return (0, _wordpress_hooks.applyFilters)("blocks.getBlockMenuDefaultClassName", className, blockName);
+		return (0, import__wp_global_wp$6.applyFilters)("blocks.getBlockMenuDefaultClassName", className, blockName);
 	}
 	const blockPropsProvider = {};
 	const innerBlocksPropsProvider = {};
@@ -4550,7 +4625,7 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 	*/
 	function getBlockProps(props = {}) {
 		const { blockType, attributes } = blockPropsProvider;
-		return getBlockProps.skipFilters ? props : (0, _wordpress_hooks.applyFilters)("blocks.getSaveContent.extraProps", { ...props }, blockType, attributes);
+		return getBlockProps.skipFilters ? props : (0, import__wp_global_wp$6.applyFilters)("blocks.getSaveContent.extraProps", { ...props }, blockType, attributes);
 	}
 	/**
 	* Call within a save function to get the props for the inner blocks wrapper.
@@ -4564,7 +4639,7 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 			children: innerBlocks
 		};
 		const html = serialize(innerBlocks, { isInnerBlocks: true });
-		const children = /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_element.RawHTML, { children: html });
+		const children = /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$7.RawHTML, { children: html });
 		return {
 			...props,
 			children
@@ -4584,7 +4659,7 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 		const blockType = normalizeBlockType(blockTypeOrName);
 		if (!blockType?.save) return null;
 		let save = blockType.save;
-		if (save.prototype instanceof _wordpress_element.Component) {
+		if (save.prototype instanceof import__wp_global_wp$7.Component) {
 			const instance = new save({ attributes });
 			save = instance.render.bind(instance);
 		}
@@ -4595,7 +4670,7 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 			attributes,
 			innerBlocks
 		});
-		if (element !== null && typeof element === "object" && (0, _wordpress_hooks.hasFilter)("blocks.getSaveContent.extraProps") && !((blockType.apiVersion ?? 0) > 1)) {
+		if (element !== null && typeof element === "object" && (0, import__wp_global_wp$6.hasFilter)("blocks.getSaveContent.extraProps") && !((blockType.apiVersion ?? 0) > 1)) {
 			/**
 			* Filters the props applied to the block save result element.
 			*
@@ -4603,8 +4678,8 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 			* @param blockType  Block type definition.
 			* @param attributes Block attributes.
 			*/
-			const props = (0, _wordpress_hooks.applyFilters)("blocks.getSaveContent.extraProps", { ...element.props }, blockType, attributes);
-			if (!(0, _wordpress_is_shallow_equal.isShallowEqual)(props, element.props)) element = (0, _wordpress_element.cloneElement)(element, props);
+			const props = (0, import__wp_global_wp$6.applyFilters)("blocks.getSaveContent.extraProps", { ...element.props }, blockType, attributes);
+			if (!(0, import__wp_global_wp$4.isShallowEqual)(props, element.props)) element = (0, import__wp_global_wp$7.cloneElement)(element, props);
 		}
 		/**
 		* Filters the save result of a block during serialization.
@@ -4613,7 +4688,7 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 		* @param blockType  Block type definition.
 		* @param attributes Block attributes.
 		*/
-		return (0, _wordpress_hooks.applyFilters)("blocks.getSaveElement", element, blockType, attributes);
+		return (0, import__wp_global_wp$6.applyFilters)("blocks.getSaveElement", element, blockType, attributes);
 	}
 	/**
 	* Given a block type containing a save render implementation and attributes, returns the
@@ -4628,7 +4703,7 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 	function getSaveContent(blockTypeOrName, attributes, innerBlocks) {
 		const blockType = normalizeBlockType(blockTypeOrName);
 		if (!blockType) return "";
-		return (0, _wordpress_element.renderToString)(getSaveElement(blockType, attributes, innerBlocks));
+		return (0, import__wp_global_wp$7.renderToString)(getSaveElement(blockType, attributes, innerBlocks));
 	}
 	/**
 	* Returns attributes which are to be saved and serialized into the block
@@ -4653,7 +4728,7 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 			if (attributeSchema.source !== void 0) return accumulator;
 			if (attributeSchema.role === "local") return accumulator;
 			if (attributeSchema.__experimentalRole === "local") {
-				(0, _wordpress_deprecated.default)("__experimentalRole attribute", {
+				(0, import__wp_global_wp$10.default)("__experimentalRole attribute", {
 					since: "6.7",
 					version: "6.8",
 					alternative: "role attribute",
@@ -4754,7 +4829,7 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 			let effectiveBlocks = blocks;
 			if (effectiveBlocks.length === 1 && isUnmodifiedDefaultBlock(effectiveBlocks[0])) effectiveBlocks = [];
 			let content = serialize(effectiveBlocks);
-			if (effectiveBlocks.length === 1 && effectiveBlocks[0].name === getFreeformContentHandlerName() && effectiveBlocks[0].name === "core/freeform") content = (0, _wordpress_autop.removep)(content);
+			if (effectiveBlocks.length === 1 && effectiveBlocks[0].name === getFreeformContentHandlerName() && effectiveBlocks[0].name === "core/freeform") content = (0, import__wp_global_wp$5.removep)(content);
 			cache.set(blocks, content);
 			return content;
 		};
@@ -5292,7 +5367,13 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 		return Tokenizer;
 	}();
 
+// \0wp-global:wp.htmlEntities
+	var require__wp_global_wp$2 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+		module.exports = window.wp.htmlEntities;
+	}));
+
 // packages/blocks/build-module/api/validation/logger.mjs
+	var import__wp_global_wp$3 = require__wp_global_wp$2();
 	function createLogger() {
 		/**
 		* Creates a log handler with block validation prefix.
@@ -5513,7 +5594,7 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 		* @return Entity substitute value.
 		*/
 		parse(entity) {
-			if (isValidCharacterReference(entity)) return (0, _wordpress_html_entities.decodeEntities)("&" + entity + ";");
+			if (isValidCharacterReference(entity)) return (0, import__wp_global_wp$3.decodeEntities)("&" + entity + ";");
 		}
 	};
 	/**
@@ -5809,7 +5890,7 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 	* @return Whether block is valid.
 	*/
 	function isValidBlockContent(blockTypeOrName, attributes, originalBlockContent) {
-		(0, _wordpress_deprecated.default)("isValidBlockContent introduces opportunity for data loss", {
+		(0, import__wp_global_wp$10.default)("isValidBlockContent introduces opportunity for data loss", {
 			since: "12.6",
 			plugin: "Gutenberg",
 			alternative: "validateBlock"
@@ -5900,7 +5981,7 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 		};
 		if (innerContent) {
 			if (name === "core/html") block.innerContent = innerContent;
-			else (0, _wordpress_warning.default)(`The innerContent argument passed to createBlock for the "${name}" block was ignored. Only the Custom HTML block stores static inner content.`);
+			else (0, import__wp_global_wp$13.default)(`The innerContent argument passed to createBlock for the "${name}" block was ignored. Only the Custom HTML block stores static inner content.`);
 		}
 		return block;
 	}
@@ -5955,7 +6036,7 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 		};
 	}
 	function __experimentalCloneSanitizedBlock(block, mergeAttributes = {}, newInnerBlocks) {
-		(0, _wordpress_deprecated.default)("__experimentalCloneSanitizedBlock", {
+		(0, import__wp_global_wp$10.default)("__experimentalCloneSanitizedBlock", {
 			since: "7.1",
 			alternative: "cloneSanitizedBlock"
 		});
@@ -6169,7 +6250,7 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 			* @param index            Index of the transformed block on the array of results.
 			* @param results          An array all the blocks that resulted from the transformation.
 			*/
-			return (0, _wordpress_hooks.applyFilters)("blocks.switchToBlockType.transformedBlock", result, blocks, index, results);
+			return (0, import__wp_global_wp$6.applyFilters)("blocks.switchToBlockType.transformedBlock", result, blocks, index, results);
 		});
 	}
 	const getBlockFromExample = (name, example) => createBlock(name, example.attributes, (example.innerBlocks ?? []).map((innerBlock) => getBlockFromExample(innerBlock.name, innerBlock)), example.innerContent);
@@ -6526,7 +6607,7 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 	* @return An array of individual block nodes.
 	*/
 	function getChildrenArray(children) {
-		(0, _wordpress_deprecated.default)("wp.blocks.children.getChildrenArray", {
+		(0, import__wp_global_wp$10.default)("wp.blocks.children.getChildrenArray", {
 			since: "6.1",
 			version: "6.3",
 			link: "https://developer.wordpress.org/block-editor/how-to-guides/block-tutorial/introducing-attributes-and-editable-fields/"
@@ -6542,7 +6623,7 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 	* @return Concatenated block node.
 	*/
 	function concat(...blockNodes) {
-		(0, _wordpress_deprecated.default)("wp.blocks.children.concat", {
+		(0, import__wp_global_wp$10.default)("wp.blocks.children.concat", {
 			since: "6.1",
 			version: "6.3",
 			alternative: "wp.richText.concat",
@@ -6568,7 +6649,7 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 	* @return Block children equivalent to DOM nodes.
 	*/
 	function fromDOM$1(domNodes) {
-		(0, _wordpress_deprecated.default)("wp.blocks.children.fromDOM", {
+		(0, import__wp_global_wp$10.default)("wp.blocks.children.fromDOM", {
 			since: "6.1",
 			version: "6.3",
 			alternative: "wp.richText.create",
@@ -6588,14 +6669,14 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 	* @return String HTML representation of block node.
 	*/
 	function toHTML$1(children) {
-		(0, _wordpress_deprecated.default)("wp.blocks.children.toHTML", {
+		(0, import__wp_global_wp$10.default)("wp.blocks.children.toHTML", {
 			since: "6.1",
 			version: "6.3",
 			alternative: "wp.richText.toHTMLString",
 			link: "https://developer.wordpress.org/block-editor/how-to-guides/block-tutorial/introducing-attributes-and-editable-fields/"
 		});
 		const element = getSerializeCapableElement(children);
-		return (0, _wordpress_element.renderToString)(element);
+		return (0, import__wp_global_wp$7.renderToString)(element);
 	}
 	/**
 	* Given a selector, returns an hpq matcher generating a BlockChildren value
@@ -6606,7 +6687,7 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 	* @return hpq matcher.
 	*/
 	function matcher$1(selector) {
-		(0, _wordpress_deprecated.default)("wp.blocks.children.matcher", {
+		(0, import__wp_global_wp$10.default)("wp.blocks.children.matcher", {
 			since: "6.1",
 			version: "6.3",
 			alternative: "html source",
@@ -6649,7 +6730,7 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 	* @return Whether node is of intended type.
 	*/
 	function isNodeOfType(node, type) {
-		(0, _wordpress_deprecated.default)("wp.blocks.node.isNodeOfType", {
+		(0, import__wp_global_wp$10.default)("wp.blocks.node.isNodeOfType", {
 			since: "6.1",
 			version: "6.3",
 			link: "https://developer.wordpress.org/block-editor/how-to-guides/block-tutorial/introducing-attributes-and-editable-fields/"
@@ -6685,7 +6766,7 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 	* @return Block node equivalent to DOM node.
 	*/
 	function fromDOM(domNode) {
-		(0, _wordpress_deprecated.default)("wp.blocks.node.fromDOM", {
+		(0, import__wp_global_wp$10.default)("wp.blocks.node.fromDOM", {
 			since: "6.1",
 			version: "6.3",
 			alternative: "wp.richText.create",
@@ -6709,7 +6790,7 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 	* @return String HTML representation of block node.
 	*/
 	function toHTML(node) {
-		(0, _wordpress_deprecated.default)("wp.blocks.node.toHTML", {
+		(0, import__wp_global_wp$10.default)("wp.blocks.node.toHTML", {
 			since: "6.1",
 			version: "6.3",
 			alternative: "wp.richText.toHTMLString",
@@ -6726,7 +6807,7 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 	* @return hpq matcher.
 	*/
 	function matcher(selector) {
-		(0, _wordpress_deprecated.default)("wp.blocks.node.matcher", {
+		(0, import__wp_global_wp$10.default)("wp.blocks.node.matcher", {
 			since: "6.1",
 			version: "6.3",
 			alternative: "html source",
@@ -6781,7 +6862,7 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 	}
 	const richText = (selector, preserveWhiteSpace) => (el) => {
 		const target = selector ? el.querySelector(selector) : el;
-		return target ? _wordpress_rich_text.RichTextData.fromHTMLElement(target, { preserveWhiteSpace }) : _wordpress_rich_text.RichTextData.empty();
+		return target ? import__wp_global_wp$9.RichTextData.fromHTMLElement(target, { preserveWhiteSpace }) : import__wp_global_wp$9.RichTextData.empty();
 	};
 
 // packages/blocks/build-module/api/parser/get-block-attributes.mjs
@@ -6809,7 +6890,7 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 	*/
 	function isOfType(value, type) {
 		switch (type) {
-			case "rich-text": return value instanceof _wordpress_rich_text.RichTextData;
+			case "rich-text": return value instanceof import__wp_global_wp$9.RichTextData;
 			case "string": return typeof value === "string";
 			case "boolean": return typeof value === "boolean";
 			case "object": return !!value && value.constructor === Object;
@@ -6962,7 +7043,7 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 		const doc = parseHtml(innerHTML);
 		const blockType = normalizeBlockType(blockTypeOrName);
 		const blockAttributes = Object.fromEntries(Object.entries(blockType?.attributes ?? {}).map(([key, schema]) => [key, getBlockAttribute(key, schema, doc, attributes, innerHTML)]));
-		return (0, _wordpress_hooks.applyFilters)("blocks.getBlockAttributes", blockAttributes, blockType, innerHTML, attributes);
+		return (0, import__wp_global_wp$6.applyFilters)("blocks.getBlockAttributes", blockAttributes, blockType, innerHTML, attributes);
 	}
 
 // packages/blocks/build-module/api/parser/fix-custom-classname.mjs
@@ -7191,7 +7272,7 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 		const rawAttributes = rawBlock.attrs || {};
 		const rawInnerBlocks = rawBlock.innerBlocks || [];
 		let rawInnerHTML = rawBlock.innerHTML.trim();
-		if (rawBlockName === fallbackBlockName && rawBlockName === "core/freeform" && !options?.__unstableSkipAutop) rawInnerHTML = (0, _wordpress_autop.autop)(rawInnerHTML).trim();
+		if (rawBlockName === fallbackBlockName && rawBlockName === "core/freeform" && !options?.__unstableSkipAutop) rawInnerHTML = (0, import__wp_global_wp$5.autop)(rawInnerHTML).trim();
 		return {
 			...rawBlock,
 			blockName: rawBlockName,
@@ -7307,7 +7388,7 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 	* @return Block list.
 	*/
 	function parse(content, options) {
-		return (0, _wordpress_block_serialization_default_parser.parse)(content).reduce((accumulator, rawBlock) => {
+		return (0, import__wp_global_wp$2.parse)(content).reduce((accumulator, rawBlock) => {
 			const block = parseRawBlock(rawBlock, options);
 			if (block) accumulator.push(block);
 			return accumulator;
@@ -7366,7 +7447,7 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 		while (decu.firstChild) {
 			const node = decu.firstChild;
 			if (node.nodeType === node.TEXT_NODE) {
-				if ((0, _wordpress_dom.isEmpty)(node)) decu.removeChild(node);
+				if ((0, import__wp_global_wp$8.isEmpty)(node)) decu.removeChild(node);
 				else {
 					if (!accu.lastChild || accu.lastChild.nodeName !== "P") accu.appendChild(accuDoc.createElement("P"));
 					accu.lastChild.appendChild(node);
@@ -7380,9 +7461,9 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 					if (accu.lastChild && accu.lastChild.nodeName === "P" && accu.lastChild.hasChildNodes()) accu.lastChild.appendChild(node);
 					else decu.removeChild(node);
 				} else if (node.nodeName === "P") {
-					if ((0, _wordpress_dom.isEmpty)(node) && !options.raw) decu.removeChild(node);
+					if ((0, import__wp_global_wp$8.isEmpty)(node) && !options.raw) decu.removeChild(node);
 					else accu.appendChild(node);
-				} else if ((0, _wordpress_dom.isPhrasingContent)(node)) {
+				} else if ((0, import__wp_global_wp$8.isPhrasingContent)(node)) {
 					if (!accu.lastChild || accu.lastChild.nodeName !== "P") accu.appendChild(accuDoc.createElement("P"));
 					accu.lastChild.appendChild(node);
 				} else accu.appendChild(node);
@@ -7410,7 +7491,7 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 		if (node.nodeType !== node.COMMENT_NODE) return;
 		if (node.nodeValue !== "nextpage" && node.nodeValue.indexOf("more") !== 0) return;
 		const block = createBlock$1(node, doc);
-		if (!node.parentNode || node.parentNode.nodeName !== "P") (0, _wordpress_dom.replace)(node, block);
+		if (!node.parentNode || node.parentNode.nodeName !== "P") (0, import__wp_global_wp$8.replace)(node, block);
 		else {
 			const childNodes = Array.from(node.parentNode.childNodes);
 			const nodeIndex = childNodes.indexOf(node);
@@ -7425,7 +7506,7 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 				block,
 				childNodes.slice(nodeIndex + 1).reduce(paragraphBuilder, null)
 			].forEach((element) => element && wrapperNode.insertBefore(element, node.parentNode));
-			(0, _wordpress_dom.remove)(node.parentNode);
+			(0, import__wp_global_wp$8.remove)(node.parentNode);
 		}
 	}
 	function createBlock$1(commentNode, doc) {
@@ -7435,7 +7516,7 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 		let noTeaser = false;
 		while (sibling = sibling.nextSibling) if (sibling.nodeType === sibling.COMMENT_NODE && sibling.nodeValue === "noteaser") {
 			noTeaser = true;
-			(0, _wordpress_dom.remove)(sibling);
+			(0, import__wp_global_wp$8.remove)(sibling);
 			break;
 		}
 		return createMore(customText, noTeaser, doc);
@@ -7481,7 +7562,7 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 		if (parentElement && isList$1(parentElement)) {
 			const prevListItem = list.previousElementSibling;
 			if (prevListItem) prevListItem.appendChild(node);
-			else (0, _wordpress_dom.unwrap)(node);
+			else (0, import__wp_global_wp$8.unwrap)(node);
 		}
 	}
 
@@ -7505,7 +7586,7 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 	*/
 	function isFigureContent(node, schema) {
 		const tag = node.nodeName.toLowerCase();
-		if (tag === "figcaption" || (0, _wordpress_dom.isTextContent)(node)) return false;
+		if (tag === "figcaption" || (0, import__wp_global_wp$8.isTextContent)(node)) return false;
 		return tag in ((schema?.figure)?.children ?? {});
 	}
 	/**
@@ -7551,17 +7632,23 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 		} else wrapFigureContent(nodeToInsert);
 	}
 
+// \0wp-global:wp.shortcode
+	var require__wp_global_wp$1 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+		module.exports = window.wp.shortcode;
+	}));
+
 // packages/blocks/build-module/api/raw-handling/shortcode-converter.mjs
+	var import__wp_global_wp$1 = require__wp_global_wp$1();
 	const castArray = (maybeArray) => Array.isArray(maybeArray) ? maybeArray : [maybeArray];
 	const beforeLineRegexp = /(^|\n|<p>|<br\s*\/?>)\s*$/;
 	const afterLineRegexp = /^\s*($|\n|<\/p>|<br\s*\/?>)/;
 	function segmentHTMLToShortcodeBlock(HTML, lastIndex = 0, excludedBlockNames = []) {
 		const transformsFrom = getBlockTransforms("from").filter((transform) => transform.type === "shortcode");
-		const transformation = findTransform(transformsFrom, (transform) => excludedBlockNames.indexOf(transform.blockName) === -1 && castArray(transform.tag).some((tag) => (0, _wordpress_shortcode.regexp)(tag).test(HTML)));
+		const transformation = findTransform(transformsFrom, (transform) => excludedBlockNames.indexOf(transform.blockName) === -1 && castArray(transform.tag).some((tag) => (0, import__wp_global_wp$1.regexp)(tag).test(HTML)));
 		if (!transformation) return [HTML];
-		const transformTag = castArray(transformation.tag).find((tag) => (0, _wordpress_shortcode.regexp)(tag).test(HTML));
+		const transformTag = castArray(transformation.tag).find((tag) => (0, import__wp_global_wp$1.regexp)(tag).test(HTML));
 		const previousIndex = lastIndex;
-		const match = (0, _wordpress_shortcode.next)(transformTag, HTML, lastIndex);
+		const match = (0, import__wp_global_wp$1.next)(transformTag, HTML, lastIndex);
 		if (!match) return [HTML];
 		lastIndex = match.index + match.content.length;
 		const beforeHTML = HTML.substr(0, match.index);
@@ -7612,7 +7699,7 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 // packages/blocks/build-module/api/raw-handling/utils.mjs
 	function getBlockContentSchemaFromTransforms(transforms, context) {
 		const schemaArgs = {
-			phrasingContentSchema: (0, _wordpress_dom.getPhrasingContentSchema)(context),
+			phrasingContentSchema: (0, import__wp_global_wp$8.getPhrasingContentSchema)(context),
 			isPaste: context === "paste"
 		};
 		const schemas = transforms.map(({ isMatch, blockName, schema }) => {
@@ -7736,9 +7823,9 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 	*/
 	function getSibling(node, which) {
 		const sibling = node[`${which}Sibling`];
-		if (sibling && (0, _wordpress_dom.isPhrasingContent)(sibling)) return sibling;
+		if (sibling && (0, import__wp_global_wp$8.isPhrasingContent)(sibling)) return sibling;
 		const { parentNode } = node;
-		if (!parentNode || !(0, _wordpress_dom.isPhrasingContent)(parentNode)) return;
+		if (!parentNode || !(0, import__wp_global_wp$8.isPhrasingContent)(parentNode)) return;
 		return getSibling(parentNode, which);
 	}
 
@@ -7749,7 +7836,7 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 	* @param node The node to be processed.
 	*/
 	function commentRemover(node) {
-		if (node.nodeType === node.COMMENT_NODE) (0, _wordpress_dom.remove)(node);
+		if (node.nodeType === node.COMMENT_NODE) (0, import__wp_global_wp$8.remove)(node);
 	}
 
 // packages/blocks/build-module/api/raw-handling/is-inline-content.mjs
@@ -7763,7 +7850,7 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 	* @return True if the node is inline content, false if not.
 	*/
 	function isInline(node, contextTag) {
-		if ((0, _wordpress_dom.isTextContent)(node)) return true;
+		if ((0, import__wp_global_wp$8.isTextContent)(node)) return true;
 		if (!contextTag) return false;
 		const tag = node.nodeName.toLowerCase();
 		return [[
@@ -7797,20 +7884,20 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 		if (node.nodeName === "SPAN" && node.style) {
 			const { fontWeight, fontStyle, textDecorationLine, textDecoration, verticalAlign } = node.style;
 			const element = node;
-			if (fontWeight === "bold" || fontWeight === "700") (0, _wordpress_dom.wrap)(doc.createElement("strong"), element);
-			if (fontStyle === "italic") (0, _wordpress_dom.wrap)(doc.createElement("em"), element);
-			if (textDecorationLine === "line-through" || textDecoration.includes("line-through")) (0, _wordpress_dom.wrap)(doc.createElement("s"), element);
-			if (verticalAlign === "super") (0, _wordpress_dom.wrap)(doc.createElement("sup"), element);
-			else if (verticalAlign === "sub") (0, _wordpress_dom.wrap)(doc.createElement("sub"), element);
-		} else if (node.nodeName === "B") (0, _wordpress_dom.replaceTag)(node, "strong");
-		else if (node.nodeName === "I") (0, _wordpress_dom.replaceTag)(node, "em");
+			if (fontWeight === "bold" || fontWeight === "700") (0, import__wp_global_wp$8.wrap)(doc.createElement("strong"), element);
+			if (fontStyle === "italic") (0, import__wp_global_wp$8.wrap)(doc.createElement("em"), element);
+			if (textDecorationLine === "line-through" || textDecoration.includes("line-through")) (0, import__wp_global_wp$8.wrap)(doc.createElement("s"), element);
+			if (verticalAlign === "super") (0, import__wp_global_wp$8.wrap)(doc.createElement("sup"), element);
+			else if (verticalAlign === "sub") (0, import__wp_global_wp$8.wrap)(doc.createElement("sub"), element);
+		} else if (node.nodeName === "B") (0, import__wp_global_wp$8.replaceTag)(node, "strong");
+		else if (node.nodeName === "I") (0, import__wp_global_wp$8.replaceTag)(node, "em");
 		else if (node.nodeName === "A") {
 			const anchor = node;
 			if (!anchor.target || anchor.target.toLowerCase() !== "_blank") anchor.removeAttribute("target");
 			anchor.removeAttribute("rel");
 			if (anchor.name && !anchor.id) anchor.id = anchor.name;
 			if (anchor.id && !anchor.ownerDocument.querySelector(`[href="#${anchor.id}"]`)) anchor.removeAttribute("id");
-			if (!anchor.hasAttribute("href") && !anchor.id) (0, _wordpress_dom.unwrap)(anchor);
+			if (!anchor.hasAttribute("href") && !anchor.id) (0, import__wp_global_wp$8.unwrap)(anchor);
 		}
 	}
 
@@ -7886,17 +7973,23 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 		const element = node;
 		const style = element.getAttribute("style") ?? "";
 		if (/mso-element:\s*comment/i.test(style)) {
-			(0, _wordpress_dom.remove)(element);
+			(0, import__wp_global_wp$8.remove)(element);
 			return;
 		}
 		if (element.classList.contains("MsoCommentReference") || element.classList.contains("msocomanchor")) {
-			(0, _wordpress_dom.remove)(element);
+			(0, import__wp_global_wp$8.remove)(element);
 			return;
 		}
-		if (element.nodeName === "A" && !element.hasAttribute("href") && /mso-comment-(reference|parent)/i.test(style)) (0, _wordpress_dom.unwrap)(element);
+		if (element.nodeName === "A" && !element.hasAttribute("href") && /mso-comment-(reference|parent)/i.test(style)) (0, import__wp_global_wp$8.unwrap)(element);
 	}
 
+// \0wp-global:wp.blob
+	var require__wp_global_wp = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+		module.exports = window.wp.blob;
+	}));
+
 // packages/blocks/build-module/api/raw-handling/image-corrector.mjs
+	var import__wp_global_wp = require__wp_global_wp();
 	function imageCorrector(img) {
 		if (img.nodeName !== "IMG") return;
 		const node = img;
@@ -7920,7 +8013,7 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 			const subtype = type.slice(type.indexOf("/") + 1);
 			const name = `image-${v4().slice(0, 8)}.${subtype}`;
 			const file = new window.File([uint8Array], name, { type });
-			node.src = (0, _wordpress_blob.createBlobURL)(file);
+			node.src = (0, import__wp_global_wp.createBlobURL)(file);
 		}
 		if (node.height === 1 || node.width === 1) node.parentNode.removeChild(node);
 	}
@@ -10099,7 +10192,7 @@ Please report this to https://github.com/markedjs/marked.`;
 	function googleDocsUIdRemover(node) {
 		const el = node;
 		if (!el.id || el.id.indexOf("docs-internal-guid-") !== 0) return;
-		if (el.tagName === "B") (0, _wordpress_dom.unwrap)(node);
+		if (el.tagName === "B") (0, import__wp_global_wp$8.unwrap)(node);
 		else el.removeAttribute("id");
 	}
 
@@ -10193,7 +10286,7 @@ Please report this to https://github.com/markedjs/marked.`;
 	* @param doc  The document of the node.
 	*/
 	function formatSpaceCorrector(node, doc) {
-		if (node.nodeType !== node.ELEMENT_NODE || !(0, _wordpress_dom.isPhrasingContent)(node)) return;
+		if (node.nodeType !== node.ELEMENT_NODE || !(0, import__wp_global_wp$8.isPhrasingContent)(node)) return;
 		moveEdgeSpace(node, doc, true);
 		moveEdgeSpace(node, doc, false);
 	}
@@ -10309,7 +10402,7 @@ Please report this to https://github.com/markedjs/marked.`;
 			phrasingContentReducer,
 			commentRemover
 		]);
-		HTML = (0, _wordpress_dom.removeInvalidHTML)(HTML, (0, _wordpress_dom.getPhrasingContentSchema)("paste"), true);
+		HTML = (0, import__wp_global_wp$8.removeInvalidHTML)(HTML, (0, import__wp_global_wp$8.getPhrasingContentSchema)("paste"), true);
 		HTML = deepFilterHTML(HTML, [
 			nonBreakingSpaceCorrector,
 			htmlFormattingRemover,
@@ -10359,14 +10452,14 @@ Please report this to https://github.com/markedjs/marked.`;
 		const hasShortcodeTransforms = pieces.some((piece) => {
 			if (typeof piece === "string") return false;
 			const shortcode = piece.originalContent ?? "";
-			return getBlockInnerHTML(piece) !== shortcode || (0, _wordpress_dom.removeInvalidHTML)(shortcode, (0, _wordpress_dom.getPhrasingContentSchema)("paste"), true) !== shortcode;
+			return getBlockInnerHTML(piece) !== shortcode || (0, import__wp_global_wp$8.removeInvalidHTML)(shortcode, (0, import__wp_global_wp$8.getPhrasingContentSchema)("paste"), true) !== shortcode;
 		});
 		if (isPlainText && !hasShortcodeTransforms) {
 			if (mode === "AUTO" && plainText.indexOf("\n") === -1 && plainText.indexOf("<p>") !== 0 && HTML.indexOf("<p>") === 0) mode = "INLINE";
 		}
 		if (mode === "INLINE") return filterInlineHTML(HTML);
 		if (mode === "AUTO" && !hasShortcodes && isInlineContent(HTML, tagName)) return filterInlineHTML(HTML);
-		const phrasingContentSchema = (0, _wordpress_dom.getPhrasingContentSchema)("paste");
+		const phrasingContentSchema = (0, import__wp_global_wp$8.getPhrasingContentSchema)("paste");
 		const blockContentSchema = getBlockContentSchema("paste");
 		const blocks = pieces.map((piece) => {
 			if (typeof piece !== "string") return piece;
@@ -10391,7 +10484,7 @@ Please report this to https://github.com/markedjs/marked.`;
 				...phrasingContentSchema
 			};
 			piece = deepFilterHTML(piece, filters, blockContentSchema);
-			piece = (0, _wordpress_dom.removeInvalidHTML)(piece, schema, false);
+			piece = (0, import__wp_global_wp$8.removeInvalidHTML)(piece, schema, false);
 			piece = normaliseBlocks(piece);
 			piece = deepFilterHTML(piece, [
 				nonBreakingSpaceCorrector,
@@ -10406,18 +10499,18 @@ Please report this to https://github.com/markedjs/marked.`;
 		if (mode === "AUTO" && blocks.length === 1 && hasBlockSupport(blocks[0].name, "__unstablePasteTextInline", false)) {
 			const trimRegex = /^[\n]+|[\n]+$/g;
 			const trimmedPlainText = plainText.replace(trimRegex, "");
-			if (trimmedPlainText !== "" && trimmedPlainText.indexOf("\n") === -1) return (0, _wordpress_dom.removeInvalidHTML)(getBlockInnerHTML(blocks[0]), phrasingContentSchema, false).replace(trimRegex, "");
+			if (trimmedPlainText !== "" && trimmedPlainText.indexOf("\n") === -1) return (0, import__wp_global_wp$8.removeInvalidHTML)(getBlockInnerHTML(blocks[0]), phrasingContentSchema, false).replace(trimRegex, "");
 		}
 		return blocks;
 	}
 
 // packages/blocks/build-module/api/raw-handling/index.mjs
 	function deprecatedGetPhrasingContentSchema(context) {
-		(0, _wordpress_deprecated.default)("wp.blocks.getPhrasingContentSchema", {
+		(0, import__wp_global_wp$10.default)("wp.blocks.getPhrasingContentSchema", {
 			since: "5.6",
 			alternative: "wp.dom.getPhrasingContentSchema"
 		});
-		return (0, _wordpress_dom.getPhrasingContentSchema)(context);
+		return (0, import__wp_global_wp$8.getPhrasingContentSchema)(context);
 	}
 	/**
 	* Converts an HTML string to known blocks.
@@ -10465,7 +10558,7 @@ Please report this to https://github.com/markedjs/marked.`;
 	* @return Block categories.
 	*/
 	function getCategories() {
-		return (0, _wordpress_data.select)(store).getCategories();
+		return (0, import__wp_global_wp$11.select)(store).getCategories();
 	}
 	/**
 	* Sets the block categories.
@@ -10503,7 +10596,7 @@ Please report this to https://github.com/markedjs/marked.`;
 	* ```
 	*/
 	function setCategories(categories) {
-		(0, _wordpress_data.dispatch)(store).setCategories(categories);
+		(0, import__wp_global_wp$11.dispatch)(store).setCategories(categories);
 	}
 	/**
 	* Updates a category.
@@ -10532,7 +10625,7 @@ Please report this to https://github.com/markedjs/marked.`;
 	* ```
 	*/
 	function updateCategory(slug, category) {
-		(0, _wordpress_data.dispatch)(store).updateCategory(slug, category);
+		(0, import__wp_global_wp$11.dispatch)(store).updateCategory(slug, category);
 	}
 
 // packages/blocks/build-module/api/templates.mjs
@@ -10557,7 +10650,7 @@ Please report this to https://github.com/markedjs/marked.`;
 		return Object.fromEntries(Object.entries(values).map(([key, value]) => [key, normalizeAttribute(schema[key], value)]));
 	}
 	function normalizeAttribute(definition, value) {
-		if (isHTMLAttribute(definition) && Array.isArray(value)) return (0, _wordpress_element.renderToString)(value);
+		if (isHTMLAttribute(definition) && Array.isArray(value)) return (0, import__wp_global_wp$7.renderToString)(value);
 		if (isQueryAttribute(definition) && value) return value.map((subValues) => {
 			return normalizeAttributes(definition.query, subValues);
 		});
@@ -10614,7 +10707,7 @@ Please report this to https://github.com/markedjs/marked.`;
 	* @return The same component.
 	*/
 	function withBlockContentContext(OriginalComponent) {
-		(0, _wordpress_deprecated.default)("wp.blocks.withBlockContentContext", { since: "6.1" });
+		(0, import__wp_global_wp$10.default)("wp.blocks.withBlockContentContext", { since: "6.1" });
 		return OriginalComponent;
 	}
 
@@ -10704,5 +10797,5 @@ exports.withBlockContentContext = withBlockContentContext;
 Object.defineProperty(exports, '__esModule', { value: true });
 (window.wp ||= {}).blocks = exports;
 return exports;
-})({}, window.wp.data, window.wp.i18n, window.wp.element, window.wp.dom, window.wp.richText, window.wp.deprecated, window.wp.warning, window.wp.privateApis, window.wp.hooks, window.wp.blockSerializationDefaultParser, window.wp.autop, window.wp.isShallowEqual, window.ReactJSXRuntime, window.wp.htmlEntities, window.wp.shortcode, window.wp.blob);
+})({});
 //# sourceMappingURL=index.js.map

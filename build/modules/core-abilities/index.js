@@ -27,19 +27,19 @@ var __toESM = (mod, isNodeMode, target) => (target = mod != null ? __create(__ge
 	enumerable: true
 }) : target, mod));
 
-// \0wp-global:@wordpress/api-fetch
-var require_api_fetch = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+// \0wp-global:wp.apiFetch
+var require__wp_global_wp$1 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	module.exports = window.wp.apiFetch;
 }));
 
-// \0wp-global:@wordpress/url
-var require_url = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+// \0wp-global:wp.url
+var require__wp_global_wp = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	module.exports = window.wp.url;
 }));
 
 // packages/core-abilities/build-module/index.mjs
-var import_api_fetch = /* @__PURE__ */ __toESM(require_api_fetch(), 1);
-var import_url = require_url();
+var import__wp_global_wp = /* @__PURE__ */ __toESM(require__wp_global_wp$1(), 1);
+var import__wp_global_wp$1 = require__wp_global_wp();
 /**
 * API endpoint constants.
 */
@@ -59,9 +59,9 @@ function createServerCallback(ability) {
 		else if (!!ability.meta?.annotations?.destructive && !!ability.meta?.annotations?.idempotent) method = "DELETE";
 		let path = `${ABILITIES_ENDPOINT}/${ability.name}/run`;
 		const options = { method };
-		if (["GET", "DELETE"].includes(method) && input !== null && input !== void 0) path = (0, import_url.addQueryArgs)(path, { input });
+		if (["GET", "DELETE"].includes(method) && input !== null && input !== void 0) path = (0, import__wp_global_wp$1.addQueryArgs)(path, { input });
 		else if (method === "POST" && input !== null && input !== void 0) options.data = { input };
-		return (0, import_api_fetch.default)({
+		return (0, import__wp_global_wp.default)({
 			path,
 			...options
 		});
@@ -72,7 +72,7 @@ function createServerCallback(ability) {
 */
 async function initializeCategories() {
 	try {
-		const categories = await (0, import_api_fetch.default)({ path: (0, import_url.addQueryArgs)(CATEGORIES_ENDPOINT, {
+		const categories = await (0, import__wp_global_wp.default)({ path: (0, import__wp_global_wp$1.addQueryArgs)(CATEGORIES_ENDPOINT, {
 			per_page: -1,
 			context: "edit"
 		}) });
@@ -90,7 +90,7 @@ async function initializeCategories() {
 */
 async function initializeAbilities() {
 	try {
-		const abilities = await (0, import_api_fetch.default)({ path: (0, import_url.addQueryArgs)(ABILITIES_ENDPOINT, {
+		const abilities = await (0, import__wp_global_wp.default)({ path: (0, import__wp_global_wp$1.addQueryArgs)(ABILITIES_ENDPOINT, {
 			per_page: -1,
 			context: "edit"
 		}) });

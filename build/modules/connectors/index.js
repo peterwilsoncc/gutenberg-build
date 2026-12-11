@@ -1,20 +1,20 @@
 // \0rolldown/runtime.js
 var __commonJSMin = (cb, mod) => () => (mod || (cb((mod = { exports: {} }).exports, mod, mod.exports), cb = null), mod.exports);
 
-// \0wp-global:@wordpress/data
-var require_data = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+// \0wp-global:wp.data
+var require__wp_global_wp$4 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	module.exports = window.wp.data;
 }));
 
-// \0wp-global:@wordpress/private-apis
-var require_private_apis = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+// \0wp-global:wp.privateApis
+var require__wp_global_wp$3 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	module.exports = window.wp.privateApis;
 }));
 
 // packages/connectors/build-module/lock-unlock.mjs
-var import_data = require_data();
-var import_private_apis = require_private_apis();
-const { lock, unlock } = (0, import_private_apis.__dangerousOptInToUnstableAPIsOnlyForCoreModules)("I acknowledge private features are not for use in themes or plugins and doing so will break in the next version of WordPress.", "@wordpress/connectors");
+var import__wp_global_wp$3 = require__wp_global_wp$4();
+var import__wp_global_wp$4 = require__wp_global_wp$3();
+const { lock, unlock } = (0, import__wp_global_wp$4.__dangerousOptInToUnstableAPIsOnlyForCoreModules)("I acknowledge private features are not for use in themes or plugins and doing so will break in the next version of WordPress.", "@wordpress/connectors");
 
 // packages/connectors/build-module/store.mjs
 const STORE_NAME = "core/connectors";
@@ -59,13 +59,13 @@ function reducer(state = DEFAULT_STATE, action) {
 	}
 }
 const selectors = {
-	getConnectors: (0, import_data.createSelector)((state) => Object.values(state.connectors), (state) => [state.connectors]),
+	getConnectors: (0, import__wp_global_wp$3.createSelector)((state) => Object.values(state.connectors), (state) => [state.connectors]),
 	getConnector(state, slug) {
 		return state.connectors[slug];
 	}
 };
-const store = (0, import_data.createReduxStore)(STORE_NAME, { reducer });
-(0, import_data.register)(store);
+const store = (0, import__wp_global_wp$3.createReduxStore)(STORE_NAME, { reducer });
+(0, import__wp_global_wp$3.register)(store);
 unlock(store).registerPrivateActions(actions);
 unlock(store).registerPrivateSelectors(selectors);
 
@@ -101,7 +101,7 @@ unlock(store).registerPrivateSelectors(selectors);
 * ```
 */
 function registerConnector(slug, config) {
-	unlock((0, import_data.dispatch)(store)).registerConnector(slug, config);
+	unlock((0, import__wp_global_wp$3.dispatch)(store)).registerConnector(slug, config);
 }
 /**
 * Unregister a previously registered connector.
@@ -116,58 +116,58 @@ function registerConnector(slug, config) {
 * ```
 */
 function unregisterConnector(slug) {
-	unlock((0, import_data.dispatch)(store)).unregisterConnector(slug);
+	unlock((0, import__wp_global_wp$3.dispatch)(store)).unregisterConnector(slug);
 }
 
-// \0wp-global:@wordpress/components
-var require_components = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+// \0wp-global:wp.components
+var require__wp_global_wp$2 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	module.exports = window.wp.components;
 }));
 
-// \0wp-global:@wordpress/element
-var require_element = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+// \0wp-global:wp.element
+var require__wp_global_wp$1 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	module.exports = window.wp.element;
 }));
 
-// \0wp-global:@wordpress/i18n
-var require_i18n = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+// \0wp-global:wp.i18n
+var require__wp_global_wp = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	module.exports = window.wp.i18n;
 }));
 
-// \0wp-global:react/jsx-runtime
-var require_jsx_runtime = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+// \0wp-global:ReactJSXRuntime
+var require__wp_global_ReactJSXRuntime = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	module.exports = window.ReactJSXRuntime;
 }));
 
 // packages/connectors/build-module/connector-item.mjs
-var import_components = require_components();
-var import_element = require_element();
-var import_i18n = require_i18n();
-var import_jsx_runtime = require_jsx_runtime();
+var import__wp_global_wp = require__wp_global_wp$2();
+var import__wp_global_wp$1 = require__wp_global_wp$1();
+var import__wp_global_wp$2 = require__wp_global_wp();
+var import__wp_global_ReactJSXRuntime = require__wp_global_ReactJSXRuntime();
 function ConnectorItem({ className, logo, name, description, actionArea, children }) {
-	const headingId = (0, import_element.useId)();
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_components.__experimentalItem, {
+	const headingId = (0, import__wp_global_wp$1.useId)();
+	return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp.__experimentalItem, {
 		className,
 		role: "listitem",
-		children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_components.__experimentalVStack, {
+		children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(import__wp_global_wp.__experimentalVStack, {
 			spacing: 4,
 			role: "group",
 			"aria-labelledby": headingId,
-			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_components.__experimentalHStack, {
+			children: [/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(import__wp_global_wp.__experimentalHStack, {
 				alignment: "center",
 				spacing: 4,
 				wrap: true,
 				children: [
 					logo,
-					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_components.FlexBlock, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_components.__experimentalVStack, {
+					/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp.FlexBlock, { children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(import__wp_global_wp.__experimentalVStack, {
 						spacing: 0,
-						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_components.__experimentalText, {
+						children: [/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp.__experimentalText, {
 							weight: "var(--wpds-typography-font-weight-emphasis, 600)",
 							size: 15,
 							id: headingId,
 							as: "h2",
 							children: name
-						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_components.__experimentalText, {
+						}), /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp.__experimentalText, {
 							variant: "muted",
 							size: 12,
 							children: description
@@ -190,14 +190,14 @@ function getHelpLinkLabel(helpUrl, helpLabel) {
 }
 function createConnectorHelpLink(helpUrl, helpLabel, message) {
 	if (!helpUrl) return;
-	return (0, import_element.createInterpolateElement)((0, import_i18n.sprintf)(message, "<a></a>"), { a: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_components.ExternalLink, {
+	return (0, import__wp_global_wp$1.createInterpolateElement)((0, import__wp_global_wp$2.sprintf)(message, "<a></a>"), { a: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp.ExternalLink, {
 		href: helpUrl,
 		children: getHelpLinkLabel(helpUrl, helpLabel)
 	}) });
 }
 function useConnectorSettingsSave(onSave, fallbackErrorMessage) {
-	const [isSaving, setIsSaving] = (0, import_element.useState)(false);
-	const [saveError, setSaveError] = (0, import_element.useState)(null);
+	const [isSaving, setIsSaving] = (0, import__wp_global_wp$1.useState)(false);
+	const [saveError, setSaveError] = (0, import__wp_global_wp$1.useState)(null);
 	const handleSave = async (value) => {
 		setSaveError(null);
 		setIsSaving(true);
@@ -217,7 +217,7 @@ function useConnectorSettingsSave(onSave, fallbackErrorMessage) {
 	};
 }
 function ConnectorSettingsFrame({ children }) {
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_components.__experimentalVStack, {
+	return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp.__experimentalVStack, {
 		spacing: 4,
 		className: "connector-settings",
 		children
@@ -226,26 +226,26 @@ function ConnectorSettingsFrame({ children }) {
 function ConnectorSettingsFooter({ readOnly, onRemove, canSave, isSaving, onSave }) {
 	if (readOnly) {
 		if (!onRemove) return null;
-		return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_components.__experimentalHStack, {
+		return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp.__experimentalHStack, {
 			justify: "flex-start",
-			children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_components.Button, {
+			children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp.Button, {
 				variant: "link",
 				isDestructive: true,
 				onClick: onRemove,
-				children: (0, import_i18n.__)("Remove and replace")
+				children: (0, import__wp_global_wp$2.__)("Remove and replace")
 			})
 		});
 	}
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_components.__experimentalHStack, {
+	return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp.__experimentalHStack, {
 		justify: "flex-start",
-		children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_components.Button, {
+		children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp.Button, {
 			__next40pxDefaultSize: true,
 			variant: "primary",
 			disabled: !canSave || isSaving,
 			accessibleWhenDisabled: true,
 			isBusy: isSaving,
 			onClick: onSave,
-			children: (0, import_i18n.__)("Save")
+			children: (0, import__wp_global_wp$2.__)("Save")
 		})
 	});
 }
@@ -262,35 +262,35 @@ function ConnectorSettingsFooter({ readOnly, onRemove, canSave, isSaving, onSave
 * @param props.keySource    - The source of the API key: 'env', 'constant', 'database', or 'none'.
 */
 function DefaultConnectorSettings({ onSave, onRemove, initialValue = "", helpUrl, helpLabel, readOnly = false, keySource }) {
-	const [apiKey, setApiKey] = (0, import_element.useState)(initialValue);
-	const { isSaving, saveError, setSaveError, handleSave } = useConnectorSettingsSave(onSave, (0, import_i18n.__)("It was not possible to connect to the provider using this key."));
+	const [apiKey, setApiKey] = (0, import__wp_global_wp$1.useState)(initialValue);
+	const { isSaving, saveError, setSaveError, handleSave } = useConnectorSettingsSave(onSave, (0, import__wp_global_wp$2.__)("It was not possible to connect to the provider using this key."));
 	const helpLink = createConnectorHelpLink(
 		helpUrl,
 		helpLabel,
 		/** translators: %s: Link to provider settings. */
-		(0, import_i18n.__)("Get your API key at %s")
+		(0, import__wp_global_wp$2.__)("Get your API key at %s")
 	);
 	const isExternallyConfigured = keySource === "env" || keySource === "constant";
 	const getHelp = () => {
 		if (isExternallyConfigured) {
-			if (keySource === "env") return (0, import_i18n.__)("This API key is configured using an environment variable.");
-			if (keySource === "constant") return (0, import_i18n.__)("This API key is configured as a constant.");
+			if (keySource === "env") return (0, import__wp_global_wp$2.__)("This API key is configured using an environment variable.");
+			if (keySource === "constant") return (0, import__wp_global_wp$2.__)("This API key is configured as a constant.");
 		}
 		if (readOnly) return helpUrl ? createConnectorHelpLink(
 			helpUrl,
 			helpLabel,
 			/** translators: %s: Link to provider settings. */
-			(0, import_i18n.__)("Your API key is stored securely. You can manage it at %s")
-		) : (0, import_i18n.__)("Your API key is stored securely.");
-		if (saveError) return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+			(0, import__wp_global_wp$2.__)("Your API key is stored securely. You can manage it at %s")
+		) : (0, import__wp_global_wp$2.__)("Your API key is stored securely.");
+		if (saveError) return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("span", {
 			role: "alert",
 			className: "connector-settings__error",
 			children: saveError
 		});
 		return helpLink;
 	};
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(ConnectorSettingsFrame, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_components.TextControl, {
-		label: (0, import_i18n.__)("API Key"),
+	return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(ConnectorSettingsFrame, { children: [/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp.TextControl, {
+		label: (0, import__wp_global_wp$2.__)("API Key"),
 		value: apiKey,
 		onChange: (value) => {
 			if (!readOnly) {
@@ -298,11 +298,11 @@ function DefaultConnectorSettings({ onSave, onRemove, initialValue = "", helpUrl
 				setApiKey(value);
 			}
 		},
-		placeholder: (0, import_i18n.__)("Enter your API key"),
+		placeholder: (0, import__wp_global_wp$2.__)("Enter your API key"),
 		disabled: readOnly || isSaving,
 		autoComplete: "off",
 		help: getHelp()
-	}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ConnectorSettingsFooter, {
+	}), /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(ConnectorSettingsFooter, {
 		readOnly,
 		onRemove,
 		canSave: !!apiKey,
@@ -323,26 +323,26 @@ function DefaultConnectorSettings({ onSave, onRemove, initialValue = "", helpUrl
 * @param props.keySource       - The source of the credentials: 'env', 'constant', 'database', or 'none'.
 */
 function ApplicationPasswordConnectorSettings({ onSave, onRemove, initialUsername = "", helpUrl, helpLabel, readOnly = false, keySource }) {
-	const [username, setUsername] = (0, import_element.useState)(initialUsername);
-	const [applicationPassword, setApplicationPassword] = (0, import_element.useState)("");
-	const { isSaving, saveError, setSaveError, handleSave } = useConnectorSettingsSave(onSave, (0, import_i18n.__)("It was not possible to save these credentials."));
+	const [username, setUsername] = (0, import__wp_global_wp$1.useState)(initialUsername);
+	const [applicationPassword, setApplicationPassword] = (0, import__wp_global_wp$1.useState)("");
+	const { isSaving, saveError, setSaveError, handleSave } = useConnectorSettingsSave(onSave, (0, import__wp_global_wp$2.__)("It was not possible to save these credentials."));
 	let applicationPasswordHelp = createConnectorHelpLink(
 		helpUrl,
 		helpLabel,
 		/** translators: %s: Link to the remote site's application passwords screen. */
-		(0, import_i18n.__)("Create an application password at %s")
+		(0, import__wp_global_wp$2.__)("Create an application password at %s")
 	);
-	if (keySource === "env") applicationPasswordHelp = (0, import_i18n.__)("These credentials are configured using an environment variable.");
-	else if (keySource === "constant") applicationPasswordHelp = (0, import_i18n.__)("These credentials are configured as a constant.");
-	else if (readOnly) applicationPasswordHelp = (0, import_i18n.__)("Your application password is stored securely.");
-	if (saveError) applicationPasswordHelp = /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+	if (keySource === "env") applicationPasswordHelp = (0, import__wp_global_wp$2.__)("These credentials are configured using an environment variable.");
+	else if (keySource === "constant") applicationPasswordHelp = (0, import__wp_global_wp$2.__)("These credentials are configured as a constant.");
+	else if (readOnly) applicationPasswordHelp = (0, import__wp_global_wp$2.__)("Your application password is stored securely.");
+	if (saveError) applicationPasswordHelp = /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("span", {
 		role: "alert",
 		className: "connector-settings__error",
 		children: saveError
 	});
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(ConnectorSettingsFrame, { children: [
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_components.TextControl, {
-			label: (0, import_i18n.__)("Username"),
+	return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(ConnectorSettingsFrame, { children: [
+		/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp.TextControl, {
+			label: (0, import__wp_global_wp$2.__)("Username"),
 			value: username,
 			onChange: (value) => {
 				if (!readOnly) {
@@ -350,12 +350,12 @@ function ApplicationPasswordConnectorSettings({ onSave, onRemove, initialUsernam
 					setUsername(value);
 				}
 			},
-			placeholder: (0, import_i18n.__)("Enter your username"),
+			placeholder: (0, import__wp_global_wp$2.__)("Enter your username"),
 			disabled: readOnly || isSaving,
 			autoComplete: "username"
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_components.TextControl, {
-			label: (0, import_i18n.__)("Application password"),
+		/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp.TextControl, {
+			label: (0, import__wp_global_wp$2.__)("Application password"),
 			value: readOnly ? "••••••••••••••••" : applicationPassword,
 			onChange: (value) => {
 				if (!readOnly) {
@@ -364,12 +364,12 @@ function ApplicationPasswordConnectorSettings({ onSave, onRemove, initialUsernam
 				}
 			},
 			type: "password",
-			placeholder: (0, import_i18n.__)("Enter your application password"),
+			placeholder: (0, import__wp_global_wp$2.__)("Enter your application password"),
 			disabled: readOnly || isSaving,
 			autoComplete: "new-password",
 			help: applicationPasswordHelp
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ConnectorSettingsFooter, {
+		/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(ConnectorSettingsFooter, {
 			readOnly,
 			onRemove,
 			canSave: !!username.trim() && !!applicationPassword,

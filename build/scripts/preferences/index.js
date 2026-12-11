@@ -1,4 +1,4 @@
-(function(exports, _wordpress_data, _wordpress_deprecated, _wordpress_components, react_jsx_runtime, _wordpress_i18n, _wordpress_compose, _wordpress_element, _wordpress_primitives, _wordpress_private_apis, _wordpress_a11y) {
+(function(exports) {
 
 "use strict";
 // \0rolldown/runtime.js
@@ -8,6 +8,7 @@
 	var __getOwnPropNames = Object.getOwnPropertyNames;
 	var __getProtoOf = Object.getPrototypeOf;
 	var __hasOwnProp = Object.prototype.hasOwnProperty;
+	var __commonJSMin = (cb, mod) => () => (mod || (cb((mod = { exports: {} }).exports, mod, mod.exports), cb = null), mod.exports);
 	var __exportAll = (all, flags) => {
 		let target = Object.setPrototypeOf({}, null);
 		for (var name in all) {
@@ -40,10 +41,14 @@
 		enumerable: true
 	}) : target, mod));
 
-_wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
+// \0wp-global:wp.data
+	var require__wp_global_wp$8 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+		module.exports = window.wp.data;
+	}));
 
 // packages/preferences/build-module/store/reducer.mjs
-/**
+	var import__wp_global_wp$8 = require__wp_global_wp$8();
+	/**
 	* Reducer returning the defaults for user preferences.
 	*
 	* This is kept intentionally separate from the preferences
@@ -111,7 +116,7 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 		}
 		return state;
 	});
-	var reducer_default = (0, _wordpress_data.combineReducers)({
+	var reducer_default = (0, import__wp_global_wp$8.combineReducers)({
 		defaults,
 		preferences
 	});
@@ -193,8 +198,14 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 		};
 	}
 
+// \0wp-global:wp.deprecated
+	var require__wp_global_wp$7 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+		module.exports = window.wp.deprecated;
+	}));
+
 // packages/preferences/build-module/store/selectors.mjs
 	var selectors_exports = /* @__PURE__ */ __exportAll({ get: () => get }, 1);
+	var import__wp_global_wp$7 = /* @__PURE__ */ __toESM(require__wp_global_wp$7(), 1);
 	const withDeprecatedKeys = (originalGet) => (state, scope, name) => {
 		if ([
 			"allowRightClickOverrides",
@@ -214,7 +225,7 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 			"isComplementaryAreaVisible",
 			"pinnedItems"
 		].includes(name) && ["core/edit-post", "core/edit-site"].includes(scope)) {
-			(0, _wordpress_deprecated.default)(`wp.data.select( 'core/preferences' ).get( '${scope}', '${name}' )`, {
+			(0, import__wp_global_wp$7.default)(`wp.data.select( 'core/preferences' ).get( '${scope}', '${name}' )`, {
 				since: "6.5",
 				alternative: `wp.data.select( 'core/preferences' ).get( 'core', '${name}' )`
 			});
@@ -249,28 +260,39 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 	*
 	* @see https://github.com/WordPress/gutenberg/blob/HEAD/packages/data/README.md#createReduxStore
 	*/
-	const store = (0, _wordpress_data.createReduxStore)(STORE_NAME, {
+	const store = (0, import__wp_global_wp$8.createReduxStore)(STORE_NAME, {
 		reducer: reducer_default,
 		actions: actions_exports,
 		selectors: selectors_exports
 	});
-	(0, _wordpress_data.register)(store);
+	(0, import__wp_global_wp$8.register)(store);
+
+// \0wp-global:wp.components
+	var require__wp_global_wp$6 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+		module.exports = window.wp.components;
+	}));
+
+// \0wp-global:wp.element
+	var require__wp_global_wp$5 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+		module.exports = window.wp.element;
+	}));
 
 // packages/icons/build-module/icon/index.mjs
-/**
+	var import__wp_global_wp$6 = require__wp_global_wp$5();
+	/**
 	* Return an SVG icon.
 	*
 	* @param props The component props.
 	*
 	* @return Icon component
 	*/
-	var icon_default = (0, _wordpress_element.forwardRef)(({ icon, size = 24, style, ...props }, ref) => {
+	var icon_default = (0, import__wp_global_wp$6.forwardRef)(({ icon, size = 24, style, ...props }, ref) => {
 		const intrinsicStyle = icon.props.style;
 		const mergedStyle = intrinsicStyle || style ? {
 			...intrinsicStyle,
 			...style
 		} : void 0;
-		return (0, _wordpress_element.cloneElement)(icon, {
+		return (0, import__wp_global_wp$6.cloneElement)(icon, {
 			width: size,
 			height: size,
 			...props,
@@ -279,38 +301,63 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 		});
 	});
 
+// \0wp-global:wp.primitives
+	var require__wp_global_wp$4 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+		module.exports = window.wp.primitives;
+	}));
+
+// \0wp-global:ReactJSXRuntime
+	var require__wp_global_ReactJSXRuntime = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+		module.exports = window.ReactJSXRuntime;
+	}));
+
 // packages/icons/build-module/library/check.mjs
-	var check_default = /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_primitives.SVG, {
+	var import__wp_global_wp$5 = require__wp_global_wp$4();
+	var import__wp_global_ReactJSXRuntime = require__wp_global_ReactJSXRuntime();
+	var check_default = /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$5.SVG, {
 		xmlns: "http://www.w3.org/2000/svg",
 		viewBox: "0 0 24 24",
 		style: { fill: "none" },
 		stroke: "currentColor",
 		strokeWidth: "1.5",
-		children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_primitives.Path, { d: "M7 12L10 15L17 8" })
+		children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$5.Path, { d: "M7 12L10 15L17 8" })
 	});
 
 // packages/icons/build-module/library/chevron-left.mjs
-	var chevron_left_default = /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_primitives.SVG, {
+	var chevron_left_default = /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$5.SVG, {
 		xmlns: "http://www.w3.org/2000/svg",
 		viewBox: "0 0 24 24",
 		style: { fill: "none" },
 		stroke: "currentColor",
 		strokeWidth: "1.5",
-		children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_primitives.Path, { d: "M14 6.5L9 12L14 17.5" })
+		children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$5.Path, { d: "M14 6.5L9 12L14 17.5" })
 	});
 
 // packages/icons/build-module/library/chevron-right.mjs
-	var chevron_right_default = /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_primitives.SVG, {
+	var chevron_right_default = /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$5.SVG, {
 		xmlns: "http://www.w3.org/2000/svg",
 		viewBox: "0 0 24 24",
 		style: { fill: "none" },
 		stroke: "currentColor",
 		strokeWidth: "1.5",
-		children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_primitives.Path, { d: "M10 6.5L15 12L10 17.5" })
+		children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$5.Path, { d: "M10 6.5L15 12L10 17.5" })
 	});
 
+// \0wp-global:wp.a11y
+	var require__wp_global_wp$3 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+		module.exports = window.wp.a11y;
+	}));
+
+// \0wp-global:wp.i18n
+	var require__wp_global_wp$2 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+		module.exports = window.wp.i18n;
+	}));
+
 // packages/preferences/build-module/hooks/use-preference-toggle.mjs
-/**
+	var import__wp_global_wp$2 = require__wp_global_wp$6();
+	var import__wp_global_wp$3 = require__wp_global_wp$3();
+	var import__wp_global_wp$4 = require__wp_global_wp$2();
+	/**
 	* Reads a boolean preference and returns a callback that toggles it and
 	* announces the change to screen readers. Shared by the menu items that toggle
 	* a preference, which render their own menu parts.
@@ -325,19 +372,19 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 	* @return Whether the preference is active, and the callback toggling it.
 	*/
 	function usePreferenceToggle({ scope, name, label, messageActivated, messageDeactivated, toggle: toggleProp }) {
-		const isActive = (0, _wordpress_data.useSelect)((select) => !!select(store).get(scope, name), [scope, name]);
-		const { toggle: togglePreference } = (0, _wordpress_data.useDispatch)(store);
+		const isActive = (0, import__wp_global_wp$8.useSelect)((select) => !!select(store).get(scope, name), [scope, name]);
+		const { toggle: togglePreference } = (0, import__wp_global_wp$8.useDispatch)(store);
 		function toggle() {
 			if (toggleProp) toggleProp();
 			else togglePreference(scope, name);
-			if (isActive) (0, _wordpress_a11y.speak)(messageDeactivated || (0, _wordpress_i18n.sprintf)(
+			if (isActive) (0, import__wp_global_wp$3.speak)(messageDeactivated || (0, import__wp_global_wp$4.sprintf)(
 				/** translators: %s: preference name, e.g. 'Fullscreen mode' */
-				(0, _wordpress_i18n.__)("Preference deactivated - %s"),
+				(0, import__wp_global_wp$4.__)("Preference deactivated - %s"),
 				label
 			));
-			else (0, _wordpress_a11y.speak)(messageActivated || (0, _wordpress_i18n.sprintf)(
+			else (0, import__wp_global_wp$3.speak)(messageActivated || (0, import__wp_global_wp$4.sprintf)(
 				/** translators: %s: preference name, e.g. 'Fullscreen mode' */
-				(0, _wordpress_i18n.__)("Preference activated - %s"),
+				(0, import__wp_global_wp$4.__)("Preference activated - %s"),
 				label
 			));
 		}
@@ -357,7 +404,7 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 			messageDeactivated,
 			toggle: handleToggling ? void 0 : () => {}
 		});
-		return /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.MenuItem, {
+		return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$2.MenuItem, {
 			icon: isActive ? check_default : null,
 			isSelected: isActive,
 			onClick: () => {
@@ -374,9 +421,9 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 
 // packages/preferences/build-module/components/preference-base-option/index.mjs
 	function BaseOption({ help, label, isChecked, onChange, children }) {
-		return /* @__PURE__ */ (0, react_jsx_runtime.jsxs)("div", {
+		return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)("div", {
 			className: "preference-base-option",
-			children: [/* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.ToggleControl, {
+			children: [/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$2.ToggleControl, {
 				help,
 				label,
 				checked: isChecked,
@@ -388,13 +435,13 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 // packages/preferences/build-module/components/preference-toggle-control/index.mjs
 	function PreferenceToggleControl(props) {
 		const { scope, featureName, onToggle = () => {}, ...remainingProps } = props;
-		const isChecked = (0, _wordpress_data.useSelect)((select) => !!select(store).get(scope, featureName), [scope, featureName]);
-		const { toggle } = (0, _wordpress_data.useDispatch)(store);
+		const isChecked = (0, import__wp_global_wp$8.useSelect)((select) => !!select(store).get(scope, featureName), [scope, featureName]);
+		const { toggle } = (0, import__wp_global_wp$8.useDispatch)(store);
 		const onChange = () => {
 			onToggle();
 			toggle(scope, featureName);
 		};
-		return /* @__PURE__ */ (0, react_jsx_runtime.jsx)(BaseOption, {
+		return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(BaseOption, {
 			...remainingProps,
 			onChange,
 			isChecked
@@ -403,47 +450,59 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 
 // packages/preferences/build-module/components/preferences-modal/index.mjs
 	function PreferencesModal({ closeModal, children }) {
-		return /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.Modal, {
+		return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$2.Modal, {
 			className: "preferences-modal",
-			title: (0, _wordpress_i18n.__)("Preferences"),
+			title: (0, import__wp_global_wp$4.__)("Preferences"),
 			onRequestClose: closeModal,
 			children
 		});
 	}
 
 // packages/preferences/build-module/components/preferences-modal-section/index.mjs
-	const Section = ({ description, title, children }) => /* @__PURE__ */ (0, react_jsx_runtime.jsxs)("fieldset", {
+	const Section = ({ description, title, children }) => /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)("fieldset", {
 		className: "preferences-modal__section",
-		children: [/* @__PURE__ */ (0, react_jsx_runtime.jsxs)("legend", {
+		children: [/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)("legend", {
 			className: "preferences-modal__section-legend",
-			children: [/* @__PURE__ */ (0, react_jsx_runtime.jsx)("h2", {
+			children: [/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("h2", {
 				className: "preferences-modal__section-title",
 				children: title
-			}), description && /* @__PURE__ */ (0, react_jsx_runtime.jsx)("p", {
+			}), description && /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("p", {
 				className: "preferences-modal__section-description",
 				children: description
 			})]
-		}), /* @__PURE__ */ (0, react_jsx_runtime.jsx)("div", {
+		}), /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("div", {
 			className: "preferences-modal__section-content",
 			children
 		})]
 	});
 
+// \0wp-global:wp.compose
+	var require__wp_global_wp$1 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+		module.exports = window.wp.compose;
+	}));
+
+// \0wp-global:wp.privateApis
+	var require__wp_global_wp = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+		module.exports = window.wp.privateApis;
+	}));
+
 // packages/preferences/build-module/lock-unlock.mjs
-	const { lock, unlock } = (0, _wordpress_private_apis.__dangerousOptInToUnstableAPIsOnlyForCoreModules)("I acknowledge private features are not for use in themes or plugins and doing so will break in the next version of WordPress.", "@wordpress/preferences");
+	var import__wp_global_wp = require__wp_global_wp$1();
+	var import__wp_global_wp$1 = require__wp_global_wp();
+	const { lock, unlock } = (0, import__wp_global_wp$1.__dangerousOptInToUnstableAPIsOnlyForCoreModules)("I acknowledge private features are not for use in themes or plugins and doing so will break in the next version of WordPress.", "@wordpress/preferences");
 
 // packages/preferences/build-module/components/preferences-modal-tabs/index.mjs
-	const { Tabs: WCTabs } = unlock(_wordpress_components.privateApis);
+	const { Tabs: WCTabs } = unlock(import__wp_global_wp$2.privateApis);
 	const PREFERENCES_MENU = "preferences-menu";
 	function PreferencesModalTabs({ sections }) {
-		const isLargeViewport = (0, _wordpress_compose.useViewportMatch)("medium");
-		const [activeMenu, setActiveMenu] = (0, _wordpress_element.useState)(PREFERENCES_MENU);
+		const isLargeViewport = (0, import__wp_global_wp.useViewportMatch)("medium");
+		const [activeMenu, setActiveMenu] = (0, import__wp_global_wp$6.useState)(PREFERENCES_MENU);
 		/**
 		* Create helper objects from `sections` for easier data handling.
 		* `tabs` is used for creating the `Tabs` and `sectionsContentMap`
 		* is used for easier access to active tab's content.
 		*/
-		const { tabs, sectionsContentMap } = (0, _wordpress_element.useMemo)(() => {
+		const { tabs, sectionsContentMap } = (0, import__wp_global_wp$6.useMemo)(() => {
 			let mappedTabs = {
 				tabs: [],
 				sectionsContentMap: {}
@@ -462,20 +521,20 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 			return mappedTabs;
 		}, [sections]);
 		let modalContent;
-		if (isLargeViewport) modalContent = /* @__PURE__ */ (0, react_jsx_runtime.jsx)("div", {
+		if (isLargeViewport) modalContent = /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("div", {
 			className: "preferences__tabs",
-			children: /* @__PURE__ */ (0, react_jsx_runtime.jsxs)(WCTabs, {
+			children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(WCTabs, {
 				defaultTabId: activeMenu !== PREFERENCES_MENU ? activeMenu : void 0,
 				onSelect: setActiveMenu,
 				orientation: "vertical",
-				children: [/* @__PURE__ */ (0, react_jsx_runtime.jsx)(WCTabs.TabList, {
+				children: [/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(WCTabs.TabList, {
 					className: "preferences__tabs-tablist",
-					children: tabs.map((tab) => /* @__PURE__ */ (0, react_jsx_runtime.jsx)(WCTabs.Tab, {
+					children: tabs.map((tab) => /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(WCTabs.Tab, {
 						tabId: tab.name,
 						className: "preferences__tabs-tab",
 						children: tab.title
 					}, tab.name))
-				}), tabs.map((tab) => /* @__PURE__ */ (0, react_jsx_runtime.jsx)(WCTabs.TabPanel, {
+				}), tabs.map((tab) => /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(WCTabs.TabPanel, {
 					tabId: tab.name,
 					className: "preferences__tabs-tabpanel",
 					focusable: false,
@@ -483,45 +542,45 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 				}, tab.name))]
 			})
 		});
-		else modalContent = /* @__PURE__ */ (0, react_jsx_runtime.jsxs)(_wordpress_components.Navigator, {
+		else modalContent = /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(import__wp_global_wp$2.Navigator, {
 			initialPath: "/",
 			className: "preferences__provider",
-			children: [/* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.Navigator.Screen, {
+			children: [/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$2.Navigator.Screen, {
 				path: "/",
-				children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.Card, {
+				children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$2.Card, {
 					isBorderless: true,
 					size: "small",
-					children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.CardBody, { children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.__experimentalItemGroup, { children: tabs.map((tab) => {
-						return /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.Navigator.Button, {
+					children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$2.CardBody, { children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$2.__experimentalItemGroup, { children: tabs.map((tab) => {
+						return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$2.Navigator.Button, {
 							path: `/${tab.name}`,
-							as: _wordpress_components.__experimentalItem,
-							children: /* @__PURE__ */ (0, react_jsx_runtime.jsxs)(_wordpress_components.__experimentalHStack, {
+							as: import__wp_global_wp$2.__experimentalItem,
+							children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(import__wp_global_wp$2.__experimentalHStack, {
 								justify: "space-between",
-								children: [/* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.FlexItem, { children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.__experimentalTruncate, { children: tab.title }) }), /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.FlexItem, { children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(icon_default, { icon: (0, _wordpress_i18n.isRTL)() ? chevron_left_default : chevron_right_default }) })]
+								children: [/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$2.FlexItem, { children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$2.__experimentalTruncate, { children: tab.title }) }), /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$2.FlexItem, { children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(icon_default, { icon: (0, import__wp_global_wp$4.isRTL)() ? chevron_left_default : chevron_right_default }) })]
 							})
 						}, tab.name);
 					}) }) })
 				})
 			}), sections.length && sections.map((section) => {
-				return /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.Navigator.Screen, {
+				return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$2.Navigator.Screen, {
 					path: `/${section.name}`,
-					children: /* @__PURE__ */ (0, react_jsx_runtime.jsxs)(_wordpress_components.Card, {
+					children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(import__wp_global_wp$2.Card, {
 						isBorderless: true,
 						size: "large",
-						children: [/* @__PURE__ */ (0, react_jsx_runtime.jsxs)(_wordpress_components.CardHeader, {
+						children: [/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(import__wp_global_wp$2.CardHeader, {
 							isBorderless: false,
 							justify: "left",
 							size: "small",
 							gap: "6",
 							as: "div",
-							children: [/* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.Navigator.BackButton, {
-								icon: (0, _wordpress_i18n.isRTL)() ? chevron_right_default : chevron_left_default,
-								label: (0, _wordpress_i18n.__)("Back")
-							}), /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.__experimentalText, {
+							children: [/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$2.Navigator.BackButton, {
+								icon: (0, import__wp_global_wp$4.isRTL)() ? chevron_right_default : chevron_left_default,
+								label: (0, import__wp_global_wp$4.__)("Back")
+							}), /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$2.__experimentalText, {
 								size: "16",
 								children: section.tabLabel
 							})]
-						}), /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.CardBody, { children: section.content })]
+						}), /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$2.CardBody, { children: section.content })]
 					})
 				}, `${section.name}-menu`);
 			})]
@@ -546,5 +605,5 @@ exports.store = store;
 Object.defineProperty(exports, '__esModule', { value: true });
 (window.wp ||= {}).preferences = exports;
 return exports;
-})({}, window.wp.data, window.wp.deprecated, window.wp.components, window.ReactJSXRuntime, window.wp.i18n, window.wp.compose, window.wp.element, window.wp.primitives, window.wp.privateApis, window.wp.a11y);
+})({});
 //# sourceMappingURL=index.js.map

@@ -25,8 +25,8 @@ var __toESM = (mod, isNodeMode, target) => (target = mod != null ? __create(__ge
 	enumerable: true
 }) : target, mod));
 
-// \0wp-global:react
-var require__wp_global_react = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+// \0wp-global:React
+var require__wp_global_React = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	module.exports = window.React;
 }));
 
@@ -4543,8 +4543,8 @@ async function loadServerRoute(router, opts) {
 }
 
 // node_modules/.store/@tanstack/react-router@1.170.46-5vGwtpUKEz21zNi7VdPrmA/node_modules/@tanstack/react-router/dist/esm/utils.js
-var import__wp_global_react = /* @__PURE__ */ __toESM(require__wp_global_react(), 1);
-var useLayoutEffect = void 0 ?? typeof window === "undefined" ? import__wp_global_react.useEffect : import__wp_global_react.useLayoutEffect;
+var import__wp_global_React = /* @__PURE__ */ __toESM(require__wp_global_React(), 1);
+var useLayoutEffect = void 0 ?? typeof window === "undefined" ? import__wp_global_React.useEffect : import__wp_global_React.useLayoutEffect;
 
 // node_modules/.store/@tanstack/router-core@1.171.39-McQHtvCMuGdDBhEWMTeajg/node_modules/@tanstack/router-core/dist/esm/link.js
 const preloadWarning = "Error preloading route! ☝️";
@@ -4621,23 +4621,23 @@ var BaseRootRoute = class extends BaseRoute {
 	}
 };
 
-// \0wp-global:react/jsx-runtime
-var require_jsx_runtime = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+// \0wp-global:ReactJSXRuntime
+var require__wp_global_ReactJSXRuntime = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	module.exports = window.ReactJSXRuntime;
 }));
 
 // node_modules/.store/@tanstack/react-router@1.170.46-5vGwtpUKEz21zNi7VdPrmA/node_modules/@tanstack/react-router/dist/esm/nonRouteComponentContext.js
-var import_jsx_runtime = require_jsx_runtime();
-var nonRouteComponentContext = import__wp_global_react.createContext(void 0);
+var import__wp_global_ReactJSXRuntime = require__wp_global_ReactJSXRuntime();
+var nonRouteComponentContext = import__wp_global_React.createContext(void 0);
 function wrapInNonRouteComponentContext(element, component) {
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(nonRouteComponentContext.Provider, {
+	return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(nonRouteComponentContext.Provider, {
 		value: component,
 		children: element
 	});
 }
 
 // node_modules/.store/@tanstack/react-router@1.170.46-5vGwtpUKEz21zNi7VdPrmA/node_modules/@tanstack/react-router/dist/esm/CatchBoundary.js
-var CatchBoundary = class extends import__wp_global_react.Component {
+var CatchBoundary = class extends import__wp_global_React.Component {
 	constructor(..._args) {
 		super(..._args);
 		this.state = { error: 0 };
@@ -4662,7 +4662,7 @@ var CatchBoundary = class extends import__wp_global_react.Component {
 	render() {
 		const error = this.state.error;
 		if (error) {
-			const element = import__wp_global_react.createElement(this.props.errorComponent ?? ErrorComponent, {
+			const element = import__wp_global_React.createElement(this.props.errorComponent ?? ErrorComponent, {
 				error: error[0],
 				reset: this.reset
 			});
@@ -4672,23 +4672,23 @@ var CatchBoundary = class extends import__wp_global_react.Component {
 	}
 };
 function ErrorComponent({ error }) {
-	const [show, setShow] = import__wp_global_react.useState(true);
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+	const [show, setShow] = import__wp_global_React.useState(true);
+	return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)("div", {
 		style: {
 			padding: ".5rem",
 			maxWidth: "100%"
 		},
 		children: [
-			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+			/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)("div", {
 				style: {
 					display: "flex",
 					alignItems: "center",
 					gap: ".5rem"
 				},
-				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("strong", {
+				children: [/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("strong", {
 					style: { fontSize: "1rem" },
 					children: "Something went wrong!"
-				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+				}), /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("button", {
 					style: {
 						appearance: "none",
 						fontSize: ".6em",
@@ -4701,8 +4701,8 @@ function ErrorComponent({ error }) {
 					children: show ? "Hide Error" : "Show Error"
 				})]
 			}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { style: { height: ".25rem" } }),
-			show ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("pre", {
+			/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("div", { style: { height: ".25rem" } }),
+			show ? /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("div", { children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("pre", {
 				style: {
 					fontSize: ".7em",
 					border: "1px solid red",
@@ -4711,7 +4711,7 @@ function ErrorComponent({ error }) {
 					color: "red",
 					overflow: "auto"
 				},
-				children: error?.message ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("code", { children: error.message }) : null
+				children: error?.message ? /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("code", { children: error.message }) : null
 			}) }) : null
 		]
 	});
@@ -4738,18 +4738,18 @@ var getServerSnapshot = () => false;
 * ```
 */
 function ClientOnly({ children, fallback = null }) {
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import__wp_global_react.default.Fragment, { children: useHydrated() ? children : fallback });
+	return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_React.default.Fragment, { children: useHydrated() ? children : fallback });
 }
 /** @internal */
 function useHydrated(enabled = true) {
-	return import__wp_global_react.default.useSyncExternalStore(subscribe, getSnapshot, enabled ? getServerSnapshot : getSnapshot);
+	return import__wp_global_React.default.useSyncExternalStore(subscribe, getSnapshot, enabled ? getServerSnapshot : getSnapshot);
 }
 function subscribe() {
 	return () => {};
 }
 
 // node_modules/.store/@tanstack/react-router@1.170.46-5vGwtpUKEz21zNi7VdPrmA/node_modules/@tanstack/react-router/dist/esm/routerContext.js
-var routerContext = import__wp_global_react.createContext(null);
+var routerContext = import__wp_global_React.createContext(null);
 
 // node_modules/.store/@tanstack/react-router@1.170.46-5vGwtpUKEz21zNi7VdPrmA/node_modules/@tanstack/react-router/dist/esm/useRouter.js
 /**
@@ -4763,7 +4763,7 @@ var routerContext = import__wp_global_react.createContext(null);
 * @link https://tanstack.com/router/latest/docs/framework/react/api/router/useRouterHook
 */
 function useRouter(opts) {
-	const value = import__wp_global_react.useContext(routerContext);
+	const value = import__wp_global_React.useContext(routerContext);
 	if (!value) warnMissingRouter(opts);
 	return value;
 }
@@ -4798,8 +4798,8 @@ function createLinkScope(router, routeId) {
 		};
 	}];
 }
-var matchContext = import__wp_global_react.createContext(void 0);
-var dummyMatchContext = import__wp_global_react.createContext(void 0);
+var matchContext = import__wp_global_React.createContext(void 0);
+var dummyMatchContext = import__wp_global_React.createContext(void 0);
 
 // node_modules/.store/@tanstack/store@0.11.2-5pa_r6ppJFhpOnzdIzHVJw/node_modules/@tanstack/store/dist/alien.js
 /* @__NO_SIDE_EFFECTS__ */
@@ -5200,7 +5200,7 @@ var require_use_sync_external_store_shim_development = /* @__PURE__ */ __commonJ
 			return getSnapshot();
 		}
 		"undefined" !== typeof __REACT_DEVTOOLS_GLOBAL_HOOK__ && "function" === typeof __REACT_DEVTOOLS_GLOBAL_HOOK__.registerInternalModuleStart && __REACT_DEVTOOLS_GLOBAL_HOOK__.registerInternalModuleStart(Error());
-		var React = require__wp_global_react(), objectIs = "function" === typeof Object.is ? Object.is : is, useState = React.useState, useEffect = React.useEffect, useLayoutEffect = React.useLayoutEffect, useDebugValue = React.useDebugValue, didWarnOld18Alpha = !1, didWarnUncachedGetSnapshot = !1, shim = "undefined" === typeof window || "undefined" === typeof window.document || "undefined" === typeof window.document.createElement ? useSyncExternalStore$1 : useSyncExternalStore$2;
+		var React = require__wp_global_React(), objectIs = "function" === typeof Object.is ? Object.is : is, useState = React.useState, useEffect = React.useEffect, useLayoutEffect = React.useLayoutEffect, useDebugValue = React.useDebugValue, didWarnOld18Alpha = !1, didWarnUncachedGetSnapshot = !1, shim = "undefined" === typeof window || "undefined" === typeof window.document || "undefined" === typeof window.document.createElement ? useSyncExternalStore$1 : useSyncExternalStore$2;
 		exports.useSyncExternalStore = void 0 !== React.useSyncExternalStore ? React.useSyncExternalStore : shim;
 		"undefined" !== typeof __REACT_DEVTOOLS_GLOBAL_HOOK__ && "function" === typeof __REACT_DEVTOOLS_GLOBAL_HOOK__.registerInternalModuleStop && __REACT_DEVTOOLS_GLOBAL_HOOK__.registerInternalModuleStop(Error());
 	})();
@@ -5227,7 +5227,7 @@ var require_with_selector_development = /* @__PURE__ */ __commonJSMin(((exports)
 			return x === y && (0 !== x || 1 / x === 1 / y) || x !== x && y !== y;
 		}
 		"undefined" !== typeof __REACT_DEVTOOLS_GLOBAL_HOOK__ && "function" === typeof __REACT_DEVTOOLS_GLOBAL_HOOK__.registerInternalModuleStart && __REACT_DEVTOOLS_GLOBAL_HOOK__.registerInternalModuleStart(Error());
-		var React = require__wp_global_react(), shim = require_shim(), objectIs = "function" === typeof Object.is ? Object.is : is, useSyncExternalStore = shim.useSyncExternalStore, useRef = React.useRef, useEffect = React.useEffect, useMemo = React.useMemo, useDebugValue = React.useDebugValue;
+		var React = require__wp_global_React(), shim = require_shim(), objectIs = "function" === typeof Object.is ? Object.is : is, useSyncExternalStore = shim.useSyncExternalStore, useRef = React.useRef, useEffect = React.useEffect, useMemo = React.useMemo, useDebugValue = React.useDebugValue;
 		exports.useSyncExternalStoreWithSelector = function(subscribe, getSnapshot, getServerSnapshot, selector, isEqual) {
 			var instRef = useRef(null);
 			if (null === instRef.current) {
@@ -5312,18 +5312,18 @@ function defaultCompare(a, b) {
 */
 function useSelector(source, selector = (s) => s, options) {
 	const compare = options?.compare ?? defaultCompare;
-	const subscribe = (0, import__wp_global_react.useCallback)((handleStoreChange) => {
+	const subscribe = (0, import__wp_global_React.useCallback)((handleStoreChange) => {
 		const { unsubscribe } = source.subscribe(handleStoreChange);
 		return unsubscribe;
 	}, [source]);
-	const getSnapshot = (0, import__wp_global_react.useCallback)(() => source.get(), [source]);
+	const getSnapshot = (0, import__wp_global_React.useCallback)(() => source.get(), [source]);
 	return (0, import_with_selector.useSyncExternalStoreWithSelector)(subscribe, getSnapshot, getSnapshot, selector, compare);
 }
 
 // node_modules/.store/@tanstack/react-router@1.170.46-5vGwtpUKEz21zNi7VdPrmA/node_modules/@tanstack/react-router/dist/esm/useMatch.js
 var dummyMatch = {};
 function useStructuralSharing(opts, router) {
-	const previousResult = import__wp_global_react.useRef();
+	const previousResult = import__wp_global_React.useRef();
 	return (slice) => {
 		const selected = opts?.select ? opts.select(slice) : slice;
 		if (opts?.structuralSharing ?? router.options.defaultStructuralSharing) return previousResult.current = replaceEqualDeep(previousResult.current, selected);
@@ -5336,7 +5336,7 @@ function useStructuralSharing(opts, router) {
 */
 function useMatch(opts) {
 	const router = useRouter();
-	const nearestRouteId = import__wp_global_react.useContext(opts.from ? dummyMatchContext : matchContext);
+	const nearestRouteId = import__wp_global_React.useContext(opts.from ? dummyMatchContext : matchContext);
 	const routeId = opts.from ?? nearestRouteId;
 	const matchStore = router.stores.getMatchStore(routeId);
 	if (void 0 ?? router.isServer) {
@@ -5466,7 +5466,7 @@ function useSearch(opts) {
 */
 function useNavigate(_defaultOpts) {
 	const router = useRouter();
-	return import__wp_global_react.useCallback((options) => {
+	return import__wp_global_React.useCallback((options) => {
 		return router.navigate({
 			...options,
 			from: options.from ?? _defaultOpts?.from
@@ -5484,7 +5484,7 @@ function useRouteContext(opts) {
 
 // node_modules/.store/@tanstack/react-router@1.170.46-5vGwtpUKEz21zNi7VdPrmA/node_modules/@tanstack/react-router/dist/esm/link.js
 function useStableValues(...values) {
-	const ref = import__wp_global_react.useRef(values);
+	const ref = import__wp_global_React.useRef(values);
 	const stable = ref.current;
 	values.forEach((value, index) => {
 		if (!deepEqual(stable[index], value, false, true)) stable[index] = value;
@@ -5518,17 +5518,17 @@ function resolveIsActive(location, next, activeOptions, basepath) {
 function useLinkProps(options, forwardedRef, host) {
 	const router = useRouter();
 	if (void 0 ?? router.isServer) return getServerLinkProps(router, options, forwardedRef, host);
-	const innerRef = import__wp_global_react.useRef(null);
-	const mergedRef = import__wp_global_react.useCallback((element) => {
+	const innerRef = import__wp_global_React.useRef(null);
+	const mergedRef = import__wp_global_React.useCallback((element) => {
 		innerRef.current = element;
 		if (typeof forwardedRef === "function") return forwardedRef(element);
 		if (forwardedRef) forwardedRef.current = element;
 	}, [forwardedRef]);
 	const { activeOptions, to, preload: userPreload, preloadDelay: userPreloadDelay, disabled, target, onClick, onBlur, onFocus, onMouseEnter, onMouseLeave, onTouchStart } = options;
 	const [stableSearch, stableParams, stableActiveOptions] = useStableValues(options.search, options.params, activeOptions);
-	const routeId = import__wp_global_react.useContext(matchContext);
+	const routeId = import__wp_global_React.useContext(matchContext);
 	const scope = (router.stores._linkScopes ??= {})[routeId] ??= createLinkScope(router, routeId);
-	const [dest, getLinkState, getHydrationState] = import__wp_global_react.useMemo(() => {
+	const [dest, getLinkState, getHydrationState] = import__wp_global_React.useMemo(() => {
 		const directExternalLink = resolveExternalLink(to, router.protocolAllowlist);
 		if (directExternalLink !== void 0) {
 			const state = [directExternalLink ?? void 0];
@@ -5573,13 +5573,13 @@ function useLinkProps(options, forwardedRef, host) {
 		stableActiveOptions,
 		disabled
 	]);
-	const [href, isActive] = import__wp_global_react.useSyncExternalStore(scope[1], getLinkState, getHydrationState || getLinkState);
+	const [href, isActive] = import__wp_global_React.useSyncExternalStore(scope[1], getLinkState, getHydrationState || getLinkState);
 	const externalLink = isActive === void 0 && href;
 	const linkDisabled = disabled || href === void 0;
-	const hasRenderFetched = import__wp_global_react.useRef(false);
+	const hasRenderFetched = import__wp_global_React.useRef(false);
 	const preload = options.reloadDocument || externalLink || linkDisabled ? false : userPreload ?? router.options.defaultPreload;
 	const preloadDelay = userPreloadDelay ?? router.options.defaultPreloadDelay ?? 0;
-	const enqueuePreload = import__wp_global_react.useCallback((e) => {
+	const enqueuePreload = import__wp_global_React.useCallback((e) => {
 		const isIntersecting = e?.isIntersecting;
 		if (!(isIntersecting ?? preload === "intent")) {
 			if (isIntersecting === false) cancelPreload(innerRef);
@@ -5600,7 +5600,7 @@ function useLinkProps(options, forwardedRef, host) {
 		preload,
 		preloadDelay
 	]);
-	import__wp_global_react.useEffect(() => {
+	import__wp_global_React.useEffect(() => {
 		if (!preload) return;
 		if (preload === "render" && !hasRenderFetched.current) {
 			hasRenderFetched.current = true;
@@ -5761,8 +5761,8 @@ function getHrefOption(next, router, disabled) {
 * @link https://tanstack.com/router/latest/docs/framework/react/guide/custom-link
 */
 function createLink(Comp) {
-	return import__wp_global_react.forwardRef(function CreatedLink(props, ref) {
-		return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Link, {
+	return import__wp_global_React.forwardRef(function CreatedLink(props, ref) {
+		return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Link, {
 			...props,
 			_asChild: Comp,
 			ref
@@ -5785,11 +5785,11 @@ function createLink(Comp) {
 * @returns An anchor-like element that navigates without full page reloads.
 * @link https://tanstack.com/router/latest/docs/framework/react/api/router/linkComponent
 */
-var Link = import__wp_global_react.memo(import__wp_global_react.forwardRef((props, ref) => {
+var Link = import__wp_global_React.memo(import__wp_global_React.forwardRef((props, ref) => {
 	const host = props._asChild || "a";
 	const linkProps = useLinkProps(props, ref, host);
 	const children = typeof props.children === "function" ? props.children({ isActive: linkProps["data-status"] === "active" }) : props.children;
-	return import__wp_global_react.createElement(host, linkProps, children);
+	return import__wp_global_React.createElement(host, linkProps, children);
 }), areLinkPropsEqual);
 function areLinkPropsEqual(prev, next) {
 	let extraKeys = 0;
@@ -5848,8 +5848,8 @@ var Route = class extends BaseRoute {
 		this.useNavigate = () => {
 			return useNavigate({ from: this.fullPath });
 		};
-		this.Link = import__wp_global_react.default.forwardRef((props, ref) => {
-			return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Link, {
+		this.Link = import__wp_global_React.default.forwardRef((props, ref) => {
+			return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Link, {
 				ref,
 				from: this.fullPath,
 				...props
@@ -5916,8 +5916,8 @@ var RootRoute = class extends BaseRootRoute {
 		this.useNavigate = () => {
 			return useNavigate({ from: this.fullPath });
 		};
-		this.Link = import__wp_global_react.default.forwardRef((props, ref) => {
-			return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Link, {
+		this.Link = import__wp_global_React.default.forwardRef((props, ref) => {
+			return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Link, {
 				ref,
 				from: this.fullPath,
 				...props
@@ -6011,7 +6011,7 @@ function CatchNotFound(props) {
 	const router = useRouter();
 	if (void 0 ?? router.isServer) {
 		const resetKey = `not-found-${router.stores.location.get().pathname}-${router.stores.status.get()}`;
-		return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CatchBoundary, {
+		return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(CatchBoundary, {
 			getResetKey: () => resetKey,
 			onCatch: (error, errorInfo) => {
 				if (isNotFound(error)) props.onCatch?.(error, errorInfo);
@@ -6025,7 +6025,7 @@ function CatchNotFound(props) {
 		});
 	}
 	const resetKey = `not-found-${useSelector(router.stores.location, (location) => location.pathname)}-${useSelector(router.stores.status)}`;
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CatchBoundary, {
+	return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(CatchBoundary, {
 		getResetKey: () => resetKey,
 		onCatch: (error, errorInfo) => {
 			if (isNotFound(error)) props.onCatch?.(error, errorInfo);
@@ -6039,7 +6039,7 @@ function CatchNotFound(props) {
 	});
 }
 function DefaultGlobalNotFound() {
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { children: "Not Found" });
+	return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("p", { children: "Not Found" });
 }
 
 // node_modules/.store/@tanstack/react-router@1.170.46-5vGwtpUKEz21zNi7VdPrmA/node_modules/@tanstack/react-router/dist/esm/ScriptOnce.js
@@ -6049,7 +6049,7 @@ function DefaultGlobalNotFound() {
 function ScriptOnce({ children }) {
 	const router = useRouter();
 	if (!(void 0 ?? router.isServer)) return null;
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("script", {
+	return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("script", {
 		nonce: router.options.ssr?.nonce,
 		dangerouslySetInnerHTML: { __html: children + ";document.currentScript.remove()" }
 	});
@@ -6067,13 +6067,13 @@ function ScriptOnce({ children }) {
 function renderRouteNotFound(router, route, data) {
 	if (!route.options.notFoundComponent) {
 		if (router.options.defaultNotFoundComponent) {
-			const notFoundElement = /* @__PURE__ */ (0, import_jsx_runtime.jsx)(router.options.defaultNotFoundComponent, { ...data });
+			const notFoundElement = /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(router.options.defaultNotFoundComponent, { ...data });
 			return wrapInNonRouteComponentContext(notFoundElement, "notFoundComponent");
 		}
 		if (!route.options.notFoundComponent) console.warn(`Warning: A notFoundError was encountered on the route with ID "${route.id}", but a notFoundComponent option was not configured, nor was a router level defaultNotFoundComponent configured. Consider configuring at least one of these to avoid TanStack Router's overly generic defaultNotFoundComponent (<p>Not Found</p>)`);
-		return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(DefaultGlobalNotFound, {});
+		return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(DefaultGlobalNotFound, {});
 	}
-	const notFoundElement = /* @__PURE__ */ (0, import_jsx_runtime.jsx)(route.options.notFoundComponent, { ...data });
+	const notFoundElement = /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(route.options.notFoundComponent, { ...data });
 	return wrapInNonRouteComponentContext(notFoundElement, "notFoundComponent");
 }
 
@@ -6087,18 +6087,18 @@ function ScrollRestoration() {
 	const router = useRouter();
 	const script = getScrollRestorationScriptForRouter(router);
 	if (!script) return null;
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ScriptOnce, { children: script });
+	return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(ScriptOnce, { children: script });
 }
 
 // node_modules/.store/@tanstack/react-router@1.170.46-5vGwtpUKEz21zNi7VdPrmA/node_modules/@tanstack/react-router/dist/esm/Match.js
 function renderPending(router, route) {
 	const PendingComponent = route?.options.pendingComponent ?? router.options.defaultPendingComponent;
 	if (!PendingComponent) return null;
-	return wrapInNonRouteComponentContext(/* @__PURE__ */ (0, import_jsx_runtime.jsx)(PendingComponent, {}), "pendingComponent");
+	return wrapInNonRouteComponentContext(/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(PendingComponent, {}), "pendingComponent");
 }
 var outletMatchSelectionEqual = (a, b) => a[0] === b[0] && a[1] === b[1];
 var canWrapInSuspense = (router, route, ssr) => !route.isRoot || route.options.shellComponent || route.options.wrapInSuspense || ssr === false || ssr === "data-only" || !((void 0 ?? router.isServer) || router.ssr);
-var Match = import__wp_global_react.memo(function MatchImpl({ routeId }) {
+var Match = import__wp_global_React.memo(function MatchImpl({ routeId }) {
 	const router = useRouter();
 	if (void 0 ?? router.isServer) return matchView(router, router.stores.byRoute.get(routeId).get());
 	const matchStore = router.stores.getMatchStore(routeId);
@@ -6112,21 +6112,21 @@ function matchView(router, match) {
 	const routeNotFoundComponent = route.isRoot ? route.options.notFoundComponent ?? router.options.notFoundRoute?.options.component : route.options.notFoundComponent;
 	const resolvedNoSsr = match.ssr === false || match.ssr === "data-only";
 	const wrapInSuspense = canWrapInSuspense(router, route, match.ssr) && (route.options.wrapInSuspense ?? pendingElement ?? (route.options.errorComponent?.preload || resolvedNoSsr));
-	let content = /* @__PURE__ */ (0, import_jsx_runtime.jsx)(MatchInner, { match });
-	if (resolvedNoSsr) content = /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ClientOnly, {
+	let content = /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(MatchInner, { match });
+	if (resolvedNoSsr) content = /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(ClientOnly, {
 		fallback: pendingElement,
 		children: content
 	});
-	if (routeNotFoundComponent) content = /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CatchNotFound, {
+	if (routeNotFoundComponent) content = /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(CatchNotFound, {
 		fallback: (error) => {
 			error.routeId ??= match.routeId;
 			if (error.routeId !== match.routeId) throw error;
-			const notFoundElement = import__wp_global_react.createElement(routeNotFoundComponent, error);
+			const notFoundElement = import__wp_global_React.createElement(routeNotFoundComponent, error);
 			return wrapInNonRouteComponentContext(notFoundElement, "notFoundComponent");
 		},
 		children: content
 	});
-	if (routeErrorComponent) content = /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CatchBoundary, {
+	if (routeErrorComponent) content = /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(CatchBoundary, {
 		getResetKey: () => match,
 		errorComponent: routeErrorComponent,
 		onCatch: (error, errorInfo) => {
@@ -6139,25 +6139,25 @@ function matchView(router, match) {
 		},
 		children: content
 	});
-	if (wrapInSuspense) content = /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import__wp_global_react.Suspense, {
+	if (wrapInSuspense) content = /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_React.Suspense, {
 		fallback: pendingElement,
 		children: content
 	});
-	const scrollRestoration = (void 0 ?? router.isServer) && route.parentRoute?.id === "__root__" && router.options.scrollRestoration ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ScrollRestoration, {}) : null;
+	const scrollRestoration = (void 0 ?? router.isServer) && route.parentRoute?.id === "__root__" && router.options.scrollRestoration ? /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(ScrollRestoration, {}) : null;
 	const ShellComponent = route.isRoot && route.options.shellComponent;
-	return ShellComponent ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(matchContext.Provider, {
+	return ShellComponent ? /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(matchContext.Provider, {
 		value: match.routeId,
-		children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(ShellComponent, { children: [content, scrollRestoration] })
-	}) : /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(matchContext.Provider, {
+		children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(ShellComponent, { children: [content, scrollRestoration] })
+	}) : /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(matchContext.Provider, {
 		value: match.routeId,
 		children: [content, scrollRestoration]
 	});
 }
-var MatchInner = import__wp_global_react.memo(function MatchInnerImpl({ match }) {
+var MatchInner = import__wp_global_React.memo(function MatchInnerImpl({ match }) {
 	const router = useRouter();
 	const routeId = match.routeId;
 	const route = router.routesById[routeId];
-	const key = import__wp_global_react.useMemo(() => {
+	const key = import__wp_global_React.useMemo(() => {
 		const remountDeps = (route.options.remountDeps ?? router.options.defaultRemountDeps)?.({
 			routeId,
 			loaderDeps: match.loaderDeps,
@@ -6173,9 +6173,9 @@ var MatchInner = import__wp_global_react.memo(function MatchInnerImpl({ match })
 		route.options.remountDeps,
 		router.options.defaultRemountDeps
 	]);
-	const out = import__wp_global_react.useMemo(() => {
+	const out = import__wp_global_React.useMemo(() => {
 		const Comp = route.options.component ?? router.options.defaultComponent;
-		return Comp ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Comp, {}, key) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Outlet, {});
+		return Comp ? /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Comp, {}, key) : /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Outlet, {});
 	}, [
 		key,
 		route.options.component,
@@ -6190,7 +6190,7 @@ var MatchInner = import__wp_global_react.memo(function MatchInnerImpl({ match })
 	if (match.status === "error") {
 		if (void 0 ?? router.isServer) {
 			const RouteErrorComponent = (route.options.errorComponent ?? router.options.defaultErrorComponent) || ErrorComponent;
-			const errorElement = /* @__PURE__ */ (0, import_jsx_runtime.jsx)(RouteErrorComponent, {
+			const errorElement = /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(RouteErrorComponent, {
 				error: match.error,
 				reset: void 0,
 				info: { componentStack: "" }
@@ -6207,13 +6207,13 @@ var MatchInner = import__wp_global_react.memo(function MatchInnerImpl({ match })
 *
 * @link https://tanstack.com/router/latest/docs/framework/react/api/router/outletComponent
 */
-var Outlet = import__wp_global_react.memo(function OutletImpl() {
+var Outlet = import__wp_global_React.memo(function OutletImpl() {
 	{
-		const nonRouteComponent = import__wp_global_react.useContext(nonRouteComponentContext);
+		const nonRouteComponent = import__wp_global_React.useContext(nonRouteComponentContext);
 		if (nonRouteComponent) console.warn(`Warning: An <Outlet /> was rendered inside a ${nonRouteComponent}. <Outlet /> should only be rendered inside a route component.`);
 	}
 	const router = useRouter();
-	const routeId = import__wp_global_react.useContext(matchContext);
+	const routeId = import__wp_global_React.useContext(matchContext);
 	let parentGlobalNotFound;
 	let parentNotFoundError;
 	let childRouteId;
@@ -6233,8 +6233,8 @@ var Outlet = import__wp_global_react.memo(function OutletImpl() {
 	}
 	if (parentGlobalNotFound) return renderRouteNotFound(router, router.routesById[routeId], parentNotFoundError);
 	if (!childRouteId) return null;
-	const nextMatch = /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Match, { routeId: childRouteId });
-	if (routeId === "__root__") return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import__wp_global_react.Suspense, {
+	const nextMatch = /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Match, { routeId: childRouteId });
+	if (routeId === "__root__") return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_React.Suspense, {
 		fallback: renderPending(router),
 		children: nextMatch
 	});
@@ -6250,12 +6250,12 @@ function settleOwner(owner, rendered) {
 function Transitioner({ t }) {
 	const router = useRouter();
 	const acknowledgement = router._rendered ??= [];
-	const mounted = import__wp_global_react.useRef(false);
+	const mounted = import__wp_global_React.useRef(false);
 	router.startTransition = (fn, expected) => new Promise((resolve) => {
 		settleOwner(acknowledgement, false);
 		acknowledgement.push(expected, resolve);
 		t(router);
-		import__wp_global_react.startTransition(fn);
+		import__wp_global_React.startTransition(fn);
 	});
 	useLayoutEffect(() => {
 		const unsub = router.history.subscribe(router.load);
@@ -6301,11 +6301,11 @@ function Matches() {
 	const router = useRouter();
 	const rootRoute = router.routesById[rootRouteId];
 	const pendingElement = renderPending(router, rootRoute);
-	const inner = /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [!(void 0 ?? router.isServer) && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Transitioner, { t: import__wp_global_react.useState()[1] }), (void 0 ?? router.isServer) || router.ssr ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(MatchesInner, {}) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import__wp_global_react.Suspense, {
+	const inner = /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(import__wp_global_ReactJSXRuntime.Fragment, { children: [!(void 0 ?? router.isServer) && /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Transitioner, { t: import__wp_global_React.useState()[1] }), (void 0 ?? router.isServer) || router.ssr ? /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(MatchesInner, {}) : /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_React.Suspense, {
 		fallback: pendingElement,
-		children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(MatchesInner, {})
+		children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(MatchesInner, {})
 	})] });
-	return router.options.InnerWrap ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(router.options.InnerWrap, { children: inner }) : inner;
+	return router.options.InnerWrap ? /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(router.options.InnerWrap, { children: inner }) : inner;
 }
 function MatchesInner() {
 	const router = useRouter();
@@ -6316,8 +6316,8 @@ function MatchesInner() {
 	useLayoutEffect(() => {
 		if (acknowledgement[0] === matches) settleOwner(acknowledgement, true);
 	}, [acknowledgement, matches]);
-	const matchComponent = routeId ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Match, { routeId }) : null;
-	return router.options.disableGlobalCatchBoundary ? matchComponent : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CatchBoundary, {
+	const matchComponent = routeId ? /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Match, { routeId }) : null;
+	return router.options.disableGlobalCatchBoundary ? matchComponent : /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(CatchBoundary, {
 		getResetKey: () => match,
 		onCatch: (error) => {
 			console.warn(`Warning: The following error wasn't caught by any route! At the very least, consider setting an 'errorComponent' in your RootRoute!`);
@@ -6384,11 +6384,11 @@ function RouterContextProvider({ router, children, ...rest }) {
 			...rest.context
 		}
 	});
-	const provider = /* @__PURE__ */ (0, import_jsx_runtime.jsx)(routerContext.Provider, {
+	const provider = /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(routerContext.Provider, {
 		value: router,
 		children
 	});
-	if (router.options.Wrap) return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(router.options.Wrap, { children: provider });
+	if (router.options.Wrap) return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(router.options.Wrap, { children: provider });
 	return provider;
 }
 /**
@@ -6401,10 +6401,10 @@ function RouterContextProvider({ router, children, ...rest }) {
 * @link https://tanstack.com/router/latest/docs/framework/react/api/router/createRouterFunction
 */
 function RouterProvider({ router, ...rest }) {
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(RouterContextProvider, {
+	return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(RouterContextProvider, {
 		router,
 		...rest,
-		children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Matches, {})
+		children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Matches, {})
 	});
 }
 
@@ -6443,7 +6443,7 @@ function useBlocker(opts, condition) {
 	const { shouldBlockFn, enableBeforeUnload = true, disabled = false, withResolver = false } = _resolveBlockerOpts(opts, condition);
 	const router = useRouter();
 	const { history } = router;
-	const [resolver, setResolver] = import__wp_global_react.useState({
+	const [resolver, setResolver] = import__wp_global_React.useState({
 		status: "idle",
 		current: void 0,
 		next: void 0,
@@ -6451,7 +6451,7 @@ function useBlocker(opts, condition) {
 		proceed: void 0,
 		reset: void 0
 	});
-	import__wp_global_react.useEffect(() => {
+	import__wp_global_React.useEffect(() => {
 		const blockerFnComposed = async (blockerFnArgs) => {
 			function getLocation(location) {
 				const parsedLocation = router.parseLocation(location);
@@ -6567,14 +6567,14 @@ function useCanGoBack() {
 	return useSelector(router.stores.location, (location) => location.state.__TSR_index !== 0);
 }
 
-// \0wp-global:@wordpress/private-apis
-var require_private_apis = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+// \0wp-global:wp.privateApis
+var require__wp_global_wp = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	module.exports = window.wp.privateApis;
 }));
 
 // packages/route/build-module/lock-unlock.mjs
-var import_private_apis = require_private_apis();
-const { lock, unlock } = (0, import_private_apis.__dangerousOptInToUnstableAPIsOnlyForCoreModules)("I acknowledge private features are not for use in themes or plugins and doing so will break in the next version of WordPress.", "@wordpress/route");
+var import__wp_global_wp = require__wp_global_wp();
+const { lock, unlock } = (0, import__wp_global_wp.__dangerousOptInToUnstableAPIsOnlyForCoreModules)("I acknowledge private features are not for use in themes or plugins and doing so will break in the next version of WordPress.", "@wordpress/route");
 
 // packages/route/build-module/private-apis.mjs
 /**

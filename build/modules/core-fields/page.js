@@ -25,19 +25,19 @@ var __toESM = (mod, isNodeMode, target) => (target = mod != null ? __create(__ge
 	enumerable: true
 }) : target, mod));
 
-// \0wp-global:@wordpress/html-entities
-var require_html_entities = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+// \0wp-global:wp.htmlEntities
+var require__wp_global_wp$5 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	module.exports = window.wp.htmlEntities;
 }));
 
-// \0wp-global:@wordpress/i18n
-var require_i18n = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+// \0wp-global:wp.i18n
+var require__wp_global_wp$4 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	module.exports = window.wp.i18n;
 }));
 
 // packages/core-fields/build-module/shared/title/get-item-title.mjs
-var import_html_entities = require_html_entities();
-var import_i18n = require_i18n();
+var import__wp_global_wp$4 = require__wp_global_wp$5();
+var import__wp_global_wp$5 = require__wp_global_wp$4();
 /**
 * The decoded title of an entity, whether the REST API returns it as a string or as `rendered` and
 * `raw`.
@@ -46,31 +46,31 @@ var import_i18n = require_i18n();
 * @param fallback The title of an entity without one.
 * @return The title.
 */
-function getItemTitle(item, fallback = (0, import_i18n.__)("(no title)")) {
+function getItemTitle(item, fallback = (0, import__wp_global_wp$5.__)("(no title)")) {
 	let title = "";
-	if (typeof item.title === "string") title = (0, import_html_entities.decodeEntities)(item.title);
-	else if (item.title && "rendered" in item.title) title = (0, import_html_entities.decodeEntities)(item.title.rendered ?? "");
-	else if (item.title && "raw" in item.title) title = (0, import_html_entities.decodeEntities)(item.title.raw ?? "");
+	if (typeof item.title === "string") title = (0, import__wp_global_wp$4.decodeEntities)(item.title);
+	else if (item.title && "rendered" in item.title) title = (0, import__wp_global_wp$4.decodeEntities)(item.title.rendered ?? "");
+	else if (item.title && "raw" in item.title) title = (0, import__wp_global_wp$4.decodeEntities)(item.title.raw ?? "");
 	return title || fallback;
 }
 
-// \0wp-global:@wordpress/data
-var require_data = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+// \0wp-global:wp.data
+var require__wp_global_wp$3 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	module.exports = window.wp.data;
 }));
 
-// \0wp-global:@wordpress/core-data
-var require_core_data = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+// \0wp-global:wp.coreData
+var require__wp_global_wp$2 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	module.exports = window.wp.coreData;
 }));
 
-// \0wp-global:react
-var require__wp_global_react = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+// \0wp-global:React
+var require__wp_global_React = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	module.exports = window.React;
 }));
 
 // node_modules/.store/@base-ui/utils@0.5.0-gGk-knFQOMLc7RquzpC70w/node_modules/@base-ui/utils/useRefWithInit.mjs
-var import__wp_global_react = /* @__PURE__ */ __toESM(require__wp_global_react(), 1);
+var import__wp_global_React = /* @__PURE__ */ __toESM(require__wp_global_React(), 1);
 const UNINITIALIZED = {};
 /**
 * A React.useRef() that is initialized with a function. Note that it accepts an optional
@@ -80,7 +80,7 @@ const UNINITIALIZED = {};
 *   const ref = useRefWithInit(sortColumns, columns)
 */
 function useRefWithInit(init, initArg) {
-	const ref = import__wp_global_react.useRef(UNINITIALIZED);
+	const ref = import__wp_global_React.useRef(UNINITIALIZED);
 	if (ref.current === UNINITIALIZED) ref.current = init(initArg);
 	return ref;
 }
@@ -171,7 +171,7 @@ function update(forkRef, refs) {
 }
 
 // node_modules/.store/@base-ui/utils@0.5.0-gGk-knFQOMLc7RquzpC70w/node_modules/@base-ui/utils/reactVersion.mjs
-const majorVersion = parseInt(import__wp_global_react.version, 10);
+const majorVersion = parseInt(import__wp_global_React.version, 10);
 function isReactVersionAtLeast(reactVersionToCheck) {
 	return majorVersion >= reactVersionToCheck;
 }
@@ -181,7 +181,7 @@ function isReactVersionAtLeast(reactVersionToCheck) {
 * Extracts the `ref` from a React element, handling different React versions.
 */
 function getReactElementRef(element) {
-	if (!/*#__PURE__*/ import__wp_global_react.isValidElement(element)) return null;
+	if (!/*#__PURE__*/ import__wp_global_React.isValidElement(element)) return null;
 	const reactElement = element;
 	const propsWithRef = reactElement.props;
 	return (isReactVersionAtLeast(19) ? propsWithRef?.ref : reactElement.ref) ?? null;
@@ -460,8 +460,8 @@ const COMPONENT_IDENTIFIER_PATTERN = /^[A-Z][A-Za-z0-9$]*$/;
 const LOWERCASE_CHARACTER_PATTERN = /[a-z]/;
 function unwrapLazyRenderProp(render) {
 	if (render?.$$typeof !== REACT_LAZY_TYPE) return render;
-	const unwrapped = import__wp_global_react.Children.toArray(render)[0];
-	return /*#__PURE__*/ import__wp_global_react.isValidElement(unwrapped) ? unwrapped : render;
+	const unwrapped = import__wp_global_React.Children.toArray(render)[0];
+	return /*#__PURE__*/ import__wp_global_React.isValidElement(unwrapped) ? unwrapped : render;
 }
 function evaluateRenderProp(element, render, props, state) {
 	if (render) {
@@ -471,12 +471,12 @@ function evaluateRenderProp(element, render, props, state) {
 		}
 		const mergedProps = mergeProps(props, render.props);
 		mergedProps.ref = props.ref;
-		if (!/*#__PURE__*/ import__wp_global_react.isValidElement(render)) throw new Error([
+		if (!/*#__PURE__*/ import__wp_global_React.isValidElement(render)) throw new Error([
 			"Base UI: The `render` prop was provided an invalid React element as `React.isValidElement(render)` is `false`.",
 			"A valid React element must be provided to the `render` prop because it is cloned with props to replace the default element.",
 			"https://base-ui.com/r/invalid-render-prop"
 		].join("\n"));
-		return /*#__PURE__*/ import__wp_global_react.cloneElement(render, mergedProps);
+		return /*#__PURE__*/ import__wp_global_React.cloneElement(render, mergedProps);
 	}
 	return renderTag(element, props);
 }
@@ -488,27 +488,27 @@ function warnIfRenderPropLooksLikeComponent(renderFn) {
 	warn(`The \`render\` prop received a function named \`${functionName}\` that starts with an uppercase letter.`, "This usually means a React component was passed directly as `render={Component}`.", "Base UI calls `render` as a plain function, which can break the Rules of Hooks during reconciliation.", "If this is an intentional render callback, rename it to start with a lowercase letter.", "Use `render={<Component />}` or `render={(props) => <Component {...props} />}` instead.", "https://base-ui.com/r/invalid-render-prop");
 }
 function renderTag(Tag, props) {
-	if (Tag === "button") return /*#__PURE__*/ (0, import__wp_global_react.createElement)("button", {
+	if (Tag === "button") return /*#__PURE__*/ (0, import__wp_global_React.createElement)("button", {
 		type: "button",
 		...props,
 		key: props.key
 	});
-	if (Tag === "img") return /*#__PURE__*/ (0, import__wp_global_react.createElement)("img", {
+	if (Tag === "img") return /*#__PURE__*/ (0, import__wp_global_React.createElement)("img", {
 		alt: "",
 		...props,
 		key: props.key
 	});
-	return /*#__PURE__*/ import__wp_global_react.createElement(Tag, props);
+	return /*#__PURE__*/ import__wp_global_React.createElement(Tag, props);
 }
 
-// \0wp-global:react/jsx-runtime
-var require_jsx_runtime = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+// \0wp-global:ReactJSXRuntime
+var require__wp_global_ReactJSXRuntime = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	module.exports = window.ReactJSXRuntime;
 }));
 
 // node_modules/.store/clsx@2.1.1-XOLP1vUL9vEGfpiXm37fAw/node_modules/clsx/dist/clsx.mjs
-var import_data = require_data();
-var import_core_data = require_core_data();
+var import__wp_global_wp = require__wp_global_wp$3();
+var import__wp_global_wp$1 = require__wp_global_wp$2();
 function r(e) {
 	var t, f, n = "";
 	if ("string" == typeof e || "number" == typeof e) n += e;
@@ -523,8 +523,8 @@ function clsx() {
 	return n;
 }
 
-// \0wp-global:@wordpress/element
-var require_element = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+// \0wp-global:wp.element
+var require__wp_global_wp$1 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	module.exports = window.wp.element;
 }));
 
@@ -655,24 +655,24 @@ function useRender(params) {
 	return useRenderElement(params.defaultTagName ?? "div", params, params);
 }
 
-// \0wp-global:@wordpress/primitives
-var require_primitives = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+// \0wp-global:wp.primitives
+var require__wp_global_wp = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	module.exports = window.wp.primitives;
 }));
 
 // packages/ui/build-module/icon/icon.mjs
-var import_element = require_element();
-var import_primitives = require_primitives();
-var import_jsx_runtime = require_jsx_runtime();
+var import__wp_global_wp$2 = require__wp_global_wp$1();
+var import__wp_global_wp$3 = require__wp_global_wp();
+var import__wp_global_ReactJSXRuntime = require__wp_global_ReactJSXRuntime();
 /**
 * Renders an SVG icon with a 24px default size.
 */
-const Icon = (0, import_element.forwardRef)(function UnforwardedIcon({ icon, size = 24, style, ...restProps }, ref) {
+const Icon = (0, import__wp_global_wp$2.forwardRef)(function UnforwardedIcon({ icon, size = 24, style, ...restProps }, ref) {
 	const mergedStyle = icon.props.style || style ? {
 		...icon.props.style,
 		...style
 	} : void 0;
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_primitives.SVG, {
+	return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$3.SVG, {
 		ref,
 		...icon.props,
 		...restProps,
@@ -683,13 +683,13 @@ const Icon = (0, import_element.forwardRef)(function UnforwardedIcon({ icon, siz
 });
 
 // packages/icons/build-module/library/help.mjs
-var help_default = /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_primitives.SVG, {
+var help_default = /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(import__wp_global_wp$3.SVG, {
 	xmlns: "http://www.w3.org/2000/svg",
 	viewBox: "0 0 24 24",
 	style: { fill: "none" },
 	stroke: "currentColor",
 	strokeWidth: "1.5",
-	children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_primitives.Path, { d: "M9.75 10.25C9.75 9.00736 10.7574 8 12 8C13.2426 8 14.25 9.00736 14.25 10.25C14.25 11.4083 13.3748 12.3621 12.2496 12.4863C12.1124 12.5015 12 12.6119 12 12.75V14M12 15V16.5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_primitives.Path, {
+	children: [/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$3.Path, { d: "M9.75 10.25C9.75 9.00736 10.7574 8 12 8C13.2426 8 14.25 9.00736 14.25 10.25C14.25 11.4083 13.3748 12.3621 12.2496 12.4863C12.1124 12.5015 12 12.6119 12 12.75V14M12 15V16.5" }), /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$3.Path, {
 		d: "M19.25 12C19.25 16.0041 16.0041 19.25 12 19.25C7.99594 19.25 4.75 16.0041 4.75 12C4.75 7.99594 7.99594 4.75 12 4.75C16.0041 4.75 19.25 7.99594 19.25 12Z",
 		strokeLinejoin: "round"
 	})]
@@ -816,7 +816,7 @@ var style_module_default$4 = {
 * A text component for rendering content with predefined typographic variants.
 * Built on design tokens for consistent typography across the UI.
 */
-const Text = (0, import_element.forwardRef)(function UnforwardedText({ variant = "body-md", render, className, ...props }, ref) {
+const Text = (0, import__wp_global_wp$2.forwardRef)(function UnforwardedText({ variant = "body-md", render, className, ...props }, ref) {
 	return useRender({
 		render,
 		defaultTagName: "span",
@@ -944,7 +944,7 @@ const gapTokens = {
 * A flexible layout component using CSS Flexbox for consistent spacing and alignment.
 * Built on design tokens for predictable spacing values.
 */
-const Stack = (0, import_element.forwardRef)(function UnforwardedStack({ direction, gap, align, justify, wrap, render, ...props }, ref) {
+const Stack = (0, import__wp_global_wp$2.forwardRef)(function UnforwardedStack({ direction, gap, align, justify, wrap, render, ...props }, ref) {
 	const style = {
 		gap: gap && gapTokens[gap],
 		alignItems: align,
@@ -1084,12 +1084,12 @@ var style_module_default$2 = {
 * A badge component for displaying labels with semantic intent.
 * Add an infotip to explain a status in a popover.
 */
-const Badge = (0, import_element.forwardRef)(function UnforwardedBadge({ intent = "none", className, children, infotip, render, ...props }, ref) {
-	const badge = /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Text, {
+const Badge = (0, import__wp_global_wp$2.forwardRef)(function UnforwardedBadge({ intent = "none", className, children, infotip, render, ...props }, ref) {
+	const badge = /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(Text, {
 		ref,
 		className: clsx(style_module_default$2.badge, style_module_default$2[`is-${intent}-intent`], className),
 		...props,
-		render: infotip ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(infotip.popover.Trigger, {
+		render: infotip ? /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(infotip.popover.Trigger, {
 			className: clsx(style_module_default$2["infotip-trigger"], global_css_defense_module_default.button),
 			openOnHover: true,
 			delay: 200,
@@ -1097,17 +1097,17 @@ const Badge = (0, import_element.forwardRef)(function UnforwardedBadge({ intent 
 			render
 		}) : render,
 		variant: "body-sm",
-		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+		children: [/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("span", {
 			className: style_module_default$2.label,
 			children
-		}), infotip && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Icon, {
+		}), infotip && /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Icon, {
 			icon: help_default,
 			size: 16,
 			"aria-hidden": "true",
 			className: style_module_default$2["infotip-icon"]
 		})]
 	});
-	return infotip ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(infotip.popover.Root, { children: [badge, infotip.popup] }) : badge;
+	return infotip ? /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(infotip.popover.Root, { children: [badge, infotip.popup] }) : badge;
 });
 
 // packages/core-fields/build-module/shared/title/style.module.css.mjs
@@ -1221,13 +1221,13 @@ var style_module_default$1 = {
 // packages/core-fields/build-module/shared/title/view.mjs
 function BaseTitleView({ item, className, children }) {
 	const renderedTitle = getItemTitle(item);
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Stack, {
+	return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(Stack, {
 		direction: "row",
 		align: "center",
 		justify: "flex-start",
 		gap: "sm",
 		className: clsx("fields-field__title", style_module_default$1.title, className),
-		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: renderedTitle || (0, import_i18n.__)("(no title)") }), children]
+		children: [/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("span", { children: renderedTitle || (0, import__wp_global_wp$5.__)("(no title)") }), children]
 	});
 }
 
@@ -1338,8 +1338,8 @@ var style_module_default = { "badge": "_0ad5ed418fc61ee4__badge" };
 
 // packages/core-fields/build-module/page/title/view.mjs
 function PageTitleView({ item }) {
-	const { frontPageId, postsPageId, privacyPolicyPageId } = (0, import_data.useSelect)((select) => {
-		const { getEntityRecord } = select(import_core_data.store);
+	const { frontPageId, postsPageId, privacyPolicyPageId } = (0, import__wp_global_wp.useSelect)((select) => {
+		const { getEntityRecord } = select(import__wp_global_wp$1.store);
 		const siteSettings = getEntityRecord("root", "site");
 		return {
 			frontPageId: siteSettings?.page_on_front,
@@ -1348,12 +1348,12 @@ function PageTitleView({ item }) {
 		};
 	}, []);
 	let badge;
-	if (item.id === frontPageId) badge = (0, import_i18n.__)("Homepage");
-	else if (item.id === postsPageId) badge = (0, import_i18n.__)("Posts Page");
-	else if (item.id === privacyPolicyPageId) badge = (0, import_i18n.__)("Privacy Policy Page");
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(BaseTitleView, {
+	if (item.id === frontPageId) badge = (0, import__wp_global_wp$5.__)("Homepage");
+	else if (item.id === postsPageId) badge = (0, import__wp_global_wp$5.__)("Posts Page");
+	else if (item.id === privacyPolicyPageId) badge = (0, import__wp_global_wp$5.__)("Privacy Policy Page");
+	return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(BaseTitleView, {
 		item,
-		children: badge && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Badge, {
+		children: badge && /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Badge, {
 			className: style_module_default.badge,
 			children: badge
 		})

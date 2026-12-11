@@ -25,79 +25,79 @@ var __toESM = (mod, isNodeMode, target) => (target = mod != null ? __create(__ge
 	enumerable: true
 }) : target, mod));
 
-// \0wp-global:@wordpress/element
-var require_element = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+// \0wp-global:wp.element
+var require__wp_global_wp$12 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	module.exports = window.wp.element;
 }));
 
-// \0wp-global:@wordpress/primitives
-var require_primitives = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+// \0wp-global:wp.primitives
+var require__wp_global_wp$11 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	module.exports = window.wp.primitives;
 }));
 
-// \0wp-global:react/jsx-runtime
-var require_jsx_runtime = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+// \0wp-global:ReactJSXRuntime
+var require__wp_global_ReactJSXRuntime = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	module.exports = window.ReactJSXRuntime;
 }));
 
 // packages/icons/build-module/library/backup.mjs
-var import_primitives = require_primitives();
-var import_jsx_runtime = require_jsx_runtime();
-var backup_default = /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_primitives.SVG, {
+var import__wp_global_wp$12 = require__wp_global_wp$11();
+var import__wp_global_ReactJSXRuntime = require__wp_global_ReactJSXRuntime();
+var backup_default = /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$12.SVG, {
 	xmlns: "http://www.w3.org/2000/svg",
 	viewBox: "0 0 24 24",
 	style: { fill: "none" },
 	stroke: "currentColor",
 	strokeWidth: "1.5",
-	children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_primitives.Path, { d: "M5.18723 9.52035C6.39058 6.21416 9.79402 4.24918 13.25895 4.86014C16.72388 5.4711 19.25 8.48162 19.25 12C19.25 15.51838 16.72388 18.5289 13.25895 19.13986C9.79402 19.75082 6.39058 17.78584 5.18723 14.47965M4.5 6V9.5H8M14.5 14.5L12 12V7.75" })
+	children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$12.Path, { d: "M5.18723 9.52035C6.39058 6.21416 9.79402 4.24918 13.25895 4.86014C16.72388 5.4711 19.25 8.48162 19.25 12C19.25 15.51838 16.72388 18.5289 13.25895 19.13986C9.79402 19.75082 6.39058 17.78584 5.18723 14.47965M4.5 6V9.5H8M14.5 14.5L12 12V7.75" })
 });
 
 // packages/icons/build-module/library/external.mjs
-var external_default = /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_primitives.SVG, {
+var external_default = /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$12.SVG, {
 	xmlns: "http://www.w3.org/2000/svg",
 	viewBox: "0 0 24 24",
 	style: { fill: "none" },
 	stroke: "currentColor",
 	strokeWidth: "1.5",
-	children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_primitives.Path, { d: "M9.5 6.25H6.5C5.80964 6.25 5.25 6.80964 5.25 7.5V17.5C5.25 18.1904 5.80964 18.75 6.5 18.75H16.5C17.1904 18.75 17.75 18.1904 17.75 17.5V14.5M11.5 12.5L18.75 5.25M12.5 5.25H18.75V11.5" })
+	children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$12.Path, { d: "M9.5 6.25H6.5C5.80964 6.25 5.25 6.80964 5.25 7.5V17.5C5.25 18.1904 5.80964 18.75 6.5 18.75H16.5C17.1904 18.75 17.75 18.1904 17.75 17.5V14.5M11.5 12.5L18.75 5.25M12.5 5.25H18.75V11.5" })
 });
 
 // packages/icons/build-module/library/trash.mjs
-var trash_default = /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_primitives.SVG, {
+var trash_default = /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$12.SVG, {
 	xmlns: "http://www.w3.org/2000/svg",
 	viewBox: "0 0 24 24",
 	style: { fill: "none" },
 	stroke: "currentColor",
 	strokeWidth: "1.5",
-	children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_primitives.Path, { d: "M5 7.5H7M19 7.5H17M17 7.5L16.1588 17.1733C16.069 18.2068 15.2038 19 14.1664 19H9.83363C8.79622 19 7.93102 18.2068 7.84115 17.1733L7 7.5M17 7.5H14.9897M7 7.5H9.01027M14.9897 7.5C14.8627 5.96012 13.5727 4.75 12 4.75C10.4273 4.75 9.13731 5.96012 9.01027 7.5M14.9897 7.5H9.01027" })
+	children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$12.Path, { d: "M5 7.5H7M19 7.5H17M17 7.5L16.1588 17.1733C16.069 18.2068 15.2038 19 14.1664 19H9.83363C8.79622 19 7.93102 18.2068 7.84115 17.1733L7 7.5M17 7.5H14.9897M7 7.5H9.01027M14.9897 7.5C14.8627 5.96012 13.5727 4.75 12 4.75C10.4273 4.75 9.13731 5.96012 9.01027 7.5M14.9897 7.5H9.01027" })
 });
 
-// \0wp-global:@wordpress/i18n
-var require_i18n = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+// \0wp-global:wp.i18n
+var require__wp_global_wp$10 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	module.exports = window.wp.i18n;
 }));
 
-// \0wp-global:@wordpress/components
-var require_components = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+// \0wp-global:wp.components
+var require__wp_global_wp$9 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	module.exports = window.wp.components;
 }));
 
-// \0wp-global:@wordpress/patterns
-var require_patterns = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+// \0wp-global:wp.patterns
+var require__wp_global_wp$8 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	module.exports = window.wp.patterns;
 }));
 
-// \0wp-global:@wordpress/html-entities
-var require_html_entities = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+// \0wp-global:wp.htmlEntities
+var require__wp_global_wp$7 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	module.exports = window.wp.htmlEntities;
 }));
 
 // packages/core-actions/build-module/shared/utils.mjs
-var import_element = require_element();
-var import_components = require_components();
-var import_patterns = require_patterns();
-var import_html_entities = require_html_entities();
-var import_i18n = require_i18n();
+var import__wp_global_wp$3 = require__wp_global_wp$12();
+var import__wp_global_wp$4 = require__wp_global_wp$9();
+var import__wp_global_wp$5 = require__wp_global_wp$8();
+var import__wp_global_wp$10 = require__wp_global_wp$7();
+var import__wp_global_wp$11 = require__wp_global_wp$10();
 function isTemplate(post) {
 	return post.type === "wp_template";
 }
@@ -107,11 +107,11 @@ function isTemplatePart(post) {
 function isTemplateOrTemplatePart(p) {
 	return p.type === "wp_template" || p.type === "wp_template_part";
 }
-function getItemTitle(item, fallback = (0, import_i18n.__)("(no title)")) {
+function getItemTitle(item, fallback = (0, import__wp_global_wp$11.__)("(no title)")) {
 	let title = "";
-	if (typeof item.title === "string") title = (0, import_html_entities.decodeEntities)(item.title);
-	else if (item.title && "rendered" in item.title) title = (0, import_html_entities.decodeEntities)(item.title.rendered);
-	else if (item.title && "raw" in item.title) title = (0, import_html_entities.decodeEntities)(item.title.raw);
+	if (typeof item.title === "string") title = (0, import__wp_global_wp$10.decodeEntities)(item.title);
+	else if (item.title && "rendered" in item.title) title = (0, import__wp_global_wp$10.decodeEntities)(item.title.rendered);
+	else if (item.title && "raw" in item.title) title = (0, import__wp_global_wp$10.decodeEntities)(item.title.raw);
 	return title || fallback;
 }
 /**
@@ -125,25 +125,25 @@ function isTemplateRemovable(template) {
 	return [template.source, template.source].includes("custom") && !Boolean(template.type === "wp_template" && template?.plugin) && !template.has_theme_file;
 }
 
-// \0wp-global:@wordpress/notices
-var require_notices = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+// \0wp-global:wp.notices
+var require__wp_global_wp$6 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	module.exports = window.wp.notices;
 }));
 
-// \0wp-global:@wordpress/core-data
-var require_core_data = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+// \0wp-global:wp.coreData
+var require__wp_global_wp$5 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	module.exports = window.wp.coreData;
 }));
 
-// \0wp-global:@wordpress/data
-var require_data = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+// \0wp-global:wp.data
+var require__wp_global_wp$4 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	module.exports = window.wp.data;
 }));
 
 // packages/core-actions/build-module/post_type_supports/delete-post/delete-post-with-notices.mjs
-var import_notices = require_notices();
-var import_core_data = require_core_data();
-var import_data = require_data();
+var import__wp_global_wp$7 = require__wp_global_wp$6();
+var import__wp_global_wp$8 = require__wp_global_wp$5();
+var import__wp_global_wp$9 = require__wp_global_wp$4();
 function getErrorMessagesFromPromises(allSettledResults) {
 	const errorMessages = /* @__PURE__ */ new Set();
 	if (allSettledResults.length === 1) {
@@ -168,8 +168,8 @@ function getErrorMessagesFromPromises(allSettledResults) {
 * @param callbacks.onActionError     Called when a post is not deleted.
 */
 const deletePostWithNotices = async (posts, notice, callbacks) => {
-	const { createSuccessNotice, createErrorNotice } = (0, import_data.dispatch)(import_notices.store);
-	const { deleteEntityRecord } = (0, import_data.dispatch)(import_core_data.store);
+	const { createSuccessNotice, createErrorNotice } = (0, import__wp_global_wp$9.dispatch)(import__wp_global_wp$7.store);
+	const { deleteEntityRecord } = (0, import__wp_global_wp$9.dispatch)(import__wp_global_wp$8.store);
 	const allSettledResults = await Promise.allSettled(posts.map((post) => {
 		return deleteEntityRecord("postType", post.type, post.id, { force: true }, { throwOnError: true });
 	}));
@@ -195,17 +195,17 @@ const deletePostWithNotices = async (posts, notice, callbacks) => {
 	}
 };
 
-// \0wp-global:@wordpress/private-apis
-var require_private_apis = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+// \0wp-global:wp.privateApis
+var require__wp_global_wp$3 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	module.exports = window.wp.privateApis;
 }));
 
 // packages/core-actions/build-module/lock-unlock.mjs
-var import_private_apis = require_private_apis();
-const { lock, unlock } = (0, import_private_apis.__dangerousOptInToUnstableAPIsOnlyForCoreModules)("I acknowledge private features are not for use in themes or plugins and doing so will break in the next version of WordPress.", "@wordpress/core-actions");
+var import__wp_global_wp$6 = require__wp_global_wp$3();
+const { lock, unlock } = (0, import__wp_global_wp$6.__dangerousOptInToUnstableAPIsOnlyForCoreModules)("I acknowledge private features are not for use in themes or plugins and doing so will break in the next version of WordPress.", "@wordpress/core-actions");
 
 // packages/core-actions/build-module/post_type_supports/delete-post/action.mjs
-const { PATTERN_TYPES: PATTERN_TYPES$1 } = unlock(import_patterns.privateApis);
+const { PATTERN_TYPES: PATTERN_TYPES$1 } = unlock(import__wp_global_wp$5.privateApis);
 const deletePost = {
 	icon: trash_default,
 	isEligible(post) {
@@ -213,71 +213,71 @@ const deletePost = {
 		return post.type === PATTERN_TYPES$1.user;
 	},
 	RenderModal: ({ items, closeModal, onActionPerformed }) => {
-		const [isBusy, setIsBusy] = (0, import_element.useState)(false);
+		const [isBusy, setIsBusy] = (0, import__wp_global_wp$3.useState)(false);
 		const isResetting = items.every((item) => isTemplateOrTemplatePart(item) && item?.has_theme_file);
-		return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_components.__experimentalVStack, {
+		return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(import__wp_global_wp$4.__experimentalVStack, {
 			spacing: "5",
-			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_components.__experimentalText, { children: items.length > 1 ? (0, import_i18n.sprintf)(
+			children: [/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$4.__experimentalText, { children: items.length > 1 ? (0, import__wp_global_wp$11.sprintf)(
 				/** translators: %d: number of items to delete. */
-				(0, import_i18n._n)("Delete %d item?", "Delete %d items?", items.length),
+				(0, import__wp_global_wp$11._n)("Delete %d item?", "Delete %d items?", items.length),
 				items.length
-			) : (0, import_i18n.sprintf)(
+			) : (0, import__wp_global_wp$11.sprintf)(
 				/** translators: %s: The template or template part's title */
-				(0, import_i18n._x)("Delete \"%s\"?", "template part"),
+				(0, import__wp_global_wp$11._x)("Delete \"%s\"?", "template part"),
 				getItemTitle(items[0])
-			) }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_components.__experimentalHStack, {
+			) }), /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(import__wp_global_wp$4.__experimentalHStack, {
 				justify: "right",
-				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_components.Button, {
+				children: [/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$4.Button, {
 					variant: "tertiary",
 					onClick: closeModal,
 					disabled: isBusy,
 					accessibleWhenDisabled: true,
 					__next40pxDefaultSize: true,
-					children: (0, import_i18n.__)("Cancel")
-				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_components.Button, {
+					children: (0, import__wp_global_wp$11.__)("Cancel")
+				}), /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$4.Button, {
 					variant: "primary",
 					onClick: async () => {
 						setIsBusy(true);
 						await deletePostWithNotices(items, {
 							success: { messages: {
 								getMessage: (item) => {
-									return isResetting ? (0, import_i18n.sprintf)(
+									return isResetting ? (0, import__wp_global_wp$11.sprintf)(
 										/** translators: %s: The template/part's name. */
-										(0, import_i18n.__)("\"%s\" reset."),
-										(0, import_html_entities.decodeEntities)(getItemTitle(item))
-									) : (0, import_i18n.sprintf)(
+										(0, import__wp_global_wp$11.__)("\"%s\" reset."),
+										(0, import__wp_global_wp$10.decodeEntities)(getItemTitle(item))
+									) : (0, import__wp_global_wp$11.sprintf)(
 										/** translators: %s: The template/part's name. */
-										(0, import_i18n._x)("\"%s\" deleted.", "template part"),
-										(0, import_html_entities.decodeEntities)(getItemTitle(item))
+										(0, import__wp_global_wp$11._x)("\"%s\" deleted.", "template part"),
+										(0, import__wp_global_wp$10.decodeEntities)(getItemTitle(item))
 									);
 								},
 								getBatchMessage: () => {
-									return isResetting ? (0, import_i18n.__)("Items reset.") : (0, import_i18n.__)("Items deleted.");
+									return isResetting ? (0, import__wp_global_wp$11.__)("Items reset.") : (0, import__wp_global_wp$11.__)("Items deleted.");
 								}
 							} },
 							error: { messages: {
 								getMessage: (error) => {
 									if (error.size === 1) return [...error][0];
-									return isResetting ? (0, import_i18n.__)("An error occurred while reverting the item.") : (0, import_i18n.__)("An error occurred while deleting the item.");
+									return isResetting ? (0, import__wp_global_wp$11.__)("An error occurred while reverting the item.") : (0, import__wp_global_wp$11.__)("An error occurred while deleting the item.");
 								},
 								getBatchMessage: (errors) => {
-									if (errors.size === 0) return isResetting ? (0, import_i18n.__)("An error occurred while reverting the items.") : (0, import_i18n.__)("An error occurred while deleting the items.");
-									if (errors.size === 1) return isResetting ? (0, import_i18n.sprintf)(
+									if (errors.size === 0) return isResetting ? (0, import__wp_global_wp$11.__)("An error occurred while reverting the items.") : (0, import__wp_global_wp$11.__)("An error occurred while deleting the items.");
+									if (errors.size === 1) return isResetting ? (0, import__wp_global_wp$11.sprintf)(
 										/** translators: %s: an error message */
-										(0, import_i18n.__)("An error occurred while reverting the items: %s"),
+										(0, import__wp_global_wp$11.__)("An error occurred while reverting the items: %s"),
 										[...errors][0]
-									) : (0, import_i18n.sprintf)(
+									) : (0, import__wp_global_wp$11.sprintf)(
 										/** translators: %s: an error message */
-										(0, import_i18n.__)("An error occurred while deleting the items: %s"),
+										(0, import__wp_global_wp$11.__)("An error occurred while deleting the items: %s"),
 										[...errors][0]
 									);
-									return isResetting ? (0, import_i18n.sprintf)(
+									return isResetting ? (0, import__wp_global_wp$11.sprintf)(
 										/** translators: %s: a list of comma separated error messages */
-										(0, import_i18n.__)("Some errors occurred while reverting the items: %s"),
+										(0, import__wp_global_wp$11.__)("Some errors occurred while reverting the items: %s"),
 										[...errors].join(",")
-									) : (0, import_i18n.sprintf)(
+									) : (0, import__wp_global_wp$11.sprintf)(
 										/** translators: %s: a list of comma separated error messages */
-										(0, import_i18n.__)("Some errors occurred while deleting the items: %s"),
+										(0, import__wp_global_wp$11.__)("Some errors occurred while deleting the items: %s"),
 										[...errors].join(",")
 									);
 								}
@@ -290,7 +290,7 @@ const deletePost = {
 					disabled: isBusy,
 					accessibleWhenDisabled: true,
 					__next40pxDefaultSize: true,
-					children: (0, import_i18n.__)("Delete")
+					children: (0, import__wp_global_wp$11.__)("Delete")
 				})]
 			})]
 		});
@@ -303,24 +303,24 @@ const duplicatePost = {
 		return status !== "trash";
 	},
 	RenderModal: ({ items, closeModal, onActionPerformed }) => {
-		const [item, setItem] = (0, import_element.useState)({
+		const [item, setItem] = (0, import__wp_global_wp$3.useState)({
 			...items[0],
-			title: (0, import_i18n.sprintf)(
+			title: (0, import__wp_global_wp$11.sprintf)(
 				/** translators: %s: Existing post title */
-				(0, import_i18n._x)("%s (Copy)", "post"),
+				(0, import__wp_global_wp$11._x)("%s (Copy)", "post"),
 				getItemTitle(items[0])
 			)
 		});
-		const [isCreatingPage, setIsCreatingPage] = (0, import_element.useState)(false);
-		const { saveEntityRecord } = (0, import_data.useDispatch)(import_core_data.store);
-		const { createSuccessNotice, createErrorNotice } = (0, import_data.useDispatch)(import_notices.store);
+		const [isCreatingPage, setIsCreatingPage] = (0, import__wp_global_wp$3.useState)(false);
+		const { saveEntityRecord } = (0, import__wp_global_wp$9.useDispatch)(import__wp_global_wp$8.store);
+		const { createSuccessNotice, createErrorNotice } = (0, import__wp_global_wp$9.useDispatch)(import__wp_global_wp$7.store);
 		async function createPage(event) {
 			event.preventDefault();
 			if (isCreatingPage) return;
 			const newItemObject = {
 				status: "draft",
 				title: item.title,
-				slug: item.title || (0, import_i18n.__)("No title"),
+				slug: item.title || (0, import__wp_global_wp$11.__)("No title"),
 				comment_status: item.comment_status,
 				content: typeof item.content === "string" ? item.content : item.content.raw,
 				excerpt: typeof item.excerpt === "string" ? item.excerpt : item.excerpt?.raw,
@@ -340,9 +340,9 @@ const duplicatePost = {
 			setIsCreatingPage(true);
 			try {
 				const newItem = await saveEntityRecord("postType", item.type, newItemObject, { throwOnError: true });
-				createSuccessNotice((0, import_i18n.sprintf)(
+				createSuccessNotice((0, import__wp_global_wp$11.sprintf)(
 					/** translators: %s: Title of the created post or template, e.g: "Hello world". */
-					(0, import_i18n.__)("\"%s\" successfully created."),
+					(0, import__wp_global_wp$11.__)("\"%s\" successfully created."),
 					getItemTitle(newItem)
 				), {
 					id: "duplicate-post-action",
@@ -351,40 +351,40 @@ const duplicatePost = {
 				if (onActionPerformed) onActionPerformed([newItem]);
 			} catch (error) {
 				const typedError = error;
-				const errorMessage = typedError.message && typedError.code !== "unknown_error" ? typedError.message : (0, import_i18n.__)("An error occurred while duplicating the page.");
+				const errorMessage = typedError.message && typedError.code !== "unknown_error" ? typedError.message : (0, import__wp_global_wp$11.__)("An error occurred while duplicating the page.");
 				createErrorNotice(errorMessage, { type: "snackbar" });
 			} finally {
 				setIsCreatingPage(false);
 				closeModal?.();
 			}
 		}
-		return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("form", {
+		return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("form", {
 			onSubmit: createPage,
-			children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_components.__experimentalVStack, {
+			children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(import__wp_global_wp$4.__experimentalVStack, {
 				spacing: 3,
-				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_components.__experimentalInputControl, {
-					label: (0, import_i18n.__)("Title"),
-					placeholder: (0, import_i18n.__)("No title"),
+				children: [/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$4.__experimentalInputControl, {
+					label: (0, import__wp_global_wp$11.__)("Title"),
+					placeholder: (0, import__wp_global_wp$11.__)("No title"),
 					value: getItemTitle(item),
 					onChange: (value) => setItem((prev) => ({
 						...prev,
-						title: value || (0, import_i18n.__)("No title")
+						title: value || (0, import__wp_global_wp$11.__)("No title")
 					}))
-				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_components.__experimentalHStack, {
+				}), /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(import__wp_global_wp$4.__experimentalHStack, {
 					spacing: 2,
 					justify: "end",
-					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_components.Button, {
+					children: [/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$4.Button, {
 						variant: "tertiary",
 						onClick: closeModal,
 						__next40pxDefaultSize: true,
-						children: (0, import_i18n.__)("Cancel")
-					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_components.Button, {
+						children: (0, import__wp_global_wp$11.__)("Cancel")
+					}), /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$4.Button, {
 						variant: "primary",
 						type: "submit",
 						isBusy: isCreatingPage,
 						"aria-disabled": isCreatingPage,
 						__next40pxDefaultSize: true,
-						children: (0, import_i18n._x)("Duplicate", "action label")
+						children: (0, import__wp_global_wp$11._x)("Duplicate", "action label")
 					})]
 				})]
 			})
@@ -418,29 +418,29 @@ const trashPost = {
 		return !!item.status && !["auto-draft", "trash"].includes(item.status) && item.permissions?.delete && hasActionLink(item, "wp:action-trash");
 	},
 	RenderModal: ({ items, closeModal, onActionPerformed }) => {
-		const [isBusy, setIsBusy] = (0, import_element.useState)(false);
-		const { createSuccessNotice, createErrorNotice } = (0, import_data.useDispatch)(import_notices.store);
-		const { deleteEntityRecord } = (0, import_data.useDispatch)(import_core_data.store);
-		return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_components.__experimentalVStack, {
+		const [isBusy, setIsBusy] = (0, import__wp_global_wp$3.useState)(false);
+		const { createSuccessNotice, createErrorNotice } = (0, import__wp_global_wp$9.useDispatch)(import__wp_global_wp$7.store);
+		const { deleteEntityRecord } = (0, import__wp_global_wp$9.useDispatch)(import__wp_global_wp$8.store);
+		return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(import__wp_global_wp$4.__experimentalVStack, {
 			spacing: "5",
-			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_components.__experimentalText, { children: items.length === 1 ? (0, import_i18n.sprintf)(
+			children: [/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$4.__experimentalText, { children: items.length === 1 ? (0, import__wp_global_wp$11.sprintf)(
 				/** translators: %s: The item's title. */
-				(0, import_i18n.__)("Are you sure you want to move \"%s\" to the trash?"),
+				(0, import__wp_global_wp$11.__)("Are you sure you want to move \"%s\" to the trash?"),
 				getItemTitle(items[0])
-			) : (0, import_i18n.sprintf)(
+			) : (0, import__wp_global_wp$11.sprintf)(
 				/** translators: %d: The number of items (2 or more). */
-				(0, import_i18n._n)("Are you sure you want to move %d item to the trash?", "Are you sure you want to move %d items to the trash?", items.length),
+				(0, import__wp_global_wp$11._n)("Are you sure you want to move %d item to the trash?", "Are you sure you want to move %d items to the trash?", items.length),
 				items.length
-			) }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_components.__experimentalHStack, {
+			) }), /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(import__wp_global_wp$4.__experimentalHStack, {
 				justify: "right",
-				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_components.Button, {
+				children: [/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$4.Button, {
 					__next40pxDefaultSize: true,
 					variant: "tertiary",
 					onClick: closeModal,
 					disabled: isBusy,
 					accessibleWhenDisabled: true,
-					children: (0, import_i18n.__)("Cancel")
-				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_components.Button, {
+					children: (0, import__wp_global_wp$11.__)("Cancel")
+				}), /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$4.Button, {
 					__next40pxDefaultSize: true,
 					variant: "primary",
 					onClick: async () => {
@@ -448,14 +448,14 @@ const trashPost = {
 						const promiseResult = await Promise.allSettled(items.map((item) => deleteEntityRecord("postType", item.type, item.id.toString(), {}, { throwOnError: true })));
 						if (promiseResult.every(({ status }) => status === "fulfilled")) {
 							let successMessage;
-							if (promiseResult.length === 1) successMessage = (0, import_i18n.sprintf)(
+							if (promiseResult.length === 1) successMessage = (0, import__wp_global_wp$11.sprintf)(
 								/** translators: %s: The item's title. */
-								(0, import_i18n.__)("\"%s\" moved to the trash."),
+								(0, import__wp_global_wp$11.__)("\"%s\" moved to the trash."),
 								getItemTitle(items[0])
 							);
-							else successMessage = (0, import_i18n.sprintf)(
+							else successMessage = (0, import__wp_global_wp$11.sprintf)(
 								/** translators: %d: The number of items. */
-								(0, import_i18n._n)("%d item moved to the trash.", "%d items moved to the trash.", items.length),
+								(0, import__wp_global_wp$11._n)("%d item moved to the trash.", "%d items moved to the trash.", items.length),
 								items.length
 							);
 							createSuccessNotice(successMessage, {
@@ -467,7 +467,7 @@ const trashPost = {
 							if (promiseResult.length === 1) {
 								const typedError = promiseResult[0];
 								if (typedError.reason?.message) errorMessage = typedError.reason.message;
-								else errorMessage = (0, import_i18n.__)("An error occurred while moving the item to the trash.");
+								else errorMessage = (0, import__wp_global_wp$11.__)("An error occurred while moving the item to the trash.");
 							} else {
 								const errorMessages = /* @__PURE__ */ new Set();
 								const failedPromises = promiseResult.filter(({ status }) => status === "rejected");
@@ -475,15 +475,15 @@ const trashPost = {
 									const typedError = failedPromise;
 									if (typedError.reason?.message) errorMessages.add(typedError.reason.message);
 								}
-								if (errorMessages.size === 0) errorMessage = (0, import_i18n.__)("An error occurred while moving the items to the trash.");
-								else if (errorMessages.size === 1) errorMessage = (0, import_i18n.sprintf)(
+								if (errorMessages.size === 0) errorMessage = (0, import__wp_global_wp$11.__)("An error occurred while moving the items to the trash.");
+								else if (errorMessages.size === 1) errorMessage = (0, import__wp_global_wp$11.sprintf)(
 									/** translators: %s: an error message */
-									(0, import_i18n.__)("An error occurred while moving the item to the trash: %s"),
+									(0, import__wp_global_wp$11.__)("An error occurred while moving the item to the trash: %s"),
 									[...errorMessages][0]
 								);
-								else errorMessage = (0, import_i18n.sprintf)(
+								else errorMessage = (0, import__wp_global_wp$11.sprintf)(
 									/** translators: %s: a list of comma separated error messages */
-									(0, import_i18n.__)("Some errors occurred while moving the items to the trash: %s"),
+									(0, import__wp_global_wp$11.__)("Some errors occurred while moving the items to the trash: %s"),
 									[...errorMessages].join(",")
 								);
 							}
@@ -496,7 +496,7 @@ const trashPost = {
 					isBusy,
 					disabled: isBusy,
 					accessibleWhenDisabled: true,
-					children: (0, import_i18n._x)("Trash", "verb")
+					children: (0, import__wp_global_wp$11._x)("Trash", "verb")
 				})]
 			})]
 		});
@@ -508,9 +508,9 @@ function isItemValid(item) {
 	return typeof item.menu_order === "number" && Number.isInteger(item.menu_order);
 }
 function ReorderModal({ items, closeModal, onActionPerformed }) {
-	const [item, setItem] = (0, import_element.useState)(items[0]);
-	const { editEntityRecord, saveEditedEntityRecord } = (0, import_data.useDispatch)(import_core_data.store);
-	const { createSuccessNotice, createErrorNotice } = (0, import_data.useDispatch)(import_notices.store);
+	const [item, setItem] = (0, import__wp_global_wp$3.useState)(items[0]);
+	const { editEntityRecord, saveEditedEntityRecord } = (0, import__wp_global_wp$9.useDispatch)(import__wp_global_wp$8.store);
+	const { createSuccessNotice, createErrorNotice } = (0, import__wp_global_wp$9.useDispatch)(import__wp_global_wp$7.store);
 	const isValid = isItemValid(item);
 	async function onOrder(event) {
 		event.preventDefault();
@@ -519,22 +519,22 @@ function ReorderModal({ items, closeModal, onActionPerformed }) {
 			await editEntityRecord("postType", item.type, item.id, { menu_order: item.menu_order });
 			closeModal?.();
 			await saveEditedEntityRecord("postType", item.type, item.id, { throwOnError: true });
-			createSuccessNotice((0, import_i18n.__)("Order updated."), { type: "snackbar" });
+			createSuccessNotice((0, import__wp_global_wp$11.__)("Order updated."), { type: "snackbar" });
 			onActionPerformed?.(items);
 		} catch (error) {
 			const typedError = error;
-			const errorMessage = typedError.message && typedError.code !== "unknown_error" ? typedError.message : (0, import_i18n.__)("An error occurred while updating the order");
+			const errorMessage = typedError.message && typedError.code !== "unknown_error" ? typedError.message : (0, import__wp_global_wp$11.__)("An error occurred while updating the order");
 			createErrorNotice(errorMessage, { type: "snackbar" });
 		}
 	}
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("form", {
+	return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("form", {
 		onSubmit: onOrder,
-		children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_components.__experimentalVStack, {
+		children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(import__wp_global_wp$4.__experimentalVStack, {
 			spacing: "5",
 			children: [
-				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { children: (0, import_i18n.__)("Determines the order of pages. Pages with the same order value are sorted alphabetically. Negative order values are supported.") }),
-				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_components.__experimentalInputControl, {
-					label: (0, import_i18n.__)("Order"),
+				/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("div", { children: (0, import__wp_global_wp$11.__)("Determines the order of pages. Pages with the same order value are sorted alphabetically. Negative order values are supported.") }),
+				/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$4.__experimentalInputControl, {
+					label: (0, import__wp_global_wp$11.__)("Order"),
 					type: "number",
 					value: typeof item.menu_order === "number" && Number.isInteger(item.menu_order) ? String(item.menu_order) : "",
 					onChange: (value) => {
@@ -545,22 +545,22 @@ function ReorderModal({ items, closeModal, onActionPerformed }) {
 						});
 					}
 				}),
-				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_components.__experimentalHStack, {
+				/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(import__wp_global_wp$4.__experimentalHStack, {
 					justify: "right",
-					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_components.Button, {
+					children: [/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$4.Button, {
 						__next40pxDefaultSize: true,
 						variant: "tertiary",
 						onClick: () => {
 							closeModal?.();
 						},
-						children: (0, import_i18n.__)("Cancel")
-					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_components.Button, {
+						children: (0, import__wp_global_wp$11.__)("Cancel")
+					}), /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$4.Button, {
 						__next40pxDefaultSize: true,
 						variant: "primary",
 						type: "submit",
 						accessibleWhenDisabled: true,
 						disabled: !isValid,
-						children: (0, import_i18n.__)("Save")
+						children: (0, import__wp_global_wp$11.__)("Save")
 					})]
 				})
 			]
@@ -584,41 +584,41 @@ const permanentlyDeletePost = {
 		return status === "trash" || !hasActionLink(item, "wp:action-trash");
 	},
 	RenderModal: ({ items, closeModal, onActionPerformed }) => {
-		const [isBusy, setIsBusy] = (0, import_element.useState)(false);
-		const { createSuccessNotice, createErrorNotice } = (0, import_data.useDispatch)(import_notices.store);
-		const { deleteEntityRecord } = (0, import_data.useDispatch)(import_core_data.store);
-		return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_components.__experimentalVStack, {
+		const [isBusy, setIsBusy] = (0, import__wp_global_wp$3.useState)(false);
+		const { createSuccessNotice, createErrorNotice } = (0, import__wp_global_wp$9.useDispatch)(import__wp_global_wp$7.store);
+		const { deleteEntityRecord } = (0, import__wp_global_wp$9.useDispatch)(import__wp_global_wp$8.store);
+		return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(import__wp_global_wp$4.__experimentalVStack, {
 			spacing: "5",
-			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_components.__experimentalText, { children: items.length > 1 ? (0, import_i18n.sprintf)(
+			children: [/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$4.__experimentalText, { children: items.length > 1 ? (0, import__wp_global_wp$11.sprintf)(
 				/** translators: %d: number of items to delete. */
-				(0, import_i18n._n)("Are you sure you want to permanently delete %d item?", "Are you sure you want to permanently delete %d items?", items.length),
+				(0, import__wp_global_wp$11._n)("Are you sure you want to permanently delete %d item?", "Are you sure you want to permanently delete %d items?", items.length),
 				items.length
-			) : (0, import_i18n.sprintf)(
+			) : (0, import__wp_global_wp$11.sprintf)(
 				/** translators: %s: The item's title. */
-				(0, import_i18n.__)("Are you sure you want to permanently delete \"%s\"?"),
-				(0, import_html_entities.decodeEntities)(getItemTitle(items[0]))
-			) }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_components.__experimentalHStack, {
+				(0, import__wp_global_wp$11.__)("Are you sure you want to permanently delete \"%s\"?"),
+				(0, import__wp_global_wp$10.decodeEntities)(getItemTitle(items[0]))
+			) }), /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(import__wp_global_wp$4.__experimentalHStack, {
 				justify: "right",
-				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_components.Button, {
+				children: [/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$4.Button, {
 					variant: "tertiary",
 					onClick: closeModal,
 					disabled: isBusy,
 					accessibleWhenDisabled: true,
 					__next40pxDefaultSize: true,
-					children: (0, import_i18n.__)("Cancel")
-				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_components.Button, {
+					children: (0, import__wp_global_wp$11.__)("Cancel")
+				}), /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$4.Button, {
 					variant: "primary",
 					onClick: async () => {
 						setIsBusy(true);
 						const promiseResult = await Promise.allSettled(items.map((post) => deleteEntityRecord("postType", post.type, post.id, { force: true }, { throwOnError: true })));
 						if (promiseResult.every(({ status }) => status === "fulfilled")) {
 							let successMessage;
-							if (promiseResult.length === 1) successMessage = (0, import_i18n.sprintf)(
+							if (promiseResult.length === 1) successMessage = (0, import__wp_global_wp$11.sprintf)(
 								/** translators: %s: The posts's title. */
-								(0, import_i18n.__)("\"%s\" permanently deleted."),
+								(0, import__wp_global_wp$11.__)("\"%s\" permanently deleted."),
 								getItemTitle(items[0])
 							);
-							else successMessage = (0, import_i18n.__)("The items were permanently deleted.");
+							else successMessage = (0, import__wp_global_wp$11.__)("The items were permanently deleted.");
 							createSuccessNotice(successMessage, {
 								type: "snackbar",
 								id: "permanently-delete-post-action"
@@ -629,7 +629,7 @@ const permanentlyDeletePost = {
 							if (promiseResult.length === 1) {
 								const typedError = promiseResult[0];
 								if (typedError.reason?.message) errorMessage = typedError.reason.message;
-								else errorMessage = (0, import_i18n.__)("An error occurred while permanently deleting the item.");
+								else errorMessage = (0, import__wp_global_wp$11.__)("An error occurred while permanently deleting the item.");
 							} else {
 								const errorMessages = /* @__PURE__ */ new Set();
 								const failedPromises = promiseResult.filter(({ status }) => status === "rejected");
@@ -637,15 +637,15 @@ const permanentlyDeletePost = {
 									const typedError = failedPromise;
 									if (typedError.reason?.message) errorMessages.add(typedError.reason.message);
 								}
-								if (errorMessages.size === 0) errorMessage = (0, import_i18n.__)("An error occurred while permanently deleting the items.");
-								else if (errorMessages.size === 1) errorMessage = (0, import_i18n.sprintf)(
+								if (errorMessages.size === 0) errorMessage = (0, import__wp_global_wp$11.__)("An error occurred while permanently deleting the items.");
+								else if (errorMessages.size === 1) errorMessage = (0, import__wp_global_wp$11.sprintf)(
 									/** translators: %s: an error message */
-									(0, import_i18n.__)("An error occurred while permanently deleting the items: %s"),
+									(0, import__wp_global_wp$11.__)("An error occurred while permanently deleting the items: %s"),
 									[...errorMessages][0]
 								);
-								else errorMessage = (0, import_i18n.sprintf)(
+								else errorMessage = (0, import__wp_global_wp$11.sprintf)(
 									/** translators: %s: a list of comma separated error messages */
-									(0, import_i18n.__)("Some errors occurred while permanently deleting the items: %s"),
+									(0, import__wp_global_wp$11.__)("Some errors occurred while permanently deleting the items: %s"),
 									[...errorMessages].join(",")
 								);
 							}
@@ -660,7 +660,7 @@ const permanentlyDeletePost = {
 					disabled: isBusy,
 					accessibleWhenDisabled: true,
 					__next40pxDefaultSize: true,
-					children: (0, import_i18n.__)("Delete permanently")
+					children: (0, import__wp_global_wp$11.__)("Delete permanently")
 				})]
 			})]
 		});
@@ -668,7 +668,7 @@ const permanentlyDeletePost = {
 };
 
 // packages/core-actions/build-module/post_type_supports/rename-post/action.mjs
-const { PATTERN_TYPES } = unlock(import_patterns.privateApis);
+const { PATTERN_TYPES } = unlock(import__wp_global_wp$5.privateApis);
 const renamePost = {
 	isEligible(post) {
 		if (post.status === "trash") return false;
@@ -679,9 +679,9 @@ const renamePost = {
 	},
 	RenderModal: ({ items, closeModal, onActionPerformed }) => {
 		const [item] = items;
-		const [title, setTitle] = (0, import_element.useState)(() => getItemTitle(item, ""));
-		const { editEntityRecord, saveEditedEntityRecord } = (0, import_data.useDispatch)(import_core_data.store);
-		const { createSuccessNotice, createErrorNotice } = (0, import_data.useDispatch)(import_notices.store);
+		const [title, setTitle] = (0, import__wp_global_wp$3.useState)(() => getItemTitle(item, ""));
+		const { editEntityRecord, saveEditedEntityRecord } = (0, import__wp_global_wp$9.useDispatch)(import__wp_global_wp$8.store);
+		const { createSuccessNotice, createErrorNotice } = (0, import__wp_global_wp$9.useDispatch)(import__wp_global_wp$7.store);
 		async function onRename(event) {
 			event.preventDefault();
 			try {
@@ -689,37 +689,37 @@ const renamePost = {
 				setTitle("");
 				closeModal?.();
 				await saveEditedEntityRecord("postType", item.type, item.id, { throwOnError: true });
-				createSuccessNotice((0, import_i18n.__)("Name updated"), { type: "snackbar" });
+				createSuccessNotice((0, import__wp_global_wp$11.__)("Name updated"), { type: "snackbar" });
 				onActionPerformed?.(items);
 			} catch (error) {
 				const typedError = error;
-				const errorMessage = typedError.message && typedError.code !== "unknown_error" ? typedError.message : (0, import_i18n.__)("An error occurred while updating the name");
+				const errorMessage = typedError.message && typedError.code !== "unknown_error" ? typedError.message : (0, import__wp_global_wp$11.__)("An error occurred while updating the name");
 				createErrorNotice(errorMessage, { type: "snackbar" });
 			}
 		}
-		return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("form", {
+		return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("form", {
 			onSubmit: onRename,
-			children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_components.__experimentalVStack, {
+			children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(import__wp_global_wp$4.__experimentalVStack, {
 				spacing: "5",
-				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_components.TextControl, {
-					label: (0, import_i18n.__)("Name"),
+				children: [/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$4.TextControl, {
+					label: (0, import__wp_global_wp$11.__)("Name"),
 					value: title,
 					onChange: setTitle,
 					required: true
-				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_components.__experimentalHStack, {
+				}), /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(import__wp_global_wp$4.__experimentalHStack, {
 					justify: "right",
-					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_components.Button, {
+					children: [/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$4.Button, {
 						__next40pxDefaultSize: true,
 						variant: "tertiary",
 						onClick: () => {
 							closeModal?.();
 						},
-						children: (0, import_i18n.__)("Cancel")
-					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_components.Button, {
+						children: (0, import__wp_global_wp$11.__)("Cancel")
+					}), /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$4.Button, {
 						__next40pxDefaultSize: true,
 						variant: "primary",
 						type: "submit",
-						children: (0, import_i18n.__)("Save")
+						children: (0, import__wp_global_wp$11.__)("Save")
 					})]
 				})]
 			})
@@ -727,25 +727,25 @@ const renamePost = {
 	}
 };
 
-// \0wp-global:@wordpress/blocks
-var require_blocks = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+// \0wp-global:wp.blocks
+var require__wp_global_wp$2 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	module.exports = window.wp.blocks;
 }));
 
-// \0wp-global:@wordpress/url
-var require_url = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+// \0wp-global:wp.url
+var require__wp_global_wp$1 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	module.exports = window.wp.url;
 }));
 
-// \0wp-global:@wordpress/api-fetch
-var require_api_fetch = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+// \0wp-global:wp.apiFetch
+var require__wp_global_wp = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	module.exports = window.wp.apiFetch;
 }));
 
 // packages/core-actions/build-module/post_type_supports/reset-post/action.mjs
-var import_blocks = require_blocks();
-var import_url = require_url();
-var import_api_fetch = /* @__PURE__ */ __toESM(require_api_fetch(), 1);
+var import__wp_global_wp = require__wp_global_wp$2();
+var import__wp_global_wp$1 = require__wp_global_wp$1();
+var import__wp_global_wp$2 = /* @__PURE__ */ __toESM(require__wp_global_wp(), 1);
 const isTemplateRevertable = (templateOrTemplatePart) => {
 	if (!templateOrTemplatePart) return false;
 	return templateOrTemplatePart.source === "custom" && (Boolean(templateOrTemplatePart?.plugin) || templateOrTemplatePart?.has_theme_file);
@@ -760,59 +760,59 @@ const isTemplateRevertable = (templateOrTemplatePart) => {
 */
 const revertTemplate = async (template, { allowUndo = true } = {}) => {
 	const noticeId = "edit-site-template-reverted";
-	(0, import_data.dispatch)(import_notices.store).removeNotice(noticeId);
+	(0, import__wp_global_wp$9.dispatch)(import__wp_global_wp$7.store).removeNotice(noticeId);
 	if (!isTemplateRevertable(template)) {
-		(0, import_data.dispatch)(import_notices.store).createErrorNotice((0, import_i18n.__)("This template is not revertable."), { type: "snackbar" });
+		(0, import__wp_global_wp$9.dispatch)(import__wp_global_wp$7.store).createErrorNotice((0, import__wp_global_wp$11.__)("This template is not revertable."), { type: "snackbar" });
 		return;
 	}
 	try {
-		const templateEntityConfig = (0, import_data.select)(import_core_data.store).getEntityConfig("postType", template.type);
+		const templateEntityConfig = (0, import__wp_global_wp$9.select)(import__wp_global_wp$8.store).getEntityConfig("postType", template.type);
 		if (!templateEntityConfig) {
-			(0, import_data.dispatch)(import_notices.store).createErrorNotice((0, import_i18n.__)("The editor has encountered an unexpected error. Please reload."), { type: "snackbar" });
+			(0, import__wp_global_wp$9.dispatch)(import__wp_global_wp$7.store).createErrorNotice((0, import__wp_global_wp$11.__)("The editor has encountered an unexpected error. Please reload."), { type: "snackbar" });
 			return;
 		}
-		const fileTemplatePath = (0, import_url.addQueryArgs)(`${templateEntityConfig.baseURL}/${template.id}`, {
+		const fileTemplatePath = (0, import__wp_global_wp$1.addQueryArgs)(`${templateEntityConfig.baseURL}/${template.id}`, {
 			context: "edit",
 			source: template.origin
 		});
-		const fileTemplate = await (0, import_api_fetch.default)({ path: fileTemplatePath });
+		const fileTemplate = await (0, import__wp_global_wp$2.default)({ path: fileTemplatePath });
 		if (!fileTemplate) {
-			(0, import_data.dispatch)(import_notices.store).createErrorNotice((0, import_i18n.__)("The editor has encountered an unexpected error. Please reload."), { type: "snackbar" });
+			(0, import__wp_global_wp$9.dispatch)(import__wp_global_wp$7.store).createErrorNotice((0, import__wp_global_wp$11.__)("The editor has encountered an unexpected error. Please reload."), { type: "snackbar" });
 			return;
 		}
-		const serializeBlocks = ({ blocks: blocksForSerialization = [] }) => (0, import_blocks.__unstableSerializeAndClean)(blocksForSerialization);
-		const edited = (0, import_data.select)(import_core_data.store).getEditedEntityRecord("postType", template.type, template.id);
-		(0, import_data.dispatch)(import_core_data.store).editEntityRecord("postType", template.type, template.id, {
+		const serializeBlocks = ({ blocks: blocksForSerialization = [] }) => (0, import__wp_global_wp.__unstableSerializeAndClean)(blocksForSerialization);
+		const edited = (0, import__wp_global_wp$9.select)(import__wp_global_wp$8.store).getEditedEntityRecord("postType", template.type, template.id);
+		(0, import__wp_global_wp$9.dispatch)(import__wp_global_wp$8.store).editEntityRecord("postType", template.type, template.id, {
 			content: serializeBlocks,
 			blocks: edited.blocks,
 			source: "custom"
 		}, { undoIgnore: true });
-		const blocks = (0, import_blocks.parse)(fileTemplate?.content?.raw);
-		(0, import_data.dispatch)(import_core_data.store).editEntityRecord("postType", template.type, fileTemplate.id, {
+		const blocks = (0, import__wp_global_wp.parse)(fileTemplate?.content?.raw);
+		(0, import__wp_global_wp$9.dispatch)(import__wp_global_wp$8.store).editEntityRecord("postType", template.type, fileTemplate.id, {
 			content: serializeBlocks,
 			blocks,
 			source: "theme"
 		});
 		if (allowUndo) {
 			const undoRevert = () => {
-				(0, import_data.dispatch)(import_core_data.store).editEntityRecord("postType", template.type, edited.id, {
+				(0, import__wp_global_wp$9.dispatch)(import__wp_global_wp$8.store).editEntityRecord("postType", template.type, edited.id, {
 					content: serializeBlocks,
 					blocks: edited.blocks,
 					source: "custom"
 				});
 			};
-			(0, import_data.dispatch)(import_notices.store).createSuccessNotice((0, import_i18n.__)("Template reset."), {
+			(0, import__wp_global_wp$9.dispatch)(import__wp_global_wp$7.store).createSuccessNotice((0, import__wp_global_wp$11.__)("Template reset."), {
 				type: "snackbar",
 				id: noticeId,
 				actions: [{
-					label: (0, import_i18n.__)("Undo"),
+					label: (0, import__wp_global_wp$11.__)("Undo"),
 					onClick: undoRevert
 				}]
 			});
 		}
 	} catch (error) {
-		const errorMessage = error.message && error.code !== "unknown_error" ? error.message : (0, import_i18n.__)("Template revert failed. Please reload.");
-		(0, import_data.dispatch)(import_notices.store).createErrorNotice(errorMessage, { type: "snackbar" });
+		const errorMessage = error.message && error.code !== "unknown_error" ? error.message : (0, import__wp_global_wp$11.__)("Template revert failed. Please reload.");
+		(0, import__wp_global_wp$9.dispatch)(import__wp_global_wp$7.store).createErrorNotice(errorMessage, { type: "snackbar" });
 	}
 };
 const resetPostAction = {
@@ -821,22 +821,22 @@ const resetPostAction = {
 	},
 	icon: backup_default,
 	RenderModal: ({ items, closeModal, onActionPerformed }) => {
-		const [isBusy, setIsBusy] = (0, import_element.useState)(false);
-		const { saveEditedEntityRecord } = (0, import_data.useDispatch)(import_core_data.store);
-		const { createSuccessNotice, createErrorNotice } = (0, import_data.useDispatch)(import_notices.store);
+		const [isBusy, setIsBusy] = (0, import__wp_global_wp$3.useState)(false);
+		const { saveEditedEntityRecord } = (0, import__wp_global_wp$9.useDispatch)(import__wp_global_wp$8.store);
+		const { createSuccessNotice, createErrorNotice } = (0, import__wp_global_wp$9.useDispatch)(import__wp_global_wp$7.store);
 		const onConfirm = async () => {
 			try {
 				for (const template of items) {
 					await revertTemplate(template, { allowUndo: false });
 					await saveEditedEntityRecord("postType", template.type, template.id);
 				}
-				createSuccessNotice(items.length > 1 ? (0, import_i18n.sprintf)(
+				createSuccessNotice(items.length > 1 ? (0, import__wp_global_wp$11.sprintf)(
 					/** translators: %d: The number of items. */
-					(0, import_i18n.__)("%d items reset."),
+					(0, import__wp_global_wp$11.__)("%d items reset."),
 					items.length
-				) : (0, import_i18n.sprintf)(
+				) : (0, import__wp_global_wp$11.sprintf)(
 					/** translators: %s: The template/part's name. */
-					(0, import_i18n.__)("\"%s\" reset."),
+					(0, import__wp_global_wp$11.__)("\"%s\" reset."),
 					getItemTitle(items[0])
 				), {
 					type: "snackbar",
@@ -844,25 +844,25 @@ const resetPostAction = {
 				});
 			} catch (error) {
 				let fallbackErrorMessage;
-				if (items[0].type === "wp_template") fallbackErrorMessage = items.length === 1 ? (0, import_i18n.__)("An error occurred while reverting the template.") : (0, import_i18n.__)("An error occurred while reverting the templates.");
-				else fallbackErrorMessage = items.length === 1 ? (0, import_i18n.__)("An error occurred while reverting the template part.") : (0, import_i18n.__)("An error occurred while reverting the template parts.");
+				if (items[0].type === "wp_template") fallbackErrorMessage = items.length === 1 ? (0, import__wp_global_wp$11.__)("An error occurred while reverting the template.") : (0, import__wp_global_wp$11.__)("An error occurred while reverting the templates.");
+				else fallbackErrorMessage = items.length === 1 ? (0, import__wp_global_wp$11.__)("An error occurred while reverting the template part.") : (0, import__wp_global_wp$11.__)("An error occurred while reverting the template parts.");
 				const typedError = error;
 				const errorMessage = typedError.message && typedError.code !== "unknown_error" ? typedError.message : fallbackErrorMessage;
 				createErrorNotice(errorMessage, { type: "snackbar" });
 			}
 		};
-		return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_components.__experimentalVStack, {
+		return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(import__wp_global_wp$4.__experimentalVStack, {
 			spacing: "5",
-			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_components.__experimentalText, { children: (0, import_i18n.__)("Reset to default and clear all customizations?") }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_components.__experimentalHStack, {
+			children: [/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$4.__experimentalText, { children: (0, import__wp_global_wp$11.__)("Reset to default and clear all customizations?") }), /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(import__wp_global_wp$4.__experimentalHStack, {
 				justify: "right",
-				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_components.Button, {
+				children: [/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$4.Button, {
 					__next40pxDefaultSize: true,
 					variant: "tertiary",
 					onClick: closeModal,
 					disabled: isBusy,
 					accessibleWhenDisabled: true,
-					children: (0, import_i18n.__)("Cancel")
-				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_components.Button, {
+					children: (0, import__wp_global_wp$11.__)("Cancel")
+				}), /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$4.Button, {
 					__next40pxDefaultSize: true,
 					variant: "primary",
 					onClick: async () => {
@@ -875,7 +875,7 @@ const resetPostAction = {
 					isBusy,
 					disabled: isBusy,
 					accessibleWhenDisabled: true,
-					children: (0, import_i18n.__)("Reset")
+					children: (0, import__wp_global_wp$11.__)("Reset")
 				})]
 			})]
 		});
@@ -889,8 +889,8 @@ const restorePost = {
 		return !isTemplateOrTemplatePart(item) && item.type !== "wp_block" && item.status === "trash" && item.permissions?.update;
 	},
 	async callback(posts, { registry, onActionPerformed }) {
-		const { createSuccessNotice, createErrorNotice } = registry.dispatch(import_notices.store);
-		const { editEntityRecord, saveEditedEntityRecord } = registry.dispatch(import_core_data.store);
+		const { createSuccessNotice, createErrorNotice } = registry.dispatch(import__wp_global_wp$7.store);
+		const { editEntityRecord, saveEditedEntityRecord } = registry.dispatch(import__wp_global_wp$8.store);
 		await Promise.allSettled(posts.map((post) => {
 			return editEntityRecord("postType", post.type, post.id, { status: "draft" });
 		}));
@@ -899,19 +899,19 @@ const restorePost = {
 		}));
 		if (promiseResult.every(({ status }) => status === "fulfilled")) {
 			let successMessage;
-			if (posts.length === 1) successMessage = (0, import_i18n.sprintf)(
+			if (posts.length === 1) successMessage = (0, import__wp_global_wp$11.sprintf)(
 				/** translators: %s: The number of posts. */
-				(0, import_i18n.__)("\"%s\" has been restored."),
+				(0, import__wp_global_wp$11.__)("\"%s\" has been restored."),
 				getItemTitle(posts[0])
 			);
-			else if (posts[0].type === "page") successMessage = (0, import_i18n.sprintf)(
+			else if (posts[0].type === "page") successMessage = (0, import__wp_global_wp$11.sprintf)(
 				/** translators: %d: The number of posts. */
-				(0, import_i18n.__)("%d pages have been restored."),
+				(0, import__wp_global_wp$11.__)("%d pages have been restored."),
 				posts.length
 			);
-			else successMessage = (0, import_i18n.sprintf)(
+			else successMessage = (0, import__wp_global_wp$11.sprintf)(
 				/** translators: %d: The number of posts. */
-				(0, import_i18n.__)("%d posts have been restored."),
+				(0, import__wp_global_wp$11.__)("%d posts have been restored."),
 				posts.length
 			);
 			createSuccessNotice(successMessage, {
@@ -924,7 +924,7 @@ const restorePost = {
 			if (promiseResult.length === 1) {
 				const typedError = promiseResult[0];
 				if (typedError.reason?.message) errorMessage = typedError.reason.message;
-				else errorMessage = (0, import_i18n.__)("An error occurred while restoring the post.");
+				else errorMessage = (0, import__wp_global_wp$11.__)("An error occurred while restoring the post.");
 			} else {
 				const errorMessages = /* @__PURE__ */ new Set();
 				const failedPromises = promiseResult.filter(({ status }) => status === "rejected");
@@ -932,15 +932,15 @@ const restorePost = {
 					const typedError = failedPromise;
 					if (typedError.reason?.message) errorMessages.add(typedError.reason.message);
 				}
-				if (errorMessages.size === 0) errorMessage = (0, import_i18n.__)("An error occurred while restoring the posts.");
-				else if (errorMessages.size === 1) errorMessage = (0, import_i18n.sprintf)(
+				if (errorMessages.size === 0) errorMessage = (0, import__wp_global_wp$11.__)("An error occurred while restoring the posts.");
+				else if (errorMessages.size === 1) errorMessage = (0, import__wp_global_wp$11.sprintf)(
 					/** translators: %s: an error message */
-					(0, import_i18n.__)("An error occurred while restoring the posts: %s"),
+					(0, import__wp_global_wp$11.__)("An error occurred while restoring the posts: %s"),
 					[...errorMessages][0]
 				);
-				else errorMessage = (0, import_i18n.sprintf)(
+				else errorMessage = (0, import__wp_global_wp$11.sprintf)(
 					/** translators: %s: a list of comma separated error messages */
-					(0, import_i18n.__)("Some errors occurred while restoring the posts: %s"),
+					(0, import__wp_global_wp$11.__)("Some errors occurred while restoring the posts: %s"),
 					[...errorMessages].join(",")
 				);
 			}
@@ -968,9 +968,9 @@ const viewPost = {
 const viewPostRevisions = {
 	label(items) {
 		const revisionsCount = items[0]._links?.["version-history"]?.[0]?.count ?? 0;
-		return (0, import_i18n.sprintf)(
+		return (0, import__wp_global_wp$11.sprintf)(
 			/** translators: %d: number of revisions. */
-			(0, import_i18n.__)("View revisions (%d)"),
+			(0, import__wp_global_wp$11.__)("View revisions (%d)"),
 			revisionsCount
 		);
 	},
@@ -982,7 +982,7 @@ const viewPostRevisions = {
 	},
 	callback(posts, { onActionPerformed }) {
 		const post = posts[0];
-		const href = (0, import_url.addQueryArgs)("revision.php", { revision: post?._links?.["predecessor-version"]?.[0]?.id });
+		const href = (0, import__wp_global_wp$1.addQueryArgs)("revision.php", { revision: post?._links?.["predecessor-version"]?.[0]?.id });
 		document.location.href = href;
 		if (onActionPerformed) onActionPerformed(posts);
 	}

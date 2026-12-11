@@ -27,33 +27,33 @@ var __toESM = (mod, isNodeMode, target) => (target = mod != null ? __create(__ge
 	enumerable: true
 }) : target, mod));
 
-// \0wp-global:@wordpress/element
-var require_element = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+// \0wp-global:wp.element
+var require__wp_global_wp$4 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	module.exports = window.wp.element;
 }));
 
-// \0wp-global:@wordpress/i18n
-var require_i18n = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+// \0wp-global:wp.i18n
+var require__wp_global_wp$3 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	module.exports = window.wp.i18n;
 }));
 
-// \0wp-global:@wordpress/api-fetch
-var require_api_fetch = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+// \0wp-global:wp.apiFetch
+var require__wp_global_wp$2 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	module.exports = window.wp.apiFetch;
 }));
 
-// \0wp-global:@wordpress/components
-var require_components = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+// \0wp-global:wp.components
+var require__wp_global_wp$1 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	module.exports = window.wp.components;
 }));
 
-// \0wp-global:react
-var require__wp_global_react = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+// \0wp-global:React
+var require__wp_global_React = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	module.exports = window.React;
 }));
 
 // node_modules/.store/@base-ui/utils@0.5.0-gGk-knFQOMLc7RquzpC70w/node_modules/@base-ui/utils/useRefWithInit.mjs
-var import__wp_global_react = /* @__PURE__ */ __toESM(require__wp_global_react(), 1);
+var import__wp_global_React = /* @__PURE__ */ __toESM(require__wp_global_React(), 1);
 const UNINITIALIZED = {};
 /**
 * A React.useRef() that is initialized with a function. Note that it accepts an optional
@@ -63,7 +63,7 @@ const UNINITIALIZED = {};
 *   const ref = useRefWithInit(sortColumns, columns)
 */
 function useRefWithInit(init, initArg) {
-	const ref = import__wp_global_react.useRef(UNINITIALIZED);
+	const ref = import__wp_global_React.useRef(UNINITIALIZED);
 	if (ref.current === UNINITIALIZED) ref.current = init(initArg);
 	return ref;
 }
@@ -154,7 +154,7 @@ function update(forkRef, refs) {
 }
 
 // node_modules/.store/@base-ui/utils@0.5.0-gGk-knFQOMLc7RquzpC70w/node_modules/@base-ui/utils/reactVersion.mjs
-const majorVersion = parseInt(import__wp_global_react.version, 10);
+const majorVersion = parseInt(import__wp_global_React.version, 10);
 function isReactVersionAtLeast(reactVersionToCheck) {
 	return majorVersion >= reactVersionToCheck;
 }
@@ -164,7 +164,7 @@ function isReactVersionAtLeast(reactVersionToCheck) {
 * Extracts the `ref` from a React element, handling different React versions.
 */
 function getReactElementRef(element) {
-	if (!/*#__PURE__*/ import__wp_global_react.isValidElement(element)) return null;
+	if (!/*#__PURE__*/ import__wp_global_React.isValidElement(element)) return null;
 	const reactElement = element;
 	const propsWithRef = reactElement.props;
 	return (isReactVersionAtLeast(19) ? propsWithRef?.ref : reactElement.ref) ?? null;
@@ -443,8 +443,8 @@ const COMPONENT_IDENTIFIER_PATTERN = /^[A-Z][A-Za-z0-9$]*$/;
 const LOWERCASE_CHARACTER_PATTERN = /[a-z]/;
 function unwrapLazyRenderProp(render) {
 	if (render?.$$typeof !== REACT_LAZY_TYPE) return render;
-	const unwrapped = import__wp_global_react.Children.toArray(render)[0];
-	return /*#__PURE__*/ import__wp_global_react.isValidElement(unwrapped) ? unwrapped : render;
+	const unwrapped = import__wp_global_React.Children.toArray(render)[0];
+	return /*#__PURE__*/ import__wp_global_React.isValidElement(unwrapped) ? unwrapped : render;
 }
 function evaluateRenderProp(element, render, props, state) {
 	if (render) {
@@ -454,12 +454,12 @@ function evaluateRenderProp(element, render, props, state) {
 		}
 		const mergedProps = mergeProps(props, render.props);
 		mergedProps.ref = props.ref;
-		if (!/*#__PURE__*/ import__wp_global_react.isValidElement(render)) throw new Error([
+		if (!/*#__PURE__*/ import__wp_global_React.isValidElement(render)) throw new Error([
 			"Base UI: The `render` prop was provided an invalid React element as `React.isValidElement(render)` is `false`.",
 			"A valid React element must be provided to the `render` prop because it is cloned with props to replace the default element.",
 			"https://base-ui.com/r/invalid-render-prop"
 		].join("\n"));
-		return /*#__PURE__*/ import__wp_global_react.cloneElement(render, mergedProps);
+		return /*#__PURE__*/ import__wp_global_React.cloneElement(render, mergedProps);
 	}
 	return renderTag(element, props);
 }
@@ -471,21 +471,21 @@ function warnIfRenderPropLooksLikeComponent(renderFn) {
 	warn(`The \`render\` prop received a function named \`${functionName}\` that starts with an uppercase letter.`, "This usually means a React component was passed directly as `render={Component}`.", "Base UI calls `render` as a plain function, which can break the Rules of Hooks during reconciliation.", "If this is an intentional render callback, rename it to start with a lowercase letter.", "Use `render={<Component />}` or `render={(props) => <Component {...props} />}` instead.", "https://base-ui.com/r/invalid-render-prop");
 }
 function renderTag(Tag, props) {
-	if (Tag === "button") return /*#__PURE__*/ (0, import__wp_global_react.createElement)("button", {
+	if (Tag === "button") return /*#__PURE__*/ (0, import__wp_global_React.createElement)("button", {
 		type: "button",
 		...props,
 		key: props.key
 	});
-	if (Tag === "img") return /*#__PURE__*/ (0, import__wp_global_react.createElement)("img", {
+	if (Tag === "img") return /*#__PURE__*/ (0, import__wp_global_React.createElement)("img", {
 		alt: "",
 		...props,
 		key: props.key
 	});
-	return /*#__PURE__*/ import__wp_global_react.createElement(Tag, props);
+	return /*#__PURE__*/ import__wp_global_React.createElement(Tag, props);
 }
 
-// \0wp-global:react/jsx-runtime
-var require_jsx_runtime = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+// \0wp-global:ReactJSXRuntime
+var require__wp_global_ReactJSXRuntime = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	module.exports = window.ReactJSXRuntime;
 }));
 
@@ -847,8 +847,8 @@ var focus_module_default = {
 	"outset-ring--focus-within-except-active": "_3ad2c88c126f2bdd__outset-ring--focus-within-except-active"
 };
 
-// \0wp-global:@wordpress/primitives
-var require_primitives = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+// \0wp-global:wp.primitives
+var require__wp_global_wp = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	module.exports = window.wp.primitives;
 }));
 
@@ -969,12 +969,12 @@ var style_module_default$3 = {
 };
 
 // packages/ui/build-module/text/text.mjs
-var import_element = require_element();
+var import__wp_global_wp$4 = require__wp_global_wp$4();
 /**
 * A text component for rendering content with predefined typographic variants.
 * Built on design tokens for consistent typography across the UI.
 */
-const Text = (0, import_element.forwardRef)(function UnforwardedText({ variant = "body-md", render, className, ...props }, ref) {
+const Text = (0, import__wp_global_wp$4.forwardRef)(function UnforwardedText({ variant = "body-md", render, className, ...props }, ref) {
 	return useRender({
 		render,
 		defaultTagName: "span",
@@ -1097,8 +1097,8 @@ var style_module_default$2 = {
 };
 
 // packages/ui/build-module/link/link.mjs
-var import_i18n = require_i18n();
-var import_jsx_runtime = require_jsx_runtime();
+var import__wp_global_wp$3 = require__wp_global_wp$3();
+var import__wp_global_ReactJSXRuntime = require__wp_global_ReactJSXRuntime();
 /**
 * A styled anchor element with support for semantic color tones and an
 * unstyled escape hatch.
@@ -1106,7 +1106,7 @@ var import_jsx_runtime = require_jsx_runtime();
 * See the [Usage Guidelines](https://wordpress.github.io/gutenberg/?path=/docs/design-system-components-button-usage-guidelines--docs)
 * for when to use `Button`, `IconButton`, `Link`, or `ButtonLink`.
 */
-const Link = (0, import_element.forwardRef)(function UnforwardedLink({ children, variant = "default", tone = "brand", openInNewTab = false, target, render, className, ...props }, ref) {
+const Link = (0, import__wp_global_wp$4.forwardRef)(function UnforwardedLink({ children, variant = "default", tone = "brand", openInNewTab = false, target, render, className, ...props }, ref) {
 	const shouldShowNewTabIndicator = openInNewTab || /^_blank$/i.test(target ?? "");
 	return useRender({
 		render,
@@ -1115,15 +1115,15 @@ const Link = (0, import_element.forwardRef)(function UnforwardedLink({ children,
 		props: mergeProps(props, {
 			className: clsx(global_css_defense_module_default.a, resets_module_default["box-sizing"], focus_module_default["outset-ring--focus-except-active"], variant !== "unstyled" && style_module_default$2.link, variant !== "unstyled" && shouldShowNewTabIndicator && style_module_default$2["link-with-icon"], variant !== "unstyled" && style_module_default$2[`is-${tone}`], variant === "unstyled" && style_module_default$2["is-unstyled"], className),
 			target: target ?? (openInNewTab ? "_blank" : void 0),
-			children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [shouldShowNewTabIndicator && variant !== "unstyled" ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+			children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(import__wp_global_ReactJSXRuntime.Fragment, { children: [shouldShowNewTabIndicator && variant !== "unstyled" ? /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("span", {
 				className: style_module_default$2["link-contents"],
 				children
-			}) : children, shouldShowNewTabIndicator && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+			}) : children, shouldShowNewTabIndicator && /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("span", {
 				className: style_module_default$2["link-icon"],
 				role: "img",
 				"aria-label": 
 				/** translators: accessibility text */
-				(0, import_i18n.__)("(opens in a new tab)")
+				(0, import__wp_global_wp$3.__)("(opens in a new tab)")
 			})] })
 		})
 	});
@@ -1248,7 +1248,7 @@ const gapTokens = {
 * A flexible layout component using CSS Flexbox for consistent spacing and alignment.
 * Built on design tokens for predictable spacing values.
 */
-const Stack = (0, import_element.forwardRef)(function UnforwardedStack({ direction, gap, align, justify, wrap, render, ...props }, ref) {
+const Stack = (0, import__wp_global_wp$4.forwardRef)(function UnforwardedStack({ direction, gap, align, justify, wrap, render, ...props }, ref) {
 	const style = {
 		gap: gap && gapTokens[gap],
 		alignItems: align,
@@ -1267,9 +1267,9 @@ const Stack = (0, import_element.forwardRef)(function UnforwardedStack({ directi
 });
 
 // packages/style-runtime/src/index.ts
-var import_api_fetch = /* @__PURE__ */ __toESM(require_api_fetch());
-var import_components = require_components();
-var import_primitives = require_primitives();
+var import__wp_global_wp = /* @__PURE__ */ __toESM(require__wp_global_wp$2());
+var import__wp_global_wp$1 = require__wp_global_wp$1();
+var import__wp_global_wp$2 = require__wp_global_wp();
 const STYLE_HASH_ATTRIBUTE = "data-wp-hash";
 /**
 * Returns the shared style runtime registry.
@@ -1387,11 +1387,11 @@ const RADIUS = 90;
 const CIRCUMFERENCE = 2 * Math.PI * RADIUS;
 function CircleProgress({ percentage, tone }) {
 	const offset = CIRCUMFERENCE * (1 - percentage / 100);
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_primitives.SVG, {
+	return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(import__wp_global_wp$2.SVG, {
 		className: `${circle_progress_module_default.root} ${circle_progress_module_default[tone]}`,
 		viewBox: "0 0 200 200",
 		children: [
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_primitives.Circle, {
+			/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$2.Circle, {
 				r: RADIUS,
 				cx: "100",
 				cy: "100",
@@ -1399,7 +1399,7 @@ function CircleProgress({ percentage, tone }) {
 				strokeDasharray: CIRCUMFERENCE,
 				strokeDashoffset: 0
 			}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_primitives.Circle, {
+			/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$2.Circle, {
 				r: RADIUS,
 				cx: "100",
 				cy: "100",
@@ -1407,7 +1407,7 @@ function CircleProgress({ percentage, tone }) {
 				strokeDasharray: CIRCUMFERENCE,
 				strokeDashoffset: offset
 			}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("text", {
+			/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)("text", {
 				x: "100",
 				y: "100",
 				textAnchor: "middle",
@@ -1451,11 +1451,11 @@ function toneForPercentage(pct) {
 * @param {IssueCounts} counts Aggregated issue counts.
 */
 function statusMessage(counts) {
-	if (counts.recommended + counts.critical <= 0) return (0, import_i18n.__)("Great job! Your site currently passes all site health checks.");
-	if (counts.critical === 1) return (0, import_i18n.__)("Your site has a critical issue that should be addressed as soon as possible to improve its performance and security.");
-	if (counts.critical > 1) return (0, import_i18n.__)("Your site has critical issues that should be addressed as soon as possible to improve its performance and security.");
-	if (counts.recommended === 1) return (0, import_i18n.__)("Your site’s health is looking good, but there is still one thing you can do to improve its performance and security.");
-	return (0, import_i18n.__)("Your site’s health is looking good, but there are still some things you can do to improve its performance and security.");
+	if (counts.recommended + counts.critical <= 0) return (0, import__wp_global_wp$3.__)("Great job! Your site currently passes all site health checks.");
+	if (counts.critical === 1) return (0, import__wp_global_wp$3.__)("Your site has a critical issue that should be addressed as soon as possible to improve its performance and security.");
+	if (counts.critical > 1) return (0, import__wp_global_wp$3.__)("Your site has critical issues that should be addressed as soon as possible to improve its performance and security.");
+	if (counts.recommended === 1) return (0, import__wp_global_wp$3.__)("Your site’s health is looking good, but there is still one thing you can do to improve its performance and security.");
+	return (0, import__wp_global_wp$3.__)("Your site’s health is looking good, but there are still some things you can do to improve its performance and security.");
 }
 /**
 * Builds the href of the dashboard's Site Health page, the same target as
@@ -1470,12 +1470,12 @@ function reviewHref(counts) {
 	return `admin.php?page=dashboard-wp-admin&p=${encodeURIComponent(route)}`;
 }
 function SiteHealth() {
-	const [counts, setCounts] = (0, import_element.useState)(null);
-	const [isLoading, setIsLoading] = (0, import_element.useState)(true);
+	const [counts, setCounts] = (0, import__wp_global_wp$4.useState)(null);
+	const [isLoading, setIsLoading] = (0, import__wp_global_wp$4.useState)(true);
 	const issuesTotal = counts ? counts.recommended + counts.critical : 0;
-	const reviewLabel = (0, import_i18n.sprintf)(
+	const reviewLabel = (0, import__wp_global_wp$3.sprintf)(
 		/** translators: %d: Number of issues to address. */
-		(0, import_i18n._n)("Review %d item", "Review %d items", issuesTotal),
+		(0, import__wp_global_wp$3._n)("Review %d item", "Review %d items", issuesTotal),
 		issuesTotal
 	);
 	const href = counts ? reviewHref(counts) : "";
@@ -1485,9 +1485,9 @@ function SiteHealth() {
 		relevance: "medium",
 		href
 	}] : []);
-	(0, import_element.useEffect)(() => {
+	(0, import__wp_global_wp$4.useEffect)(() => {
 		let ignore = false;
-		const requests = ASYNC_TEST_PATHS.map((path) => (0, import_api_fetch.default)({ path }).catch(() => null));
+		const requests = ASYNC_TEST_PATHS.map((path) => (0, import__wp_global_wp.default)({ path }).catch(() => null));
 		Promise.all(requests).then((results) => {
 			if (ignore) return;
 			const totals = {
@@ -1503,34 +1503,34 @@ function SiteHealth() {
 			ignore = true;
 		};
 	}, []);
-	if (isLoading) return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Stack, {
+	if (isLoading) return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Stack, {
 		className: style_module_default.loading,
 		direction: "column",
 		align: "center",
 		justify: "center",
-		children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_components.Spinner, {})
+		children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$1.Spinner, {})
 	});
 	if (!counts) return null;
 	const total = counts.good + counts.recommended + counts.critical;
 	const percentage = total > 0 ? Math.round(counts.good / total * 100) : 0;
 	const tone = toneForPercentage(percentage);
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Stack, {
+	return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(Stack, {
 		className: style_module_default.root,
 		align: "center",
 		direction: "column",
 		justify: "center",
 		gap: "lg",
 		children: [
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CircleProgress, {
+			/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(CircleProgress, {
 				percentage,
 				tone
 			}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Text, {
+			/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Text, {
 				variant: "body-lg",
 				children: statusMessage(counts)
 			}),
-			issuesTotal > 0 && !hosted && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Link, {
-				render: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(HostLink, { href }),
+			issuesTotal > 0 && !hosted && /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Link, {
+				render: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(HostLink, { href }),
 				children: reviewLabel
 			})
 		]

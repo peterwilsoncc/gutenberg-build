@@ -1,4 +1,4 @@
-(function(exports, react, _wordpress_escape_html, react_dom, react_dom_client) {
+(function(exports) {
 
 "use strict";
 // \0rolldown/runtime.js
@@ -8,6 +8,7 @@
 	var __getOwnPropNames = Object.getOwnPropertyNames;
 	var __getProtoOf = Object.getPrototypeOf;
 	var __hasOwnProp = Object.prototype.hasOwnProperty;
+	var __commonJSMin = (cb, mod) => () => (mod || (cb((mod = { exports: {} }).exports, mod, mod.exports), cb = null), mod.exports);
 	var __copyProps = (to, from, except, desc) => {
 		if (from && typeof from === "object" || typeof from === "function") {
 			for (let key of __getOwnPropNames(from)) {
@@ -27,10 +28,14 @@
 		enumerable: true
 	}) : target, mod));
 
-react_dom = __toESM(react_dom, 1);
+// \0wp-global:React
+	var require__wp_global_React = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+		module.exports = window.React;
+	}));
 
 // packages/element/build-module/react.mjs
-/**
+	var import__wp_global_React = require__wp_global_React();
+	/**
 	* Concatenate two or more React children objects.
 	*
 	* @param childrenArguments - Array of children arguments (array of arrays/strings/objects) to concatenate.
@@ -38,8 +43,8 @@ react_dom = __toESM(react_dom, 1);
 	*/
 	function concatChildren(...childrenArguments) {
 		return childrenArguments.reduce((accumulator, children, i) => {
-			react.Children.forEach(children, (child, j) => {
-				if ((0, react.isValidElement)(child) && typeof child !== "string") child = (0, react.cloneElement)(child, { key: [i, j].join() });
+			import__wp_global_React.Children.forEach(children, (child, j) => {
+				if ((0, import__wp_global_React.isValidElement)(child) && typeof child !== "string") child = (0, import__wp_global_React.cloneElement)(child, { key: [i, j].join() });
 				accumulator.push(child);
 			});
 			return accumulator;
@@ -54,11 +59,11 @@ react_dom = __toESM(react_dom, 1);
 	* @return  The updated children object.
 	*/
 	function switchChildrenNodeName(children, nodeName) {
-		return children && react.Children.map(children, (elt, index) => {
-			if (typeof elt?.valueOf() === "string") return (0, react.createElement)(nodeName, { key: index }, elt);
-			if (!(0, react.isValidElement)(elt)) return elt;
+		return children && import__wp_global_React.Children.map(children, (elt, index) => {
+			if (typeof elt?.valueOf() === "string") return (0, import__wp_global_React.createElement)(nodeName, { key: index }, elt);
+			if (!(0, import__wp_global_React.isValidElement)(elt)) return elt;
 			const { children: childrenProp, ...props } = elt.props;
-			return (0, react.createElement)(nodeName, {
+			return (0, import__wp_global_React.createElement)(nodeName, {
 				key: index,
 				...props
 			}, childrenProp);
@@ -151,7 +156,7 @@ react_dom = __toESM(react_dom, 1);
 		if (!isValidConversionMap(conversionMap)) throw new TypeError("The conversionMap provided is not valid. It must be an object with values that are React Elements");
 		do;
 		while (proceed(conversionMap));
-		return (0, react.createElement)(react.Fragment, null, ...output);
+		return (0, import__wp_global_React.createElement)(import__wp_global_React.Fragment, null, ...output);
 	}
 	/**
 	* Validate conversion map.
@@ -168,7 +173,7 @@ react_dom = __toESM(react_dom, 1);
 	const isValidConversionMap = (conversionMap) => {
 		const isObject = typeof conversionMap === "object" && conversionMap !== null;
 		const values = isObject && Object.values(conversionMap);
-		return isObject && values.length > 0 && values.every((element) => (0, react.isValidElement)(element));
+		return isObject && values.length > 0 && values.every((element) => (0, import__wp_global_React.isValidElement)(element));
 	};
 	/**
 	* This is the iterator over the matches in the string.
@@ -292,7 +297,7 @@ react_dom = __toESM(react_dom, 1);
 		const parent = stack[stack.length - 1];
 		const text = indoc.substr(parent.prevOffset, tokenStart - parent.prevOffset);
 		if (text) parent.children.push(text);
-		parent.children.push((0, react.cloneElement)(element, null, ...children));
+		parent.children.push((0, import__wp_global_React.cloneElement)(element, null, ...children));
 		parent.prevOffset = prevOffset ? prevOffset : tokenStart + tokenLength;
 	}
 	/**
@@ -312,7 +317,7 @@ react_dom = __toESM(react_dom, 1);
 		const text = endOffset ? indoc.substr(prevOffset, endOffset - prevOffset) : indoc.substr(prevOffset);
 		if (text) children.push(text);
 		if (null !== leadingTextStart) output.push(indoc.substr(leadingTextStart, tokenStart - leadingTextStart));
-		output.push((0, react.cloneElement)(element, null, ...children));
+		output.push((0, import__wp_global_React.cloneElement)(element, null, ...children));
 	}
 
 // packages/element/build-module/platform.mjs
@@ -427,8 +432,14 @@ react_dom = __toESM(react_dom, 1);
 		return dotCase(input, __assign({ delimiter: "-" }, options));
 	}
 
+// \0wp-global:wp.escapeHtml
+	var require__wp_global_wp = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+		module.exports = window.wp.escapeHtml;
+	}));
+
 // packages/element/build-module/raw-html.mjs
-/**
+	var import__wp_global_wp = require__wp_global_wp();
+	/**
 	* Component used to render unescaped HTML.
 	*
 	* Note: The `renderElement` serializer will remove the `div` wrapper
@@ -451,10 +462,10 @@ react_dom = __toESM(react_dom, 1);
 	*/
 	function RawHTML({ children, ...props }) {
 		let rawHtml = "";
-		react.Children.toArray(children).forEach((child) => {
+		import__wp_global_React.Children.toArray(children).forEach((child) => {
 			if (typeof child === "string" && child.trim() !== "") rawHtml += child;
 		});
-		return (0, react.createElement)("div", {
+		return (0, import__wp_global_React.createElement)("div", {
 			dangerouslySetInnerHTML: { __html: rawHtml },
 			...props
 		});
@@ -488,13 +499,13 @@ react_dom = __toESM(react_dom, 1);
 	* THE SOFTWARE.
 	*/
 	/** @typedef {React.ReactElement} ReactElement */
-	const Context = (0, react.createContext)(void 0);
+	const Context = (0, import__wp_global_React.createContext)(void 0);
 	Context.displayName = "ElementContext";
 	const { Provider, Consumer } = Context;
-	const ForwardRef = (0, react.forwardRef)(() => {
+	const ForwardRef = (0, import__wp_global_React.forwardRef)(() => {
 		return null;
 	});
-	const Memo = (0, react.memo)(() => {
+	const Memo = (0, import__wp_global_React.memo)(() => {
 		return null;
 	});
 	/**
@@ -928,13 +939,13 @@ react_dom = __toESM(react_dom, 1);
 		if (null === element || void 0 === element || false === element) return "";
 		if (Array.isArray(element)) return renderChildren(element, context, legacyContext);
 		switch (typeof element) {
-			case "string": return (0, _wordpress_escape_html.escapeHTML)(element);
+			case "string": return (0, import__wp_global_wp.escapeHTML)(element);
 			case "number": return element.toString();
 		}
 		const { type, props } = element;
 		switch (type) {
-			case react.StrictMode:
-			case react.Fragment: return renderChildren(props.children, context, legacyContext);
+			case import__wp_global_React.StrictMode:
+			case import__wp_global_React.Fragment: return renderChildren(props.children, context, legacyContext);
 			case RawHTML:
 				const { children, ...wrapperProps } = props;
 				return renderNativeComponent(!Object.keys(wrapperProps).length ? null : "div", {
@@ -954,7 +965,7 @@ react_dom = __toESM(react_dom, 1);
 				const contextValue = context !== void 0 ? context : (type._context || type)._currentValue;
 				return renderElement(props.children(contextValue), context, legacyContext);
 			case ForwardRef.$$typeof: return renderElement(type.render(props), context, legacyContext);
-			case Memo.$$typeof: return renderElement((0, react.createElement)(type.type, props), context, legacyContext);
+			case Memo.$$typeof: return renderElement((0, import__wp_global_React.createElement)(type.type, props), context, legacyContext);
 		}
 		return "";
 	}
@@ -1013,7 +1024,7 @@ react_dom = __toESM(react_dom, 1);
 		let result = "";
 		for (const key in props) {
 			const attribute = getNormalAttributeName(key);
-			if (!(0, _wordpress_escape_html.isValidAttributeName)(attribute)) continue;
+			if (!(0, import__wp_global_wp.isValidAttributeName)(attribute)) continue;
 			let value = getNormalAttributeValue(key, props[key]);
 			if (!ATTRIBUTES_TYPES.has(typeof value)) continue;
 			if (isInternalAttribute(key)) continue;
@@ -1023,7 +1034,7 @@ react_dom = __toESM(react_dom, 1);
 			if (typeof value === "boolean" && !isMeaningfulAttribute) continue;
 			result += " " + attribute;
 			if (isBooleanAttribute) continue;
-			if (typeof value === "string") value = (0, _wordpress_escape_html.escapeAttribute)(value);
+			if (typeof value === "string") value = (0, import__wp_global_wp.escapeAttribute)(value);
 			result += "=\"" + value + "\"";
 		}
 		return result;
@@ -1048,8 +1059,14 @@ react_dom = __toESM(react_dom, 1);
 		return result;
 	}
 
+// \0wp-global:ReactDOM
+	var require__wp_global_ReactDOM = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+		module.exports = window.ReactDOM;
+	}));
+
 // packages/element/build-module/react-platform.mjs
-	const { createPortal, flushSync, findDOMNode, render, hydrate, unmountComponentAtNode } = react_dom;
+	var import__wp_global_ReactDOM = /* @__PURE__ */ __toESM(require__wp_global_ReactDOM(), 1);
+	const { createPortal, flushSync, findDOMNode, render, hydrate, unmountComponentAtNode } = import__wp_global_ReactDOM;
 
 // packages/element/build-module/utils.mjs
 /**
@@ -1064,213 +1081,53 @@ react_dom = __toESM(react_dom, 1);
 		return !element;
 	};
 
-Object.defineProperty(exports, "Children", {
-  enumerable: true,
-  get: function () {
-    return react.Children;
-  }
-});
-Object.defineProperty(exports, "Component", {
-  enumerable: true,
-  get: function () {
-    return react.Component;
-  }
-});
-Object.defineProperty(exports, "Fragment", {
-  enumerable: true,
-  get: function () {
-    return react.Fragment;
-  }
-});
+exports.Children = import__wp_global_React.Children;
+exports.Component = import__wp_global_React.Component;
+exports.Fragment = import__wp_global_React.Fragment;
 exports.Platform = Platform;
-Object.defineProperty(exports, "PureComponent", {
-  enumerable: true,
-  get: function () {
-    return react.PureComponent;
-  }
-});
+exports.PureComponent = import__wp_global_React.PureComponent;
 exports.RawHTML = RawHTML;
-Object.defineProperty(exports, "StrictMode", {
-  enumerable: true,
-  get: function () {
-    return react.StrictMode;
-  }
-});
-Object.defineProperty(exports, "Suspense", {
-  enumerable: true,
-  get: function () {
-    return react.Suspense;
-  }
-});
-Object.defineProperty(exports, "cloneElement", {
-  enumerable: true,
-  get: function () {
-    return react.cloneElement;
-  }
-});
+exports.StrictMode = import__wp_global_React.StrictMode;
+exports.Suspense = import__wp_global_React.Suspense;
+exports.cloneElement = import__wp_global_React.cloneElement;
 exports.concatChildren = concatChildren;
-Object.defineProperty(exports, "createContext", {
-  enumerable: true,
-  get: function () {
-    return react.createContext;
-  }
-});
-Object.defineProperty(exports, "createElement", {
-  enumerable: true,
-  get: function () {
-    return react.createElement;
-  }
-});
+exports.createContext = import__wp_global_React.createContext;
+exports.createElement = import__wp_global_React.createElement;
 exports.createInterpolateElement = createInterpolateElement;
 exports.createPortal = createPortal;
-Object.defineProperty(exports, "createRef", {
-  enumerable: true,
-  get: function () {
-    return react.createRef;
-  }
-});
-Object.defineProperty(exports, "createRoot", {
-  enumerable: true,
-  get: function () {
-    return react_dom_client.createRoot;
-  }
-});
+exports.createRef = import__wp_global_React.createRef;
+exports.createRoot = import__wp_global_ReactDOM.createRoot;
 exports.findDOMNode = findDOMNode;
 exports.flushSync = flushSync;
-Object.defineProperty(exports, "forwardRef", {
-  enumerable: true,
-  get: function () {
-    return react.forwardRef;
-  }
-});
+exports.forwardRef = import__wp_global_React.forwardRef;
 exports.hydrate = hydrate;
-Object.defineProperty(exports, "hydrateRoot", {
-  enumerable: true,
-  get: function () {
-    return react_dom_client.hydrateRoot;
-  }
-});
+exports.hydrateRoot = import__wp_global_ReactDOM.hydrateRoot;
 exports.isEmptyElement = isEmptyElement;
-Object.defineProperty(exports, "isValidElement", {
-  enumerable: true,
-  get: function () {
-    return react.isValidElement;
-  }
-});
-Object.defineProperty(exports, "lazy", {
-  enumerable: true,
-  get: function () {
-    return react.lazy;
-  }
-});
-Object.defineProperty(exports, "memo", {
-  enumerable: true,
-  get: function () {
-    return react.memo;
-  }
-});
+exports.isValidElement = import__wp_global_React.isValidElement;
+exports.lazy = import__wp_global_React.lazy;
+exports.memo = import__wp_global_React.memo;
 exports.render = render;
 exports.renderToString = renderElement;
-Object.defineProperty(exports, "startTransition", {
-  enumerable: true,
-  get: function () {
-    return react.startTransition;
-  }
-});
+exports.startTransition = import__wp_global_React.startTransition;
 exports.switchChildrenNodeName = switchChildrenNodeName;
 exports.unmountComponentAtNode = unmountComponentAtNode;
-Object.defineProperty(exports, "useCallback", {
-  enumerable: true,
-  get: function () {
-    return react.useCallback;
-  }
-});
-Object.defineProperty(exports, "useContext", {
-  enumerable: true,
-  get: function () {
-    return react.useContext;
-  }
-});
-Object.defineProperty(exports, "useDebugValue", {
-  enumerable: true,
-  get: function () {
-    return react.useDebugValue;
-  }
-});
-Object.defineProperty(exports, "useDeferredValue", {
-  enumerable: true,
-  get: function () {
-    return react.useDeferredValue;
-  }
-});
-Object.defineProperty(exports, "useEffect", {
-  enumerable: true,
-  get: function () {
-    return react.useEffect;
-  }
-});
-Object.defineProperty(exports, "useId", {
-  enumerable: true,
-  get: function () {
-    return react.useId;
-  }
-});
-Object.defineProperty(exports, "useImperativeHandle", {
-  enumerable: true,
-  get: function () {
-    return react.useImperativeHandle;
-  }
-});
-Object.defineProperty(exports, "useInsertionEffect", {
-  enumerable: true,
-  get: function () {
-    return react.useInsertionEffect;
-  }
-});
-Object.defineProperty(exports, "useLayoutEffect", {
-  enumerable: true,
-  get: function () {
-    return react.useLayoutEffect;
-  }
-});
-Object.defineProperty(exports, "useMemo", {
-  enumerable: true,
-  get: function () {
-    return react.useMemo;
-  }
-});
-Object.defineProperty(exports, "useReducer", {
-  enumerable: true,
-  get: function () {
-    return react.useReducer;
-  }
-});
-Object.defineProperty(exports, "useRef", {
-  enumerable: true,
-  get: function () {
-    return react.useRef;
-  }
-});
-Object.defineProperty(exports, "useState", {
-  enumerable: true,
-  get: function () {
-    return react.useState;
-  }
-});
-Object.defineProperty(exports, "useSyncExternalStore", {
-  enumerable: true,
-  get: function () {
-    return react.useSyncExternalStore;
-  }
-});
-Object.defineProperty(exports, "useTransition", {
-  enumerable: true,
-  get: function () {
-    return react.useTransition;
-  }
-});
+exports.useCallback = import__wp_global_React.useCallback;
+exports.useContext = import__wp_global_React.useContext;
+exports.useDebugValue = import__wp_global_React.useDebugValue;
+exports.useDeferredValue = import__wp_global_React.useDeferredValue;
+exports.useEffect = import__wp_global_React.useEffect;
+exports.useId = import__wp_global_React.useId;
+exports.useImperativeHandle = import__wp_global_React.useImperativeHandle;
+exports.useInsertionEffect = import__wp_global_React.useInsertionEffect;
+exports.useLayoutEffect = import__wp_global_React.useLayoutEffect;
+exports.useMemo = import__wp_global_React.useMemo;
+exports.useReducer = import__wp_global_React.useReducer;
+exports.useRef = import__wp_global_React.useRef;
+exports.useState = import__wp_global_React.useState;
+exports.useSyncExternalStore = import__wp_global_React.useSyncExternalStore;
+exports.useTransition = import__wp_global_React.useTransition;
 Object.defineProperty(exports, '__esModule', { value: true });
 (window.wp ||= {}).element = exports;
 return exports;
-})({}, window.React, window.wp.escapeHtml, window.ReactDOM, window.ReactDOM);
+})({});
 //# sourceMappingURL=index.js.map

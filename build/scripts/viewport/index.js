@@ -1,8 +1,9 @@
-(function(exports, _wordpress_compose, _wordpress_data, _wordpress_element) {
+(function(exports) {
 
 "use strict";
 // \0rolldown/runtime.js
 	var __defProp = Object.defineProperty;
+	var __commonJSMin = (cb, mod) => () => (mod || (cb((mod = { exports: {} }).exports, mod, mod.exports), cb = null), mod.exports);
 	var __exportAll = (all, flags) => {
 		let target = Object.setPrototypeOf({}, null);
 		for (var name in all) {
@@ -17,8 +18,20 @@
 		return flags & 2 ? target : Object.preventExtensions(target);
 	};
 
+// \0wp-global:wp.compose
+	var require__wp_global_wp$2 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+		module.exports = window.wp.compose;
+	}));
+
+// \0wp-global:wp.data
+	var require__wp_global_wp$1 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+		module.exports = window.wp.data;
+	}));
+
 // packages/viewport/build-module/store/reducer.mjs
-/**
+	var import__wp_global_wp$1 = require__wp_global_wp$2();
+	var import__wp_global_wp$2 = require__wp_global_wp$1();
+	/**
 	* Reducer returning the viewport state, as keys of breakpoint queries with
 	* boolean value representing whether query is matched.
 	*
@@ -97,12 +110,12 @@
 	*
 	* @see https://github.com/WordPress/gutenberg/blob/HEAD/packages/data/README.md#createReduxStore
 	*/
-	const store = (0, _wordpress_data.createReduxStore)("core/viewport", {
+	const store = (0, import__wp_global_wp$2.createReduxStore)("core/viewport", {
 		reducer,
 		actions: actions_exports,
 		selectors: selectors_exports
 	});
-	(0, _wordpress_data.register)(store);
+	(0, import__wp_global_wp$2.register)(store);
 
 // packages/viewport/build-module/listener.mjs
 	const addDimensionsEventListener = (breakpoints, operators) => {
@@ -110,9 +123,9 @@
 		* Callback invoked when media query state should be updated. Is invoked a
 		* maximum of one time per call stack.
 		*/
-		const setIsMatching = (0, _wordpress_compose.debounce)(() => {
+		const setIsMatching = (0, import__wp_global_wp$1.debounce)(() => {
 			const values = Object.fromEntries(queries.map(([key, query]) => [key, query.matches]));
-			(0, _wordpress_data.dispatch)(store).setIsMatching(values);
+			(0, import__wp_global_wp$2.dispatch)(store).setIsMatching(values);
 		}, 0, { leading: true });
 		/**
 		* Hash of breakpoint names with generated MediaQueryList for corresponding
@@ -134,8 +147,14 @@
 		setIsMatching.flush();
 	};
 
+// \0wp-global:wp.element
+	var require__wp_global_wp = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+		module.exports = window.wp.element;
+	}));
+
 // packages/viewport/build-module/with-viewport-match.mjs
-/**
+	var import__wp_global_wp = require__wp_global_wp();
+	/**
 	* Higher-order component creator, creating a new component which renders with
 	* the given prop names, where the value passed to the underlying component is
 	* the result of the query assigned as the object's value.
@@ -166,12 +185,12 @@
 				breakpointName = operator;
 				operator = ">=";
 			}
-			return [key, (0, _wordpress_compose.useViewportMatch)(breakpointName, operator)];
+			return [key, (0, import__wp_global_wp$1.useViewportMatch)(breakpointName, operator)];
 		}));
-		return (0, _wordpress_compose.createHigherOrderComponent)((WrappedComponent) => {
+		return (0, import__wp_global_wp$1.createHigherOrderComponent)((WrappedComponent) => {
 			return function WithViewportMatch(props) {
 				const queriesResult = useViewPortQueriesResult();
-				return (0, _wordpress_element.createElement)(WrappedComponent, {
+				return (0, import__wp_global_wp.createElement)(WrappedComponent, {
 					...props,
 					...queriesResult
 				});
@@ -200,7 +219,7 @@
 	*
 	* @return Higher-order component.
 	*/
-	const ifViewportMatches = (query) => (0, _wordpress_compose.createHigherOrderComponent)((0, _wordpress_compose.compose)([withViewportMatch({ isViewportMatch: query }), (0, _wordpress_compose.ifCondition)((props) => props.isViewportMatch)]), "ifViewportMatches");
+	const ifViewportMatches = (query) => (0, import__wp_global_wp$1.createHigherOrderComponent)((0, import__wp_global_wp$1.compose)([withViewportMatch({ isViewportMatch: query }), (0, import__wp_global_wp$1.ifCondition)((props) => props.isViewportMatch)]), "ifViewportMatches");
 
 // packages/viewport/build-module/index.mjs
 	addDimensionsEventListener({
@@ -221,5 +240,5 @@ exports.withViewportMatch = withViewportMatch;
 Object.defineProperty(exports, '__esModule', { value: true });
 (window.wp ||= {}).viewport = exports;
 return exports;
-})({}, window.wp.compose, window.wp.data, window.wp.element);
+})({});
 //# sourceMappingURL=index.js.map

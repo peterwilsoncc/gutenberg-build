@@ -1,4 +1,4 @@
-(function(exports, _wordpress_api_fetch) {
+(function(exports) {
 
 "use strict";
 // \0rolldown/runtime.js
@@ -8,6 +8,7 @@
 	var __getOwnPropNames = Object.getOwnPropertyNames;
 	var __getProtoOf = Object.getPrototypeOf;
 	var __hasOwnProp = Object.prototype.hasOwnProperty;
+	var __commonJSMin = (cb, mod) => () => (mod || (cb((mod = { exports: {} }).exports, mod, mod.exports), cb = null), mod.exports);
 	var __copyProps = (to, from, except, desc) => {
 		if (from && typeof from === "object" || typeof from === "function") {
 			for (let key of __getOwnPropNames(from)) {
@@ -27,10 +28,14 @@
 		enumerable: true
 	}) : target, mod));
 
-_wordpress_api_fetch = __toESM(_wordpress_api_fetch, 1);
+// \0wp-global:wp.apiFetch
+	var require__wp_global_wp = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+		module.exports = window.wp.apiFetch;
+	}));
 
 // packages/preferences-persistence/build-module/create/debounce-async.mjs
-/**
+	var import__wp_global_wp = /* @__PURE__ */ __toESM(require__wp_global_wp(), 1);
+	/**
 	* Performs a leading edge debounce of async functions.
 	*
 	* If three functions are throttled at the same time:
@@ -237,10 +242,10 @@ _wordpress_api_fetch = __toESM(_wordpress_api_fetch, 1);
 	*/
 	function create({ preloadedData, localStorageRestoreKey = "WP_PREFERENCES_RESTORE_DATA", requestDebounceMS = 2500 } = {}) {
 		let cache = isPreferencesData(preloadedData) ? preloadedData : void 0;
-		const debouncedApiFetch = debounceAsync(_wordpress_api_fetch.default, requestDebounceMS);
+		const debouncedApiFetch = debounceAsync(import__wp_global_wp.default, requestDebounceMS);
 		async function get() {
 			if (cache) return cache;
-			const user = await (0, _wordpress_api_fetch.default)({ path: "/wp/v2/users/me?context=edit" });
+			const user = await (0, import__wp_global_wp.default)({ path: "/wp/v2/users/me?context=edit" });
 			cache = getNewestData(user?.meta?.persisted_preferences, localStorageRestoreKey) ?? {};
 			return cache;
 		}
@@ -734,5 +739,5 @@ exports.create = create;
 Object.defineProperty(exports, '__esModule', { value: true });
 (window.wp ||= {}).preferencesPersistence = exports;
 return exports;
-})({}, window.wp.apiFetch);
+})({});
 //# sourceMappingURL=index.js.map

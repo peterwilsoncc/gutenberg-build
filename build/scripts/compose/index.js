@@ -1,4 +1,4 @@
-(function(exports, _wordpress_private_apis, react_jsx_runtime, _wordpress_is_shallow_equal, _wordpress_element, _wordpress_deprecated, _wordpress_dom, _wordpress_keycodes, _wordpress_undo_manager, _wordpress_priority_queue) {
+(function(exports) {
 
 "use strict";
 // \0rolldown/runtime.js
@@ -28,10 +28,14 @@
 		enumerable: true
 	}) : target, mod));
 
-_wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
+// \0wp-global:wp.privateApis
+	var require__wp_global_wp$7 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+		module.exports = window.wp.privateApis;
+	}));
 
 // packages/compose/build-module/lock-unlock.mjs
-	const { lock, unlock } = (0, _wordpress_private_apis.__dangerousOptInToUnstableAPIsOnlyForCoreModules)("I acknowledge private features are not for use in themes or plugins and doing so will break in the next version of WordPress.", "@wordpress/compose");
+	var import__wp_global_wp$7 = require__wp_global_wp$7();
+	const { lock, unlock } = (0, import__wp_global_wp$7.__dangerousOptInToUnstableAPIsOnlyForCoreModules)("I acknowledge private features are not for use in themes or plugins and doing so will break in the next version of WordPress.", "@wordpress/compose");
 
 // packages/compose/build-module/utils/subscribe-delegated-listener/index.mjs
 /**
@@ -291,8 +295,14 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 		return `${pascalCase(name ?? "")}(${inner})`;
 	};
 
+// \0wp-global:ReactJSXRuntime
+	var require__wp_global_ReactJSXRuntime = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+		module.exports = window.ReactJSXRuntime;
+	}));
+
 // packages/compose/build-module/higher-order/if-condition/index.mjs
-/**
+	var import__wp_global_ReactJSXRuntime = require__wp_global_ReactJSXRuntime();
+	/**
 	* Higher-order component creator, creating a new component which renders if
 	* the given condition is satisfied or with the given optional prop name.
 	*
@@ -312,33 +322,51 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 	function ifCondition(predicate) {
 		return createHigherOrderComponent((WrappedComponent) => (props) => {
 			if (!predicate(props)) return null;
-			return /* @__PURE__ */ (0, react_jsx_runtime.jsx)(WrappedComponent, { ...props });
+			return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(WrappedComponent, { ...props });
 		}, "ifCondition");
 	}
 
+// \0wp-global:wp.isShallowEqual
+	var require__wp_global_wp$6 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+		module.exports = window.wp.isShallowEqual;
+	}));
+
+// \0wp-global:wp.element
+	var require__wp_global_wp$5 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+		module.exports = window.wp.element;
+	}));
+
+// \0wp-global:wp.deprecated
+	var require__wp_global_wp$4 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+		module.exports = window.wp.deprecated;
+	}));
+
 // packages/compose/build-module/higher-order/pure/index.mjs
-/**
+	var import__wp_global_wp$4 = require__wp_global_wp$6();
+	var import__wp_global_wp$5 = require__wp_global_wp$5();
+	var import__wp_global_wp$6 = /* @__PURE__ */ __toESM(require__wp_global_wp$4(), 1);
+	/**
 	* Given a component returns the enhanced component augmented with a component
 	* only re-rendering when its props/state change
 	*
 	* @deprecated Use `memo` or `PureComponent` instead.
 	*/
 	const pure = createHigherOrderComponent(function(WrappedComponent) {
-		(0, _wordpress_deprecated.default)("wp.compose.pure", {
+		(0, import__wp_global_wp$6.default)("wp.compose.pure", {
 			since: "7.1",
 			alternative: "Use `memo` or `PureComponent` instead"
 		});
-		if (WrappedComponent.prototype instanceof _wordpress_element.Component) return class extends WrappedComponent {
+		if (WrappedComponent.prototype instanceof import__wp_global_wp$5.Component) return class extends WrappedComponent {
 			shouldComponentUpdate(nextProps, nextState) {
-				return !(0, _wordpress_is_shallow_equal.isShallowEqual)(nextProps, this.props) || !(0, _wordpress_is_shallow_equal.isShallowEqual)(nextState, this.state);
+				return !(0, import__wp_global_wp$4.isShallowEqual)(nextProps, this.props) || !(0, import__wp_global_wp$4.isShallowEqual)(nextState, this.state);
 			}
 		};
-		return class extends _wordpress_element.Component {
+		return class extends import__wp_global_wp$5.Component {
 			shouldComponentUpdate(nextProps) {
-				return !(0, _wordpress_is_shallow_equal.isShallowEqual)(nextProps, this.props);
+				return !(0, import__wp_global_wp$4.isShallowEqual)(nextProps, this.props);
 			}
 			render() {
-				return /* @__PURE__ */ (0, react_jsx_runtime.jsx)(WrappedComponent, { ...this.props });
+				return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(WrappedComponent, { ...this.props });
 			}
 		};
 	}, "pure");
@@ -398,12 +426,12 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 	* @return Higher-order component.
 	*/
 	function withGlobalEvents(eventTypesToHandlers) {
-		(0, _wordpress_deprecated.default)("wp.compose.withGlobalEvents", {
+		(0, import__wp_global_wp$6.default)("wp.compose.withGlobalEvents", {
 			since: "5.7",
 			alternative: "useEffect"
 		});
 		return createHigherOrderComponent((WrappedComponent) => {
-			class Wrapper extends _wordpress_element.Component {
+			class Wrapper extends import__wp_global_wp$5.Component {
 				constructor(props) {
 					super(props);
 					this.handleEvent = this.handleEvent.bind(this);
@@ -428,14 +456,14 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 					if (this.props.forwardedRef) this.props.forwardedRef(el);
 				}
 				render() {
-					return /* @__PURE__ */ (0, react_jsx_runtime.jsx)(WrappedComponent, {
+					return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(WrappedComponent, {
 						...this.props.ownProps,
 						ref: this.handleRef
 					});
 				}
 			}
-			return (0, _wordpress_element.forwardRef)((props, ref) => {
-				return /* @__PURE__ */ (0, react_jsx_runtime.jsx)(Wrapper, {
+			return (0, import__wp_global_wp$5.forwardRef)((props, ref) => {
+				return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Wrapper, {
 					ownProps: props,
 					forwardedRef: ref
 				});
@@ -465,7 +493,7 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 	* @return The unique instance id.
 	*/
 	function useInstanceId(object, prefix, preferredId) {
-		return (0, _wordpress_element.useMemo)(() => {
+		return (0, import__wp_global_wp$5.useMemo)(() => {
 			if (preferredId) return preferredId;
 			const id = createId(object);
 			return prefix ? `${prefix}-${id}` : id;
@@ -483,7 +511,7 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 	const withInstanceId = createHigherOrderComponent((WrappedComponent) => {
 		return (props) => {
 			const instanceId = useInstanceId(WrappedComponent);
-			return /* @__PURE__ */ (0, react_jsx_runtime.jsx)(WrappedComponent, {
+			return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(WrappedComponent, {
 				...props,
 				instanceId
 			});
@@ -496,7 +524,7 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 	* that ought to be bound to a component's lifecycle.
 	*/
 	const withSafeTimeout = createHigherOrderComponent((OriginalComponent) => {
-		return class WrappedComponent extends _wordpress_element.Component {
+		return class WrappedComponent extends import__wp_global_wp$5.Component {
 			timeouts;
 			constructor(props) {
 				super(props);
@@ -520,7 +548,7 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 				this.timeouts = this.timeouts.filter((timeoutId) => timeoutId !== id);
 			}
 			render() {
-				return /* @__PURE__ */ (0, react_jsx_runtime.jsx)(OriginalComponent, {
+				return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(OriginalComponent, {
 					...this.props,
 					setTimeout: this.setTimeout,
 					clearTimeout: this.clearTimeout
@@ -531,20 +559,20 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 
 // packages/compose/build-module/higher-order/with-state/index.mjs
 	function createWithState(initialState) {
-		(0, _wordpress_deprecated.default)("wp.compose.withState", {
+		(0, import__wp_global_wp$6.default)("wp.compose.withState", {
 			since: "5.8",
 			alternative: "wp.element.useState"
 		});
 		return createHigherOrderComponent((OriginalComponent) => {
 			const Inner = OriginalComponent;
-			return class WrappedComponent extends _wordpress_element.Component {
+			return class WrappedComponent extends import__wp_global_wp$5.Component {
 				constructor(props) {
 					super(props);
 					this.setState = this.setState.bind(this);
 					this.state = initialState;
 				}
 				render() {
-					return /* @__PURE__ */ (0, react_jsx_runtime.jsx)(Inner, {
+					return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Inner, {
 						...this.props,
 						...this.state,
 						setState: this.setState
@@ -557,8 +585,14 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 		return createWithState(initialState);
 	}
 
+// \0wp-global:wp.dom
+	var require__wp_global_wp$3 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+		module.exports = window.wp.dom;
+	}));
+
 // packages/compose/build-module/hooks/use-ref-effect/index.mjs
-/**
+	var import__wp_global_wp$3 = require__wp_global_wp$3();
+	/**
 	* Effect-like ref callback. Just like with `useEffect`, this allows you to
 	* return a cleanup function to be run if the ref changes or one of the
 	* dependencies changes. The ref is provided as an argument to the callback
@@ -578,8 +612,8 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 	* @return Ref callback.
 	*/
 	function useRefEffect(callback, dependencies) {
-		const cleanupRef = (0, _wordpress_element.useRef)(void 0);
-		return (0, _wordpress_element.useCallback)((node) => {
+		const cleanupRef = (0, import__wp_global_wp$5.useRef)(void 0);
+		return (0, import__wp_global_wp$5.useCallback)((node) => {
 			if (node) cleanupRef.current = callback(node);
 			else if (cleanupRef.current) cleanupRef.current();
 		}, dependencies);
@@ -613,14 +647,14 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 				const { key, shiftKey, target } = event;
 				if (key !== "Tab") return;
 				const action = shiftKey ? "findPrevious" : "findNext";
-				const nextElement = _wordpress_dom.focus.tabbable[action](target) || null;
+				const nextElement = import__wp_global_wp$3.focus.tabbable[action](target) || null;
 				if (target.contains(nextElement)) {
 					event.preventDefault();
 					nextElement?.focus();
 					return;
 				}
 				if (node.contains(nextElement)) return;
-				if (!_wordpress_dom.focus.tabbable.find(node).length) {
+				if (!import__wp_global_wp$3.focus.tabbable.find(node).length) {
 					event.preventDefault();
 					return;
 				}
@@ -687,8 +721,8 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 	* @return   A ref to assign to the target element.
 	*/
 	function useUpdatedRef(value) {
-		const ref = (0, _wordpress_element.useRef)(value);
-		(0, _wordpress_element.useLayoutEffect)(() => {
+		const ref = (0, import__wp_global_wp$5.useRef)(value);
+		(0, import__wp_global_wp$5.useLayoutEffect)(() => {
 			ref.current = value;
 		}, [value]);
 		return ref;
@@ -740,12 +774,12 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 	*           timeout.
 	*/
 	function useCopyOnClick(ref, text, timeout = 4e3) {
-		(0, _wordpress_deprecated.default)("wp.compose.useCopyOnClick", {
+		(0, import__wp_global_wp$6.default)("wp.compose.useCopyOnClick", {
 			since: "5.8",
 			alternative: "wp.compose.useCopyToClipboard"
 		});
-		const [hasCopied, setHasCopied] = (0, _wordpress_element.useState)(false);
-		(0, _wordpress_element.useEffect)(() => {
+		const [hasCopied, setHasCopied] = (0, import__wp_global_wp$5.useState)(false);
+		(0, import__wp_global_wp$5.useEffect)(() => {
 			let isActive = true;
 			let timeoutId;
 			if (!ref.current) return;
@@ -782,8 +816,14 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 		return hasCopied;
 	}
 
+// \0wp-global:wp.keycodes
+	var require__wp_global_wp$2 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+		module.exports = window.wp.keycodes;
+	}));
+
 // packages/compose/build-module/hooks/use-focus-on-mount/index.mjs
-/**
+	var import__wp_global_wp$2 = require__wp_global_wp$2();
+	/**
 	* Determines focus behavior when the element mounts.
 	*
 	* @param focusOnMount Behavioral mode. Defaults to `"firstElement"` which focuses the
@@ -808,7 +848,7 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 	* ```
 	*/
 	function useFocusOnMount(focusOnMount = "firstElement") {
-		const focusOnMountRef = (0, _wordpress_element.useRef)(focusOnMount);
+		const focusOnMountRef = (0, import__wp_global_wp$5.useRef)(focusOnMount);
 		/**
 		* Sets focus on a DOM element.
 		*
@@ -817,7 +857,7 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 		const setFocus = (target) => {
 			target.focus({ preventScroll: true });
 		};
-		(0, _wordpress_element.useEffect)(() => {
+		(0, import__wp_global_wp$5.useEffect)(() => {
 			focusOnMountRef.current = focusOnMount;
 		}, [focusOnMount]);
 		return useRefEffect((node) => {
@@ -835,7 +875,7 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 						return;
 					}
 				}
-				const firstTabbable = _wordpress_dom.focus.tabbable.find(node)[0];
+				const firstTabbable = import__wp_global_wp$3.focus.tabbable.find(node)[0];
 				if (firstTabbable) setFocus(firstTabbable);
 			}, 0);
 			return () => {
@@ -869,13 +909,13 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 	* ```
 	*/
 	function useFocusReturn(onFocusReturn) {
-		const ref = (0, _wordpress_element.useRef)(null);
-		const focusedBeforeMountRef = (0, _wordpress_element.useRef)(null);
-		const onFocusReturnRef = (0, _wordpress_element.useRef)(onFocusReturn);
-		(0, _wordpress_element.useEffect)(() => {
+		const ref = (0, import__wp_global_wp$5.useRef)(null);
+		const focusedBeforeMountRef = (0, import__wp_global_wp$5.useRef)(null);
+		const onFocusReturnRef = (0, import__wp_global_wp$5.useRef)(onFocusReturn);
+		(0, import__wp_global_wp$5.useEffect)(() => {
 			onFocusReturnRef.current = onFocusReturn;
 		}, [onFocusReturn]);
-		return (0, _wordpress_element.useCallback)((node) => {
+		return (0, import__wp_global_wp$5.useCallback)((node) => {
 			if (node) {
 				ref.current = node;
 				if (focusedBeforeMountRef.current) return;
@@ -930,19 +970,19 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 	* wrapping element element to capture when focus moves outside that element.
 	*/
 	function useFocusOutside(onFocusOutside) {
-		const currentOnFocusOutsideRef = (0, _wordpress_element.useRef)(onFocusOutside);
-		(0, _wordpress_element.useEffect)(() => {
+		const currentOnFocusOutsideRef = (0, import__wp_global_wp$5.useRef)(onFocusOutside);
+		(0, import__wp_global_wp$5.useEffect)(() => {
 			currentOnFocusOutsideRef.current = onFocusOutside;
 		}, [onFocusOutside]);
-		const preventBlurCheckRef = (0, _wordpress_element.useRef)(false);
-		const blurCheckTimeoutIdRef = (0, _wordpress_element.useRef)(void 0);
+		const preventBlurCheckRef = (0, import__wp_global_wp$5.useRef)(false);
+		const blurCheckTimeoutIdRef = (0, import__wp_global_wp$5.useRef)(void 0);
 		/**
 		* Cancel a blur check timeout.
 		*/
-		const cancelBlurCheck = (0, _wordpress_element.useCallback)(() => {
+		const cancelBlurCheck = (0, import__wp_global_wp$5.useCallback)(() => {
 			clearTimeout(blurCheckTimeoutIdRef.current);
 		}, []);
-		(0, _wordpress_element.useEffect)(() => {
+		(0, import__wp_global_wp$5.useEffect)(() => {
 			if (!onFocusOutside) cancelBlurCheck();
 		}, [onFocusOutside, cancelBlurCheck]);
 		/**
@@ -955,7 +995,7 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 		* @param event
 		* @see https://developer.mozilla.org/en-US/docs/Web/HTML/Element/button#Clicking_and_focus
 		*/
-		const normalizeButtonFocus = (0, _wordpress_element.useCallback)((event) => {
+		const normalizeButtonFocus = (0, import__wp_global_wp$5.useCallback)((event) => {
 			const { type, target } = event;
 			if (["mouseup", "touchend"].includes(type)) preventBlurCheckRef.current = false;
 			else if (isFocusNormalizedButton(target)) preventBlurCheckRef.current = true;
@@ -966,7 +1006,7 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 			onMouseUp: normalizeButtonFocus,
 			onTouchStart: normalizeButtonFocus,
 			onTouchEnd: normalizeButtonFocus,
-			onBlur: (0, _wordpress_element.useCallback)((event) => {
+			onBlur: (0, import__wp_global_wp$5.useCallback)((event) => {
 				event.persist();
 				if (preventBlurCheckRef.current) return;
 				const ignoreForRelatedTarget = event.target.getAttribute("data-unstable-ignore-focus-outside-for-relatedtarget");
@@ -1041,12 +1081,12 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 	* @return The merged ref callback.
 	*/
 	function useMergeRefs(refs) {
-		const elementRef = (0, _wordpress_element.useRef)(null);
-		const attachedRefsRef = (0, _wordpress_element.useRef)([]);
-		const currentRefsRef = (0, _wordpress_element.useRef)(refs);
-		const cleanupsRef = (0, _wordpress_element.useRef)([]);
+		const elementRef = (0, import__wp_global_wp$5.useRef)(null);
+		const attachedRefsRef = (0, import__wp_global_wp$5.useRef)([]);
+		const currentRefsRef = (0, import__wp_global_wp$5.useRef)(refs);
+		const cleanupsRef = (0, import__wp_global_wp$5.useRef)([]);
 		currentRefsRef.current = refs;
-		(0, _wordpress_element.useLayoutEffect)(() => {
+		(0, import__wp_global_wp$5.useLayoutEffect)(() => {
 			const element = elementRef.current;
 			if (element === null) return;
 			refs.forEach((ref, index) => {
@@ -1058,7 +1098,7 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 			});
 			attachedRefsRef.current = refs;
 		}, refs);
-		return (0, _wordpress_element.useCallback)((value) => {
+		return (0, import__wp_global_wp$5.useCallback)((value) => {
 			elementRef.current = value;
 			if (value === null) {
 				attachedRefsRef.current.forEach((ref, index) => {
@@ -1085,9 +1125,9 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 	* @param options Dialog Options.
 	*/
 	function useDialog(options) {
-		const currentOptions = (0, _wordpress_element.useRef)(void 0);
+		const currentOptions = (0, import__wp_global_wp$5.useRef)(void 0);
 		const { constrainTabbing = options.focusOnMount !== false } = options;
-		(0, _wordpress_element.useEffect)(() => {
+		(0, import__wp_global_wp$5.useEffect)(() => {
 			currentOptions.current = options;
 		}, Object.values(options));
 		const constrainedTabbingRef = useConstrainedTabbing();
@@ -1097,14 +1137,14 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 			if (currentOptions.current?.__unstableOnClose) currentOptions.current.__unstableOnClose("focus-outside", event);
 			else if (currentOptions.current?.onClose) currentOptions.current.onClose();
 		});
-		const closeOnEscape = (0, _wordpress_element.useMemo)(() => (0, _wordpress_keycodes.withIgnoreIMEEvents)((event) => {
+		const closeOnEscape = (0, import__wp_global_wp$5.useMemo)(() => (0, import__wp_global_wp$2.withIgnoreIMEEvents)((event) => {
 			if (event.key === "Escape" && !event.defaultPrevented && currentOptions.current?.onClose) {
 				event.preventDefault();
 				event.stopPropagation();
 				currentOptions.current.onClose();
 			}
 		}), []);
-		const onKeyDown = (0, _wordpress_element.useCallback)((event) => {
+		const onKeyDown = (0, import__wp_global_wp$5.useCallback)((event) => {
 			currentOptions.current?.onKeyDown?.(event);
 			closeOnEscape(event);
 		}, [closeOnEscape]);
@@ -1330,13 +1370,13 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 	* ```
 	*/
 	function useEvent(callback) {
-		const ref = (0, _wordpress_element.useRef)(() => {
+		const ref = (0, import__wp_global_wp$5.useRef)(() => {
 			throw new Error("Callbacks created with `useEvent` cannot be called during rendering.");
 		});
-		(0, _wordpress_element.useInsertionEffect)(() => {
+		(0, import__wp_global_wp$5.useInsertionEffect)(() => {
 			ref.current = callback;
 		});
-		return (0, _wordpress_element.useCallback)((...args) => ref.current?.(...args), []);
+		return (0, import__wp_global_wp$5.useCallback)((...args) => ref.current?.(...args), []);
 	}
 
 // packages/compose/build-module/hooks/use-isomorphic-layout-effect/index.mjs
@@ -1345,7 +1385,7 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 	* server rendered components (SSR) because currently React
 	* throws a warning when using useLayoutEffect in that environment.
 	*/
-	const useIsomorphicLayoutEffect = typeof window !== "undefined" ? _wordpress_element.useLayoutEffect : _wordpress_element.useEffect;
+	const useIsomorphicLayoutEffect = typeof window !== "undefined" ? import__wp_global_wp$5.useLayoutEffect : import__wp_global_wp$5.useEffect;
 
 // packages/compose/build-module/hooks/use-dragging/index.mjs
 /**
@@ -1358,8 +1398,8 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 	* @return Drag state and handlers
 	*/
 	function useDragging({ onDragStart, onDragMove, onDragEnd }) {
-		const [isDragging, setIsDragging] = (0, _wordpress_element.useState)(false);
-		const eventsRef = (0, _wordpress_element.useRef)({
+		const [isDragging, setIsDragging] = (0, import__wp_global_wp$5.useState)(false);
+		const eventsRef = (0, import__wp_global_wp$5.useRef)({
 			onDragStart,
 			onDragMove,
 			onDragEnd
@@ -1373,22 +1413,22 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 			onDragMove,
 			onDragEnd
 		]);
-		const onMouseMove = (0, _wordpress_element.useCallback)((event) => {
+		const onMouseMove = (0, import__wp_global_wp$5.useCallback)((event) => {
 			eventsRef.current.onDragMove?.(event);
 		}, []);
-		const endDrag = (0, _wordpress_element.useCallback)(function handleEndDrag(event) {
+		const endDrag = (0, import__wp_global_wp$5.useCallback)(function handleEndDrag(event) {
 			eventsRef.current.onDragEnd?.(event);
 			document.removeEventListener("mousemove", onMouseMove);
 			document.removeEventListener("mouseup", handleEndDrag);
 			setIsDragging(false);
 		}, [onMouseMove]);
-		const startDrag = (0, _wordpress_element.useCallback)((event) => {
+		const startDrag = (0, import__wp_global_wp$5.useCallback)((event) => {
 			eventsRef.current.onDragStart?.(event);
 			document.addEventListener("mousemove", onMouseMove);
 			document.addEventListener("mouseup", endDrag);
 			setIsDragging(true);
 		}, [onMouseMove, endDrag]);
-		(0, _wordpress_element.useEffect)(() => {
+		(0, import__wp_global_wp$5.useEffect)(() => {
 			return () => {
 				if (isDragging) {
 					document.removeEventListener("mousemove", onMouseMove);
@@ -2149,11 +2189,11 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 	* @param options.target
 	*/
 	function useKeyboardShortcut(shortcuts, callback, { bindGlobal = false, eventName = "keydown", isDisabled = false, target } = {}) {
-		const currentCallbackRef = (0, _wordpress_element.useRef)(callback);
-		(0, _wordpress_element.useEffect)(() => {
+		const currentCallbackRef = (0, import__wp_global_wp$5.useRef)(callback);
+		(0, import__wp_global_wp$5.useEffect)(() => {
 			currentCallbackRef.current = callback;
 		}, [callback]);
-		(0, _wordpress_element.useEffect)(() => {
+		(0, import__wp_global_wp$5.useEffect)(() => {
 			if (isDisabled) return;
 			const mousetrap = new import_mousetrap.default(target && target.current ? target.current : document);
 			(Array.isArray(shortcuts) ? shortcuts : [shortcuts]).forEach((shortcut) => {
@@ -2161,7 +2201,7 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 				const modifiers = new Set(keys.filter((value) => value.length > 1));
 				const hasAlt = modifiers.has("alt");
 				const hasShift = modifiers.has("shift");
-				if ((0, _wordpress_keycodes.isAppleOS)() && (modifiers.size === 1 && hasAlt || modifiers.size === 2 && hasAlt && hasShift)) throw new Error(`Cannot bind ${shortcut}. Alt and Shift+Alt modifiers are reserved for character input.`);
+				if ((0, import__wp_global_wp$2.isAppleOS)() && (modifiers.size === 1 && hasAlt || modifiers.size === 2 && hasAlt && hasShift)) throw new Error(`Cannot bind ${shortcut}. Alt and Shift+Alt modifiers are reserved for character input.`);
 				mousetrap[bindGlobal ? "bindGlobal" : "bind"](shortcut, (...args) => currentCallbackRef.current(...args), eventName);
 			});
 			return () => {
@@ -2221,7 +2261,7 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 	*/
 	function useMediaQuery(query, view = typeof window !== "undefined" ? window : void 0) {
 		const source = getMQLSubscriber(view, query);
-		return (0, _wordpress_element.useSyncExternalStore)(source.subscribe, source.getValue, () => false);
+		return (0, import__wp_global_wp$5.useSyncExternalStore)(source.subscribe, source.getValue, () => false);
 	}
 
 // packages/compose/build-module/hooks/use-previous/index.mjs
@@ -2234,8 +2274,8 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 	* @return The value from the previous render.
 	*/
 	function usePrevious(value) {
-		const ref = (0, _wordpress_element.useRef)(void 0);
-		(0, _wordpress_element.useEffect)(() => {
+		const ref = (0, import__wp_global_wp$5.useRef)(void 0);
+		(0, import__wp_global_wp$5.useEffect)(() => {
 			ref.current = value;
 		}, [value]);
 		return ref.current;
@@ -2249,7 +2289,13 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 	*/
 	const useReducedMotion = () => useMediaQuery("(prefers-reduced-motion: reduce)");
 
+// \0wp-global:wp.undoManager
+	var require__wp_global_wp$1 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+		module.exports = window.wp.undoManager;
+	}));
+
 // packages/compose/build-module/hooks/use-state-with-history/index.mjs
+	var import__wp_global_wp$1 = require__wp_global_wp$1();
 	function undoRedoReducer(state, action) {
 		switch (action.type) {
 			case "UNDO": {
@@ -2285,7 +2331,7 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 	}
 	function initReducer(value) {
 		return {
-			manager: (0, _wordpress_undo_manager.createUndoManager)(),
+			manager: (0, import__wp_global_wp$1.createUndoManager)(),
 			value
 		};
 	}
@@ -2296,10 +2342,10 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 	* @return Value, setValue, hasUndo, hasRedo, undo, redo.
 	*/
 	function useStateWithHistory(initialValue) {
-		const [state, dispatch] = (0, _wordpress_element.useReducer)(undoRedoReducer, initialValue, initReducer);
+		const [state, dispatch] = (0, import__wp_global_wp$5.useReducer)(undoRedoReducer, initialValue, initReducer);
 		return {
 			value: state.value,
-			setValue: (0, _wordpress_element.useCallback)((newValue, isStaged) => {
+			setValue: (0, import__wp_global_wp$5.useCallback)((newValue, isStaged) => {
 				dispatch({
 					type: "RECORD",
 					value: newValue,
@@ -2308,10 +2354,10 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 			}, []),
 			hasUndo: state.manager.hasUndo(),
 			hasRedo: state.manager.hasRedo(),
-			undo: (0, _wordpress_element.useCallback)(() => {
+			undo: (0, import__wp_global_wp$5.useCallback)(() => {
 				dispatch({ type: "UNDO" });
 			}, []),
-			redo: (0, _wordpress_element.useCallback)(() => {
+			redo: (0, import__wp_global_wp$5.useCallback)(() => {
 				dispatch({ type: "REDO" });
 			}, [])
 		};
@@ -2347,7 +2393,7 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 		">=": (breakpointValue, width) => width >= breakpointValue,
 		"<": (breakpointValue, width) => width < breakpointValue
 	};
-	const ViewportMatchWidthContext = (0, _wordpress_element.createContext)(null);
+	const ViewportMatchWidthContext = (0, import__wp_global_wp$5.createContext)(null);
 	ViewportMatchWidthContext.displayName = "ViewportMatchWidthContext";
 	/**
 	* Returns true if the viewport matches the given query, or false otherwise.
@@ -2366,7 +2412,7 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 	* @return Whether viewport matches query.
 	*/
 	const useViewportMatch = (breakpoint, operator = ">=", view = typeof window !== "undefined" ? window : void 0) => {
-		const simulatedWidth = (0, _wordpress_element.useContext)(ViewportMatchWidthContext);
+		const simulatedWidth = (0, import__wp_global_wp$5.useContext)(ViewportMatchWidthContext);
 		const mediaQuery = !simulatedWidth && `screen and (${CONDITIONS[operator]}: ${BREAKPOINTS[breakpoint]}px)`;
 		const mediaQueryResult = useMediaQuery(mediaQuery || void 0, view);
 		if (simulatedWidth) return OPERATOR_EVALUATORS[operator](BREAKPOINTS[breakpoint], simulatedWidth);
@@ -2377,9 +2423,9 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 // packages/compose/build-module/hooks/use-resize-observer/use-resize-observer.mjs
 	function useResizeObserver$1(callback, resizeObserverOptions = {}) {
 		const callbackEvent = useEvent(callback);
-		const observedElementRef = (0, _wordpress_element.useRef)(null);
-		const resizeObserverRef = (0, _wordpress_element.useRef)(void 0);
-		(0, _wordpress_element.useEffect)(() => {
+		const observedElementRef = (0, import__wp_global_wp$5.useRef)(null);
+		const resizeObserverRef = (0, import__wp_global_wp$5.useRef)(void 0);
+		(0, import__wp_global_wp$5.useEffect)(() => {
 			if (observedElementRef.current) resizeObserverRef.current?.observe(observedElementRef.current, resizeObserverOptions);
 			return () => resizeObserverRef.current?.disconnect();
 		}, []);
@@ -2425,7 +2471,7 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 		const resizeElementRef = useResizeObserver$1((entries) => {
 			onResize(extractSize(entries.at(-1)));
 		});
-		return /* @__PURE__ */ (0, react_jsx_runtime.jsx)("div", {
+		return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("div", {
 			ref: resizeElementRef,
 			style: RESIZE_ELEMENT_STYLES,
 			"aria-hidden": "true"
@@ -2458,15 +2504,15 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 	* ```
 	*/
 	function useLegacyResizeObserver() {
-		const [size, setSize] = (0, _wordpress_element.useState)(NULL_SIZE);
-		const previousSizeRef = (0, _wordpress_element.useRef)(NULL_SIZE);
-		const handleResize = (0, _wordpress_element.useCallback)((newSize) => {
+		const [size, setSize] = (0, import__wp_global_wp$5.useState)(NULL_SIZE);
+		const previousSizeRef = (0, import__wp_global_wp$5.useRef)(NULL_SIZE);
+		const handleResize = (0, import__wp_global_wp$5.useCallback)((newSize) => {
 			if (!sizeEquals(previousSizeRef.current, newSize)) {
 				previousSizeRef.current = newSize;
 				setSize(newSize);
 			}
 		}, []);
-		return [/* @__PURE__ */ (0, react_jsx_runtime.jsx)(ResizeElement, { onResize: handleResize }), size];
+		return [/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(ResizeElement, { onResize: handleResize }), size];
 	}
 
 // packages/compose/build-module/hooks/use-resize-observer/index.mjs
@@ -2474,8 +2520,14 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 		return callback ? useResizeObserver$1(callback, options) : useLegacyResizeObserver();
 	}
 
+// \0wp-global:wp.priorityQueue
+	var require__wp_global_wp = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+		module.exports = window.wp.priorityQueue;
+	}));
+
 // packages/compose/build-module/hooks/use-async-list/index.mjs
-/**
+	var import__wp_global_wp = require__wp_global_wp();
+	/**
 	* Returns the first items from list that are present on state.
 	*
 	* @param list  New array.
@@ -2502,14 +2554,14 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 	*/
 	function useAsyncList(list, config = { step: 1 }) {
 		const { step = 1 } = config;
-		const [current, setCurrent] = (0, _wordpress_element.useState)([]);
-		(0, _wordpress_element.useEffect)(() => {
+		const [current, setCurrent] = (0, import__wp_global_wp$5.useState)([]);
+		(0, import__wp_global_wp$5.useEffect)(() => {
 			let firstItems = getFirstItemsPresentInState(list, current);
 			if (firstItems.length < step) firstItems = firstItems.concat(list.slice(firstItems.length, step));
 			setCurrent(firstItems);
-			const asyncQueue = (0, _wordpress_priority_queue.createQueue)();
+			const asyncQueue = (0, import__wp_global_wp.createQueue)();
 			for (let i = firstItems.length; i < list.length; i += step) asyncQueue.add({}, () => {
-				(0, _wordpress_element.flushSync)(() => {
+				(0, import__wp_global_wp$5.flushSync)(() => {
 					setCurrent((state) => [...state, ...list.slice(i, i + step)]);
 				});
 			});
@@ -2561,14 +2613,14 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 	* @return          Debounced function.
 	*/
 	function useDebounce(fn, wait, options) {
-		const debounced = (0, _wordpress_element.useMemo)(() => debounce(fn, wait ?? 0, options), [
+		const debounced = (0, import__wp_global_wp$5.useMemo)(() => debounce(fn, wait ?? 0, options), [
 			fn,
 			wait,
 			options?.leading,
 			options?.trailing,
 			options?.maxWait
 		]);
-		(0, _wordpress_element.useEffect)(() => () => debounced.cancel(), [debounced]);
+		(0, import__wp_global_wp$5.useEffect)(() => () => debounced.cancel(), [debounced]);
 		return debounced;
 	}
 
@@ -2580,10 +2632,10 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 	* @return The input value, the setter and the debounced input value.
 	*/
 	function useDebouncedInput(defaultValue = "") {
-		const [input, setInput] = (0, _wordpress_element.useState)(defaultValue);
-		const [debouncedInput, setDebouncedState] = (0, _wordpress_element.useState)(defaultValue);
+		const [input, setInput] = (0, import__wp_global_wp$5.useState)(defaultValue);
+		const [debouncedInput, setDebouncedState] = (0, import__wp_global_wp$5.useState)(defaultValue);
 		const setDebouncedInput = useDebounce(setDebouncedState, 250);
-		(0, _wordpress_element.useEffect)(() => {
+		(0, import__wp_global_wp$5.useEffect)(() => {
 			setDebouncedInput(input);
 		}, [input, setDebouncedInput]);
 		return [
@@ -2691,12 +2743,12 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 	* @return          Throttled function.
 	*/
 	function useThrottle(fn, wait, options) {
-		const throttled = (0, _wordpress_element.useMemo)(() => throttle(fn, wait ?? 0, options), [
+		const throttled = (0, import__wp_global_wp$5.useMemo)(() => throttle(fn, wait ?? 0, options), [
 			fn,
 			wait,
 			options
 		]);
-		(0, _wordpress_element.useEffect)(() => () => throttled.cancel(), [throttled]);
+		(0, import__wp_global_wp$5.useEffect)(() => () => throttled.cancel(), [throttled]);
 		return throttled;
 	}
 
@@ -2837,9 +2889,9 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 	* @return Array with the fixed window list and setter
 	*/
 	function useFixedWindowList(elementRef, itemHeight, totalItems, options) {
-		(0, _wordpress_deprecated.default)("wp.compose.__experimentalUseFixedWindowList", { since: "7.3" });
+		(0, import__wp_global_wp$6.default)("wp.compose.__experimentalUseFixedWindowList", { since: "7.3" });
 		const { windowOverscan, useWindowing = true, initWindowSize = DEFAULT_INIT_WINDOW_SIZE, expandedState } = options ?? {};
-		const [fixedListWindow, setFixedListWindow] = (0, _wordpress_element.useState)({
+		const [fixedListWindow, setFixedListWindow] = (0, import__wp_global_wp$5.useState)({
 			visibleItems: initWindowSize,
 			start: 0,
 			end: initWindowSize,
@@ -2847,10 +2899,10 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 				return index >= 0 && index <= initWindowSize;
 			}
 		});
-		const visibleItemsRef = (0, _wordpress_element.useRef)(initWindowSize);
-		const isFirstMeasurementRef = (0, _wordpress_element.useRef)(true);
+		const visibleItemsRef = (0, import__wp_global_wp$5.useRef)(initWindowSize);
+		const isFirstMeasurementRef = (0, import__wp_global_wp$5.useRef)(true);
 		const measureWindow = useEvent((initRender) => {
-			const scrollContainer = (0, _wordpress_dom.getScrollContainer)(elementRef.current);
+			const scrollContainer = (0, import__wp_global_wp$3.getScrollContainer)(elementRef.current);
 			if (!scrollContainer) return;
 			const visibleItems = Math.ceil(scrollContainer.clientHeight / itemHeight);
 			visibleItemsRef.current = visibleItems;
@@ -2875,13 +2927,13 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 		});
 		const handleKeyDown = useEvent((event, scrollContainer) => {
 			switch (event.keyCode) {
-				case _wordpress_keycodes.HOME: return scrollContainer.scrollTo({ top: 0 });
-				case _wordpress_keycodes.END: return scrollContainer.scrollTo({ top: totalItems * itemHeight });
-				case _wordpress_keycodes.PAGEUP: return scrollContainer.scrollTo({ top: scrollContainer.scrollTop - visibleItemsRef.current * itemHeight });
-				case _wordpress_keycodes.PAGEDOWN: return scrollContainer.scrollTo({ top: scrollContainer.scrollTop + visibleItemsRef.current * itemHeight });
+				case import__wp_global_wp$2.HOME: return scrollContainer.scrollTo({ top: 0 });
+				case import__wp_global_wp$2.END: return scrollContainer.scrollTo({ top: totalItems * itemHeight });
+				case import__wp_global_wp$2.PAGEUP: return scrollContainer.scrollTo({ top: scrollContainer.scrollTop - visibleItemsRef.current * itemHeight });
+				case import__wp_global_wp$2.PAGEDOWN: return scrollContainer.scrollTo({ top: scrollContainer.scrollTop + visibleItemsRef.current * itemHeight });
 			}
 		});
-		(0, _wordpress_element.useLayoutEffect)(() => {
+		(0, import__wp_global_wp$5.useLayoutEffect)(() => {
 			if (!useWindowing) return;
 			measureWindow(true);
 		}, [
@@ -2892,10 +2944,10 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 			windowOverscan,
 			expandedState
 		]);
-		(0, _wordpress_element.useLayoutEffect)(() => {
+		(0, import__wp_global_wp$5.useLayoutEffect)(() => {
 			if (!useWindowing) return;
 			const element = elementRef.current;
-			const initialContainer = (0, _wordpress_dom.getScrollContainer)(element);
+			const initialContainer = (0, import__wp_global_wp$3.getScrollContainer)(element);
 			if (!initialContainer) return;
 			let scrollContainer = initialContainer;
 			const { defaultView, documentElement } = scrollContainer.ownerDocument;
@@ -2907,7 +2959,7 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 			let observer;
 			if (initialContainer === documentElement) {
 				observer = new ResizeObserver(() => {
-					const nextContainer = (0, _wordpress_dom.getScrollContainer)(element);
+					const nextContainer = (0, import__wp_global_wp$3.getScrollContainer)(element);
 					if (nextContainer && nextContainer !== scrollContainer) {
 						scrollContainer.removeEventListener("scroll", onMeasure);
 						scrollContainer = nextContainer;
@@ -2949,8 +3001,8 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 	* @return   The value corresponding to the map key requested.
 	*/
 	function useObservableValue(map, name) {
-		const [subscribe, getValue] = (0, _wordpress_element.useMemo)(() => [(listener) => map.subscribe(name, listener), () => map.get(name)], [map, name]);
-		return (0, _wordpress_element.useSyncExternalStore)(subscribe, getValue, getValue);
+		const [subscribe, getValue] = (0, import__wp_global_wp$5.useMemo)(() => [(listener) => map.subscribe(name, listener), () => map.get(name)], [map, name]);
+		return (0, import__wp_global_wp$5.useSyncExternalStore)(subscribe, getValue, getValue);
 	}
 
 // packages/compose/build-module/utils/observable-map/index.mjs
@@ -3046,5 +3098,5 @@ exports.withState = withState;
 Object.defineProperty(exports, '__esModule', { value: true });
 (window.wp ||= {}).compose = exports;
 return exports;
-})({}, window.wp.privateApis, window.ReactJSXRuntime, window.wp.isShallowEqual, window.wp.element, window.wp.deprecated, window.wp.dom, window.wp.keycodes, window.wp.undoManager, window.wp.priorityQueue);
+})({});
 //# sourceMappingURL=index.js.map

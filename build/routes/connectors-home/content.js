@@ -27,18 +27,18 @@ var __toESM = (mod, isNodeMode, target) => (target = mod != null ? __create(__ge
 	enumerable: true
 }) : target, mod));
 
-// \0wp-global:@wordpress/i18n
-var require_i18n = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+// \0wp-global:wp.i18n
+var require__wp_global_wp$8 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	module.exports = window.wp.i18n;
 }));
 
-// \0wp-global:react
-var require__wp_global_react = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+// \0wp-global:React
+var require__wp_global_React = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	module.exports = window.React;
 }));
 
 // node_modules/.store/@base-ui/utils@0.5.0-gGk-knFQOMLc7RquzpC70w/node_modules/@base-ui/utils/useRefWithInit.mjs
-var import__wp_global_react = /* @__PURE__ */ __toESM(require__wp_global_react(), 1);
+var import__wp_global_React = /* @__PURE__ */ __toESM(require__wp_global_React(), 1);
 const UNINITIALIZED = {};
 /**
 * A React.useRef() that is initialized with a function. Note that it accepts an optional
@@ -48,7 +48,7 @@ const UNINITIALIZED = {};
 *   const ref = useRefWithInit(sortColumns, columns)
 */
 function useRefWithInit(init, initArg) {
-	const ref = import__wp_global_react.useRef(UNINITIALIZED);
+	const ref = import__wp_global_React.useRef(UNINITIALIZED);
 	if (ref.current === UNINITIALIZED) ref.current = init(initArg);
 	return ref;
 }
@@ -139,7 +139,7 @@ function update(forkRef, refs) {
 }
 
 // node_modules/.store/@base-ui/utils@0.5.0-gGk-knFQOMLc7RquzpC70w/node_modules/@base-ui/utils/reactVersion.mjs
-const majorVersion = parseInt(import__wp_global_react.version, 10);
+const majorVersion = parseInt(import__wp_global_React.version, 10);
 function isReactVersionAtLeast(reactVersionToCheck) {
 	return majorVersion >= reactVersionToCheck;
 }
@@ -149,7 +149,7 @@ function isReactVersionAtLeast(reactVersionToCheck) {
 * Extracts the `ref` from a React element, handling different React versions.
 */
 function getReactElementRef(element) {
-	if (!/*#__PURE__*/ import__wp_global_react.isValidElement(element)) return null;
+	if (!/*#__PURE__*/ import__wp_global_React.isValidElement(element)) return null;
 	const reactElement = element;
 	const propsWithRef = reactElement.props;
 	return (isReactVersionAtLeast(19) ? propsWithRef?.ref : reactElement.ref) ?? null;
@@ -428,8 +428,8 @@ const COMPONENT_IDENTIFIER_PATTERN = /^[A-Z][A-Za-z0-9$]*$/;
 const LOWERCASE_CHARACTER_PATTERN = /[a-z]/;
 function unwrapLazyRenderProp(render) {
 	if (render?.$$typeof !== REACT_LAZY_TYPE) return render;
-	const unwrapped = import__wp_global_react.Children.toArray(render)[0];
-	return /*#__PURE__*/ import__wp_global_react.isValidElement(unwrapped) ? unwrapped : render;
+	const unwrapped = import__wp_global_React.Children.toArray(render)[0];
+	return /*#__PURE__*/ import__wp_global_React.isValidElement(unwrapped) ? unwrapped : render;
 }
 function evaluateRenderProp(element, render, props, state) {
 	if (render) {
@@ -439,12 +439,12 @@ function evaluateRenderProp(element, render, props, state) {
 		}
 		const mergedProps = mergeProps(props, render.props);
 		mergedProps.ref = props.ref;
-		if (!/*#__PURE__*/ import__wp_global_react.isValidElement(render)) throw new Error([
+		if (!/*#__PURE__*/ import__wp_global_React.isValidElement(render)) throw new Error([
 			"Base UI: The `render` prop was provided an invalid React element as `React.isValidElement(render)` is `false`.",
 			"A valid React element must be provided to the `render` prop because it is cloned with props to replace the default element.",
 			"https://base-ui.com/r/invalid-render-prop"
 		].join("\n"));
-		return /*#__PURE__*/ import__wp_global_react.cloneElement(render, mergedProps);
+		return /*#__PURE__*/ import__wp_global_React.cloneElement(render, mergedProps);
 	}
 	return renderTag(element, props);
 }
@@ -456,21 +456,21 @@ function warnIfRenderPropLooksLikeComponent(renderFn) {
 	warn(`The \`render\` prop received a function named \`${functionName}\` that starts with an uppercase letter.`, "This usually means a React component was passed directly as `render={Component}`.", "Base UI calls `render` as a plain function, which can break the Rules of Hooks during reconciliation.", "If this is an intentional render callback, rename it to start with a lowercase letter.", "Use `render={<Component />}` or `render={(props) => <Component {...props} />}` instead.", "https://base-ui.com/r/invalid-render-prop");
 }
 function renderTag(Tag, props) {
-	if (Tag === "button") return /*#__PURE__*/ (0, import__wp_global_react.createElement)("button", {
+	if (Tag === "button") return /*#__PURE__*/ (0, import__wp_global_React.createElement)("button", {
 		type: "button",
 		...props,
 		key: props.key
 	});
-	if (Tag === "img") return /*#__PURE__*/ (0, import__wp_global_react.createElement)("img", {
+	if (Tag === "img") return /*#__PURE__*/ (0, import__wp_global_React.createElement)("img", {
 		alt: "",
 		...props,
 		key: props.key
 	});
-	return /*#__PURE__*/ import__wp_global_react.createElement(Tag, props);
+	return /*#__PURE__*/ import__wp_global_React.createElement(Tag, props);
 }
 
-// \0wp-global:react/jsx-runtime
-var require_jsx_runtime = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+// \0wp-global:ReactJSXRuntime
+var require__wp_global_ReactJSXRuntime = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	module.exports = window.ReactJSXRuntime;
 }));
 
@@ -489,8 +489,8 @@ function clsx() {
 	return n;
 }
 
-// \0wp-global:@wordpress/element
-var require_element = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+// \0wp-global:wp.element
+var require__wp_global_wp$7 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	module.exports = window.wp.element;
 }));
 
@@ -837,24 +837,24 @@ var focus_module_default = {
 	"outset-ring--focus-within-except-active": "_3ad2c88c126f2bdd__outset-ring--focus-within-except-active"
 };
 
-// \0wp-global:@wordpress/primitives
-var require_primitives = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+// \0wp-global:wp.primitives
+var require__wp_global_wp$6 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	module.exports = window.wp.primitives;
 }));
 
 // packages/ui/build-module/icon/icon.mjs
-var import_element = require_element();
-var import_primitives = require_primitives();
-var import_jsx_runtime = require_jsx_runtime();
+var import__wp_global_wp$7 = require__wp_global_wp$7();
+var import__wp_global_wp$8 = require__wp_global_wp$6();
+var import__wp_global_ReactJSXRuntime = require__wp_global_ReactJSXRuntime();
 /**
 * Renders an SVG icon with a 24px default size.
 */
-const Icon = (0, import_element.forwardRef)(function UnforwardedIcon({ icon, size = 24, style, ...restProps }, ref) {
+const Icon = (0, import__wp_global_wp$7.forwardRef)(function UnforwardedIcon({ icon, size = 24, style, ...restProps }, ref) {
 	const mergedStyle = icon.props.style || style ? {
 		...icon.props.style,
 		...style
 	} : void 0;
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_primitives.SVG, {
+	return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$8.SVG, {
 		ref,
 		...icon.props,
 		...restProps,
@@ -865,65 +865,65 @@ const Icon = (0, import_element.forwardRef)(function UnforwardedIcon({ icon, siz
 });
 
 // packages/icons/build-module/library/caution.mjs
-var caution_default = /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_primitives.SVG, {
+var caution_default = /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$8.SVG, {
 	xmlns: "http://www.w3.org/2000/svg",
 	viewBox: "0 0 24 24",
 	style: { fill: "none" },
 	stroke: "currentColor",
 	strokeWidth: "1.5",
-	children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_primitives.Path, {
+	children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$8.Path, {
 		d: "M12 8L12 13M12 14.5L12 16M4.75 12C4.75 7.99593 7.99594 4.75 12 4.75C16.0041 4.75 19.25 7.99594 19.25 12C19.25 16.0041 16.0041 19.25 12 19.25C7.99594 19.25 4.75 16.0041 4.75 12Z",
 		strokeLinejoin: "round"
 	})
 });
 
 // packages/icons/build-module/library/error.mjs
-var error_default = /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_primitives.SVG, {
+var error_default = /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$8.SVG, {
 	xmlns: "http://www.w3.org/2000/svg",
 	viewBox: "0 0 24 24",
 	style: { fill: "none" },
 	stroke: "currentColor",
 	strokeWidth: "1.5",
-	children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_primitives.Path, { d: "M12 9L12 14M12 15.5V17M11.1284 5.04947L3.83827 18.0097C3.46331 18.6763 3.94502 19.5 4.70985 19.5H19.2902C20.055 19.5 20.5367 18.6763 20.1617 18.0097L12.8716 5.04947C12.4893 4.36982 11.5107 4.36982 11.1284 5.04947Z" })
+	children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$8.Path, { d: "M12 9L12 14M12 15.5V17M11.1284 5.04947L3.83827 18.0097C3.46331 18.6763 3.94502 19.5 4.70985 19.5H19.2902C20.055 19.5 20.5367 18.6763 20.1617 18.0097L12.8716 5.04947C12.4893 4.36982 11.5107 4.36982 11.1284 5.04947Z" })
 });
 
 // packages/icons/build-module/library/help.mjs
-var help_default = /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_primitives.SVG, {
+var help_default = /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(import__wp_global_wp$8.SVG, {
 	xmlns: "http://www.w3.org/2000/svg",
 	viewBox: "0 0 24 24",
 	style: { fill: "none" },
 	stroke: "currentColor",
 	strokeWidth: "1.5",
-	children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_primitives.Path, { d: "M9.75 10.25C9.75 9.00736 10.7574 8 12 8C13.2426 8 14.25 9.00736 14.25 10.25C14.25 11.4083 13.3748 12.3621 12.2496 12.4863C12.1124 12.5015 12 12.6119 12 12.75V14M12 15V16.5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_primitives.Path, {
+	children: [/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$8.Path, { d: "M9.75 10.25C9.75 9.00736 10.7574 8 12 8C13.2426 8 14.25 9.00736 14.25 10.25C14.25 11.4083 13.3748 12.3621 12.2496 12.4863C12.1124 12.5015 12 12.6119 12 12.75V14M12 15V16.5" }), /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$8.Path, {
 		d: "M19.25 12C19.25 16.0041 16.0041 19.25 12 19.25C7.99594 19.25 4.75 16.0041 4.75 12C4.75 7.99594 7.99594 4.75 12 4.75C16.0041 4.75 19.25 7.99594 19.25 12Z",
 		strokeLinejoin: "round"
 	})]
 });
 
 // packages/icons/build-module/library/info.mjs
-var info_default = /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_primitives.SVG, {
+var info_default = /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$8.SVG, {
 	xmlns: "http://www.w3.org/2000/svg",
 	viewBox: "0 0 24 24",
 	style: { fill: "none" },
 	stroke: "currentColor",
 	strokeWidth: "1.5",
-	children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_primitives.Path, {
+	children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$8.Path, {
 		d: "M12 16V11M12 9.5V8M19.25 12C19.25 16.0041 16.0041 19.25 12 19.25C7.99594 19.25 4.75 16.0041 4.75 12C4.75 7.99594 7.99594 4.75 12 4.75C16.0041 4.75 19.25 7.99594 19.25 12Z",
 		strokeLinejoin: "round"
 	})
 });
 
 // packages/icons/build-module/library/published.mjs
-var published_default = /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_primitives.SVG, {
+var published_default = /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(import__wp_global_wp$8.SVG, {
 	xmlns: "http://www.w3.org/2000/svg",
 	viewBox: "0 0 24 24",
 	style: { fill: "none" },
 	stroke: "currentColor",
 	strokeWidth: "1.5",
-	children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_primitives.Path, {
+	children: [/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$8.Path, {
 		d: "M12 19.25C16.0041 19.25 19.25 16.0041 19.25 12C19.25 7.99594 16.0041 4.75 12 4.75C7.99594 4.75 4.75 7.99594 4.75 12C4.75 16.0041 7.99594 19.25 12 19.25Z",
 		strokeLinejoin: "round"
-	}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_primitives.Path, { d: "M9 12L11 14L15 10" })]
+	}), /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$8.Path, { d: "M9 12L11 14L15 10" })]
 });
 
 // packages/ui/build-module/text/style.module.scss.mjs
@@ -1047,7 +1047,7 @@ var style_module_default$6 = {
 * A text component for rendering content with predefined typographic variants.
 * Built on design tokens for consistent typography across the UI.
 */
-const Text = (0, import_element.forwardRef)(function UnforwardedText({ variant = "body-md", render, className, ...props }, ref) {
+const Text = (0, import__wp_global_wp$7.forwardRef)(function UnforwardedText({ variant = "body-md", render, className, ...props }, ref) {
 	return useRender({
 		render,
 		defaultTagName: "span",
@@ -1170,7 +1170,7 @@ var style_module_default$5 = {
 };
 
 // packages/ui/build-module/link/link.mjs
-var import_i18n = require_i18n();
+var import__wp_global_wp$6 = require__wp_global_wp$8();
 /**
 * A styled anchor element with support for semantic color tones and an
 * unstyled escape hatch.
@@ -1178,7 +1178,7 @@ var import_i18n = require_i18n();
 * See the [Usage Guidelines](https://wordpress.github.io/gutenberg/?path=/docs/design-system-components-button-usage-guidelines--docs)
 * for when to use `Button`, `IconButton`, `Link`, or `ButtonLink`.
 */
-const Link = (0, import_element.forwardRef)(function UnforwardedLink({ children, variant = "default", tone = "brand", openInNewTab = false, target, render, className, ...props }, ref) {
+const Link = (0, import__wp_global_wp$7.forwardRef)(function UnforwardedLink({ children, variant = "default", tone = "brand", openInNewTab = false, target, render, className, ...props }, ref) {
 	const shouldShowNewTabIndicator = openInNewTab || /^_blank$/i.test(target ?? "");
 	return useRender({
 		render,
@@ -1187,15 +1187,15 @@ const Link = (0, import_element.forwardRef)(function UnforwardedLink({ children,
 		props: mergeProps(props, {
 			className: clsx(global_css_defense_module_default.a, resets_module_default["box-sizing"], focus_module_default["outset-ring--focus-except-active"], variant !== "unstyled" && style_module_default$5.link, variant !== "unstyled" && shouldShowNewTabIndicator && style_module_default$5["link-with-icon"], variant !== "unstyled" && style_module_default$5[`is-${tone}`], variant === "unstyled" && style_module_default$5["is-unstyled"], className),
 			target: target ?? (openInNewTab ? "_blank" : void 0),
-			children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [shouldShowNewTabIndicator && variant !== "unstyled" ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+			children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(import__wp_global_ReactJSXRuntime.Fragment, { children: [shouldShowNewTabIndicator && variant !== "unstyled" ? /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("span", {
 				className: style_module_default$5["link-contents"],
 				children
-			}) : children, shouldShowNewTabIndicator && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+			}) : children, shouldShowNewTabIndicator && /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("span", {
 				className: style_module_default$5["link-icon"],
 				role: "img",
 				"aria-label": 
 				/** translators: accessibility text */
-				(0, import_i18n.__)("(opens in a new tab)")
+				(0, import__wp_global_wp$6.__)("(opens in a new tab)")
 			})] })
 		})
 	});
@@ -1320,7 +1320,7 @@ const gapTokens = {
 * A flexible layout component using CSS Flexbox for consistent spacing and alignment.
 * Built on design tokens for predictable spacing values.
 */
-const Stack = (0, import_element.forwardRef)(function UnforwardedStack({ direction, gap, align, justify, wrap, render, ...props }, ref) {
+const Stack = (0, import__wp_global_wp$7.forwardRef)(function UnforwardedStack({ direction, gap, align, justify, wrap, render, ...props }, ref) {
 	const style = {
 		gap: gap && gapTokens[gap],
 		alignItems: align,
@@ -1469,13 +1469,13 @@ const icons = {
 * Render inside `Notice.List` to announce added or changed messages. Outside
 * a list, it does not announce its content to assistive technology.
 */
-const Root = (0, import_element.forwardRef)(function Notice({ intent = "neutral", children, icon, render, politeness = "polite", spokenMessage, ...restProps }, ref) {
+const Root = (0, import__wp_global_wp$7.forwardRef)(function Notice({ intent = "neutral", children, icon, render, politeness = "polite", spokenMessage, ...restProps }, ref) {
 	const iconElement = icon === null ? null : icon ?? icons[intent];
 	const defaultProps = {
 		className: clsx(style_module_default$3.notice, style_module_default$3[`is-${intent}`], resets_module_default["box-sizing"]),
 		"data-wp-ui-notice-politeness": politeness,
 		"data-wp-ui-notice-spoken-message": spokenMessage,
-		children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [children, iconElement && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Icon, {
+		children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(import__wp_global_ReactJSXRuntime.Fragment, { children: [children, iconElement && /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Icon, {
 			className: style_module_default$3.icon,
 			icon: iconElement
 		})] })
@@ -1492,8 +1492,8 @@ const Root = (0, import_element.forwardRef)(function Notice({ intent = "neutral"
 /**
 * The description text for a notice.
 */
-const Description = (0, import_element.forwardRef)(function NoticeDescription({ className, ...props }, ref) {
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Text, {
+const Description = (0, import__wp_global_wp$7.forwardRef)(function NoticeDescription({ className, ...props }, ref) {
+	return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Text, {
 		ref,
 		variant: "body-md",
 		className: clsx(style_module_default$3.description, className),
@@ -1623,12 +1623,12 @@ var style_module_default$2 = {
 * A badge component for displaying labels with semantic intent.
 * Add an infotip to explain a status in a popover.
 */
-const Badge = (0, import_element.forwardRef)(function UnforwardedBadge({ intent = "none", className, children, infotip, render, ...props }, ref) {
-	const badge = /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Text, {
+const Badge = (0, import__wp_global_wp$7.forwardRef)(function UnforwardedBadge({ intent = "none", className, children, infotip, render, ...props }, ref) {
+	const badge = /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(Text, {
 		ref,
 		className: clsx(style_module_default$2.badge, style_module_default$2[`is-${intent}-intent`], className),
 		...props,
-		render: infotip ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(infotip.popover.Trigger, {
+		render: infotip ? /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(infotip.popover.Trigger, {
 			className: clsx(style_module_default$2["infotip-trigger"], global_css_defense_module_default.button),
 			openOnHover: true,
 			delay: 200,
@@ -1636,22 +1636,22 @@ const Badge = (0, import_element.forwardRef)(function UnforwardedBadge({ intent 
 			render
 		}) : render,
 		variant: "body-sm",
-		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+		children: [/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("span", {
 			className: style_module_default$2.label,
 			children
-		}), infotip && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Icon, {
+		}), infotip && /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Icon, {
 			icon: help_default,
 			size: 16,
 			"aria-hidden": "true",
 			className: style_module_default$2["infotip-icon"]
 		})]
 	});
-	return infotip ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(infotip.popover.Root, { children: [badge, infotip.popup] }) : badge;
+	return infotip ? /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(infotip.popover.Root, { children: [badge, infotip.popup] }) : badge;
 });
 
 // packages/admin-ui/build-module/navigable-region/index.mjs
-const NavigableRegion = (0, import_element.forwardRef)(({ children, className, ariaLabel, as: Tag = "div", ...props }, ref) => {
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Tag, {
+const NavigableRegion = (0, import__wp_global_wp$7.forwardRef)(({ children, className, ariaLabel, as: Tag = "div", ...props }, ref) => {
+	return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Tag, {
 		ref,
 		className: clsx("admin-ui-navigable-region", className),
 		"aria-label": ariaLabel,
@@ -1780,7 +1780,7 @@ var style_module_default$1 = {
 *
 * Internal to the package: configured through the `Page` `navigation` prop.
 */
-const Navigation = ({ items, currentHref, ariaLabel = (0, import_i18n.__)("Sections"), linkComponent, className }) => {
+const Navigation = ({ items, currentHref, ariaLabel = (0, import__wp_global_wp$6.__)("Sections"), linkComponent, className }) => {
 	if (!items.length) return null;
 	const LinkComponent = linkComponent ?? "a";
 	{
@@ -1789,24 +1789,24 @@ const Navigation = ({ items, currentHref, ariaLabel = (0, import_i18n.__)("Secti
 		const duplicate = items.find((item, index) => items.findIndex((other) => other.href === item.href) !== index);
 		if (duplicate) throw new Error(`Navigation: duplicate \`href\` "${duplicate.href}". Each item must have a unique \`href\` so a single item receives \`aria-current="page"\`.`);
 	}
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("nav", {
+	return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("nav", {
 		"aria-label": ariaLabel,
 		className,
-		children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Stack, {
-			render: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("ul", { role: "list" }),
+		children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Stack, {
+			render: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("ul", { role: "list" }),
 			direction: "row",
 			align: "center",
 			gap: "md",
 			className: style_module_default$1.list,
-			children: items.map((item) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("li", {
+			children: items.map((item) => /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("li", {
 				className: style_module_default$1.li,
-				children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Text, {
+				children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Text, {
 					variant: "body-md",
 					className: style_module_default$1.item,
-					render: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Link, {
+					render: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Link, {
 						variant: "unstyled",
 						"aria-current": item.href === currentHref ? "page" : void 0,
-						render: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(LinkComponent, { href: item.href })
+						render: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(LinkComponent, { href: item.href })
 					}),
 					children: item.label
 				})
@@ -1815,14 +1815,14 @@ const Navigation = ({ items, currentHref, ariaLabel = (0, import_i18n.__)("Secti
 	});
 };
 
-// \0wp-global:@wordpress/components
-var require_components = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+// \0wp-global:wp.components
+var require__wp_global_wp$5 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	module.exports = window.wp.components;
 }));
 
 // packages/admin-ui/build-module/page/sidebar-toggle-slot.mjs
-var import_components = require_components();
-const { Fill: SidebarToggleFill, Slot: SidebarToggleSlot } = (0, import_components.createSlotFill)("SidebarToggle");
+var import__wp_global_wp$5 = require__wp_global_wp$5();
+const { Fill: SidebarToggleFill, Slot: SidebarToggleSlot } = (0, import__wp_global_wp$5.createSlotFill)("SidebarToggle");
 
 // packages/admin-ui/build-module/page/style.module.css.mjs
 const STYLE_HASH_ATTRIBUTE = "data-wp-hash";
@@ -1947,41 +1947,41 @@ var style_module_default = {
 function Header({ headingLevel = 1, breadcrumbs, badges, visual, title, subTitle, actions, navigation, components, showSidebarToggle = true }) {
 	const HeadingTag = `h${headingLevel}`;
 	const hasNavigation = !!navigation?.items?.length;
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Stack, {
+	return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(Stack, {
 		direction: "column",
 		className: clsx(style_module_default.header, hasNavigation && style_module_default["has-navigation"]),
 		children: [
-			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Stack, {
+			/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(Stack, {
 				className: style_module_default["header-content"],
 				direction: "row",
 				gap: "sm",
 				justify: "space-between",
-				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Stack, {
+				children: [/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(Stack, {
 					direction: "row",
 					gap: "sm",
 					align: "center",
 					justify: "start",
 					className: style_module_default["header-lockup"],
 					children: [
-						showSidebarToggle && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SidebarToggleSlot, {
+						showSidebarToggle && /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(SidebarToggleSlot, {
 							bubblesVirtually: true,
 							className: style_module_default["sidebar-toggle-slot"]
 						}),
-						visual && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+						visual && /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("div", {
 							className: style_module_default["header-visual"],
 							"aria-hidden": "true",
 							children: visual
 						}),
-						title && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Text, {
+						title && /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Text, {
 							className: style_module_default["header-title"],
-							render: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(HeadingTag, {}),
+							render: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(HeadingTag, {}),
 							variant: "heading-lg",
 							children: title
 						}),
 						breadcrumbs,
 						badges
 					]
-				}), actions && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Stack, {
+				}), actions && /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Stack, {
 					align: "center",
 					className: style_module_default["header-actions"],
 					direction: "row",
@@ -1989,13 +1989,13 @@ function Header({ headingLevel = 1, breadcrumbs, badges, visual, title, subTitle
 					children: actions
 				})]
 			}),
-			subTitle && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Text, {
-				render: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {}),
+			subTitle && /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Text, {
+				render: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("p", {}),
 				variant: "body-md",
 				className: style_module_default["header-subtitle"],
 				children: subTitle
 			}),
-			hasNavigation && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Navigation, {
+			hasNavigation && /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Navigation, {
 				...navigation,
 				linkComponent: components?.link,
 				className: style_module_default["header-navigation"]
@@ -2012,10 +2012,10 @@ function Header({ headingLevel = 1, breadcrumbs, badges, visual, title, subTitle
 */
 function Page({ headingLevel, breadcrumbs, badges, visual, title, subTitle, children, className, actions, navigation, components, ariaLabel, hasPadding = false, showSidebarToggle = true }) {
 	const classes = clsx(style_module_default.page, className);
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(NavigableRegion, {
+	return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(NavigableRegion, {
 		className: classes,
 		ariaLabel: ariaLabel ?? (typeof title === "string" ? title : ""),
-		children: [(title || breadcrumbs || badges || actions || visual || !!navigation?.items?.length) && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Header, {
+		children: [(title || breadcrumbs || badges || actions || visual || !!navigation?.items?.length) && /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Header, {
 			headingLevel,
 			breadcrumbs,
 			badges,
@@ -2026,7 +2026,7 @@ function Page({ headingLevel, breadcrumbs, badges, visual, title, subTitle, chil
 			navigation,
 			components,
 			showSidebarToggle
-		}), hasPadding ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+		}), hasPadding ? /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("div", {
 			className: clsx(style_module_default.content, style_module_default["has-padding"]),
 			children
 		}) : children]
@@ -2034,26 +2034,26 @@ function Page({ headingLevel, breadcrumbs, badges, visual, title, subTitle, chil
 }
 Page.SidebarToggleFill = SidebarToggleFill;
 
-// \0wp-global:@wordpress/data
-var require_data = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+// \0wp-global:wp.data
+var require__wp_global_wp$4 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	module.exports = window.wp.data;
 }));
 
-// \0wp-global:@wordpress/core-data
-var require_core_data = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+// \0wp-global:wp.coreData
+var require__wp_global_wp$3 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	module.exports = window.wp.coreData;
 }));
 
-// \0wp-global:@wordpress/private-apis
-var require_private_apis = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+// \0wp-global:wp.privateApis
+var require__wp_global_wp$2 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	module.exports = window.wp.privateApis;
 }));
 
 // routes/lock-unlock/index.ts
-var import_data = require_data();
-var import_core_data = require_core_data();
-var import_private_apis = require_private_apis();
-const { lock, unlock } = (0, import_private_apis.__dangerousOptInToUnstableAPIsOnlyForCoreModules)("I acknowledge private features are not for use in themes or plugins and doing so will break in the next version of WordPress.", "@wordpress/routes");
+var import__wp_global_wp$2 = require__wp_global_wp$4();
+var import__wp_global_wp$1 = require__wp_global_wp$3();
+var import__wp_global_wp$4 = require__wp_global_wp$2();
+const { lock, unlock } = (0, import__wp_global_wp$4.__dangerousOptInToUnstableAPIsOnlyForCoreModules)("I acknowledge private features are not for use in themes or plugins and doing so will break in the next version of WordPress.", "@wordpress/routes");
 
 // routes/connectors-home/style.scss
 if (typeof document !== "undefined" && !document.head.querySelector("style[data-wp-hash='87cd95b244']")) {
@@ -2063,19 +2063,19 @@ if (typeof document !== "undefined" && !document.head.querySelector("style[data-
 	document.head.appendChild(style);
 }
 
-// \0wp-global:@wordpress/notices
-var require_notices = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+// \0wp-global:wp.notices
+var require__wp_global_wp$1 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	module.exports = window.wp.notices;
 }));
 
-// \0wp-global:@wordpress/url
-var require_url = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+// \0wp-global:wp.url
+var require__wp_global_wp = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	module.exports = window.wp.url;
 }));
 
 // routes/connectors-home/use-connector-plugin.ts
-var import_url = require_url();
-var import_notices = require_notices();
+var import__wp_global_wp = require__wp_global_wp();
+var import__wp_global_wp$3 = require__wp_global_wp$1();
 /**
 * Whether a rejected REST plugin install failed because the filesystem
 * requires credentials (`FS_METHOD` is not `direct` and none are stored).
@@ -2139,14 +2139,14 @@ function installPluginViaWpUpdates(slug, trigger) {
 	});
 }
 function useConnectorPlugin({ file: pluginFileFromServer, settingName, connectorName, isInstalled, isActivated, keySource = "none", initialIsConnected = false }) {
-	const [isExpanded, setIsExpanded] = (0, import_element.useState)(false);
-	const [isBusy, setIsBusy] = (0, import_element.useState)(false);
-	const [connectedState, setConnectedState] = (0, import_element.useState)(initialIsConnected);
-	const [pluginStatusOverride, setPluginStatusOverride] = (0, import_element.useState)(null);
+	const [isExpanded, setIsExpanded] = (0, import__wp_global_wp$7.useState)(false);
+	const [isBusy, setIsBusy] = (0, import__wp_global_wp$7.useState)(false);
+	const [connectedState, setConnectedState] = (0, import__wp_global_wp$7.useState)(initialIsConnected);
+	const [pluginStatusOverride, setPluginStatusOverride] = (0, import__wp_global_wp$7.useState)(null);
 	const pluginBasename = pluginFileFromServer?.replace(/\.php$/, "");
 	const pluginSlug = pluginBasename?.includes("/") ? pluginBasename.split("/")[0] : pluginBasename;
-	const { derivedPluginStatus, canManagePlugins, currentApiKey, currentUsername, hasStoredCredentials, hasResolvedSettings, canInstallPlugins } = (0, import_data.useSelect)((select) => {
-		const store = select(import_core_data.store);
+	const { derivedPluginStatus, canManagePlugins, currentApiKey, currentUsername, hasStoredCredentials, hasResolvedSettings, canInstallPlugins } = (0, import__wp_global_wp$2.useSelect)((select) => {
+		const store = select(import__wp_global_wp$1.store);
 		const settingValue = store.getEntityRecord("root", "site")?.[settingName];
 		const apiKey = typeof settingValue === "string" ? settingValue : "";
 		const credentials = typeof settingValue === "object" && settingValue !== null ? settingValue : void 0;
@@ -2204,13 +2204,13 @@ function useConnectorPlugin({ file: pluginFileFromServer, settingName, connector
 	const pluginStatus = pluginStatusOverride ?? derivedPluginStatus;
 	const canActivatePlugins = canManagePlugins;
 	const isConnected = pluginStatus === "active" && connectedState || pluginStatusOverride === "active" && hasStoredCredentials;
-	const { saveEntityRecord, invalidateResolution } = (0, import_data.useDispatch)(import_core_data.store);
-	const { createSuccessNotice, createErrorNotice } = (0, import_data.useDispatch)(import_notices.store);
+	const { saveEntityRecord, invalidateResolution } = (0, import__wp_global_wp$2.useDispatch)(import__wp_global_wp$1.store);
+	const { createSuccessNotice, createErrorNotice } = (0, import__wp_global_wp$2.useDispatch)(import__wp_global_wp$3.store);
 	const saveConnectorSetting = (value) => saveEntityRecord("root", "site", { [settingName]: value }, { throwOnError: true });
 	const createConnectedNotice = () => {
-		createSuccessNotice((0, import_i18n.sprintf)(
+		createSuccessNotice((0, import__wp_global_wp$6.sprintf)(
 			/** translators: %s: Name of the connector (e.g. "OpenAI"). */
-			(0, import_i18n.__)("%s connected successfully."),
+			(0, import__wp_global_wp$6.__)("%s connected successfully."),
 			connectorName
 		), {
 			id: "connector-connect-success",
@@ -2218,9 +2218,9 @@ function useConnectorPlugin({ file: pluginFileFromServer, settingName, connector
 		});
 	};
 	const createDisconnectedNotice = () => {
-		createSuccessNotice((0, import_i18n.sprintf)(
+		createSuccessNotice((0, import__wp_global_wp$6.sprintf)(
 			/** translators: %s: Name of the connector (e.g. "OpenAI"). */
-			(0, import_i18n.__)("%s disconnected."),
+			(0, import__wp_global_wp$6.__)("%s disconnected."),
 			connectorName
 		), {
 			id: "connector-disconnect-success",
@@ -2228,9 +2228,9 @@ function useConnectorPlugin({ file: pluginFileFromServer, settingName, connector
 		});
 	};
 	const createDisconnectErrorNotice = () => {
-		createErrorNotice((0, import_i18n.sprintf)(
+		createErrorNotice((0, import__wp_global_wp$6.sprintf)(
 			/** translators: %s: Name of the connector (e.g. "OpenAI"). */
-			(0, import_i18n.__)("Failed to disconnect %s."),
+			(0, import__wp_global_wp$6.__)("Failed to disconnect %s."),
 			connectorName
 		), {
 			id: "connector-disconnect-error",
@@ -2263,18 +2263,18 @@ function useConnectorPlugin({ file: pluginFileFromServer, settingName, connector
 			setPluginStatusOverride("active");
 			invalidateResolution("getEntityRecord", ["root", "site"]);
 			setIsExpanded(true);
-			createSuccessNotice((0, import_i18n.sprintf)(
+			createSuccessNotice((0, import__wp_global_wp$6.sprintf)(
 				/** translators: %s: Name of the connector (e.g. "OpenAI"). */
-				(0, import_i18n.__)("Plugin for %s installed and activated successfully."),
+				(0, import__wp_global_wp$6.__)("Plugin for %s installed and activated successfully."),
 				connectorName
 			), {
 				id: "connector-plugin-install-success",
 				type: "snackbar"
 			});
 		} catch {
-			createErrorNotice((0, import_i18n.sprintf)(
+			createErrorNotice((0, import__wp_global_wp$6.sprintf)(
 				/** translators: %s: Name of the connector (e.g. "OpenAI"). */
-				(0, import_i18n.__)("Failed to install plugin for %s."),
+				(0, import__wp_global_wp$6.__)("Failed to install plugin for %s."),
 				connectorName
 			), {
 				id: "connector-plugin-install-error",
@@ -2295,18 +2295,18 @@ function useConnectorPlugin({ file: pluginFileFromServer, settingName, connector
 			setPluginStatusOverride("active");
 			invalidateResolution("getEntityRecord", ["root", "site"]);
 			setIsExpanded(true);
-			createSuccessNotice((0, import_i18n.sprintf)(
+			createSuccessNotice((0, import__wp_global_wp$6.sprintf)(
 				/** translators: %s: Name of the connector (e.g. "OpenAI"). */
-				(0, import_i18n.__)("Plugin for %s activated successfully."),
+				(0, import__wp_global_wp$6.__)("Plugin for %s activated successfully."),
 				connectorName
 			), {
 				id: "connector-plugin-activate-success",
 				type: "snackbar"
 			});
 		} catch {
-			createErrorNotice((0, import_i18n.sprintf)(
+			createErrorNotice((0, import__wp_global_wp$6.sprintf)(
 				/** translators: %s: Name of the connector (e.g. "OpenAI"). */
-				(0, import_i18n.__)("Failed to activate plugin for %s."),
+				(0, import__wp_global_wp$6.__)("Failed to activate plugin for %s."),
 				connectorName
 			), {
 				id: "connector-plugin-activate-error",
@@ -2326,14 +2326,14 @@ function useConnectorPlugin({ file: pluginFileFromServer, settingName, connector
 		} else setIsExpanded(!isExpanded);
 	};
 	const getButtonLabel = () => {
-		if (isBusy) return pluginStatus === "not-installed" ? (0, import_i18n.__)("Installing…") : (0, import_i18n.__)("Activating…");
-		if (isExpanded) return (0, import_i18n.__)("Cancel");
-		if (isConnected) return (0, import_i18n.__)("Edit");
+		if (isBusy) return pluginStatus === "not-installed" ? (0, import__wp_global_wp$6.__)("Installing…") : (0, import__wp_global_wp$6.__)("Activating…");
+		if (isExpanded) return (0, import__wp_global_wp$6.__)("Cancel");
+		if (isConnected) return (0, import__wp_global_wp$6.__)("Edit");
 		switch (pluginStatus) {
-			case "checking": return (0, import_i18n.__)("Checking…");
-			case "not-installed": return (0, import_i18n.__)("Install");
-			case "inactive": return (0, import_i18n.__)("Activate");
-			case "active": return (0, import_i18n.__)("Set up");
+			case "checking": return (0, import__wp_global_wp$6.__)("Checking…");
+			case "not-installed": return (0, import__wp_global_wp$6.__)("Install");
+			case "inactive": return (0, import__wp_global_wp$6.__)("Activate");
+			case "active": return (0, import__wp_global_wp$6.__)("Set up");
 		}
 	};
 	const saveApiKey = async (apiKey) => {
@@ -2354,7 +2354,7 @@ function useConnectorPlugin({ file: pluginFileFromServer, settingName, connector
 				username,
 				password: applicationPassword
 			}))?.[settingName];
-			if (!credentials?.username || !credentials?.password) throw new Error((0, import_i18n.__)("It was not possible to save these credentials."));
+			if (!credentials?.username || !credentials?.password) throw new Error((0, import__wp_global_wp$6.__)("It was not possible to save these credentials."));
 			setConnectedState(true);
 			createConnectedNotice();
 		} catch (error) {
@@ -2407,65 +2407,65 @@ function useConnectorPlugin({ file: pluginFileFromServer, settingName, connector
 }
 
 // routes/connectors-home/logos.tsx
-const OpenAILogo = () => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("svg", {
+const OpenAILogo = () => /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("svg", {
 	width: "40",
 	height: "40",
 	viewBox: "0 0 24 24",
 	fill: "none",
 	xmlns: "http://www.w3.org/2000/svg",
 	"aria-hidden": "true",
-	children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+	children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("path", {
 		d: "M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.0729zm-9.022 12.6081a4.4755 4.4755 0 0 1-2.8764-1.0408l.1419-.0804 4.7783-2.7582a.7948.7948 0 0 0 .3927-.6813v-6.7369l2.02 1.1686a.071.071 0 0 1 .038.052v5.5826a4.504 4.504 0 0 1-4.4945 4.4944zm-9.6607-4.1254a4.4708 4.4708 0 0 1-.5346-3.0137l.142.0852 4.783 2.7582a.7712.7712 0 0 0 .7806 0l5.8428-3.3685v2.3324a.0804.0804 0 0 1-.0332.0615L9.74 19.9502a4.4992 4.4992 0 0 1-6.1408-1.6464zM2.3408 7.8956a4.485 4.485 0 0 1 2.3655-1.9728V11.6a.7664.7664 0 0 0 .3879.6765l5.8144 3.3543-2.0201 1.1685a.0757.0757 0 0 1-.071 0l-4.8303-2.7865A4.504 4.504 0 0 1 2.3408 7.872zm16.5963 3.8558L13.1038 8.364l2.0201-1.1685a.0757.0757 0 0 1 .071 0l4.8303 2.7913a4.4944 4.4944 0 0 1-.6765 8.1042v-5.6772a.79.79 0 0 0-.4043-.6813zm2.0107-3.0231l-.142-.0852-4.7735-2.7818a.7759.7759 0 0 0-.7854 0L9.409 9.2297V6.8974a.0662.0662 0 0 1 .0284-.0615l4.8303-2.7866a4.4992 4.4992 0 0 1 6.6802 4.66zM8.3065 12.863l-2.02-1.1638a.0804.0804 0 0 1-.038-.0567V6.0742a4.4992 4.4992 0 0 1 7.3757-3.4537l-.142.0805L8.704 5.459a.7948.7948 0 0 0-.3927.6813zm1.0976-2.3654l2.602-1.4998 2.6069 1.4998v2.9994l-2.5974 1.4997-2.6067-1.4997Z",
 		fill: "currentColor"
 	})
 });
-const ClaudeLogo = () => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("svg", {
+const ClaudeLogo = () => /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("svg", {
 	width: "40",
 	height: "40",
 	viewBox: "0 0 32 32",
 	fill: "none",
 	xmlns: "http://www.w3.org/2000/svg",
 	"aria-hidden": "true",
-	children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+	children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("path", {
 		d: "M6.2 21.024L12.416 17.536L12.52 17.232L12.416 17.064H12.112L11.072 17L7.52 16.904L4.44 16.776L1.456 16.616L0.704 16.456L0 15.528L0.072 15.064L0.704 14.64L1.608 14.72L3.608 14.856L6.608 15.064L8.784 15.192L12.008 15.528H12.52L12.592 15.32L12.416 15.192L12.28 15.064L9.176 12.96L5.816 10.736L4.056 9.456L3.104 8.808L2.624 8.2L2.416 6.872L3.28 5.92L4.44 6L4.736 6.08L5.912 6.984L8.424 8.928L11.704 11.344L12.184 11.744L12.376 11.608L12.4 11.512L12.184 11.152L10.4 7.928L8.496 4.648L7.648 3.288L7.424 2.472C7.344 2.136 7.288 1.856 7.288 1.512L8.272 0.176L8.816 0L10.128 0.176L10.68 0.656L11.496 2.52L12.816 5.456L14.864 9.448L15.464 10.632L15.784 11.728L15.904 12.064H16.112V11.872L16.28 9.624L16.592 6.864L16.896 3.312L17 2.312L17.496 1.112L18.48 0.464L19.248 0.832L19.88 1.736L19.792 2.32L19.416 4.76L18.68 8.584L18.2 11.144H18.48L18.8 10.824L20.096 9.104L22.272 6.384L23.232 5.304L24.352 4.112L25.072 3.544H26.432L27.432 5.032L26.984 6.568L25.584 8.344L24.424 9.848L22.76 12.088L21.72 13.88L21.816 14.024L22.064 14L25.824 13.2L27.856 12.832L30.28 12.416L31.376 12.928L31.496 13.448L31.064 14.512L28.472 15.152L25.432 15.76L20.904 16.832L20.848 16.872L20.912 16.952L22.952 17.144L23.824 17.192H25.96L29.936 17.488L30.976 18.176L31.6 19.016L31.496 19.656L29.896 20.472L27.736 19.96L22.696 18.76L20.968 18.328H20.728V18.472L22.168 19.88L24.808 22.264L28.112 25.336L28.28 26.096L27.856 26.696L27.408 26.632L24.504 24.448L23.384 23.464L20.848 21.328H20.68V21.552L21.264 22.408L24.352 27.048L24.512 28.472L24.288 28.936L23.488 29.216L22.608 29.056L20.8 26.52L18.936 23.664L17.432 21.104L17.248 21.208L16.36 30.768L15.944 31.256L14.984 31.624L14.184 31.016L13.76 30.032L14.184 28.088L14.696 25.552L15.112 23.536L15.488 21.032L15.712 20.2L15.696 20.144L15.512 20.168L13.624 22.76L10.752 26.64L8.48 29.072L7.936 29.288L6.992 28.8L7.08 27.928L7.608 27.152L10.752 23.152L12.648 20.672L13.872 19.24L13.864 19.032H13.792L5.44 24.456L3.952 24.648L3.312 24.048L3.392 23.064L3.696 22.744L6.208 21.016L6.2 21.024Z",
 		fill: "#D97757"
 	})
 });
-const DefaultConnectorLogo = () => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("svg", {
+const DefaultConnectorLogo = () => /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)("svg", {
 	width: "40",
 	height: "40",
 	viewBox: "0 0 32 32",
 	fill: "none",
 	xmlns: "http://www.w3.org/2000/svg",
 	"aria-hidden": "true",
-	children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+	children: [/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("path", {
 		d: "M0 4C0 1.79086 1.79086 0 4 0H28C30.2091 0 32 1.79086 32 4V28C32 30.2091 30.2091 32 28 32H4C1.79086 32 0 30.2091 0 28V4Z",
 		fill: "#F0F0F0"
-	}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+	}), /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("path", {
 		d: "M14.5 8V12H17.5V8H19V12H20.5C20.7652 12 21.0196 12.1054 21.2071 12.2929C21.3946 12.4804 21.5 12.7348 21.5 13V17L18.5 21V23C18.5 23.2652 18.3946 23.5196 18.2071 23.7071C18.0196 23.8946 17.7652 24 17.5 24H14.5C14.2348 24 13.9804 23.8946 13.7929 23.7071C13.6054 23.5196 13.5 23.2652 13.5 23V21L10.5 17V13C10.5 12.7348 10.6054 12.4804 10.7929 12.2929C10.9804 12.1054 11.2348 12 11.5 12H13V8H14.5ZM15 20.5V22.5H17V20.5L20 16.5V13.5H12V16.5L15 20.5Z",
 		fill: "#949494"
 	})]
 });
-const AkismetLogo = () => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("svg", {
+const AkismetLogo = () => /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)("svg", {
 	width: "40",
 	height: "40",
 	viewBox: "0 0 44 44",
 	fill: "none",
 	xmlns: "http://www.w3.org/2000/svg",
 	"aria-hidden": "true",
-	children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {
+	children: [/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("rect", {
 		width: "44",
 		height: "44",
 		fill: "#357B49",
 		rx: "6"
-	}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+	}), /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("path", {
 		fill: "#fff",
 		fillRule: "evenodd",
 		d: "m29.746 28.31-6.392-16.797c-.152-.397-.305-.672-.789-.675-.673 0-1.408.611-1.746 1.316l-7.378 16.154c-.072.16-.143.311-.214.454-.5.995-1.045 1.546-2.357 1.626a.399.399 0 0 0-.16.033l-.01.004a.399.399 0 0 0-.23.392v.01c0 .054.01.106.03.155l.004.01a.416.416 0 0 0 .394.252h6.212a.417.417 0 0 0 .307-.12.416.416 0 0 0 .124-.305.398.398 0 0 0-.105-.302.399.399 0 0 0-.294-.127c-.757 0-2.197-.062-2.197-1.164.02-.318.103-.63.245-.916l1.399-3.152c.52-1.163 1.654-1.163 2.572-1.163h5.843c.023 0 .044 0 .062.003.13.014.16.081.214.242l1.534 4.07a2.857 2.857 0 0 1 .216 1.04c0 .054-.003.104-.01.153-.09.726-.831.887-1.49.887a.4.4 0 0 0-.294.127l-.007.008-.007.008a.401.401 0 0 0-.092.286v.01c0 .054.01.106.03.155l.005.01a.42.42 0 0 0 .395.252h7.011a.413.413 0 0 0 .279-.13.412.412 0 0 0 .11-.297.387.387 0 0 0-.09-.294.388.388 0 0 0-.277-.135c-1.448-.122-2.295-.643-2.847-2.08Zm-11.985-5.844 2.847-6.304c.361-.728.659-1.486.889-2.265 0-.06.03-.092.06-.092s.061.032.061.091c.02.122.045.247.073.374.197.888.584 1.878.914 2.723l.176.453 1.684 4.529a.927.927 0 0 1 .092.4.473.473 0 0 1-.009.094c-.041.202-.228.272-.602.272h-6.063c-.122 0-.184-.03-.184-.092a.36.36 0 0 1 .062-.183Zm17.107-.721c0 .786-.446 1.231-1.25 1.231-.806 0-1.125-.409-1.125-1.034 0-.786.465-1.231 1.25-1.231.785 0 1.125.427 1.125 1.034ZM9.629 23.002c.803 0 1.25-.447 1.25-1.231 0-.607-.343-1.036-1.128-1.036-.785 0-1.25.447-1.25 1.231 0 .625.325 1.036 1.128 1.036Z",
 		clipRule: "evenodd"
 	})]
 });
-const GeminiLogo = () => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("svg", {
+const GeminiLogo = () => /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)("svg", {
 	width: "40",
 	height: "40",
 	style: {
@@ -2476,57 +2476,57 @@ const GeminiLogo = () => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("svg", {
 	xmlns: "http://www.w3.org/2000/svg",
 	"aria-hidden": "true",
 	children: [
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+		/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("path", {
 			d: "M20.616 10.835a14.147 14.147 0 01-4.45-3.001 14.111 14.111 0 01-3.678-6.452.503.503 0 00-.975 0 14.134 14.134 0 01-3.679 6.452 14.155 14.155 0 01-4.45 3.001c-.65.28-1.318.505-2.002.678a.502.502 0 000 .975c.684.172 1.35.397 2.002.677a14.147 14.147 0 014.45 3.001 14.112 14.112 0 013.679 6.453.502.502 0 00.975 0c.172-.685.397-1.351.677-2.003a14.145 14.145 0 013.001-4.45 14.113 14.113 0 016.453-3.678.503.503 0 000-.975 13.245 13.245 0 01-2.003-.678z",
 			fill: "#3186FF"
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+		/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("path", {
 			d: "M20.616 10.835a14.147 14.147 0 01-4.45-3.001 14.111 14.111 0 01-3.678-6.452.503.503 0 00-.975 0 14.134 14.134 0 01-3.679 6.452 14.155 14.155 0 01-4.45 3.001c-.65.28-1.318.505-2.002.678a.502.502 0 000 .975c.684.172 1.35.397 2.002.677a14.147 14.147 0 014.45 3.001 14.112 14.112 0 013.679 6.453.502.502 0 00.975 0c.172-.685.397-1.351.677-2.003a14.145 14.145 0 013.001-4.45 14.113 14.113 0 016.453-3.678.503.503 0 000-.975 13.245 13.245 0 01-2.003-.678z",
 			fill: "url(#lobe-icons-gemini-fill-0)"
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+		/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("path", {
 			d: "M20.616 10.835a14.147 14.147 0 01-4.45-3.001 14.111 14.111 0 01-3.678-6.452.503.503 0 00-.975 0 14.134 14.134 0 01-3.679 6.452 14.155 14.155 0 01-4.45 3.001c-.65.28-1.318.505-2.002.678a.502.502 0 000 .975c.684.172 1.35.397 2.002.677a14.147 14.147 0 014.45 3.001 14.112 14.112 0 013.679 6.453.502.502 0 00.975 0c.172-.685.397-1.351.677-2.003a14.145 14.145 0 013.001-4.45 14.113 14.113 0 016.453-3.678.503.503 0 000-.975 13.245 13.245 0 01-2.003-.678z",
 			fill: "url(#lobe-icons-gemini-fill-1)"
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+		/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("path", {
 			d: "M20.616 10.835a14.147 14.147 0 01-4.45-3.001 14.111 14.111 0 01-3.678-6.452.503.503 0 00-.975 0 14.134 14.134 0 01-3.679 6.452 14.155 14.155 0 01-4.45 3.001c-.65.28-1.318.505-2.002.678a.502.502 0 000 .975c.684.172 1.35.397 2.002.677a14.147 14.147 0 014.45 3.001 14.112 14.112 0 013.679 6.453.502.502 0 00.975 0c.172-.685.397-1.351.677-2.003a14.145 14.145 0 013.001-4.45 14.113 14.113 0 016.453-3.678.503.503 0 000-.975 13.245 13.245 0 01-2.003-.678z",
 			fill: "url(#lobe-icons-gemini-fill-2)"
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("defs", { children: [
-			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("linearGradient", {
+		/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)("defs", { children: [
+			/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)("linearGradient", {
 				gradientUnits: "userSpaceOnUse",
 				id: "lobe-icons-gemini-fill-0",
 				x1: "7",
 				x2: "11",
 				y1: "15.5",
 				y2: "12",
-				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("stop", { stopColor: "#08B962" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("stop", {
+				children: [/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("stop", { stopColor: "#08B962" }), /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("stop", {
 					offset: "1",
 					stopColor: "#08B962",
 					stopOpacity: "0"
 				})]
 			}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("linearGradient", {
+			/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)("linearGradient", {
 				gradientUnits: "userSpaceOnUse",
 				id: "lobe-icons-gemini-fill-1",
 				x1: "8",
 				x2: "11.5",
 				y1: "5.5",
 				y2: "11",
-				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("stop", { stopColor: "#F94543" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("stop", {
+				children: [/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("stop", { stopColor: "#F94543" }), /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("stop", {
 					offset: "1",
 					stopColor: "#F94543",
 					stopOpacity: "0"
 				})]
 			}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("linearGradient", {
+			/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)("linearGradient", {
 				gradientUnits: "userSpaceOnUse",
 				id: "lobe-icons-gemini-fill-2",
 				x1: "3.5",
 				x2: "17.5",
 				y1: "13.5",
 				y2: "12",
-				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("stop", { stopColor: "#FABC12" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("stop", {
+				children: [/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("stop", { stopColor: "#FABC12" }), /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("stop", {
 					offset: ".46",
 					stopColor: "#FABC12",
 					stopOpacity: "0"
@@ -2561,17 +2561,17 @@ const CONNECTOR_LOGOS = {
 	akismet: AkismetLogo
 };
 function getConnectorLogo(connectorId, logoUrl) {
-	if (logoUrl) return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("img", {
+	if (logoUrl) return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("img", {
 		src: logoUrl,
 		alt: "",
 		width: 40,
 		height: 40
 	});
 	const Logo = CONNECTOR_LOGOS[connectorId];
-	if (Logo) return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Logo, {});
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(DefaultConnectorLogo, {});
+	if (Logo) return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Logo, {});
+	return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(DefaultConnectorLogo, {});
 }
-const ConnectedBadge = () => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+const ConnectedBadge = () => /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("span", {
 	style: {
 		color: "#345b37",
 		backgroundColor: "#eff8f0",
@@ -2581,26 +2581,26 @@ const ConnectedBadge = () => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span",
 		fontWeight: "var(--wpds-typography-font-weight-emphasis)",
 		whiteSpace: "nowrap"
 	},
-	children: (0, import_i18n.__)("Connected")
+	children: (0, import__wp_global_wp$6.__)("Connected")
 });
-const PluginDirectoryLink = ({ slug }) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Link, {
-	href: (0, import_i18n.sprintf)(
+const PluginDirectoryLink = ({ slug }) => /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Link, {
+	href: (0, import__wp_global_wp$6.sprintf)(
 		/** translators: %s: plugin slug. */
-		(0, import_i18n.__)("https://wordpress.org/plugins/%s/"),
+		(0, import__wp_global_wp$6.__)("https://wordpress.org/plugins/%s/"),
 		slug
 	),
 	openInNewTab: true,
-	children: (0, import_i18n.__)("Learn more")
+	children: (0, import__wp_global_wp$6.__)("Learn more")
 });
-const UnavailableActionBadge = () => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Badge, { children: (0, import_i18n.__)("Not available") });
+const UnavailableActionBadge = () => /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Badge, { children: (0, import__wp_global_wp$6.__)("Not available") });
 function ConnectorActionArea({ isConnected, showUnavailableBadge, pluginSlug, isExpanded, isBusy, pluginStatus, actionButtonRef, handleButtonClick, getButtonLabel }) {
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_components.__experimentalHStack, {
+	return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(import__wp_global_wp$5.__experimentalHStack, {
 		spacing: 3,
 		expanded: false,
 		children: [
-			isConnected && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ConnectedBadge, {}),
-			showUnavailableBadge && (pluginSlug ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(PluginDirectoryLink, { slug: pluginSlug }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(UnavailableActionBadge, {})),
-			!showUnavailableBadge && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_components.Button, {
+			isConnected && /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(ConnectedBadge, {}),
+			showUnavailableBadge && (pluginSlug ? /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(PluginDirectoryLink, { slug: pluginSlug }) : /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(UnavailableActionBadge, {})),
+			!showUnavailableBadge && /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$5.Button, {
 				ref: actionButtonRef,
 				variant: isExpanded || isConnected ? "tertiary" : "secondary",
 				size: "compact",
@@ -2634,13 +2634,13 @@ function ApiKeyConnector({ name, description, logo, authentication, plugin }) {
 	const isExternallyConfigured = keySource === "env" || keySource === "constant";
 	const isReadOnly = isConnected || isExternallyConfigured || !!currentApiKey;
 	const showUnavailableBadge = pluginStatus === "not-installed" && canInstallPlugins === false || pluginStatus === "inactive" && canActivatePlugins === false;
-	const actionButtonRef = (0, import_element.useRef)(null);
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(__experimentalConnectorItem, {
+	const actionButtonRef = (0, import__wp_global_wp$7.useRef)(null);
+	return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(__experimentalConnectorItem, {
 		className: pluginSlug ? `connector-item--${pluginSlug}` : void 0,
 		logo,
 		name,
 		description,
-		actionArea: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ConnectorActionArea, {
+		actionArea: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(ConnectorActionArea, {
 			isConnected,
 			showUnavailableBadge,
 			pluginSlug,
@@ -2651,7 +2651,7 @@ function ApiKeyConnector({ name, description, logo, authentication, plugin }) {
 			handleButtonClick,
 			getButtonLabel
 		}),
-		children: isExpanded && pluginStatus === "active" && hasResolvedSettings && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(__experimentalDefaultConnectorSettings, {
+		children: isExpanded && pluginStatus === "active" && hasResolvedSettings && /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(__experimentalDefaultConnectorSettings, {
 			initialValue: isExternallyConfigured ? "••••••••••••••••" : currentApiKey,
 			helpUrl,
 			readOnly: isReadOnly,
@@ -2683,14 +2683,14 @@ function ApplicationPasswordConnector({ name, description, logo, authentication,
 		initialIsConnected: auth?.isConnected
 	});
 	const isExternallyConfigured = keySource === "env" || keySource === "constant";
-	const actionButtonRef = (0, import_element.useRef)(null);
+	const actionButtonRef = (0, import__wp_global_wp$7.useRef)(null);
 	const showUnavailableBadge = pluginStatus === "not-installed" && canInstallPlugins === false || pluginStatus === "inactive" && canActivatePlugins === false;
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(__experimentalConnectorItem, {
+	return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(__experimentalConnectorItem, {
 		className: pluginSlug ? `connector-item--${pluginSlug}` : void 0,
 		logo,
 		name,
 		description,
-		actionArea: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ConnectorActionArea, {
+		actionArea: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(ConnectorActionArea, {
 			isConnected,
 			showUnavailableBadge,
 			pluginSlug,
@@ -2701,7 +2701,7 @@ function ApplicationPasswordConnector({ name, description, logo, authentication,
 			handleButtonClick,
 			getButtonLabel
 		}),
-		children: isExpanded && pluginStatus === "active" && hasResolvedSettings && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(__experimentalApplicationPasswordConnectorSettings, {
+		children: isExpanded && pluginStatus === "active" && hasResolvedSettings && /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(__experimentalApplicationPasswordConnectorSettings, {
 			initialUsername: isExternallyConfigured ? "••••••••••••••••" : currentUsername,
 			helpUrl,
 			readOnly: isConnected || isExternallyConfigured,
@@ -2733,7 +2733,7 @@ function registerDefaultConnectors() {
 			authentication,
 			plugin: data.plugin
 		};
-		const existing = unlock((0, import_data.select)(connectorsStore)).getConnector(connectorName);
+		const existing = unlock((0, import__wp_global_wp$2.select)(connectorsStore)).getConnector(connectorName);
 		if (authentication.method === "api_key" && !existing?.render) args.render = ApiKeyConnector;
 		else if (authentication.method === "application_password" && !existing?.render) args.render = ApplicationPasswordConnector;
 		__experimentalRegisterConnector(connectorName, args);
@@ -2747,10 +2747,10 @@ function registerDefaultConnectors() {
 * defined in `.ai-plugin-callout__decoration` styles.
 */
 function WpLogoDecoration() {
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+	return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("div", {
 		className: "ai-plugin-callout__decoration",
 		"aria-hidden": "true",
-		children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("svg", {
+		children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("svg", {
 			viewBox: "0 0 248 248",
 			xmlns: "http://www.w3.org/2000/svg",
 			xmlnsXlink: "http://www.w3.org/1999/xlink",
@@ -2759,7 +2759,7 @@ function WpLogoDecoration() {
 				width: "100%",
 				height: "100%"
 			},
-			children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("image", {
+			children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("image", {
 				href: "data:image/png;base64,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",
 				width: "248",
 				height: "248",
@@ -2779,15 +2779,15 @@ const hasAiProviders = connectorDataValues.some((c) => c.type === "ai_provider")
 const aiProviderSettingNames = [];
 for (const c of connectorDataValues) if (c.type === "ai_provider" && c.authentication.method === "api_key") aiProviderSettingNames.push(c.authentication.settingName);
 function AiPluginCallout() {
-	const [isBusy, setIsBusy] = (0, import_element.useState)(false);
-	const [justActivated, setJustActivated] = (0, import_element.useState)(false);
-	const actionButtonRef = (0, import_element.useRef)(null);
-	(0, import_element.useEffect)(() => {
+	const [isBusy, setIsBusy] = (0, import__wp_global_wp$7.useState)(false);
+	const [justActivated, setJustActivated] = (0, import__wp_global_wp$7.useState)(false);
+	const actionButtonRef = (0, import__wp_global_wp$7.useRef)(null);
+	(0, import__wp_global_wp$7.useEffect)(() => {
 		if (justActivated) actionButtonRef.current?.focus();
 	}, [justActivated]);
-	const initialHasConnectedProvider = (0, import_element.useRef)(connectorDataValues.some((c) => c.type === "ai_provider" && c.authentication.method === "api_key" && c.authentication.isConnected)).current;
-	const { pluginStatus, canInstallPlugins, canManagePlugins, hasConnectedProvider } = (0, import_data.useSelect)((select) => {
-		const store = select(import_core_data.store);
+	const initialHasConnectedProvider = (0, import__wp_global_wp$7.useRef)(connectorDataValues.some((c) => c.type === "ai_provider" && c.authentication.method === "api_key" && c.authentication.isConnected)).current;
+	const { pluginStatus, canInstallPlugins, canManagePlugins, hasConnectedProvider } = (0, import__wp_global_wp$2.useSelect)((select) => {
+		const store = select(import__wp_global_wp$1.store);
 		const canCreate = !!store.canUser("create", {
 			kind: "root",
 			name: "plugin"
@@ -2818,8 +2818,8 @@ function AiPluginCallout() {
 			hasConnectedProvider: hasConnected
 		};
 	}, []);
-	const { saveEntityRecord } = (0, import_data.useDispatch)(import_core_data.store);
-	const { createSuccessNotice, createErrorNotice } = (0, import_data.useDispatch)(import_notices.store);
+	const { saveEntityRecord } = (0, import__wp_global_wp$2.useDispatch)(import__wp_global_wp$1.store);
+	const { createSuccessNotice, createErrorNotice } = (0, import__wp_global_wp$2.useDispatch)(import__wp_global_wp$3.store);
 	const installPlugin = async (event) => {
 		const trigger = event.currentTarget;
 		setIsBusy(true);
@@ -2838,12 +2838,12 @@ function AiPluginCallout() {
 				}, { throwOnError: true });
 			}
 			setJustActivated(true);
-			createSuccessNotice((0, import_i18n.__)("AI plugin installed and activated successfully."), {
+			createSuccessNotice((0, import__wp_global_wp$6.__)("AI plugin installed and activated successfully."), {
 				id: "ai-plugin-install-success",
 				type: "snackbar"
 			});
 		} catch {
-			createErrorNotice((0, import_i18n.__)("Failed to install the AI plugin."), {
+			createErrorNotice((0, import__wp_global_wp$6.__)("Failed to install the AI plugin."), {
 				id: "ai-plugin-install-error",
 				type: "snackbar"
 			});
@@ -2859,12 +2859,12 @@ function AiPluginCallout() {
 				status: "active"
 			}, { throwOnError: true });
 			setJustActivated(true);
-			createSuccessNotice((0, import_i18n.__)("AI plugin activated successfully."), {
+			createSuccessNotice((0, import__wp_global_wp$6.__)("AI plugin activated successfully."), {
 				id: "ai-plugin-activate-success",
 				type: "snackbar"
 			});
 		} catch {
-			createErrorNotice((0, import_i18n.__)("Failed to activate the AI plugin."), {
+			createErrorNotice((0, import__wp_global_wp$6.__)("Failed to activate the AI plugin."), {
 				id: "ai-plugin-activate-error",
 				type: "snackbar"
 			});
@@ -2881,30 +2881,30 @@ function AiPluginCallout() {
 	const showInstallActivate = pluginStatus === "not-installed" || pluginStatus === "inactive";
 	const hideButtons = pluginStatus === "not-installed" && canInstallPlugins === false;
 	const getMessage = () => {
-		if (isJustConnected) return (0, import_i18n.__)("The <strong>AI plugin</strong> is ready to use. You can use it to generate featured images, alt text, titles, excerpts and more. <a>Learn more</a>");
-		if (isActiveNoProvider) return (0, import_i18n.__)("The <strong>AI plugin</strong> is installed. Connect an AI provider below to generate featured images, alt text, titles, excerpts, and more. <a>Learn more</a>");
-		return (0, import_i18n.__)("The <strong>AI plugin</strong> can use your AI connectors to generate featured images, alt text, titles, excerpts and more. <a>Learn more</a>");
+		if (isJustConnected) return (0, import__wp_global_wp$6.__)("The <strong>AI plugin</strong> is ready to use. You can use it to generate featured images, alt text, titles, excerpts and more. <a>Learn more</a>");
+		if (isActiveNoProvider) return (0, import__wp_global_wp$6.__)("The <strong>AI plugin</strong> is installed. Connect an AI provider below to generate featured images, alt text, titles, excerpts, and more. <a>Learn more</a>");
+		return (0, import__wp_global_wp$6.__)("The <strong>AI plugin</strong> can use your AI connectors to generate featured images, alt text, titles, excerpts and more. <a>Learn more</a>");
 	};
 	const getPrimaryButtonProps = () => {
 		if (pluginStatus === "not-installed") return {
-			label: isBusy ? (0, import_i18n.__)("Installing…") : (0, import_i18n.__)("Install the AI plugin"),
+			label: isBusy ? (0, import__wp_global_wp$6.__)("Installing…") : (0, import__wp_global_wp$6.__)("Install the AI plugin"),
 			disabled: isBusy,
 			onClick: isBusy ? void 0 : installPlugin
 		};
 		return {
-			label: isBusy ? (0, import_i18n.__)("Activating…") : (0, import_i18n.__)("Activate the AI plugin"),
+			label: isBusy ? (0, import__wp_global_wp$6.__)("Activating…") : (0, import__wp_global_wp$6.__)("Activate the AI plugin"),
 			disabled: isBusy,
 			onClick: isBusy ? void 0 : activatePlugin
 		};
 	};
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+	return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)("div", {
 		className: "ai-plugin-callout",
-		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+		children: [/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)("div", {
 			className: "ai-plugin-callout__content",
-			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { children: (0, import_element.createInterpolateElement)(getMessage(), {
-				strong: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("strong", {}),
-				a: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_components.ExternalLink, { href: AI_PLUGIN_URL })
-			}) }), !hideButtons && (showInstallActivate ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_components.Button, {
+			children: [/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("p", { children: (0, import__wp_global_wp$7.createInterpolateElement)(getMessage(), {
+				strong: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("strong", {}),
+				a: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$5.ExternalLink, { href: AI_PLUGIN_URL })
+			}) }), !hideButtons && (showInstallActivate ? /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$5.Button, {
 				variant: "primary",
 				size: "compact",
 				isBusy,
@@ -2912,14 +2912,14 @@ function AiPluginCallout() {
 				accessibleWhenDisabled: true,
 				onClick: getPrimaryButtonProps().onClick,
 				children: getPrimaryButtonProps().label
-			}) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_components.Button, {
+			}) : /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$5.Button, {
 				ref: actionButtonRef,
 				variant: "secondary",
 				size: "compact",
-				href: (0, import_url.addQueryArgs)("options-general.php", { page: AI_PLUGIN_PAGE_SLUG }),
-				children: (0, import_i18n.__)("Control features in the AI plugin")
+				href: (0, import__wp_global_wp.addQueryArgs)("options-general.php", { page: AI_PLUGIN_PAGE_SLUG }),
+				children: (0, import__wp_global_wp$6.__)("Control features in the AI plugin")
 			}))]
-		}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(WpLogoDecoration, {})]
+		}), /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(WpLogoDecoration, {})]
 	});
 }
 
@@ -2928,8 +2928,8 @@ const { store } = unlock(privateApis);
 registerDefaultConnectors();
 function ConnectorsPage() {
 	const isFileModDisabled = getIsFileModDisabled();
-	const { connectors, canInstallPlugins, isAiPluginInstalled } = (0, import_data.useSelect)((select) => {
-		const coreSelect = select(import_core_data.store);
+	const { connectors, canInstallPlugins, isAiPluginInstalled } = (0, import__wp_global_wp$2.useSelect)((select) => {
+		const coreSelect = select(import__wp_global_wp$1.store);
 		const aiPlugin = coreSelect.getEntityRecord("root", "plugin", "ai/ai");
 		return {
 			connectors: unlock(select(store)).getConnectors(),
@@ -2946,45 +2946,45 @@ function ConnectorsPage() {
 	if (isAiPluginInstalled) installedPluginSlugs.add("ai");
 	const manualInstallPluginSlugs = ["ai", ...aiProviderPluginSlugs].filter((slug) => !installedPluginSlugs.has(slug));
 	const isEmpty = renderableConnectors.length === 0;
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Page, {
-		title: (0, import_i18n.__)("Connectors"),
-		subTitle: (0, import_i18n.__)("All of your API keys and credentials are stored here and shared across plugins. Configure once and use everywhere."),
-		children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+	return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Page, {
+		title: (0, import__wp_global_wp$6.__)("Connectors"),
+		subTitle: (0, import__wp_global_wp$6.__)("All of your API keys and credentials are stored here and shared across plugins. Configure once and use everywhere."),
+		children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)("div", {
 			className: `connectors-page${isEmpty ? " connectors-page--empty" : ""}`,
 			children: [
-				manualInstallPluginSlugs.length > 0 && (isFileModDisabled || !canInstallPlugins) && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Root, {
+				manualInstallPluginSlugs.length > 0 && (isFileModDisabled || !canInstallPlugins) && /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Root, {
 					intent: "info",
 					className: "connectors-page__file-mods-notice",
-					children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Description, { children: isFileModDisabled ? (0, import_i18n.__)("Plugins cannot be installed here due to your site configuration. Install them manually using your normal deployment workflow.") : (0, import_i18n.__)("You do not have permission to install plugins. Please ask a site administrator to install them for you.") })
+					children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Description, { children: isFileModDisabled ? (0, import__wp_global_wp$6.__)("Plugins cannot be installed here due to your site configuration. Install them manually using your normal deployment workflow.") : (0, import__wp_global_wp$6.__)("You do not have permission to install plugins. Please ask a site administrator to install them for you.") })
 				}),
-				isEmpty ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_components.__experimentalVStack, {
+				isEmpty ? /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(import__wp_global_wp$5.__experimentalVStack, {
 					alignment: "center",
 					spacing: 3,
 					style: { maxWidth: 480 },
-					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_components.__experimentalVStack, {
+					children: [/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(import__wp_global_wp$5.__experimentalVStack, {
 						alignment: "center",
 						spacing: 2,
-						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_components.__experimentalHeading, {
+						children: [/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$5.__experimentalHeading, {
 							level: 2,
 							size: 15,
-							children: (0, import_i18n.__)("No connectors yet")
-						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_components.__experimentalText, {
+							children: (0, import__wp_global_wp$6.__)("No connectors yet")
+						}), /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$5.__experimentalText, {
 							size: 12,
-							children: (0, import_i18n.__)("Connectors appear here when you install plugins that use external services. Each plugin registers the API keys it needs, and you manage them all in one place.")
+							children: (0, import__wp_global_wp$6.__)("Connectors appear here when you install plugins that use external services. Each plugin registers the API keys it needs, and you manage them all in one place.")
 						})]
-					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_components.Button, {
+					}), /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$5.Button, {
 						variant: "secondary",
 						href: "plugin-install.php",
 						__next40pxDefaultSize: true,
-						children: (0, import_i18n.__)("Learn more")
+						children: (0, import__wp_global_wp$6.__)("Learn more")
 					})]
-				}) : /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_components.__experimentalVStack, {
+				}) : /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(import__wp_global_wp$5.__experimentalVStack, {
 					spacing: 3,
-					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(AiPluginCallout, {}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_components.__experimentalVStack, {
+					children: [/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(AiPluginCallout, {}), /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$5.__experimentalVStack, {
 						spacing: 3,
 						role: "list",
 						children: connectors.map((connector) => {
-							if (connector.render) return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(connector.render, {
+							if (connector.render) return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(connector.render, {
 								slug: connector.slug,
 								name: connector.name,
 								description: connector.description,
@@ -2997,16 +2997,16 @@ function ConnectorsPage() {
 						})
 					})]
 				}),
-				canInstallPlugins && !isFileModDisabled && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+				canInstallPlugins && !isFileModDisabled && /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("p", {
 					className: "connectors-page__help-text",
-					children: (0, import_element.createInterpolateElement)((0, import_i18n.__)("If the connector you need is not listed, <a>search the plugin directory</a> to see if a connector is available."), { a: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("a", { href: "plugin-install.php?s=connector&tab=search&type=tag" }) })
+					children: (0, import__wp_global_wp$7.createInterpolateElement)((0, import__wp_global_wp$6.__)("If the connector you need is not listed, <a>search the plugin directory</a> to see if a connector is available."), { a: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("a", { href: "plugin-install.php?s=connector&tab=search&type=tag" }) })
 				})
 			]
 		})
 	});
 }
 function Stage() {
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ConnectorsPage, {});
+	return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(ConnectorsPage, {});
 }
 const stage = Stage;
 

@@ -1,8 +1,9 @@
-(function(exports, _wordpress_data, _wordpress_keycodes, _wordpress_element, react_jsx_runtime) {
+(function(exports) {
 
 "use strict";
 // \0rolldown/runtime.js
 	var __defProp = Object.defineProperty;
+	var __commonJSMin = (cb, mod) => () => (mod || (cb((mod = { exports: {} }).exports, mod, mod.exports), cb = null), mod.exports);
 	var __exportAll = (all, flags) => {
 		let target = Object.setPrototypeOf({}, null);
 		for (var name in all) {
@@ -17,8 +18,14 @@
 		return flags & 2 ? target : Object.preventExtensions(target);
 	};
 
+// \0wp-global:wp.data
+	var require__wp_global_wp$2 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+		module.exports = window.wp.data;
+	}));
+
 // packages/keyboard-shortcuts/build-module/store/reducer.mjs
-/**
+	var import__wp_global_wp$1 = require__wp_global_wp$2();
+	/**
 	* Reducer returning the registered shortcuts
 	*
 	* @param state  Current state.
@@ -148,6 +155,11 @@
 		};
 	}
 
+// \0wp-global:wp.keycodes
+	var require__wp_global_wp$1 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+		module.exports = window.wp.keycodes;
+	}));
+
 // packages/keyboard-shortcuts/build-module/store/selectors.mjs
 	var selectors_exports = /* @__PURE__ */ __exportAll({
 		getAllShortcutKeyCombinations: () => getAllShortcutKeyCombinations,
@@ -159,6 +171,7 @@
 		getShortcutKeyCombination: () => getShortcutKeyCombination,
 		getShortcutRepresentation: () => getShortcutRepresentation
 	}, 1);
+	var import__wp_global_wp$2 = require__wp_global_wp$1();
 	/**
 	* Shared reference to an empty array for cases where it is important to avoid
 	* returning a new array reference on every invocation.
@@ -171,15 +184,15 @@
 		/**
 		* Display formatting.
 		*/
-		display: _wordpress_keycodes.displayShortcut,
+		display: import__wp_global_wp$2.displayShortcut,
 		/**
 		* Raw shortcut formatting.
 		*/
-		raw: _wordpress_keycodes.rawShortcut,
+		raw: import__wp_global_wp$2.rawShortcut,
 		/**
 		* ARIA label formatting.
 		*/
-		ariaLabel: _wordpress_keycodes.shortcutAriaLabel
+		ariaLabel: import__wp_global_wp$2.shortcutAriaLabel
 	};
 	/**
 	* Returns a string representing the key combination.
@@ -320,10 +333,10 @@
 	*
 	* @return {WPKeyboardShortcut?} Shortcut display values.
 	*/
-	const getKeyboardShortcut = (0, _wordpress_data.createSelector)((state, name) => {
+	const getKeyboardShortcut = (0, import__wp_global_wp$1.createSelector)((state, name) => {
 		const combination = getShortcutKeyCombination(state, name);
 		if (!combination) return null;
-		return _wordpress_keycodes.keyboardShortcut[combination.modifier ?? "undefined"](combination.character);
+		return import__wp_global_wp$2.keyboardShortcut[combination.modifier ?? "undefined"](combination.character);
 	}, (state, name) => [state[name]]);
 	/**
 	* Returns the shortcut description given its name.
@@ -454,7 +467,7 @@
 	*
 	* @return {ShortcutKeyCombination[]} Key combinations.
 	*/
-	const getAllShortcutKeyCombinations = (0, _wordpress_data.createSelector)((state, name) => {
+	const getAllShortcutKeyCombinations = (0, import__wp_global_wp$1.createSelector)((state, name) => {
 		return [getShortcutKeyCombination(state, name), ...getShortcutAliases(state, name)].filter((combination) => !!combination);
 	}, (state, name) => [state[name]]);
 	/**
@@ -506,7 +519,7 @@
 	*
 	* @return {string[]} Shortcuts.
 	*/
-	const getAllShortcutRawKeyCombinations = (0, _wordpress_data.createSelector)((state, name) => {
+	const getAllShortcutRawKeyCombinations = (0, import__wp_global_wp$1.createSelector)((state, name) => {
 		return getAllShortcutKeyCombinations(state, name).map((combination) => getKeyCombinationRepresentation(combination, "raw"));
 	}, (state, name) => [state[name]]);
 	/**
@@ -542,7 +555,7 @@
 	*```
 	* @return {string[]} Shortcut names.
 	*/
-	const getCategoryShortcuts = (0, _wordpress_data.createSelector)((state, categoryName) => {
+	const getCategoryShortcuts = (0, import__wp_global_wp$1.createSelector)((state, categoryName) => {
 		return Object.entries(state).filter(([, shortcut]) => shortcut.category === categoryName).map(([name]) => name);
 	}, (state) => [state]);
 
@@ -552,22 +565,28 @@
 	*
 	* @see https://github.com/WordPress/gutenberg/blob/HEAD/packages/data/README.md#createReduxStore
 	*/
-	const store = (0, _wordpress_data.createReduxStore)("core/keyboard-shortcuts", {
+	const store = (0, import__wp_global_wp$1.createReduxStore)("core/keyboard-shortcuts", {
 		reducer,
 		actions: actions_exports,
 		selectors: selectors_exports
 	});
-	(0, _wordpress_data.register)(store);
+	(0, import__wp_global_wp$1.register)(store);
+
+// \0wp-global:wp.element
+	var require__wp_global_wp = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+		module.exports = window.wp.element;
+	}));
 
 // packages/keyboard-shortcuts/build-module/hooks/use-shortcut-event-match.mjs
-/**
+	var import__wp_global_wp = require__wp_global_wp();
+	/**
 	* Returns a function to check if a keyboard event matches a shortcut name.
 	*
 	* @return A function to check if a keyboard event matches a
 	*         predefined shortcut combination.
 	*/
 	function useShortcutEventMatch() {
-		const { getAllShortcutKeyCombinations } = (0, _wordpress_data.useSelect)(store);
+		const { getAllShortcutKeyCombinations } = (0, import__wp_global_wp$1.useSelect)(store);
 		/**
 		* A function to check if a keyboard event matches a predefined shortcut
 		* combination.
@@ -577,10 +596,10 @@
 		*
 		* @return True if the event matches the shortcuts, false if not.
 		*/
-		return (0, _wordpress_element.useCallback)((name, event) => {
+		return (0, import__wp_global_wp.useCallback)((name, event) => {
 			return getAllShortcutKeyCombinations(name).some((combination) => {
 				if (!combination) return false;
-				return _wordpress_keycodes.isKeyboardEvent[combination.modifier ?? "undefined"](event, combination.character);
+				return import__wp_global_wp$2.isKeyboardEvent[combination.modifier ?? "undefined"](event, combination.character);
 			});
 		}, [getAllShortcutKeyCombinations]);
 	}
@@ -590,7 +609,7 @@
 	const globalListener = (event) => {
 		for (const keyboardShortcut of globalShortcuts) keyboardShortcut(event);
 	};
-	const context = (0, _wordpress_element.createContext)({
+	const context = (0, import__wp_global_wp.createContext)({
 		add: (shortcut) => {
 			if (globalShortcuts.size === 0) document.addEventListener("keydown", globalListener);
 			globalShortcuts.add(shortcut);
@@ -612,13 +631,13 @@
 	* @param options.isDisabled Whether to disable the shortcut.
 	*/
 	function useShortcut(name, callback, { isDisabled = false } = {}) {
-		const shortcuts = (0, _wordpress_element.useContext)(context);
+		const shortcuts = (0, import__wp_global_wp.useContext)(context);
 		const isMatch = useShortcutEventMatch();
-		const callbackRef = (0, _wordpress_element.useRef)(void 0);
-		(0, _wordpress_element.useEffect)(() => {
+		const callbackRef = (0, import__wp_global_wp.useRef)(void 0);
+		(0, import__wp_global_wp.useEffect)(() => {
 			callbackRef.current = callback;
 		}, [callback]);
-		(0, _wordpress_element.useEffect)(() => {
+		(0, import__wp_global_wp.useEffect)(() => {
 			if (isDisabled) return;
 			function _callback(event) {
 				if (isMatch(name, event) && callbackRef.current) callbackRef.current(event);
@@ -635,7 +654,13 @@
 		]);
 	}
 
+// \0wp-global:ReactJSXRuntime
+	var require__wp_global_ReactJSXRuntime = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+		module.exports = window.ReactJSXRuntime;
+	}));
+
 // packages/keyboard-shortcuts/build-module/components/shortcut-provider.mjs
+	var import__wp_global_ReactJSXRuntime = require__wp_global_ReactJSXRuntime();
 	const { Provider } = context;
 	/**
 	* Handles callbacks added to context by `useShortcut`.
@@ -647,15 +672,15 @@
 	* @return Component.
 	*/
 	function ShortcutProvider(props) {
-		const [keyboardShortcuts] = (0, _wordpress_element.useState)(() => /* @__PURE__ */ new Set());
+		const [keyboardShortcuts] = (0, import__wp_global_wp.useState)(() => /* @__PURE__ */ new Set());
 		function onKeyDown(event) {
 			if (props.onKeyDown) props.onKeyDown(event);
 			const nativeEvent = event.nativeEvent;
 			for (const keyboardShortcut of keyboardShortcuts) keyboardShortcut(nativeEvent);
 		}
-		return /* @__PURE__ */ (0, react_jsx_runtime.jsx)(Provider, {
+		return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Provider, {
 			value: keyboardShortcuts,
-			children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)("div", {
+			children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("div", {
 				...props,
 				onKeyDown
 			})
@@ -669,5 +694,5 @@ exports.useShortcut = useShortcut;
 Object.defineProperty(exports, '__esModule', { value: true });
 (window.wp ||= {}).keyboardShortcuts = exports;
 return exports;
-})({}, window.wp.data, window.wp.keycodes, window.wp.element, window.ReactJSXRuntime);
+})({});
 //# sourceMappingURL=index.js.map

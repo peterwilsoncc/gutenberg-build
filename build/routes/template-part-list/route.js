@@ -3,37 +3,37 @@ import { notFound } from "@wordpress/route";
 // \0rolldown/runtime.js
 var __commonJSMin = (cb, mod) => () => (mod || (cb((mod = { exports: {} }).exports, mod, mod.exports), cb = null), mod.exports);
 
-// \0wp-global:@wordpress/data
-var require_data = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+// \0wp-global:wp.data
+var require__wp_global_wp$5 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	module.exports = window.wp.data;
 }));
 
-// \0wp-global:@wordpress/core-data
-var require_core_data = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+// \0wp-global:wp.coreData
+var require__wp_global_wp$4 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	module.exports = window.wp.coreData;
 }));
 
-// \0wp-global:@wordpress/i18n
-var require_i18n = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+// \0wp-global:wp.i18n
+var require__wp_global_wp$3 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	module.exports = window.wp.i18n;
 }));
 
-// \0wp-global:@wordpress/element
-var require_element = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+// \0wp-global:wp.element
+var require__wp_global_wp$2 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	module.exports = window.wp.element;
 }));
 
-// \0wp-global:@wordpress/preferences
-var require_preferences = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+// \0wp-global:wp.preferences
+var require__wp_global_wp$1 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	module.exports = window.wp.preferences;
 }));
 
 // packages/views/build-module/preference-keys.mjs
-var import_data = require_data();
-var import_core_data = require_core_data();
-var import_i18n = require_i18n();
-var import_element = require_element();
-var import_preferences = require_preferences();
+var import__wp_global_wp$4 = require__wp_global_wp$5();
+var import__wp_global_wp$1 = require__wp_global_wp$4();
+var import__wp_global_wp = require__wp_global_wp$3();
+var import__wp_global_wp$3 = require__wp_global_wp$2();
+var import__wp_global_wp$5 = require__wp_global_wp$1();
 /**
 * Generates a unique preference key for a DataViews view.
 *
@@ -188,7 +188,7 @@ function resolveView(args) {
 async function loadView(config) {
 	const { kind, name, slug, defaultView, defaultLayouts, activeViewOverrides, queryParams } = config;
 	const preferenceKey = generatePreferenceKey(kind, name, slug);
-	const persistedView = (0, import_data.select)(import_preferences.store).get("core/views", preferenceKey);
+	const persistedView = (0, import__wp_global_wp$4.select)(import__wp_global_wp$5.store).get("core/views", preferenceKey);
 	return resolveView({
 		defaultView,
 		defaultLayouts,
@@ -199,17 +199,17 @@ async function loadView(config) {
 	});
 }
 
-// \0wp-global:@wordpress/private-apis
-var require_private_apis = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+// \0wp-global:wp.privateApis
+var require__wp_global_wp = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	module.exports = window.wp.privateApis;
 }));
 
 // packages/views/build-module/lock-unlock.mjs
-var import_private_apis = require_private_apis();
-const { lock: lock$1, unlock: unlock$1 } = (0, import_private_apis.__dangerousOptInToUnstableAPIsOnlyForCoreModules)("I acknowledge private features are not for use in themes or plugins and doing so will break in the next version of WordPress.", "@wordpress/views");
+var import__wp_global_wp$2 = require__wp_global_wp();
+const { lock: lock$1, unlock: unlock$1 } = (0, import__wp_global_wp$2.__dangerousOptInToUnstableAPIsOnlyForCoreModules)("I acknowledge private features are not for use in themes or plugins and doing so will break in the next version of WordPress.", "@wordpress/views");
 
 // routes/lock-unlock/index.ts
-const { lock, unlock } = (0, import_private_apis.__dangerousOptInToUnstableAPIsOnlyForCoreModules)("I acknowledge private features are not for use in themes or plugins and doing so will break in the next version of WordPress.", "@wordpress/routes");
+const { lock, unlock } = (0, import__wp_global_wp$2.__dangerousOptInToUnstableAPIsOnlyForCoreModules)("I acknowledge private features are not for use in themes or plugins and doing so will break in the next version of WordPress.", "@wordpress/routes");
 
 // routes/template-part-list/view-utils.ts
 const TEMPLATE_PART_POST_TYPE = "wp_template_part";
@@ -221,7 +221,7 @@ const TEMPLATE_PART_POST_TYPE = "wp_template_part";
 * @return The entity view configuration.
 */
 async function loadTemplatePartViewConfig() {
-	const config = await unlock((0, import_data.resolveSelect)(import_core_data.store)).getViewConfig("postType", TEMPLATE_PART_POST_TYPE);
+	const config = await unlock((0, import__wp_global_wp$4.resolveSelect)(import__wp_global_wp$1.store)).getViewConfig("postType", TEMPLATE_PART_POST_TYPE);
 	return {
 		default_view: config?.default_view,
 		default_layouts: config?.default_layouts,
@@ -254,10 +254,10 @@ function viewToQuery(view) {
 */
 const route = {
 	async beforeLoad() {
-		const supports = (await (0, import_data.resolveSelect)(import_core_data.store).getCurrentTheme())?.theme_supports;
+		const supports = (await (0, import__wp_global_wp$4.resolveSelect)(import__wp_global_wp$1.store).getCurrentTheme())?.theme_supports;
 		if (!supports?.["block-templates"] && !supports?.["block-template-parts"]) throw notFound();
 	},
-	title: () => (0, import_i18n.__)("Template Parts"),
+	title: () => (0, import__wp_global_wp.__)("Template Parts"),
 	async canvas(context) {
 		const { params, search } = context;
 		const view = await ensureView(params.area, {
@@ -271,7 +271,7 @@ const route = {
 			isPreview: true
 		};
 		const query = viewToQuery(view);
-		const posts = await (0, import_data.resolveSelect)(import_core_data.store).getEntityRecords("postType", "wp_template_part", query);
+		const posts = await (0, import__wp_global_wp$4.resolveSelect)(import__wp_global_wp$1.store).getEntityRecords("postType", "wp_template_part", query);
 		if (posts && posts.length > 0) return {
 			postType: "wp_template_part",
 			postId: posts[0].id.toString(),

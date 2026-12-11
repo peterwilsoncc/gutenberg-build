@@ -1,4 +1,4 @@
-(function(exports, _wordpress_data, _wordpress_deprecated, _wordpress_element, _wordpress_components, _wordpress_compose, _wordpress_i18n, react, react_jsx_runtime, _wordpress_private_apis, react_dom, _wordpress_a11y, _wordpress_primitives) {
+(function(exports) {
 
 "use strict";
 // \0rolldown/runtime.js
@@ -41,12 +41,14 @@
 		enumerable: true
 	}) : target, mod));
 
-_wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
-react = __toESM(react, 1);
-react_dom = __toESM(react_dom, 1);
+// \0wp-global:wp.data
+	var require__wp_global_wp$8 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+		module.exports = window.wp.data;
+	}));
 
 // packages/notices/build-module/store/reducer.mjs
-/**
+	var import__wp_global_wp$8 = require__wp_global_wp$8();
+	/**
 	* Reducer returning the next notices state. The notices state is an object
 	* where each key is a context, its value an array of notice objects.
 	*
@@ -55,7 +57,7 @@ react_dom = __toESM(react_dom, 1);
 	*
 	* @return Updated state.
 	*/
-	const notices = (0, _wordpress_data.keyedReducer)("context")((state = [], action) => {
+	const notices = (0, import__wp_global_wp$8.keyedReducer)("context")((state = [], action) => {
 		switch (action.type) {
 			case "CREATE_NOTICE": return [...state.filter(({ id }) => id !== action.notice.id), action.notice];
 			case "REMOVE_NOTICE": return state.filter(({ id }) => id !== action.id);
@@ -65,8 +67,14 @@ react_dom = __toESM(react_dom, 1);
 		}
 	});
 
+// \0wp-global:wp.deprecated
+	var require__wp_global_wp$7 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+		module.exports = window.wp.deprecated;
+	}));
+
 // packages/notices/build-module/store/constants.mjs
-/**
+	var import__wp_global_wp$7 = /* @__PURE__ */ __toESM(require__wp_global_wp$7(), 1);
+	/**
 	* Default context to use for notice grouping when not otherwise specified. Its
 	* specific value doesn't hold much meaning, but it must be reasonably unique
 	* and, more importantly, referenced consistently in the store implementation.
@@ -126,7 +134,7 @@ react_dom = __toESM(react_dom, 1);
 	function createNotice(status = DEFAULT_STATUS, content, options = {}) {
 		const { speak = true, isDismissible = true, context = DEFAULT_CONTEXT, id = `${context}${++uniqueId}`, actions = [], type = "default", details, __unstableHTML, icon = null, explicitDismiss = false, onDismiss } = options;
 		content = String(content);
-		if (__unstableHTML) (0, _wordpress_deprecated.default)("The `__unstableHTML` option of `createNotice`", {
+		if (__unstableHTML) (0, import__wp_global_wp$7.default)("The `__unstableHTML` option of `createNotice`", {
 			since: "7.2",
 			hint: "Pass the message as plain text, and any longer account of what happened as `details`."
 		});
@@ -502,12 +510,12 @@ react_dom = __toESM(react_dom, 1);
 	*
 	* @see https://github.com/WordPress/gutenberg/blob/HEAD/packages/data/README.md#createReduxStore
 	*/
-	const store = (0, _wordpress_data.createReduxStore)("core/notices", {
+	const store = (0, import__wp_global_wp$8.createReduxStore)("core/notices", {
 		reducer: notices,
 		actions: actions_exports,
 		selectors: selectors_exports
 	});
-	(0, _wordpress_data.register)(store);
+	(0, import__wp_global_wp$8.register)(store);
 
 // node_modules/.store/clsx@2.1.1-XOLP1vUL9vEGfpiXm37fAw/node_modules/clsx/dist/clsx.mjs
 	function r(e) {
@@ -524,7 +532,18 @@ react_dom = __toESM(react_dom, 1);
 		return n;
 	}
 
+// \0wp-global:wp.element
+	var require__wp_global_wp$6 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+		module.exports = window.wp.element;
+	}));
+
+// \0wp-global:React
+	var require__wp_global_React = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+		module.exports = window.React;
+	}));
+
 // node_modules/.store/@base-ui/utils@0.5.0-gGk-knFQOMLc7RquzpC70w/node_modules/@base-ui/utils/useRefWithInit.mjs
+	var import__wp_global_React = /* @__PURE__ */ __toESM(require__wp_global_React(), 1);
 	const UNINITIALIZED = {};
 	/**
 	* A React.useRef() that is initialized with a function. Note that it accepts an optional
@@ -534,7 +553,7 @@ react_dom = __toESM(react_dom, 1);
 	*   const ref = useRefWithInit(sortColumns, columns)
 	*/
 	function useRefWithInit(init, initArg) {
-		const ref = react.useRef(UNINITIALIZED);
+		const ref = import__wp_global_React.useRef(UNINITIALIZED);
 		if (ref.current === UNINITIALIZED) ref.current = init(initArg);
 		return ref;
 	}
@@ -625,7 +644,7 @@ react_dom = __toESM(react_dom, 1);
 	}
 
 // node_modules/.store/@base-ui/utils@0.5.0-gGk-knFQOMLc7RquzpC70w/node_modules/@base-ui/utils/reactVersion.mjs
-	const majorVersion = parseInt(react.version, 10);
+	const majorVersion = parseInt(import__wp_global_React.version, 10);
 	function isReactVersionAtLeast(reactVersionToCheck) {
 		return majorVersion >= reactVersionToCheck;
 	}
@@ -635,7 +654,7 @@ react_dom = __toESM(react_dom, 1);
 	* Extracts the `ref` from a React element, handling different React versions.
 	*/
 	function getReactElementRef(element) {
-		if (!/*#__PURE__*/ react.isValidElement(element)) return null;
+		if (!/*#__PURE__*/ import__wp_global_React.isValidElement(element)) return null;
 		const reactElement = element;
 		const propsWithRef = reactElement.props;
 		return (isReactVersionAtLeast(19) ? propsWithRef?.ref : reactElement.ref) ?? null;
@@ -915,8 +934,8 @@ react_dom = __toESM(react_dom, 1);
 	const LOWERCASE_CHARACTER_PATTERN = /[a-z]/;
 	function unwrapLazyRenderProp(render) {
 		if (render?.$$typeof !== REACT_LAZY_TYPE) return render;
-		const unwrapped = react.Children.toArray(render)[0];
-		return /*#__PURE__*/ react.isValidElement(unwrapped) ? unwrapped : render;
+		const unwrapped = import__wp_global_React.Children.toArray(render)[0];
+		return /*#__PURE__*/ import__wp_global_React.isValidElement(unwrapped) ? unwrapped : render;
 	}
 	function evaluateRenderProp(element, render, props, state) {
 		if (render) {
@@ -926,12 +945,12 @@ react_dom = __toESM(react_dom, 1);
 			}
 			const mergedProps = mergeProps(props, render.props);
 			mergedProps.ref = props.ref;
-			if (!/*#__PURE__*/ react.isValidElement(render)) throw new Error([
+			if (!/*#__PURE__*/ import__wp_global_React.isValidElement(render)) throw new Error([
 				"Base UI: The `render` prop was provided an invalid React element as `React.isValidElement(render)` is `false`.",
 				"A valid React element must be provided to the `render` prop because it is cloned with props to replace the default element.",
 				"https://base-ui.com/r/invalid-render-prop"
 			].join("\n"));
-			return /*#__PURE__*/ react.cloneElement(render, mergedProps);
+			return /*#__PURE__*/ import__wp_global_React.cloneElement(render, mergedProps);
 		}
 		return renderTag(element, props);
 	}
@@ -943,18 +962,23 @@ react_dom = __toESM(react_dom, 1);
 		warn(`The \`render\` prop received a function named \`${functionName}\` that starts with an uppercase letter.`, "This usually means a React component was passed directly as `render={Component}`.", "Base UI calls `render` as a plain function, which can break the Rules of Hooks during reconciliation.", "If this is an intentional render callback, rename it to start with a lowercase letter.", "Use `render={<Component />}` or `render={(props) => <Component {...props} />}` instead.", "https://base-ui.com/r/invalid-render-prop");
 	}
 	function renderTag(Tag, props) {
-		if (Tag === "button") return /*#__PURE__*/ (0, react.createElement)("button", {
+		if (Tag === "button") return /*#__PURE__*/ (0, import__wp_global_React.createElement)("button", {
 			type: "button",
 			...props,
 			key: props.key
 		});
-		if (Tag === "img") return /*#__PURE__*/ (0, react.createElement)("img", {
+		if (Tag === "img") return /*#__PURE__*/ (0, import__wp_global_React.createElement)("img", {
 			alt: "",
 			...props,
 			key: props.key
 		});
-		return /*#__PURE__*/ react.createElement(Tag, props);
+		return /*#__PURE__*/ import__wp_global_React.createElement(Tag, props);
 	}
+
+// \0wp-global:ReactJSXRuntime
+	var require__wp_global_ReactJSXRuntime = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+		module.exports = window.ReactJSXRuntime;
+	}));
 
 // node_modules/.store/@base-ui/utils@0.5.0-gGk-knFQOMLc7RquzpC70w/node_modules/@base-ui/utils/safeReact.mjs
 /**
@@ -965,7 +989,7 @@ react_dom = __toESM(react_dom, 1);
 	*
 	* @see https://github.com/mui/material-ui/issues/41190#issuecomment-2040873379
 	*/
-	const SafeReact = { ...react };
+	const SafeReact = { ...import__wp_global_React };
 
 // node_modules/.store/@base-ui/utils@0.5.0-gGk-knFQOMLc7RquzpC70w/node_modules/@base-ui/utils/useStableCallback.mjs
 	const useInsertionEffect = SafeReact.useInsertionEffect;
@@ -1003,14 +1027,19 @@ react_dom = __toESM(react_dom, 1);
 
 // node_modules/.store/@base-ui/utils@0.5.0-gGk-knFQOMLc7RquzpC70w/node_modules/@base-ui/utils/useIsoLayoutEffect.mjs
 	const noop = () => {};
-	const useIsoLayoutEffect = typeof document !== "undefined" ? react.useLayoutEffect : noop;
+	const useIsoLayoutEffect = typeof document !== "undefined" ? import__wp_global_React.useLayoutEffect : noop;
+
+// \0wp-global:ReactDOM
+	var require__wp_global_ReactDOM = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+		module.exports = window.ReactDOM;
+	}));
 
 // node_modules/.store/@base-ui/utils@0.5.0-gGk-knFQOMLc7RquzpC70w/node_modules/@base-ui/utils/useOnMount.mjs
 /**
 	* A React.useEffect equivalent that runs once, when the component is mounted.
 	*/
 	function useOnMount(fn) {
-		react.useEffect(fn, EMPTY_ARRAY);
+		import__wp_global_React.useEffect(fn, EMPTY_ARRAY);
 	}
 
 // node_modules/.store/@base-ui/utils@0.5.0-gGk-knFQOMLc7RquzpC70w/node_modules/@base-ui/utils/useAnimationFrame.mjs
@@ -1128,6 +1157,7 @@ react_dom = __toESM(react_dom, 1);
 	const endingStyle$1 = "data-ending-style";
 
 // node_modules/.store/@base-ui/react@1.9.0-_uE95PoFH9cb9dS8BL7S4g/node_modules/@base-ui/react/internals/useAnimationsFinished.mjs
+	var import__wp_global_ReactDOM = /* @__PURE__ */ __toESM(require__wp_global_ReactDOM(), 1);
 	let pendingCallbacks = null;
 	/**
 	* Runs the callback in a synchronous flush before the browser paints, so that the
@@ -1142,7 +1172,7 @@ react_dom = __toESM(react_dom, 1);
 			pendingCallbacks = callbacks;
 			queueMicrotask(() => {
 				pendingCallbacks = null;
-				react_dom.flushSync(() => {
+				import__wp_global_ReactDOM.flushSync(() => {
 					for (const callback of callbacks) callback();
 				});
 			});
@@ -1168,7 +1198,7 @@ react_dom = __toESM(react_dom, 1);
 			const resolvedElement = element;
 			const done = () => {
 				if (!batch) {
-					react_dom.flushSync(fnToExecute);
+					import__wp_global_ReactDOM.flushSync(fnToExecute);
 					return;
 				}
 				flushBeforePaint(() => {
@@ -1222,7 +1252,7 @@ react_dom = __toESM(react_dom, 1);
 		const { enabled = true, open, ref, batch = false, onComplete: onCompleteParam } = parameters;
 		const onComplete = useStableCallback(onCompleteParam);
 		const runOnceAnimationsFinish = useAnimationsFinished(ref, open, batch);
-		react.useEffect(() => {
+		import__wp_global_React.useEffect(() => {
 			if (!enabled) return;
 			const abortController = new AbortController();
 			runOnceAnimationsFinish(onComplete, abortController.signal);
@@ -1257,8 +1287,8 @@ react_dom = __toESM(react_dom, 1);
 	*   `defaultOpen` popup on page load, SSR'd markup) doesn't animate in.
 	*/
 	function useTransitionStatus(open, enableIdleState = false, deferEndingState = false, animateInitialOpen = false) {
-		const [transitionStatus, setTransitionStatus] = react.useState(open && enableIdleState ? "idle" : void 0);
-		const [mounted, setMounted] = react.useState(open && !animateInitialOpen);
+		const [transitionStatus, setTransitionStatus] = import__wp_global_React.useState(open && enableIdleState ? "idle" : void 0);
+		const [mounted, setMounted] = import__wp_global_React.useState(open && !animateInitialOpen);
 		if (open && !mounted) {
 			setMounted(true);
 			setTransitionStatus("starting");
@@ -1581,11 +1611,11 @@ react_dom = __toESM(react_dom, 1);
 
 // node_modules/.store/@base-ui/utils@0.5.0-gGk-knFQOMLc7RquzpC70w/node_modules/@base-ui/utils/useControlled.mjs
 	function useControlled({ controlled, default: defaultProp, name, state = "value" }) {
-		const { current: isControlled } = react.useRef(controlled !== void 0);
-		const [valueState, setValue] = react.useState(() => defaultProp);
+		const { current: isControlled } = import__wp_global_React.useRef(controlled !== void 0);
+		const [valueState, setValue] = import__wp_global_React.useState(() => defaultProp);
 		const value = isControlled && controlled !== void 0 ? controlled : valueState;
 		{
-			react.useEffect(() => {
+			import__wp_global_React.useEffect(() => {
 				if (isControlled !== (controlled !== void 0)) error([
 					`A component is changing the ${isControlled ? "" : "un"}controlled ${state} state of ${name} to be ${isControlled ? "un" : ""}controlled.`,
 					"Elements should not switch from uncontrolled to controlled (or vice versa).",
@@ -1598,12 +1628,12 @@ react_dom = __toESM(react_dom, 1);
 				name,
 				controlled
 			]);
-			const { current: defaultValue } = react.useRef(defaultProp);
-			react.useEffect(() => {
+			const { current: defaultValue } = import__wp_global_React.useRef(defaultProp);
+			import__wp_global_React.useEffect(() => {
 				if (!isControlled && serializeToDevModeString(defaultValue) !== serializeToDevModeString(defaultProp)) error([`A component is changing the default ${state} state of an uncontrolled ${name} after being initialized. To suppress this warning opt to use a controlled ${name}.`].join("\n"));
 			}, [defaultProp]);
 		}
-		return [value, react.useCallback((newValue) => {
+		return [value, import__wp_global_React.useCallback((newValue) => {
 			if (!isControlled) setValue(newValue);
 		}, [])];
 	}
@@ -1632,8 +1662,8 @@ react_dom = __toESM(react_dom, 1);
 	* Returns a function that forces a rerender.
 	*/
 	function useForcedRerendering() {
-		const [, setState] = react.useState({});
-		return react.useCallback(() => {
+		const [, setState] = import__wp_global_React.useState({});
+		return import__wp_global_React.useCallback(() => {
 			setState({});
 		}, []);
 	}
@@ -1641,10 +1671,10 @@ react_dom = __toESM(react_dom, 1);
 // node_modules/.store/@base-ui/utils@0.5.0-gGk-knFQOMLc7RquzpC70w/node_modules/@base-ui/utils/useId.mjs
 	let globalId = 0;
 	function useGlobalId(idOverride, prefix = "mui") {
-		const defaultId = react.useRef(void 0);
+		const defaultId = import__wp_global_React.useRef(void 0);
 		const forceRerender = useForcedRerendering();
 		const id = idOverride ?? defaultId.current;
-		react.useEffect(() => {
+		import__wp_global_React.useEffect(() => {
 			if (defaultId.current == null) {
 				globalId += 1;
 				defaultId.current = `${prefix}-${globalId}`;
@@ -1744,7 +1774,7 @@ react_dom = __toESM(react_dom, 1);
 		});
 		const { mounted, setMounted, transitionStatus } = useTransitionStatus(open, true, true);
 		const defaultPanelId = useBaseUiId();
-		const [registeredPanelId, setPanelIdState] = react.useState();
+		const [registeredPanelId, setPanelIdState] = import__wp_global_React.useState();
 		const panelId = registeredPanelId === null ? void 0 : registeredPanelId ?? defaultPanelId;
 		const handleTrigger = useStableCallback((event) => {
 			const nextOpen = !open;
@@ -1753,7 +1783,7 @@ react_dom = __toESM(react_dom, 1);
 			if (eventDetails.isCanceled) return;
 			setOpen(nextOpen);
 		});
-		return react.useMemo(() => ({
+		return import__wp_global_React.useMemo(() => ({
 			defaultPanelId,
 			disabled,
 			handleTrigger,
@@ -1779,10 +1809,10 @@ react_dom = __toESM(react_dom, 1);
 	}
 
 // node_modules/.store/@base-ui/react@1.9.0-_uE95PoFH9cb9dS8BL7S4g/node_modules/@base-ui/react/collapsible/root/CollapsibleRootContext.mjs
-	const CollapsibleRootContext = /*#__PURE__*/ react.createContext(void 0);
+	const CollapsibleRootContext = /*#__PURE__*/ import__wp_global_React.createContext(void 0);
 	CollapsibleRootContext.displayName = "CollapsibleRootContext";
 	function useCollapsibleRootContext() {
-		const context = react.useContext(CollapsibleRootContext);
+		const context = import__wp_global_React.useContext(CollapsibleRootContext);
 		if (context === void 0) throw new Error("Base UI: CollapsibleRootContext is missing. Collapsible parts must be placed within <Collapsible.Root>.");
 		return context;
 	}
@@ -1937,10 +1967,10 @@ react_dom = __toESM(react_dom, 1);
 	}
 
 // node_modules/.store/@base-ui/react@1.9.0-_uE95PoFH9cb9dS8BL7S4g/node_modules/@base-ui/react/internals/composite/root/CompositeRootContext.mjs
-	const CompositeRootContext = /*#__PURE__*/ react.createContext(void 0);
+	const CompositeRootContext = /*#__PURE__*/ import__wp_global_React.createContext(void 0);
 	CompositeRootContext.displayName = "CompositeRootContext";
 	function useCompositeRootContext(optional = false) {
-		const context = react.useContext(CompositeRootContext);
+		const context = import__wp_global_React.useContext(CompositeRootContext);
 		if (context === void 0 && !optional) throw new Error("Base UI: CompositeRootContext is missing. Composite parts must be placed within <Composite.Root>.");
 		return context;
 	}
@@ -1950,7 +1980,7 @@ react_dom = __toESM(react_dom, 1);
 		const { focusableWhenDisabled, disabled, composite = false, tabIndex: tabIndexProp = 0, isNativeButton } = parameters;
 		const isFocusableComposite = composite && focusableWhenDisabled !== false;
 		const isNonFocusableComposite = composite && focusableWhenDisabled === false;
-		return { props: react.useMemo(() => {
+		return { props: import__wp_global_React.useMemo(() => {
 			const additionalProps = { onKeyDown(event) {
 				if (disabled && focusableWhenDisabled && event.key !== "Tab") event.preventDefault();
 			} };
@@ -2005,7 +2035,7 @@ react_dom = __toESM(react_dom, 1);
 // node_modules/.store/@base-ui/react@1.9.0-_uE95PoFH9cb9dS8BL7S4g/node_modules/@base-ui/react/internals/use-button/useButton.mjs
 	function useButton(parameters = {}) {
 		const { disabled = false, focusableWhenDisabled, tabIndex = 0, native: isNativeButton = true, composite: compositeProp } = parameters;
-		const elementRef = react.useRef(null);
+		const elementRef = import__wp_global_React.useRef(null);
 		const compositeRootContext = useCompositeRootContext(true);
 		const isCompositeItem = compositeProp ?? compositeRootContext !== void 0;
 		const { props: focusableWhenDisabledProps } = useFocusableWhenDisabled({
@@ -2015,7 +2045,7 @@ react_dom = __toESM(react_dom, 1);
 			tabIndex,
 			isNativeButton
 		});
-		react.useEffect(() => {
+		import__wp_global_React.useEffect(() => {
 			if (!elementRef.current) return;
 			const isButtonTag = isButtonElement(elementRef.current);
 			if (isNativeButton) {
@@ -2028,7 +2058,7 @@ react_dom = __toESM(react_dom, 1);
 				error(`A component that acts as a button expected a non-<button> because the \`nativeButton\` prop is false. Rendering a <button> keeps native behavior while Base UI applies non-native attributes and handlers, which can add unintended extra attributes (such as \`role\` or \`aria-disabled\`). Use a non-<button> in the \`render\` prop, or set \`nativeButton\` to \`true\`.${ownerStackMessage}`);
 			}
 		}, [isNativeButton]);
-		const updateDisabled = react.useCallback(() => {
+		const updateDisabled = import__wp_global_React.useCallback(() => {
 			const element = elementRef.current;
 			if (!isButtonElement(element)) return;
 			if (isCompositeItem && disabled && focusableWhenDisabledProps.disabled === void 0 && element.disabled) element.disabled = false;
@@ -2039,7 +2069,7 @@ react_dom = __toESM(react_dom, 1);
 		]);
 		useIsoLayoutEffect(updateDisabled, [updateDisabled]);
 		return {
-			getButtonProps: react.useCallback((externalProps = {}) => {
+			getButtonProps: import__wp_global_React.useCallback((externalProps = {}) => {
 				const { onClick: externalOnClick, onMouseDown: externalOnMouseDown, onKeyUp: externalOnKeyUp, onKeyDown: externalOnKeyDown, onPointerDown: externalOnPointerDown, ...otherExternalProps } = externalProps;
 				return mergeProps({
 					onClick(event) {
@@ -2168,15 +2198,15 @@ react_dom = __toESM(react_dom, 1);
 	};
 	function useCollapsiblePanel(parameters) {
 		const { externalRef, hiddenUntilFound, id: idParam, keepMounted, mounted, onOpenChange, open, setMounted, setOpen, transitionStatus } = parameters;
-		const panelRef = react.useRef(null);
-		const animationTypeRef = react.useRef(null);
-		const [dimensions, setDimensionsUnwrapped] = react.useState(EMPTY_DIMENSIONS);
-		const lastMeasuredDimensionsRef = react.useRef(EMPTY_DIMENSIONS);
-		const shouldSkipNextOpenRef = react.useRef(false);
-		const shouldPreventMountAnimationRef = react.useRef(open);
-		const shouldPreventActivityResumeAnimationRef = react.useRef(false);
-		const [forcePanelIdle, setForcePanelIdle] = react.useState(false);
-		const pendingTemporaryStyleRestoreRef = react.useRef(null);
+		const panelRef = import__wp_global_React.useRef(null);
+		const animationTypeRef = import__wp_global_React.useRef(null);
+		const [dimensions, setDimensionsUnwrapped] = import__wp_global_React.useState(EMPTY_DIMENSIONS);
+		const lastMeasuredDimensionsRef = import__wp_global_React.useRef(EMPTY_DIMENSIONS);
+		const shouldSkipNextOpenRef = import__wp_global_React.useRef(false);
+		const shouldPreventMountAnimationRef = import__wp_global_React.useRef(open);
+		const shouldPreventActivityResumeAnimationRef = import__wp_global_React.useRef(false);
+		const [forcePanelIdle, setForcePanelIdle] = import__wp_global_React.useState(false);
+		const pendingTemporaryStyleRestoreRef = import__wp_global_React.useRef(null);
 		const mergedPanelRef = useMergedRefs(externalRef, panelRef);
 		const latestOpenRef = useValueAsRef(open);
 		const runOnceCloseAnimationsFinish = useAnimationsFinished(panelRef);
@@ -2207,7 +2237,7 @@ react_dom = __toESM(react_dom, 1);
 			if (!forcePanelIdle || transitionStatus === "starting") return;
 			setForcePanelIdle(false);
 		}, [forcePanelIdle, transitionStatus]);
-		react.useEffect(() => {
+		import__wp_global_React.useEffect(() => {
 			return () => {
 				markActivityResumeAnimationSuppressed();
 				restorePendingTemporaryStyle();
@@ -2296,7 +2326,7 @@ react_dom = __toESM(react_dom, 1);
 				setDimensions(EMPTY_DIMENSIONS, false);
 			}
 		});
-		react.useEffect(() => {
+		import__wp_global_React.useEffect(() => {
 			if (open || !mounted || panelTransitionStatus !== "ending") return;
 			if (!panelRef.current) {
 				setMounted(false);
@@ -2331,7 +2361,7 @@ react_dom = __toESM(react_dom, 1);
 			if (!panel || !hiddenUntilFound || !hidden) return;
 			panel.setAttribute("hidden", "until-found");
 		}, [hidden, hiddenUntilFound]);
-		react.useEffect(function registerBeforeMatchListener() {
+		import__wp_global_React.useEffect(function registerBeforeMatchListener() {
 			const panel = panelRef.current;
 			if (!panel) return;
 			const revealDecisionTimeout = Timeout.create();
@@ -2705,7 +2735,8 @@ react_dom = __toESM(react_dom, 1);
 	}
 
 // node_modules/.store/@base-ui/react@1.9.0-_uE95PoFH9cb9dS8BL7S4g/node_modules/@base-ui/react/floating-ui-react/components/FloatingDelayGroup.mjs
-	const FloatingDelayGroupContext = /*#__PURE__*/ react.createContext({
+	var import__wp_global_ReactJSXRuntime = require__wp_global_ReactJSXRuntime();
+	const FloatingDelayGroupContext = /*#__PURE__*/ import__wp_global_React.createContext({
 		hasProvider: false,
 		timeoutMs: 0,
 		delayRef: { current: 0 },
@@ -2727,9 +2758,9 @@ react_dom = __toESM(react_dom, 1);
 	function useDelayGroup(store, options = { open: false }) {
 		const { open } = options;
 		const floatingId = store.useState("floatingId");
-		const { currentIdRef, delayRef, timeoutMs, initialDelayRef, currentContextRef, hasProvider, timeout } = react.useContext(FloatingDelayGroupContext);
-		const [isInstantPhase, setIsInstantPhase] = react.useState(false);
-		const openRef = react.useRef(open);
+		const { currentIdRef, delayRef, timeoutMs, initialDelayRef, currentContextRef, hasProvider, timeout } = import__wp_global_React.useContext(FloatingDelayGroupContext);
+		const [isInstantPhase, setIsInstantPhase] = import__wp_global_React.useState(false);
+		const openRef = import__wp_global_React.useRef(open);
 		useIsoLayoutEffect(() => {
 			openRef.current = open;
 		}, [open]);
@@ -2817,7 +2848,7 @@ react_dom = __toESM(react_dom, 1);
 			initialDelayRef,
 			timeout
 		]);
-		return react.useMemo(() => ({
+		return import__wp_global_React.useMemo(() => ({
 			activeIdRef: currentIdRef,
 			hasProvider,
 			delayRef,
@@ -2870,8 +2901,8 @@ react_dom = __toESM(react_dom, 1);
 /**
 	* @internal
 	*/
-	const FocusGuard = /*#__PURE__*/ react.forwardRef(function FocusGuard(props, ref) {
-		const [role, setRole] = react.useState();
+	const FocusGuard = /*#__PURE__*/ import__wp_global_React.forwardRef(function FocusGuard(props, ref) {
+		const [role, setRole] = import__wp_global_React.useState();
 		useIsoLayoutEffect(() => {
 			if (voiceOver && webkit) setRole("button");
 		}, []);
@@ -2879,7 +2910,7 @@ react_dom = __toESM(react_dom, 1);
 			tabIndex: 0,
 			role
 		};
-		return /*#__PURE__*/ (0, react_jsx_runtime.jsx)("span", {
+		return /*#__PURE__*/ (0, import__wp_global_ReactJSXRuntime.jsx)("span", {
 			...props,
 			ref,
 			style: visuallyHidden,
@@ -3177,20 +3208,20 @@ react_dom = __toESM(react_dom, 1);
 	};
 
 // node_modules/.store/@base-ui/react@1.9.0-_uE95PoFH9cb9dS8BL7S4g/node_modules/@base-ui/react/floating-ui-react/components/FloatingPortal.mjs
-	const PortalContext = /*#__PURE__*/ react.createContext(null);
+	const PortalContext = /*#__PURE__*/ import__wp_global_React.createContext(null);
 	PortalContext.displayName = "PortalContext";
-	const usePortalContext = () => react.useContext(PortalContext);
+	const usePortalContext = () => import__wp_global_React.useContext(PortalContext);
 	const attr = createAttribute("portal");
 	function useFloatingPortalNode(props = {}) {
 		const { ref, container: containerProp, componentProps = EMPTY_OBJECT, elementProps } = props;
 		const uniqueId = useId$1();
 		const parentPortalNode = usePortalContext()?.portalNode;
-		const [containerElement, setContainerElement] = react.useState(null);
-		const [portalNode, setPortalNode] = react.useState(null);
+		const [containerElement, setContainerElement] = import__wp_global_React.useState(null);
+		const [portalNode, setPortalNode] = import__wp_global_React.useState(null);
 		const setPortalNodeRef = useStableCallback((node) => {
 			if (node !== null) setPortalNode(node);
 		});
-		const containerRef = react.useRef(null);
+		const containerRef = import__wp_global_React.useRef(null);
 		useIsoLayoutEffect(() => {
 			if (containerProp === null) {
 				if (containerRef.current) {
@@ -3222,10 +3253,10 @@ react_dom = __toESM(react_dom, 1);
 				[attr]: ""
 			}, elementProps]
 		});
-		const portalSubtree = containerElement && portalElement ? /*#__PURE__*/ react_dom.createPortal(portalElement, containerElement) : null;
+		const portalSubtree = containerElement && portalElement ? /*#__PURE__*/ import__wp_global_ReactDOM.createPortal(portalElement, containerElement) : null;
 		return {
 			node: portalNode,
-			nodeId: /*#__PURE__*/ react.isValidElement(portalElement) ? portalElement.props.id : void 0,
+			nodeId: /*#__PURE__*/ import__wp_global_React.isValidElement(portalElement) ? portalElement.props.id : void 0,
 			subtree: portalSubtree
 		};
 	}
@@ -3238,7 +3269,7 @@ react_dom = __toESM(react_dom, 1);
 	* @see https://floating-ui.com/docs/FloatingPortal
 	* @internal
 	*/
-	const FloatingPortal = /*#__PURE__*/ react.forwardRef(function FloatingPortal(componentProps, forwardedRef) {
+	const FloatingPortal = /*#__PURE__*/ import__wp_global_React.forwardRef(function FloatingPortal(componentProps, forwardedRef) {
 		const { render, className, style, children, container, portalOwnerRole, ...elementProps } = componentProps;
 		const { node: portalNode, nodeId: portalNodeId, subtree: portalSubtree } = useFloatingPortalNode({
 			container,
@@ -3246,16 +3277,16 @@ react_dom = __toESM(react_dom, 1);
 			componentProps,
 			elementProps
 		});
-		const beforeOutsideRef = react.useRef(null);
-		const afterOutsideRef = react.useRef(null);
-		const beforeInsideRef = react.useRef(null);
-		const afterInsideRef = react.useRef(null);
-		const [focusManagerState, setFocusManagerState] = react.useState(null);
-		const focusInsideDisabledRef = react.useRef(false);
+		const beforeOutsideRef = import__wp_global_React.useRef(null);
+		const afterOutsideRef = import__wp_global_React.useRef(null);
+		const beforeInsideRef = import__wp_global_React.useRef(null);
+		const afterInsideRef = import__wp_global_React.useRef(null);
+		const [focusManagerState, setFocusManagerState] = import__wp_global_React.useState(null);
+		const focusInsideDisabledRef = import__wp_global_React.useRef(false);
 		const modal = focusManagerState?.modal;
 		const open = focusManagerState?.open;
 		const shouldRenderGuards = !!focusManagerState && !focusManagerState.modal && focusManagerState.open && !!portalNode;
-		react.useEffect(() => {
+		import__wp_global_React.useEffect(() => {
 			if (!portalNode || modal) return;
 			function onFocus(event) {
 				if (portalNode && event.relatedTarget && isOutsideEvent(event)) {
@@ -3277,7 +3308,7 @@ react_dom = __toESM(react_dom, 1);
 			enableFocusInside(portalNode);
 			focusInsideDisabledRef.current = false;
 		}, [open, portalNode]);
-		const portalContextValue = react.useMemo(() => ({
+		const portalContextValue = import__wp_global_React.useMemo(() => ({
 			beforeOutsideRef,
 			afterOutsideRef,
 			beforeInsideRef,
@@ -3285,10 +3316,10 @@ react_dom = __toESM(react_dom, 1);
 			portalNode,
 			setFocusManagerState
 		}), [portalNode]);
-		return /*#__PURE__*/ (0, react_jsx_runtime.jsxs)(react.Fragment, { children: [portalSubtree, /*#__PURE__*/ (0, react_jsx_runtime.jsxs)(PortalContext.Provider, {
+		return /*#__PURE__*/ (0, import__wp_global_ReactJSXRuntime.jsxs)(import__wp_global_React.Fragment, { children: [portalSubtree, /*#__PURE__*/ (0, import__wp_global_ReactJSXRuntime.jsxs)(PortalContext.Provider, {
 			value: portalContextValue,
 			children: [
-				shouldRenderGuards && portalNode && /*#__PURE__*/ (0, react_jsx_runtime.jsx)(FocusGuard, {
+				shouldRenderGuards && portalNode && /*#__PURE__*/ (0, import__wp_global_ReactJSXRuntime.jsx)(FocusGuard, {
 					"data-type": "outside",
 					ref: beforeOutsideRef,
 					onFocus: (event) => {
@@ -3299,13 +3330,13 @@ react_dom = __toESM(react_dom, 1);
 						}
 					}
 				}),
-				shouldRenderGuards && portalNode && /*#__PURE__*/ (0, react_jsx_runtime.jsx)("span", {
+				shouldRenderGuards && portalNode && /*#__PURE__*/ (0, import__wp_global_ReactJSXRuntime.jsx)("span", {
 					role: portalOwnerRole,
 					"aria-owns": portalNodeId,
 					style: ownerVisuallyHidden
 				}),
-				portalNode && /*#__PURE__*/ react_dom.createPortal(children, portalNode),
-				shouldRenderGuards && portalNode && /*#__PURE__*/ (0, react_jsx_runtime.jsx)(FocusGuard, {
+				portalNode && /*#__PURE__*/ import__wp_global_ReactDOM.createPortal(children, portalNode),
+				shouldRenderGuards && portalNode && /*#__PURE__*/ (0, import__wp_global_ReactJSXRuntime.jsx)(FocusGuard, {
 					"data-type": "outside",
 					ref: afterOutsideRef,
 					onFocus: (event) => {
@@ -3340,16 +3371,16 @@ react_dom = __toESM(react_dom, 1);
 	}
 
 // node_modules/.store/@base-ui/react@1.9.0-_uE95PoFH9cb9dS8BL7S4g/node_modules/@base-ui/react/floating-ui-react/components/FloatingTree.mjs
-	const FloatingNodeContext = /*#__PURE__*/ react.createContext(null);
+	const FloatingNodeContext = /*#__PURE__*/ import__wp_global_React.createContext(null);
 	FloatingNodeContext.displayName = "FloatingNodeContext";
-	const FloatingTreeContext = /*#__PURE__*/ react.createContext(null);
+	const FloatingTreeContext = /*#__PURE__*/ import__wp_global_React.createContext(null);
 	FloatingTreeContext.displayName = "FloatingTreeContext";
-	const useFloatingParentNodeId = () => react.useContext(FloatingNodeContext)?.id || null;
+	const useFloatingParentNodeId = () => import__wp_global_React.useContext(FloatingNodeContext)?.id || null;
 	/**
 	* Returns the nearest floating tree context, if available.
 	*/
 	const useFloatingTree = (externalTree) => {
-		const contextTree = react.useContext(FloatingTreeContext);
+		const contextTree = import__wp_global_React.useContext(FloatingTreeContext);
 		return externalTree ?? contextTree;
 	};
 
@@ -3410,10 +3441,10 @@ react_dom = __toESM(react_dom, 1);
 		const floating = store.useState("floatingElement");
 		const domReference = store.useState("domReferenceElement");
 		const dataRef = store.context.dataRef;
-		const initialRef = react.useRef(false);
-		const cleanupListenerRef = react.useRef(null);
-		const [pointerType, setPointerType] = react.useState();
-		const [reactive, setReactive] = react.useState([]);
+		const initialRef = import__wp_global_React.useRef(false);
+		const cleanupListenerRef = import__wp_global_React.useRef(null);
+		const [pointerType, setPointerType] = import__wp_global_React.useState();
+		const [reactive, setReactive] = import__wp_global_React.useState([]);
 		const resetReference = useStableCallback((reference) => {
 			store.set("positionReference", reference);
 		});
@@ -3436,7 +3467,7 @@ react_dom = __toESM(react_dom, 1);
 			}
 		});
 		const openCheck = isMouseLikePointerType(pointerType) ? floating : open;
-		react.useEffect(() => {
+		import__wp_global_React.useEffect(() => {
 			if (!enabled) {
 				resetReference(domReference);
 				return;
@@ -3466,16 +3497,16 @@ react_dom = __toESM(react_dom, 1);
 			resetReference,
 			reactive
 		]);
-		react.useEffect(() => () => {
+		import__wp_global_React.useEffect(() => () => {
 			store.set("positionReference", null);
 		}, [store]);
-		react.useEffect(() => {
+		import__wp_global_React.useEffect(() => {
 			if (enabled && !floating) initialRef.current = false;
 		}, [enabled, floating]);
-		react.useEffect(() => {
+		import__wp_global_React.useEffect(() => {
 			if (!enabled && open) initialRef.current = true;
 		}, [enabled, open]);
-		const reference = react.useMemo(() => {
+		const reference = import__wp_global_React.useMemo(() => {
 			function setPointerTypeRef(event) {
 				setPointerType(event.pointerType);
 			}
@@ -3486,7 +3517,7 @@ react_dom = __toESM(react_dom, 1);
 				onMouseEnter: handleReferenceEnterOrMove
 			};
 		}, [handleReferenceEnterOrMove]);
-		return react.useMemo(() => enabled ? {
+		return import__wp_global_React.useMemo(() => enabled ? {
 			reference,
 			trigger: reference
 		} : {}, [enabled, reference]);
@@ -3518,13 +3549,13 @@ react_dom = __toESM(react_dom, 1);
 		const outsidePressEnabled = outsidePress$1 !== false;
 		const getOutsidePressEventProp = useStableCallback(() => outsidePressEvent);
 		const { escapeKey: escapeKeyBubbles, outsidePress: outsidePressBubbles } = normalizeProp(bubbles);
-		const pressStartedInsideRef = react.useRef(false);
-		const pressStartPreventedRef = react.useRef(false);
-		const suppressNextOutsideClickRef = react.useRef(false);
-		const sawPressWhileOpenRef = react.useRef(false);
-		const isComposingRef = react.useRef(false);
-		const currentPointerTypeRef = react.useRef("");
-		const touchStateRef = react.useRef(null);
+		const pressStartedInsideRef = import__wp_global_React.useRef(false);
+		const pressStartPreventedRef = import__wp_global_React.useRef(false);
+		const suppressNextOutsideClickRef = import__wp_global_React.useRef(false);
+		const sawPressWhileOpenRef = import__wp_global_React.useRef(false);
+		const isComposingRef = import__wp_global_React.useRef(false);
+		const currentPointerTypeRef = import__wp_global_React.useRef("");
+		const touchStateRef = import__wp_global_React.useRef(null);
 		const cancelDismissOnEndTimeout = useTimeout();
 		const clearInsideReactTreeTimeout = useTimeout();
 		const compositionTimeout = useTimeout();
@@ -3571,7 +3602,7 @@ react_dom = __toESM(react_dom, 1);
 			if (!(event.defaultPrevented || event.nativeEvent.defaultPrevented)) return;
 			if (pressStartedInsideRef.current) pressStartPreventedRef.current = true;
 		});
-		react.useEffect(() => {
+		import__wp_global_React.useEffect(() => {
 			function handleOpenChange(details) {
 				if (!details.open) sawPressWhileOpenRef.current = false;
 			}
@@ -3580,8 +3611,8 @@ react_dom = __toESM(react_dom, 1);
 				events.off("openchange", handleOpenChange);
 			};
 		}, [events]);
-		react.useEffect(() => clearInsideReactTree, [clearInsideReactTree]);
-		react.useEffect(() => {
+		import__wp_global_React.useEffect(() => clearInsideReactTree, [clearInsideReactTree]);
+		import__wp_global_React.useEffect(() => {
 			if (!open || !enabled) {
 				if (!open) {
 					sawPressWhileOpenRef.current = false;
@@ -3814,12 +3845,12 @@ react_dom = __toESM(react_dom, 1);
 			cancelDismissOnEndTimeout,
 			compositionTimeout
 		]);
-		const reference = react.useMemo(() => ({
+		const reference = import__wp_global_React.useMemo(() => ({
 			onKeyDown: closeOnEscapeKeyDown,
 			onPointerDown: closeOnReferencePress,
 			onClick: closeOnReferencePress
 		}), [closeOnEscapeKeyDown, closeOnReferencePress]);
-		const floating = react.useMemo(() => ({
+		const floating = import__wp_global_React.useMemo(() => ({
 			onKeyDown: closeOnEscapeKeyDown,
 			onPointerDown: markInsidePressStartPrevented,
 			onMouseDown: markInsidePressStartPrevented,
@@ -3841,7 +3872,7 @@ react_dom = __toESM(react_dom, 1);
 			markPressStartedInsideReactTree,
 			markInsidePressStartPrevented
 		]);
-		return react.useMemo(() => enabled ? {
+		return import__wp_global_React.useMemo(() => enabled ? {
 			reference,
 			floating,
 			trigger: reference
@@ -3907,8 +3938,8 @@ react_dom = __toESM(react_dom, 1);
 		useIsoLayoutEffect(() => {
 			if (open) setPreventUnmountOnClose(false);
 		}, [open, setPreventUnmountOnClose]);
-		const mountedRef = react.useRef(mounted);
-		const pendingUnmountRef = react.useRef(false);
+		const mountedRef = import__wp_global_React.useRef(mounted);
+		const pendingUnmountRef = import__wp_global_React.useRef(false);
 		const rerender = useForcedRerendering();
 		const unmount = () => {
 			mountedRef.current = false;
@@ -4016,7 +4047,7 @@ react_dom = __toESM(react_dom, 1);
 	* @param store The Store instance where the trigger should be registered.
 	*/
 	function useTriggerRegistration(id, store) {
-		const registrationRef = react.useRef(null);
+		const registrationRef = import__wp_global_React.useRef(null);
 		return useStableCallback((element) => {
 			const registration = registrationRef.current;
 			if (registration !== null) {
@@ -4094,7 +4125,7 @@ react_dom = __toESM(react_dom, 1);
 			else if (isHover) updatedState.instantType = void 0;
 			store.update(updatedState);
 		};
-		if (isHover) react_dom.flushSync(changeState);
+		if (isHover) import__wp_global_ReactDOM.flushSync(changeState);
 		else changeState();
 	}
 	/**
@@ -4185,7 +4216,7 @@ react_dom = __toESM(react_dom, 1);
 	*/
 	function useImplicitActiveTrigger(store, options = {}) {
 		const { closeOnActiveTriggerUnmount = false } = options;
-		const resolvedActiveTriggerIdRef = react.useRef(null);
+		const resolvedActiveTriggerIdRef = import__wp_global_React.useRef(null);
 		const open = store.useState("open");
 		const reactiveTriggerCount = store.useState("triggerCount");
 		const activeTriggerId = store.useState("activeTriggerId");
@@ -4402,11 +4433,6 @@ react_dom = __toESM(react_dom, 1);
 		}
 	};
 
-// \0wp-global:react
-	var require__wp_global_react = /* @__PURE__ */ __commonJSMin(((exports, module) => {
-		module.exports = window.React;
-	}));
-
 // node_modules/.store/use-sync-external-store@1.7.0-lteyBoC0FRNS4p9i_NKIMg/node_modules/use-sync-external-store/cjs/use-sync-external-store-shim.development.js
 /**
 	* @license React
@@ -4466,7 +4492,7 @@ react_dom = __toESM(react_dom, 1);
 				return getSnapshot();
 			}
 			"undefined" !== typeof __REACT_DEVTOOLS_GLOBAL_HOOK__ && "function" === typeof __REACT_DEVTOOLS_GLOBAL_HOOK__.registerInternalModuleStart && __REACT_DEVTOOLS_GLOBAL_HOOK__.registerInternalModuleStart(Error());
-			var React = require__wp_global_react(), objectIs = "function" === typeof Object.is ? Object.is : is, useState = React.useState, useEffect = React.useEffect, useLayoutEffect = React.useLayoutEffect, useDebugValue = React.useDebugValue, didWarnOld18Alpha = !1, didWarnUncachedGetSnapshot = !1, shim = "undefined" === typeof window || "undefined" === typeof window.document || "undefined" === typeof window.document.createElement ? useSyncExternalStore$1 : useSyncExternalStore$2;
+			var React = require__wp_global_React(), objectIs = "function" === typeof Object.is ? Object.is : is, useState = React.useState, useEffect = React.useEffect, useLayoutEffect = React.useLayoutEffect, useDebugValue = React.useDebugValue, didWarnOld18Alpha = !1, didWarnUncachedGetSnapshot = !1, shim = "undefined" === typeof window || "undefined" === typeof window.document || "undefined" === typeof window.document.createElement ? useSyncExternalStore$1 : useSyncExternalStore$2;
 			exports.useSyncExternalStore = void 0 !== React.useSyncExternalStore ? React.useSyncExternalStore : shim;
 			"undefined" !== typeof __REACT_DEVTOOLS_GLOBAL_HOOK__ && "function" === typeof __REACT_DEVTOOLS_GLOBAL_HOOK__.registerInternalModuleStop && __REACT_DEVTOOLS_GLOBAL_HOOK__.registerInternalModuleStop(Error());
 		})();
@@ -4493,7 +4519,7 @@ react_dom = __toESM(react_dom, 1);
 				return x === y && (0 !== x || 1 / x === 1 / y) || x !== x && y !== y;
 			}
 			"undefined" !== typeof __REACT_DEVTOOLS_GLOBAL_HOOK__ && "function" === typeof __REACT_DEVTOOLS_GLOBAL_HOOK__.registerInternalModuleStart && __REACT_DEVTOOLS_GLOBAL_HOOK__.registerInternalModuleStart(Error());
-			var React = require__wp_global_react(), shim = require_shim(), objectIs = "function" === typeof Object.is ? Object.is : is, useSyncExternalStore = shim.useSyncExternalStore, useRef = React.useRef, useEffect = React.useEffect, useMemo = React.useMemo, useDebugValue = React.useDebugValue;
+			var React = require__wp_global_React(), shim = require_shim(), objectIs = "function" === typeof Object.is ? Object.is : is, useSyncExternalStore = shim.useSyncExternalStore, useRef = React.useRef, useEffect = React.useEffect, useMemo = React.useMemo, useDebugValue = React.useDebugValue;
 			exports.useSyncExternalStoreWithSelector = function(subscribe, getSnapshot, getServerSnapshot, selector, isEqual) {
 				var instRef = useRef(null);
 				if (null === instRef.current) {
@@ -4637,7 +4663,7 @@ react_dom = __toESM(react_dom, 1);
 	* ```
 	*/
 	function fastComponentRef(fn) {
-		return /*#__PURE__*/ react.forwardRef(fastComponent(fn));
+		return /*#__PURE__*/ import__wp_global_React.forwardRef(fastComponent(fn));
 	}
 	function createInstance() {
 		return { didInitialize: false };
@@ -4651,7 +4677,7 @@ react_dom = __toESM(react_dom, 1);
 		return useStoreImplementation(store, selector, a1, a2, a3);
 	}
 	function useStoreR19(store, selector, a1, a2, a3) {
-		const getSelection = react.useCallback(() => selector(store.getSnapshot(), a1, a2, a3), [
+		const getSelection = import__wp_global_React.useCallback(() => selector(store.getSnapshot(), a1, a2, a3), [
 			store,
 			selector,
 			a1,
@@ -4861,7 +4887,7 @@ react_dom = __toESM(react_dom, 1);
 		* by `useState` is updated before the next render (similarly to React's `useState`).
 		*/
 		useSyncedValue(key, value) {
-			react.useDebugValue(key);
+			import__wp_global_React.useDebugValue(key);
 			const store = this;
 			useIsoLayoutEffect(() => {
 				if (store.state[key] !== value) store.set(key, value);
@@ -4904,8 +4930,8 @@ react_dom = __toESM(react_dom, 1);
 		useSyncedValues(statePart) {
 			const store = this;
 			{
-				react.useDebugValue(statePart, (p) => Object.keys(p));
-				const keys = react.useRef(Object.keys(statePart)).current;
+				import__wp_global_React.useDebugValue(statePart, (p) => Object.keys(p));
+				const keys = import__wp_global_React.useRef(Object.keys(statePart)).current;
 				const nextKeys = Object.keys(statePart);
 				if (keys.length !== nextKeys.length || keys.some((key, index) => key !== nextKeys[index])) console.error("ReactStore.useSyncedValues expects the same prop keys on every render. Keys should be stable.");
 			}
@@ -4919,7 +4945,7 @@ react_dom = __toESM(react_dom, 1);
 		* is non-undefined, the store's state at `key` is updated to match `controlled`.
 		*/
 		useControlledProp(key, controlled) {
-			react.useDebugValue(key);
+			import__wp_global_React.useDebugValue(key);
 			const store = this;
 			const isControlled = controlled !== void 0;
 			useIsoLayoutEffect(() => {
@@ -4955,7 +4981,7 @@ react_dom = __toESM(react_dom, 1);
 		* @param key Key of the selector to use.
 		*/
 		useState(key, a1, a2, a3) {
-			react.useDebugValue(key);
+			import__wp_global_React.useDebugValue(key);
 			return useStore(this, this.selectors[key], a1, a2, a3);
 		}
 		/**
@@ -4966,7 +4992,7 @@ react_dom = __toESM(react_dom, 1);
 		* @param fn Function to assign.
 		*/
 		useContextCallback(key, fn) {
-			react.useDebugValue(key);
+			import__wp_global_React.useDebugValue(key);
 			const stableFunction = useStableCallback(fn ?? NOOP);
 			this.context[key] = stableFunction;
 		}
@@ -4977,7 +5003,7 @@ react_dom = __toESM(react_dom, 1);
 		* @param key Key of the state to set.
 		*/
 		useStateSetter(key) {
-			const ref = react.useRef(void 0);
+			const ref = import__wp_global_React.useRef(void 0);
 			if (ref.current === void 0) ref.current = (value) => {
 				this.set(key, value);
 			};
@@ -5170,11 +5196,11 @@ react_dom = __toESM(react_dom, 1);
 	* @param handle The popup handle to read from, or `undefined` when the trigger is not handle-bound.
 	*/
 	function usePopupHandleStore(handle) {
-		const subscribe = react.useCallback((listener) => {
+		const subscribe = import__wp_global_React.useCallback((listener) => {
 			if (handle === void 0) return NOOP;
 			return handle.subscribeStore(listener);
 		}, [handle]);
-		const getSnapshot = react.useCallback(() => {
+		const getSnapshot = import__wp_global_React.useCallback(() => {
 			return handle === void 0 ? void 0 : handle.store;
 		}, [handle]);
 		return (0, import_shim.useSyncExternalStore)(subscribe, getSnapshot, () => handle?.serverStore);
@@ -5190,11 +5216,11 @@ react_dom = __toESM(react_dom, 1);
 	function useFocus(store, props = {}) {
 		const { enabled = true, delay } = props;
 		const { events, dataRef } = store.context;
-		const blockFocusRef = react.useRef(false);
-		const blockedReferenceRef = react.useRef(null);
-		const keyboardModalityRef = react.useRef(true);
+		const blockFocusRef = import__wp_global_React.useRef(false);
+		const blockedReferenceRef = import__wp_global_React.useRef(null);
+		const keyboardModalityRef = import__wp_global_React.useRef(true);
 		const timeout = useTimeout();
-		react.useEffect(() => {
+		import__wp_global_React.useEffect(() => {
 			const domReference = store.select("domReferenceElement");
 			if (!enabled) return;
 			const win = getWindow(domReference);
@@ -5213,7 +5239,7 @@ react_dom = __toESM(react_dom, 1);
 			}
 			return mergeCleanups(addEventListener(win, "blur", onBlur), isMacSafari && addEventListener(win, "keydown", onKeyDown, true), isMacSafari && addEventListener(win, "pointerdown", onPointerDown, true));
 		}, [store, enabled]);
-		react.useEffect(() => {
+		import__wp_global_React.useEffect(() => {
 			if (!enabled) return;
 			function onOpenChangeLocal(details) {
 				if (details.reason === "trigger-press" || details.reason === "escape-key") {
@@ -5233,7 +5259,7 @@ react_dom = __toESM(react_dom, 1);
 			enabled,
 			store
 		]);
-		const reference = react.useMemo(() => {
+		const reference = import__wp_global_React.useMemo(() => {
 			function resetBlockedFocus() {
 				blockFocusRef.current = false;
 				blockedReferenceRef.current = null;
@@ -5286,7 +5312,7 @@ react_dom = __toESM(react_dom, 1);
 			store,
 			timeout
 		]);
-		return react.useMemo(() => enabled ? {
+		return import__wp_global_React.useMemo(() => enabled ? {
 			reference,
 			trigger: reference
 		} : {}, [enabled, reference]);
@@ -5389,7 +5415,7 @@ react_dom = __toESM(react_dom, 1);
 			instance,
 			clearPointerEvents
 		]);
-		react.useEffect(() => {
+		import__wp_global_React.useEffect(() => {
 			return clearPointerEvents;
 		}, [clearPointerEvents]);
 		useIsoLayoutEffect(() => {
@@ -5423,7 +5449,7 @@ react_dom = __toESM(react_dom, 1);
 			parentId,
 			clearPointerEvents
 		]);
-		react.useEffect(() => {
+		import__wp_global_React.useEffect(() => {
 			if (!enabled) return;
 			function hasParentChildren() {
 				return !!(tree && parentId && getNodeChildren(tree.nodesRef.current, parentId).length > 0);
@@ -5510,7 +5536,7 @@ react_dom = __toESM(react_dom, 1);
 		const { dataRef, events } = store.context;
 		const tree = useFloatingTree(externalTree);
 		const instance = useHoverInteractionSharedState(store);
-		const isHoverCloseActiveRef = react.useRef(false);
+		const isHoverCloseActiveRef = import__wp_global_React.useRef(false);
 		const handleCloseRef = useValueAsRef(handleClose);
 		const delayRef = useValueAsRef(delay);
 		const restMsRef = useValueAsRef(restMs);
@@ -5539,8 +5565,8 @@ react_dom = __toESM(react_dom, 1);
 			clearSafePolygonPointerEventsMutation(instance);
 		});
 		if (isActiveTrigger) instance.handleCloseOptions = handleClose?.__options;
-		react.useEffect(() => cleanupMouseMoveHandler, [cleanupMouseMoveHandler]);
-		react.useEffect(() => {
+		import__wp_global_React.useEffect(() => cleanupMouseMoveHandler, [cleanupMouseMoveHandler]);
+		import__wp_global_React.useEffect(() => {
 			if (!enabled) return;
 			function onOpenChangeLocal(details) {
 				if (!details.open) {
@@ -5562,7 +5588,7 @@ react_dom = __toESM(react_dom, 1);
 			instance,
 			cleanupMouseMoveHandler
 		]);
-		react.useEffect(() => {
+		import__wp_global_React.useEffect(() => {
 			if (!enabled) return;
 			function closeWithDelay(event, runElseBranch = true) {
 				const closeDelay = getDelay(delayRef.current, "close", instance.pointerType);
@@ -5679,7 +5705,7 @@ react_dom = __toESM(react_dom, 1);
 			checkShouldOpen,
 			guardStaleOpen
 		]);
-		return react.useMemo(() => {
+		return import__wp_global_React.useMemo(() => {
 			if (!enabled) return;
 			function setPointerRef(event) {
 				instance.pointerType = event.pointerType;
@@ -5715,7 +5741,7 @@ react_dom = __toESM(react_dom, 1);
 						const latestOpen = store.select("open");
 						if (!instance.blockMouseMove && (!latestOpen || isOverInactive) && checkShouldOpen()) store.setOpen(true, createChangeEventDetails(triggerHover, nativeEvent, trigger));
 					}
-					if (instance.pointerType === "touch") react_dom.flushSync(() => {
+					if (instance.pointerType === "touch") import__wp_global_ReactDOM.flushSync(() => {
 						handleMouseMove();
 					});
 					else if (isOverInactive && currentOpen) handleMouseMove();
@@ -6877,7 +6903,7 @@ react_dom = __toESM(react_dom, 1);
 	};
 
 // node_modules/.store/@floating-ui/react-dom@2.1.9-_GxSRiGp9QrsjiIPopD_Bw/node_modules/@floating-ui/react-dom/dist/floating-ui.react-dom.mjs
-	var index = typeof document !== "undefined" ? react.useLayoutEffect : function noop() {};
+	var index = typeof document !== "undefined" ? import__wp_global_React.useLayoutEffect : function noop() {};
 	function deepEqual(a, b) {
 		if (a === b) return true;
 		if (typeof a !== typeof b) return false;
@@ -6914,7 +6940,7 @@ react_dom = __toESM(react_dom, 1);
 		return Math.round(value * dpr) / dpr;
 	}
 	function useLatestRef(value) {
-		const ref = react.useRef(value);
+		const ref = import__wp_global_React.useRef(value);
 		index(() => {
 			ref.current = value;
 		});
@@ -6927,7 +6953,7 @@ react_dom = __toESM(react_dom, 1);
 	function useFloating(options) {
 		if (options === void 0) options = {};
 		const { placement = "bottom", strategy = "absolute", middleware = [], platform, elements: { reference: externalReference, floating: externalFloating } = {}, transform = true, whileElementsMounted, open } = options;
-		const [data, setData] = react.useState({
+		const [data, setData] = import__wp_global_React.useState({
 			x: 0,
 			y: 0,
 			strategy,
@@ -6935,17 +6961,17 @@ react_dom = __toESM(react_dom, 1);
 			middlewareData: {},
 			isPositioned: false
 		});
-		const [latestMiddleware, setLatestMiddleware] = react.useState(middleware);
+		const [latestMiddleware, setLatestMiddleware] = import__wp_global_React.useState(middleware);
 		if (!deepEqual(latestMiddleware, middleware)) setLatestMiddleware(middleware);
-		const [_reference, _setReference] = react.useState(null);
-		const [_floating, _setFloating] = react.useState(null);
-		const setReference = react.useCallback((node) => {
+		const [_reference, _setReference] = import__wp_global_React.useState(null);
+		const [_floating, _setFloating] = import__wp_global_React.useState(null);
+		const setReference = import__wp_global_React.useCallback((node) => {
 			if (node !== referenceRef.current) {
 				referenceRef.current = node;
 				_setReference(node);
 			}
 		}, []);
-		const setFloating = react.useCallback((node) => {
+		const setFloating = import__wp_global_React.useCallback((node) => {
 			if (node !== floatingRef.current) {
 				floatingRef.current = node;
 				_setFloating(node);
@@ -6953,14 +6979,14 @@ react_dom = __toESM(react_dom, 1);
 		}, []);
 		const referenceEl = externalReference || _reference;
 		const floatingEl = externalFloating || _floating;
-		const referenceRef = react.useRef(null);
-		const floatingRef = react.useRef(null);
-		const dataRef = react.useRef(data);
+		const referenceRef = import__wp_global_React.useRef(null);
+		const floatingRef = import__wp_global_React.useRef(null);
+		const dataRef = import__wp_global_React.useRef(data);
 		const hasWhileElementsMounted = whileElementsMounted != null;
 		const whileElementsMountedRef = useLatestRef(whileElementsMounted);
 		const platformRef = useLatestRef(platform);
 		const openRef = useLatestRef(open);
-		const update = react.useCallback(() => {
+		const update = import__wp_global_React.useCallback(() => {
 			if (!referenceRef.current || !floatingRef.current) return;
 			const config = {
 				placement,
@@ -6975,7 +7001,7 @@ react_dom = __toESM(react_dom, 1);
 				};
 				if (isMountedRef.current && !deepEqual(dataRef.current, fullData)) {
 					dataRef.current = fullData;
-					react_dom.flushSync(() => {
+					import__wp_global_ReactDOM.flushSync(() => {
 						setData(fullData);
 					});
 				}
@@ -6996,7 +7022,7 @@ react_dom = __toESM(react_dom, 1);
 				}));
 			}
 		}, [open]);
-		const isMountedRef = react.useRef(false);
+		const isMountedRef = import__wp_global_React.useRef(false);
 		index(() => {
 			isMountedRef.current = true;
 			return () => {
@@ -7017,17 +7043,17 @@ react_dom = __toESM(react_dom, 1);
 			whileElementsMountedRef,
 			hasWhileElementsMounted
 		]);
-		const refs = react.useMemo(() => ({
+		const refs = import__wp_global_React.useMemo(() => ({
 			reference: referenceRef,
 			floating: floatingRef,
 			setReference,
 			setFloating
 		}), [setReference, setFloating]);
-		const elements = react.useMemo(() => ({
+		const elements = import__wp_global_React.useMemo(() => ({
 			reference: referenceEl,
 			floating: floatingEl
 		}), [referenceEl, floatingEl]);
-		const floatingStyles = react.useMemo(() => {
+		const floatingStyles = import__wp_global_React.useMemo(() => {
 			const initialStyles = {
 				position: strategy,
 				left: 0,
@@ -7053,7 +7079,7 @@ react_dom = __toESM(react_dom, 1);
 			data.x,
 			data.y
 		]);
-		return react.useMemo(() => ({
+		return import__wp_global_React.useMemo(() => ({
 			...data,
 			update,
 			refs,
@@ -7134,10 +7160,10 @@ react_dom = __toESM(react_dom, 1);
 	};
 
 // node_modules/.store/@base-ui/react@1.9.0-_uE95PoFH9cb9dS8BL7S4g/node_modules/@base-ui/react/internals/direction-context/DirectionContext.mjs
-	const DirectionContext = /*#__PURE__*/ react.createContext(void 0);
+	const DirectionContext = /*#__PURE__*/ import__wp_global_React.createContext(void 0);
 	DirectionContext.displayName = "DirectionContext";
 	function useDirection() {
-		return react.useContext(DirectionContext)?.direction ?? "ltr";
+		return import__wp_global_React.useContext(DirectionContext)?.direction ?? "ltr";
 	}
 
 // node_modules/.store/@base-ui/react@1.9.0-_uE95PoFH9cb9dS8BL7S4g/node_modules/@base-ui/react/floating-ui-react/hooks/useFloating.mjs
@@ -7153,10 +7179,10 @@ react_dom = __toESM(react_dom, 1);
 		const domReferenceElement = store.useState("domReferenceElement");
 		const open = store.useState("open");
 		const floatingId = store.useState("floatingId");
-		const [positionReference, setPositionReferenceRaw] = react.useState(null);
-		const domReferenceRef = react.useRef(null);
+		const [positionReference, setPositionReferenceRaw] = import__wp_global_React.useState(null);
+		const domReferenceRef = import__wp_global_React.useRef(null);
 		const tree = useFloatingTree(externalTree);
-		const storeElements = react.useMemo(() => ({
+		const storeElements = import__wp_global_React.useMemo(() => ({
 			reference: referenceElement,
 			floating: floatingElement,
 			domReference: domReferenceElement
@@ -7172,7 +7198,7 @@ react_dom = __toESM(react_dom, 1);
 				...positionReference && { reference: positionReference }
 			}
 		});
-		const setPositionReference = react.useCallback((node) => {
+		const setPositionReference = import__wp_global_React.useCallback((node) => {
 			const computedPositionReference = isElement(node) ? {
 				getBoundingClientRect: () => node.getBoundingClientRect(),
 				getClientRects: () => node.getClientRects(),
@@ -7181,16 +7207,16 @@ react_dom = __toESM(react_dom, 1);
 			setPositionReferenceRaw(computedPositionReference);
 			position.refs.setReference(computedPositionReference);
 		}, [position.refs]);
-		const refs = react.useMemo(() => ({
+		const refs = import__wp_global_React.useMemo(() => ({
 			...position.refs,
 			setPositionReference,
 			domReference: domReferenceRef
 		}), [position.refs, setPositionReference]);
-		const elements = react.useMemo(() => ({
+		const elements = import__wp_global_React.useMemo(() => ({
 			...position.elements,
 			domReference: domReferenceElement
 		}), [position.elements, domReferenceElement]);
-		const context = react.useMemo(() => ({
+		const context = import__wp_global_React.useMemo(() => ({
 			...position,
 			dataRef: store.context.dataRef,
 			open,
@@ -7218,7 +7244,7 @@ react_dom = __toESM(react_dom, 1);
 			const node = tree?.nodesRef.current.find((n) => n.id === nodeId);
 			if (node) node.context = context;
 		});
-		return react.useMemo(() => ({
+		return import__wp_global_React.useMemo(() => ({
 			...position,
 			context,
 			refs,
@@ -7387,7 +7413,7 @@ react_dom = __toESM(react_dom, 1);
 		const anchorValueRef = useValueAsRef(anchor);
 		const mountedRef = useValueAsRef(mounted);
 		const isRtl = useDirection() === "rtl";
-		const [mountPlacement, setMountPlacement] = react.useState(null);
+		const [mountPlacement, setMountPlacement] = import__wp_global_React.useState(null);
 		if (!mounted && mountPlacement !== null) setMountPlacement(null);
 		const lockAlign = lazyFlip === "placement";
 		const mountSide = mountPlacement ? getSide(mountPlacement) : null;
@@ -7424,7 +7450,7 @@ react_dom = __toESM(react_dom, 1);
 			boundary: collisionBoundary === "clipping-ancestors" ? "clippingAncestors" : collisionBoundary,
 			padding: collisionPadding
 		};
-		const arrowRef = react.useRef(null);
+		const arrowRef = import__wp_global_React.useRef(null);
 		const sideOffsetRef = useValueAsRef(sideOffset);
 		const alignOffsetRef = useValueAsRef(alignOffset);
 		const sideOffsetDep = typeof sideOffset !== "function" ? sideOffset : 0;
@@ -7526,7 +7552,7 @@ react_dom = __toESM(react_dom, 1);
 				positionReference: null
 			});
 		}, [mounted, floatingRootContext]);
-		const autoUpdateOptions = react.useMemo(() => ({
+		const autoUpdateOptions = import__wp_global_React.useMemo(() => ({
 			ancestorScroll: !disableAnchorTracking,
 			elementResize: !disableAnchorTracking && typeof ResizeObserver !== "undefined",
 			layoutShift: !disableAnchorTracking && typeof IntersectionObserver !== "undefined"
@@ -7543,7 +7569,7 @@ react_dom = __toESM(react_dom, 1);
 		});
 		const { sideX, sideY } = middlewareData.adaptiveOrigin || DEFAULT_SIDES;
 		const resolvedPosition = isPositioned ? positionMethod : "fixed";
-		const floatingStyles = react.useMemo(() => {
+		const floatingStyles = import__wp_global_React.useMemo(() => {
 			let base;
 			if (!isPositioned) base = {
 				position: resolvedPosition,
@@ -7573,7 +7599,7 @@ react_dom = __toESM(react_dom, 1);
 			originalFloatingStyles,
 			isPositioned
 		]);
-		const registeredPositionReferenceRef = react.useRef(null);
+		const registeredPositionReferenceRef = import__wp_global_React.useRef(null);
 		useIsoLayoutEffect(() => {
 			if (!mounted) return;
 			const anchorValue = anchorValueRef.current;
@@ -7589,7 +7615,7 @@ react_dom = __toESM(react_dom, 1);
 			anchorDep,
 			anchorValueRef
 		]);
-		react.useEffect(() => {
+		import__wp_global_React.useEffect(() => {
 			if (!mounted) return;
 			const anchorValue = anchorValueRef.current;
 			if (typeof anchorValue === "function") return;
@@ -7603,7 +7629,7 @@ react_dom = __toESM(react_dom, 1);
 			anchorDep,
 			anchorValueRef
 		]);
-		react.useEffect(() => {
+		import__wp_global_React.useEffect(() => {
 			if (keepMounted && mounted && elements.reference && elements.floating) return autoUpdate(elements.reference, elements.floating, update, autoUpdateOptions);
 		}, [
 			keepMounted,
@@ -7629,13 +7655,13 @@ react_dom = __toESM(react_dom, 1);
 			side,
 			placementAlign
 		]);
-		const arrowStyles = react.useMemo(() => ({
+		const arrowStyles = import__wp_global_React.useMemo(() => ({
 			position: "absolute",
 			top: middlewareData.arrow?.y,
 			left: middlewareData.arrow?.x
 		}), [middlewareData.arrow]);
 		const arrowUncentered = middlewareData.arrow?.centerOffset !== 0;
-		return react.useMemo(() => ({
+		return import__wp_global_React.useMemo(() => ({
 			positionerStyles: floatingStyles,
 			arrowStyles,
 			arrowRef,
@@ -7703,7 +7729,7 @@ react_dom = __toESM(react_dom, 1);
 	*
 	* Documentation: [Base UI Button](https://base-ui.com/react/components/button)
 	*/
-	const Button$1 = /*#__PURE__*/ react.forwardRef(function Button(componentProps, forwardedRef) {
+	const Button$1 = /*#__PURE__*/ import__wp_global_React.forwardRef(function Button(componentProps, forwardedRef) {
 		const { render, className, disabled = false, focusableWhenDisabled = false, nativeButton = true, style, ...elementProps } = componentProps;
 		const { getButtonProps, buttonRef } = useButton({
 			disabled,
@@ -7731,7 +7757,7 @@ react_dom = __toESM(react_dom, 1);
 	*
 	* Documentation: [Base UI Collapsible](https://base-ui.com/react/components/collapsible)
 	*/
-	const CollapsibleRoot = /*#__PURE__*/ react.forwardRef(function CollapsibleRoot(componentProps, forwardedRef) {
+	const CollapsibleRoot = /*#__PURE__*/ import__wp_global_React.forwardRef(function CollapsibleRoot(componentProps, forwardedRef) {
 		const { render, className, defaultOpen = false, disabled = false, onOpenChange: onOpenChangeProp, open, style, ...elementProps } = componentProps;
 		const onOpenChange = useStableCallback(onOpenChangeProp);
 		const collapsible = useCollapsibleRoot({
@@ -7740,7 +7766,7 @@ react_dom = __toESM(react_dom, 1);
 			onOpenChange,
 			disabled
 		});
-		const state = react.useMemo(() => ({
+		const state = import__wp_global_React.useMemo(() => ({
 			open: collapsible.open,
 			disabled: collapsible.disabled,
 			transitionStatus: collapsible.transitionStatus
@@ -7749,7 +7775,7 @@ react_dom = __toESM(react_dom, 1);
 			collapsible.disabled,
 			collapsible.transitionStatus
 		]);
-		const contextValue = react.useMemo(() => ({
+		const contextValue = import__wp_global_React.useMemo(() => ({
 			...collapsible,
 			onOpenChange,
 			state
@@ -7764,7 +7790,7 @@ react_dom = __toESM(react_dom, 1);
 			props: elementProps,
 			stateAttributesMapping: collapsibleStateAttributesMapping
 		});
-		return /*#__PURE__*/ (0, react_jsx_runtime.jsx)(CollapsibleRootContext.Provider, {
+		return /*#__PURE__*/ (0, import__wp_global_ReactJSXRuntime.jsx)(CollapsibleRootContext.Provider, {
 			value: contextValue,
 			children: element
 		});
@@ -7782,7 +7808,7 @@ react_dom = __toESM(react_dom, 1);
 	*
 	* Documentation: [Base UI Collapsible](https://base-ui.com/react/components/collapsible)
 	*/
-	const CollapsibleTrigger = /*#__PURE__*/ react.forwardRef(function CollapsibleTrigger(componentProps, forwardedRef) {
+	const CollapsibleTrigger = /*#__PURE__*/ import__wp_global_React.forwardRef(function CollapsibleTrigger(componentProps, forwardedRef) {
 		const { panelId, open, handleTrigger, state, disabled: contextDisabled } = useCollapsibleRootContext();
 		const { className, disabled = contextDisabled, render, nativeButton = true, style, ...elementProps } = componentProps;
 		const { getButtonProps, buttonRef } = useButton({
@@ -7825,9 +7851,9 @@ react_dom = __toESM(react_dom, 1);
 	*
 	* Documentation: [Base UI Collapsible](https://base-ui.com/react/components/collapsible)
 	*/
-	const CollapsiblePanel = /*#__PURE__*/ react.forwardRef(function CollapsiblePanel(componentProps, forwardedRef) {
+	const CollapsiblePanel = /*#__PURE__*/ import__wp_global_React.forwardRef(function CollapsiblePanel(componentProps, forwardedRef) {
 		const { className, hiddenUntilFound: hiddenUntilFoundProp, keepMounted: keepMountedProp, render, id: idProp, style, ...elementProps } = componentProps;
-		react.useEffect(() => {
+		import__wp_global_React.useEffect(() => {
 			if (hiddenUntilFoundProp && keepMountedProp === false) warn("The `keepMounted={false}` prop on `Collapsible.Panel` is ignored when `hiddenUntilFound` is enabled, since the panel must remain mounted while closed.");
 		}, [hiddenUntilFoundProp, keepMountedProp]);
 		const { defaultPanelId, mounted, onOpenChange, open, setMounted, setPanelIdState, setOpen, state, transitionStatus } = useCollapsibleRootContext();
@@ -7889,8 +7915,8 @@ react_dom = __toESM(react_dom, 1);
 	*/
 	const DirectionProvider$1 = function DirectionProvider(props) {
 		const { direction = "ltr" } = props;
-		const contextValue = react.useMemo(() => ({ direction }), [direction]);
-		return /*#__PURE__*/ (0, react_jsx_runtime.jsx)(DirectionContext.Provider, {
+		const contextValue = import__wp_global_React.useMemo(() => ({ direction }), [direction]);
+		return /*#__PURE__*/ (0, import__wp_global_ReactJSXRuntime.jsx)(DirectionContext.Provider, {
 			value: contextValue,
 			children: props.children
 		});
@@ -7903,7 +7929,7 @@ react_dom = __toESM(react_dom, 1);
 	* For components that don't need tabbable logic, use `FloatingPortalLite`.
 	* @internal
 	*/
-	const FloatingPortalLite = /*#__PURE__*/ react.forwardRef(function FloatingPortalLite(componentProps, forwardedRef) {
+	const FloatingPortalLite = /*#__PURE__*/ import__wp_global_React.forwardRef(function FloatingPortalLite(componentProps, forwardedRef) {
 		const { children, container, className, render, style, ...elementProps } = componentProps;
 		const { node: portalNode, subtree: portalSubtree } = useFloatingPortalNode({
 			container,
@@ -7912,15 +7938,15 @@ react_dom = __toESM(react_dom, 1);
 			elementProps
 		});
 		if (!portalSubtree && !portalNode) return null;
-		return /*#__PURE__*/ (0, react_jsx_runtime.jsxs)(react.Fragment, { children: [portalSubtree, portalNode && /*#__PURE__*/ react_dom.createPortal(children, portalNode)] });
+		return /*#__PURE__*/ (0, import__wp_global_ReactJSXRuntime.jsxs)(import__wp_global_React.Fragment, { children: [portalSubtree, portalNode && /*#__PURE__*/ import__wp_global_ReactDOM.createPortal(children, portalNode)] });
 	});
 	FloatingPortalLite.displayName = "FloatingPortalLite";
 
 // node_modules/.store/@base-ui/react@1.9.0-_uE95PoFH9cb9dS8BL7S4g/node_modules/@base-ui/react/tooltip/root/TooltipRootContext.mjs
-	const TooltipRootContext = /*#__PURE__*/ react.createContext(void 0);
+	const TooltipRootContext = /*#__PURE__*/ import__wp_global_React.createContext(void 0);
 	TooltipRootContext.displayName = "TooltipRootContext";
 	function useTooltipRootContext(optional) {
-		const context = react.useContext(TooltipRootContext);
+		const context = import__wp_global_React.useContext(TooltipRootContext);
 		if (context === void 0 && !optional) throw new Error("Base UI: TooltipRootContext is missing. Tooltip parts must be placed within <Tooltip.Root>.");
 		return context;
 	}
@@ -7976,7 +8002,7 @@ react_dom = __toESM(react_dom, 1);
 	}
 	function createInitialContext(triggerElements) {
 		return {
-			popupRef: /*#__PURE__*/ react.createRef(),
+			popupRef: /*#__PURE__*/ import__wp_global_React.createRef(),
 			onOpenChange: void 0,
 			onOpenChangeComplete: void 0,
 			triggerElements
@@ -8017,7 +8043,7 @@ react_dom = __toESM(react_dom, 1);
 		const isInstantPhase = store.useState("isInstantPhase");
 		const instantType = store.useState("instantType");
 		const lastOpenChangeReason = store.useState("lastOpenChangeReason");
-		const previousInstantTypeRef = react.useRef(null);
+		const previousInstantTypeRef = import__wp_global_React.useRef(null);
 		useIsoLayoutEffect(() => {
 			if (openState && disabled$1) store.setOpen(false, createChangeEventDetails(disabled));
 		}, [
@@ -8049,19 +8075,19 @@ react_dom = __toESM(react_dom, 1);
 			activeTriggerId,
 			open
 		]);
-		react.useImperativeHandle(actionsRef, () => ({
+		import__wp_global_React.useImperativeHandle(actionsRef, () => ({
 			unmount: forceUnmount,
 			close: () => store.setOpen(false, createChangeEventDetails(imperativeAction))
 		}), [forceUnmount, store]);
 		const shouldRenderInteractions = open || mounted || !disabled$1 && trackCursorAxis !== "none";
-		return /*#__PURE__*/ (0, react_jsx_runtime.jsxs)(TooltipRootContext.Provider, {
+		return /*#__PURE__*/ (0, import__wp_global_ReactJSXRuntime.jsxs)(TooltipRootContext.Provider, {
 			value: store,
 			children: [
-				handle && /*#__PURE__*/ (0, react_jsx_runtime.jsx)(PopupHandleAttachment, {
+				handle && /*#__PURE__*/ (0, import__wp_global_ReactJSXRuntime.jsx)(PopupHandleAttachment, {
 					handle,
 					store
 				}),
-				shouldRenderInteractions && /*#__PURE__*/ (0, react_jsx_runtime.jsx)(TooltipInteractions, {
+				shouldRenderInteractions && /*#__PURE__*/ (0, import__wp_global_ReactJSXRuntime.jsx)(TooltipInteractions, {
 					store,
 					disabled: disabled$1,
 					trackCursorAxis
@@ -8081,7 +8107,7 @@ react_dom = __toESM(react_dom, 1);
 			enabled: !disabled && trackCursorAxis !== "none",
 			axis: trackCursorAxis === "none" ? void 0 : trackCursorAxis
 		});
-		const triggerProps = react.useMemo(() => mergeProps(clientPoint.reference, dismiss.reference), [clientPoint.reference, dismiss.reference]);
+		const triggerProps = import__wp_global_React.useMemo(() => mergeProps(clientPoint.reference, dismiss.reference), [clientPoint.reference, dismiss.reference]);
 		usePopupInteractionProps(store, {
 			activeTriggerProps: triggerProps,
 			inactiveTriggerProps: triggerProps,
@@ -8094,10 +8120,10 @@ react_dom = __toESM(react_dom, 1);
 /**
 	* Holds the provider's `delay` value. `closeDelay` is handled by the delay group.
 	*/
-	const TooltipProviderContext = /*#__PURE__*/ react.createContext(void 0);
+	const TooltipProviderContext = /*#__PURE__*/ import__wp_global_React.createContext(void 0);
 	TooltipProviderContext.displayName = "TooltipProviderContext";
 	function useTooltipProviderContext() {
-		return react.useContext(TooltipProviderContext);
+		return import__wp_global_React.useContext(TooltipProviderContext);
 	}
 
 // node_modules/.store/@base-ui/react@1.9.0-_uE95PoFH9cb9dS8BL7S4g/node_modules/@base-ui/react/tooltip/trigger/TooltipTrigger.mjs
@@ -8121,7 +8147,7 @@ react_dom = __toESM(react_dom, 1);
 		const isTriggerActive = store.useState("isTriggerActive", thisTriggerId);
 		const isOpenedByThisTrigger = store.useState("isOpenedByTrigger", thisTriggerId);
 		const floatingRootContext = store.useState("floatingRootContext");
-		const triggerElementRef = react.useRef(null);
+		const triggerElementRef = import__wp_global_React.useRef(null);
 		const closeDelayWithDefault = closeDelay ?? 0;
 		const { registerTrigger, isMountedByThisTrigger } = useTriggerDataForwarding(thisTriggerId, triggerElementRef, store, {
 			payload,
@@ -8137,9 +8163,9 @@ react_dom = __toESM(react_dom, 1);
 		const disabledRef = useValueAsRef(disabled);
 		const trackCursorAxis = store.useState("trackCursorAxis");
 		const disableHoverablePopup = store.useState("disableHoverablePopup");
-		const isNestedTriggerHoveredRef = react.useRef(false);
+		const isNestedTriggerHoveredRef = import__wp_global_React.useRef(false);
 		const nestedTriggerOpenTimeout = useTimeout();
-		const pointerTypeRef = react.useRef(void 0);
+		const pointerTypeRef = import__wp_global_React.useRef(void 0);
 		function getOpenDelay() {
 			if (hasProvider && activeIdRef.current != null) return 0;
 			return delay ?? providerDelay ?? 600;
@@ -8247,10 +8273,10 @@ react_dom = __toESM(react_dom, 1);
 	TooltipTrigger.displayName = "TooltipTrigger";
 
 // node_modules/.store/@base-ui/react@1.9.0-_uE95PoFH9cb9dS8BL7S4g/node_modules/@base-ui/react/tooltip/portal/TooltipPortalContext.mjs
-	const TooltipPortalContext = /*#__PURE__*/ react.createContext(void 0);
+	const TooltipPortalContext = /*#__PURE__*/ import__wp_global_React.createContext(void 0);
 	TooltipPortalContext.displayName = "TooltipPortalContext";
 	function useTooltipPortalContext() {
-		const value = react.useContext(TooltipPortalContext);
+		const value = import__wp_global_React.useContext(TooltipPortalContext);
 		if (value === void 0) throw new Error("Base UI: <Tooltip.Portal> is missing.");
 		return value;
 	}
@@ -8263,12 +8289,12 @@ react_dom = __toESM(react_dom, 1);
 	*
 	* Documentation: [Base UI Tooltip](https://base-ui.com/react/components/tooltip)
 	*/
-	const TooltipPortal = /*#__PURE__*/ react.forwardRef(function TooltipPortal(props, forwardedRef) {
+	const TooltipPortal = /*#__PURE__*/ import__wp_global_React.forwardRef(function TooltipPortal(props, forwardedRef) {
 		const { keepMounted = false, ...portalProps } = props;
 		if (!(useTooltipRootContext().useState("mounted") || keepMounted)) return null;
-		return /*#__PURE__*/ (0, react_jsx_runtime.jsx)(TooltipPortalContext.Provider, {
+		return /*#__PURE__*/ (0, import__wp_global_ReactJSXRuntime.jsx)(TooltipPortalContext.Provider, {
 			value: keepMounted,
-			children: /*#__PURE__*/ (0, react_jsx_runtime.jsx)(FloatingPortalLite, {
+			children: /*#__PURE__*/ (0, import__wp_global_ReactJSXRuntime.jsx)(FloatingPortalLite, {
 				ref: forwardedRef,
 				...portalProps
 			})
@@ -8277,10 +8303,10 @@ react_dom = __toESM(react_dom, 1);
 	TooltipPortal.displayName = "TooltipPortal";
 
 // node_modules/.store/@base-ui/react@1.9.0-_uE95PoFH9cb9dS8BL7S4g/node_modules/@base-ui/react/tooltip/positioner/TooltipPositionerContext.mjs
-	const TooltipPositionerContext = /*#__PURE__*/ react.createContext(void 0);
+	const TooltipPositionerContext = /*#__PURE__*/ import__wp_global_React.createContext(void 0);
 	TooltipPositionerContext.displayName = "TooltipPositionerContext";
 	function useTooltipPositionerContext() {
-		const context = react.useContext(TooltipPositionerContext);
+		const context = import__wp_global_React.useContext(TooltipPositionerContext);
 		if (context === void 0) throw new Error("Base UI: TooltipPositionerContext is missing. TooltipPositioner parts must be placed within <Tooltip.Positioner>.");
 		return context;
 	}
@@ -8292,7 +8318,7 @@ react_dom = __toESM(react_dom, 1);
 	*
 	* Documentation: [Base UI Tooltip](https://base-ui.com/react/components/tooltip)
 	*/
-	const TooltipPositioner = /*#__PURE__*/ react.forwardRef(function TooltipPositioner(componentProps, forwardedRef) {
+	const TooltipPositioner = /*#__PURE__*/ import__wp_global_React.forwardRef(function TooltipPositioner(componentProps, forwardedRef) {
 		const { render, className, anchor, positionMethod = "absolute", side = "top", align = "center", sideOffset = 0, alignOffset = 0, collisionBoundary = "clipping-ancestors", collisionPadding = 5, arrowPadding = 5, sticky = false, disableAnchorTracking = false, collisionAvoidance = POPUP_COLLISION_AVOIDANCE, style, ...elementProps } = componentProps;
 		const store = useTooltipRootContext();
 		const keepMounted = useTooltipPortalContext();
@@ -8322,7 +8348,7 @@ react_dom = __toESM(react_dom, 1);
 			collisionAvoidance,
 			adaptiveOrigin
 		});
-		const state = react.useMemo(() => ({
+		const state = import__wp_global_React.useMemo(() => ({
 			open,
 			side: positioning.side,
 			align: positioning.align,
@@ -8344,7 +8370,7 @@ react_dom = __toESM(react_dom, 1);
 			hidden: !mounted,
 			inert: !open || trackCursorAxis === "both" || disableHoverablePopup
 		});
-		return /*#__PURE__*/ (0, react_jsx_runtime.jsx)(TooltipPositionerContext.Provider, {
+		return /*#__PURE__*/ (0, import__wp_global_ReactJSXRuntime.jsx)(TooltipPositionerContext.Provider, {
 			value: positioning,
 			children: element
 		});
@@ -8358,7 +8384,7 @@ react_dom = __toESM(react_dom, 1);
 	*
 	* Documentation: [Base UI Tooltip](https://base-ui.com/react/components/tooltip)
 	*/
-	const TooltipPopup = /*#__PURE__*/ react.forwardRef(function TooltipPopup(componentProps, forwardedRef) {
+	const TooltipPopup = /*#__PURE__*/ import__wp_global_React.forwardRef(function TooltipPopup(componentProps, forwardedRef) {
 		const { render, className, style, ...elementProps } = componentProps;
 		const store = useTooltipRootContext();
 		const { side, align } = useTooltipPositionerContext();
@@ -8414,6 +8440,21 @@ react_dom = __toESM(react_dom, 1);
 	function useRender(params) {
 		return useRenderElement(params.defaultTagName ?? "div", params, params);
 	}
+
+// \0wp-global:wp.compose
+	var require__wp_global_wp$5 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+		module.exports = window.wp.compose;
+	}));
+
+// \0wp-global:wp.a11y
+	var require__wp_global_wp$4 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+		module.exports = window.wp.a11y;
+	}));
+
+// \0wp-global:wp.i18n
+	var require__wp_global_wp$3 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+		module.exports = window.wp.i18n;
+	}));
 
 // packages/ui/build-module/spinner/style.module.css.mjs
 	const STYLE_HASH_ATTRIBUTE$10 = "data-wp-hash";
@@ -8525,11 +8566,12 @@ react_dom = __toESM(react_dom, 1);
 	};
 
 // packages/ui/build-module/spinner/spinner.mjs
-/**
+	var import__wp_global_wp$6 = require__wp_global_wp$6();
+	/**
 	* A component used to notify users that their action is being processed.
 	*/
-	const Spinner = (0, _wordpress_element.forwardRef)(function UnforwardedSpinner({ className, color, style, ...props }, ref) {
-		return /* @__PURE__ */ (0, react_jsx_runtime.jsx)("svg", {
+	const Spinner = (0, import__wp_global_wp$6.forwardRef)(function UnforwardedSpinner({ className, color, style, ...props }, ref) {
+		return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("svg", {
 			className: clsx(style_module_default$8.spinner, className),
 			style: color === void 0 ? style : {
 				...style,
@@ -8541,7 +8583,7 @@ react_dom = __toESM(react_dom, 1);
 			focusable: "false",
 			...props,
 			ref,
-			children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)("path", {
+			children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("path", {
 				className: style_module_default$8.indicator,
 				d: "m 12 0 a 12 12 0 0 1 0 24"
 			})
@@ -8778,37 +8820,45 @@ react_dom = __toESM(react_dom, 1);
 	};
 
 // packages/ui/build-module/button/button.mjs
-/**
+	var import__wp_global_wp$4 = require__wp_global_wp$4();
+	var import__wp_global_wp$5 = require__wp_global_wp$3();
+	/**
 	* A versatile button component with multiple variants, tones, and sizes.
 	*
 	* See the [Usage Guidelines](https://wordpress.github.io/gutenberg/?path=/docs/design-system-components-button-usage-guidelines--docs)
 	* for when to use `Button`, `IconButton`, `Link`, or `ButtonLink`.
 	*/
-	const Button$2 = (0, _wordpress_element.forwardRef)(function UnforwardedButton({ tone = "brand", variant = "solid", size = "default", className, focusableWhenDisabled = true, disabled, loading, loadingAnnouncement = (0, _wordpress_i18n.__)("Loading"), children, ...props }, ref) {
+	const Button$2 = (0, import__wp_global_wp$6.forwardRef)(function UnforwardedButton({ tone = "brand", variant = "solid", size = "default", className, focusableWhenDisabled = true, disabled, loading, loadingAnnouncement = (0, import__wp_global_wp$5.__)("Loading"), children, ...props }, ref) {
 		const mergedClassName = clsx(global_css_defense_module_default.button, resets_module_default["box-sizing"], focus_module_default["outset-ring--focus-except-active"], variant !== "unstyled" && style_module_default$7.button, style_module_default$7[`is-${tone}`], style_module_default$7[`is-${variant}`], style_module_default$7[`is-${size}`], loading && style_module_default$7["is-loading"], className);
-		(0, _wordpress_element.useEffect)(() => {
-			if (loading && loadingAnnouncement) (0, _wordpress_a11y.speak)(loadingAnnouncement);
+		(0, import__wp_global_wp$6.useEffect)(() => {
+			if (loading && loadingAnnouncement) (0, import__wp_global_wp$4.speak)(loadingAnnouncement);
 		}, [loading, loadingAnnouncement]);
-		return /* @__PURE__ */ (0, react_jsx_runtime.jsxs)(Button$1, {
+		return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(Button$1, {
 			ref,
 			className: mergedClassName,
 			focusableWhenDisabled,
 			disabled: disabled ?? loading,
 			...props,
-			children: [children, loading && variant !== "unstyled" && /* @__PURE__ */ (0, react_jsx_runtime.jsx)(Spinner, { className: style_module_default$7.spinner })]
+			children: [children, loading && variant !== "unstyled" && /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Spinner, { className: style_module_default$7.spinner })]
 		});
 	});
 
+// \0wp-global:wp.primitives
+	var require__wp_global_wp$2 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+		module.exports = window.wp.primitives;
+	}));
+
 // packages/ui/build-module/icon/icon.mjs
-/**
+	var import__wp_global_wp$3 = require__wp_global_wp$2();
+	/**
 	* Renders an SVG icon with a 24px default size.
 	*/
-	const Icon = (0, _wordpress_element.forwardRef)(function UnforwardedIcon({ icon, size = 24, style, ...restProps }, ref) {
+	const Icon = (0, import__wp_global_wp$6.forwardRef)(function UnforwardedIcon({ icon, size = 24, style, ...restProps }, ref) {
 		const mergedStyle = icon.props.style || style ? {
 			...icon.props.style,
 			...style
 		} : void 0;
-		return /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_primitives.SVG, {
+		return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$3.SVG, {
 			ref,
 			...icon.props,
 			...restProps,
@@ -8819,8 +8869,8 @@ react_dom = __toESM(react_dom, 1);
 	});
 
 // packages/ui/build-module/button/icon.mjs
-	const ButtonIcon = (0, _wordpress_element.forwardRef)(function UnforwardedButtonIcon({ className, icon, ...props }, ref) {
-		return /* @__PURE__ */ (0, react_jsx_runtime.jsx)(Icon, {
+	const ButtonIcon = (0, import__wp_global_wp$6.forwardRef)(function UnforwardedButtonIcon({ className, icon, ...props }, ref) {
+		return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Icon, {
 			ref,
 			icon,
 			className: clsx(style_module_default$7.icon, className),
@@ -8845,62 +8895,62 @@ react_dom = __toESM(react_dom, 1);
 Icon: ButtonIcon });
 
 // packages/icons/build-module/library/caution.mjs
-	var caution_default = /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_primitives.SVG, {
+	var caution_default = /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$3.SVG, {
 		xmlns: "http://www.w3.org/2000/svg",
 		viewBox: "0 0 24 24",
 		style: { fill: "none" },
 		stroke: "currentColor",
 		strokeWidth: "1.5",
-		children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_primitives.Path, {
+		children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$3.Path, {
 			d: "M12 8L12 13M12 14.5L12 16M4.75 12C4.75 7.99593 7.99594 4.75 12 4.75C16.0041 4.75 19.25 7.99594 19.25 12C19.25 16.0041 16.0041 19.25 12 19.25C7.99594 19.25 4.75 16.0041 4.75 12Z",
 			strokeLinejoin: "round"
 		})
 	});
 
 // packages/icons/build-module/library/close-small.mjs
-	var close_small_default = /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_primitives.SVG, {
+	var close_small_default = /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$3.SVG, {
 		xmlns: "http://www.w3.org/2000/svg",
 		viewBox: "0 0 24 24",
 		style: { fill: "none" },
 		stroke: "currentColor",
 		strokeWidth: "1.5",
-		children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_primitives.Path, { d: "M7.75 16.25L16.25 7.75M16.25 16.25L7.75 7.75" })
+		children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$3.Path, { d: "M7.75 16.25L16.25 7.75M16.25 16.25L7.75 7.75" })
 	});
 
 // packages/icons/build-module/library/error.mjs
-	var error_default = /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_primitives.SVG, {
+	var error_default = /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$3.SVG, {
 		xmlns: "http://www.w3.org/2000/svg",
 		viewBox: "0 0 24 24",
 		style: { fill: "none" },
 		stroke: "currentColor",
 		strokeWidth: "1.5",
-		children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_primitives.Path, { d: "M12 9L12 14M12 15.5V17M11.1284 5.04947L3.83827 18.0097C3.46331 18.6763 3.94502 19.5 4.70985 19.5H19.2902C20.055 19.5 20.5367 18.6763 20.1617 18.0097L12.8716 5.04947C12.4893 4.36982 11.5107 4.36982 11.1284 5.04947Z" })
+		children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$3.Path, { d: "M12 9L12 14M12 15.5V17M11.1284 5.04947L3.83827 18.0097C3.46331 18.6763 3.94502 19.5 4.70985 19.5H19.2902C20.055 19.5 20.5367 18.6763 20.1617 18.0097L12.8716 5.04947C12.4893 4.36982 11.5107 4.36982 11.1284 5.04947Z" })
 	});
 
 // packages/icons/build-module/library/info.mjs
-	var info_default = /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_primitives.SVG, {
+	var info_default = /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$3.SVG, {
 		xmlns: "http://www.w3.org/2000/svg",
 		viewBox: "0 0 24 24",
 		style: { fill: "none" },
 		stroke: "currentColor",
 		strokeWidth: "1.5",
-		children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_primitives.Path, {
+		children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$3.Path, {
 			d: "M12 16V11M12 9.5V8M19.25 12C19.25 16.0041 16.0041 19.25 12 19.25C7.99594 19.25 4.75 16.0041 4.75 12C4.75 7.99594 7.99594 4.75 12 4.75C16.0041 4.75 19.25 7.99594 19.25 12Z",
 			strokeLinejoin: "round"
 		})
 	});
 
 // packages/icons/build-module/library/published.mjs
-	var published_default = /* @__PURE__ */ (0, react_jsx_runtime.jsxs)(_wordpress_primitives.SVG, {
+	var published_default = /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(import__wp_global_wp$3.SVG, {
 		xmlns: "http://www.w3.org/2000/svg",
 		viewBox: "0 0 24 24",
 		style: { fill: "none" },
 		stroke: "currentColor",
 		strokeWidth: "1.5",
-		children: [/* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_primitives.Path, {
+		children: [/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$3.Path, {
 			d: "M12 19.25C16.0041 19.25 19.25 16.0041 19.25 12C19.25 7.99594 16.0041 4.75 12 4.75C7.99594 4.75 4.75 7.99594 4.75 12C4.75 16.0041 7.99594 19.25 12 19.25Z",
 			strokeLinejoin: "round"
-		}), /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_primitives.Path, { d: "M9 12L11 14L15 10" })]
+		}), /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$3.Path, { d: "M9 12L11 14L15 10" })]
 	});
 
 // packages/ui/build-module/visually-hidden/style.module.css.mjs
@@ -9022,7 +9072,7 @@ Icon: ButtonIcon });
 	* component's HTML element and semantics intact, while `VisuallyHidden`
 	* only adds its hiding styles.
 	*/
-	const VisuallyHidden = (0, _wordpress_element.forwardRef)(function UnforwardedVisuallyHidden({ render, ...restProps }, ref) {
+	const VisuallyHidden = (0, import__wp_global_wp$6.forwardRef)(function UnforwardedVisuallyHidden({ render, ...restProps }, ref) {
 		return useRender({
 			render,
 			ref,
@@ -9038,7 +9088,7 @@ Icon: ButtonIcon });
 	* a shortcut is provided.
 	*/
 	function useKeyboardShortcutProps({ "aria-describedby": ariaDescribedBy, "aria-keyshortcuts": ariaKeyShortcuts, shortcut }) {
-		const generatedDescriptionId = (0, _wordpress_element.useId)();
+		const generatedDescriptionId = (0, import__wp_global_wp$6.useId)();
 		const descriptionId = shortcut ? generatedDescriptionId : void 0;
 		return {
 			descriptionId,
@@ -9051,14 +9101,14 @@ Icon: ButtonIcon });
 	/**
 	* Renders a localized, visually hidden description for a keyboard shortcut.
 	*/
-	const KeyboardShortcutDescription = (0, _wordpress_element.forwardRef)(function UnforwardedKeyboardShortcutDescription({ descriptionId, shortcut }, ref) {
-		return /* @__PURE__ */ (0, react_jsx_runtime.jsx)(VisuallyHidden, {
+	const KeyboardShortcutDescription = (0, import__wp_global_wp$6.forwardRef)(function UnforwardedKeyboardShortcutDescription({ descriptionId, shortcut }, ref) {
+		return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(VisuallyHidden, {
 			id: descriptionId,
 			"aria-hidden": "true",
-			render: /* @__PURE__ */ (0, react_jsx_runtime.jsx)("span", { ref }),
-			children: (0, _wordpress_i18n.sprintf)(
+			render: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("span", { ref }),
+			children: (0, import__wp_global_wp$5.sprintf)(
 				/** translators: %s: keyboard shortcut. */
-				(0, _wordpress_i18n.__)("Keyboard shortcut: %s"),
+				(0, import__wp_global_wp$5.__)("Keyboard shortcut: %s"),
 				shortcut.label ?? shortcut.ariaKeyShortcut
 			)
 		});
@@ -9067,8 +9117,8 @@ Icon: ButtonIcon });
 	* Renders a visual keyboard shortcut while hiding it from assistive
 	* technology.
 	*/
-	const KeyboardShortcutDisplay = (0, _wordpress_element.forwardRef)(function UnforwardedKeyboardShortcutDisplay({ className, shortcut }, ref) {
-		return /* @__PURE__ */ (0, react_jsx_runtime.jsx)("span", {
+	const KeyboardShortcutDisplay = (0, import__wp_global_wp$6.forwardRef)(function UnforwardedKeyboardShortcutDisplay({ className, shortcut }, ref) {
+		return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("span", {
 			ref,
 			"aria-hidden": "true",
 			className,
@@ -9198,7 +9248,7 @@ Icon: ButtonIcon });
 	* A text component for rendering content with predefined typographic variants.
 	* Built on design tokens for consistent typography across the UI.
 	*/
-	const Text = (0, _wordpress_element.forwardRef)(function UnforwardedText({ variant = "body-md", render, className, ...props }, ref) {
+	const Text = (0, import__wp_global_wp$6.forwardRef)(function UnforwardedText({ variant = "body-md", render, className, ...props }, ref) {
 		return useRender({
 			render,
 			defaultTagName: "span",
@@ -9230,7 +9280,7 @@ Icon: ButtonIcon });
 	*                    positioner, popup subtree, etc.).
 	*/
 	function renderSlotWithChildren(slot, defaultSlot, children) {
-		return (0, _wordpress_element.cloneElement)(slot ?? defaultSlot, { children });
+		return (0, import__wp_global_wp$6.cloneElement)(slot ?? defaultSlot, { children });
 	}
 
 // packages/ui/build-module/utils/css/wp-compat-overlay-slot.module.css.mjs
@@ -9407,8 +9457,8 @@ Icon: ButtonIcon });
 	* Provides WordPress's text direction to Base UI components.
 	*/
 	function DirectionProvider({ children }) {
-		return /* @__PURE__ */ (0, react_jsx_runtime.jsx)(DirectionProvider$1, {
-			direction: (0, _wordpress_i18n.isRTL)() ? "rtl" : "ltr",
+		return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(DirectionProvider$1, {
+			direction: (0, import__wp_global_wp$5.isRTL)() ? "rtl" : "ltr",
 			children
 		});
 	}
@@ -9418,8 +9468,8 @@ Icon: ButtonIcon });
 	* Used to apply custom portal behavior to `Tooltip`'s floating content.
 	* `container` defaults to the `@wordpress/ui` compat overlay slot.
 	*/
-	const Portal = (0, _wordpress_element.forwardRef)(function TooltipPortal$1({ container, ...restProps }, ref) {
-		return /* @__PURE__ */ (0, react_jsx_runtime.jsx)(TooltipPortal, {
+	const Portal = (0, import__wp_global_wp$6.forwardRef)(function TooltipPortal$1({ container, ...restProps }, ref) {
+		return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(TooltipPortal, {
 			container: container === void 0 ? getWpCompatOverlaySlot() : container,
 			...restProps,
 			ref
@@ -9538,8 +9588,8 @@ Icon: ButtonIcon });
 /**
 	* Used to apply custom positioning to `Tooltip`'s floating content.
 	*/
-	const Positioner = (0, _wordpress_element.forwardRef)(function TooltipPositioner$1({ align = "center", className, side = "top", sideOffset = 4, ...props }, ref) {
-		return /* @__PURE__ */ (0, react_jsx_runtime.jsx)(TooltipPositioner, {
+	const Positioner = (0, import__wp_global_wp$6.forwardRef)(function TooltipPositioner$1({ align = "center", className, side = "top", sideOffset = 4, ...props }, ref) {
+		return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(TooltipPositioner, {
 			ref,
 			align,
 			side,
@@ -9550,20 +9600,20 @@ Icon: ButtonIcon });
 	});
 
 // packages/ui/build-module/tooltip/popup.mjs
-	const Popup = (0, _wordpress_element.forwardRef)(function TooltipPopup$1({ portal, positioner, children, className, ...props }, ref) {
-		const popupContent = /* @__PURE__ */ (0, react_jsx_runtime.jsx)(TooltipPopup, {
+	const Popup = (0, import__wp_global_wp$6.forwardRef)(function TooltipPopup$1({ portal, positioner, children, className, ...props }, ref) {
+		const popupContent = /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(TooltipPopup, {
 			ref,
 			className: clsx(style_module_default$4.popup, className),
 			...props,
 			children
 		});
-		const positionedPopup = renderSlotWithChildren(positioner, /* @__PURE__ */ (0, react_jsx_runtime.jsx)(Positioner, {}), popupContent);
-		return renderSlotWithChildren(portal, /* @__PURE__ */ (0, react_jsx_runtime.jsx)(Portal, {}), positionedPopup);
+		const positionedPopup = renderSlotWithChildren(positioner, /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Positioner, {}), popupContent);
+		return renderSlotWithChildren(portal, /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Portal, {}), positionedPopup);
 	});
 
 // packages/ui/build-module/tooltip/trigger.mjs
-	const Trigger$1 = (0, _wordpress_element.forwardRef)(function TooltipTrigger$1(props, ref) {
-		return /* @__PURE__ */ (0, react_jsx_runtime.jsx)(TooltipTrigger, {
+	const Trigger$1 = (0, import__wp_global_wp$6.forwardRef)(function TooltipTrigger$1(props, ref) {
+		return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(TooltipTrigger, {
 			ref,
 			...props
 		});
@@ -9584,7 +9634,7 @@ Icon: ButtonIcon });
 	* @see {@link https://wordpress.github.io/gutenberg/?path=/docs/design-system-components-iconbutton--docs IconButton}
 	*/
 	function Root$2(props) {
-		return /* @__PURE__ */ (0, react_jsx_runtime.jsx)(DirectionProvider, { children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(TooltipRoot, { ...props }) });
+		return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(DirectionProvider, { children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(TooltipRoot, { ...props }) });
 	}
 
 // packages/ui/build-module/link/style.module.css.mjs
@@ -9708,7 +9758,7 @@ Icon: ButtonIcon });
 	* See the [Usage Guidelines](https://wordpress.github.io/gutenberg/?path=/docs/design-system-components-button-usage-guidelines--docs)
 	* for when to use `Button`, `IconButton`, `Link`, or `ButtonLink`.
 	*/
-	const Link = (0, _wordpress_element.forwardRef)(function UnforwardedLink({ children, variant = "default", tone = "brand", openInNewTab = false, target, render, className, ...props }, ref) {
+	const Link = (0, import__wp_global_wp$6.forwardRef)(function UnforwardedLink({ children, variant = "default", tone = "brand", openInNewTab = false, target, render, className, ...props }, ref) {
 		const shouldShowNewTabIndicator = openInNewTab || /^_blank$/i.test(target ?? "");
 		return useRender({
 			render,
@@ -9717,15 +9767,15 @@ Icon: ButtonIcon });
 			props: mergeProps(props, {
 				className: clsx(global_css_defense_module_default.a, resets_module_default["box-sizing"], focus_module_default["outset-ring--focus-except-active"], variant !== "unstyled" && style_module_default$3.link, variant !== "unstyled" && shouldShowNewTabIndicator && style_module_default$3["link-with-icon"], variant !== "unstyled" && style_module_default$3[`is-${tone}`], variant === "unstyled" && style_module_default$3["is-unstyled"], className),
 				target: target ?? (openInNewTab ? "_blank" : void 0),
-				children: /* @__PURE__ */ (0, react_jsx_runtime.jsxs)(react_jsx_runtime.Fragment, { children: [shouldShowNewTabIndicator && variant !== "unstyled" ? /* @__PURE__ */ (0, react_jsx_runtime.jsx)("span", {
+				children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(import__wp_global_ReactJSXRuntime.Fragment, { children: [shouldShowNewTabIndicator && variant !== "unstyled" ? /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("span", {
 					className: style_module_default$3["link-contents"],
 					children
-				}) : children, shouldShowNewTabIndicator && /* @__PURE__ */ (0, react_jsx_runtime.jsx)("span", {
+				}) : children, shouldShowNewTabIndicator && /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("span", {
 					className: style_module_default$3["link-icon"],
 					role: "img",
 					"aria-label": 
 					/** translators: accessibility text */
-					(0, _wordpress_i18n.__)("(opens in a new tab)")
+					(0, import__wp_global_wp$5.__)("(opens in a new tab)")
 				})] })
 			})
 		});
@@ -9739,8 +9789,8 @@ Icon: ButtonIcon });
 	* `Collapsible` is a collection of React components that combine to render
 	* a collapsible panel controlled by a button.
 	*/
-	const Panel = (0, _wordpress_element.forwardRef)(function CollapsiblePanel$1(props, forwardedRef) {
-		return /* @__PURE__ */ (0, react_jsx_runtime.jsx)(CollapsiblePanel, {
+	const Panel = (0, import__wp_global_wp$6.forwardRef)(function CollapsiblePanel$1(props, forwardedRef) {
+		return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(CollapsiblePanel, {
 			ref: forwardedRef,
 			...props
 		});
@@ -9753,8 +9803,8 @@ Icon: ButtonIcon });
 	* `Collapsible.Root` groups the `Collapsible.Trigger` button and the
 	* `Collapsible.Panel` that it controls.
 	*/
-	const Root$1 = (0, _wordpress_element.forwardRef)(function CollapsibleRoot$1(props, forwardedRef) {
-		return /* @__PURE__ */ (0, react_jsx_runtime.jsx)(CollapsibleRoot, {
+	const Root$1 = (0, import__wp_global_wp$6.forwardRef)(function CollapsibleRoot$1(props, forwardedRef) {
+		return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(CollapsibleRoot, {
 			ref: forwardedRef,
 			...props
 		});
@@ -9767,8 +9817,8 @@ Icon: ButtonIcon });
 	* `Collapsible` is a collection of React components that combine to render
 	* a collapsible panel controlled by a button.
 	*/
-	const Trigger = (0, _wordpress_element.forwardRef)(function CollapsibleTrigger$1(props, forwardedRef) {
-		return /* @__PURE__ */ (0, react_jsx_runtime.jsx)(CollapsibleTrigger, {
+	const Trigger = (0, import__wp_global_wp$6.forwardRef)(function CollapsibleTrigger$1(props, forwardedRef) {
+		return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(CollapsibleTrigger, {
 			ref: forwardedRef,
 			...props
 		});
@@ -9893,7 +9943,7 @@ Icon: ButtonIcon });
 	* A flexible layout component using CSS Flexbox for consistent spacing and alignment.
 	* Built on design tokens for predictable spacing values.
 	*/
-	const Stack = (0, _wordpress_element.forwardRef)(function UnforwardedStack({ direction, gap, align, justify, wrap, render, ...props }, ref) {
+	const Stack = (0, import__wp_global_wp$6.forwardRef)(function UnforwardedStack({ direction, gap, align, justify, wrap, render, ...props }, ref) {
 		const style = {
 			gap: gap && gapTokens[gap],
 			alignItems: align,
@@ -10030,18 +10080,18 @@ Icon: ButtonIcon });
 	* See the [Usage Guidelines](https://wordpress.github.io/gutenberg/?path=/docs/design-system-components-button-usage-guidelines--docs)
 	* for when to use `Button`, `IconButton`, `Link`, or `ButtonLink`.
 	*/
-	const IconButton = (0, _wordpress_element.forwardRef)(function UnforwardedIconButton({ label, className, children: _children, disabled, focusableWhenDisabled = true, icon, size, shortcut, positioner, "aria-describedby": ariaDescribedBy, "aria-keyshortcuts": ariaKeyShortcuts, ...restProps }, ref) {
+	const IconButton = (0, import__wp_global_wp$6.forwardRef)(function UnforwardedIconButton({ label, className, children: _children, disabled, focusableWhenDisabled = true, icon, size, shortcut, positioner, "aria-describedby": ariaDescribedBy, "aria-keyshortcuts": ariaKeyShortcuts, ...restProps }, ref) {
 		const classes = clsx(style_module_default$1["icon-button"], className);
 		const { descriptionId, targetProps } = useKeyboardShortcutProps({
 			"aria-describedby": ariaDescribedBy,
 			"aria-keyshortcuts": ariaKeyShortcuts,
 			shortcut
 		});
-		return /* @__PURE__ */ (0, react_jsx_runtime.jsxs)(Root$2, { children: [/* @__PURE__ */ (0, react_jsx_runtime.jsxs)(Trigger$1, {
+		return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(Root$2, { children: [/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(Trigger$1, {
 			ref,
 			...targetProps,
 			disabled: disabled && !focusableWhenDisabled,
-			render: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(Button, {
+			render: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Button, {
 				...restProps,
 				size,
 				"aria-label": label,
@@ -10049,17 +10099,17 @@ Icon: ButtonIcon });
 				focusableWhenDisabled
 			}),
 			className: classes,
-			children: [/* @__PURE__ */ (0, react_jsx_runtime.jsx)(Icon, {
+			children: [/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Icon, {
 				icon,
 				size: 24,
 				className: style_module_default$1.icon
-			}), shortcut && descriptionId && /* @__PURE__ */ (0, react_jsx_runtime.jsx)(KeyboardShortcutDescription, {
+			}), shortcut && descriptionId && /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(KeyboardShortcutDescription, {
 				descriptionId,
 				shortcut
 			})]
-		}), /* @__PURE__ */ (0, react_jsx_runtime.jsxs)(Popup, {
+		}), /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(Popup, {
 			positioner,
-			children: [label, shortcut && /* @__PURE__ */ (0, react_jsx_runtime.jsxs)(react_jsx_runtime.Fragment, { children: [" ", /* @__PURE__ */ (0, react_jsx_runtime.jsx)(KeyboardShortcutDisplay, { shortcut })] })]
+			children: [label, shortcut && /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(import__wp_global_ReactJSXRuntime.Fragment, { children: [" ", /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(KeyboardShortcutDisplay, { shortcut })] })]
 		})] });
 	});
 
@@ -10194,13 +10244,13 @@ Icon: ButtonIcon });
 	* Render inside `Notice.List` to announce added or changed messages. Outside
 	* a list, it does not announce its content to assistive technology.
 	*/
-	const Root = (0, _wordpress_element.forwardRef)(function Notice({ intent = "neutral", children, icon, render, politeness = "polite", spokenMessage, ...restProps }, ref) {
+	const Root = (0, import__wp_global_wp$6.forwardRef)(function Notice({ intent = "neutral", children, icon, render, politeness = "polite", spokenMessage, ...restProps }, ref) {
 		const iconElement = icon === null ? null : icon ?? icons[intent];
 		const defaultProps = {
 			className: clsx(style_module_default.notice, style_module_default[`is-${intent}`], resets_module_default["box-sizing"]),
 			"data-wp-ui-notice-politeness": politeness,
 			"data-wp-ui-notice-spoken-message": spokenMessage,
-			children: /* @__PURE__ */ (0, react_jsx_runtime.jsxs)(react_jsx_runtime.Fragment, { children: [children, iconElement && /* @__PURE__ */ (0, react_jsx_runtime.jsx)(Icon, {
+			children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(import__wp_global_ReactJSXRuntime.Fragment, { children: [children, iconElement && /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Icon, {
 				className: style_module_default.icon,
 				icon: iconElement
 			})] })
@@ -10214,6 +10264,7 @@ Icon: ButtonIcon });
 	});
 
 // packages/ui/build-module/notice/list.mjs
+	var import__wp_global_wp$2 = require__wp_global_wp$5();
 	const LIST_SELECTOR = "[data-wp-ui-notice-list]";
 	const CONTENT_BOUNDARY = `.${style_module_default.notice}, .${style_module_default.actions}, ${LIST_SELECTOR}`;
 	const HIDDEN_CONTENT$1 = "[hidden], [aria-hidden=\"true\"]";
@@ -10262,16 +10313,16 @@ Icon: ButtonIcon });
 	* announce it. Set `politeness="off"` on notices that receive focus to avoid
 	* duplicate announcements.
 	*/
-	const List = (0, _wordpress_element.forwardRef)(function NoticeList({ children, liveRegionContainer, ...props }, ref) {
-		const [announcements, setAnnouncements] = (0, _wordpress_element.useState)(/* @__PURE__ */ new Map());
-		const refreshRef = (0, _wordpress_element.useRef)(void 0);
-		const getNoticeVisibility = (0, _wordpress_compose.useEvent)((notice, list) => {
+	const List = (0, import__wp_global_wp$6.forwardRef)(function NoticeList({ children, liveRegionContainer, ...props }, ref) {
+		const [announcements, setAnnouncements] = (0, import__wp_global_wp$6.useState)(/* @__PURE__ */ new Map());
+		const refreshRef = (0, import__wp_global_wp$6.useRef)(void 0);
+		const getNoticeVisibility = (0, import__wp_global_wp$2.useEvent)((notice, list) => {
 			if (!liveRegionContainer) return isHidden(notice, list) ? "hidden" : "visible";
 			const selector = notice.dataset.wpUiNoticeSpokenMessage === void 0 ? HIDDEN_CONTENT$1 : "[hidden]";
 			for (let current = notice; current; current = getComposedParent(current)) if (current.matches(selector)) return current !== list && list.contains(current) ? "hidden" : "list-hidden";
 			return "visible";
 		});
-		const observerRef = (0, _wordpress_compose.useRefEffect)((element) => {
+		const observerRef = (0, import__wp_global_wp$2.useRefEffect)((element) => {
 			let nextId = 0;
 			let previous = /* @__PURE__ */ new Map();
 			const readNotices = () => {
@@ -10327,35 +10378,35 @@ Icon: ButtonIcon });
 				refreshRef.current = void 0;
 			};
 		}, [getNoticeVisibility]);
-		const ancestorRef = (0, _wordpress_compose.useRefEffect)((list) => {
+		const ancestorRef = (0, import__wp_global_wp$2.useRefEffect)((list) => {
 			const observer = new MutationObserver(() => refreshRef.current?.());
 			for (let parent = getComposedParent(list); parent; parent = getComposedParent(parent)) observer.observe(parent, { attributeFilter: ["hidden", "aria-hidden"] });
 			return () => observer.disconnect();
 		}, []);
-		const mergedRef = (0, _wordpress_compose.useMergeRefs)([
+		const mergedRef = (0, import__wp_global_wp$2.useMergeRefs)([
 			ref,
 			observerRef,
 			liveRegionContainer ? ancestorRef : null
 		]);
-		const liveRegions = /* @__PURE__ */ (0, react_jsx_runtime.jsx)(VisuallyHidden, {
+		const liveRegions = /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(VisuallyHidden, {
 			"aria-live": liveRegionContainer ? "off" : void 0,
-			children: ["polite", "assertive"].map((politeness) => /* @__PURE__ */ (0, react_jsx_runtime.jsx)("div", {
+			children: ["polite", "assertive"].map((politeness) => /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("div", {
 				role: politeness === "polite" ? "status" : "alert",
 				"aria-atomic": false,
 				"aria-relevant": "additions text",
-				children: Array.from(announcements.values(), (announcement) => announcement.politeness === politeness ? /* @__PURE__ */ (0, react_jsx_runtime.jsx)("div", {
+				children: Array.from(announcements.values(), (announcement) => announcement.politeness === politeness ? /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("div", {
 					"aria-atomic": "true",
 					children: announcement.message
 				}, announcement.id) : null)
 			}, politeness))
 		});
-		return /* @__PURE__ */ (0, react_jsx_runtime.jsxs)(Stack, {
+		return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(Stack, {
 			ref: mergedRef,
 			direction: "column",
 			gap: "sm",
 			...props,
 			"data-wp-ui-notice-list": "",
-			children: [/* @__PURE__ */ (0, react_jsx_runtime.jsx)(react_jsx_runtime.Fragment, { children }), liveRegionContainer ? (0, _wordpress_element.createPortal)(liveRegions, liveRegionContainer) : liveRegions]
+			children: [/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_ReactJSXRuntime.Fragment, { children }), liveRegionContainer ? (0, import__wp_global_wp$6.createPortal)(liveRegions, liveRegionContainer) : liveRegions]
 		});
 	});
 
@@ -10363,8 +10414,8 @@ Icon: ButtonIcon });
 /**
 	* The description text for a notice.
 	*/
-	const Description = (0, _wordpress_element.forwardRef)(function NoticeDescription({ className, ...props }, ref) {
-		return /* @__PURE__ */ (0, react_jsx_runtime.jsx)(Text, {
+	const Description = (0, import__wp_global_wp$6.forwardRef)(function NoticeDescription({ className, ...props }, ref) {
+		return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Text, {
 			ref,
 			variant: "body-md",
 			className: clsx(style_module_default.description, className),
@@ -10376,7 +10427,7 @@ Icon: ButtonIcon });
 /**
 	* A container for Notice.ActionButton, Notice.ActionButtonLink and Notice.ActionLink.
 	*/
-	const Actions = (0, _wordpress_element.forwardRef)(function NoticeActions({ render, ...props }, ref) {
+	const Actions = (0, import__wp_global_wp$6.forwardRef)(function NoticeActions({ render, ...props }, ref) {
 		return useRender({
 			defaultTagName: "div",
 			render,
@@ -10389,8 +10440,8 @@ Icon: ButtonIcon });
 /**
 	* The close button for a notice. Renders an icon button with a close icon.
 	*/
-	const CloseIconButton = (0, _wordpress_element.forwardRef)(function NoticeCloseIconButton({ className, icon = close_small_default, label = (0, _wordpress_i18n.__)("Dismiss"), ...props }, ref) {
-		return /* @__PURE__ */ (0, react_jsx_runtime.jsx)(IconButton, {
+	const CloseIconButton = (0, import__wp_global_wp$6.forwardRef)(function NoticeCloseIconButton({ className, icon = close_small_default, label = (0, import__wp_global_wp$5.__)("Dismiss"), ...props }, ref) {
+		return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(IconButton, {
 			...props,
 			ref,
 			className: clsx(style_module_default["close-icon"], className),
@@ -10406,12 +10457,12 @@ Icon: ButtonIcon });
 /**
 	* An action button for use within Notice.Actions.
 	*/
-	const ActionButton = (0, _wordpress_element.forwardRef)(function NoticeActionButton({ className, loading, loadingAnnouncement, variant, ...props }, ref) {
+	const ActionButton = (0, import__wp_global_wp$6.forwardRef)(function NoticeActionButton({ className, loading, loadingAnnouncement, variant, ...props }, ref) {
 		const loadingProps = loading !== void 0 ? {
 			loading,
 			loadingAnnouncement: loadingAnnouncement ?? ""
 		} : {};
-		return /* @__PURE__ */ (0, react_jsx_runtime.jsx)(Button, {
+		return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Button, {
 			...props,
 			...loadingProps,
 			ref,
@@ -10426,13 +10477,13 @@ Icon: ButtonIcon });
 /**
 	* An action link for use within Notice.Actions.
 	*/
-	const ActionLink = (0, _wordpress_element.forwardRef)(function NoticeActionLink({ className, render, ...props }, ref) {
-		return /* @__PURE__ */ (0, react_jsx_runtime.jsx)(Text, {
+	const ActionLink = (0, import__wp_global_wp$6.forwardRef)(function NoticeActionLink({ className, render, ...props }, ref) {
+		return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Text, {
 			ref,
 			className: clsx(style_module_default["action-link"], className),
 			...props,
 			variant: "body-md",
-			render: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(Link, {
+			render: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Link, {
 				tone: "neutral",
 				variant: "default",
 				render
@@ -10440,27 +10491,33 @@ Icon: ButtonIcon });
 		});
 	});
 
+// \0wp-global:wp.components
+	var require__wp_global_wp$1 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+		module.exports = window.wp.components;
+	}));
+
 // packages/notices/build-module/components/inline-notices/copy-button.mjs
+	var import__wp_global_wp$1 = require__wp_global_wp$1();
 	const CONFIRMATION_TIMEOUT = 4e3;
 	function CopyButton({ text, label }) {
-		const [hasCopied, setHasCopied] = (0, _wordpress_element.useState)(false);
-		const ref = (0, _wordpress_compose.useCopyToClipboard)(text, () => setHasCopied(true));
-		(0, _wordpress_element.useEffect)(() => {
+		const [hasCopied, setHasCopied] = (0, import__wp_global_wp$6.useState)(false);
+		const ref = (0, import__wp_global_wp$2.useCopyToClipboard)(text, () => setHasCopied(true));
+		(0, import__wp_global_wp$6.useEffect)(() => {
 			setHasCopied(false);
 		}, [text]);
-		(0, _wordpress_element.useEffect)(() => {
+		(0, import__wp_global_wp$6.useEffect)(() => {
 			if (!hasCopied) return;
 			const timeoutId = setTimeout(() => setHasCopied(false), CONFIRMATION_TIMEOUT);
 			return () => clearTimeout(timeoutId);
 		}, [hasCopied]);
-		return /* @__PURE__ */ (0, react_jsx_runtime.jsxs)(react_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, react_jsx_runtime.jsx)(ActionButton, {
+		return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(import__wp_global_ReactJSXRuntime.Fragment, { children: [/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(ActionButton, {
 			ref,
 			variant: "outline",
 			children: label
-		}), /* @__PURE__ */ (0, react_jsx_runtime.jsx)(Description, {
+		}), /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Description, {
 			role: "status",
 			className: "notices-inline-notices__copy-status",
-			children: hasCopied ? (0, _wordpress_i18n.__)("Copied") : ""
+			children: hasCopied ? (0, import__wp_global_wp$5.__)("Copied") : ""
 		})] });
 	}
 
@@ -10508,7 +10565,7 @@ Icon: ButtonIcon });
 		for (const match of children.matchAll(URL_PATTERN)) {
 			const url = trimTrailingPunctuation(match[0]);
 			parts.push(children.slice(lastIndex, match.index));
-			parts.push(/* @__PURE__ */ (0, react_jsx_runtime.jsx)(Link, {
+			parts.push(/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Link, {
 				href: url,
 				tone: "neutral",
 				openInNewTab: true,
@@ -10517,7 +10574,7 @@ Icon: ButtonIcon });
 			lastIndex = match.index + url.length;
 		}
 		parts.push(children.slice(lastIndex));
-		return /* @__PURE__ */ (0, react_jsx_runtime.jsx)(react_jsx_runtime.Fragment, { children: parts });
+		return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_ReactJSXRuntime.Fragment, { children: parts });
 	}
 
 // packages/notices/build-module/components/inline-notices/get-html-notice-text.mjs
@@ -10553,20 +10610,20 @@ Icon: ButtonIcon });
 // packages/notices/build-module/components/inline-notices/inline-notice.mjs
 	function getStatusLabel(status) {
 		switch (status) {
-			case "warning": return (0, _wordpress_i18n.__)("Warning notice");
-			case "info": return (0, _wordpress_i18n.__)("Information notice");
-			case "error": return (0, _wordpress_i18n.__)("Error notice");
-			default: return (0, _wordpress_i18n.__)("Notice");
+			case "warning": return (0, import__wp_global_wp$5.__)("Warning notice");
+			case "info": return (0, import__wp_global_wp$5.__)("Information notice");
+			case "error": return (0, import__wp_global_wp$5.__)("Error notice");
+			default: return (0, import__wp_global_wp$5.__)("Notice");
 		}
 	}
 	function NoticeActionControl({ action: { label, url, onClick, className, variant, isPrimary, disabled } }) {
-		if (url && !disabled) return /* @__PURE__ */ (0, react_jsx_runtime.jsx)(ActionLink, {
+		if (url && !disabled) return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(ActionLink, {
 			href: url,
 			onClick,
 			className,
 			children: label
 		});
-		return /* @__PURE__ */ (0, react_jsx_runtime.jsx)(ActionButton, {
+		return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(ActionButton, {
 			variant: variant === "primary" || isPrimary ? "solid" : "outline",
 			onClick,
 			className,
@@ -10578,11 +10635,11 @@ Icon: ButtonIcon });
 		const { status, content, details, __unstableHTML, isDismissible, onDismiss } = notice;
 		const actions = notice.actions;
 		const slot = notice[NOTICE_SLOT];
-		const [isOpen, setIsOpen] = (0, _wordpress_element.useState)(false);
-		const htmlDescriptionRef = (0, _wordpress_element.useRef)(null);
-		const [spokenMessage, setSpokenMessage] = (0, _wordpress_element.useState)("");
-		const previousNoticeRef = (0, _wordpress_element.useRef)(announceOnMount ? void 0 : notice);
-		(0, _wordpress_compose.useIsomorphicLayoutEffect)(() => {
+		const [isOpen, setIsOpen] = (0, import__wp_global_wp$6.useState)(false);
+		const htmlDescriptionRef = (0, import__wp_global_wp$6.useRef)(null);
+		const [spokenMessage, setSpokenMessage] = (0, import__wp_global_wp$6.useState)("");
+		const previousNoticeRef = (0, import__wp_global_wp$6.useRef)(announceOnMount ? void 0 : notice);
+		(0, import__wp_global_wp$2.useIsomorphicLayoutEffect)(() => {
 			if (previousNoticeRef.current === notice) return;
 			previousNoticeRef.current = notice;
 			const message = notice.spokenMessage && htmlDescriptionRef.current ? getHTMLNoticeText(htmlDescriptionRef.current).trim() : notice.spokenMessage ?? "";
@@ -10590,41 +10647,41 @@ Icon: ButtonIcon });
 		}, [notice]);
 		const canCopy = !!details && !__unstableHTML;
 		const hasActions = actions.length > 0 || !!details;
-		return /* @__PURE__ */ (0, react_jsx_runtime.jsxs)(Root$1, {
+		return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(Root$1, {
 			open: isOpen,
 			onOpenChange: setIsOpen,
-			render: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(Root, {
+			render: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Root, {
 				intent: status,
 				spokenMessage,
 				politeness: status === "error" ? "assertive" : "polite",
 				className: clsx("notices-inline-notices__notice", `is-${status}`)
 			}),
 			children: [
-				/* @__PURE__ */ (0, react_jsx_runtime.jsx)(VisuallyHidden, { children: getStatusLabel(status) }),
-				__unstableHTML ? /* @__PURE__ */ (0, react_jsx_runtime.jsx)(Description, {
+				/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(VisuallyHidden, { children: getStatusLabel(status) }),
+				__unstableHTML ? /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Description, {
 					ref: htmlDescriptionRef,
-					render: /* @__PURE__ */ (0, react_jsx_runtime.jsx)("div", {}),
-					children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_element.RawHTML, { children: content })
-				}) : /* @__PURE__ */ (0, react_jsx_runtime.jsxs)(Description, { children: [content, slot && /* @__PURE__ */ (0, react_jsx_runtime.jsxs)(react_jsx_runtime.Fragment, { children: [" ", /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.Slot, { name: slot })] })] }),
-				hasActions && /* @__PURE__ */ (0, react_jsx_runtime.jsxs)(Actions, { children: [
-					actions.map((action, index) => /* @__PURE__ */ (0, react_jsx_runtime.jsx)(NoticeActionControl, { action }, index)),
-					!!details && /* @__PURE__ */ (0, react_jsx_runtime.jsx)(Trigger, {
-						render: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(ActionButton, { variant: "outline" }),
-						children: isOpen ? (0, _wordpress_i18n.__)("Hide details") : (0, _wordpress_i18n.__)("Show details")
+					render: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("div", {}),
+					children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$6.RawHTML, { children: content })
+				}) : /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(Description, { children: [content, slot && /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(import__wp_global_ReactJSXRuntime.Fragment, { children: [" ", /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$1.Slot, { name: slot })] })] }),
+				hasActions && /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(Actions, { children: [
+					actions.map((action, index) => /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(NoticeActionControl, { action }, index)),
+					!!details && /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Trigger, {
+						render: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(ActionButton, { variant: "outline" }),
+						children: isOpen ? (0, import__wp_global_wp$5.__)("Hide details") : (0, import__wp_global_wp$5.__)("Show details")
 					}),
-					canCopy && /* @__PURE__ */ (0, react_jsx_runtime.jsx)(CopyButton, {
+					canCopy && /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(CopyButton, {
 						text: `${content}\n\n${details}`,
-						label: status === "error" ? (0, _wordpress_i18n._x)("Copy error", "button label") : (0, _wordpress_i18n.__)("Copy message")
+						label: status === "error" ? (0, import__wp_global_wp$5._x)("Copy error", "button label") : (0, import__wp_global_wp$5.__)("Copy message")
 					})
 				] }),
-				!!details && /* @__PURE__ */ (0, react_jsx_runtime.jsx)(Panel, {
+				!!details && /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Panel, {
 					hiddenUntilFound: true,
 					className: "notices-inline-notices__details",
-					render: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(Description, { render: /* @__PURE__ */ (0, react_jsx_runtime.jsx)("div", {}) }),
-					children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(DetailsText, { children: details })
+					render: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Description, { render: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("div", {}) }),
+					children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(DetailsText, { children: details })
 				}),
-				isDismissible && /* @__PURE__ */ (0, react_jsx_runtime.jsx)(CloseIconButton, {
-					label: (0, _wordpress_i18n.__)("Close"),
+				isDismissible && /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(CloseIconButton, {
+					label: (0, import__wp_global_wp$5.__)("Close"),
 					onClick: () => {
 						onDismiss?.();
 						onRemove();
@@ -10636,9 +10693,9 @@ Icon: ButtonIcon });
 
 // packages/notices/build-module/components/inline-notices/index.mjs
 	function NoticeList({ notices, announceOnMount, className, onRemove, children }) {
-		return /* @__PURE__ */ (0, react_jsx_runtime.jsxs)("div", {
+		return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)("div", {
 			className: clsx("notices-inline-notices__list", className),
-			children: [children, [...notices].reverse().map((notice) => /* @__PURE__ */ (0, react_jsx_runtime.jsx)(InlineNotice, {
+			children: [children, [...notices].reverse().map((notice) => /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(InlineNotice, {
 				notice,
 				announceOnMount,
 				onRemove: () => onRemove?.(notice.id)
@@ -10646,28 +10703,28 @@ Icon: ButtonIcon });
 		});
 	}
 	function hasRenderableChildren(children) {
-		return _wordpress_element.Children.toArray(children).some((child) => child !== "");
+		return import__wp_global_wp$6.Children.toArray(children).some((child) => child !== "");
 	}
 	function InlineNotices({ children, className, pinnedNoticesClassName, dismissibleNoticesClassName, context }) {
-		const notices = (0, _wordpress_data.useSelect)((select) => select(store).getNotices(context), [context]);
-		const { removeNotice } = (0, _wordpress_data.useDispatch)(store);
-		const [noticeList, setNoticeList] = (0, _wordpress_element.useState)(null);
+		const notices = (0, import__wp_global_wp$8.useSelect)((select) => select(store).getNotices(context), [context]);
+		const { removeNotice } = (0, import__wp_global_wp$8.useDispatch)(store);
+		const [noticeList, setNoticeList] = (0, import__wp_global_wp$6.useState)(null);
 		const announceOnMount = !!noticeList;
 		const dismissibleNotices = notices.filter(({ isDismissible, type }) => isDismissible && type === "default");
 		const nonDismissibleNotices = notices.filter(({ isDismissible, type }) => !isDismissible && type === "default");
 		const hasPinnedNotices = nonDismissibleNotices.length > 0;
 		const hasDismissibleNotices = dismissibleNotices.length > 0 || hasRenderableChildren(children);
-		return /* @__PURE__ */ (0, react_jsx_runtime.jsx)(List, {
+		return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(List, {
 			ref: setNoticeList,
 			liveRegionContainer: noticeList?.ownerDocument.body,
 			style: { display: "contents" },
-			children: (hasPinnedNotices || hasDismissibleNotices) && /* @__PURE__ */ (0, react_jsx_runtime.jsxs)("div", {
+			children: (hasPinnedNotices || hasDismissibleNotices) && /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)("div", {
 				className: clsx("notices-inline-notices-wrapper", className),
-				children: [hasPinnedNotices && /* @__PURE__ */ (0, react_jsx_runtime.jsx)(NoticeList, {
+				children: [hasPinnedNotices && /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(NoticeList, {
 					notices: nonDismissibleNotices,
 					announceOnMount,
 					className: clsx("components-notices__pinned", pinnedNoticesClassName)
-				}), hasDismissibleNotices && /* @__PURE__ */ (0, react_jsx_runtime.jsx)(NoticeList, {
+				}), hasDismissibleNotices && /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(NoticeList, {
 					notices: dismissibleNotices,
 					announceOnMount,
 					className: clsx("components-notices__dismissible", dismissibleNoticesClassName),
@@ -10681,18 +10738,24 @@ Icon: ButtonIcon });
 // packages/notices/build-module/components/snackbar-notices/index.mjs
 	const MAX_VISIBLE_NOTICES = -3;
 	function SnackbarNotices({ className, context }) {
-		const notices = (0, _wordpress_data.useSelect)((select) => select(store).getNotices(context), [context]);
-		const { removeNotice } = (0, _wordpress_data.useDispatch)(store);
+		const notices = (0, import__wp_global_wp$8.useSelect)((select) => select(store).getNotices(context), [context]);
+		const { removeNotice } = (0, import__wp_global_wp$8.useDispatch)(store);
 		const snackbarNotices = notices.filter(({ type }) => type === "snackbar").slice(MAX_VISIBLE_NOTICES);
-		return /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.SnackbarList, {
+		return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$1.SnackbarList, {
 			notices: snackbarNotices,
 			className: clsx("components-notices__snackbar", className),
 			onRemove: (id) => removeNotice(id, context)
 		});
 	}
 
+// \0wp-global:wp.privateApis
+	var require__wp_global_wp = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+		module.exports = window.wp.privateApis;
+	}));
+
 // packages/notices/build-module/lock-unlock.mjs
-	const { lock, unlock } = (0, _wordpress_private_apis.__dangerousOptInToUnstableAPIsOnlyForCoreModules)("I acknowledge private features are not for use in themes or plugins and doing so will break in the next version of WordPress.", "@wordpress/notices");
+	var import__wp_global_wp = require__wp_global_wp();
+	const { lock, unlock } = (0, import__wp_global_wp.__dangerousOptInToUnstableAPIsOnlyForCoreModules)("I acknowledge private features are not for use in themes or plugins and doing so will break in the next version of WordPress.", "@wordpress/notices");
 
 // packages/notices/build-module/private-apis.mjs
 /**
@@ -10708,5 +10771,5 @@ exports.store = store;
 Object.defineProperty(exports, '__esModule', { value: true });
 (window.wp ||= {}).notices = exports;
 return exports;
-})({}, window.wp.data, window.wp.deprecated, window.wp.element, window.wp.components, window.wp.compose, window.wp.i18n, window.React, window.ReactJSXRuntime, window.wp.privateApis, window.ReactDOM, window.wp.a11y, window.wp.primitives);
+})({});
 //# sourceMappingURL=index.js.map

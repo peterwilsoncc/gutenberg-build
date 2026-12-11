@@ -1,4 +1,4 @@
-(function(exports, _wordpress_api_fetch, _wordpress_data, _wordpress_deprecated) {
+(function(exports) {
 
 "use strict";
 // \0rolldown/runtime.js
@@ -8,6 +8,7 @@
 	var __getOwnPropNames = Object.getOwnPropertyNames;
 	var __getProtoOf = Object.getPrototypeOf;
 	var __hasOwnProp = Object.prototype.hasOwnProperty;
+	var __commonJSMin = (cb, mod) => () => (mod || (cb((mod = { exports: {} }).exports, mod, mod.exports), cb = null), mod.exports);
 	var __copyProps = (to, from, except, desc) => {
 		if (from && typeof from === "object" || typeof from === "function") {
 			for (let key of __getOwnPropNames(from)) {
@@ -27,11 +28,26 @@
 		enumerable: true
 	}) : target, mod));
 
-_wordpress_api_fetch = __toESM(_wordpress_api_fetch, 1);
-_wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
+// \0wp-global:wp.apiFetch
+	var require__wp_global_wp$2 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+		module.exports = window.wp.apiFetch;
+	}));
+
+// \0wp-global:wp.data
+	var require__wp_global_wp$1 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+		module.exports = window.wp.data;
+	}));
+
+// \0wp-global:wp.deprecated
+	var require__wp_global_wp = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+		module.exports = window.wp.deprecated;
+	}));
 
 // packages/data-controls/build-module/index.mjs
-/**
+	var import__wp_global_wp = /* @__PURE__ */ __toESM(require__wp_global_wp$2(), 1);
+	var import__wp_global_wp$1 = require__wp_global_wp$1();
+	var import__wp_global_wp$2 = /* @__PURE__ */ __toESM(require__wp_global_wp(), 1);
+	/**
 	* Dispatches a control action for triggering an api fetch call.
 	*
 	* @param {Object} request Arguments for the fetch request.
@@ -65,11 +81,11 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 	* @param args                  Arguments passed without change to the `@wordpress/data` control.
 	*/
 	function select(storeNameOrDescriptor, selectorName, ...args) {
-		(0, _wordpress_deprecated.default)("`select` control in `@wordpress/data-controls`", {
+		(0, import__wp_global_wp$2.default)("`select` control in `@wordpress/data-controls`", {
 			since: "5.7",
 			alternative: "built-in `resolveSelect` control in `@wordpress/data`"
 		});
-		return _wordpress_data.controls.resolveSelect(storeNameOrDescriptor, selectorName, ...args);
+		return import__wp_global_wp$1.controls.resolveSelect(storeNameOrDescriptor, selectorName, ...args);
 	}
 	/**
 	* Control for calling a selector in a registered data store.
@@ -80,11 +96,11 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 	* @param args                  Arguments passed without change to the `@wordpress/data` control.
 	*/
 	function syncSelect(storeNameOrDescriptor, selectorName, ...args) {
-		(0, _wordpress_deprecated.default)("`syncSelect` control in `@wordpress/data-controls`", {
+		(0, import__wp_global_wp$2.default)("`syncSelect` control in `@wordpress/data-controls`", {
 			since: "5.7",
 			alternative: "built-in `select` control in `@wordpress/data`"
 		});
-		return _wordpress_data.controls.select(storeNameOrDescriptor, selectorName, ...args);
+		return import__wp_global_wp$1.controls.select(storeNameOrDescriptor, selectorName, ...args);
 	}
 	/**
 	* Control for dispatching an action in a registered data store.
@@ -95,11 +111,11 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 	* @param args                  Arguments passed without change to the `@wordpress/data` control.
 	*/
 	function dispatch(storeNameOrDescriptor, actionName, ...args) {
-		(0, _wordpress_deprecated.default)("`dispatch` control in `@wordpress/data-controls`", {
+		(0, import__wp_global_wp$2.default)("`dispatch` control in `@wordpress/data-controls`", {
 			since: "5.7",
 			alternative: "built-in `dispatch` control in `@wordpress/data`"
 		});
-		return _wordpress_data.controls.dispatch(storeNameOrDescriptor, actionName, ...args);
+		return import__wp_global_wp$1.controls.dispatch(storeNameOrDescriptor, actionName, ...args);
 	}
 	/**
 	* Dispatches a control action for awaiting on a promise to be resolved.
@@ -155,7 +171,7 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 			return promise;
 		},
 		API_FETCH({ request }) {
-			return (0, _wordpress_api_fetch.default)(request);
+			return (0, import__wp_global_wp.default)(request);
 		}
 	};
 
@@ -168,5 +184,5 @@ exports.syncSelect = syncSelect;
 Object.defineProperty(exports, '__esModule', { value: true });
 (window.wp ||= {}).dataControls = exports;
 return exports;
-})({}, window.wp.apiFetch, window.wp.data, window.wp.deprecated);
+})({});
 //# sourceMappingURL=index.js.map

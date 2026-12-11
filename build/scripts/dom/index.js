@@ -1,4 +1,4 @@
-(function(exports, _wordpress_private_apis, _wordpress_deprecated) {
+(function(exports) {
 
 "use strict";
 // \0rolldown/runtime.js
@@ -8,6 +8,7 @@
 	var __getOwnPropNames = Object.getOwnPropertyNames;
 	var __getProtoOf = Object.getPrototypeOf;
 	var __hasOwnProp = Object.prototype.hasOwnProperty;
+	var __commonJSMin = (cb, mod) => () => (mod || (cb((mod = { exports: {} }).exports, mod, mod.exports), cb = null), mod.exports);
 	var __exportAll = (all, flags) => {
 		let target = Object.setPrototypeOf({}, null);
 		for (var name in all) {
@@ -39,8 +40,6 @@
 		value: mod,
 		enumerable: true
 	}) : target, mod));
-
-_wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 
 // packages/dom/build-module/focusable.mjs
 	var focusable_exports = /* @__PURE__ */ __exportAll({ find: () => find$1 }, 1);
@@ -599,8 +598,14 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 		return getOwnTransform(element, view.getComputedStyle(element));
 	}
 
+// \0wp-global:wp.privateApis
+	var require__wp_global_wp$1 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+		module.exports = window.wp.privateApis;
+	}));
+
 // packages/dom/build-module/lock-unlock.mjs
-	const { lock } = (0, _wordpress_private_apis.__dangerousOptInToUnstableAPIsOnlyForCoreModules)("I acknowledge private features are not for use in themes or plugins and doing so will break in the next version of WordPress.", "@wordpress/dom");
+	var import__wp_global_wp$1 = require__wp_global_wp$1();
+	const { lock } = (0, import__wp_global_wp$1.__dangerousOptInToUnstableAPIsOnlyForCoreModules)("I acknowledge private features are not for use in themes or plugins and doing so will break in the next version of WordPress.", "@wordpress/dom");
 
 // packages/dom/build-module/private-apis.mjs
 	const lockedApis = {
@@ -1141,8 +1146,14 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 		return isEdge(container, isReverse);
 	}
 
+// \0wp-global:wp.deprecated
+	var require__wp_global_wp = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+		module.exports = window.wp.deprecated;
+	}));
+
 // packages/dom/build-module/dom/is-number-input.mjs
-/**
+	var import__wp_global_wp = /* @__PURE__ */ __toESM(require__wp_global_wp(), 1);
+	/**
 	* Check whether the given element is an input field of type number.
 	*
 	* @param node The HTML node.
@@ -1150,7 +1161,7 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 	* @return True if the node is number input.
 	*/
 	function isNumberInput(node) {
-		(0, _wordpress_deprecated.default)("wp.dom.isNumberInput", {
+		(0, import__wp_global_wp.default)("wp.dom.isNumberInput", {
 			since: "6.1",
 			version: "6.5"
 		});
@@ -1777,5 +1788,5 @@ exports.wrap = wrap;
 Object.defineProperty(exports, '__esModule', { value: true });
 (window.wp ||= {}).dom = exports;
 return exports;
-})({}, window.wp.privateApis, window.wp.deprecated);
+})({});
 //# sourceMappingURL=index.js.map

@@ -1,31 +1,31 @@
 // \0rolldown/runtime.js
 var __commonJSMin = (cb, mod) => () => (mod || (cb((mod = { exports: {} }).exports, mod, mod.exports), cb = null), mod.exports);
 
-// \0wp-global:@wordpress/i18n
-var require_i18n = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+// \0wp-global:wp.i18n
+var require__wp_global_wp$4 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	module.exports = window.wp.i18n;
 }));
 
-// \0wp-global:@wordpress/data
-var require_data = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+// \0wp-global:wp.data
+var require__wp_global_wp$3 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	module.exports = window.wp.data;
 }));
 
-// \0wp-global:@wordpress/blocks
-var require_blocks = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+// \0wp-global:wp.blocks
+var require__wp_global_wp$2 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	module.exports = window.wp.blocks;
 }));
 
-// \0wp-global:@wordpress/block-library
-var require_block_library = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+// \0wp-global:wp.blockLibrary
+var require__wp_global_wp$1 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	module.exports = window.wp.blockLibrary;
 }));
 
 // routes/guidelines/bootstrap-block-registry.ts
-var import_i18n = require_i18n();
-var import_data = require_data();
-var import_blocks = require_blocks();
-var import_block_library = require_block_library();
+var import__wp_global_wp$1 = require__wp_global_wp$4();
+var import__wp_global_wp$2 = require__wp_global_wp$3();
+var import__wp_global_wp$3 = require__wp_global_wp$2();
+var import__wp_global_wp$4 = require__wp_global_wp$1();
 let bootstrapped = false;
 /**
 * Bootstraps the block registry with Core blocks only.
@@ -36,17 +36,17 @@ let bootstrapped = false;
 function bootstrapBlockRegistry() {
 	if (bootstrapped) return;
 	bootstrapped = true;
-	(0, import_data.dispatch)(import_blocks.store).reapplyBlockTypeFilters();
-	(0, import_block_library.registerCoreBlocks)();
+	(0, import__wp_global_wp$2.dispatch)(import__wp_global_wp$3.store).reapplyBlockTypeFilters();
+	(0, import__wp_global_wp$4.registerCoreBlocks)();
 }
 
-// \0wp-global:@wordpress/core-data
-var require_core_data = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+// \0wp-global:wp.coreData
+var require__wp_global_wp = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	module.exports = window.wp.coreData;
 }));
 
 // routes/guidelines/entity.ts
-var import_core_data = require_core_data();
+var import__wp_global_wp = require__wp_global_wp();
 let registered = false;
 /**
 * Registers the read-only guideline scopes registry as a core-data `root`
@@ -56,8 +56,8 @@ let registered = false;
 function registerGuidelineScopeEntity() {
 	if (registered) return;
 	registered = true;
-	(0, import_data.dispatch)(import_core_data.store).addEntities([{
-		label: (0, import_i18n.__)("Guideline Scope"),
+	(0, import__wp_global_wp$2.dispatch)(import__wp_global_wp.store).addEntities([{
+		label: (0, import__wp_global_wp$1.__)("Guideline Scope"),
 		name: "guidelineScope",
 		kind: "root",
 		baseURL: "/wp/v2/knowledge/guideline-scopes",
@@ -73,7 +73,7 @@ const route = {
 		bootstrapBlockRegistry();
 		registerGuidelineScopeEntity();
 	},
-	title: () => (0, import_i18n.__)("Guidelines")
+	title: () => (0, import__wp_global_wp$1.__)("Guidelines")
 };
 
 export { route };

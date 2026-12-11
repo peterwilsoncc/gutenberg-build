@@ -1,8 +1,17 @@
-(function(exports, _wordpress_i18n) {
+(function(exports) {
 
 "use strict";
+// \0rolldown/runtime.js
+	var __commonJSMin = (cb, mod) => () => (mod || (cb((mod = { exports: {} }).exports, mod, mod.exports), cb = null), mod.exports);
+
+// \0wp-global:wp.i18n
+	var require__wp_global_wp = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+		module.exports = window.wp.i18n;
+	}));
+
 // packages/keycodes/build-module/platform.mjs
-/**
+	var import__wp_global_wp = require__wp_global_wp();
+	/**
 	* Return true if platform is MacOS.
 	*
 	* @param _window window object by default; used for DI testing.
@@ -299,35 +308,35 @@
 				[COMMAND]: isApple ? "Command" : "Control",
 				[CTRL]: "Control",
 				["alt"]: isApple ? "Option" : "Alt",
-				",": (0, _wordpress_i18n.__)(
+				",": (0, import__wp_global_wp.__)(
 					/** translators: comma as in the character ',' */
 					"Comma"
 				),
-				".": (0, _wordpress_i18n.__)(
+				".": (0, import__wp_global_wp.__)(
 					/** translators: period as in the character '.' */
 					"Period"
 				),
-				"`": (0, _wordpress_i18n.__)(
+				"`": (0, import__wp_global_wp.__)(
 					/** translators: backtick as in the character '`' */
 					"Backtick"
 				),
-				"~": (0, _wordpress_i18n.__)(
+				"~": (0, import__wp_global_wp.__)(
 					/** translators: tilde as in the character '~' */
 					"Tilde"
 				),
-				"/": (0, _wordpress_i18n.__)(
+				"/": (0, import__wp_global_wp.__)(
 					/** translators: forward slash as in the character '/' */
 					"Forward-slash"
 				),
-				"\\": (0, _wordpress_i18n.__)(
+				"\\": (0, import__wp_global_wp.__)(
 					/** translators: backslash as in the character '\' */
 					"Backslash"
 				),
-				"+": (0, _wordpress_i18n.__)(
+				"+": (0, import__wp_global_wp.__)(
 					/** translators: plus as in the character '+' */
 					"Plus"
 				),
-				"-": (0, _wordpress_i18n.__)(
+				"-": (0, import__wp_global_wp.__)(
 					/** translators: minus as in the character '-' */
 					"Minus"
 				)
@@ -449,5 +458,5 @@ exports.withIgnoreIMEEvents = withIgnoreIMEEvents;
 Object.defineProperty(exports, '__esModule', { value: true });
 (window.wp ||= {}).keycodes = exports;
 return exports;
-})({}, window.wp.i18n);
+})({});
 //# sourceMappingURL=index.js.map

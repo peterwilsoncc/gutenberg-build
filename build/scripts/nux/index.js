@@ -1,4 +1,4 @@
-(function(exports, _wordpress_deprecated, _wordpress_data) {
+(function(exports) {
 
 "use strict";
 // \0rolldown/runtime.js
@@ -8,6 +8,7 @@
 	var __getOwnPropNames = Object.getOwnPropertyNames;
 	var __getProtoOf = Object.getPrototypeOf;
 	var __hasOwnProp = Object.prototype.hasOwnProperty;
+	var __commonJSMin = (cb, mod) => () => (mod || (cb((mod = { exports: {} }).exports, mod, mod.exports), cb = null), mod.exports);
 	var __exportAll = (all, flags) => {
 		let target = Object.setPrototypeOf({}, null);
 		for (var name in all) {
@@ -40,10 +41,20 @@
 		enumerable: true
 	}) : target, mod));
 
-_wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
+// \0wp-global:wp.deprecated
+	var require__wp_global_wp$1 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+		module.exports = window.wp.deprecated;
+	}));
+
+// \0wp-global:wp.data
+	var require__wp_global_wp = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+		module.exports = window.wp.data;
+	}));
 
 // packages/nux/build-module/store/reducer.mjs
-/**
+	var import__wp_global_wp = /* @__PURE__ */ __toESM(require__wp_global_wp$1(), 1);
+	var import__wp_global_wp$1 = require__wp_global_wp();
+	/**
 	* Deprecated NUX store state kept only so the core/nux store can still be
 	* registered for backward compatibility.
 	*/
@@ -167,13 +178,13 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 	*
 	* @type {Object}
 	*/
-	const store = (0, _wordpress_data.createReduxStore)(STORE_NAME, {
+	const store = (0, import__wp_global_wp$1.createReduxStore)(STORE_NAME, {
 		reducer,
 		actions: actions_exports,
 		selectors: selectors_exports,
 		persist: ["preferences"]
 	});
-	(0, _wordpress_data.registerStore)(STORE_NAME, {
+	(0, import__wp_global_wp$1.registerStore)(STORE_NAME, {
 		reducer,
 		actions: actions_exports,
 		selectors: selectors_exports,
@@ -191,7 +202,7 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 	}
 
 // packages/nux/build-module/index.mjs
-	(0, _wordpress_deprecated.default)("wp.nux", {
+	(0, import__wp_global_wp.default)("wp.nux", {
 		since: "5.4",
 		hint: "wp.components.Guide can be used to show a user guide.",
 		version: "6.2"
@@ -202,5 +213,5 @@ exports.store = store;
 Object.defineProperty(exports, '__esModule', { value: true });
 (window.wp ||= {}).nux = exports;
 return exports;
-})({}, window.wp.deprecated, window.wp.data);
+})({});
 //# sourceMappingURL=index.js.map

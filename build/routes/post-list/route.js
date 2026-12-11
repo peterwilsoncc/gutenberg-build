@@ -3,31 +3,31 @@ import { notFound } from "@wordpress/route";
 // \0rolldown/runtime.js
 var __commonJSMin = (cb, mod) => () => (mod || (cb((mod = { exports: {} }).exports, mod, mod.exports), cb = null), mod.exports);
 
-// \0wp-global:@wordpress/data
-var require_data = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+// \0wp-global:wp.data
+var require__wp_global_wp$4 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	module.exports = window.wp.data;
 }));
 
-// \0wp-global:@wordpress/core-data
-var require_core_data = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+// \0wp-global:wp.coreData
+var require__wp_global_wp$3 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	module.exports = window.wp.coreData;
 }));
 
-// \0wp-global:@wordpress/element
-var require_element = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+// \0wp-global:wp.element
+var require__wp_global_wp$2 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	module.exports = window.wp.element;
 }));
 
-// \0wp-global:@wordpress/preferences
-var require_preferences = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+// \0wp-global:wp.preferences
+var require__wp_global_wp$1 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	module.exports = window.wp.preferences;
 }));
 
 // packages/views/build-module/preference-keys.mjs
-var import_data = require_data();
-var import_core_data = require_core_data();
-var import_element = require_element();
-var import_preferences = require_preferences();
+var import__wp_global_wp$3 = require__wp_global_wp$4();
+var import__wp_global_wp = require__wp_global_wp$3();
+var import__wp_global_wp$2 = require__wp_global_wp$2();
+var import__wp_global_wp$4 = require__wp_global_wp$1();
 /**
 * Generates a unique preference key for a DataViews view.
 *
@@ -182,7 +182,7 @@ function resolveView(args) {
 async function loadView(config) {
 	const { kind, name, slug, defaultView, defaultLayouts, activeViewOverrides, queryParams } = config;
 	const preferenceKey = generatePreferenceKey(kind, name, slug);
-	const persistedView = (0, import_data.select)(import_preferences.store).get("core/views", preferenceKey);
+	const persistedView = (0, import__wp_global_wp$3.select)(import__wp_global_wp$4.store).get("core/views", preferenceKey);
 	return resolveView({
 		defaultView,
 		defaultLayouts,
@@ -193,17 +193,17 @@ async function loadView(config) {
 	});
 }
 
-// \0wp-global:@wordpress/private-apis
-var require_private_apis = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+// \0wp-global:wp.privateApis
+var require__wp_global_wp = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	module.exports = window.wp.privateApis;
 }));
 
 // packages/views/build-module/lock-unlock.mjs
-var import_private_apis = require_private_apis();
-const { lock: lock$1, unlock: unlock$1 } = (0, import_private_apis.__dangerousOptInToUnstableAPIsOnlyForCoreModules)("I acknowledge private features are not for use in themes or plugins and doing so will break in the next version of WordPress.", "@wordpress/views");
+var import__wp_global_wp$1 = require__wp_global_wp();
+const { lock: lock$1, unlock: unlock$1 } = (0, import__wp_global_wp$1.__dangerousOptInToUnstableAPIsOnlyForCoreModules)("I acknowledge private features are not for use in themes or plugins and doing so will break in the next version of WordPress.", "@wordpress/views");
 
 // routes/lock-unlock/index.ts
-const { lock, unlock } = (0, import_private_apis.__dangerousOptInToUnstableAPIsOnlyForCoreModules)("I acknowledge private features are not for use in themes or plugins and doing so will break in the next version of WordPress.", "@wordpress/routes");
+const { lock, unlock } = (0, import__wp_global_wp$1.__dangerousOptInToUnstableAPIsOnlyForCoreModules)("I acknowledge private features are not for use in themes or plugins and doing so will break in the next version of WordPress.", "@wordpress/routes");
 
 // routes/post-list/taxonomy-query.ts
 /**
@@ -264,7 +264,7 @@ function getTaxonomyQueryArgs(filters = [], taxonomies = []) {
 * @return The entity view configuration.
 */
 async function loadPostTypeViewConfig(postType) {
-	const config = await unlock((0, import_data.resolveSelect)(import_core_data.store)).getViewConfig("postType", postType);
+	const config = await unlock((0, import__wp_global_wp$3.resolveSelect)(import__wp_global_wp.store)).getViewConfig("postType", postType);
 	return {
 		default_view: config?.default_view,
 		default_layouts: config?.default_layouts,
@@ -344,13 +344,13 @@ function viewToQuery(view, postType, taxonomies = []) {
 const route = {
 	beforeLoad: async ({ params }) => {
 		try {
-			if (!await (0, import_data.resolveSelect)(import_core_data.store).getPostType(params.type)) throw notFound();
+			if (!await (0, import__wp_global_wp$3.resolveSelect)(import__wp_global_wp.store).getPostType(params.type)) throw notFound();
 		} catch {
 			throw notFound();
 		}
 	},
 	title: async ({ params }) => {
-		return (await (0, import_data.resolveSelect)(import_core_data.store).getPostType(params.type))?.labels?.name || params.type;
+		return (await (0, import__wp_global_wp$3.resolveSelect)(import__wp_global_wp.store).getPostType(params.type))?.labels?.name || params.type;
 	},
 	async canvas(context) {
 		const { params, search } = context;
@@ -367,9 +367,9 @@ const route = {
 				isPreview: true
 			};
 		}
-		const taxonomies = (await (0, import_data.resolveSelect)(import_core_data.store).getPostType(params.type))?.taxonomies?.length ? await (0, import_data.resolveSelect)(import_core_data.store).getTaxonomies({ type: params.type }) : [];
+		const taxonomies = (await (0, import__wp_global_wp$3.resolveSelect)(import__wp_global_wp.store).getPostType(params.type))?.taxonomies?.length ? await (0, import__wp_global_wp$3.resolveSelect)(import__wp_global_wp.store).getTaxonomies({ type: params.type }) : [];
 		const query = viewToQuery(view, params.type, taxonomies ?? []);
-		const posts = await (0, import_data.resolveSelect)(import_core_data.store).getEntityRecords("postType", params.type, {
+		const posts = await (0, import__wp_global_wp$3.resolveSelect)(import__wp_global_wp.store).getEntityRecords("postType", params.type, {
 			...query,
 			per_page: 1
 		});

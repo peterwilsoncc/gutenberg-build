@@ -3,44 +3,44 @@ import { notFound } from "@wordpress/route";
 // \0rolldown/runtime.js
 var __commonJSMin = (cb, mod) => () => (mod || (cb((mod = { exports: {} }).exports, mod, mod.exports), cb = null), mod.exports);
 
-// \0wp-global:@wordpress/core-data
-var require_core_data = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+// \0wp-global:wp.coreData
+var require__wp_global_wp$5 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	module.exports = window.wp.coreData;
 }));
 
-// \0wp-global:@wordpress/data
-var require_data = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+// \0wp-global:wp.data
+var require__wp_global_wp$4 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	module.exports = window.wp.data;
 }));
 
-// \0wp-global:@wordpress/html-entities
-var require_html_entities = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+// \0wp-global:wp.htmlEntities
+var require__wp_global_wp$3 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	module.exports = window.wp.htmlEntities;
 }));
 
-// \0wp-global:@wordpress/i18n
-var require_i18n = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+// \0wp-global:wp.i18n
+var require__wp_global_wp$2 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	module.exports = window.wp.i18n;
 }));
 
-// \0wp-global:@wordpress/editor
-var require_editor = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+// \0wp-global:wp.editor
+var require__wp_global_wp$1 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	module.exports = window.wp.editor;
 }));
 
-// \0wp-global:@wordpress/private-apis
-var require_private_apis = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+// \0wp-global:wp.privateApis
+var require__wp_global_wp = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	module.exports = window.wp.privateApis;
 }));
 
 // routes/lock-unlock/index.ts
-var import_core_data = require_core_data();
-var import_data = require_data();
-var import_html_entities = require_html_entities();
-var import_i18n = require_i18n();
-var import_editor = require_editor();
-var import_private_apis = require_private_apis();
-const { lock, unlock } = (0, import_private_apis.__dangerousOptInToUnstableAPIsOnlyForCoreModules)("I acknowledge private features are not for use in themes or plugins and doing so will break in the next version of WordPress.", "@wordpress/routes");
+var import__wp_global_wp = require__wp_global_wp$5();
+var import__wp_global_wp$1 = require__wp_global_wp$4();
+var import__wp_global_wp$2 = require__wp_global_wp$3();
+var import__wp_global_wp$3 = require__wp_global_wp$2();
+var import__wp_global_wp$4 = require__wp_global_wp$1();
+var import__wp_global_wp$5 = require__wp_global_wp();
+const { lock, unlock } = (0, import__wp_global_wp$5.__dangerousOptInToUnstableAPIsOnlyForCoreModules)("I acknowledge private features are not for use in themes or plugins and doing so will break in the next version of WordPress.", "@wordpress/routes");
 
 // routes/media-editor/route.ts
 /**
@@ -56,7 +56,7 @@ function getAttachmentId(id) {
 }
 function getAttachmentTitle(attachment) {
 	const title = typeof attachment.title === "string" ? attachment.title : attachment.title?.rendered || attachment.title?.raw;
-	return title ? (0, import_html_entities.decodeEntities)(title) : (0, import_i18n.__)("Edit media");
+	return title ? (0, import__wp_global_wp$2.decodeEntities)(title) : (0, import__wp_global_wp$3.__)("Edit media");
 }
 /**
 * Route configuration for the dedicated media editor screen.
@@ -66,18 +66,18 @@ const route = {
 		if (!window?.__experimentalMediaEditor) throw notFound();
 		const attachmentId = getAttachmentId(params.id);
 		try {
-			if (!await (0, import_data.resolveSelect)(import_core_data.store).getEntityRecord("postType", "attachment", attachmentId)) throw notFound();
+			if (!await (0, import__wp_global_wp$1.resolveSelect)(import__wp_global_wp.store).getEntityRecord("postType", "attachment", attachmentId)) throw notFound();
 		} catch {
 			throw notFound();
 		}
 	},
 	loader: async () => {
-		await Promise.all([unlock((0, import_data.resolveSelect)(import_editor.store)).getEntityFields("postType", "attachment").catch(() => {}), unlock((0, import_data.resolveSelect)(import_core_data.store)).getViewConfig("postType", "attachment", { fields: VIEW_CONFIG_FIELDS }).catch(() => {})]);
+		await Promise.all([unlock((0, import__wp_global_wp$1.resolveSelect)(import__wp_global_wp$4.store)).getEntityFields("postType", "attachment").catch(() => {}), unlock((0, import__wp_global_wp$1.resolveSelect)(import__wp_global_wp.store)).getViewConfig("postType", "attachment", { fields: VIEW_CONFIG_FIELDS }).catch(() => {})]);
 	},
 	title: async ({ params }) => {
 		const attachmentId = getAttachmentId(params.id);
-		const attachment = await (0, import_data.resolveSelect)(import_core_data.store).getEntityRecord("postType", "attachment", attachmentId);
-		return attachment ? getAttachmentTitle(attachment) : (0, import_i18n.__)("Edit media");
+		const attachment = await (0, import__wp_global_wp$1.resolveSelect)(import__wp_global_wp.store).getEntityRecord("postType", "attachment", attachmentId);
+		return attachment ? getAttachmentTitle(attachment) : (0, import__wp_global_wp$3.__)("Edit media");
 	}
 };
 

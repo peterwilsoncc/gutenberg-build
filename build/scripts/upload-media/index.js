@@ -1,8 +1,9 @@
-(function(exports, _wordpress_data, _wordpress_i18n, _wordpress_blob, _wordpress_private_apis, _wordpress_element, _wordpress_compose, react_jsx_runtime) {
+(function(exports) {
 
 "use strict";
 // \0rolldown/runtime.js
 	var __defProp = Object.defineProperty;
+	var __commonJSMin = (cb, mod) => () => (mod || (cb((mod = { exports: {} }).exports, mod, mod.exports), cb = null), mod.exports);
 	var __exportAll = (all, flags) => {
 		let target = Object.setPrototypeOf({}, null);
 		for (var name in all) {
@@ -17,7 +18,13 @@
 		return flags & 2 ? target : Object.preventExtensions(target);
 	};
 
+// \0wp-global:wp.data
+	var require__wp_global_wp$5 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+		module.exports = window.wp.data;
+	}));
+
 // packages/upload-media/build-module/store/types.mjs
+	var import__wp_global_wp$2 = require__wp_global_wp$5();
 	let Type = /* @__PURE__ */ function(Type) {
 		Type["Unknown"] = "REDUX_UNKNOWN";
 		Type["Add"] = "ADD_ITEM";
@@ -627,8 +634,14 @@
 		return unsafeStringify(rnds);
 	}
 
+// \0wp-global:wp.i18n
+	var require__wp_global_wp$4 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+		module.exports = window.wp.i18n;
+	}));
+
 // packages/upload-media/build-module/store/utils/retry.mjs
-/**
+	var import__wp_global_wp$5 = require__wp_global_wp$4();
+	/**
 	* Calculates the delay before the next retry attempt using exponential backoff with jitter.
 	*
 	* The formula is: min(initialDelay * multiplier^(attempt-1), maxDelay) * (1 +/- jitter)
@@ -1565,9 +1578,9 @@
 		});
 		if (file.type && !isAllowedType) throw new UploadError({
 			code: ErrorCode.MIME_TYPE_NOT_SUPPORTED,
-			message: (0, _wordpress_i18n.sprintf)(
+			message: (0, import__wp_global_wp$5.sprintf)(
 				/** translators: %s: file name. */
-				(0, _wordpress_i18n.__)("%s: Sorry, this file type is not supported here."),
+				(0, import__wp_global_wp$5.__)("%s: Sorry, this file type is not supported here."),
 				file.name
 			),
 			file
@@ -1606,9 +1619,9 @@
 		const isAllowedMimeTypeForUser = allowedMimeTypesForUser.includes(file.type);
 		if (file.type && !isAllowedMimeTypeForUser) throw new UploadError({
 			code: ErrorCode.MIME_TYPE_NOT_ALLOWED_FOR_USER,
-			message: (0, _wordpress_i18n.sprintf)(
+			message: (0, import__wp_global_wp$5.sprintf)(
 				/** translators: %s: file name. */
-				(0, _wordpress_i18n.__)("%s: Sorry, you are not allowed to upload this file type."),
+				(0, import__wp_global_wp$5.__)("%s: Sorry, you are not allowed to upload this file type."),
 				file.name
 			),
 			file
@@ -1625,18 +1638,18 @@
 	function validateFileSize(file, maxUploadFileSize) {
 		if (file.size <= 0) throw new UploadError({
 			code: ErrorCode.EMPTY_FILE,
-			message: (0, _wordpress_i18n.sprintf)(
+			message: (0, import__wp_global_wp$5.sprintf)(
 				/** translators: %s: file name. */
-				(0, _wordpress_i18n.__)("%s: This file is empty."),
+				(0, import__wp_global_wp$5.__)("%s: This file is empty."),
 				file.name
 			),
 			file
 		});
 		if (maxUploadFileSize && file.size > maxUploadFileSize) throw new UploadError({
 			code: ErrorCode.SIZE_ABOVE_LIMIT,
-			message: (0, _wordpress_i18n.sprintf)(
+			message: (0, import__wp_global_wp$5.sprintf)(
 				/** translators: %s: file name. */
-				(0, _wordpress_i18n.__)("%s: This file exceeds the maximum upload size for this site."),
+				(0, import__wp_global_wp$5.__)("%s: This file exceeds the maximum upload size for this site."),
 				file.name
 			),
 			file
@@ -1760,7 +1773,7 @@
 						if (parentAttachmentId && mediaDelete) mediaDelete(parentAttachmentId).catch(() => {});
 						await dispatch.cancelItem(parentId, new UploadError({
 							code: error instanceof UploadError && error.code || ErrorCode.GENERAL,
-							message: error?.message || (0, _wordpress_i18n.__)("The image could not be uploaded."),
+							message: error?.message || (0, import__wp_global_wp$5.__)("The image could not be uploaded."),
 							file: parentItem.file,
 							cause: error instanceof Error ? error : void 0
 						}));
@@ -1850,7 +1863,13 @@
 		};
 	}
 
+// \0wp-global:wp.blob
+	var require__wp_global_wp$3 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+		module.exports = window.wp.blob;
+	}));
+
 // packages/upload-media/build-module/heic-parser.mjs
+	var import__wp_global_wp$4 = require__wp_global_wp$3();
 	var Reader = class {
 		view;
 		buffer;
@@ -2534,11 +2553,11 @@
 		const platform = detectPlatform();
 		const family = detectBrowserFamily();
 		if (platform === "macos") {
-			if (family === "chromium") return (0, _wordpress_i18n.__)("Safari usually can, or you can upload a JPEG instead.");
-			if (family !== "safari") return (0, _wordpress_i18n.__)("Safari or Chrome usually can, or you can upload a JPEG instead.");
+			if (family === "chromium") return (0, import__wp_global_wp$5.__)("Safari usually can, or you can upload a JPEG instead.");
+			if (family !== "safari") return (0, import__wp_global_wp$5.__)("Safari or Chrome usually can, or you can upload a JPEG instead.");
 		}
-		if (platform === "windows" && family === "firefox") return (0, _wordpress_i18n.__)("Chrome or Edge might, or you can upload a JPEG instead.");
-		return (0, _wordpress_i18n.__)("You can upload a JPEG instead.");
+		if (platform === "windows" && family === "firefox") return (0, import__wp_global_wp$5.__)("Chrome or Edge might, or you can upload a JPEG instead.");
+		return (0, import__wp_global_wp$5.__)("You can upload a JPEG instead.");
 	}
 	/**
 	* Builds the message shown when a HEIC image cannot be converted.
@@ -2553,24 +2572,24 @@
 		const family = detectBrowserFamily();
 		const browserName = getBrowserName();
 		let cause;
-		if (platform === "linux") cause = (0, _wordpress_i18n.__)("HEIC photos can't be decoded on Linux, so unfortunately we couldn't convert this one.");
-		else if (family === "firefox") cause = (0, _wordpress_i18n.__)("Firefox can't read HEIC photos, so we couldn't convert this one.");
-		else if (browserName && platform === "windows") cause = (0, _wordpress_i18n.sprintf)(
+		if (platform === "linux") cause = (0, import__wp_global_wp$5.__)("HEIC photos can't be decoded on Linux, so unfortunately we couldn't convert this one.");
+		else if (family === "firefox") cause = (0, import__wp_global_wp$5.__)("Firefox can't read HEIC photos, so we couldn't convert this one.");
+		else if (browserName && platform === "windows") cause = (0, import__wp_global_wp$5.sprintf)(
 			/** translators: %s: browser name, e.g. "Chrome". */
-			(0, _wordpress_i18n.__)("%s couldn't decode HEIC on this PC, so we couldn't convert this one."),
+			(0, import__wp_global_wp$5.__)("%s couldn't decode HEIC on this PC, so we couldn't convert this one."),
 			browserName
 		);
-		else if (browserName && platform === "macos") cause = (0, _wordpress_i18n.sprintf)(
+		else if (browserName && platform === "macos") cause = (0, import__wp_global_wp$5.sprintf)(
 			/** translators: %s: browser name, e.g. "Safari". */
-			(0, _wordpress_i18n.__)("%s couldn't decode HEIC on this Mac, so we couldn't convert this one."),
+			(0, import__wp_global_wp$5.__)("%s couldn't decode HEIC on this Mac, so we couldn't convert this one."),
 			browserName
 		);
-		else if (browserName) cause = (0, _wordpress_i18n.sprintf)(
+		else if (browserName) cause = (0, import__wp_global_wp$5.sprintf)(
 			/** translators: %s: browser name, e.g. "Chrome". */
-			(0, _wordpress_i18n.__)("%s couldn't decode HEIC on this device, so we couldn't convert this one."),
+			(0, import__wp_global_wp$5.__)("%s couldn't decode HEIC on this device, so we couldn't convert this one."),
 			browserName
 		);
-		else cause = (0, _wordpress_i18n.__)("This browser can't read HEIC photos, so we couldn't convert this one.");
+		else cause = (0, import__wp_global_wp$5.__)("This browser can't read HEIC photos, so we couldn't convert this one.");
 		return `${cause} ${getHeicConversionAdvice()}`;
 	}
 
@@ -2934,112 +2953,112 @@
 	function getErrorMessage(code, fileName) {
 		return {
 			[ErrorCode.EMPTY_FILE]: {
-				title: (0, _wordpress_i18n.__)("Empty file"),
-				description: (0, _wordpress_i18n.sprintf)(
+				title: (0, import__wp_global_wp$5.__)("Empty file"),
+				description: (0, import__wp_global_wp$5.sprintf)(
 					/** translators: %s: file name */
-					(0, _wordpress_i18n.__)("\"%s\" is empty."),
+					(0, import__wp_global_wp$5.__)("\"%s\" is empty."),
 					fileName
 				),
-				action: (0, _wordpress_i18n.__)("Please choose a different file.")
+				action: (0, import__wp_global_wp$5.__)("Please choose a different file.")
 			},
 			[ErrorCode.SIZE_ABOVE_LIMIT]: {
-				title: (0, _wordpress_i18n.__)("File too large"),
-				description: (0, _wordpress_i18n.sprintf)(
+				title: (0, import__wp_global_wp$5.__)("File too large"),
+				description: (0, import__wp_global_wp$5.sprintf)(
 					/** translators: %s: file name */
-					(0, _wordpress_i18n.__)("\"%s\" exceeds the maximum upload size."),
+					(0, import__wp_global_wp$5.__)("\"%s\" exceeds the maximum upload size."),
 					fileName
 				),
-				action: (0, _wordpress_i18n.__)("Please reduce the file size and try again.")
+				action: (0, import__wp_global_wp$5.__)("Please reduce the file size and try again.")
 			},
 			[ErrorCode.MIME_TYPE_NOT_SUPPORTED]: {
-				title: (0, _wordpress_i18n.__)("Unsupported file type"),
-				description: (0, _wordpress_i18n.sprintf)(
+				title: (0, import__wp_global_wp$5.__)("Unsupported file type"),
+				description: (0, import__wp_global_wp$5.sprintf)(
 					/** translators: %s: file name */
-					(0, _wordpress_i18n.__)("\"%s\" is not a supported file type."),
+					(0, import__wp_global_wp$5.__)("\"%s\" is not a supported file type."),
 					fileName
 				),
-				action: (0, _wordpress_i18n.__)("Please upload a different file format.")
+				action: (0, import__wp_global_wp$5.__)("Please upload a different file format.")
 			},
 			[ErrorCode.MIME_TYPE_NOT_ALLOWED_FOR_USER]: {
-				title: (0, _wordpress_i18n.__)("File type not allowed"),
-				description: (0, _wordpress_i18n.sprintf)(
+				title: (0, import__wp_global_wp$5.__)("File type not allowed"),
+				description: (0, import__wp_global_wp$5.sprintf)(
 					/** translators: %s: file name */
-					(0, _wordpress_i18n.__)("You are not allowed to upload \"%s\"."),
+					(0, import__wp_global_wp$5.__)("You are not allowed to upload \"%s\"."),
 					fileName
 				),
-				action: (0, _wordpress_i18n.__)("Please contact your site administrator.")
+				action: (0, import__wp_global_wp$5.__)("Please contact your site administrator.")
 			},
 			[ErrorCode.HEIC_DECODE_ERROR]: {
-				title: (0, _wordpress_i18n.__)("HEIC decode failed"),
-				description: (0, _wordpress_i18n.sprintf)(
+				title: (0, import__wp_global_wp$5.__)("HEIC decode failed"),
+				description: (0, import__wp_global_wp$5.sprintf)(
 					/** translators: %s: file name */
-					(0, _wordpress_i18n.__)("Failed to decode HEIC file \"%s\"."),
+					(0, import__wp_global_wp$5.__)("Failed to decode HEIC file \"%s\"."),
 					fileName
 				),
 				action: getHeicConversionAdvice()
 			},
 			[ErrorCode.IMAGE_TRANSCODING_ERROR]: {
-				title: (0, _wordpress_i18n.__)("Image processing failed"),
-				description: (0, _wordpress_i18n.sprintf)(
+				title: (0, import__wp_global_wp$5.__)("Image processing failed"),
+				description: (0, import__wp_global_wp$5.sprintf)(
 					/** translators: %s: file name */
-					(0, _wordpress_i18n.__)("Failed to process \"%s\"."),
+					(0, import__wp_global_wp$5.__)("Failed to process \"%s\"."),
 					fileName
 				),
-				action: (0, _wordpress_i18n.__)("The image may be corrupted. Try a different file.")
+				action: (0, import__wp_global_wp$5.__)("The image may be corrupted. Try a different file.")
 			},
 			[ErrorCode.IMAGE_ROTATION_ERROR]: {
-				title: (0, _wordpress_i18n.__)("Image rotation failed"),
-				description: (0, _wordpress_i18n.sprintf)(
+				title: (0, import__wp_global_wp$5.__)("Image rotation failed"),
+				description: (0, import__wp_global_wp$5.sprintf)(
 					/** translators: %s: file name */
-					(0, _wordpress_i18n.__)("Failed to rotate \"%s\"."),
+					(0, import__wp_global_wp$5.__)("Failed to rotate \"%s\"."),
 					fileName
 				),
-				action: (0, _wordpress_i18n.__)("The image may be corrupted. Try a different file.")
+				action: (0, import__wp_global_wp$5.__)("The image may be corrupted. Try a different file.")
 			},
 			[ErrorCode.MEDIA_TRANSCODING_ERROR]: {
-				title: (0, _wordpress_i18n.__)("Media processing failed"),
-				description: (0, _wordpress_i18n.sprintf)(
+				title: (0, import__wp_global_wp$5.__)("Media processing failed"),
+				description: (0, import__wp_global_wp$5.sprintf)(
 					/** translators: %s: file name */
-					(0, _wordpress_i18n.__)("Failed to convert \"%s\" to the target format."),
+					(0, import__wp_global_wp$5.__)("Failed to convert \"%s\" to the target format."),
 					fileName
 				),
-				action: (0, _wordpress_i18n.__)("The file may be corrupted. Try a different file.")
+				action: (0, import__wp_global_wp$5.__)("The file may be corrupted. Try a different file.")
 			},
 			[ErrorCode.MEDIA_FINALIZE_ERROR]: {
-				title: (0, _wordpress_i18n.__)("Upload failed"),
-				description: (0, _wordpress_i18n.sprintf)(
+				title: (0, import__wp_global_wp$5.__)("Upload failed"),
+				description: (0, import__wp_global_wp$5.sprintf)(
 					/** translators: %s: file name */
-					(0, _wordpress_i18n.__)("Could not finalize the upload of \"%s\"."),
+					(0, import__wp_global_wp$5.__)("Could not finalize the upload of \"%s\"."),
 					fileName
 				),
-				action: (0, _wordpress_i18n.__)("Please try again.")
+				action: (0, import__wp_global_wp$5.__)("Please try again.")
 			},
 			[ErrorCode.STORAGE_LIMIT_REACHED]: {
-				title: (0, _wordpress_i18n.__)("Out of storage space"),
-				description: (0, _wordpress_i18n.sprintf)(
+				title: (0, import__wp_global_wp$5.__)("Out of storage space"),
+				description: (0, import__wp_global_wp$5.sprintf)(
 					/** translators: %s: file name */
-					(0, _wordpress_i18n.__)("\"%s\" could not be uploaded because this site is out of storage space."),
+					(0, import__wp_global_wp$5.__)("\"%s\" could not be uploaded because this site is out of storage space."),
 					fileName
 				),
-				action: (0, _wordpress_i18n.__)("Delete some files or contact your administrator.")
+				action: (0, import__wp_global_wp$5.__)("Delete some files or contact your administrator.")
 			},
 			[ErrorCode.GENERAL]: {
-				title: (0, _wordpress_i18n.__)("Upload failed"),
-				description: (0, _wordpress_i18n.sprintf)(
+				title: (0, import__wp_global_wp$5.__)("Upload failed"),
+				description: (0, import__wp_global_wp$5.sprintf)(
 					/** translators: %s: file name */
-					(0, _wordpress_i18n.__)("Failed to upload \"%s\"."),
+					(0, import__wp_global_wp$5.__)("Failed to upload \"%s\"."),
 					fileName
 				),
-				action: (0, _wordpress_i18n.__)("Please try again.")
+				action: (0, import__wp_global_wp$5.__)("Please try again.")
 			}
 		}[code] || {
-			title: (0, _wordpress_i18n.__)("Upload failed"),
-			description: (0, _wordpress_i18n.sprintf)(
+			title: (0, import__wp_global_wp$5.__)("Upload failed"),
+			description: (0, import__wp_global_wp$5.sprintf)(
 				/** translators: %s: file name */
-				(0, _wordpress_i18n.__)("Failed to upload \"%s\"."),
+				(0, import__wp_global_wp$5.__)("Failed to upload \"%s\"."),
 				fileName
 			),
-			action: (0, _wordpress_i18n.__)("Please try again.")
+			action: (0, import__wp_global_wp$5.__)("Please try again.")
 		};
 	}
 	/**
@@ -3050,14 +3069,14 @@
 	* @return Message telling the user which file is incomplete, and why if known.
 	*/
 	function getIncompleteUploadMessage(code, fileName) {
-		if (code === ErrorCode.STORAGE_LIMIT_REACHED) return (0, _wordpress_i18n.sprintf)(
+		if (code === ErrorCode.STORAGE_LIMIT_REACHED) return (0, import__wp_global_wp$5.sprintf)(
 			/** translators: %s: file name */
-			(0, _wordpress_i18n.__)("\"%s\" was uploaded, but some of the image sizes could not be saved because this site is out of storage space."),
+			(0, import__wp_global_wp$5.__)("\"%s\" was uploaded, but some of the image sizes could not be saved because this site is out of storage space."),
 			fileName
 		);
-		return (0, _wordpress_i18n.sprintf)(
+		return (0, import__wp_global_wp$5.sprintf)(
 			/** translators: %s: file name */
-			(0, _wordpress_i18n.__)("\"%s\" was uploaded, but some of the image sizes could not be saved."),
+			(0, import__wp_global_wp$5.__)("\"%s\" was uploaded, but some of the image sizes could not be saved."),
 			fileName
 		);
 	}
@@ -3118,7 +3137,7 @@
 			const file = convertBlobToFile(fileOrBlob);
 			let blobUrl;
 			if (!(file instanceof StubFile)) {
-				blobUrl = (0, _wordpress_blob.createBlobURL)(file);
+				blobUrl = (0, import__wp_global_wp$4.createBlobURL)(file);
 				dispatch({
 					type: Type.CacheBlobUrl,
 					id: itemId,
@@ -3389,13 +3408,13 @@
 	*/
 	async function getTranscodeImageOperation(file, outputMimeType, interlaced = false, quality = DEFAULT_OUTPUT_QUALITY) {
 		if (file.type === "image/png" && outputMimeType === "image/jpeg") {
-			const blobUrl = (0, _wordpress_blob.createBlobURL)(file);
+			const blobUrl = (0, import__wp_global_wp$4.createBlobURL)(file);
 			try {
 				if (await vipsHasTransparency(blobUrl)) return null;
 			} catch {
 				return null;
 			} finally {
-				(0, _wordpress_blob.revokeBlobURL)(blobUrl);
+				(0, import__wp_global_wp$4.revokeBlobURL)(blobUrl);
 			}
 		}
 		const formatPart = outputMimeType.split("/")[1];
@@ -3439,13 +3458,13 @@
 				}
 				if (isAnimated) {
 					let hasTransparency = false;
-					const blobUrl = (0, _wordpress_blob.createBlobURL)(file);
+					const blobUrl = (0, import__wp_global_wp$4.createBlobURL)(file);
 					try {
 						hasTransparency = await vipsHasTransparency(blobUrl);
 					} catch {
 						hasTransparency = true;
 					} finally {
-						(0, _wordpress_blob.revokeBlobURL)(blobUrl);
+						(0, import__wp_global_wp$4.revokeBlobURL)(blobUrl);
 					}
 					if (!hasTransparency) {
 						operations.push(OperationType.Upload, OperationType.ThumbnailGeneration, OperationType.Finalize);
@@ -3483,7 +3502,7 @@
 					const unsupported = error instanceof HeicUnsupportedError;
 					dispatch.cancelItem(id, new UploadError({
 						code: unsupported ? ErrorCode.HEIC_DECODE_ERROR : ErrorCode.IMAGE_TRANSCODING_ERROR,
-						message: unsupported ? getHeicUnsupportedMessage() : (0, _wordpress_i18n.__)("This HEIC image could not be converted. Try converting it to JPEG before uploading."),
+						message: unsupported ? getHeicUnsupportedMessage() : (0, import__wp_global_wp$5.__)("This HEIC image could not be converted. Try converting it to JPEG before uploading."),
 						file,
 						cause: error instanceof Error ? error : void 0
 					}));
@@ -3569,7 +3588,7 @@
 				signal: item.abortController?.signal,
 				isTransportOnly: true,
 				onFileChange: ([attachment]) => {
-					if (attachment && !(0, _wordpress_blob.isBlobURL)(attachment.url)) finishUpload(attachment);
+					if (attachment && !(0, import__wp_global_wp$4.isBlobURL)(attachment.url)) finishUpload(attachment);
 				},
 				onSuccess: ([attachment]) => {
 					finishUpload(attachment);
@@ -3656,7 +3675,7 @@
 					tooltipText: item.file.name,
 					properties: [["Item ID", item.id], ["File name", item.file.name]]
 				});
-				const blobUrl = (0, _wordpress_blob.createBlobURL)(file);
+				const blobUrl = (0, import__wp_global_wp$4.createBlobURL)(file);
 				dispatch({
 					type: Type.CacheBlobUrl,
 					id,
@@ -3669,7 +3688,7 @@
 			} catch (error) {
 				dispatch.cancelItem(id, new UploadError({
 					code: ErrorCode.IMAGE_TRANSCODING_ERROR,
-					message: (0, _wordpress_i18n.__)("The web server cannot generate responsive image sizes for this image. Convert it to JPEG or PNG before uploading."),
+					message: (0, import__wp_global_wp$5.__)("The web server cannot generate responsive image sizes for this image. Convert it to JPEG or PNG before uploading."),
 					file: item.file,
 					cause: error instanceof Error ? error : void 0
 				}));
@@ -3703,7 +3722,7 @@
 					tooltipText: item.file.name,
 					properties: [["Item ID", item.id], ["File name", item.file.name]]
 				});
-				const blobUrl = (0, _wordpress_blob.createBlobURL)(file);
+				const blobUrl = (0, import__wp_global_wp$4.createBlobURL)(file);
 				dispatch({
 					type: Type.CacheBlobUrl,
 					id,
@@ -3716,7 +3735,7 @@
 			} catch (error) {
 				dispatch.cancelItem(id, new UploadError({
 					code: ErrorCode.IMAGE_ROTATION_ERROR,
-					message: (0, _wordpress_i18n.__)("The web server cannot generate responsive image sizes for this image. Convert it to JPEG or PNG before uploading."),
+					message: (0, import__wp_global_wp$5.__)("The web server cannot generate responsive image sizes for this image. Convert it to JPEG or PNG before uploading."),
 					file: item.file,
 					cause: error instanceof Error ? error : void 0
 				}));
@@ -3758,7 +3777,7 @@
 					tooltipText: item.file.name,
 					properties: [["Item ID", item.id], ["File name", item.file.name]]
 				});
-				const blobUrl = (0, _wordpress_blob.createBlobURL)(file);
+				const blobUrl = (0, import__wp_global_wp$4.createBlobURL)(file);
 				dispatch({
 					type: Type.CacheBlobUrl,
 					id,
@@ -4029,7 +4048,7 @@
 				console.warn("Media finalization failed:", error);
 				dispatch.cancelItem(id, new UploadError({
 					code: ErrorCode.MEDIA_FINALIZE_ERROR,
-					message: (0, _wordpress_i18n.__)("Could not finalize the upload."),
+					message: (0, import__wp_global_wp$5.__)("Could not finalize the upload."),
 					file: item.file
 				}));
 				return;
@@ -4056,7 +4075,7 @@
 	function revokeBlobUrls(id) {
 		return async ({ select, dispatch }) => {
 			const blobUrls = select.getBlobUrls(id);
-			for (const blobUrl of blobUrls) (0, _wordpress_blob.revokeBlobURL)(blobUrl);
+			for (const blobUrl of blobUrls) (0, import__wp_global_wp$4.revokeBlobURL)(blobUrl);
 			dispatch({
 				type: Type.RevokeBlobUrls,
 				id
@@ -4093,8 +4112,14 @@
 		};
 	}
 
+// \0wp-global:wp.privateApis
+	var require__wp_global_wp$2 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+		module.exports = window.wp.privateApis;
+	}));
+
 // packages/upload-media/build-module/lock-unlock.mjs
-	const { lock, unlock } = (0, _wordpress_private_apis.__dangerousOptInToUnstableAPIsOnlyForCoreModules)("I acknowledge private features are not for use in themes or plugins and doing so will break in the next version of WordPress.", "@wordpress/upload-media");
+	var import__wp_global_wp$3 = require__wp_global_wp$2();
+	const { lock, unlock } = (0, import__wp_global_wp$3.__dangerousOptInToUnstableAPIsOnlyForCoreModules)("I acknowledge private features are not for use in themes or plugins and doing so will break in the next version of WordPress.", "@wordpress/upload-media");
 
 // packages/upload-media/build-module/store/index.mjs
 /**
@@ -4112,37 +4137,55 @@
 	*
 	* @see https://github.com/WordPress/gutenberg/blob/HEAD/packages/data/README.md#createReduxStore
 	*/
-	const store = (0, _wordpress_data.createReduxStore)(STORE_NAME, {
+	const store = (0, import__wp_global_wp$2.createReduxStore)(STORE_NAME, {
 		reducer,
 		selectors: selectors_exports,
 		actions: actions_exports
 	});
-	if (!(0, _wordpress_data.select)(store)) (0, _wordpress_data.register)(store);
+	if (!(0, import__wp_global_wp$2.select)(store)) (0, import__wp_global_wp$2.register)(store);
 	unlock(store).registerPrivateActions(private_actions_exports);
 	unlock(store).registerPrivateSelectors(private_selectors_exports);
 
+// \0wp-global:wp.element
+	var require__wp_global_wp$1 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+		module.exports = window.wp.element;
+	}));
+
+// \0wp-global:wp.compose
+	var require__wp_global_wp = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+		module.exports = window.wp.compose;
+	}));
+
+// \0wp-global:ReactJSXRuntime
+	var require__wp_global_ReactJSXRuntime = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+		module.exports = window.ReactJSXRuntime;
+	}));
+
 // packages/upload-media/build-module/components/provider/with-registry-provider.mjs
+	var import__wp_global_wp = require__wp_global_wp$1();
+	var import__wp_global_wp$1 = require__wp_global_wp();
+	var import__wp_global_ReactJSXRuntime = require__wp_global_ReactJSXRuntime();
 	function getSubRegistry(subRegistries, registry, useSubRegistry) {
 		if (!useSubRegistry) return registry;
 		let subRegistry = subRegistries.get(registry);
 		if (!subRegistry) {
-			subRegistry = (0, _wordpress_data.createRegistry)({}, registry);
+			subRegistry = (0, import__wp_global_wp$2.createRegistry)({}, registry);
 			subRegistry.registerStore(STORE_NAME, storeConfig);
 			subRegistries.set(registry, subRegistry);
 		}
 		return subRegistry;
 	}
-	const withRegistryProvider = (0, _wordpress_compose.createHigherOrderComponent)((WrappedComponent) => ({ useSubRegistry = true, ...props }) => {
-		const registry = (0, _wordpress_data.useRegistry)();
-		const [subRegistries] = (0, _wordpress_element.useState)(() => /* @__PURE__ */ new WeakMap());
+	const withRegistryProvider = (0, import__wp_global_wp$1.createHigherOrderComponent)((WrappedComponent) => ({ useSubRegistry = true, ...props }) => {
+		const registry = (0, import__wp_global_wp$2.useRegistry)();
+		const [subRegistries] = (0, import__wp_global_wp.useState)(() => /* @__PURE__ */ new WeakMap());
 		const subRegistry = getSubRegistry(subRegistries, registry, useSubRegistry);
-		if (subRegistry === registry) return /* @__PURE__ */ (0, react_jsx_runtime.jsx)(WrappedComponent, {
+		if (subRegistry === registry) return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(WrappedComponent, {
 			registry,
 			...props
 		});
-		return /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_data.RegistryProvider, {
+		return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$2.RegistryProvider, {
 			value: subRegistry,
-			children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(WrappedComponent, {
+			children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(WrappedComponent, {
 				registry: subRegistry,
 				...props
 			})
@@ -4152,11 +4195,11 @@
 // packages/upload-media/build-module/components/provider/index.mjs
 	const MediaUploadProvider = withRegistryProvider((props) => {
 		const { children, settings } = props;
-		const { updateSettings } = unlock((0, _wordpress_data.useDispatch)(store));
-		(0, _wordpress_element.useEffect)(() => {
+		const { updateSettings } = unlock((0, import__wp_global_wp$2.useDispatch)(store));
+		(0, import__wp_global_wp.useEffect)(() => {
 			updateSettings(settings);
 		}, [settings, updateSettings]);
-		return /* @__PURE__ */ (0, react_jsx_runtime.jsx)(react_jsx_runtime.Fragment, { children });
+		return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_ReactJSXRuntime.Fragment, { children });
 	});
 
 exports.ErrorCode = ErrorCode;
@@ -4175,5 +4218,5 @@ exports.store = store;
 Object.defineProperty(exports, '__esModule', { value: true });
 (window.wp ||= {}).uploadMedia = exports;
 return exports;
-})({}, window.wp.data, window.wp.i18n, window.wp.blob, window.wp.privateApis, window.wp.element, window.wp.compose, window.ReactJSXRuntime);
+})({});
 //# sourceMappingURL=index.js.map

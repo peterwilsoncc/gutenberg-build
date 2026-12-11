@@ -1,24 +1,24 @@
 // \0rolldown/runtime.js
 var __commonJSMin = (cb, mod) => () => (mod || (cb((mod = { exports: {} }).exports, mod, mod.exports), cb = null), mod.exports);
 
-// \0wp-global:@wordpress/i18n
-var require_i18n = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+// \0wp-global:wp.i18n
+var require__wp_global_wp$5 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	module.exports = window.wp.i18n;
 }));
 
-// \0wp-global:@wordpress/html-entities
-var require_html_entities = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+// \0wp-global:wp.htmlEntities
+var require__wp_global_wp$4 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	module.exports = window.wp.htmlEntities;
 }));
 
 // packages/core-actions/build-module/shared/utils.mjs
-var import_html_entities = require_html_entities();
-var import_i18n = require_i18n();
-function getItemTitle(item, fallback = (0, import_i18n.__)("(no title)")) {
+var import__wp_global_wp$4 = require__wp_global_wp$4();
+var import__wp_global_wp$5 = require__wp_global_wp$5();
+function getItemTitle(item, fallback = (0, import__wp_global_wp$5.__)("(no title)")) {
 	let title = "";
-	if (typeof item.title === "string") title = (0, import_html_entities.decodeEntities)(item.title);
-	else if (item.title && "rendered" in item.title) title = (0, import_html_entities.decodeEntities)(item.title.rendered);
-	else if (item.title && "raw" in item.title) title = (0, import_html_entities.decodeEntities)(item.title.raw);
+	if (typeof item.title === "string") title = (0, import__wp_global_wp$4.decodeEntities)(item.title);
+	else if (item.title && "rendered" in item.title) title = (0, import__wp_global_wp$4.decodeEntities)(item.title.rendered);
+	else if (item.title && "raw" in item.title) title = (0, import__wp_global_wp$4.decodeEntities)(item.title.raw);
 	return title || fallback;
 }
 
@@ -39,31 +39,31 @@ function hasActionLink(item, action) {
 	return !!item._links[action];
 }
 
-// \0wp-global:@wordpress/components
-var require_components = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+// \0wp-global:wp.components
+var require__wp_global_wp$3 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	module.exports = window.wp.components;
 }));
 
-// \0wp-global:@wordpress/data
-var require_data = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+// \0wp-global:wp.data
+var require__wp_global_wp$2 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	module.exports = window.wp.data;
 }));
 
-// \0wp-global:@wordpress/core-data
-var require_core_data = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+// \0wp-global:wp.coreData
+var require__wp_global_wp$1 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	module.exports = window.wp.coreData;
 }));
 
-// \0wp-global:@wordpress/notices
-var require_notices = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+// \0wp-global:wp.notices
+var require__wp_global_wp = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	module.exports = window.wp.notices;
 }));
 
 // packages/core-actions/build-module/page/refetch-pages.mjs
-var import_components = require_components();
-var import_data = require_data();
-var import_notices = require_notices();
-var import_core_data = require_core_data();
+var import__wp_global_wp = require__wp_global_wp$3();
+var import__wp_global_wp$1 = require__wp_global_wp$2();
+var import__wp_global_wp$2 = require__wp_global_wp();
+var import__wp_global_wp$3 = require__wp_global_wp$1();
 /**
 * Requests pages again, so their `action-*` REST links follow a change of the
 * site settings the links depend on, such as the homepage.
@@ -80,12 +80,12 @@ async function refetchPages(registry, ids) {
 	const include = [...new Set(ids.filter(Boolean))];
 	if (!include.length) return;
 	const query = { include };
-	registry.dispatch(import_core_data.store).invalidateResolution("getEntityRecords", [
+	registry.dispatch(import__wp_global_wp$3.store).invalidateResolution("getEntityRecords", [
 		"postType",
 		"page",
 		query
 	]);
-	await registry.resolveSelect(import_core_data.store).getEntityRecords("postType", "page", query);
+	await registry.resolveSelect(import__wp_global_wp$3.store).getEntityRecords("postType", "page", query);
 }
 
 // packages/core-actions/build-module/page/sync-site-base.mjs
@@ -114,23 +114,23 @@ const READING_SETTINGS = [
 */
 function syncSiteBase(registry, savedSettings) {
 	if (!savedSettings) return;
-	const base = registry.select(import_core_data.store).getEntityRecord("root", "__unstableBase");
+	const base = registry.select(import__wp_global_wp$3.store).getEntityRecord("root", "__unstableBase");
 	if (!base) return;
 	const readingSettings = {};
 	for (const setting of READING_SETTINGS) if (setting in savedSettings) readingSettings[setting] = savedSettings[setting];
-	registry.dispatch(import_core_data.store).receiveEntityRecords("root", "__unstableBase", {
+	registry.dispatch(import__wp_global_wp$3.store).receiveEntityRecords("root", "__unstableBase", {
 		...base,
 		...readingSettings
 	});
 }
 
-// \0wp-global:react/jsx-runtime
-var require_jsx_runtime = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+// \0wp-global:ReactJSXRuntime
+var require__wp_global_ReactJSXRuntime = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	module.exports = window.ReactJSXRuntime;
 }));
 
 // packages/core-actions/build-module/page/set-site-page-modal.mjs
-var import_jsx_runtime = require_jsx_runtime();
+var import__wp_global_ReactJSXRuntime = require__wp_global_ReactJSXRuntime();
 /**
 * The modal of the actions assigning a page to a site setting, the homepage
 * or the posts page: it asks for confirmation, saves the setting, and
@@ -138,8 +138,8 @@ var import_jsx_runtime = require_jsx_runtime();
 */
 function SetSitePageModal({ setting, items, closeModal, getText, submitLabel, successNotice, errorNotice }) {
 	const [item] = items;
-	const { siteSettings, currentPage, isSaving } = (0, import_data.useSelect)((select) => {
-		const { getEntityRecord, isSavingEntityRecord } = select(import_core_data.store);
+	const { siteSettings, currentPage, isSaving } = (0, import__wp_global_wp$1.useSelect)((select) => {
+		const { getEntityRecord, isSavingEntityRecord } = select(import__wp_global_wp$3.store);
 		const settings = getEntityRecord("root", "site");
 		const currentId = settings?.[setting];
 		return {
@@ -148,9 +148,9 @@ function SetSitePageModal({ setting, items, closeModal, getText, submitLabel, su
 			isSaving: isSavingEntityRecord("root", "site")
 		};
 	}, [setting]);
-	const registry = (0, import_data.useRegistry)();
-	const { saveEntityRecord } = (0, import_data.useDispatch)(import_core_data.store);
-	const { createSuccessNotice, createErrorNotice } = (0, import_data.useDispatch)(import_notices.store);
+	const registry = (0, import__wp_global_wp$1.useRegistry)();
+	const { saveEntityRecord } = (0, import__wp_global_wp$1.useDispatch)(import__wp_global_wp$3.store);
+	const { createSuccessNotice, createErrorNotice } = (0, import__wp_global_wp$1.useDispatch)(import__wp_global_wp$2.store);
 	async function onSubmit(event) {
 		event.preventDefault();
 		const previousId = siteSettings?.[setting];
@@ -174,17 +174,17 @@ function SetSitePageModal({ setting, items, closeModal, getText, submitLabel, su
 			await refetchPages(registry, [item.id, previousId]);
 		} catch {}
 	}
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("form", {
+	return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("form", {
 		onSubmit,
-		children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_components.__experimentalVStack, {
+		children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(import__wp_global_wp.__experimentalVStack, {
 			spacing: "5",
-			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_components.__experimentalText, { children: getText({
+			children: [/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp.__experimentalText, { children: getText({
 				pageTitle: getItemTitle(item, ""),
 				currentPage,
 				siteSettings
-			}) }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_components.__experimentalHStack, {
+			}) }), /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(import__wp_global_wp.__experimentalHStack, {
 				justify: "right",
-				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_components.Button, {
+				children: [/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp.Button, {
 					__next40pxDefaultSize: true,
 					variant: "tertiary",
 					onClick: () => {
@@ -192,8 +192,8 @@ function SetSitePageModal({ setting, items, closeModal, getText, submitLabel, su
 					},
 					disabled: isSaving,
 					accessibleWhenDisabled: true,
-					children: (0, import_i18n.__)("Cancel")
-				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_components.Button, {
+					children: (0, import__wp_global_wp$5.__)("Cancel")
+				}), /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp.Button, {
 					__next40pxDefaultSize: true,
 					variant: "primary",
 					type: "submit",
@@ -213,15 +213,15 @@ function SetSitePageModal({ setting, items, closeModal, getText, submitLabel, su
 */
 const getText$1 = ({ pageTitle, currentPage, siteSettings }) => {
 	let warning = "";
-	if ("posts" === siteSettings?.show_on_front) warning = (0, import_i18n.__)("This will replace the current homepage which is set to display latest posts.");
-	else if (currentPage) warning = (0, import_i18n.sprintf)(
+	if ("posts" === siteSettings?.show_on_front) warning = (0, import__wp_global_wp$5.__)("This will replace the current homepage which is set to display latest posts.");
+	else if (currentPage) warning = (0, import__wp_global_wp$5.sprintf)(
 		/** translators: %s: title of the current home page. */
-		(0, import_i18n.__)("This will replace the current homepage: \"%s\""),
+		(0, import__wp_global_wp$5.__)("This will replace the current homepage: \"%s\""),
 		getItemTitle(currentPage, "")
 	);
-	return (0, import_i18n.sprintf)(
+	return (0, import__wp_global_wp$5.sprintf)(
 		/** translators: %1$s: title of the page to be set as the homepage, %2$s: homepage replacement warning message. */
-		(0, import_i18n.__)("Set \"%1$s\" as the site homepage? %2$s"),
+		(0, import__wp_global_wp$5.__)("Set \"%1$s\" as the site homepage? %2$s"),
 		pageTitle,
 		warning
 	).trim();
@@ -232,15 +232,15 @@ const setAsHomepage = {
 	},
 	RenderModal: ({ items, closeModal }) => {
 		/** translators: Button label to confirm setting the specified page as the homepage. */
-		const submitLabel = (0, import_i18n.__)("Set homepage");
-		return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SetSitePageModal, {
+		const submitLabel = (0, import__wp_global_wp$5.__)("Set homepage");
+		return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(SetSitePageModal, {
 			setting: "page_on_front",
 			items,
 			closeModal,
 			getText: getText$1,
 			submitLabel,
-			successNotice: (0, import_i18n.__)("Homepage updated."),
-			errorNotice: (0, import_i18n.__)("An error occurred while setting the homepage.")
+			successNotice: (0, import__wp_global_wp$5.__)("Homepage updated."),
+			errorNotice: (0, import__wp_global_wp$5.__)("An error occurred while setting the homepage.")
 		});
 	}
 };
@@ -250,15 +250,15 @@ const setAsHomepage = {
 * The question of the modal, with a warning about the current posts page, or
 * about the latest posts the page will show.
 */
-const getText = ({ pageTitle, currentPage }) => (0, import_i18n.sprintf)(
+const getText = ({ pageTitle, currentPage }) => (0, import__wp_global_wp$5.sprintf)(
 	/** translators: %1$s: title of the page to be set as the posts page, %2$s: posts page replacement warning message. */
-	(0, import_i18n.__)("Set \"%1$s\" as the posts page? %2$s"),
+	(0, import__wp_global_wp$5.__)("Set \"%1$s\" as the posts page? %2$s"),
 	pageTitle,
-	currentPage ? (0, import_i18n.sprintf)(
+	currentPage ? (0, import__wp_global_wp$5.sprintf)(
 		/** translators: %s: title of the current posts page. */
-		(0, import_i18n.__)("This will replace the current posts page: \"%s\""),
+		(0, import__wp_global_wp$5.__)("This will replace the current posts page: \"%s\""),
 		getItemTitle(currentPage, "")
-	) : (0, import_i18n.__)("This page will show the latest posts.")
+	) : (0, import__wp_global_wp$5.__)("This page will show the latest posts.")
 );
 const setAsPostsPage = {
 	isEligible(post) {
@@ -266,15 +266,15 @@ const setAsPostsPage = {
 	},
 	RenderModal: ({ items, closeModal }) => {
 		/** translators: Button label to confirm setting the specified page as the posts page. */
-		const submitLabel = (0, import_i18n.__)("Set posts page");
-		return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SetSitePageModal, {
+		const submitLabel = (0, import__wp_global_wp$5.__)("Set posts page");
+		return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(SetSitePageModal, {
 			setting: "page_for_posts",
 			items,
 			closeModal,
 			getText,
 			submitLabel,
-			successNotice: (0, import_i18n.__)("Posts page updated."),
-			errorNotice: (0, import_i18n.__)("An error occurred while setting the posts page.")
+			successNotice: (0, import__wp_global_wp$5.__)("Posts page updated."),
+			errorNotice: (0, import__wp_global_wp$5.__)("An error occurred while setting the posts page.")
 		});
 	}
 };

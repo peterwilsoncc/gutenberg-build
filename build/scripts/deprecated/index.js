@@ -1,8 +1,17 @@
-(function(exports, _wordpress_hooks) {
+(function(exports) {
 
 "use strict";
+// \0rolldown/runtime.js
+	var __commonJSMin = (cb, mod) => () => (mod || (cb((mod = { exports: {} }).exports, mod, mod.exports), cb = null), mod.exports);
+
+// \0wp-global:wp.hooks
+	var require__wp_global_wp = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+		module.exports = window.wp.hooks;
+	}));
+
 // packages/deprecated/build-module/index.mjs
-/**
+	var import__wp_global_wp = require__wp_global_wp();
+	/**
 	* Object map tracking messages which have been logged, for use in ensuring a
 	* message is only logged once.
 	*/
@@ -40,7 +49,7 @@
 		* @param {DeprecatedOptions} options Personalisation options
 		* @param {string}            message Message sent to console.warn
 		*/
-		(0, _wordpress_hooks.doAction)("deprecated", feature, options, message);
+		(0, import__wp_global_wp.doAction)("deprecated", feature, options, message);
 		console.warn(message);
 		logged[message] = true;
 	}
@@ -49,5 +58,5 @@ exports.default = deprecated;
 exports.logged = logged;
 (window.wp ||= {}).deprecated = exports.default;
 return exports;
-})({}, window.wp.hooks);
+})({});
 //# sourceMappingURL=index.js.map

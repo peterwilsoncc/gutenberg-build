@@ -1,4 +1,4 @@
-(function(exports, _wordpress_element, _wordpress_hooks, _wordpress_is_shallow_equal, _wordpress_compose, _wordpress_deprecated, react_jsx_runtime, _wordpress_primitives) {
+(function(exports) {
 
 "use strict";
 // \0rolldown/runtime.js
@@ -27,8 +27,6 @@
 		value: mod,
 		enumerable: true
 	}) : target, mod));
-
-_wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 
 // node_modules/.store/memize@2.1.1-roXbtpG2bis3Lggp7SQpAA/node_modules/memize/dist/index.js
 /**
@@ -121,8 +119,44 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 		return memoized;
 	}
 
+// \0wp-global:wp.element
+	var require__wp_global_wp$5 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+		module.exports = window.wp.element;
+	}));
+
+// \0wp-global:wp.hooks
+	var require__wp_global_wp$4 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+		module.exports = window.wp.hooks;
+	}));
+
+// \0wp-global:wp.isShallowEqual
+	var require__wp_global_wp$3 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+		module.exports = window.wp.isShallowEqual;
+	}));
+
+// \0wp-global:wp.compose
+	var require__wp_global_wp$2 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+		module.exports = window.wp.compose;
+	}));
+
+// \0wp-global:wp.deprecated
+	var require__wp_global_wp$1 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+		module.exports = window.wp.deprecated;
+	}));
+
+// \0wp-global:ReactJSXRuntime
+	var require__wp_global_ReactJSXRuntime = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+		module.exports = window.ReactJSXRuntime;
+	}));
+
 // packages/plugins/build-module/components/plugin-context/index.mjs
-	const Context = (0, _wordpress_element.createContext)({
+	var import__wp_global_wp$1 = require__wp_global_wp$4();
+	var import__wp_global_wp = require__wp_global_wp$3();
+	var import__wp_global_wp$3 = require__wp_global_wp$5();
+	var import__wp_global_wp$4 = require__wp_global_wp$2();
+	var import__wp_global_wp$5 = /* @__PURE__ */ __toESM(require__wp_global_wp$1(), 1);
+	var import__wp_global_ReactJSXRuntime = require__wp_global_ReactJSXRuntime();
+	const Context = (0, import__wp_global_wp$3.createContext)({
 		name: null,
 		icon: null
 	});
@@ -134,7 +168,7 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 	* @return {PluginContext} Plugin context
 	*/
 	function usePluginContext() {
-		return (0, _wordpress_element.useContext)(Context);
+		return (0, import__wp_global_wp$3.useContext)(Context);
 	}
 	/**
 	* A Higher Order Component used to inject Plugin context to the
@@ -148,19 +182,19 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 	*
 	* @return {Component} Enhanced component with injected context as props.
 	*/
-	const withPluginContext = (mapContextToProps) => (0, _wordpress_compose.createHigherOrderComponent)((OriginalComponent) => {
-		(0, _wordpress_deprecated.default)("wp.plugins.withPluginContext", {
+	const withPluginContext = (mapContextToProps) => (0, import__wp_global_wp$4.createHigherOrderComponent)((OriginalComponent) => {
+		(0, import__wp_global_wp$5.default)("wp.plugins.withPluginContext", {
 			since: "6.8.0",
 			alternative: "wp.plugins.usePluginContext"
 		});
-		return (props) => /* @__PURE__ */ (0, react_jsx_runtime.jsx)(Context.Consumer, { children: (context) => /* @__PURE__ */ (0, react_jsx_runtime.jsx)(OriginalComponent, {
+		return (props) => /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Context.Consumer, { children: (context) => /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(OriginalComponent, {
 			...props,
 			...mapContextToProps(context, props)
 		}) });
 	}, "withPluginContext");
 
 // packages/plugins/build-module/components/plugin-error-boundary/index.mjs
-	var PluginErrorBoundary = class extends _wordpress_element.Component {
+	var PluginErrorBoundary = class extends import__wp_global_wp$3.Component {
 		constructor(props) {
 			super(props);
 			this.state = { hasError: false };
@@ -275,14 +309,20 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 		module.exports = require_react_is_development();
 	}));
 
+// \0wp-global:wp.primitives
+	var require__wp_global_wp = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+		module.exports = window.wp.primitives;
+	}));
+
 // packages/icons/build-module/library/plugins.mjs
-	var plugins_default = /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_primitives.SVG, {
+	var import__wp_global_wp$2 = require__wp_global_wp();
+	var plugins_default = /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$2.SVG, {
 		xmlns: "http://www.w3.org/2000/svg",
 		viewBox: "0 0 24 24",
 		style: { fill: "none" },
 		stroke: "currentColor",
 		strokeWidth: "1.5",
-		children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_primitives.Path, { d: "M15.3995 11.5711L12.2175 8.38909L10.273 6.44454L7.67678 9.04074C7.3017 9.41581 7.09099 9.92452 7.09099 10.455L7.09099 13.455C7.09099 13.7202 6.98563 13.9745 6.7981 14.1621L5.14645 15.8137C4.95118 16.009 4.95118 16.3256 5.14645 16.5208L7.26777 18.6421C7.46303 18.8374 7.77961 18.8374 7.97487 18.6421L9.62652 16.9905C9.81406 16.8029 10.0684 16.6976 10.3336 16.6976H13.3336C13.8641 16.6976 14.3728 16.4869 14.7478 16.1118L17.344 13.5156L15.3995 11.5711ZM12.2175 8.38909L16.1066 4.5M15.3995 11.5711L19.2886 7.68198" })
+		children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$2.Path, { d: "M15.3995 11.5711L12.2175 8.38909L10.273 6.44454L7.67678 9.04074C7.3017 9.41581 7.09099 9.92452 7.09099 10.455L7.09099 13.455C7.09099 13.7202 6.98563 13.9745 6.7981 14.1621L5.14645 15.8137C4.95118 16.009 4.95118 16.3256 5.14645 16.5208L7.26777 18.6421C7.46303 18.8374 7.77961 18.8374 7.97487 18.6421L9.62652 16.9905C9.81406 16.8029 10.0684 16.6976 10.3336 16.6976H13.3336C13.8641 16.6976 14.3728 16.4869 14.7478 16.1118L17.344 13.5156L15.3995 11.5711ZM12.2175 8.38909L16.1066 4.5M15.3995 11.5711L19.2886 7.68198" })
 	});
 
 // packages/plugins/build-module/api/index.mjs
@@ -382,7 +422,7 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 			return null;
 		}
 		if (plugins[name]) console.error(`Plugin "${name}" is already registered.`);
-		settings = (0, _wordpress_hooks.applyFilters)("plugins.registerPlugin", settings, name);
+		settings = (0, import__wp_global_wp$1.applyFilters)("plugins.registerPlugin", settings, name);
 		const { render, scope } = settings;
 		if (!(0, import_react_is.isValidElementType)(render)) {
 			console.error("The \"render\" property must be specified and must be a valid component.");
@@ -403,7 +443,7 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 			icon: plugins_default,
 			...settings
 		};
-		(0, _wordpress_hooks.doAction)("plugins.pluginRegistered", settings, name);
+		(0, import__wp_global_wp$1.doAction)("plugins.pluginRegistered", settings, name);
 		return settings;
 	}
 	/**
@@ -437,7 +477,7 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 		}
 		const oldPlugin = plugins[name];
 		delete plugins[name];
-		(0, _wordpress_hooks.doAction)("plugins.pluginUnregistered", oldPlugin, name);
+		(0, import__wp_global_wp$1.doAction)("plugins.pluginUnregistered", oldPlugin, name);
 		return oldPlugin;
 	}
 	/**
@@ -505,34 +545,34 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 	* @return {Component} The component to be rendered.
 	*/
 	function PluginArea({ scope, onError }) {
-		const store = (0, _wordpress_element.useMemo)(() => {
+		const store = (0, import__wp_global_wp$3.useMemo)(() => {
 			let lastValue = [];
 			const namespace = scope ? `core/plugins/plugin-area/${scope}` : "core/plugins/plugin-area";
 			return {
 				subscribe(listener) {
-					(0, _wordpress_hooks.addAction)("plugins.pluginRegistered", namespace, listener);
-					(0, _wordpress_hooks.addAction)("plugins.pluginUnregistered", namespace, listener);
+					(0, import__wp_global_wp$1.addAction)("plugins.pluginRegistered", namespace, listener);
+					(0, import__wp_global_wp$1.addAction)("plugins.pluginUnregistered", namespace, listener);
 					return () => {
-						(0, _wordpress_hooks.removeAction)("plugins.pluginRegistered", namespace);
-						(0, _wordpress_hooks.removeAction)("plugins.pluginUnregistered", namespace);
+						(0, import__wp_global_wp$1.removeAction)("plugins.pluginRegistered", namespace);
+						(0, import__wp_global_wp$1.removeAction)("plugins.pluginUnregistered", namespace);
 					};
 				},
 				getValue() {
 					const nextValue = getPlugins(scope);
-					if (!(0, _wordpress_is_shallow_equal.isShallowEqual)(lastValue, nextValue)) lastValue = nextValue;
+					if (!(0, import__wp_global_wp.isShallowEqual)(lastValue, nextValue)) lastValue = nextValue;
 					return lastValue;
 				}
 			};
 		}, [scope]);
-		const plugins = (0, _wordpress_element.useSyncExternalStore)(store.subscribe, store.getValue, store.getValue);
-		return /* @__PURE__ */ (0, react_jsx_runtime.jsx)("div", {
+		const plugins = (0, import__wp_global_wp$3.useSyncExternalStore)(store.subscribe, store.getValue, store.getValue);
+		return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("div", {
 			style: { display: "none" },
-			children: plugins.map(({ icon, name, render: Plugin }) => /* @__PURE__ */ (0, react_jsx_runtime.jsx)(PluginContextProvider, {
+			children: plugins.map(({ icon, name, render: Plugin }) => /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(PluginContextProvider, {
 				value: getPluginContext(icon, name),
-				children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(PluginErrorBoundary, {
+				children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(PluginErrorBoundary, {
 					name,
 					onError,
-					children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(Plugin, {})
+					children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Plugin, {})
 				})
 			}, name))
 		});
@@ -548,5 +588,5 @@ exports.withPluginContext = withPluginContext;
 Object.defineProperty(exports, '__esModule', { value: true });
 (window.wp ||= {}).plugins = exports;
 return exports;
-})({}, window.wp.element, window.wp.hooks, window.wp.isShallowEqual, window.wp.compose, window.wp.deprecated, window.ReactJSXRuntime, window.wp.primitives);
+})({});
 //# sourceMappingURL=index.js.map

@@ -25,85 +25,85 @@ var __toESM = (mod, isNodeMode, target) => (target = mod != null ? __create(__ge
 	enumerable: true
 }) : target, mod));
 
-// \0wp-global:@wordpress/core-data
-var require_core_data = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+// \0wp-global:wp.coreData
+var require__wp_global_wp$4 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	module.exports = window.wp.coreData;
 }));
 
-// \0wp-global:@wordpress/data
-var require_data = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+// \0wp-global:wp.data
+var require__wp_global_wp$3 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	module.exports = window.wp.data;
 }));
 
-// \0wp-global:@wordpress/i18n
-var require_i18n = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+// \0wp-global:wp.i18n
+var require__wp_global_wp$2 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	module.exports = window.wp.i18n;
 }));
 
-// \0wp-global:@wordpress/element
-var require_element = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+// \0wp-global:wp.element
+var require__wp_global_wp$1 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	module.exports = window.wp.element;
 }));
 
-// \0wp-global:@wordpress/primitives
-var require_primitives = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+// \0wp-global:wp.primitives
+var require__wp_global_wp = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	module.exports = window.wp.primitives;
 }));
 
-// \0wp-global:react/jsx-runtime
-var require_jsx_runtime = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+// \0wp-global:ReactJSXRuntime
+var require__wp_global_ReactJSXRuntime = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	module.exports = window.ReactJSXRuntime;
 }));
 
 // packages/icons/build-module/library/layout.mjs
-var import_primitives = require_primitives();
-var import_jsx_runtime = require_jsx_runtime();
-var layout_default = /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_primitives.SVG, {
+var import__wp_global_wp$4 = require__wp_global_wp();
+var import__wp_global_ReactJSXRuntime = require__wp_global_ReactJSXRuntime();
+var layout_default = /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$4.SVG, {
 	xmlns: "http://www.w3.org/2000/svg",
 	viewBox: "0 0 24 24",
 	style: { fill: "none" },
 	stroke: "currentColor",
 	strokeWidth: "1.5",
-	children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_primitives.Path, { d: "M9.75 19.25H18C18.6904 19.25 19.25 18.6904 19.25 18V9.75M9.75 19.25H6C5.30964 19.25 4.75 18.6904 4.75 18V9.75M9.75 19.25V9.75M19.25 9.75V6C19.25 5.30964 18.6904 4.75 18 4.75H6C5.30964 4.75 4.75 5.30964 4.75 6V9.75M19.25 9.75H9.75M9.75 9.75H4.75" })
+	children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$4.Path, { d: "M9.75 19.25H18C18.6904 19.25 19.25 18.6904 19.25 18V9.75M9.75 19.25H6C5.30964 19.25 4.75 18.6904 4.75 18V9.75M9.75 19.25V9.75M19.25 9.75V6C19.25 5.30964 18.6904 4.75 18 4.75H6C5.30964 4.75 4.75 5.30964 4.75 6V9.75M19.25 9.75H9.75M9.75 9.75H4.75" })
 });
 
 // packages/icons/build-module/library/pencil.mjs
-var pencil_default = /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_primitives.SVG, {
+var pencil_default = /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(import__wp_global_wp$4.SVG, {
 	xmlns: "http://www.w3.org/2000/svg",
 	viewBox: "0 0 24 24",
 	style: { fill: "none" },
 	stroke: "currentColor",
 	strokeWidth: "1.5",
-	children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_primitives.Path, { d: "M5 19.25H12" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_primitives.Path, {
+	children: [/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$4.Path, { d: "M5 19.25H12" }), /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$4.Path, {
 		d: "M10 15L7.5 15.5L8 13L16 5L18 7L10 15Z",
 		fill: "currentColor"
 	})]
 });
 
 // packages/icons/build-module/library/styles.mjs
-var styles_default = /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_primitives.SVG, {
+var styles_default = /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(import__wp_global_wp$4.SVG, {
 	xmlns: "http://www.w3.org/2000/svg",
 	viewBox: "0 0 24 24",
 	style: { fill: "none" },
 	stroke: "currentColor",
 	strokeWidth: "1.5",
-	children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_primitives.Path, {
+	children: [/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$4.Path, {
 		d: "M12 4.75C7.99594 4.75 4.75 7.99593 4.75 12C4.75 16.0041 7.99594 19.25 12 19.25L12 4.75Z",
 		fill: "currentColor",
 		stroke: "none"
-	}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_primitives.Path, {
+	}), /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$4.Path, {
 		d: "M12 19.25C16.0041 19.25 19.25 16.0041 19.25 12C19.25 7.99594 16.0041 4.75 12 4.75C7.99594 4.75 4.75 7.99594 4.75 12C4.75 16.0041 7.99594 19.25 12 19.25Z",
 		strokeLinejoin: "round"
 	})]
 });
 
-// \0wp-global:react
-var require__wp_global_react = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+// \0wp-global:React
+var require__wp_global_React = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	module.exports = window.React;
 }));
 
 // node_modules/.store/@base-ui/utils@0.5.0-gGk-knFQOMLc7RquzpC70w/node_modules/@base-ui/utils/useRefWithInit.mjs
-var import__wp_global_react = /* @__PURE__ */ __toESM(require__wp_global_react(), 1);
+var import__wp_global_React = /* @__PURE__ */ __toESM(require__wp_global_React(), 1);
 const UNINITIALIZED = {};
 /**
 * A React.useRef() that is initialized with a function. Note that it accepts an optional
@@ -113,7 +113,7 @@ const UNINITIALIZED = {};
 *   const ref = useRefWithInit(sortColumns, columns)
 */
 function useRefWithInit(init, initArg) {
-	const ref = import__wp_global_react.useRef(UNINITIALIZED);
+	const ref = import__wp_global_React.useRef(UNINITIALIZED);
 	if (ref.current === UNINITIALIZED) ref.current = init(initArg);
 	return ref;
 }
@@ -204,7 +204,7 @@ function update(forkRef, refs) {
 }
 
 // node_modules/.store/@base-ui/utils@0.5.0-gGk-knFQOMLc7RquzpC70w/node_modules/@base-ui/utils/reactVersion.mjs
-const majorVersion = parseInt(import__wp_global_react.version, 10);
+const majorVersion = parseInt(import__wp_global_React.version, 10);
 function isReactVersionAtLeast(reactVersionToCheck) {
 	return majorVersion >= reactVersionToCheck;
 }
@@ -214,7 +214,7 @@ function isReactVersionAtLeast(reactVersionToCheck) {
 * Extracts the `ref` from a React element, handling different React versions.
 */
 function getReactElementRef(element) {
-	if (!/*#__PURE__*/ import__wp_global_react.isValidElement(element)) return null;
+	if (!/*#__PURE__*/ import__wp_global_React.isValidElement(element)) return null;
 	const reactElement = element;
 	const propsWithRef = reactElement.props;
 	return (isReactVersionAtLeast(19) ? propsWithRef?.ref : reactElement.ref) ?? null;
@@ -493,8 +493,8 @@ const COMPONENT_IDENTIFIER_PATTERN = /^[A-Z][A-Za-z0-9$]*$/;
 const LOWERCASE_CHARACTER_PATTERN = /[a-z]/;
 function unwrapLazyRenderProp(render) {
 	if (render?.$$typeof !== REACT_LAZY_TYPE) return render;
-	const unwrapped = import__wp_global_react.Children.toArray(render)[0];
-	return /*#__PURE__*/ import__wp_global_react.isValidElement(unwrapped) ? unwrapped : render;
+	const unwrapped = import__wp_global_React.Children.toArray(render)[0];
+	return /*#__PURE__*/ import__wp_global_React.isValidElement(unwrapped) ? unwrapped : render;
 }
 function evaluateRenderProp(element, render, props, state) {
 	if (render) {
@@ -504,12 +504,12 @@ function evaluateRenderProp(element, render, props, state) {
 		}
 		const mergedProps = mergeProps(props, render.props);
 		mergedProps.ref = props.ref;
-		if (!/*#__PURE__*/ import__wp_global_react.isValidElement(render)) throw new Error([
+		if (!/*#__PURE__*/ import__wp_global_React.isValidElement(render)) throw new Error([
 			"Base UI: The `render` prop was provided an invalid React element as `React.isValidElement(render)` is `false`.",
 			"A valid React element must be provided to the `render` prop because it is cloned with props to replace the default element.",
 			"https://base-ui.com/r/invalid-render-prop"
 		].join("\n"));
-		return /*#__PURE__*/ import__wp_global_react.cloneElement(render, mergedProps);
+		return /*#__PURE__*/ import__wp_global_React.cloneElement(render, mergedProps);
 	}
 	return renderTag(element, props);
 }
@@ -521,17 +521,17 @@ function warnIfRenderPropLooksLikeComponent(renderFn) {
 	warn(`The \`render\` prop received a function named \`${functionName}\` that starts with an uppercase letter.`, "This usually means a React component was passed directly as `render={Component}`.", "Base UI calls `render` as a plain function, which can break the Rules of Hooks during reconciliation.", "If this is an intentional render callback, rename it to start with a lowercase letter.", "Use `render={<Component />}` or `render={(props) => <Component {...props} />}` instead.", "https://base-ui.com/r/invalid-render-prop");
 }
 function renderTag(Tag, props) {
-	if (Tag === "button") return /*#__PURE__*/ (0, import__wp_global_react.createElement)("button", {
+	if (Tag === "button") return /*#__PURE__*/ (0, import__wp_global_React.createElement)("button", {
 		type: "button",
 		...props,
 		key: props.key
 	});
-	if (Tag === "img") return /*#__PURE__*/ (0, import__wp_global_react.createElement)("img", {
+	if (Tag === "img") return /*#__PURE__*/ (0, import__wp_global_React.createElement)("img", {
 		alt: "",
 		...props,
 		key: props.key
 	});
-	return /*#__PURE__*/ import__wp_global_react.createElement(Tag, props);
+	return /*#__PURE__*/ import__wp_global_React.createElement(Tag, props);
 }
 
 // node_modules/.store/clsx@2.1.1-XOLP1vUL9vEGfpiXm37fAw/node_modules/clsx/dist/clsx.mjs
@@ -893,16 +893,16 @@ var focus_module_default = {
 };
 
 // packages/ui/build-module/icon/icon.mjs
-var import_element = require_element();
+var import__wp_global_wp$3 = require__wp_global_wp$1();
 /**
 * Renders an SVG icon with a 24px default size.
 */
-const Icon = (0, import_element.forwardRef)(function UnforwardedIcon({ icon, size = 24, style, ...restProps }, ref) {
+const Icon = (0, import__wp_global_wp$3.forwardRef)(function UnforwardedIcon({ icon, size = 24, style, ...restProps }, ref) {
 	const mergedStyle = icon.props.style || style ? {
 		...icon.props.style,
 		...style
 	} : void 0;
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_primitives.SVG, {
+	return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$4.SVG, {
 		ref,
 		...icon.props,
 		...restProps,
@@ -1033,7 +1033,7 @@ var style_module_default$3 = {
 * A text component for rendering content with predefined typographic variants.
 * Built on design tokens for consistent typography across the UI.
 */
-const Text = (0, import_element.forwardRef)(function UnforwardedText({ variant = "body-md", render, className, ...props }, ref) {
+const Text = (0, import__wp_global_wp$3.forwardRef)(function UnforwardedText({ variant = "body-md", render, className, ...props }, ref) {
 	return useRender({
 		render,
 		defaultTagName: "span",
@@ -1156,7 +1156,7 @@ var style_module_default$2 = {
 };
 
 // packages/ui/build-module/link/link.mjs
-var import_i18n = require_i18n();
+var import__wp_global_wp$2 = require__wp_global_wp$2();
 /**
 * A styled anchor element with support for semantic color tones and an
 * unstyled escape hatch.
@@ -1164,7 +1164,7 @@ var import_i18n = require_i18n();
 * See the [Usage Guidelines](https://wordpress.github.io/gutenberg/?path=/docs/design-system-components-button-usage-guidelines--docs)
 * for when to use `Button`, `IconButton`, `Link`, or `ButtonLink`.
 */
-const Link = (0, import_element.forwardRef)(function UnforwardedLink({ children, variant = "default", tone = "brand", openInNewTab = false, target, render, className, ...props }, ref) {
+const Link = (0, import__wp_global_wp$3.forwardRef)(function UnforwardedLink({ children, variant = "default", tone = "brand", openInNewTab = false, target, render, className, ...props }, ref) {
 	const shouldShowNewTabIndicator = openInNewTab || /^_blank$/i.test(target ?? "");
 	return useRender({
 		render,
@@ -1173,15 +1173,15 @@ const Link = (0, import_element.forwardRef)(function UnforwardedLink({ children,
 		props: mergeProps(props, {
 			className: clsx(global_css_defense_module_default.a, resets_module_default["box-sizing"], focus_module_default["outset-ring--focus-except-active"], variant !== "unstyled" && style_module_default$2.link, variant !== "unstyled" && shouldShowNewTabIndicator && style_module_default$2["link-with-icon"], variant !== "unstyled" && style_module_default$2[`is-${tone}`], variant === "unstyled" && style_module_default$2["is-unstyled"], className),
 			target: target ?? (openInNewTab ? "_blank" : void 0),
-			children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [shouldShowNewTabIndicator && variant !== "unstyled" ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+			children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(import__wp_global_ReactJSXRuntime.Fragment, { children: [shouldShowNewTabIndicator && variant !== "unstyled" ? /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("span", {
 				className: style_module_default$2["link-contents"],
 				children
-			}) : children, shouldShowNewTabIndicator && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+			}) : children, shouldShowNewTabIndicator && /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("span", {
 				className: style_module_default$2["link-icon"],
 				role: "img",
 				"aria-label": 
 				/** translators: accessibility text */
-				(0, import_i18n.__)("(opens in a new tab)")
+				(0, import__wp_global_wp$2.__)("(opens in a new tab)")
 			})] })
 		})
 	});
@@ -1306,7 +1306,7 @@ const gapTokens = {
 * A flexible layout component using CSS Flexbox for consistent spacing and alignment.
 * Built on design tokens for predictable spacing values.
 */
-const Stack = (0, import_element.forwardRef)(function UnforwardedStack({ direction, gap, align, justify, wrap, render, ...props }, ref) {
+const Stack = (0, import__wp_global_wp$3.forwardRef)(function UnforwardedStack({ direction, gap, align, justify, wrap, render, ...props }, ref) {
 	const style = {
 		gap: gap && gapTokens[gap],
 		alignItems: align,
@@ -1325,8 +1325,8 @@ const Stack = (0, import_element.forwardRef)(function UnforwardedStack({ directi
 });
 
 // packages/style-runtime/src/index.ts
-var import_core_data = require_core_data();
-var import_data = require_data();
+var import__wp_global_wp = require__wp_global_wp$4();
+var import__wp_global_wp$1 = require__wp_global_wp$3();
 const STYLE_HASH_ATTRIBUTE = "data-wp-hash";
 /**
 * Returns the shared style runtime registry.
@@ -1555,7 +1555,7 @@ const STOP_SETS = {
 	]
 };
 function HeaderBackground({ version }) {
-	const idBase = (0, import_element.useId)();
+	const idBase = (0, import__wp_global_wp$3.useId)();
 	const maskId = `${idBase}-glint-mask`;
 	const glintId = `${idBase}-glint`;
 	const placed = [];
@@ -1576,36 +1576,36 @@ function HeaderBackground({ version }) {
 		cursor = x - GLYPH_GAP;
 	}
 	const strokeId = (glyphIndex, strokeIndex) => `${idBase}-${glyphIndex}-${strokeIndex}`;
-	const renderGlyphs = (forMask) => placed.map(({ key, x, char, glyph }, glyphIndex) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_primitives.G, {
+	const renderGlyphs = (forMask) => placed.map(({ key, x, char, glyph }, glyphIndex) => /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(import__wp_global_wp$4.G, {
 		"data-glyph": char,
 		transform: `translate(${x} ${GLYPH_TOP})`,
-		children: [glyph.strokes?.map((stroke, strokeIndex) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_primitives.Path, {
+		children: [glyph.strokes?.map((stroke, strokeIndex) => /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$4.Path, {
 			d: stroke.d,
 			stroke: forMask ? "white" : `url(#${strokeId(glyphIndex, strokeIndex)})`
-		}, strokeIndex)), glyph.circles?.map((circle, circleIndex) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_primitives.Circle, {
+		}, strokeIndex)), glyph.circles?.map((circle, circleIndex) => /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$4.Circle, {
 			cx: circle.cx,
 			cy: circle.cy,
 			r: circle.r,
 			fill: forMask ? "white" : "var(--banner-accent-brand)"
 		}, circleIndex))]
 	}, key));
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_primitives.SVG, {
+	return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(import__wp_global_wp$4.SVG, {
 		className: header_background_module_default.root,
 		preserveAspectRatio: "xMaxYMid slice",
 		fill: "none",
 		viewBox: `0 0 ${VIEW_WIDTH} ${VIEW_HEIGHT}`,
 		xmlns: "http://www.w3.org/2000/svg",
 		children: [
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_primitives.G, {
+			/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$4.G, {
 				fill: "none",
 				strokeLinecap: "round",
 				strokeLinejoin: "round",
 				strokeWidth: "44",
 				children: renderGlyphs(false)
 			}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_primitives.G, {
+			/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$4.G, {
 				mask: `url(#${maskId})`,
-				children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_primitives.Rect, {
+				children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$4.Rect, {
 					className: header_background_module_default.glint,
 					x: "0",
 					y: "0",
@@ -1614,7 +1614,7 @@ function HeaderBackground({ version }) {
 					fill: `url(#${glintId})`
 				})
 			}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_primitives.Defs, { children: [
+			/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(import__wp_global_wp$4.Defs, { children: [
 				placed.flatMap(({ glyph }, glyphIndex) => (glyph.strokes ?? []).map((stroke, strokeIndex) => {
 					const [x1, y1, x2, y2] = stroke.vec ?? [
 						glyph.advance * .8,
@@ -1622,61 +1622,61 @@ function HeaderBackground({ version }) {
 						glyph.advance * .15,
 						196
 					];
-					return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_primitives.LinearGradient, {
+					return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$4.LinearGradient, {
 						id: strokeId(glyphIndex, strokeIndex),
 						gradientUnits: "userSpaceOnUse",
 						x1,
 						y1,
 						x2,
 						y2,
-						children: STOP_SETS[stroke.stops ?? "linear"].map(([color, offset]) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_primitives.Stop, {
+						children: STOP_SETS[stroke.stops ?? "linear"].map(([color, offset]) => /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$4.Stop, {
 							offset,
 							stopColor: color
 						}, offset))
 					}, `${glyphIndex}-${strokeIndex}`);
 				})),
-				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_primitives.LinearGradient, {
+				/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(import__wp_global_wp$4.LinearGradient, {
 					id: glintId,
 					x1: "0",
 					y1: "0",
 					x2: "1",
 					y2: "0.55",
 					children: [
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_primitives.Stop, {
+						/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$4.Stop, {
 							offset: "0",
 							stopColor: "var(--banner-glint)",
 							stopOpacity: "0"
 						}),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_primitives.Stop, {
+						/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$4.Stop, {
 							offset: "0.4",
 							stopColor: "var(--banner-glint)",
 							stopOpacity: "0"
 						}),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_primitives.Stop, {
+						/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$4.Stop, {
 							offset: "0.5",
 							stopColor: "var(--banner-glint)",
 							stopOpacity: "0.65"
 						}),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_primitives.Stop, {
+						/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$4.Stop, {
 							offset: "0.6",
 							stopColor: "var(--banner-glint)",
 							stopOpacity: "0"
 						}),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_primitives.Stop, {
+						/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$4.Stop, {
 							offset: "1",
 							stopColor: "var(--banner-glint)",
 							stopOpacity: "0"
 						})
 					]
 				}),
-				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("mask", {
+				/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("mask", {
 					id: maskId,
 					maskUnits: "userSpaceOnUse",
 					x: "0",
 					y: "0",
 					width: VIEW_WIDTH,
 					height: VIEW_HEIGHT,
-					children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_primitives.G, {
+					children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$4.G, {
 						fill: "none",
 						strokeLinecap: "round",
 						strokeLinejoin: "round",
@@ -1700,26 +1700,26 @@ var banner_module_default = {
 // widgets/welcome/components/banner/banner.tsx
 const DISPLAY_VERSION = "7.1";
 function Banner() {
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Stack, {
+	return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(Stack, {
 		className: banner_module_default.banner,
 		direction: "column",
 		justify: "center",
-		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(HeaderBackground, { version: DISPLAY_VERSION }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Stack, {
+		children: [/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(HeaderBackground, { version: DISPLAY_VERSION }), /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(Stack, {
 			className: banner_module_default["banner-content"],
 			gap: "sm",
 			direction: "column",
-			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Text, {
+			children: [/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Text, {
 				variant: "heading-2xl",
-				children: (0, import_i18n.__)("Welcome to WordPress!")
-			}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Text, {
+				children: (0, import__wp_global_wp$2.__)("Welcome to WordPress!")
+			}), /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Text, {
 				variant: "heading-lg",
-				children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Link, {
+				children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Link, {
 					className: banner_module_default["banner-link"],
 					href: "/wp-admin/about.php",
 					variant: "unstyled",
-					children: (0, import_i18n.sprintf)(
+					children: (0, import__wp_global_wp$2.sprintf)(
 						/** translators: %s: Current WordPress version. */
-						(0, import_i18n.__)("Learn more about the %s version."),
+						(0, import__wp_global_wp$2.__)("Learn more about the %s version."),
 						DISPLAY_VERSION
 					)
 				})
@@ -1734,30 +1734,30 @@ var feature_highlight_module_default = { "icon-box": "ba4c0d56193e292c__icon-box
 
 // widgets/welcome/components/feature-highlight/feature-highlight.tsx
 function FeatureHighlight({ icon, title, description, ctaUrl, ctaLabel }) {
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Stack, {
+	return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(Stack, {
 		direction: "row",
 		gap: "lg",
 		align: "start",
-		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Stack, {
+		children: [/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Stack, {
 			className: feature_highlight_module_default["icon-box"],
 			direction: "column",
 			align: "center",
 			justify: "center",
-			children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Icon, { icon })
-		}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Stack, {
+			children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Icon, { icon })
+		}), /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(Stack, {
 			direction: "column",
 			gap: "sm",
 			children: [
-				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Text, {
+				/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Text, {
 					variant: "heading-md",
-					render: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", {}),
+					render: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("h3", {}),
 					children: title
 				}),
-				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Text, {
-					render: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {}),
+				/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Text, {
+					render: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("p", {}),
 					children: description
 				}),
-				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Link, {
+				/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Link, {
 					href: ctaUrl,
 					children: ctaLabel
 				})
@@ -1775,49 +1775,49 @@ var style_module_default = {
 
 // widgets/welcome/render.tsx
 function WelcomeBanner() {
-	const isClassicTheme = (0, import_data.useSelect)((select) => select(import_core_data.store).getCurrentTheme()?.is_block_theme === false, []);
+	const isClassicTheme = (0, import__wp_global_wp$1.useSelect)((select) => select(import__wp_global_wp.store).getCurrentTheme()?.is_block_theme === false, []);
 	const customizeFeature = isClassicTheme ? {
 		icon: layout_default,
-		title: (0, import_i18n.__)("Start customizing"),
-		description: (0, import_i18n.__)("Configure your site’s logo, header, menus, and more in the Customizer."),
+		title: (0, import__wp_global_wp$2.__)("Start customizing"),
+		description: (0, import__wp_global_wp$2.__)("Configure your site’s logo, header, menus, and more in the Customizer."),
 		ctaUrl: "/wp-admin/customize.php",
-		ctaLabel: (0, import_i18n.__)("Open the Customizer")
+		ctaLabel: (0, import__wp_global_wp$2.__)("Open the Customizer")
 	} : {
 		icon: layout_default,
-		title: (0, import_i18n.__)("Customize your entire site with block themes"),
-		description: (0, import_i18n.__)("Design everything on your site — from the header down to the footer, all using blocks and patterns."),
+		title: (0, import__wp_global_wp$2.__)("Customize your entire site with block themes"),
+		description: (0, import__wp_global_wp$2.__)("Design everything on your site — from the header down to the footer, all using blocks and patterns."),
 		ctaUrl: "/wp-admin/site-editor.php",
-		ctaLabel: (0, import_i18n.__)("Open site editor")
+		ctaLabel: (0, import__wp_global_wp$2.__)("Open site editor")
 	};
 	const stylesFeature = isClassicTheme ? {
 		icon: styles_default,
-		title: (0, import_i18n.__)("Discover a new way to build your site"),
-		description: (0, import_i18n.__)("There is a new kind of WordPress theme, called a block theme, that lets you build the site you’ve always wanted — with blocks and styles."),
+		title: (0, import__wp_global_wp$2.__)("Discover a new way to build your site"),
+		description: (0, import__wp_global_wp$2.__)("There is a new kind of WordPress theme, called a block theme, that lets you build the site you’ve always wanted — with blocks and styles."),
 		ctaUrl: "https://wordpress.org/documentation/article/block-themes/",
-		ctaLabel: (0, import_i18n.__)("Learn about block themes")
+		ctaLabel: (0, import__wp_global_wp$2.__)("Learn about block themes")
 	} : {
 		icon: styles_default,
-		title: (0, import_i18n.__)("Switch up your site’s look & feel with Styles"),
-		description: (0, import_i18n.__)("Tweak your site, or give it a whole new look! Get creative — how about a new color palette or font?"),
+		title: (0, import__wp_global_wp$2.__)("Switch up your site’s look & feel with Styles"),
+		description: (0, import__wp_global_wp$2.__)("Tweak your site, or give it a whole new look! Get creative — how about a new color palette or font?"),
 		ctaUrl: "/wp-admin/site-editor.php?p=%2Fstyles",
-		ctaLabel: (0, import_i18n.__)("Edit styles")
+		ctaLabel: (0, import__wp_global_wp$2.__)("Edit styles")
 	};
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Stack, {
+	return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(Stack, {
 		className: style_module_default.root,
 		direction: "column",
 		gap: "lg",
-		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Banner, {}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Stack, {
+		children: [/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Banner, {}), /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(Stack, {
 			className: style_module_default.columns,
 			children: [
-				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FeatureHighlight, {
+				/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(FeatureHighlight, {
 					icon: pencil_default,
-					title: (0, import_i18n.__)("Author rich content with blocks and patterns"),
-					description: (0, import_i18n.__)("Patterns are pre-configured block layouts. Use them to get inspired or create new pages in a flash."),
+					title: (0, import__wp_global_wp$2.__)("Author rich content with blocks and patterns"),
+					description: (0, import__wp_global_wp$2.__)("Patterns are pre-configured block layouts. Use them to get inspired or create new pages in a flash."),
 					ctaUrl: "/wp-admin/post-new.php?post_type=page",
-					ctaLabel: (0, import_i18n.__)("Add a new page")
+					ctaLabel: (0, import__wp_global_wp$2.__)("Add a new page")
 				}),
-				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FeatureHighlight, { ...customizeFeature }),
-				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FeatureHighlight, { ...stylesFeature })
+				/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(FeatureHighlight, { ...customizeFeature }),
+				/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(FeatureHighlight, { ...stylesFeature })
 			]
 		})]
 	});

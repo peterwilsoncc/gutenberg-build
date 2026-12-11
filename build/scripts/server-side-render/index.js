@@ -1,4 +1,4 @@
-(function(exports, _wordpress_element, _wordpress_i18n, _wordpress_components, _wordpress_data, _wordpress_compose, _wordpress_api_fetch, _wordpress_url, _wordpress_blocks, react_jsx_runtime) {
+(function(exports) {
 
 "use strict";
 // \0rolldown/runtime.js
@@ -8,6 +8,7 @@
 	var __getOwnPropNames = Object.getOwnPropertyNames;
 	var __getProtoOf = Object.getPrototypeOf;
 	var __hasOwnProp = Object.prototype.hasOwnProperty;
+	var __commonJSMin = (cb, mod) => () => (mod || (cb((mod = { exports: {} }).exports, mod, mod.exports), cb = null), mod.exports);
 	var __copyProps = (to, from, except, desc) => {
 		if (from && typeof from === "object" || typeof from === "function") {
 			for (let key of __getOwnPropNames(from)) {
@@ -27,9 +28,55 @@
 		enumerable: true
 	}) : target, mod));
 
-_wordpress_api_fetch = __toESM(_wordpress_api_fetch, 1);
+// \0wp-global:wp.element
+	var require__wp_global_wp$7 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+		module.exports = window.wp.element;
+	}));
+
+// \0wp-global:wp.i18n
+	var require__wp_global_wp$6 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+		module.exports = window.wp.i18n;
+	}));
+
+// \0wp-global:wp.components
+	var require__wp_global_wp$5 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+		module.exports = window.wp.components;
+	}));
+
+// \0wp-global:wp.data
+	var require__wp_global_wp$4 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+		module.exports = window.wp.data;
+	}));
+
+// \0wp-global:wp.compose
+	var require__wp_global_wp$3 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+		module.exports = window.wp.compose;
+	}));
+
+// \0wp-global:wp.apiFetch
+	var require__wp_global_wp$2 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+		module.exports = window.wp.apiFetch;
+	}));
+
+// \0wp-global:wp.url
+	var require__wp_global_wp$1 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+		module.exports = window.wp.url;
+	}));
+
+// \0wp-global:wp.blocks
+	var require__wp_global_wp = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+		module.exports = window.wp.blocks;
+	}));
 
 // packages/server-side-render/build-module/errors.mjs
+	var import__wp_global_wp$4 = require__wp_global_wp$7();
+	var import__wp_global_wp = require__wp_global_wp$6();
+	var import__wp_global_wp$1 = require__wp_global_wp$5();
+	var import__wp_global_wp$2 = require__wp_global_wp$4();
+	var import__wp_global_wp$3 = require__wp_global_wp$3();
+	var import__wp_global_wp$5 = /* @__PURE__ */ __toESM(require__wp_global_wp$2(), 1);
+	var import__wp_global_wp$6 = require__wp_global_wp$1();
+	var import__wp_global_wp$7 = require__wp_global_wp();
 	function parseErrorMessage(error) {
 		if (error?.code === "rest_invalid_param" && error.data?.params?.attributes && 1 === Object.values(error.data.params).length) return `Invalid attribute: ${error.data.params.attributes}`;
 		if (error instanceof Error) return error.message;
@@ -45,7 +92,7 @@ _wordpress_api_fetch = __toESM(_wordpress_api_fetch, 1);
 
 // packages/server-side-render/build-module/hook.mjs
 	function rendererPath(block, attributes = null, urlQueryArgs = {}) {
-		return (0, _wordpress_url.addQueryArgs)(`/wp/v2/block-renderer/${block}`, {
+		return (0, import__wp_global_wp$6.addQueryArgs)(`/wp/v2/block-renderer/${block}`, {
 			context: "edit",
 			...null !== attributes ? { attributes } : {},
 			...urlQueryArgs
@@ -96,19 +143,19 @@ _wordpress_api_fetch = __toESM(_wordpress_api_fetch, 1);
 	* @return The server-side render response object.
 	*/
 	function useServerSideRender(args) {
-		const [response, setResponse] = (0, _wordpress_element.useState)({ status: "idle" });
-		const shouldDebounceRef = (0, _wordpress_element.useRef)(false);
+		const [response, setResponse] = (0, import__wp_global_wp$4.useState)({ status: "idle" });
+		const shouldDebounceRef = (0, import__wp_global_wp$4.useRef)(false);
 		const { attributes, block, skipBlockSupportAttributes = false, httpMethod = "GET", urlQueryArgs } = args;
-		let sanitizedAttributes = attributes && (0, _wordpress_blocks.sanitizeBlockAttributes)(block, attributes);
+		let sanitizedAttributes = attributes && (0, import__wp_global_wp$7.sanitizeBlockAttributes)(block, attributes);
 		if (skipBlockSupportAttributes && sanitizedAttributes) sanitizedAttributes = removeBlockSupportAttributes(sanitizedAttributes);
 		const isPostRequest = "POST" === httpMethod;
 		const path = rendererPath(block, isPostRequest ? null : sanitizedAttributes, urlQueryArgs);
 		const body = isPostRequest ? JSON.stringify({ attributes: sanitizedAttributes ?? null }) : void 0;
-		(0, _wordpress_element.useEffect)(() => {
+		(0, import__wp_global_wp$4.useEffect)(() => {
 			const controller = new AbortController();
-			const debouncedFetch = (0, _wordpress_compose.debounce)(function() {
+			const debouncedFetch = (0, import__wp_global_wp$3.debounce)(function() {
 				setResponse({ status: "loading" });
-				(0, _wordpress_api_fetch.default)({
+				(0, import__wp_global_wp$5.default)({
 					path,
 					method: isPostRequest ? "POST" : "GET",
 					body,
@@ -143,36 +190,42 @@ _wordpress_api_fetch = __toESM(_wordpress_api_fetch, 1);
 		return response;
 	}
 
+// \0wp-global:ReactJSXRuntime
+	var require__wp_global_ReactJSXRuntime = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+		module.exports = window.ReactJSXRuntime;
+	}));
+
 // packages/server-side-render/build-module/server-side-render.mjs
+	var import__wp_global_ReactJSXRuntime = require__wp_global_ReactJSXRuntime();
 	const EMPTY_OBJECT = {};
 	function DefaultEmptyResponsePlaceholder({ className }) {
-		return /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.Placeholder, {
+		return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$1.Placeholder, {
 			className,
-			children: (0, _wordpress_i18n.__)("Block rendered as empty.")
+			children: (0, import__wp_global_wp.__)("Block rendered as empty.")
 		});
 	}
 	function DefaultErrorResponsePlaceholder({ message, className }) {
-		const errorMessage = (0, _wordpress_i18n.sprintf)(
+		const errorMessage = (0, import__wp_global_wp.sprintf)(
 			/** translators: %s: error message describing the problem */
-			(0, _wordpress_i18n.__)("Error loading block: %s"),
-			message || (0, _wordpress_i18n.__)("Unknown error")
+			(0, import__wp_global_wp.__)("Error loading block: %s"),
+			message || (0, import__wp_global_wp.__)("Unknown error")
 		);
-		return /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.Placeholder, {
+		return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$1.Placeholder, {
 			className,
 			children: errorMessage
 		});
 	}
 	function DefaultLoadingResponsePlaceholder({ children }) {
-		const [showLoader, setShowLoader] = (0, _wordpress_element.useState)(false);
-		(0, _wordpress_element.useEffect)(() => {
+		const [showLoader, setShowLoader] = (0, import__wp_global_wp$4.useState)(false);
+		(0, import__wp_global_wp$4.useEffect)(() => {
 			const timeout = setTimeout(() => {
 				setShowLoader(true);
 			}, 1e3);
 			return () => clearTimeout(timeout);
 		}, []);
-		return /* @__PURE__ */ (0, react_jsx_runtime.jsxs)("div", {
+		return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)("div", {
 			style: { position: "relative" },
-			children: [showLoader && /* @__PURE__ */ (0, react_jsx_runtime.jsx)("div", {
+			children: [showLoader && /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("div", {
 				style: {
 					position: "absolute",
 					top: "50%",
@@ -180,33 +233,33 @@ _wordpress_api_fetch = __toESM(_wordpress_api_fetch, 1);
 					marginTop: "-9px",
 					marginLeft: "-9px"
 				},
-				children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.Spinner, {})
-			}), /* @__PURE__ */ (0, react_jsx_runtime.jsx)("div", {
+				children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$1.Spinner, {})
+			}), /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("div", {
 				style: { opacity: showLoader ? "0.3" : 1 },
 				children
 			})]
 		});
 	}
 	function ServerSideRender(props) {
-		const prevContentRef = (0, _wordpress_element.useRef)("");
+		const prevContentRef = (0, import__wp_global_wp$4.useRef)("");
 		const { className, EmptyResponsePlaceholder = DefaultEmptyResponsePlaceholder, ErrorResponsePlaceholder = DefaultErrorResponsePlaceholder, LoadingResponsePlaceholder = DefaultLoadingResponsePlaceholder, ...restProps } = props;
 		const { content, status, error } = useServerSideRender(restProps);
-		(0, _wordpress_element.useEffect)(() => {
+		(0, import__wp_global_wp$4.useEffect)(() => {
 			if (content) prevContentRef.current = content;
 		}, [content]);
-		if (status === "loading") return /* @__PURE__ */ (0, react_jsx_runtime.jsx)(LoadingResponsePlaceholder, {
+		if (status === "loading") return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(LoadingResponsePlaceholder, {
 			...props,
-			children: !!prevContentRef.current && /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_element.RawHTML, {
+			children: !!prevContentRef.current && /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$4.RawHTML, {
 				className,
 				children: prevContentRef.current
 			})
 		});
-		if (status === "success" && !content) return /* @__PURE__ */ (0, react_jsx_runtime.jsx)(EmptyResponsePlaceholder, { ...props });
-		if (status === "error") return /* @__PURE__ */ (0, react_jsx_runtime.jsx)(ErrorResponsePlaceholder, {
+		if (status === "success" && !content) return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(EmptyResponsePlaceholder, { ...props });
+		if (status === "error") return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(ErrorResponsePlaceholder, {
 			message: error,
 			...props
 		});
-		return /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_element.RawHTML, {
+		return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$4.RawHTML, {
 			className,
 			children: content || ""
 		});
@@ -240,18 +293,18 @@ _wordpress_api_fetch = __toESM(_wordpress_api_fetch, 1);
 	* @return The rendered server-side content.
 	*/
 	function ServerSideRenderWithPostId({ urlQueryArgs = EMPTY_OBJECT, ...props }) {
-		const currentPostId = (0, _wordpress_data.useSelect)((select) => {
+		const currentPostId = (0, import__wp_global_wp$2.useSelect)((select) => {
 			const postId = select("core/editor")?.getCurrentPostId?.();
 			return postId && typeof postId === "number" ? postId : null;
 		}, []);
-		const newUrlQueryArgs = (0, _wordpress_element.useMemo)(() => {
+		const newUrlQueryArgs = (0, import__wp_global_wp$4.useMemo)(() => {
 			if (!currentPostId) return urlQueryArgs;
 			return {
 				post_id: currentPostId,
 				...urlQueryArgs
 			};
 		}, [currentPostId, urlQueryArgs]);
-		return /* @__PURE__ */ (0, react_jsx_runtime.jsx)(ServerSideRender, {
+		return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(ServerSideRender, {
 			urlQueryArgs: newUrlQueryArgs,
 			...props
 		});
@@ -277,5 +330,5 @@ exports.default = ServerSideRenderCompat;
 exports.useServerSideRender = useServerSideRender;
 (window.wp ||= {}).serverSideRender = exports.default;
 return exports;
-})({}, window.wp.element, window.wp.i18n, window.wp.components, window.wp.data, window.wp.compose, window.wp.apiFetch, window.wp.url, window.wp.blocks, window.ReactJSXRuntime);
+})({});
 //# sourceMappingURL=index.js.map

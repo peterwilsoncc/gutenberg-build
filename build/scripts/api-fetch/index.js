@@ -1,8 +1,23 @@
-(function(exports, _wordpress_i18n, _wordpress_private_apis, _wordpress_url) {
+(function(exports) {
 
 "use strict";
+// \0rolldown/runtime.js
+	var __commonJSMin = (cb, mod) => () => (mod || (cb((mod = { exports: {} }).exports, mod, mod.exports), cb = null), mod.exports);
+
+// \0wp-global:wp.i18n
+	var require__wp_global_wp$2 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+		module.exports = window.wp.i18n;
+	}));
+
+// \0wp-global:wp.privateApis
+	var require__wp_global_wp$1 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+		module.exports = window.wp.privateApis;
+	}));
+
 // packages/api-fetch/build-module/lock-unlock.mjs
-	const { lock, unlock } = (0, _wordpress_private_apis.__dangerousOptInToUnstableAPIsOnlyForCoreModules)("I acknowledge private features are not for use in themes or plugins and doing so will break in the next version of WordPress.", "@wordpress/api-fetch");
+	var import__wp_global_wp = require__wp_global_wp$2();
+	var import__wp_global_wp$2 = require__wp_global_wp$1();
+	const { lock, unlock } = (0, import__wp_global_wp$2.__dangerousOptInToUnstableAPIsOnlyForCoreModules)("I acknowledge private features are not for use in themes or plugins and doing so will break in the next version of WordPress.", "@wordpress/api-fetch");
 
 // packages/api-fetch/build-module/middlewares/nonce.mjs
 /**
@@ -68,7 +83,13 @@
 		});
 	};
 
+// \0wp-global:wp.url
+	var require__wp_global_wp = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+		module.exports = window.wp.url;
+	}));
+
 // packages/api-fetch/build-module/middlewares/preloading.mjs
+	var import__wp_global_wp$1 = require__wp_global_wp();
 	const ENABLE_MULTI_USE = Symbol("preloadingEnableMultiUse");
 	const CLEAR = Symbol("preloadingClear");
 	/**
@@ -76,7 +97,7 @@
 	* @return Preloading middleware.
 	*/
 	function createPreloadingMiddleware(preloadedData) {
-		const { OPTIONS = {}, ...GET } = Object.fromEntries(Object.entries(preloadedData).map(([path, data]) => [(0, _wordpress_url.normalizePath)(path), data]));
+		const { OPTIONS = {}, ...GET } = Object.fromEntries(Object.entries(preloadedData).map(([path, data]) => [(0, import__wp_global_wp$1.normalizePath)(path), data]));
 		const unusedGet = new Set(Object.keys(GET));
 		const unusedOptions = new Set(Object.keys(OPTIONS));
 		let multiUse = false;
@@ -84,12 +105,12 @@
 			const { parse = true } = options;
 			let rawPath = options.path;
 			if (!rawPath && options.url) {
-				const { rest_route: pathFromQuery, ...queryArgs } = (0, _wordpress_url.getQueryArgs)(options.url);
-				if (typeof pathFromQuery === "string") rawPath = (0, _wordpress_url.addQueryArgs)(pathFromQuery, queryArgs);
+				const { rest_route: pathFromQuery, ...queryArgs } = (0, import__wp_global_wp$1.getQueryArgs)(options.url);
+				if (typeof pathFromQuery === "string") rawPath = (0, import__wp_global_wp$1.addQueryArgs)(pathFromQuery, queryArgs);
 			}
 			if (typeof rawPath !== "string") return next(options);
 			const method = options.method || "GET";
-			const path = (0, _wordpress_url.normalizePath)(rawPath);
+			const path = (0, import__wp_global_wp$1.normalizePath)(rawPath);
 			if ("GET" === method && GET[path]) {
 				const data = GET[path];
 				if (!multiUse) delete GET[path];
@@ -154,8 +175,8 @@
 	*/
 	const modifyQuery = ({ path, url, ...options }, queryArgs) => ({
 		...options,
-		url: url && (0, _wordpress_url.addQueryArgs)(url, queryArgs),
-		path: path && (0, _wordpress_url.addQueryArgs)(path, queryArgs)
+		url: url && (0, import__wp_global_wp$1.addQueryArgs)(url, queryArgs),
+		path: path && (0, import__wp_global_wp$1.addQueryArgs)(path, queryArgs)
 	});
 	/**
 	* Duplicates parsing functionality from apiFetch.
@@ -264,8 +285,8 @@
 
 // packages/api-fetch/build-module/middlewares/user-locale.mjs
 	const userLocaleMiddleware = (options, next) => {
-		if (typeof options.url === "string" && !(0, _wordpress_url.hasQueryArg)(options.url, "_locale")) options.url = (0, _wordpress_url.addQueryArgs)(options.url, { _locale: "user" });
-		if (typeof options.path === "string" && !(0, _wordpress_url.hasQueryArg)(options.path, "_locale")) options.path = (0, _wordpress_url.addQueryArgs)(options.path, { _locale: "user" });
+		if (typeof options.url === "string" && !(0, import__wp_global_wp$1.hasQueryArg)(options.url, "_locale")) options.url = (0, import__wp_global_wp$1.addQueryArgs)(options.url, { _locale: "user" });
+		if (typeof options.path === "string" && !(0, import__wp_global_wp$1.hasQueryArg)(options.path, "_locale")) options.path = (0, import__wp_global_wp$1.addQueryArgs)(options.path, { _locale: "user" });
 		return next(options);
 	};
 
@@ -293,7 +314,7 @@
 		} catch {
 			throw {
 				code: "invalid_json",
-				message: (0, _wordpress_i18n.__)("The response is not a valid JSON response."),
+				message: (0, import__wp_global_wp.__)("The response is not a valid JSON response."),
 				data: {
 					status: response.status,
 					redirected: response.redirected
@@ -378,7 +399,7 @@
 			if (response.status >= 500 && response.status < 600 && attachmentId) return postProcess(attachmentId).catch(() => {
 				if (options.parse !== false) return Promise.reject({
 					code: "post_process",
-					message: (0, _wordpress_i18n.__)("Media upload failed. If this is a photo or a large image, please scale it down and try again.")
+					message: (0, import__wp_global_wp.__)("Media upload failed. If this is a photo or a large image, please scale it down and try again.")
 				});
 				return Promise.reject(response);
 			});
@@ -399,14 +420,14 @@
 	*/
 	const createThemePreviewMiddleware = (themePath) => (options, next) => {
 		if (typeof options.url === "string") {
-			const wpThemePreview = (0, _wordpress_url.getQueryArg)(options.url, "wp_theme_preview");
-			if (wpThemePreview === void 0) options.url = (0, _wordpress_url.addQueryArgs)(options.url, { wp_theme_preview: themePath });
-			else if (wpThemePreview === "") options.url = (0, _wordpress_url.removeQueryArgs)(options.url, "wp_theme_preview");
+			const wpThemePreview = (0, import__wp_global_wp$1.getQueryArg)(options.url, "wp_theme_preview");
+			if (wpThemePreview === void 0) options.url = (0, import__wp_global_wp$1.addQueryArgs)(options.url, { wp_theme_preview: themePath });
+			else if (wpThemePreview === "") options.url = (0, import__wp_global_wp$1.removeQueryArgs)(options.url, "wp_theme_preview");
 		}
 		if (typeof options.path === "string") {
-			const wpThemePreview = (0, _wordpress_url.getQueryArg)(options.path, "wp_theme_preview");
-			if (wpThemePreview === void 0) options.path = (0, _wordpress_url.addQueryArgs)(options.path, { wp_theme_preview: themePath });
-			else if (wpThemePreview === "") options.path = (0, _wordpress_url.removeQueryArgs)(options.path, "wp_theme_preview");
+			const wpThemePreview = (0, import__wp_global_wp$1.getQueryArg)(options.path, "wp_theme_preview");
+			if (wpThemePreview === void 0) options.path = (0, import__wp_global_wp$1.addQueryArgs)(options.path, { wp_theme_preview: themePath });
+			else if (wpThemePreview === "") options.path = (0, import__wp_global_wp$1.removeQueryArgs)(options.path, "wp_theme_preview");
 		}
 		return next(options);
 	};
@@ -483,11 +504,11 @@
 			if (err && err.name === "AbortError") throw err;
 			if (!globalThis.navigator.onLine) throw {
 				code: "offline_error",
-				message: (0, _wordpress_i18n.__)("Unable to connect. Please check your Internet connection.")
+				message: (0, import__wp_global_wp.__)("Unable to connect. Please check your Internet connection.")
 			};
 			throw {
 				code: "fetch_error",
-				message: (0, _wordpress_i18n.__)("Could not get a valid response from the server.")
+				message: (0, import__wp_global_wp.__)("Could not get a valid response from the server.")
 			};
 		});
 	};
@@ -541,5 +562,5 @@
 exports.default = apiFetch;
 (window.wp ||= {}).apiFetch = exports.default;
 return exports;
-})({}, window.wp.i18n, window.wp.privateApis, window.wp.url);
+})({});
 //# sourceMappingURL=index.js.map

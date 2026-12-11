@@ -1,8 +1,9 @@
-(function(exports, _wordpress_rich_text, _wordpress_i18n, _wordpress_hooks, _wordpress_data) {
+(function(exports) {
 
 "use strict";
 // \0rolldown/runtime.js
 	var __defProp = Object.defineProperty;
+	var __commonJSMin = (cb, mod) => () => (mod || (cb((mod = { exports: {} }).exports, mod, mod.exports), cb = null), mod.exports);
 	var __exportAll = (all, flags) => {
 		let target = Object.setPrototypeOf({}, null);
 		for (var name in all) {
@@ -17,8 +18,20 @@
 		return flags & 2 ? target : Object.preventExtensions(target);
 	};
 
+// \0wp-global:wp.richText
+	var require__wp_global_wp$3 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+		module.exports = window.wp.richText;
+	}));
+
+// \0wp-global:wp.i18n
+	var require__wp_global_wp$2 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+		module.exports = window.wp.i18n;
+	}));
+
 // packages/annotations/build-module/store/constants.mjs
-/**
+	var import__wp_global_wp$3 = require__wp_global_wp$3();
+	var import__wp_global_wp$2 = require__wp_global_wp$2();
+	/**
 	* The identifier for the data store.
 	*/
 	const STORE_NAME = "core/annotations";
@@ -41,7 +54,7 @@
 			if (end > record.text.length) end = record.text.length;
 			const className = ANNOTATION_ATTRIBUTE_PREFIX + annotation.source;
 			const id = ANNOTATION_ATTRIBUTE_PREFIX + annotation.id;
-			record = (0, _wordpress_rich_text.applyFormat)(record, {
+			record = (0, import__wp_global_wp$3.applyFormat)(record, {
 				type: FORMAT_NAME,
 				attributes: {
 					className,
@@ -93,7 +106,7 @@
 	}
 	const annotation = {
 		name: FORMAT_NAME,
-		title: (0, _wordpress_i18n.__)("Annotation"),
+		title: (0, import__wp_global_wp$2.__)("Annotation"),
 		tagName: "mark",
 		className: "annotation-text",
 		attributes: {
@@ -142,10 +155,22 @@
 
 // packages/annotations/build-module/format/index.mjs
 	const { name, ...settings } = annotation;
-	(0, _wordpress_rich_text.registerFormatType)(name, settings);
+	(0, import__wp_global_wp$3.registerFormatType)(name, settings);
+
+// \0wp-global:wp.hooks
+	var require__wp_global_wp$1 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+		module.exports = window.wp.hooks;
+	}));
+
+// \0wp-global:wp.data
+	var require__wp_global_wp = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+		module.exports = window.wp.data;
+	}));
 
 // packages/annotations/build-module/store/reducer.mjs
-/**
+	var import__wp_global_wp = require__wp_global_wp$1();
+	var import__wp_global_wp$1 = require__wp_global_wp();
+	/**
 	* Filters an array based on the predicate, but keeps the reference the same if
 	* the array hasn't changed.
 	*
@@ -261,7 +286,7 @@
 	* @param blockClientId The ID of the block to get the annotations for.
 	* @return The annotations applicable to this block.
 	*/
-	const __experimentalGetAnnotationsForBlock = (0, _wordpress_data.createSelector)((state, blockClientId) => {
+	const __experimentalGetAnnotationsForBlock = (0, import__wp_global_wp$1.createSelector)((state, blockClientId) => {
 		return (state?.[blockClientId] ?? []).filter((annotation) => {
 			return annotation.selector === "block";
 		});
@@ -281,7 +306,7 @@
 	* @param richTextIdentifier Unique identifier that identifies the given RichText.
 	* @return All the annotations relevant for the `RichText`.
 	*/
-	const __experimentalGetAnnotationsForRichText = (0, _wordpress_data.createSelector)((state, blockClientId, richTextIdentifier) => {
+	const __experimentalGetAnnotationsForRichText = (0, import__wp_global_wp$1.createSelector)((state, blockClientId, richTextIdentifier) => {
 		return (state?.[blockClientId] ?? []).filter((annotation) => {
 			return annotation.selector === "range" && richTextIdentifier === annotation.richTextIdentifier;
 		}).map((annotation) => {
@@ -420,12 +445,12 @@
 	*
 	* @see https://github.com/WordPress/gutenberg/blob/HEAD/packages/data/README.md#createReduxStore
 	*/
-	const store = (0, _wordpress_data.createReduxStore)(STORE_NAME, {
+	const store = (0, import__wp_global_wp$1.createReduxStore)(STORE_NAME, {
 		reducer: annotations,
 		selectors: selectors_exports,
 		actions: actions_exports
 	});
-	(0, _wordpress_data.register)(store);
+	(0, import__wp_global_wp$1.register)(store);
 
 // packages/annotations/build-module/block/index.mjs
 /**
@@ -435,18 +460,18 @@
 	* @return The enhanced component.
 	*/
 	const addAnnotationClassName = (OriginalComponent) => {
-		return (0, _wordpress_data.withSelect)((select, ownProps) => {
+		return (0, import__wp_global_wp$1.withSelect)((select, ownProps) => {
 			const { clientId, className } = ownProps;
 			return { className: select(store).__experimentalGetAnnotationsForBlock(clientId).map((annotation) => {
 				return "is-annotated-by-" + annotation.source;
 			}).concat(className || "").filter(Boolean).join(" ") };
 		})(OriginalComponent);
 	};
-	(0, _wordpress_hooks.addFilter)("editor.BlockListBlock", "core/annotations", addAnnotationClassName);
+	(0, import__wp_global_wp.addFilter)("editor.BlockListBlock", "core/annotations", addAnnotationClassName);
 
 exports.store = store;
 Object.defineProperty(exports, '__esModule', { value: true });
 (window.wp ||= {}).annotations = exports;
 return exports;
-})({}, window.wp.richText, window.wp.i18n, window.wp.hooks, window.wp.data);
+})({});
 //# sourceMappingURL=index.js.map

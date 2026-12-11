@@ -41,18 +41,18 @@ var __toESM = (mod, isNodeMode, target) => (target = mod != null ? __create(__ge
 	enumerable: true
 }) : target, mod));
 
-// \0wp-global:@wordpress/i18n
-var require_i18n = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+// \0wp-global:wp.i18n
+var require__wp_global_wp$17 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	module.exports = window.wp.i18n;
 }));
 
-// \0wp-global:react
-var require__wp_global_react = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+// \0wp-global:React
+var require__wp_global_React = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	module.exports = window.React;
 }));
 
 // node_modules/.store/@base-ui/utils@0.5.0-gGk-knFQOMLc7RquzpC70w/node_modules/@base-ui/utils/useRefWithInit.mjs
-var import__wp_global_react = /* @__PURE__ */ __toESM(require__wp_global_react(), 1);
+var import__wp_global_React = /* @__PURE__ */ __toESM(require__wp_global_React(), 1);
 const UNINITIALIZED = {};
 /**
 * A React.useRef() that is initialized with a function. Note that it accepts an optional
@@ -62,7 +62,7 @@ const UNINITIALIZED = {};
 *   const ref = useRefWithInit(sortColumns, columns)
 */
 function useRefWithInit(init, initArg) {
-	const ref = import__wp_global_react.useRef(UNINITIALIZED);
+	const ref = import__wp_global_React.useRef(UNINITIALIZED);
 	if (ref.current === UNINITIALIZED) ref.current = init(initArg);
 	return ref;
 }
@@ -153,7 +153,7 @@ function update(forkRef, refs) {
 }
 
 // node_modules/.store/@base-ui/utils@0.5.0-gGk-knFQOMLc7RquzpC70w/node_modules/@base-ui/utils/reactVersion.mjs
-const majorVersion$1 = parseInt(import__wp_global_react.version, 10);
+const majorVersion$1 = parseInt(import__wp_global_React.version, 10);
 function isReactVersionAtLeast(reactVersionToCheck) {
 	return majorVersion$1 >= reactVersionToCheck;
 }
@@ -163,7 +163,7 @@ function isReactVersionAtLeast(reactVersionToCheck) {
 * Extracts the `ref` from a React element, handling different React versions.
 */
 function getReactElementRef(element) {
-	if (!/*#__PURE__*/ import__wp_global_react.isValidElement(element)) return null;
+	if (!/*#__PURE__*/ import__wp_global_React.isValidElement(element)) return null;
 	const reactElement = element;
 	const propsWithRef = reactElement.props;
 	return (isReactVersionAtLeast(19) ? propsWithRef?.ref : reactElement.ref) ?? null;
@@ -443,8 +443,8 @@ const COMPONENT_IDENTIFIER_PATTERN = /^[A-Z][A-Za-z0-9$]*$/;
 const LOWERCASE_CHARACTER_PATTERN = /[a-z]/;
 function unwrapLazyRenderProp(render) {
 	if (render?.$$typeof !== REACT_LAZY_TYPE) return render;
-	const unwrapped = import__wp_global_react.Children.toArray(render)[0];
-	return /*#__PURE__*/ import__wp_global_react.isValidElement(unwrapped) ? unwrapped : render;
+	const unwrapped = import__wp_global_React.Children.toArray(render)[0];
+	return /*#__PURE__*/ import__wp_global_React.isValidElement(unwrapped) ? unwrapped : render;
 }
 function evaluateRenderProp(element, render, props, state) {
 	if (render) {
@@ -454,12 +454,12 @@ function evaluateRenderProp(element, render, props, state) {
 		}
 		const mergedProps = mergeProps(props, render.props);
 		mergedProps.ref = props.ref;
-		if (!/*#__PURE__*/ import__wp_global_react.isValidElement(render)) throw new Error([
+		if (!/*#__PURE__*/ import__wp_global_React.isValidElement(render)) throw new Error([
 			"Base UI: The `render` prop was provided an invalid React element as `React.isValidElement(render)` is `false`.",
 			"A valid React element must be provided to the `render` prop because it is cloned with props to replace the default element.",
 			"https://base-ui.com/r/invalid-render-prop"
 		].join("\n"));
-		return /*#__PURE__*/ import__wp_global_react.cloneElement(render, mergedProps);
+		return /*#__PURE__*/ import__wp_global_React.cloneElement(render, mergedProps);
 	}
 	return renderTag(element, props);
 }
@@ -471,21 +471,21 @@ function warnIfRenderPropLooksLikeComponent(renderFn) {
 	warn(`The \`render\` prop received a function named \`${functionName}\` that starts with an uppercase letter.`, "This usually means a React component was passed directly as `render={Component}`.", "Base UI calls `render` as a plain function, which can break the Rules of Hooks during reconciliation.", "If this is an intentional render callback, rename it to start with a lowercase letter.", "Use `render={<Component />}` or `render={(props) => <Component {...props} />}` instead.", "https://base-ui.com/r/invalid-render-prop");
 }
 function renderTag(Tag, props) {
-	if (Tag === "button") return /*#__PURE__*/ (0, import__wp_global_react.createElement)("button", {
+	if (Tag === "button") return /*#__PURE__*/ (0, import__wp_global_React.createElement)("button", {
 		type: "button",
 		...props,
 		key: props.key
 	});
-	if (Tag === "img") return /*#__PURE__*/ (0, import__wp_global_react.createElement)("img", {
+	if (Tag === "img") return /*#__PURE__*/ (0, import__wp_global_React.createElement)("img", {
 		alt: "",
 		...props,
 		key: props.key
 	});
-	return /*#__PURE__*/ import__wp_global_react.createElement(Tag, props);
+	return /*#__PURE__*/ import__wp_global_React.createElement(Tag, props);
 }
 
-// \0wp-global:react/jsx-runtime
-var require_jsx_runtime = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+// \0wp-global:ReactJSXRuntime
+var require__wp_global_ReactJSXRuntime = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	module.exports = window.ReactJSXRuntime;
 }));
 
@@ -498,7 +498,7 @@ var require_jsx_runtime = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 *
 * @see https://github.com/mui/material-ui/issues/41190#issuecomment-2040873379
 */
-const SafeReact = { ...import__wp_global_react };
+const SafeReact = { ...import__wp_global_React };
 
 // node_modules/.store/@base-ui/utils@0.5.0-gGk-knFQOMLc7RquzpC70w/node_modules/@base-ui/utils/useStableCallback.mjs
 const useInsertionEffect = SafeReact.useInsertionEffect;
@@ -536,10 +536,10 @@ function assertNotCalled() {
 
 // node_modules/.store/@base-ui/utils@0.5.0-gGk-knFQOMLc7RquzpC70w/node_modules/@base-ui/utils/useIsoLayoutEffect.mjs
 const noop = () => {};
-const useIsoLayoutEffect = typeof document !== "undefined" ? import__wp_global_react.useLayoutEffect : noop;
+const useIsoLayoutEffect = typeof document !== "undefined" ? import__wp_global_React.useLayoutEffect : noop;
 
-// \0wp-global:react-dom
-var require__wp_global_react_dom = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+// \0wp-global:ReactDOM
+var require__wp_global_ReactDOM = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	module.exports = window.ReactDOM;
 }));
 
@@ -548,7 +548,7 @@ var require__wp_global_react_dom = /* @__PURE__ */ __commonJSMin(((exports, modu
 * A React.useEffect equivalent that runs once, when the component is mounted.
 */
 function useOnMount(fn) {
-	import__wp_global_react.useEffect(fn, EMPTY_ARRAY$1);
+	import__wp_global_React.useEffect(fn, EMPTY_ARRAY$1);
 }
 
 // node_modules/.store/@base-ui/utils@0.5.0-gGk-knFQOMLc7RquzpC70w/node_modules/@base-ui/utils/useAnimationFrame.mjs
@@ -666,7 +666,7 @@ const startingStyle$2 = "data-starting-style";
 const endingStyle$2 = "data-ending-style";
 
 // node_modules/.store/@base-ui/react@1.9.0-_uE95PoFH9cb9dS8BL7S4g/node_modules/@base-ui/react/internals/useAnimationsFinished.mjs
-var import__wp_global_react_dom = /* @__PURE__ */ __toESM(require__wp_global_react_dom(), 1);
+var import__wp_global_ReactDOM = /* @__PURE__ */ __toESM(require__wp_global_ReactDOM(), 1);
 let pendingCallbacks = null;
 /**
 * Runs the callback in a synchronous flush before the browser paints, so that the
@@ -681,7 +681,7 @@ function flushBeforePaint(fn) {
 		pendingCallbacks = callbacks;
 		queueMicrotask(() => {
 			pendingCallbacks = null;
-			import__wp_global_react_dom.flushSync(() => {
+			import__wp_global_ReactDOM.flushSync(() => {
 				for (const callback of callbacks) callback();
 			});
 		});
@@ -707,7 +707,7 @@ function useAnimationsFinished(elementOrRef, waitForStartingStyleRemoved = false
 		const resolvedElement = element;
 		const done = () => {
 			if (!batch) {
-				import__wp_global_react_dom.flushSync(fnToExecute);
+				import__wp_global_ReactDOM.flushSync(fnToExecute);
 				return;
 			}
 			flushBeforePaint(() => {
@@ -761,7 +761,7 @@ function useOpenChangeComplete(parameters) {
 	const { enabled = true, open, ref, batch = false, onComplete: onCompleteParam } = parameters;
 	const onComplete = useStableCallback(onCompleteParam);
 	const runOnceAnimationsFinish = useAnimationsFinished(ref, open, batch);
-	import__wp_global_react.useEffect(() => {
+	import__wp_global_React.useEffect(() => {
 		if (!enabled) return;
 		const abortController = new AbortController();
 		runOnceAnimationsFinish(onComplete, abortController.signal);
@@ -796,8 +796,8 @@ const transitionStatusMapping = { transitionStatus(value) {
 *   `defaultOpen` popup on page load, SSR'd markup) doesn't animate in.
 */
 function useTransitionStatus(open, enableIdleState = false, deferEndingState = false, animateInitialOpen = false) {
-	const [transitionStatus, setTransitionStatus] = import__wp_global_react.useState(open && enableIdleState ? "idle" : void 0);
-	const [mounted, setMounted] = import__wp_global_react.useState(open && !animateInitialOpen);
+	const [transitionStatus, setTransitionStatus] = import__wp_global_React.useState(open && enableIdleState ? "idle" : void 0);
+	const [mounted, setMounted] = import__wp_global_React.useState(open && !animateInitialOpen);
 	if (open && !mounted) {
 		setMounted(true);
 		setTransitionStatus("starting");
@@ -908,13 +908,13 @@ function clsx() {
 	return n;
 }
 
-// \0wp-global:@wordpress/element
-var require_element = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+// \0wp-global:wp.element
+var require__wp_global_wp$16 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	module.exports = window.wp.element;
 }));
 
-// \0wp-global:@wordpress/warning
-var require_warning = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+// \0wp-global:wp.warning
+var require__wp_global_wp$15 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	module.exports = window.wp.warning;
 }));
 
@@ -1145,11 +1145,11 @@ const error = createLogOnce("error", "Base UI");
 
 // node_modules/.store/@base-ui/utils@0.5.0-gGk-knFQOMLc7RquzpC70w/node_modules/@base-ui/utils/useControlled.mjs
 function useControlled({ controlled, default: defaultProp, name, state = "value" }) {
-	const { current: isControlled } = import__wp_global_react.useRef(controlled !== void 0);
-	const [valueState, setValue] = import__wp_global_react.useState(() => defaultProp);
+	const { current: isControlled } = import__wp_global_React.useRef(controlled !== void 0);
+	const [valueState, setValue] = import__wp_global_React.useState(() => defaultProp);
 	const value = isControlled && controlled !== void 0 ? controlled : valueState;
 	{
-		import__wp_global_react.useEffect(() => {
+		import__wp_global_React.useEffect(() => {
 			if (isControlled !== (controlled !== void 0)) error([
 				`A component is changing the ${isControlled ? "" : "un"}controlled ${state} state of ${name} to be ${isControlled ? "un" : ""}controlled.`,
 				"Elements should not switch from uncontrolled to controlled (or vice versa).",
@@ -1162,12 +1162,12 @@ function useControlled({ controlled, default: defaultProp, name, state = "value"
 			name,
 			controlled
 		]);
-		const { current: defaultValue } = import__wp_global_react.useRef(defaultProp);
-		import__wp_global_react.useEffect(() => {
+		const { current: defaultValue } = import__wp_global_React.useRef(defaultProp);
+		import__wp_global_React.useEffect(() => {
 			if (!isControlled && serializeToDevModeString(defaultValue) !== serializeToDevModeString(defaultProp)) error([`A component is changing the default ${state} state of an uncontrolled ${name} after being initialized. To suppress this warning opt to use a controlled ${name}.`].join("\n"));
 		}, [defaultProp]);
 	}
-	return [value, import__wp_global_react.useCallback((newValue) => {
+	return [value, import__wp_global_React.useCallback((newValue) => {
 		if (!isControlled) setValue(newValue);
 	}, [])];
 }
@@ -1192,7 +1192,7 @@ function serializeToDevModeString(input) {
 }
 
 // node_modules/.store/@base-ui/react@1.9.0-_uE95PoFH9cb9dS8BL7S4g/node_modules/@base-ui/react/internals/composite/list/CompositeListContext.mjs
-const CompositeListContext = /*#__PURE__*/ import__wp_global_react.createContext({
+const CompositeListContext = /*#__PURE__*/ import__wp_global_React.createContext({
 	register: () => {},
 	unregister: () => {},
 	subscribeMapChange: () => () => {},
@@ -1200,24 +1200,24 @@ const CompositeListContext = /*#__PURE__*/ import__wp_global_react.createContext
 });
 CompositeListContext.displayName = "CompositeListContext";
 function useCompositeListContext() {
-	return import__wp_global_react.useContext(CompositeListContext);
+	return import__wp_global_React.useContext(CompositeListContext);
 }
 
 // node_modules/.store/@base-ui/react@1.9.0-_uE95PoFH9cb9dS8BL7S4g/node_modules/@base-ui/react/internals/composite/list/CompositeList.mjs
-var import_jsx_runtime = require_jsx_runtime();
+var import__wp_global_ReactJSXRuntime = require__wp_global_ReactJSXRuntime();
 /**
 * Provides context for a list of items in a composite component.
 */
 function CompositeList(props) {
 	const { children, elementsRef, labelsRef, onMapChange: onMapChangeProp } = props;
 	const onMapChange = useStableCallback(onMapChangeProp);
-	const [, setMapTick] = import__wp_global_react.useState(0);
+	const [, setMapTick] = import__wp_global_React.useState(0);
 	const listeners = useRefWithInit(createListeners).current;
 	const map = useRefWithInit(createMap).current;
-	const nextIndexRef = import__wp_global_react.useRef(0);
-	const isDirtyRef = import__wp_global_react.useRef(true);
-	const itemsRef = import__wp_global_react.useRef(null);
-	const mutationObserverRef = import__wp_global_react.useRef(null);
+	const nextIndexRef = import__wp_global_React.useRef(0);
+	const isDirtyRef = import__wp_global_React.useRef(true);
+	const itemsRef = import__wp_global_React.useRef(null);
+	const mutationObserverRef = import__wp_global_React.useRef(null);
 	const scheduleMapUpdate = useStableCallback(() => {
 		if (isDirtyRef.current) return;
 		isDirtyRef.current = true;
@@ -1312,7 +1312,7 @@ function CompositeList(props) {
 			listeners.delete(fn);
 		};
 	});
-	const contextValue = import__wp_global_react.useMemo(() => ({
+	const contextValue = import__wp_global_React.useMemo(() => ({
 		register,
 		unregister,
 		subscribeMapChange,
@@ -1323,7 +1323,7 @@ function CompositeList(props) {
 		subscribeMapChange,
 		nextIndexRef
 	]);
-	return /*#__PURE__*/ (0, import_jsx_runtime.jsx)(CompositeListContext.Provider, {
+	return /*#__PURE__*/ (0, import__wp_global_ReactJSXRuntime.jsx)(CompositeListContext.Provider, {
 		value: contextValue,
 		children
 	});
@@ -1383,8 +1383,8 @@ function sortByDocumentPosition(a, b) {
 * Returns a function that forces a rerender.
 */
 function useForcedRerendering() {
-	const [, setState] = import__wp_global_react.useState({});
-	return import__wp_global_react.useCallback(() => {
+	const [, setState] = import__wp_global_React.useState({});
+	return import__wp_global_React.useCallback(() => {
 		setState({});
 	}, []);
 }
@@ -1392,10 +1392,10 @@ function useForcedRerendering() {
 // node_modules/.store/@base-ui/utils@0.5.0-gGk-knFQOMLc7RquzpC70w/node_modules/@base-ui/utils/useId.mjs
 let globalId = 0;
 function useGlobalId(idOverride, prefix = "mui") {
-	const defaultId = import__wp_global_react.useRef(void 0);
+	const defaultId = import__wp_global_React.useRef(void 0);
 	const forceRerender = useForcedRerendering();
 	const id = idOverride ?? defaultId.current;
-	import__wp_global_react.useEffect(() => {
+	import__wp_global_React.useEffect(() => {
 		if (defaultId.current == null) {
 			globalId += 1;
 			defaultId.current = `${prefix}-${globalId}`;
@@ -1512,7 +1512,7 @@ function useCollapsibleRoot(parameters) {
 	});
 	const { mounted, setMounted, transitionStatus } = useTransitionStatus(open, true, true);
 	const defaultPanelId = useBaseUiId();
-	const [registeredPanelId, setPanelIdState] = import__wp_global_react.useState();
+	const [registeredPanelId, setPanelIdState] = import__wp_global_React.useState();
 	const panelId = registeredPanelId === null ? void 0 : registeredPanelId ?? defaultPanelId;
 	const handleTrigger = useStableCallback((event) => {
 		const nextOpen = !open;
@@ -1521,7 +1521,7 @@ function useCollapsibleRoot(parameters) {
 		if (eventDetails.isCanceled) return;
 		setOpen(nextOpen);
 	});
-	return import__wp_global_react.useMemo(() => ({
+	return import__wp_global_React.useMemo(() => ({
 		defaultPanelId,
 		disabled,
 		handleTrigger,
@@ -1547,10 +1547,10 @@ function useCollapsibleRoot(parameters) {
 }
 
 // node_modules/.store/@base-ui/react@1.9.0-_uE95PoFH9cb9dS8BL7S4g/node_modules/@base-ui/react/collapsible/root/CollapsibleRootContext.mjs
-const CollapsibleRootContext = /*#__PURE__*/ import__wp_global_react.createContext(void 0);
+const CollapsibleRootContext = /*#__PURE__*/ import__wp_global_React.createContext(void 0);
 CollapsibleRootContext.displayName = "CollapsibleRootContext";
 function useCollapsibleRootContext() {
-	const context = import__wp_global_react.useContext(CollapsibleRootContext);
+	const context = import__wp_global_React.useContext(CollapsibleRootContext);
 	if (context === void 0) throw new Error("Base UI: CollapsibleRootContext is missing. Collapsible parts must be placed within <Collapsible.Root>.");
 	return context;
 }
@@ -1562,8 +1562,8 @@ function useCollapsibleRootContext() {
 function useCompositeListItem(params = {}) {
 	const { guess, label, metadata, textRef, index: externalIndex } = params;
 	const { register, unregister, subscribeMapChange, nextIndexRef } = useCompositeListContext();
-	const indexRef = import__wp_global_react.useRef(-1);
-	const [internalIndex, setInternalIndex] = import__wp_global_react.useState(externalIndex == null && guess ? () => {
+	const indexRef = import__wp_global_React.useRef(-1);
+	const [internalIndex, setInternalIndex] = import__wp_global_React.useState(externalIndex == null && guess ? () => {
 		if (indexRef.current === -1) {
 			const newIndex = nextIndexRef.current;
 			nextIndexRef.current += 1;
@@ -1572,8 +1572,8 @@ function useCompositeListItem(params = {}) {
 		return indexRef.current;
 	} : -1);
 	const index = externalIndex ?? internalIndex;
-	const componentRef = import__wp_global_react.useRef(null);
-	const ref = import__wp_global_react.useCallback((node) => {
+	const componentRef = import__wp_global_React.useRef(null);
+	const ref = import__wp_global_React.useCallback((node) => {
 		const previousNode = componentRef.current;
 		if (previousNode) unregister(previousNode);
 		componentRef.current = node;
@@ -1754,10 +1754,10 @@ function getFrameElement(win) {
 }
 
 // node_modules/.store/@base-ui/react@1.9.0-_uE95PoFH9cb9dS8BL7S4g/node_modules/@base-ui/react/internals/composite/root/CompositeRootContext.mjs
-const CompositeRootContext = /*#__PURE__*/ import__wp_global_react.createContext(void 0);
+const CompositeRootContext = /*#__PURE__*/ import__wp_global_React.createContext(void 0);
 CompositeRootContext.displayName = "CompositeRootContext";
 function useCompositeRootContext(optional = false) {
-	const context = import__wp_global_react.useContext(CompositeRootContext);
+	const context = import__wp_global_React.useContext(CompositeRootContext);
 	if (context === void 0 && !optional) throw new Error("Base UI: CompositeRootContext is missing. Composite parts must be placed within <Composite.Root>.");
 	return context;
 }
@@ -1767,7 +1767,7 @@ function useFocusableWhenDisabled(parameters) {
 	const { focusableWhenDisabled, disabled, composite = false, tabIndex: tabIndexProp = 0, isNativeButton } = parameters;
 	const isFocusableComposite = composite && focusableWhenDisabled !== false;
 	const isNonFocusableComposite = composite && focusableWhenDisabled === false;
-	return { props: import__wp_global_react.useMemo(() => {
+	return { props: import__wp_global_React.useMemo(() => {
 		const additionalProps = { onKeyDown(event) {
 			if (disabled && focusableWhenDisabled && event.key !== "Tab") event.preventDefault();
 		} };
@@ -1822,7 +1822,7 @@ function dispatchClickWithModifiers(target, sourceEvent, { detail = 0, pointerTy
 // node_modules/.store/@base-ui/react@1.9.0-_uE95PoFH9cb9dS8BL7S4g/node_modules/@base-ui/react/internals/use-button/useButton.mjs
 function useButton(parameters = {}) {
 	const { disabled = false, focusableWhenDisabled, tabIndex = 0, native: isNativeButton = true, composite: compositeProp } = parameters;
-	const elementRef = import__wp_global_react.useRef(null);
+	const elementRef = import__wp_global_React.useRef(null);
 	const compositeRootContext = useCompositeRootContext(true);
 	const isCompositeItem = compositeProp ?? compositeRootContext !== void 0;
 	const { props: focusableWhenDisabledProps } = useFocusableWhenDisabled({
@@ -1832,7 +1832,7 @@ function useButton(parameters = {}) {
 		tabIndex,
 		isNativeButton
 	});
-	import__wp_global_react.useEffect(() => {
+	import__wp_global_React.useEffect(() => {
 		if (!elementRef.current) return;
 		const isButtonTag = isButtonElement(elementRef.current);
 		if (isNativeButton) {
@@ -1845,7 +1845,7 @@ function useButton(parameters = {}) {
 			error(`A component that acts as a button expected a non-<button> because the \`nativeButton\` prop is false. Rendering a <button> keeps native behavior while Base UI applies non-native attributes and handlers, which can add unintended extra attributes (such as \`role\` or \`aria-disabled\`). Use a non-<button> in the \`render\` prop, or set \`nativeButton\` to \`true\`.${ownerStackMessage}`);
 		}
 	}, [isNativeButton]);
-	const updateDisabled = import__wp_global_react.useCallback(() => {
+	const updateDisabled = import__wp_global_React.useCallback(() => {
 		const element = elementRef.current;
 		if (!isButtonElement(element)) return;
 		if (isCompositeItem && disabled && focusableWhenDisabledProps.disabled === void 0 && element.disabled) element.disabled = false;
@@ -1856,7 +1856,7 @@ function useButton(parameters = {}) {
 	]);
 	useIsoLayoutEffect(updateDisabled, [updateDisabled]);
 	return {
-		getButtonProps: import__wp_global_react.useCallback((externalProps = {}) => {
+		getButtonProps: import__wp_global_React.useCallback((externalProps = {}) => {
 			const { onClick: externalOnClick, onMouseDown: externalOnMouseDown, onKeyUp: externalOnKeyUp, onKeyDown: externalOnKeyDown, onPointerDown: externalOnPointerDown, ...otherExternalProps } = externalProps;
 			return mergeProps({
 				onClick(event) {
@@ -1985,15 +1985,15 @@ const EMPTY_DIMENSIONS = {
 };
 function useCollapsiblePanel(parameters) {
 	const { externalRef, hiddenUntilFound, id: idParam, keepMounted, mounted, onOpenChange, open, setMounted, setOpen, transitionStatus } = parameters;
-	const panelRef = import__wp_global_react.useRef(null);
-	const animationTypeRef = import__wp_global_react.useRef(null);
-	const [dimensions, setDimensionsUnwrapped] = import__wp_global_react.useState(EMPTY_DIMENSIONS);
-	const lastMeasuredDimensionsRef = import__wp_global_react.useRef(EMPTY_DIMENSIONS);
-	const shouldSkipNextOpenRef = import__wp_global_react.useRef(false);
-	const shouldPreventMountAnimationRef = import__wp_global_react.useRef(open);
-	const shouldPreventActivityResumeAnimationRef = import__wp_global_react.useRef(false);
-	const [forcePanelIdle, setForcePanelIdle] = import__wp_global_react.useState(false);
-	const pendingTemporaryStyleRestoreRef = import__wp_global_react.useRef(null);
+	const panelRef = import__wp_global_React.useRef(null);
+	const animationTypeRef = import__wp_global_React.useRef(null);
+	const [dimensions, setDimensionsUnwrapped] = import__wp_global_React.useState(EMPTY_DIMENSIONS);
+	const lastMeasuredDimensionsRef = import__wp_global_React.useRef(EMPTY_DIMENSIONS);
+	const shouldSkipNextOpenRef = import__wp_global_React.useRef(false);
+	const shouldPreventMountAnimationRef = import__wp_global_React.useRef(open);
+	const shouldPreventActivityResumeAnimationRef = import__wp_global_React.useRef(false);
+	const [forcePanelIdle, setForcePanelIdle] = import__wp_global_React.useState(false);
+	const pendingTemporaryStyleRestoreRef = import__wp_global_React.useRef(null);
 	const mergedPanelRef = useMergedRefs(externalRef, panelRef);
 	const latestOpenRef = useValueAsRef(open);
 	const runOnceCloseAnimationsFinish = useAnimationsFinished(panelRef);
@@ -2024,7 +2024,7 @@ function useCollapsiblePanel(parameters) {
 		if (!forcePanelIdle || transitionStatus === "starting") return;
 		setForcePanelIdle(false);
 	}, [forcePanelIdle, transitionStatus]);
-	import__wp_global_react.useEffect(() => {
+	import__wp_global_React.useEffect(() => {
 		return () => {
 			markActivityResumeAnimationSuppressed();
 			restorePendingTemporaryStyle();
@@ -2113,7 +2113,7 @@ function useCollapsiblePanel(parameters) {
 			setDimensions(EMPTY_DIMENSIONS, false);
 		}
 	});
-	import__wp_global_react.useEffect(() => {
+	import__wp_global_React.useEffect(() => {
 		if (open || !mounted || panelTransitionStatus !== "ending") return;
 		if (!panelRef.current) {
 			setMounted(false);
@@ -2148,7 +2148,7 @@ function useCollapsiblePanel(parameters) {
 		if (!panel || !hiddenUntilFound || !hidden) return;
 		panel.setAttribute("hidden", "until-found");
 	}, [hidden, hiddenUntilFound]);
-	import__wp_global_react.useEffect(function registerBeforeMatchListener() {
+	import__wp_global_React.useEffect(function registerBeforeMatchListener() {
 		const panel = panelRef.current;
 		if (!panel) return;
 		const revealDecisionTimeout = Timeout.create();
@@ -2739,7 +2739,7 @@ function isHoverOpenEvent(openEventType) {
 }
 
 // node_modules/.store/@base-ui/react@1.9.0-_uE95PoFH9cb9dS8BL7S4g/node_modules/@base-ui/react/floating-ui-react/components/FloatingDelayGroup.mjs
-const FloatingDelayGroupContext = /*#__PURE__*/ import__wp_global_react.createContext({
+const FloatingDelayGroupContext = /*#__PURE__*/ import__wp_global_React.createContext({
 	hasProvider: false,
 	timeoutMs: 0,
 	delayRef: { current: 0 },
@@ -2761,9 +2761,9 @@ function resetDelayRef(delayRef, initialDelayRef) {
 function useDelayGroup(store, options = { open: false }) {
 	const { open } = options;
 	const floatingId = store.useState("floatingId");
-	const { currentIdRef, delayRef, timeoutMs, initialDelayRef, currentContextRef, hasProvider, timeout } = import__wp_global_react.useContext(FloatingDelayGroupContext);
-	const [isInstantPhase, setIsInstantPhase] = import__wp_global_react.useState(false);
-	const openRef = import__wp_global_react.useRef(open);
+	const { currentIdRef, delayRef, timeoutMs, initialDelayRef, currentContextRef, hasProvider, timeout } = import__wp_global_React.useContext(FloatingDelayGroupContext);
+	const [isInstantPhase, setIsInstantPhase] = import__wp_global_React.useState(false);
+	const openRef = import__wp_global_React.useRef(open);
 	useIsoLayoutEffect(() => {
 		openRef.current = open;
 	}, [open]);
@@ -2851,7 +2851,7 @@ function useDelayGroup(store, options = { open: false }) {
 		initialDelayRef,
 		timeout
 	]);
-	return import__wp_global_react.useMemo(() => ({
+	return import__wp_global_React.useMemo(() => ({
 		activeIdRef: currentIdRef,
 		hasProvider,
 		delayRef,
@@ -2904,8 +2904,8 @@ const visuallyHiddenInput = {
 /**
 * @internal
 */
-const FocusGuard = /*#__PURE__*/ import__wp_global_react.forwardRef(function FocusGuard(props, ref) {
-	const [role, setRole] = import__wp_global_react.useState();
+const FocusGuard = /*#__PURE__*/ import__wp_global_React.forwardRef(function FocusGuard(props, ref) {
+	const [role, setRole] = import__wp_global_React.useState();
 	useIsoLayoutEffect(() => {
 		if (voiceOver && webkit) setRole("button");
 	}, []);
@@ -2913,7 +2913,7 @@ const FocusGuard = /*#__PURE__*/ import__wp_global_react.forwardRef(function Foc
 		tabIndex: 0,
 		role
 	};
-	return /*#__PURE__*/ (0, import_jsx_runtime.jsx)("span", {
+	return /*#__PURE__*/ (0, import__wp_global_ReactJSXRuntime.jsx)("span", {
 		...props,
 		ref,
 		style: visuallyHidden,
@@ -3413,20 +3413,20 @@ const ownerVisuallyHidden = {
 };
 
 // node_modules/.store/@base-ui/react@1.9.0-_uE95PoFH9cb9dS8BL7S4g/node_modules/@base-ui/react/floating-ui-react/components/FloatingPortal.mjs
-const PortalContext = /*#__PURE__*/ import__wp_global_react.createContext(null);
+const PortalContext = /*#__PURE__*/ import__wp_global_React.createContext(null);
 PortalContext.displayName = "PortalContext";
-const usePortalContext = () => import__wp_global_react.useContext(PortalContext);
+const usePortalContext = () => import__wp_global_React.useContext(PortalContext);
 const attr = createAttribute("portal");
 function useFloatingPortalNode(props = {}) {
 	const { ref, container: containerProp, componentProps = EMPTY_OBJECT, elementProps } = props;
 	const uniqueId = useId$9();
 	const parentPortalNode = usePortalContext()?.portalNode;
-	const [containerElement, setContainerElement] = import__wp_global_react.useState(null);
-	const [portalNode, setPortalNode] = import__wp_global_react.useState(null);
+	const [containerElement, setContainerElement] = import__wp_global_React.useState(null);
+	const [portalNode, setPortalNode] = import__wp_global_React.useState(null);
 	const setPortalNodeRef = useStableCallback((node) => {
 		if (node !== null) setPortalNode(node);
 	});
-	const containerRef = import__wp_global_react.useRef(null);
+	const containerRef = import__wp_global_React.useRef(null);
 	useIsoLayoutEffect(() => {
 		if (containerProp === null) {
 			if (containerRef.current) {
@@ -3458,10 +3458,10 @@ function useFloatingPortalNode(props = {}) {
 			[attr]: ""
 		}, elementProps]
 	});
-	const portalSubtree = containerElement && portalElement ? /*#__PURE__*/ import__wp_global_react_dom.createPortal(portalElement, containerElement) : null;
+	const portalSubtree = containerElement && portalElement ? /*#__PURE__*/ import__wp_global_ReactDOM.createPortal(portalElement, containerElement) : null;
 	return {
 		node: portalNode,
-		nodeId: /*#__PURE__*/ import__wp_global_react.isValidElement(portalElement) ? portalElement.props.id : void 0,
+		nodeId: /*#__PURE__*/ import__wp_global_React.isValidElement(portalElement) ? portalElement.props.id : void 0,
 		subtree: portalSubtree
 	};
 }
@@ -3474,7 +3474,7 @@ function useFloatingPortalNode(props = {}) {
 * @see https://floating-ui.com/docs/FloatingPortal
 * @internal
 */
-const FloatingPortal = /*#__PURE__*/ import__wp_global_react.forwardRef(function FloatingPortal(componentProps, forwardedRef) {
+const FloatingPortal = /*#__PURE__*/ import__wp_global_React.forwardRef(function FloatingPortal(componentProps, forwardedRef) {
 	const { render, className, style, children, container, portalOwnerRole, ...elementProps } = componentProps;
 	const { node: portalNode, nodeId: portalNodeId, subtree: portalSubtree } = useFloatingPortalNode({
 		container,
@@ -3482,16 +3482,16 @@ const FloatingPortal = /*#__PURE__*/ import__wp_global_react.forwardRef(function
 		componentProps,
 		elementProps
 	});
-	const beforeOutsideRef = import__wp_global_react.useRef(null);
-	const afterOutsideRef = import__wp_global_react.useRef(null);
-	const beforeInsideRef = import__wp_global_react.useRef(null);
-	const afterInsideRef = import__wp_global_react.useRef(null);
-	const [focusManagerState, setFocusManagerState] = import__wp_global_react.useState(null);
-	const focusInsideDisabledRef = import__wp_global_react.useRef(false);
+	const beforeOutsideRef = import__wp_global_React.useRef(null);
+	const afterOutsideRef = import__wp_global_React.useRef(null);
+	const beforeInsideRef = import__wp_global_React.useRef(null);
+	const afterInsideRef = import__wp_global_React.useRef(null);
+	const [focusManagerState, setFocusManagerState] = import__wp_global_React.useState(null);
+	const focusInsideDisabledRef = import__wp_global_React.useRef(false);
 	const modal = focusManagerState?.modal;
 	const open = focusManagerState?.open;
 	const shouldRenderGuards = !!focusManagerState && !focusManagerState.modal && focusManagerState.open && !!portalNode;
-	import__wp_global_react.useEffect(() => {
+	import__wp_global_React.useEffect(() => {
 		if (!portalNode || modal) return;
 		function onFocus(event) {
 			if (portalNode && event.relatedTarget && isOutsideEvent(event)) {
@@ -3513,7 +3513,7 @@ const FloatingPortal = /*#__PURE__*/ import__wp_global_react.forwardRef(function
 		enableFocusInside(portalNode);
 		focusInsideDisabledRef.current = false;
 	}, [open, portalNode]);
-	const portalContextValue = import__wp_global_react.useMemo(() => ({
+	const portalContextValue = import__wp_global_React.useMemo(() => ({
 		beforeOutsideRef,
 		afterOutsideRef,
 		beforeInsideRef,
@@ -3521,10 +3521,10 @@ const FloatingPortal = /*#__PURE__*/ import__wp_global_react.forwardRef(function
 		portalNode,
 		setFocusManagerState
 	}), [portalNode]);
-	return /*#__PURE__*/ (0, import_jsx_runtime.jsxs)(import__wp_global_react.Fragment, { children: [portalSubtree, /*#__PURE__*/ (0, import_jsx_runtime.jsxs)(PortalContext.Provider, {
+	return /*#__PURE__*/ (0, import__wp_global_ReactJSXRuntime.jsxs)(import__wp_global_React.Fragment, { children: [portalSubtree, /*#__PURE__*/ (0, import__wp_global_ReactJSXRuntime.jsxs)(PortalContext.Provider, {
 		value: portalContextValue,
 		children: [
-			shouldRenderGuards && portalNode && /*#__PURE__*/ (0, import_jsx_runtime.jsx)(FocusGuard, {
+			shouldRenderGuards && portalNode && /*#__PURE__*/ (0, import__wp_global_ReactJSXRuntime.jsx)(FocusGuard, {
 				"data-type": "outside",
 				ref: beforeOutsideRef,
 				onFocus: (event) => {
@@ -3535,13 +3535,13 @@ const FloatingPortal = /*#__PURE__*/ import__wp_global_react.forwardRef(function
 					}
 				}
 			}),
-			shouldRenderGuards && portalNode && /*#__PURE__*/ (0, import_jsx_runtime.jsx)("span", {
+			shouldRenderGuards && portalNode && /*#__PURE__*/ (0, import__wp_global_ReactJSXRuntime.jsx)("span", {
 				role: portalOwnerRole,
 				"aria-owns": portalNodeId,
 				style: ownerVisuallyHidden
 			}),
-			portalNode && /*#__PURE__*/ import__wp_global_react_dom.createPortal(children, portalNode),
-			shouldRenderGuards && portalNode && /*#__PURE__*/ (0, import_jsx_runtime.jsx)(FocusGuard, {
+			portalNode && /*#__PURE__*/ import__wp_global_ReactDOM.createPortal(children, portalNode),
+			shouldRenderGuards && portalNode && /*#__PURE__*/ (0, import__wp_global_ReactJSXRuntime.jsx)(FocusGuard, {
 				"data-type": "outside",
 				ref: afterOutsideRef,
 				onFocus: (event) => {
@@ -3593,16 +3593,16 @@ var FloatingTreeStore = class {
 };
 
 // node_modules/.store/@base-ui/react@1.9.0-_uE95PoFH9cb9dS8BL7S4g/node_modules/@base-ui/react/floating-ui-react/components/FloatingTree.mjs
-const FloatingNodeContext = /*#__PURE__*/ import__wp_global_react.createContext(null);
+const FloatingNodeContext = /*#__PURE__*/ import__wp_global_React.createContext(null);
 FloatingNodeContext.displayName = "FloatingNodeContext";
-const FloatingTreeContext = /*#__PURE__*/ import__wp_global_react.createContext(null);
+const FloatingTreeContext = /*#__PURE__*/ import__wp_global_React.createContext(null);
 FloatingTreeContext.displayName = "FloatingTreeContext";
-const useFloatingParentNodeId = () => import__wp_global_react.useContext(FloatingNodeContext)?.id || null;
+const useFloatingParentNodeId = () => import__wp_global_React.useContext(FloatingNodeContext)?.id || null;
 /**
 * Returns the nearest floating tree context, if available.
 */
 const useFloatingTree = (externalTree) => {
-	const contextTree = import__wp_global_react.useContext(FloatingTreeContext);
+	const contextTree = import__wp_global_React.useContext(FloatingTreeContext);
 	return externalTree ?? contextTree;
 };
 /**
@@ -3638,8 +3638,8 @@ function useFloatingNodeId(externalTree) {
 function FloatingNode(props) {
 	const { children, id } = props;
 	const parentId = useFloatingParentNodeId();
-	return /*#__PURE__*/ (0, import_jsx_runtime.jsx)(FloatingNodeContext.Provider, {
-		value: import__wp_global_react.useMemo(() => ({
+	return /*#__PURE__*/ (0, import__wp_global_ReactJSXRuntime.jsx)(FloatingNodeContext.Provider, {
+		value: import__wp_global_React.useMemo(() => ({
 			id,
 			parentId
 		}), [id, parentId]),
@@ -3660,7 +3660,7 @@ function FloatingNode(props) {
 function FloatingTree(props) {
 	const { children, externalTree } = props;
 	const tree = useRefWithInit(() => externalTree ?? new FloatingTreeStore()).current;
-	return /*#__PURE__*/ (0, import_jsx_runtime.jsx)(FloatingTreeContext.Provider, {
+	return /*#__PURE__*/ (0, import__wp_global_ReactJSXRuntime.jsx)(FloatingTreeContext.Provider, {
 		value: tree,
 		children
 	});
@@ -3738,14 +3738,14 @@ function FloatingFocusManager(props) {
 	const openRef = useValueAsRef(open);
 	const tree = useFloatingTree(externalTree);
 	const portalContext = usePortalContext();
-	const preventReturnFocusRef = import__wp_global_react.useRef(false);
-	const isPointerDownRef = import__wp_global_react.useRef(false);
-	const pointerDownOutsideRef = import__wp_global_react.useRef(false);
-	const lastFocusedTabbableRef = import__wp_global_react.useRef(null);
-	const closeTypeRef = import__wp_global_react.useRef("");
-	const lastInteractionTypeRef = import__wp_global_react.useRef("");
-	const beforeGuardRef = import__wp_global_react.useRef(null);
-	const afterGuardRef = import__wp_global_react.useRef(null);
+	const preventReturnFocusRef = import__wp_global_React.useRef(false);
+	const isPointerDownRef = import__wp_global_React.useRef(false);
+	const pointerDownOutsideRef = import__wp_global_React.useRef(false);
+	const lastFocusedTabbableRef = import__wp_global_React.useRef(null);
+	const closeTypeRef = import__wp_global_React.useRef("");
+	const lastInteractionTypeRef = import__wp_global_React.useRef("");
+	const beforeGuardRef = import__wp_global_React.useRef(null);
+	const afterGuardRef = import__wp_global_React.useRef(null);
 	const mergedBeforeGuardRef = useMergedRefs(beforeGuardRef, beforeContentFocusGuardRef, portalContext?.beforeInsideRef);
 	const mergedAfterGuardRef = useMergedRefs(afterGuardRef, portalContext?.afterInsideRef);
 	const blurTimeout = useTimeout();
@@ -3757,7 +3757,7 @@ function FloatingFocusManager(props) {
 		return container ? tabbable(container) : [];
 	});
 	const getResolvedInsideElements = useStableCallback(() => getInsideElements?.().filter((element) => element != null) ?? []);
-	import__wp_global_react.useEffect(() => {
+	import__wp_global_React.useEffect(() => {
 		if (disabled || !modal) return;
 		function onKeyDown(event) {
 			if (event.key === "Tab") {
@@ -3773,7 +3773,7 @@ function FloatingFocusManager(props) {
 		isUntrappedTypeableCombobox,
 		getTabbableContent
 	]);
-	import__wp_global_react.useEffect(() => {
+	import__wp_global_React.useEffect(() => {
 		if (disabled || !open) return;
 		const doc = ownerDocument(floatingFocusElement);
 		function clearPointerDownOutside() {
@@ -3806,7 +3806,7 @@ function FloatingFocusManager(props) {
 		pointerDownTimeout,
 		getResolvedInsideElements
 	]);
-	import__wp_global_react.useEffect(() => {
+	import__wp_global_React.useEffect(() => {
 		if (disabled || !closeOnFocusOut) return;
 		const doc = ownerDocument(floatingFocusElement);
 		function handlePointerDown() {
@@ -3897,7 +3897,7 @@ function FloatingFocusManager(props) {
 		previousFocusableElement,
 		getResolvedInsideElements
 	]);
-	import__wp_global_react.useEffect(() => {
+	import__wp_global_React.useEffect(() => {
 		if (disabled || !floating || !open) return;
 		const portalNodes = Array.from(portalContext?.portalNode?.querySelectorAll(`[${createAttribute("portal")}]`) || []);
 		const rootAncestorComboboxDomReference = (tree ? getNodeAncestors(tree.nodesRef.current, getNodeId()) : []).find((node) => isTypeableCombobox(node.context?.elements.domReference || null))?.context?.elements.domReference;
@@ -3984,7 +3984,7 @@ function FloatingFocusManager(props) {
 		openRef,
 		dataRef
 	]);
-	const pendingReturnFocusRef = import__wp_global_react.useRef(null);
+	const pendingReturnFocusRef = import__wp_global_React.useRef(null);
 	useIsoLayoutEffect(() => {
 		if (disabled || !floatingFocusElement) {
 			pendingReturnFocusRef.current = null;
@@ -4097,8 +4097,8 @@ function FloatingFocusManager(props) {
 		};
 	}, [disabled, floatingFocusElement]);
 	const shouldRenderGuards = !disabled && (modal ? !isUntrappedTypeableCombobox : true) && (isInsidePortal || modal);
-	return /*#__PURE__*/ (0, import_jsx_runtime.jsxs)(import__wp_global_react.Fragment, { children: [
-		shouldRenderGuards && /*#__PURE__*/ (0, import_jsx_runtime.jsx)(FocusGuard, {
+	return /*#__PURE__*/ (0, import__wp_global_ReactJSXRuntime.jsxs)(import__wp_global_React.Fragment, { children: [
+		shouldRenderGuards && /*#__PURE__*/ (0, import__wp_global_ReactJSXRuntime.jsx)(FocusGuard, {
 			"data-type": "inside",
 			ref: mergedBeforeGuardRef,
 			onFocus: (event) => {
@@ -4113,7 +4113,7 @@ function FloatingFocusManager(props) {
 			}
 		}),
 		children,
-		shouldRenderGuards && /*#__PURE__*/ (0, import_jsx_runtime.jsx)(FocusGuard, {
+		shouldRenderGuards && /*#__PURE__*/ (0, import__wp_global_ReactJSXRuntime.jsx)(FocusGuard, {
 			"data-type": "inside",
 			ref: mergedAfterGuardRef,
 			onFocus: (event) => {
@@ -4136,10 +4136,10 @@ function FloatingFocusManager(props) {
 function useClick(store, props = {}) {
 	const { enabled = true, event: eventOption = "click", toggle = true, ignoreMouse = false, stickIfOpen = true, touchOpenDelay = 0, reason = triggerPress } = props;
 	const dataRef = store.context.dataRef;
-	const pointerTypeRef = import__wp_global_react.useRef(void 0);
+	const pointerTypeRef = import__wp_global_React.useRef(void 0);
 	const frame = useAnimationFrame();
 	const touchOpenTimeout = useTimeout();
-	const reference = import__wp_global_react.useMemo(() => {
+	const reference = import__wp_global_React.useMemo(() => {
 		function setOpenWithTouchDelay(nextOpen, nativeEvent, target, pointerType) {
 			const details = createChangeEventDetails(reason, nativeEvent, target);
 			if (nextOpen && pointerType === "touch" && touchOpenDelay > 0) touchOpenTimeout.start(touchOpenDelay, () => {
@@ -4203,7 +4203,7 @@ function useClick(store, props = {}) {
 		touchOpenTimeout,
 		touchOpenDelay
 	]);
-	return import__wp_global_react.useMemo(() => enabled ? { reference } : EMPTY_OBJECT, [enabled, reference]);
+	return import__wp_global_React.useMemo(() => enabled ? { reference } : EMPTY_OBJECT, [enabled, reference]);
 }
 
 // node_modules/.store/@base-ui/react@1.9.0-_uE95PoFH9cb9dS8BL7S4g/node_modules/@base-ui/react/floating-ui-react/hooks/useClientPoint.mjs
@@ -4263,10 +4263,10 @@ function useClientPoint(store, props = {}) {
 	const floating = store.useState("floatingElement");
 	const domReference = store.useState("domReferenceElement");
 	const dataRef = store.context.dataRef;
-	const initialRef = import__wp_global_react.useRef(false);
-	const cleanupListenerRef = import__wp_global_react.useRef(null);
-	const [pointerType, setPointerType] = import__wp_global_react.useState();
-	const [reactive, setReactive] = import__wp_global_react.useState([]);
+	const initialRef = import__wp_global_React.useRef(false);
+	const cleanupListenerRef = import__wp_global_React.useRef(null);
+	const [pointerType, setPointerType] = import__wp_global_React.useState();
+	const [reactive, setReactive] = import__wp_global_React.useState([]);
 	const resetReference = useStableCallback((reference) => {
 		store.set("positionReference", reference);
 	});
@@ -4289,7 +4289,7 @@ function useClientPoint(store, props = {}) {
 		}
 	});
 	const openCheck = isMouseLikePointerType(pointerType) ? floating : open;
-	import__wp_global_react.useEffect(() => {
+	import__wp_global_React.useEffect(() => {
 		if (!enabled) {
 			resetReference(domReference);
 			return;
@@ -4319,16 +4319,16 @@ function useClientPoint(store, props = {}) {
 		resetReference,
 		reactive
 	]);
-	import__wp_global_react.useEffect(() => () => {
+	import__wp_global_React.useEffect(() => () => {
 		store.set("positionReference", null);
 	}, [store]);
-	import__wp_global_react.useEffect(() => {
+	import__wp_global_React.useEffect(() => {
 		if (enabled && !floating) initialRef.current = false;
 	}, [enabled, floating]);
-	import__wp_global_react.useEffect(() => {
+	import__wp_global_React.useEffect(() => {
 		if (!enabled && open) initialRef.current = true;
 	}, [enabled, open]);
-	const reference = import__wp_global_react.useMemo(() => {
+	const reference = import__wp_global_React.useMemo(() => {
 		function setPointerTypeRef(event) {
 			setPointerType(event.pointerType);
 		}
@@ -4339,7 +4339,7 @@ function useClientPoint(store, props = {}) {
 			onMouseEnter: handleReferenceEnterOrMove
 		};
 	}, [handleReferenceEnterOrMove]);
-	return import__wp_global_react.useMemo(() => enabled ? {
+	return import__wp_global_React.useMemo(() => enabled ? {
 		reference,
 		trigger: reference
 	} : {}, [enabled, reference]);
@@ -4371,13 +4371,13 @@ function useDismiss(store, props = {}) {
 	const outsidePressEnabled = outsidePress$1 !== false;
 	const getOutsidePressEventProp = useStableCallback(() => outsidePressEvent);
 	const { escapeKey: escapeKeyBubbles, outsidePress: outsidePressBubbles } = normalizeProp(bubbles);
-	const pressStartedInsideRef = import__wp_global_react.useRef(false);
-	const pressStartPreventedRef = import__wp_global_react.useRef(false);
-	const suppressNextOutsideClickRef = import__wp_global_react.useRef(false);
-	const sawPressWhileOpenRef = import__wp_global_react.useRef(false);
-	const isComposingRef = import__wp_global_react.useRef(false);
-	const currentPointerTypeRef = import__wp_global_react.useRef("");
-	const touchStateRef = import__wp_global_react.useRef(null);
+	const pressStartedInsideRef = import__wp_global_React.useRef(false);
+	const pressStartPreventedRef = import__wp_global_React.useRef(false);
+	const suppressNextOutsideClickRef = import__wp_global_React.useRef(false);
+	const sawPressWhileOpenRef = import__wp_global_React.useRef(false);
+	const isComposingRef = import__wp_global_React.useRef(false);
+	const currentPointerTypeRef = import__wp_global_React.useRef("");
+	const touchStateRef = import__wp_global_React.useRef(null);
 	const cancelDismissOnEndTimeout = useTimeout();
 	const clearInsideReactTreeTimeout = useTimeout();
 	const compositionTimeout = useTimeout();
@@ -4424,7 +4424,7 @@ function useDismiss(store, props = {}) {
 		if (!(event.defaultPrevented || event.nativeEvent.defaultPrevented)) return;
 		if (pressStartedInsideRef.current) pressStartPreventedRef.current = true;
 	});
-	import__wp_global_react.useEffect(() => {
+	import__wp_global_React.useEffect(() => {
 		function handleOpenChange(details) {
 			if (!details.open) sawPressWhileOpenRef.current = false;
 		}
@@ -4433,8 +4433,8 @@ function useDismiss(store, props = {}) {
 			events.off("openchange", handleOpenChange);
 		};
 	}, [events]);
-	import__wp_global_react.useEffect(() => clearInsideReactTree, [clearInsideReactTree]);
-	import__wp_global_react.useEffect(() => {
+	import__wp_global_React.useEffect(() => clearInsideReactTree, [clearInsideReactTree]);
+	import__wp_global_React.useEffect(() => {
 		if (!open || !enabled) {
 			if (!open) {
 				sawPressWhileOpenRef.current = false;
@@ -4667,12 +4667,12 @@ function useDismiss(store, props = {}) {
 		cancelDismissOnEndTimeout,
 		compositionTimeout
 	]);
-	const reference = import__wp_global_react.useMemo(() => ({
+	const reference = import__wp_global_React.useMemo(() => ({
 		onKeyDown: closeOnEscapeKeyDown,
 		onPointerDown: closeOnReferencePress,
 		onClick: closeOnReferencePress
 	}), [closeOnEscapeKeyDown, closeOnReferencePress]);
-	const floating = import__wp_global_react.useMemo(() => ({
+	const floating = import__wp_global_React.useMemo(() => ({
 		onKeyDown: closeOnEscapeKeyDown,
 		onPointerDown: markInsidePressStartPrevented,
 		onMouseDown: markInsidePressStartPrevented,
@@ -4694,7 +4694,7 @@ function useDismiss(store, props = {}) {
 		markPressStartedInsideReactTree,
 		markInsidePressStartPrevented
 	]);
-	return import__wp_global_react.useMemo(() => enabled ? {
+	return import__wp_global_React.useMemo(() => enabled ? {
 		reference,
 		floating,
 		trigger: reference
@@ -4760,8 +4760,8 @@ function useUnmountAfterClose(parameters) {
 	useIsoLayoutEffect(() => {
 		if (open) setPreventUnmountOnClose(false);
 	}, [open, setPreventUnmountOnClose]);
-	const mountedRef = import__wp_global_react.useRef(mounted);
-	const pendingUnmountRef = import__wp_global_react.useRef(false);
+	const mountedRef = import__wp_global_React.useRef(mounted);
+	const pendingUnmountRef = import__wp_global_React.useRef(false);
 	const rerender = useForcedRerendering();
 	const unmount = () => {
 		mountedRef.current = false;
@@ -4869,7 +4869,7 @@ function syncTriggerCount(store) {
 * @param store The Store instance where the trigger should be registered.
 */
 function useTriggerRegistration(id, store) {
-	const registrationRef = import__wp_global_react.useRef(null);
+	const registrationRef = import__wp_global_React.useRef(null);
 	return useStableCallback((element) => {
 		const registration = registrationRef.current;
 		if (registration !== null) {
@@ -4947,7 +4947,7 @@ function applyPopupOpenChange(store, nextOpen, eventDetails, options = {}) {
 		else if (isHover) updatedState.instantType = void 0;
 		store.update(updatedState);
 	};
-	if (isHover) import__wp_global_react_dom.flushSync(changeState);
+	if (isHover) import__wp_global_ReactDOM.flushSync(changeState);
 	else changeState();
 }
 /**
@@ -5038,7 +5038,7 @@ function useTriggerDataForwarding(triggerId, triggerElementRef, store, stateUpda
 */
 function useImplicitActiveTrigger(store, options = {}) {
 	const { closeOnActiveTriggerUnmount = false } = options;
-	const resolvedActiveTriggerIdRef = import__wp_global_react.useRef(null);
+	const resolvedActiveTriggerIdRef = import__wp_global_React.useRef(null);
 	const open = store.useState("open");
 	const reactiveTriggerCount = store.useState("triggerCount");
 	const activeTriggerId = store.useState("activeTriggerId");
@@ -5314,7 +5314,7 @@ var require_use_sync_external_store_shim_development = /* @__PURE__ */ __commonJ
 			return getSnapshot();
 		}
 		"undefined" !== typeof __REACT_DEVTOOLS_GLOBAL_HOOK__ && "function" === typeof __REACT_DEVTOOLS_GLOBAL_HOOK__.registerInternalModuleStart && __REACT_DEVTOOLS_GLOBAL_HOOK__.registerInternalModuleStart(Error());
-		var React = require__wp_global_react(), objectIs = "function" === typeof Object.is ? Object.is : is, useState = React.useState, useEffect = React.useEffect, useLayoutEffect = React.useLayoutEffect, useDebugValue = React.useDebugValue, didWarnOld18Alpha = !1, didWarnUncachedGetSnapshot = !1, shim = "undefined" === typeof window || "undefined" === typeof window.document || "undefined" === typeof window.document.createElement ? useSyncExternalStore$1 : useSyncExternalStore$2;
+		var React = require__wp_global_React(), objectIs = "function" === typeof Object.is ? Object.is : is, useState = React.useState, useEffect = React.useEffect, useLayoutEffect = React.useLayoutEffect, useDebugValue = React.useDebugValue, didWarnOld18Alpha = !1, didWarnUncachedGetSnapshot = !1, shim = "undefined" === typeof window || "undefined" === typeof window.document || "undefined" === typeof window.document.createElement ? useSyncExternalStore$1 : useSyncExternalStore$2;
 		exports.useSyncExternalStore = void 0 !== React.useSyncExternalStore ? React.useSyncExternalStore : shim;
 		"undefined" !== typeof __REACT_DEVTOOLS_GLOBAL_HOOK__ && "function" === typeof __REACT_DEVTOOLS_GLOBAL_HOOK__.registerInternalModuleStop && __REACT_DEVTOOLS_GLOBAL_HOOK__.registerInternalModuleStop(Error());
 	})();
@@ -5341,7 +5341,7 @@ var require_with_selector_development = /* @__PURE__ */ __commonJSMin(((exports)
 			return x === y && (0 !== x || 1 / x === 1 / y) || x !== x && y !== y;
 		}
 		"undefined" !== typeof __REACT_DEVTOOLS_GLOBAL_HOOK__ && "function" === typeof __REACT_DEVTOOLS_GLOBAL_HOOK__.registerInternalModuleStart && __REACT_DEVTOOLS_GLOBAL_HOOK__.registerInternalModuleStart(Error());
-		var React = require__wp_global_react(), shim = require_shim(), objectIs = "function" === typeof Object.is ? Object.is : is, useSyncExternalStore = shim.useSyncExternalStore, useRef = React.useRef, useEffect = React.useEffect, useMemo = React.useMemo, useDebugValue = React.useDebugValue;
+		var React = require__wp_global_React(), shim = require_shim(), objectIs = "function" === typeof Object.is ? Object.is : is, useSyncExternalStore = shim.useSyncExternalStore, useRef = React.useRef, useEffect = React.useEffect, useMemo = React.useMemo, useDebugValue = React.useDebugValue;
 		exports.useSyncExternalStoreWithSelector = function(subscribe, getSnapshot, getServerSnapshot, selector, isEqual) {
 			var instRef = useRef(null);
 			if (null === instRef.current) {
@@ -5485,7 +5485,7 @@ function fastComponent(fn) {
 * ```
 */
 function fastComponentRef(fn) {
-	return /*#__PURE__*/ import__wp_global_react.forwardRef(fastComponent(fn));
+	return /*#__PURE__*/ import__wp_global_React.forwardRef(fastComponent(fn));
 }
 function createInstance() {
 	return { didInitialize: false };
@@ -5499,7 +5499,7 @@ function useStore(store, selector, a1, a2, a3) {
 	return useStoreImplementation(store, selector, a1, a2, a3);
 }
 function useStoreR19(store, selector, a1, a2, a3) {
-	const getSelection = import__wp_global_react.useCallback(() => selector(store.getSnapshot(), a1, a2, a3), [
+	const getSelection = import__wp_global_React.useCallback(() => selector(store.getSnapshot(), a1, a2, a3), [
 		store,
 		selector,
 		a1,
@@ -5709,7 +5709,7 @@ var ReactStore = class extends Store {
 	* by `useState` is updated before the next render (similarly to React's `useState`).
 	*/
 	useSyncedValue(key, value) {
-		import__wp_global_react.useDebugValue(key);
+		import__wp_global_React.useDebugValue(key);
 		const store = this;
 		useIsoLayoutEffect(() => {
 			if (store.state[key] !== value) store.set(key, value);
@@ -5752,8 +5752,8 @@ var ReactStore = class extends Store {
 	useSyncedValues(statePart) {
 		const store = this;
 		{
-			import__wp_global_react.useDebugValue(statePart, (p) => Object.keys(p));
-			const keys = import__wp_global_react.useRef(Object.keys(statePart)).current;
+			import__wp_global_React.useDebugValue(statePart, (p) => Object.keys(p));
+			const keys = import__wp_global_React.useRef(Object.keys(statePart)).current;
 			const nextKeys = Object.keys(statePart);
 			if (keys.length !== nextKeys.length || keys.some((key, index) => key !== nextKeys[index])) console.error("ReactStore.useSyncedValues expects the same prop keys on every render. Keys should be stable.");
 		}
@@ -5767,7 +5767,7 @@ var ReactStore = class extends Store {
 	* is non-undefined, the store's state at `key` is updated to match `controlled`.
 	*/
 	useControlledProp(key, controlled) {
-		import__wp_global_react.useDebugValue(key);
+		import__wp_global_React.useDebugValue(key);
 		const store = this;
 		const isControlled = controlled !== void 0;
 		useIsoLayoutEffect(() => {
@@ -5803,7 +5803,7 @@ var ReactStore = class extends Store {
 	* @param key Key of the selector to use.
 	*/
 	useState(key, a1, a2, a3) {
-		import__wp_global_react.useDebugValue(key);
+		import__wp_global_React.useDebugValue(key);
 		return useStore(this, this.selectors[key], a1, a2, a3);
 	}
 	/**
@@ -5814,7 +5814,7 @@ var ReactStore = class extends Store {
 	* @param fn Function to assign.
 	*/
 	useContextCallback(key, fn) {
-		import__wp_global_react.useDebugValue(key);
+		import__wp_global_React.useDebugValue(key);
 		const stableFunction = useStableCallback(fn ?? NOOP);
 		this.context[key] = stableFunction;
 	}
@@ -5825,7 +5825,7 @@ var ReactStore = class extends Store {
 	* @param key Key of the state to set.
 	*/
 	useStateSetter(key) {
-		const ref = import__wp_global_react.useRef(void 0);
+		const ref = import__wp_global_React.useRef(void 0);
 		if (ref.current === void 0) ref.current = (value) => {
 			this.set(key, value);
 		};
@@ -6018,11 +6018,11 @@ const popupStoreSelectors = {
 * @param handle The popup handle to read from, or `undefined` when the trigger is not handle-bound.
 */
 function usePopupHandleStore(handle) {
-	const subscribe = import__wp_global_react.useCallback((listener) => {
+	const subscribe = import__wp_global_React.useCallback((listener) => {
 		if (handle === void 0) return NOOP;
 		return handle.subscribeStore(listener);
 	}, [handle]);
-	const getSnapshot = import__wp_global_react.useCallback(() => {
+	const getSnapshot = import__wp_global_React.useCallback(() => {
 		return handle === void 0 ? void 0 : handle.store;
 	}, [handle]);
 	return (0, import_shim.useSyncExternalStore)(subscribe, getSnapshot, () => handle?.serverStore);
@@ -6081,11 +6081,11 @@ const isMacSafari = mac && webkit;
 function useFocus$1(store, props = {}) {
 	const { enabled = true, delay } = props;
 	const { events, dataRef } = store.context;
-	const blockFocusRef = import__wp_global_react.useRef(false);
-	const blockedReferenceRef = import__wp_global_react.useRef(null);
-	const keyboardModalityRef = import__wp_global_react.useRef(true);
+	const blockFocusRef = import__wp_global_React.useRef(false);
+	const blockedReferenceRef = import__wp_global_React.useRef(null);
+	const keyboardModalityRef = import__wp_global_React.useRef(true);
 	const timeout = useTimeout();
-	import__wp_global_react.useEffect(() => {
+	import__wp_global_React.useEffect(() => {
 		const domReference = store.select("domReferenceElement");
 		if (!enabled) return;
 		const win = getWindow(domReference);
@@ -6104,7 +6104,7 @@ function useFocus$1(store, props = {}) {
 		}
 		return mergeCleanups(addEventListener(win, "blur", onBlur), isMacSafari && addEventListener(win, "keydown", onKeyDown, true), isMacSafari && addEventListener(win, "pointerdown", onPointerDown, true));
 	}, [store, enabled]);
-	import__wp_global_react.useEffect(() => {
+	import__wp_global_React.useEffect(() => {
 		if (!enabled) return;
 		function onOpenChangeLocal(details) {
 			if (details.reason === "trigger-press" || details.reason === "escape-key") {
@@ -6124,7 +6124,7 @@ function useFocus$1(store, props = {}) {
 		enabled,
 		store
 	]);
-	const reference = import__wp_global_react.useMemo(() => {
+	const reference = import__wp_global_React.useMemo(() => {
 		function resetBlockedFocus() {
 			blockFocusRef.current = false;
 			blockedReferenceRef.current = null;
@@ -6177,7 +6177,7 @@ function useFocus$1(store, props = {}) {
 		store,
 		timeout
 	]);
-	return import__wp_global_react.useMemo(() => enabled ? {
+	return import__wp_global_React.useMemo(() => enabled ? {
 		reference,
 		trigger: reference
 	} : {}, [enabled, reference]);
@@ -6280,7 +6280,7 @@ function useHoverFloatingInteraction(store, parameters = {}) {
 		instance,
 		clearPointerEvents
 	]);
-	import__wp_global_react.useEffect(() => {
+	import__wp_global_React.useEffect(() => {
 		return clearPointerEvents;
 	}, [clearPointerEvents]);
 	useIsoLayoutEffect(() => {
@@ -6314,7 +6314,7 @@ function useHoverFloatingInteraction(store, parameters = {}) {
 		parentId,
 		clearPointerEvents
 	]);
-	import__wp_global_react.useEffect(() => {
+	import__wp_global_React.useEffect(() => {
 		if (!enabled) return;
 		function hasParentChildren() {
 			return !!(tree && parentId && getNodeChildren(tree.nodesRef.current, parentId).length > 0);
@@ -6401,7 +6401,7 @@ function useHoverReferenceInteraction(store, props = {}) {
 	const { dataRef, events } = store.context;
 	const tree = useFloatingTree(externalTree);
 	const instance = useHoverInteractionSharedState(store);
-	const isHoverCloseActiveRef = import__wp_global_react.useRef(false);
+	const isHoverCloseActiveRef = import__wp_global_React.useRef(false);
 	const handleCloseRef = useValueAsRef(handleClose);
 	const delayRef = useValueAsRef(delay);
 	const restMsRef = useValueAsRef(restMs);
@@ -6430,8 +6430,8 @@ function useHoverReferenceInteraction(store, props = {}) {
 		clearSafePolygonPointerEventsMutation(instance);
 	});
 	if (isActiveTrigger) instance.handleCloseOptions = handleClose?.__options;
-	import__wp_global_react.useEffect(() => cleanupMouseMoveHandler, [cleanupMouseMoveHandler]);
-	import__wp_global_react.useEffect(() => {
+	import__wp_global_React.useEffect(() => cleanupMouseMoveHandler, [cleanupMouseMoveHandler]);
+	import__wp_global_React.useEffect(() => {
 		if (!enabled) return;
 		function onOpenChangeLocal(details) {
 			if (!details.open) {
@@ -6453,7 +6453,7 @@ function useHoverReferenceInteraction(store, props = {}) {
 		instance,
 		cleanupMouseMoveHandler
 	]);
-	import__wp_global_react.useEffect(() => {
+	import__wp_global_React.useEffect(() => {
 		if (!enabled) return;
 		function closeWithDelay(event, runElseBranch = true) {
 			const closeDelay = getDelay(delayRef.current, "close", instance.pointerType);
@@ -6570,7 +6570,7 @@ function useHoverReferenceInteraction(store, props = {}) {
 		checkShouldOpen,
 		guardStaleOpen
 	]);
-	return import__wp_global_react.useMemo(() => {
+	return import__wp_global_React.useMemo(() => {
 		if (!enabled) return;
 		function setPointerRef(event) {
 			instance.pointerType = event.pointerType;
@@ -6606,7 +6606,7 @@ function useHoverReferenceInteraction(store, props = {}) {
 					const latestOpen = store.select("open");
 					if (!instance.blockMouseMove && (!latestOpen || isOverInactive) && checkShouldOpen()) store.setOpen(true, createChangeEventDetails(triggerHover, nativeEvent, trigger));
 				}
-				if (instance.pointerType === "touch") import__wp_global_react_dom.flushSync(() => {
+				if (instance.pointerType === "touch") import__wp_global_ReactDOM.flushSync(() => {
 					handleMouseMove();
 				});
 				else if (isOverInactive && currentOpen) handleMouseMove();
@@ -6676,18 +6676,18 @@ function useListNavigation(store, props) {
 	const floatingFocusElementRef = useValueAsRef(floatingFocusElement);
 	const parentId = useFloatingParentNodeId();
 	const tree = useFloatingTree(externalTree);
-	const focusItemOnOpenRef = import__wp_global_react.useRef(focusItemOnOpen);
-	const indexRef = import__wp_global_react.useRef(selectedIndex ?? -1);
-	const keyRef = import__wp_global_react.useRef(null);
-	const isPointerModalityRef = import__wp_global_react.useRef(true);
+	const focusItemOnOpenRef = import__wp_global_React.useRef(focusItemOnOpen);
+	const indexRef = import__wp_global_React.useRef(selectedIndex ?? -1);
+	const keyRef = import__wp_global_React.useRef(null);
+	const isPointerModalityRef = import__wp_global_React.useRef(true);
 	const onNavigate = useStableCallback((event) => {
 		onNavigateProp(indexRef.current === -1 ? null : indexRef.current, event);
 	});
-	const previousMountedRef = import__wp_global_react.useRef(!!floatingElement);
-	const previousOpenRef = import__wp_global_react.useRef(open);
-	const forceSyncFocusRef = import__wp_global_react.useRef(false);
-	const forceScrollIntoViewRef = import__wp_global_react.useRef(false);
-	const cancelQueuedFocusRef = import__wp_global_react.useRef(null);
+	const previousMountedRef = import__wp_global_React.useRef(!!floatingElement);
+	const previousOpenRef = import__wp_global_React.useRef(open);
+	const forceSyncFocusRef = import__wp_global_React.useRef(false);
+	const forceScrollIntoViewRef = import__wp_global_React.useRef(false);
+	const cancelQueuedFocusRef = import__wp_global_React.useRef(null);
 	const disabledIndicesRef = useValueAsRef(disabledIndices);
 	const latestOpenRef = useValueAsRef(open);
 	const selectedIndexRef = useValueAsRef(selectedIndex);
@@ -6880,7 +6880,7 @@ function useListNavigation(store, props) {
 			onNavigate(event);
 		}
 	});
-	const item = import__wp_global_react.useMemo(() => {
+	const item = import__wp_global_React.useMemo(() => {
 		return {
 			onFocus(event) {
 				forceSyncFocusRef.current = true;
@@ -6922,7 +6922,7 @@ function useListNavigation(store, props) {
 		resetOnPointerLeaveRef,
 		virtual
 	]);
-	const ariaActiveDescendantProp = import__wp_global_react.useMemo(() => {
+	const ariaActiveDescendantProp = import__wp_global_React.useMemo(() => {
 		return virtual && open && hasActiveIndex && { "aria-activedescendant": `${id}-${activeIndex}` };
 	}, [
 		virtual,
@@ -6931,7 +6931,7 @@ function useListNavigation(store, props) {
 		id,
 		activeIndex
 	]);
-	const floating = import__wp_global_react.useMemo(() => {
+	const floating = import__wp_global_React.useMemo(() => {
 		return {
 			...!typeableComboboxReference ? ariaActiveDescendantProp : {},
 			onKeyDown(event) {
@@ -6963,7 +6963,7 @@ function useListNavigation(store, props) {
 		domReferenceElement,
 		nestedReturnFocusRef
 	]);
-	const trigger = import__wp_global_react.useMemo(() => {
+	const trigger = import__wp_global_React.useMemo(() => {
 		function openOnNavigationKeyDown(event) {
 			store.setOpen(true, createChangeEventDetails(listNavigation, event.nativeEvent, event.currentTarget));
 		}
@@ -7035,13 +7035,13 @@ function useListNavigation(store, props) {
 		virtual,
 		floatingFocusElementRef
 	]);
-	const reference = import__wp_global_react.useMemo(() => {
+	const reference = import__wp_global_React.useMemo(() => {
 		return {
 			...ariaActiveDescendantProp,
 			...trigger
 		};
 	}, [ariaActiveDescendantProp, trigger]);
-	return import__wp_global_react.useMemo(() => enabled ? {
+	return import__wp_global_React.useMemo(() => enabled ? {
 		reference,
 		floating,
 		item,
@@ -7066,9 +7066,9 @@ function useTypeahead(store, props) {
 	const onTyping = useStableCallback(onTypingProp);
 	const open = store.useState("open");
 	const timeout = useTimeout();
-	const stringRef = import__wp_global_react.useRef("");
-	const prevIndexRef = import__wp_global_react.useRef(selectedIndex ?? activeIndex ?? -1);
-	const matchIndexRef = import__wp_global_react.useRef(null);
+	const stringRef = import__wp_global_React.useRef("");
+	const prevIndexRef = import__wp_global_React.useRef(selectedIndex ?? activeIndex ?? -1);
+	const matchIndexRef = import__wp_global_React.useRef(null);
 	const onKeyDown = useStableCallback((event) => {
 		function getElement(index) {
 			return elementsRef?.current[index];
@@ -7148,11 +7148,11 @@ function useTypeahead(store, props) {
 		timeout,
 		onTyping
 	]);
-	const sharedProps = import__wp_global_react.useMemo(() => ({
+	const sharedProps = import__wp_global_React.useMemo(() => ({
 		onKeyDown,
 		onBlur
 	}), [onKeyDown, onBlur]);
-	return import__wp_global_react.useMemo(() => enabled ? {
+	return import__wp_global_React.useMemo(() => enabled ? {
 		reference: sharedProps,
 		floating: sharedProps
 	} : {}, [enabled, sharedProps]);
@@ -8298,7 +8298,7 @@ const computePosition = (reference, floating, options) => {
 };
 
 // node_modules/.store/@floating-ui/react-dom@2.1.9-_GxSRiGp9QrsjiIPopD_Bw/node_modules/@floating-ui/react-dom/dist/floating-ui.react-dom.mjs
-var index$1 = typeof document !== "undefined" ? import__wp_global_react.useLayoutEffect : function noop() {};
+var index$1 = typeof document !== "undefined" ? import__wp_global_React.useLayoutEffect : function noop() {};
 function deepEqual(a, b) {
 	if (a === b) return true;
 	if (typeof a !== typeof b) return false;
@@ -8335,7 +8335,7 @@ function roundByDPR(element, value) {
 	return Math.round(value * dpr) / dpr;
 }
 function useLatestRef(value) {
-	const ref = import__wp_global_react.useRef(value);
+	const ref = import__wp_global_React.useRef(value);
 	index$1(() => {
 		ref.current = value;
 	});
@@ -8348,7 +8348,7 @@ function useLatestRef(value) {
 function useFloating(options) {
 	if (options === void 0) options = {};
 	const { placement = "bottom", strategy = "absolute", middleware = [], platform, elements: { reference: externalReference, floating: externalFloating } = {}, transform = true, whileElementsMounted, open } = options;
-	const [data, setData] = import__wp_global_react.useState({
+	const [data, setData] = import__wp_global_React.useState({
 		x: 0,
 		y: 0,
 		strategy,
@@ -8356,17 +8356,17 @@ function useFloating(options) {
 		middlewareData: {},
 		isPositioned: false
 	});
-	const [latestMiddleware, setLatestMiddleware] = import__wp_global_react.useState(middleware);
+	const [latestMiddleware, setLatestMiddleware] = import__wp_global_React.useState(middleware);
 	if (!deepEqual(latestMiddleware, middleware)) setLatestMiddleware(middleware);
-	const [_reference, _setReference] = import__wp_global_react.useState(null);
-	const [_floating, _setFloating] = import__wp_global_react.useState(null);
-	const setReference = import__wp_global_react.useCallback((node) => {
+	const [_reference, _setReference] = import__wp_global_React.useState(null);
+	const [_floating, _setFloating] = import__wp_global_React.useState(null);
+	const setReference = import__wp_global_React.useCallback((node) => {
 		if (node !== referenceRef.current) {
 			referenceRef.current = node;
 			_setReference(node);
 		}
 	}, []);
-	const setFloating = import__wp_global_react.useCallback((node) => {
+	const setFloating = import__wp_global_React.useCallback((node) => {
 		if (node !== floatingRef.current) {
 			floatingRef.current = node;
 			_setFloating(node);
@@ -8374,14 +8374,14 @@ function useFloating(options) {
 	}, []);
 	const referenceEl = externalReference || _reference;
 	const floatingEl = externalFloating || _floating;
-	const referenceRef = import__wp_global_react.useRef(null);
-	const floatingRef = import__wp_global_react.useRef(null);
-	const dataRef = import__wp_global_react.useRef(data);
+	const referenceRef = import__wp_global_React.useRef(null);
+	const floatingRef = import__wp_global_React.useRef(null);
+	const dataRef = import__wp_global_React.useRef(data);
 	const hasWhileElementsMounted = whileElementsMounted != null;
 	const whileElementsMountedRef = useLatestRef(whileElementsMounted);
 	const platformRef = useLatestRef(platform);
 	const openRef = useLatestRef(open);
-	const update = import__wp_global_react.useCallback(() => {
+	const update = import__wp_global_React.useCallback(() => {
 		if (!referenceRef.current || !floatingRef.current) return;
 		const config = {
 			placement,
@@ -8396,7 +8396,7 @@ function useFloating(options) {
 			};
 			if (isMountedRef.current && !deepEqual(dataRef.current, fullData)) {
 				dataRef.current = fullData;
-				import__wp_global_react_dom.flushSync(() => {
+				import__wp_global_ReactDOM.flushSync(() => {
 					setData(fullData);
 				});
 			}
@@ -8417,7 +8417,7 @@ function useFloating(options) {
 			}));
 		}
 	}, [open]);
-	const isMountedRef = import__wp_global_react.useRef(false);
+	const isMountedRef = import__wp_global_React.useRef(false);
 	index$1(() => {
 		isMountedRef.current = true;
 		return () => {
@@ -8438,17 +8438,17 @@ function useFloating(options) {
 		whileElementsMountedRef,
 		hasWhileElementsMounted
 	]);
-	const refs = import__wp_global_react.useMemo(() => ({
+	const refs = import__wp_global_React.useMemo(() => ({
 		reference: referenceRef,
 		floating: floatingRef,
 		setReference,
 		setFloating
 	}), [setReference, setFloating]);
-	const elements = import__wp_global_react.useMemo(() => ({
+	const elements = import__wp_global_React.useMemo(() => ({
 		reference: referenceEl,
 		floating: floatingEl
 	}), [referenceEl, floatingEl]);
-	const floatingStyles = import__wp_global_react.useMemo(() => {
+	const floatingStyles = import__wp_global_React.useMemo(() => {
 		const initialStyles = {
 			position: strategy,
 			left: 0,
@@ -8474,7 +8474,7 @@ function useFloating(options) {
 		data.x,
 		data.y
 	]);
-	return import__wp_global_react.useMemo(() => ({
+	return import__wp_global_React.useMemo(() => ({
 		...data,
 		update,
 		refs,
@@ -8650,14 +8650,14 @@ function inertValue$1(value) {
 /**
 * @internal
 */
-const InternalBackdrop = /*#__PURE__*/ import__wp_global_react.forwardRef(function InternalBackdrop(props, ref) {
+const InternalBackdrop = /*#__PURE__*/ import__wp_global_React.forwardRef(function InternalBackdrop(props, ref) {
 	const { cutout, ...otherProps } = props;
 	let clipPath;
 	if (cutout) {
 		const rect = cutout.getBoundingClientRect();
 		clipPath = `polygon(0% 0%,100% 0%,100% 100%,0% 100%,0% 0%,${rect.left}px ${rect.top}px,${rect.left}px ${rect.bottom}px,${rect.right}px ${rect.bottom}px,${rect.right}px ${rect.top}px,${rect.left}px ${rect.top}px)`;
 	}
-	return /*#__PURE__*/ (0, import_jsx_runtime.jsx)("div", {
+	return /*#__PURE__*/ (0, import__wp_global_ReactJSXRuntime.jsx)("div", {
 		ref,
 		role: "presentation",
 		"data-base-ui-inert": "",
@@ -8682,14 +8682,14 @@ InternalBackdrop.displayName = "InternalBackdrop";
 * @param handler The function to be called when the button is clicked. The first parameter is the original event and the second parameter is the pointer type.
 */
 function useEnhancedClickHandler(handler) {
-	const lastClickInteractionTypeRef = import__wp_global_react.useRef("");
-	const handlePointerDown = import__wp_global_react.useCallback((event) => {
+	const lastClickInteractionTypeRef = import__wp_global_React.useRef("");
+	const handlePointerDown = import__wp_global_React.useCallback((event) => {
 		if (event.defaultPrevented) return;
 		lastClickInteractionTypeRef.current = event.pointerType;
 		handler(event, event.pointerType);
 	}, [handler]);
 	return {
-		onClick: import__wp_global_react.useCallback((event) => {
+		onClick: import__wp_global_React.useCallback((event) => {
 			if (event.detail === 0) {
 				handler(event, "keyboard");
 				return;
@@ -8704,7 +8704,7 @@ function useEnhancedClickHandler(handler) {
 
 // node_modules/.store/@base-ui/react@1.9.0-_uE95PoFH9cb9dS8BL7S4g/node_modules/@base-ui/react/internals/useValueChanged.mjs
 function useValueChanged(value, onChange) {
-	const valueRef = import__wp_global_react.useRef(value);
+	const valueRef = import__wp_global_React.useRef(value);
 	const onChangeCallback = useStableCallback(onChange);
 	useIsoLayoutEffect(() => {
 		if (valueRef.current !== value) onChangeCallback(valueRef.current);
@@ -8718,7 +8718,7 @@ function useOpenMethodTriggerProps(open, setOpenMethod) {
 		if (!(typeof open === "function" ? open() : open)) setOpenMethod(interactionType || (ios ? "touch" : ""));
 	});
 	const { onClick, onPointerDown } = useEnhancedClickHandler(handleTriggerClick);
-	return import__wp_global_react.useMemo(() => ({
+	return import__wp_global_React.useMemo(() => ({
 		onClick,
 		onPointerDown
 	}), [onClick, onPointerDown]);
@@ -8729,12 +8729,12 @@ function useOpenMethodTriggerProps(open, setOpenMethod) {
 * @param open The open state of the component.
 */
 function useOpenInteractionType(open) {
-	const [openMethod, setOpenMethod] = import__wp_global_react.useState(null);
+	const [openMethod, setOpenMethod] = import__wp_global_React.useState(null);
 	const triggerProps = useOpenMethodTriggerProps(open, setOpenMethod);
 	useValueChanged(open, (previousOpen) => {
 		if (previousOpen && !open) setOpenMethod(null);
 	});
-	return import__wp_global_react.useMemo(() => ({
+	return import__wp_global_React.useMemo(() => ({
 		openMethod,
 		triggerProps
 	}), [openMethod, triggerProps]);
@@ -8742,7 +8742,7 @@ function useOpenInteractionType(open) {
 
 // node_modules/.store/@base-ui/utils@0.5.0-gGk-knFQOMLc7RquzpC70w/node_modules/@base-ui/utils/useOnFirstRender.mjs
 function useOnFirstRender(fn) {
-	const ref = import__wp_global_react.useRef(true);
+	const ref = import__wp_global_React.useRef(true);
 	if (ref.current) {
 		ref.current = false;
 		fn();
@@ -8888,7 +8888,7 @@ function resolveSelectedLabel(value, items, itemToStringLabel) {
 function resolveMultipleLabels(values, items, itemToStringLabel) {
 	return values.reduce((acc, value, index) => {
 		if (index > 0) acc.push(", ");
-		acc.push(/*#__PURE__*/ (0, import_jsx_runtime.jsx)(import__wp_global_react.Fragment, { children: resolveSelectedLabel(value, items, itemToStringLabel) }, index));
+		acc.push(/*#__PURE__*/ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_React.Fragment, { children: resolveSelectedLabel(value, items, itemToStringLabel) }, index));
 		return acc;
 	}, []);
 }
@@ -8966,10 +8966,10 @@ const DEFAULT_FIELD_ROOT_CONTEXT = {
 		change: NOOP
 	}
 };
-const FieldRootContext = /*#__PURE__*/ import__wp_global_react.createContext(DEFAULT_FIELD_ROOT_CONTEXT);
+const FieldRootContext = /*#__PURE__*/ import__wp_global_React.createContext(DEFAULT_FIELD_ROOT_CONTEXT);
 FieldRootContext.displayName = "FieldRootContext";
 function useFieldRootContext(optional = true) {
-	const context = import__wp_global_react.useContext(FieldRootContext);
+	const context = import__wp_global_React.useContext(FieldRootContext);
 	if (context.setValidityData === NOOP && !optional) throw new Error("Base UI: FieldRootContext is missing. Field parts must be placed within <Field.Root>.");
 	return context;
 }
@@ -9010,7 +9010,7 @@ function useRegisterFieldControl(controlRef, id, value, getFormValueOverride, en
 }
 
 // node_modules/.store/@base-ui/react@1.9.0-_uE95PoFH9cb9dS8BL7S4g/node_modules/@base-ui/react/internals/form-context/FormContext.mjs
-const FormContext = /*#__PURE__*/ import__wp_global_react.createContext({
+const FormContext = /*#__PURE__*/ import__wp_global_React.createContext({
 	elementRef: { current: null },
 	formRef: { current: { fields: /* @__PURE__ */ new Map() } },
 	errors: {},
@@ -9020,7 +9020,7 @@ const FormContext = /*#__PURE__*/ import__wp_global_react.createContext({
 });
 FormContext.displayName = "FormContext";
 function useFormContext() {
-	return import__wp_global_react.useContext(FormContext);
+	return import__wp_global_React.useContext(FormContext);
 }
 
 // node_modules/.store/@base-ui/react@1.9.0-_uE95PoFH9cb9dS8BL7S4g/node_modules/@base-ui/react/internals/labelable-provider/LabelableContext.mjs
@@ -9028,7 +9028,7 @@ function useFormContext() {
 * A context for providing [labelable elements](https://html.spec.whatwg.org/multipage/forms.html#category-label)\
 * with an accessible name (label) and description.
 */
-const LabelableContext = /*#__PURE__*/ import__wp_global_react.createContext({
+const LabelableContext = /*#__PURE__*/ import__wp_global_React.createContext({
 	controlId: void 0,
 	registerControlId: NOOP,
 	resetControlId: NOOP,
@@ -9040,7 +9040,7 @@ const LabelableContext = /*#__PURE__*/ import__wp_global_react.createContext({
 });
 LabelableContext.displayName = "LabelableContext";
 function useLabelableContext() {
-	return import__wp_global_react.useContext(LabelableContext);
+	return import__wp_global_React.useContext(LabelableContext);
 }
 
 // node_modules/.store/@base-ui/react@1.9.0-_uE95PoFH9cb9dS8BL7S4g/node_modules/@base-ui/react/internals/labelable-provider/useLabelableId.mjs
@@ -9049,8 +9049,8 @@ function useLabelableId(params = {}) {
 	const { controlId, registerControlId, resetControlId } = useLabelableContext();
 	const defaultId = useBaseUiId();
 	const controlSourceRef = useRefWithInit(() => Symbol());
-	const hasRegisteredRef = import__wp_global_react.useRef(false);
-	const hadExplicitIdRef = import__wp_global_react.useRef(false);
+	const hasRegisteredRef = import__wp_global_React.useRef(false);
+	const hadExplicitIdRef = import__wp_global_React.useRef(false);
 	const unregisterControlId = useStableCallback(() => {
 		if (!hasRegisteredRef.current || registerControlId === NOOP) return;
 		hasRegisteredRef.current = false;
@@ -9092,10 +9092,10 @@ function useLabelableId(params = {}) {
 }
 
 // node_modules/.store/@base-ui/react@1.9.0-_uE95PoFH9cb9dS8BL7S4g/node_modules/@base-ui/react/internals/direction-context/DirectionContext.mjs
-const DirectionContext = /*#__PURE__*/ import__wp_global_react.createContext(void 0);
+const DirectionContext = /*#__PURE__*/ import__wp_global_React.createContext(void 0);
 DirectionContext.displayName = "DirectionContext";
 function useDirection() {
-	return import__wp_global_react.useContext(DirectionContext)?.direction ?? "ltr";
+	return import__wp_global_React.useContext(DirectionContext)?.direction ?? "ltr";
 }
 
 // node_modules/.store/@base-ui/react@1.9.0-_uE95PoFH9cb9dS8BL7S4g/node_modules/@base-ui/react/internals/field-root-context/useSetFieldFocused.mjs
@@ -9179,10 +9179,10 @@ function useBaseUIFloating(options) {
 	const domReferenceElement = store.useState("domReferenceElement");
 	const open = store.useState("open");
 	const floatingId = store.useState("floatingId");
-	const [positionReference, setPositionReferenceRaw] = import__wp_global_react.useState(null);
-	const domReferenceRef = import__wp_global_react.useRef(null);
+	const [positionReference, setPositionReferenceRaw] = import__wp_global_React.useState(null);
+	const domReferenceRef = import__wp_global_React.useRef(null);
 	const tree = useFloatingTree(externalTree);
-	const storeElements = import__wp_global_react.useMemo(() => ({
+	const storeElements = import__wp_global_React.useMemo(() => ({
 		reference: referenceElement,
 		floating: floatingElement,
 		domReference: domReferenceElement
@@ -9198,7 +9198,7 @@ function useBaseUIFloating(options) {
 			...positionReference && { reference: positionReference }
 		}
 	});
-	const setPositionReference = import__wp_global_react.useCallback((node) => {
+	const setPositionReference = import__wp_global_React.useCallback((node) => {
 		const computedPositionReference = isElement(node) ? {
 			getBoundingClientRect: () => node.getBoundingClientRect(),
 			getClientRects: () => node.getClientRects(),
@@ -9207,16 +9207,16 @@ function useBaseUIFloating(options) {
 		setPositionReferenceRaw(computedPositionReference);
 		position.refs.setReference(computedPositionReference);
 	}, [position.refs]);
-	const refs = import__wp_global_react.useMemo(() => ({
+	const refs = import__wp_global_React.useMemo(() => ({
 		...position.refs,
 		setPositionReference,
 		domReference: domReferenceRef
 	}), [position.refs, setPositionReference]);
-	const elements = import__wp_global_react.useMemo(() => ({
+	const elements = import__wp_global_React.useMemo(() => ({
 		...position.elements,
 		domReference: domReferenceElement
 	}), [position.elements, domReferenceElement]);
-	const context = import__wp_global_react.useMemo(() => ({
+	const context = import__wp_global_React.useMemo(() => ({
 		...position,
 		dataRef: store.context.dataRef,
 		open,
@@ -9244,7 +9244,7 @@ function useBaseUIFloating(options) {
 		const node = tree?.nodesRef.current.find((n) => n.id === nodeId);
 		if (node) node.context = context;
 	});
-	return import__wp_global_react.useMemo(() => ({
+	return import__wp_global_React.useMemo(() => ({
 		...position,
 		context,
 		refs,
@@ -9413,7 +9413,7 @@ function useAnchorPositioningWithHook(params, useFloatingHook) {
 	const anchorValueRef = useValueAsRef(anchor);
 	const mountedRef = useValueAsRef(mounted);
 	const isRtl = useDirection() === "rtl";
-	const [mountPlacement, setMountPlacement] = import__wp_global_react.useState(null);
+	const [mountPlacement, setMountPlacement] = import__wp_global_React.useState(null);
 	if (!mounted && mountPlacement !== null) setMountPlacement(null);
 	const lockAlign = lazyFlip === "placement";
 	const mountSide = mountPlacement ? getSide(mountPlacement) : null;
@@ -9450,7 +9450,7 @@ function useAnchorPositioningWithHook(params, useFloatingHook) {
 		boundary: collisionBoundary === "clipping-ancestors" ? "clippingAncestors" : collisionBoundary,
 		padding: collisionPadding
 	};
-	const arrowRef = import__wp_global_react.useRef(null);
+	const arrowRef = import__wp_global_React.useRef(null);
 	const sideOffsetRef = useValueAsRef(sideOffset);
 	const alignOffsetRef = useValueAsRef(alignOffset);
 	const sideOffsetDep = typeof sideOffset !== "function" ? sideOffset : 0;
@@ -9552,7 +9552,7 @@ function useAnchorPositioningWithHook(params, useFloatingHook) {
 			positionReference: null
 		});
 	}, [mounted, floatingRootContext]);
-	const autoUpdateOptions = import__wp_global_react.useMemo(() => ({
+	const autoUpdateOptions = import__wp_global_React.useMemo(() => ({
 		ancestorScroll: !disableAnchorTracking,
 		elementResize: !disableAnchorTracking && typeof ResizeObserver !== "undefined",
 		layoutShift: !disableAnchorTracking && typeof IntersectionObserver !== "undefined"
@@ -9569,7 +9569,7 @@ function useAnchorPositioningWithHook(params, useFloatingHook) {
 	});
 	const { sideX, sideY } = middlewareData.adaptiveOrigin || DEFAULT_SIDES;
 	const resolvedPosition = isPositioned ? positionMethod : "fixed";
-	const floatingStyles = import__wp_global_react.useMemo(() => {
+	const floatingStyles = import__wp_global_React.useMemo(() => {
 		let base;
 		if (!isPositioned) base = {
 			position: resolvedPosition,
@@ -9599,7 +9599,7 @@ function useAnchorPositioningWithHook(params, useFloatingHook) {
 		originalFloatingStyles,
 		isPositioned
 	]);
-	const registeredPositionReferenceRef = import__wp_global_react.useRef(null);
+	const registeredPositionReferenceRef = import__wp_global_React.useRef(null);
 	useIsoLayoutEffect(() => {
 		if (!mounted) return;
 		const anchorValue = anchorValueRef.current;
@@ -9615,7 +9615,7 @@ function useAnchorPositioningWithHook(params, useFloatingHook) {
 		anchorDep,
 		anchorValueRef
 	]);
-	import__wp_global_react.useEffect(() => {
+	import__wp_global_React.useEffect(() => {
 		if (!mounted) return;
 		const anchorValue = anchorValueRef.current;
 		if (typeof anchorValue === "function") return;
@@ -9629,7 +9629,7 @@ function useAnchorPositioningWithHook(params, useFloatingHook) {
 		anchorDep,
 		anchorValueRef
 	]);
-	import__wp_global_react.useEffect(() => {
+	import__wp_global_React.useEffect(() => {
 		if (keepMounted && mounted && elements.reference && elements.floating) return autoUpdate(elements.reference, elements.floating, update, autoUpdateOptions);
 	}, [
 		keepMounted,
@@ -9655,13 +9655,13 @@ function useAnchorPositioningWithHook(params, useFloatingHook) {
 		side,
 		placementAlign
 	]);
-	const arrowStyles = import__wp_global_react.useMemo(() => ({
+	const arrowStyles = import__wp_global_React.useMemo(() => ({
 		position: "absolute",
 		top: middlewareData.arrow?.y,
 		left: middlewareData.arrow?.x
 	}), [middlewareData.arrow]);
 	const arrowUncentered = middlewareData.arrow?.centerOffset !== 0;
-	return import__wp_global_react.useMemo(() => ({
+	return import__wp_global_React.useMemo(() => ({
 		positionerStyles: floatingStyles,
 		arrowStyles,
 		arrowRef,
@@ -9730,7 +9730,7 @@ const VIEWPORT_WIDTH_TOLERANCE_PX = 20;
 * viewport-sized.
 */
 function useAnchoredPopupScrollLock(enabled, touchOpen, positionerElement, referenceElement) {
-	const [touchOpenShouldLockScroll, setTouchOpenShouldLockScroll] = import__wp_global_react.useState(false);
+	const [touchOpenShouldLockScroll, setTouchOpenShouldLockScroll] = import__wp_global_React.useState(false);
 	useIsoLayoutEffect(() => {
 		if (!enabled || !touchOpen || positionerElement == null) {
 			setTouchOpenShouldLockScroll(false);
@@ -9754,7 +9754,7 @@ function useAnchoredPopupScrollLock(enabled, touchOpen, positionerElement, refer
 *
 * @internal
 */
-const ListboxSeparator = /*#__PURE__*/ import__wp_global_react.forwardRef(function ListboxSeparator(componentProps, forwardedRef) {
+const ListboxSeparator = /*#__PURE__*/ import__wp_global_React.forwardRef(function ListboxSeparator(componentProps, forwardedRef) {
 	const { className, render, orientation = "horizontal", style, ...elementProps } = componentProps;
 	return useRenderElement("div", componentProps, {
 		state: { orientation },
@@ -9771,7 +9771,7 @@ ListboxSeparator.displayName = "ListboxSeparator";
 *
 * Documentation: [Base UI Button](https://base-ui.com/react/components/button)
 */
-const Button$10 = /*#__PURE__*/ import__wp_global_react.forwardRef(function Button(componentProps, forwardedRef) {
+const Button$10 = /*#__PURE__*/ import__wp_global_React.forwardRef(function Button(componentProps, forwardedRef) {
 	const { render, className, disabled = false, focusableWhenDisabled = false, nativeButton = true, style, ...elementProps } = componentProps;
 	const { getButtonProps, buttonRef } = useButton({
 		disabled,
@@ -9787,10 +9787,10 @@ const Button$10 = /*#__PURE__*/ import__wp_global_react.forwardRef(function Butt
 Button$10.displayName = "Button";
 
 // node_modules/.store/@base-ui/react@1.9.0-_uE95PoFH9cb9dS8BL7S4g/node_modules/@base-ui/react/field/item/FieldItemContext.mjs
-const FieldItemContext = /*#__PURE__*/ import__wp_global_react.createContext({ disabled: false });
+const FieldItemContext = /*#__PURE__*/ import__wp_global_React.createContext({ disabled: false });
 FieldItemContext.displayName = "FieldItemContext";
 function useFieldItemContext() {
-	return import__wp_global_react.useContext(FieldItemContext);
+	return import__wp_global_React.useContext(FieldItemContext);
 }
 
 // node_modules/.store/@base-ui/react@1.9.0-_uE95PoFH9cb9dS8BL7S4g/node_modules/@base-ui/react/field/utils/getCombinedFieldValidityData.mjs
@@ -9851,11 +9851,11 @@ function useFieldValidation(params) {
 	const { setValidityData, validate, validityData, validationDebounceTime, invalid, markedDirtyRef, state, shouldValidateOnChange, validationMode, registeredFieldIdRef } = params;
 	const { controlId, getDescriptionProps } = useLabelableContext();
 	const timeout = useTimeout();
-	const inputRef = import__wp_global_react.useRef(null);
+	const inputRef = import__wp_global_React.useRef(null);
 	const registeredInputs = useRefWithInit(() => /* @__PURE__ */ new Map()).current;
-	const validationCommitIdRef = import__wp_global_react.useRef(0);
-	const customValidityRef = import__wp_global_react.useRef(null);
-	const registerInput = import__wp_global_react.useCallback((element, registration) => {
+	const validationCommitIdRef = import__wp_global_React.useRef(0);
+	const customValidityRef = import__wp_global_React.useRef(null);
+	const registerInput = import__wp_global_React.useCallback((element, registration) => {
 		registeredInputs.set(element, registration);
 		return () => {
 			registeredInputs.delete(element);
@@ -9986,12 +9986,12 @@ function useFieldValidation(params) {
 		});
 		else commit(value, !validateOnChange);
 	});
-	const getValidationProps = import__wp_global_react.useCallback((disabled, externalProps = {}) => mergeProps(getDescriptionProps(externalProps), state.valid === false && !state.disabled && !disabled ? { "aria-invalid": true } : EMPTY_OBJECT), [
+	const getValidationProps = import__wp_global_React.useCallback((disabled, externalProps = {}) => mergeProps(getDescriptionProps(externalProps), state.valid === false && !state.disabled && !disabled ? { "aria-invalid": true } : EMPTY_OBJECT), [
 		getDescriptionProps,
 		state.disabled,
 		state.valid
 	]);
-	return import__wp_global_react.useMemo(() => ({
+	return import__wp_global_React.useMemo(() => ({
 		getValidationProps,
 		inputRef,
 		registeredInputs,
@@ -10022,7 +10022,7 @@ const collapsibleStateAttributesMapping = {
 *
 * Documentation: [Base UI Collapsible](https://base-ui.com/react/components/collapsible)
 */
-const CollapsibleRoot = /*#__PURE__*/ import__wp_global_react.forwardRef(function CollapsibleRoot(componentProps, forwardedRef) {
+const CollapsibleRoot = /*#__PURE__*/ import__wp_global_React.forwardRef(function CollapsibleRoot(componentProps, forwardedRef) {
 	const { render, className, defaultOpen = false, disabled = false, onOpenChange: onOpenChangeProp, open, style, ...elementProps } = componentProps;
 	const onOpenChange = useStableCallback(onOpenChangeProp);
 	const collapsible = useCollapsibleRoot({
@@ -10031,7 +10031,7 @@ const CollapsibleRoot = /*#__PURE__*/ import__wp_global_react.forwardRef(functio
 		onOpenChange,
 		disabled
 	});
-	const state = import__wp_global_react.useMemo(() => ({
+	const state = import__wp_global_React.useMemo(() => ({
 		open: collapsible.open,
 		disabled: collapsible.disabled,
 		transitionStatus: collapsible.transitionStatus
@@ -10040,7 +10040,7 @@ const CollapsibleRoot = /*#__PURE__*/ import__wp_global_react.forwardRef(functio
 		collapsible.disabled,
 		collapsible.transitionStatus
 	]);
-	const contextValue = import__wp_global_react.useMemo(() => ({
+	const contextValue = import__wp_global_React.useMemo(() => ({
 		...collapsible,
 		onOpenChange,
 		state
@@ -10055,7 +10055,7 @@ const CollapsibleRoot = /*#__PURE__*/ import__wp_global_react.forwardRef(functio
 		props: elementProps,
 		stateAttributesMapping: collapsibleStateAttributesMapping
 	});
-	return /*#__PURE__*/ (0, import_jsx_runtime.jsx)(CollapsibleRootContext.Provider, {
+	return /*#__PURE__*/ (0, import__wp_global_ReactJSXRuntime.jsx)(CollapsibleRootContext.Provider, {
 		value: contextValue,
 		children: element
 	});
@@ -10073,7 +10073,7 @@ const stateAttributesMapping$5 = {
 *
 * Documentation: [Base UI Collapsible](https://base-ui.com/react/components/collapsible)
 */
-const CollapsibleTrigger = /*#__PURE__*/ import__wp_global_react.forwardRef(function CollapsibleTrigger(componentProps, forwardedRef) {
+const CollapsibleTrigger = /*#__PURE__*/ import__wp_global_React.forwardRef(function CollapsibleTrigger(componentProps, forwardedRef) {
 	const { panelId, open, handleTrigger, state, disabled: contextDisabled } = useCollapsibleRootContext();
 	const { className, disabled = contextDisabled, render, nativeButton = true, style, ...elementProps } = componentProps;
 	const { getButtonProps, buttonRef } = useButton({
@@ -10116,9 +10116,9 @@ const collapsiblePanelWidth = "--collapsible-panel-width";
 *
 * Documentation: [Base UI Collapsible](https://base-ui.com/react/components/collapsible)
 */
-const CollapsiblePanel = /*#__PURE__*/ import__wp_global_react.forwardRef(function CollapsiblePanel(componentProps, forwardedRef) {
+const CollapsiblePanel = /*#__PURE__*/ import__wp_global_React.forwardRef(function CollapsiblePanel(componentProps, forwardedRef) {
 	const { className, hiddenUntilFound: hiddenUntilFoundProp, keepMounted: keepMountedProp, render, id: idProp, style, ...elementProps } = componentProps;
-	import__wp_global_react.useEffect(() => {
+	import__wp_global_React.useEffect(() => {
 		if (hiddenUntilFoundProp && keepMountedProp === false) warn("The `keepMounted={false}` prop on `Collapsible.Panel` is ignored when `hiddenUntilFound` is enabled, since the panel must remain mounted while closed.");
 	}, [hiddenUntilFoundProp, keepMountedProp]);
 	const { defaultPanelId, mounted, onOpenChange, open, setMounted, setPanelIdState, setOpen, state, transitionStatus } = useCollapsibleRootContext();
@@ -10236,28 +10236,28 @@ function focusElementWithVisible(element) {
 }
 
 // node_modules/.store/@base-ui/react@1.9.0-_uE95PoFH9cb9dS8BL7S4g/node_modules/@base-ui/react/context-menu/root/ContextMenuRootContext.mjs
-const ContextMenuRootContext = /*#__PURE__*/ import__wp_global_react.createContext(void 0);
+const ContextMenuRootContext = /*#__PURE__*/ import__wp_global_React.createContext(void 0);
 ContextMenuRootContext.displayName = "ContextMenuRootContext";
 function useContextMenuRootContext(optional = true) {
-	const context = import__wp_global_react.useContext(ContextMenuRootContext);
+	const context = import__wp_global_React.useContext(ContextMenuRootContext);
 	if (context === void 0 && !optional) throw new Error("Base UI: ContextMenuRootContext is missing. ContextMenu parts must be placed within <ContextMenu.Root>.");
 	return context;
 }
 
 // node_modules/.store/@base-ui/react@1.9.0-_uE95PoFH9cb9dS8BL7S4g/node_modules/@base-ui/react/menu/positioner/MenuPositionerContext.mjs
-const MenuPositionerContext = /*#__PURE__*/ import__wp_global_react.createContext(void 0);
+const MenuPositionerContext = /*#__PURE__*/ import__wp_global_React.createContext(void 0);
 MenuPositionerContext.displayName = "MenuPositionerContext";
 function useMenuPositionerContext(optional) {
-	const context = import__wp_global_react.useContext(MenuPositionerContext);
+	const context = import__wp_global_React.useContext(MenuPositionerContext);
 	if (context === void 0 && !optional) throw new Error("Base UI: MenuPositionerContext is missing. MenuPositioner parts must be placed within <Menu.Positioner>.");
 	return context;
 }
 
 // node_modules/.store/@base-ui/react@1.9.0-_uE95PoFH9cb9dS8BL7S4g/node_modules/@base-ui/react/menu/root/MenuRootContext.mjs
-const MenuRootContext = /*#__PURE__*/ import__wp_global_react.createContext(void 0);
+const MenuRootContext = /*#__PURE__*/ import__wp_global_React.createContext(void 0);
 MenuRootContext.displayName = "MenuRootContext";
 function useMenuRootContext(optional) {
-	const context = import__wp_global_react.useContext(MenuRootContext);
+	const context = import__wp_global_React.useContext(MenuRootContext);
 	if (context === void 0 && !optional) throw new Error("Base UI: MenuRootContext is missing. Menu parts must be placed within <Menu.Root>.");
 	return context;
 }
@@ -10270,7 +10270,7 @@ function useMenuRootContext(optional) {
 * injected hook, so a menu that never renders them doesn't bundle a second implementation.
 */
 /** Static below a filter root: the implementation never changes, so subscribers never re-render. */
-const MenuFilterImplContext = /*#__PURE__*/ import__wp_global_react.createContext(null);
+const MenuFilterImplContext = /*#__PURE__*/ import__wp_global_React.createContext(null);
 MenuFilterImplContext.displayName = "MenuFilterImplContext";
 /**
 * The filter implementation when the menu this part belongs to is filterable, otherwise `null`.
@@ -10278,8 +10278,8 @@ MenuFilterImplContext.displayName = "MenuFilterImplContext";
 * a mounted part: a filter root can't appear above it without remounting it.
 */
 function useMenuFilterImpl(scope = "root") {
-	const impl = import__wp_global_react.useContext(MenuFilterImplContext);
-	const root = import__wp_global_react.useContext(MenuRootContext);
+	const impl = import__wp_global_React.useContext(MenuFilterImplContext);
+	const root = import__wp_global_React.useContext(MenuRootContext);
 	if (impl === null || root === void 0) return null;
 	return (scope === "submenu-trigger" ? root.virtualFocus || root.parentVirtualFocus : root.virtualFocus) ? impl : null;
 }
@@ -10328,7 +10328,7 @@ function useMenuItemCommonProps(params) {
 	const open = store.useState("open");
 	const isContextMenu = contextMenuContext !== void 0;
 	const tabIndex = !virtualFocus && open && highlighted ? 0 : -1;
-	return import__wp_global_react.useMemo(() => ({
+	return import__wp_global_React.useMemo(() => ({
 		id,
 		role: "menuitem",
 		tabIndex,
@@ -10385,7 +10385,7 @@ function useMenuItemCommonProps(params) {
 const REGULAR_ITEM = { type: "regular-item" };
 function useMenuItem(params) {
 	const { closeOnClick, disabled, highlighted, id, store, typingRef = store.context.typingRef, nativeButton, itemMetadata, nodeId } = params;
-	const itemRef = import__wp_global_react.useRef(null);
+	const itemRef = import__wp_global_React.useRef(null);
 	const { getButtonProps, buttonRef } = useButton({
 		disabled,
 		focusableWhenDisabled: true,
@@ -10402,7 +10402,7 @@ function useMenuItem(params) {
 		itemRef,
 		itemMetadata
 	});
-	const getItemProps = import__wp_global_react.useCallback((externalProps) => {
+	const getItemProps = import__wp_global_React.useCallback((externalProps) => {
 		return mergeProps(commonProps, { onMouseEnter(event) {
 			if (itemMetadata.type !== "submenu-trigger") return;
 			itemMetadata.setActive(event.nativeEvent);
@@ -10413,7 +10413,7 @@ function useMenuItem(params) {
 		itemMetadata
 	]);
 	const mergedRef = useMergedRefs(itemRef, buttonRef);
-	return import__wp_global_react.useMemo(() => ({
+	return import__wp_global_React.useMemo(() => ({
 		getItemProps,
 		itemRef: mergedRef
 	}), [getItemProps, mergedRef]);
@@ -10439,10 +10439,10 @@ const itemMapping = {
 };
 
 // node_modules/.store/@base-ui/react@1.9.0-_uE95PoFH9cb9dS8BL7S4g/node_modules/@base-ui/react/menu/group/MenuGroupContext.mjs
-const MenuGroupContext$1 = /*#__PURE__*/ import__wp_global_react.createContext(void 0);
+const MenuGroupContext$1 = /*#__PURE__*/ import__wp_global_React.createContext(void 0);
 MenuGroupContext$1.displayName = "MenuGroupContext";
 function useMenuGroupRootContext() {
-	const context = import__wp_global_react.useContext(MenuGroupContext$1);
+	const context = import__wp_global_React.useContext(MenuGroupContext$1);
 	if (context === void 0) throw new Error("Base UI: MenuGroupContext is missing. Menu group parts must be used within <Menu.Group> or <Menu.RadioGroup>.");
 	return context;
 }
@@ -10454,7 +10454,7 @@ function useMenuGroupRootContext() {
 *
 * Documentation: [Base UI Menu](https://base-ui.com/react/components/menu)
 */
-const MenuGroupLabel = /*#__PURE__*/ import__wp_global_react.forwardRef(function MenuGroupLabel(componentProps, forwardedRef) {
+const MenuGroupLabel = /*#__PURE__*/ import__wp_global_React.forwardRef(function MenuGroupLabel(componentProps, forwardedRef) {
 	const { render, className, style, id: idProp, ...elementProps } = componentProps;
 	const id = useBaseUiId(idProp);
 	const setLabelId = useMenuGroupRootContext();
@@ -10476,7 +10476,7 @@ const MenuGroupLabel = /*#__PURE__*/ import__wp_global_react.forwardRef(function
 MenuGroupLabel.displayName = "MenuGroupLabel";
 
 // node_modules/.store/@base-ui/react@1.9.0-_uE95PoFH9cb9dS8BL7S4g/node_modules/@base-ui/react/menu/item/MenuItem.mjs
-const MenuItemPlain = /*#__PURE__*/ import__wp_global_react.forwardRef(function MenuItemPlain(componentProps, forwardedRef) {
+const MenuItemPlain = /*#__PURE__*/ import__wp_global_React.forwardRef(function MenuItemPlain(componentProps, forwardedRef) {
 	const { render, className, id: idProp, label, nativeButton = false, disabled: disabledProp = false, closeOnClick = true, style, ...elementProps } = componentProps;
 	const { store } = useMenuRootContext();
 	const listItem = useCompositeListItem({
@@ -10517,10 +10517,10 @@ const MenuItemPlain = /*#__PURE__*/ import__wp_global_react.forwardRef(function 
 	});
 });
 MenuItemPlain.displayName = "MenuItemPlain";
-const MenuItem$1 = /*#__PURE__*/ import__wp_global_react.forwardRef(function MenuItem(props, forwardedRef) {
+const MenuItem$1 = /*#__PURE__*/ import__wp_global_React.forwardRef(function MenuItem(props, forwardedRef) {
 	const filterItem = useMenuFilterItem(props, forwardedRef);
 	if (!filterItem.visible) return null;
-	return /*#__PURE__*/ (0, import_jsx_runtime.jsx)(MenuItemPlain, {
+	return /*#__PURE__*/ (0, import__wp_global_ReactJSXRuntime.jsx)(MenuItemPlain, {
 		...props,
 		ref: filterItem.ref
 	});
@@ -10528,19 +10528,19 @@ const MenuItem$1 = /*#__PURE__*/ import__wp_global_react.forwardRef(function Men
 MenuItem$1.displayName = "MenuItem";
 
 // node_modules/.store/@base-ui/react@1.9.0-_uE95PoFH9cb9dS8BL7S4g/node_modules/@base-ui/react/toolbar/root/ToolbarRootContext.mjs
-const ToolbarRootContext = /*#__PURE__*/ import__wp_global_react.createContext(void 0);
+const ToolbarRootContext = /*#__PURE__*/ import__wp_global_React.createContext(void 0);
 ToolbarRootContext.displayName = "ToolbarRootContext";
 function useToolbarRootContext(optional) {
-	const context = import__wp_global_react.useContext(ToolbarRootContext);
+	const context = import__wp_global_React.useContext(ToolbarRootContext);
 	if (context === void 0 && !optional) throw new Error("Base UI: ToolbarRootContext is missing. Toolbar parts must be placed within <Toolbar.Root>.");
 	return context;
 }
 
 // node_modules/.store/@base-ui/react@1.9.0-_uE95PoFH9cb9dS8BL7S4g/node_modules/@base-ui/react/menu/submenu-root/MenuSubmenuRootContext.mjs
-const MenuSubmenuRootContext = /*#__PURE__*/ import__wp_global_react.createContext(void 0);
+const MenuSubmenuRootContext = /*#__PURE__*/ import__wp_global_React.createContext(void 0);
 MenuSubmenuRootContext.displayName = "MenuSubmenuRootContext";
 function useMenuSubmenuRootContext() {
-	return import__wp_global_react.useContext(MenuSubmenuRootContext);
+	return import__wp_global_React.useContext(MenuSubmenuRootContext);
 }
 
 // node_modules/.store/@base-ui/react@1.9.0-_uE95PoFH9cb9dS8BL7S4g/node_modules/@base-ui/react/internals/resolveRenderedId.mjs
@@ -10555,7 +10555,7 @@ function useMenuSubmenuRootContext() {
 */
 function resolveRenderedId(props, fallbackId) {
 	const render = unwrapLazyRenderProp(props.render);
-	if (/*#__PURE__*/ import__wp_global_react.isValidElement(render)) {
+	if (/*#__PURE__*/ import__wp_global_React.isValidElement(render)) {
 		const renderProps = render.props;
 		if (Object.hasOwn(renderProps, "id")) return renderProps.id ?? "";
 	}
@@ -10571,13 +10571,13 @@ function resolveRenderedId(props, fallbackId) {
 function useRenderedId(props, defaultId, setId) {
 	const id = resolveRenderedId(props, defaultId);
 	const registeredId = id === defaultId ? void 0 : id;
-	return [id, import__wp_global_react.useCallback((element) => setId?.(element ? registeredId : void 0), [registeredId, setId])];
+	return [id, import__wp_global_React.useCallback((element) => setId?.(element ? registeredId : void 0), [registeredId, setId])];
 }
 
 // node_modules/.store/@base-ui/react@1.9.0-_uE95PoFH9cb9dS8BL7S4g/node_modules/@base-ui/react/internals/resolvePopupLabel.mjs
 function resolvePopupLabel(props, activeTriggerElement, activeTriggerId) {
 	const render = unwrapLazyRenderProp(props.render);
-	const renderedElementProps = /*#__PURE__*/ import__wp_global_react.isValidElement(render) ? render.props : void 0;
+	const renderedElementProps = /*#__PURE__*/ import__wp_global_React.isValidElement(render) ? render.props : void 0;
 	const ariaLabel = props["aria-label"] ?? renderedElementProps?.["aria-label"];
 	let ariaLabelledBy = props["aria-labelledby"] ?? renderedElementProps?.["aria-labelledby"];
 	if (ariaLabelledBy == null && !ariaLabel) ariaLabelledBy = activeTriggerElement ? activeTriggerElement.id || void 0 : activeTriggerId || void 0;
@@ -10588,7 +10588,7 @@ function resolvePopupLabel(props, activeTriggerElement, activeTriggerId) {
 /**
 * @internal
 */
-const MenuPopupPlain = /*#__PURE__*/ import__wp_global_react.forwardRef(function MenuPopupPlain(componentProps, forwardedRef) {
+const MenuPopupPlain = /*#__PURE__*/ import__wp_global_React.forwardRef(function MenuPopupPlain(componentProps, forwardedRef) {
 	const { render, className, style, finalFocus, id: idProp, initialFocus: initialFocusProp, ...elementProps } = componentProps;
 	const { store, defaultFloatingId, setRenderedFloatingId, virtualFocus, orientation } = useMenuRootContext();
 	const inheritedSubmenuRootContext = useMenuSubmenuRootContext();
@@ -10627,7 +10627,7 @@ const MenuPopupPlain = /*#__PURE__*/ import__wp_global_react.forwardRef(function
 			if (open) store.context.onOpenChangeComplete?.(true);
 		}
 	});
-	import__wp_global_react.useEffect(() => {
+	import__wp_global_React.useEffect(() => {
 		function handleClose(event) {
 			store.setOpen(false, createChangeEventDetails(event.reason, event.domEvent));
 		}
@@ -10641,7 +10641,7 @@ const MenuPopupPlain = /*#__PURE__*/ import__wp_global_react.forwardRef(function
 		closeDelay
 	});
 	const setPopupElement = store.useStateSetter("popupElement");
-	const { parentVirtualFocusRef, handleFocus } = (import__wp_global_react.useContext(MenuFilterImplContext)?.useParentHandoff ?? useNoParentHandoff)(store, parent, open, virtualFocus);
+	const { parentVirtualFocusRef, handleFocus } = (import__wp_global_React.useContext(MenuFilterImplContext)?.useParentHandoff ?? useNoParentHandoff)(store, parent, open, virtualFocus);
 	const state = {
 		transitionStatus,
 		side,
@@ -10682,7 +10682,7 @@ const MenuPopupPlain = /*#__PURE__*/ import__wp_global_react.forwardRef(function
 	let returnFocus = parent.type === void 0 || isContextMenu;
 	if (activeTriggerElement || parent.type === "menubar" && lastOpenChangeReason !== "outside-press") returnFocus = true;
 	const dynamicReturnFocus = submenuRootContext?.getReturnElement ?? parentVirtualFocusRef;
-	return /*#__PURE__*/ (0, import_jsx_runtime.jsx)(FloatingFocusManager, {
+	return /*#__PURE__*/ (0, import__wp_global_ReactJSXRuntime.jsx)(FloatingFocusManager, {
 		context: floatingContext,
 		openInteractionType: openMethod,
 		modal: isContextMenu,
@@ -10713,9 +10713,9 @@ function useNoParentHandoff() {
 *
 * Documentation: [Base UI Menu](https://base-ui.com/react/components/menu)
 */
-const MenuPopup = /*#__PURE__*/ import__wp_global_react.forwardRef(function MenuPopup(props, forwardedRef) {
+const MenuPopup = /*#__PURE__*/ import__wp_global_React.forwardRef(function MenuPopup(props, forwardedRef) {
 	const Popup = useMenuFilterImpl()?.Popup ?? MenuPopupPlain;
-	return /*#__PURE__*/ (0, import_jsx_runtime.jsx)(Popup, {
+	return /*#__PURE__*/ (0, import__wp_global_ReactJSXRuntime.jsx)(Popup, {
 		...props,
 		ref: forwardedRef
 	});
@@ -10723,10 +10723,10 @@ const MenuPopup = /*#__PURE__*/ import__wp_global_react.forwardRef(function Menu
 MenuPopup.displayName = "MenuPopup";
 
 // node_modules/.store/@base-ui/react@1.9.0-_uE95PoFH9cb9dS8BL7S4g/node_modules/@base-ui/react/menu/portal/MenuPortalContext.mjs
-const MenuPortalContext = /*#__PURE__*/ import__wp_global_react.createContext(void 0);
+const MenuPortalContext = /*#__PURE__*/ import__wp_global_React.createContext(void 0);
 MenuPortalContext.displayName = "MenuPortalContext";
 function useMenuPortalContext() {
-	const value = import__wp_global_react.useContext(MenuPortalContext);
+	const value = import__wp_global_React.useContext(MenuPortalContext);
 	if (value === void 0) throw new Error("Base UI: <Menu.Portal> is missing.");
 	return value;
 }
@@ -10739,14 +10739,14 @@ function useMenuPortalContext() {
 *
 * Documentation: [Base UI Menu](https://base-ui.com/react/components/menu)
 */
-const MenuPortal = /*#__PURE__*/ import__wp_global_react.forwardRef(function MenuPortal(props, forwardedRef) {
+const MenuPortal = /*#__PURE__*/ import__wp_global_React.forwardRef(function MenuPortal(props, forwardedRef) {
 	const { keepMounted = false, ...portalProps } = props;
 	const { store, parent } = useMenuRootContext();
 	if (!(store.useState("mounted") || keepMounted)) return null;
 	const portalOwnerRole = parent.type === "menu" || parent.type === "menubar" ? "group" : void 0;
-	return /*#__PURE__*/ (0, import_jsx_runtime.jsx)(MenuPortalContext.Provider, {
+	return /*#__PURE__*/ (0, import__wp_global_ReactJSXRuntime.jsx)(MenuPortalContext.Provider, {
 		value: keepMounted,
-		children: /*#__PURE__*/ (0, import_jsx_runtime.jsx)(FloatingPortal, {
+		children: /*#__PURE__*/ (0, import__wp_global_ReactJSXRuntime.jsx)(FloatingPortal, {
 			ref: forwardedRef,
 			...portalProps,
 			portalOwnerRole
@@ -10781,8 +10781,8 @@ MenuPortal.displayName = "MenuPortal";
 */
 function useTriggerSwitchTransition(parameters) {
 	const { store, domReference, positionerElement, open } = parameters;
-	const previousTriggerRef = import__wp_global_react.useRef(null);
-	const pendingSwitchRef = import__wp_global_react.useRef(null);
+	const previousTriggerRef = import__wp_global_React.useRef(null);
+	const pendingSwitchRef = import__wp_global_React.useRef(null);
 	const runOnceAnimationsFinish = useAnimationsFinished(positionerElement);
 	useIsoLayoutEffect(() => {
 		if (open) return;
@@ -10819,7 +10819,7 @@ function useTriggerSwitchTransition(parameters) {
 *
 * Documentation: [Base UI Menu](https://base-ui.com/react/components/menu)
 */
-const MenuPositioner = /*#__PURE__*/ import__wp_global_react.forwardRef(function MenuPositioner(componentProps, forwardedRef) {
+const MenuPositioner = /*#__PURE__*/ import__wp_global_React.forwardRef(function MenuPositioner(componentProps, forwardedRef) {
 	const { anchor: anchorProp, positionMethod: positionMethodProp = "absolute", className, render, side, align: alignProp, sideOffset: sideOffsetProp = 0, alignOffset: alignOffsetProp = 0, collisionBoundary = "clipping-ancestors", collisionPadding = 5, arrowPadding = 5, sticky = false, disableAnchorTracking = false, collisionAvoidance: collisionAvoidanceProp = DROPDOWN_COLLISION_AVOIDANCE, style, ...elementProps } = componentProps;
 	const { store, virtualFocus, syncHighlightedItem } = useMenuRootContext();
 	const keepMounted = useMenuPortalContext();
@@ -10889,7 +10889,7 @@ const MenuPositioner = /*#__PURE__*/ import__wp_global_react.forwardRef(function
 		adaptiveOrigin,
 		lazyFlip: virtualFocus ? "placement" : false
 	});
-	import__wp_global_react.useEffect(() => {
+	import__wp_global_React.useEffect(() => {
 		function onMenuOpenChange(details) {
 			if (details.open) {
 				if (details.parentNodeId === floatingNodeId) store.set("hoverEnabled", false);
@@ -10905,7 +10905,7 @@ const MenuPositioner = /*#__PURE__*/ import__wp_global_react.forwardRef(function
 		floatingTreeRoot.events,
 		floatingNodeId
 	]);
-	import__wp_global_react.useEffect(() => {
+	import__wp_global_React.useEffect(() => {
 		if (store.select("floatingParentNodeId") == null) return;
 		function onParentClose(details) {
 			if (details.open || details.nodeId !== store.select("floatingParentNodeId")) return;
@@ -10918,10 +10918,10 @@ const MenuPositioner = /*#__PURE__*/ import__wp_global_react.forwardRef(function
 		};
 	}, [floatingTreeRoot.events, store]);
 	const closeTimeout = useTimeout();
-	import__wp_global_react.useEffect(() => {
+	import__wp_global_React.useEffect(() => {
 		if (!open) closeTimeout.clear();
 	}, [open, closeTimeout]);
-	import__wp_global_react.useEffect(() => {
+	import__wp_global_React.useEffect(() => {
 		function onItemHover(event) {
 			if (!open || event.nodeId !== store.select("floatingParentNodeId")) return;
 			if (event.target && triggerElement && triggerElement !== event.target) {
@@ -10944,7 +10944,7 @@ const MenuPositioner = /*#__PURE__*/ import__wp_global_react.forwardRef(function
 		store,
 		closeTimeout
 	]);
-	import__wp_global_react.useEffect(() => {
+	import__wp_global_React.useEffect(() => {
 		const eventDetails = {
 			open,
 			nodeId: floatingNodeId,
@@ -10988,15 +10988,15 @@ const MenuPositioner = /*#__PURE__*/ import__wp_global_react.forwardRef(function
 	let backdropCutout = null;
 	if (parent.type === "menubar") backdropCutout = parent.context.contentElement;
 	else if (parent.type === void 0) backdropCutout = triggerElement;
-	return /*#__PURE__*/ (0, import_jsx_runtime.jsxs)(MenuPositionerContext.Provider, {
+	return /*#__PURE__*/ (0, import__wp_global_ReactJSXRuntime.jsxs)(MenuPositionerContext.Provider, {
 		value: positioner,
-		children: [shouldRenderBackdrop && /*#__PURE__*/ (0, import_jsx_runtime.jsx)(InternalBackdrop, {
+		children: [shouldRenderBackdrop && /*#__PURE__*/ (0, import__wp_global_ReactJSXRuntime.jsx)(InternalBackdrop, {
 			ref: parent.type === "context-menu" || parent.type === "nested-context-menu" ? parent.context.internalBackdropRef : null,
 			inert: inertValue$1(!open),
 			cutout: backdropCutout
-		}), /*#__PURE__*/ (0, import_jsx_runtime.jsx)(FloatingNode, {
+		}), /*#__PURE__*/ (0, import__wp_global_ReactJSXRuntime.jsx)(FloatingNode, {
 			id: floatingNodeId,
-			children: /*#__PURE__*/ (0, import_jsx_runtime.jsx)(CompositeList, {
+			children: /*#__PURE__*/ (0, import__wp_global_ReactJSXRuntime.jsx)(CompositeList, {
 				elementsRef: store.context.itemDomElements,
 				labelsRef: store.context.itemLabels,
 				onMapChange: syncHighlightedItem,
@@ -11008,10 +11008,10 @@ const MenuPositioner = /*#__PURE__*/ import__wp_global_react.forwardRef(function
 MenuPositioner.displayName = "MenuPositioner";
 
 // node_modules/.store/@base-ui/react@1.9.0-_uE95PoFH9cb9dS8BL7S4g/node_modules/@base-ui/react/menu/radio-group/MenuRadioGroupContext.mjs
-const MenuRadioGroupContext = /*#__PURE__*/ import__wp_global_react.createContext(void 0);
+const MenuRadioGroupContext = /*#__PURE__*/ import__wp_global_React.createContext(void 0);
 MenuRadioGroupContext.displayName = "MenuRadioGroupContext";
 function useMenuRadioGroupContext() {
-	const context = import__wp_global_react.useContext(MenuRadioGroupContext);
+	const context = import__wp_global_React.useContext(MenuRadioGroupContext);
 	if (context === void 0) throw new Error("Base UI: MenuRadioGroupContext is missing. MenuRadioGroup parts must be placed within <Menu.RadioGroup>.");
 	return context;
 }
@@ -11020,9 +11020,9 @@ function useMenuRadioGroupContext() {
 /**
 * @internal
 */
-const MenuRadioGroupPlain = /*#__PURE__*/ import__wp_global_react.forwardRef(function MenuRadioGroupPlain(componentProps, forwardedRef) {
+const MenuRadioGroupPlain = /*#__PURE__*/ import__wp_global_React.forwardRef(function MenuRadioGroupPlain(componentProps, forwardedRef) {
 	const { render, className, value: valueProp, defaultValue, onValueChange: onValueChangeProp, disabled = false, style, "aria-labelledby": ariaLabelledByProp, ...elementProps } = componentProps;
-	const [labelId, setLabelId] = import__wp_global_react.useState(void 0);
+	const [labelId, setLabelId] = import__wp_global_React.useState(void 0);
 	const [value, setValueUnwrapped] = useControlled({
 		controlled: valueProp,
 		default: defaultValue,
@@ -11043,7 +11043,7 @@ const MenuRadioGroupPlain = /*#__PURE__*/ import__wp_global_react.forwardRef(fun
 			...elementProps
 		}
 	});
-	const context = import__wp_global_react.useMemo(() => ({
+	const context = import__wp_global_React.useMemo(() => ({
 		value,
 		setValue,
 		disabled
@@ -11052,18 +11052,18 @@ const MenuRadioGroupPlain = /*#__PURE__*/ import__wp_global_react.forwardRef(fun
 		setValue,
 		disabled
 	]);
-	return /*#__PURE__*/ (0, import_jsx_runtime.jsx)(MenuGroupContext$1.Provider, {
+	return /*#__PURE__*/ (0, import__wp_global_ReactJSXRuntime.jsx)(MenuGroupContext$1.Provider, {
 		value: setLabelId,
-		children: /*#__PURE__*/ (0, import_jsx_runtime.jsx)(MenuRadioGroupContext.Provider, {
+		children: /*#__PURE__*/ (0, import__wp_global_ReactJSXRuntime.jsx)(MenuRadioGroupContext.Provider, {
 			value: context,
 			children: element
 		})
 	});
 });
 MenuRadioGroupPlain.displayName = "MenuRadioGroupPlain";
-const MenuRadioGroup = /*#__PURE__*/ import__wp_global_react.memo(/*#__PURE__*/ import__wp_global_react.forwardRef(function MenuRadioGroup(props, forwardedRef) {
+const MenuRadioGroup = /*#__PURE__*/ import__wp_global_React.memo(/*#__PURE__*/ import__wp_global_React.forwardRef(function MenuRadioGroup(props, forwardedRef) {
 	const RadioGroup = useMenuFilterImpl()?.RadioGroup ?? MenuRadioGroupPlain;
-	return /*#__PURE__*/ (0, import_jsx_runtime.jsx)(RadioGroup, {
+	return /*#__PURE__*/ (0, import__wp_global_ReactJSXRuntime.jsx)(RadioGroup, {
 		...props,
 		ref: forwardedRef
 	});
@@ -11071,16 +11071,16 @@ const MenuRadioGroup = /*#__PURE__*/ import__wp_global_react.memo(/*#__PURE__*/ 
 MenuRadioGroup.displayName = "MenuRadioGroup";
 
 // node_modules/.store/@base-ui/react@1.9.0-_uE95PoFH9cb9dS8BL7S4g/node_modules/@base-ui/react/menu/radio-item/MenuRadioItemContext.mjs
-const MenuRadioItemContext = /*#__PURE__*/ import__wp_global_react.createContext(void 0);
+const MenuRadioItemContext = /*#__PURE__*/ import__wp_global_React.createContext(void 0);
 MenuRadioItemContext.displayName = "MenuRadioItemContext";
 function useMenuRadioItemContext() {
-	const context = import__wp_global_react.useContext(MenuRadioItemContext);
+	const context = import__wp_global_React.useContext(MenuRadioItemContext);
 	if (context === void 0) throw new Error("Base UI: MenuRadioItemContext is missing. MenuRadioItem parts must be placed within <Menu.RadioItem>.");
 	return context;
 }
 
 // node_modules/.store/@base-ui/react@1.9.0-_uE95PoFH9cb9dS8BL7S4g/node_modules/@base-ui/react/menu/radio-item/MenuRadioItem.mjs
-const MenuRadioItemPlain = /*#__PURE__*/ import__wp_global_react.forwardRef(function MenuRadioItemPlain(componentProps, forwardedRef) {
+const MenuRadioItemPlain = /*#__PURE__*/ import__wp_global_React.forwardRef(function MenuRadioItemPlain(componentProps, forwardedRef) {
 	const { render, className, id: idProp, label, nativeButton = false, disabled: disabledProp = false, closeOnClick = false, value, style, ...elementProps } = componentProps;
 	const { store } = useMenuRootContext();
 	const { value: selectedValue, setValue: setSelectedValue, disabled: groupDisabled } = useMenuRadioGroupContext();
@@ -11105,7 +11105,7 @@ const MenuRadioItemPlain = /*#__PURE__*/ import__wp_global_react.forwardRef(func
 		nodeId,
 		itemMetadata: REGULAR_ITEM
 	});
-	const state = import__wp_global_react.useMemo(() => ({
+	const state = import__wp_global_React.useMemo(() => ({
 		disabled,
 		highlighted,
 		checked
@@ -11137,16 +11137,16 @@ const MenuRadioItemPlain = /*#__PURE__*/ import__wp_global_react.forwardRef(func
 			listItem.ref
 		]
 	});
-	return /*#__PURE__*/ (0, import_jsx_runtime.jsx)(MenuRadioItemContext.Provider, {
+	return /*#__PURE__*/ (0, import__wp_global_ReactJSXRuntime.jsx)(MenuRadioItemContext.Provider, {
 		value: state,
 		children: element
 	});
 });
 MenuRadioItemPlain.displayName = "MenuRadioItemPlain";
-const MenuRadioItem = /*#__PURE__*/ import__wp_global_react.forwardRef(function MenuRadioItem(props, forwardedRef) {
+const MenuRadioItem = /*#__PURE__*/ import__wp_global_React.forwardRef(function MenuRadioItem(props, forwardedRef) {
 	const filterItem = useMenuFilterItem(props, forwardedRef);
 	if (!filterItem.visible) return null;
-	return /*#__PURE__*/ (0, import_jsx_runtime.jsx)(MenuRadioItemPlain, {
+	return /*#__PURE__*/ (0, import__wp_global_ReactJSXRuntime.jsx)(MenuRadioItemPlain, {
 		...props,
 		ref: filterItem.ref
 	});
@@ -11160,10 +11160,10 @@ MenuRadioItem.displayName = "MenuRadioItem";
 *
 * Documentation: [Base UI Menu](https://base-ui.com/react/components/menu)
 */
-const MenuRadioItemIndicator = /*#__PURE__*/ import__wp_global_react.forwardRef(function MenuRadioItemIndicator(componentProps, forwardedRef) {
+const MenuRadioItemIndicator = /*#__PURE__*/ import__wp_global_React.forwardRef(function MenuRadioItemIndicator(componentProps, forwardedRef) {
 	const { render, className, style, keepMounted = false, ...elementProps } = componentProps;
 	const item = useMenuRadioItemContext();
-	const indicatorRef = import__wp_global_react.useRef(null);
+	const indicatorRef = import__wp_global_React.useRef(null);
 	const { transitionStatus, mounted, setMounted } = useTransitionStatus(item.checked);
 	useOpenChangeComplete({
 		batch: true,
@@ -11194,10 +11194,10 @@ const MenuRadioItemIndicator = /*#__PURE__*/ import__wp_global_react.forwardRef(
 MenuRadioItemIndicator.displayName = "MenuRadioItemIndicator";
 
 // node_modules/.store/@base-ui/react@1.9.0-_uE95PoFH9cb9dS8BL7S4g/node_modules/@base-ui/react/menubar/MenubarContext.mjs
-const MenubarContext = /*#__PURE__*/ import__wp_global_react.createContext(null);
+const MenubarContext = /*#__PURE__*/ import__wp_global_React.createContext(null);
 MenubarContext.displayName = "MenubarContext";
 function useMenubarContext(optional) {
-	const context = import__wp_global_react.useContext(MenubarContext);
+	const context = import__wp_global_React.useContext(MenubarContext);
 	if (context === null && !optional) throw new Error("Base UI: MenubarContext is missing. Menubar parts must be placed within <Menubar>.");
 	return context;
 }
@@ -11306,8 +11306,8 @@ var MenuStore = class extends ReactStore {
 };
 function createInitialContext$1(triggerElements) {
 	return {
-		positionerRef: /*#__PURE__*/ import__wp_global_react.createRef(),
-		popupRef: /*#__PURE__*/ import__wp_global_react.createRef(),
+		positionerRef: /*#__PURE__*/ import__wp_global_React.createRef(),
+		popupRef: /*#__PURE__*/ import__wp_global_React.createRef(),
 		typingRef: { current: false },
 		itemDomElements: { current: [] },
 		itemLabels: { current: [] },
@@ -11316,9 +11316,9 @@ function createInitialContext$1(triggerElements) {
 		reportedItem: void 0,
 		allowMouseUpTriggerRef: { current: false },
 		virtualFocusRef: void 0,
-		triggerFocusTargetRef: /*#__PURE__*/ import__wp_global_react.createRef(),
-		beforeTriggerFocusGuardRef: /*#__PURE__*/ import__wp_global_react.createRef(),
-		beforeContentFocusGuardRef: /*#__PURE__*/ import__wp_global_react.createRef(),
+		triggerFocusTargetRef: /*#__PURE__*/ import__wp_global_React.createRef(),
+		beforeTriggerFocusGuardRef: /*#__PURE__*/ import__wp_global_React.createRef(),
+		beforeContentFocusGuardRef: /*#__PURE__*/ import__wp_global_React.createRef(),
 		onOpenChangeComplete: void 0,
 		triggerElements
 	};
@@ -11363,7 +11363,7 @@ function createInitialState$1(triggerElements, floatingId, nested = false, initi
 * Non-null only directly below a provider. The root that consumes it resets it, so a plain
 * `Menu.SubmenuRoot` inside a filterable menu stays plain.
 */
-const MenuFilterProviderContext = /*#__PURE__*/ import__wp_global_react.createContext(null);
+const MenuFilterProviderContext = /*#__PURE__*/ import__wp_global_React.createContext(null);
 MenuFilterProviderContext.displayName = "MenuFilterProviderContext";
 
 // node_modules/.store/@base-ui/react@1.9.0-_uE95PoFH9cb9dS8BL7S4g/node_modules/@base-ui/react/menu/utils/isKeyboardOpen.mjs
@@ -11394,7 +11394,7 @@ const MenuRootInternal = fastComponent(function MenuRootInternal(props) {
 	const menubarContext = useMenubarContext(true);
 	const enclosingMenuStore = parentMenuRootContext?.store;
 	const parentVirtualFocus = parentMenuRootContext?.virtualFocus ?? false;
-	const parentFromContext = import__wp_global_react.useMemo(() => {
+	const parentFromContext = import__wp_global_React.useMemo(() => {
 		if (isSubmenu && enclosingMenuStore) return {
 			type: "menu",
 			store: enclosingMenuStore
@@ -11416,7 +11416,7 @@ const MenuRootInternal = fastComponent(function MenuRootInternal(props) {
 	]);
 	const rootId = useBaseUiId();
 	const defaultFloatingId = useBaseUiId();
-	const [renderedFloatingId, setRenderedFloatingId] = import__wp_global_react.useState(void 0);
+	const [renderedFloatingId, setRenderedFloatingId] = import__wp_global_React.useState(void 0);
 	const floatingId = (renderedFloatingId ?? defaultFloatingId) || void 0;
 	const floatingParentNodeIdFromContext = useFloatingParentNodeId();
 	const parentMenuStore = parentFromContext.type === "menu" ? parentFromContext.store : void 0;
@@ -11454,10 +11454,10 @@ const MenuRootInternal = fastComponent(function MenuRootInternal(props) {
 	const keyboardOpen = store.useState("keyboardOpen");
 	const payload = store.useState("payload");
 	const floatingParentNodeId = store.useState("floatingParentNodeId");
-	const openEventRef = import__wp_global_react.useRef(null);
-	const allowOutsidePressDismissalRef = import__wp_global_react.useRef(parent.type !== "context-menu");
+	const openEventRef = import__wp_global_React.useRef(null);
+	const allowOutsidePressDismissalRef = import__wp_global_React.useRef(parent.type !== "context-menu");
 	const allowOutsidePressDismissalTimeout = useTimeout();
-	const allowTouchToCloseRef = import__wp_global_react.useRef(true);
+	const allowTouchToCloseRef = import__wp_global_React.useRef(true);
 	const allowTouchToCloseTimeout = useTimeout();
 	const nested = floatingParentNodeId != null;
 	if (parent.type !== void 0 && modalProp !== void 0) console.warn("Base UI: The `modal` prop is not supported on nested menus. It will be ignored.");
@@ -11474,7 +11474,7 @@ const MenuRootInternal = fastComponent(function MenuRootInternal(props) {
 		store.set("allowMouseEnter", false);
 	}, animateInitialOpen);
 	const runOnceAnimationsFinish = useAnimationsFinished(store.context.popupRef);
-	import__wp_global_react.useEffect(() => {
+	import__wp_global_React.useEffect(() => {
 		if (seededInstantType === void 0) return;
 		const clearSeededInstantType = () => {
 			if (store.state.instantType === seededInstantType) store.set("instantType", void 0);
@@ -11521,7 +11521,7 @@ const MenuRootInternal = fastComponent(function MenuRootInternal(props) {
 		activeTriggerElement,
 		store
 	]);
-	import__wp_global_react.useEffect(() => {
+	import__wp_global_React.useEffect(() => {
 		if (!open) openEventRef.current = null;
 		if (parent.type !== "context-menu") return;
 		if (!open) {
@@ -11591,17 +11591,17 @@ const MenuRootInternal = fastComponent(function MenuRootInternal(props) {
 		};
 	}, [floatingEvents, setOpen]);
 	useIsoLayoutEffect(() => store.subscribeToParentMenu(), [store]);
-	const handleImperativeClose = import__wp_global_react.useCallback(() => {
+	const handleImperativeClose = import__wp_global_React.useCallback(() => {
 		store.setOpen(false, createChangeEventDetails(imperativeAction));
 	}, [store]);
-	import__wp_global_react.useImperativeHandle(actionsRef, () => ({
+	import__wp_global_React.useImperativeHandle(actionsRef, () => ({
 		unmount: forceUnmount,
 		close: handleImperativeClose
 	}), [forceUnmount, handleImperativeClose]);
 	let ctx;
 	if (parent.type === "context-menu") ctx = parent.context;
-	import__wp_global_react.useImperativeHandle(ctx?.positionerRef, () => positionerElement, [positionerElement]);
-	import__wp_global_react.useImperativeHandle(ctx?.actionsRef, () => ({ setOpen }), [setOpen]);
+	import__wp_global_React.useImperativeHandle(ctx?.positionerRef, () => positionerElement, [positionerElement]);
+	import__wp_global_React.useImperativeHandle(ctx?.actionsRef, () => ({ setOpen }), [setOpen]);
 	const dismiss = useDismiss(floatingRootContext, {
 		enabled: !disabled,
 		bubbles: { escapeKey: closeParentOnEsc && parent.type === "menu" },
@@ -11635,7 +11635,7 @@ const MenuRootInternal = fastComponent(function MenuRootInternal(props) {
 		focusItemOnHover: highlightItemOnHover,
 		resetOnPointerLeave
 	});
-	const onTyping = import__wp_global_react.useCallback((nextTyping) => {
+	const onTyping = import__wp_global_React.useCallback((nextTyping) => {
 		store.context.typingRef.current = nextTyping;
 	}, [store]);
 	const typeahead = useTypeahead(floatingRootContext, {
@@ -11650,7 +11650,7 @@ const MenuRootInternal = fastComponent(function MenuRootInternal(props) {
 		onTyping
 	});
 	const onItemHighlighted = useStableCallback(onItemHighlightedProp);
-	const lastHighlightIndexRef = import__wp_global_react.useRef(-1);
+	const lastHighlightIndexRef = import__wp_global_React.useRef(-1);
 	const syncHighlightedItem = useStableCallback(() => {
 		const index = store.state.activeIndex;
 		const item = index === null ? void 0 : store.context.itemDomElements.current[index] ?? void 0;
@@ -11669,7 +11669,7 @@ const MenuRootInternal = fastComponent(function MenuRootInternal(props) {
 	useIsoLayoutEffect(() => {
 		syncHighlightedItem();
 	}, [activeIndex, syncHighlightedItem]);
-	const openTriggerProps = import__wp_global_react.useMemo(() => {
+	const openTriggerProps = import__wp_global_React.useMemo(() => {
 		if (!virtualFocus) return listNavigation$1.reference;
 		if (!listNavigation$1.trigger) return EMPTY_OBJECT;
 		const { onFocus, ...rest } = listNavigation$1.trigger;
@@ -11680,7 +11680,7 @@ const MenuRootInternal = fastComponent(function MenuRootInternal(props) {
 		listNavigation$1.trigger
 	]);
 	store.useSyncedValue("inputProps", virtualFocus ? listNavigation$1.reference ?? EMPTY_OBJECT : EMPTY_OBJECT);
-	const activeTriggerProps = import__wp_global_react.useMemo(() => {
+	const activeTriggerProps = import__wp_global_React.useMemo(() => {
 		const mergedProps = mergeProps(typeahead.reference, openTriggerProps, dismiss.reference, { onMouseMove() {
 			store.set("allowMouseEnter", true);
 		} }, interactionTypeProps);
@@ -11695,7 +11695,7 @@ const MenuRootInternal = fastComponent(function MenuRootInternal(props) {
 		interactionTypeProps,
 		open
 	]);
-	const inactiveTriggerProps = import__wp_global_react.useMemo(() => {
+	const inactiveTriggerProps = import__wp_global_React.useMemo(() => {
 		const mergedProps = mergeProps(listNavigation$1.trigger, dismiss.trigger, interactionTypeProps);
 		mergedProps["aria-haspopup"] = "menu";
 		mergedProps["aria-expanded"] = false;
@@ -11709,7 +11709,7 @@ const MenuRootInternal = fastComponent(function MenuRootInternal(props) {
 		store.update({ inactiveTriggerProps });
 		return null;
 	});
-	const popupProps = import__wp_global_react.useMemo(() => mergeProps(FOCUSABLE_POPUP_PROPS, {
+	const popupProps = import__wp_global_React.useMemo(() => mergeProps(FOCUSABLE_POPUP_PROPS, {
 		onMouseMove() {
 			store.set("allowMouseEnter", true);
 			if (parent.type === "menu") store.set("hoverEnabled", false);
@@ -11736,7 +11736,7 @@ const MenuRootInternal = fastComponent(function MenuRootInternal(props) {
 		popupProps,
 		itemProps
 	});
-	const context = import__wp_global_react.useMemo(() => ({
+	const context = import__wp_global_React.useMemo(() => ({
 		store,
 		parent: parentFromContext,
 		orientation,
@@ -11759,14 +11759,14 @@ const MenuRootInternal = fastComponent(function MenuRootInternal(props) {
 		syncHighlightedItem
 	]);
 	const renderedChildren = typeof children === "function" ? children({ payload }) : children;
-	let content = /*#__PURE__*/ (0, import_jsx_runtime.jsxs)(MenuRootContext.Provider, {
+	let content = /*#__PURE__*/ (0, import__wp_global_ReactJSXRuntime.jsxs)(MenuRootContext.Provider, {
 		value: context,
-		children: [handle && /*#__PURE__*/ (0, import_jsx_runtime.jsx)(PopupHandleAttachment, {
+		children: [handle && /*#__PURE__*/ (0, import__wp_global_ReactJSXRuntime.jsx)(PopupHandleAttachment, {
 			handle,
 			store
 		}), renderedChildren]
 	});
-	if (parent.type === void 0 || parent.type === "context-menu") content = /*#__PURE__*/ (0, import_jsx_runtime.jsx)(FloatingTree, {
+	if (parent.type === void 0 || parent.type === "context-menu") content = /*#__PURE__*/ (0, import__wp_global_ReactJSXRuntime.jsx)(FloatingTree, {
 		externalTree: floatingTreeRoot,
 		children: content
 	});
@@ -11774,12 +11774,12 @@ const MenuRootInternal = fastComponent(function MenuRootInternal(props) {
 });
 MenuRootInternal.displayName = "MenuRootInternal";
 function MenuRoot(props) {
-	const filterProvider = import__wp_global_react.useContext(MenuFilterProviderContext);
-	if (filterProvider === null) return /*#__PURE__*/ (0, import_jsx_runtime.jsx)(MenuRootInternal, { ...props });
+	const filterProvider = import__wp_global_React.useContext(MenuFilterProviderContext);
+	if (filterProvider === null) return /*#__PURE__*/ (0, import__wp_global_ReactJSXRuntime.jsx)(MenuRootInternal, { ...props });
 	const FilterRoot = filterProvider.Root;
-	return /*#__PURE__*/ (0, import_jsx_runtime.jsx)(MenuFilterProviderContext.Provider, {
+	return /*#__PURE__*/ (0, import__wp_global_ReactJSXRuntime.jsx)(MenuFilterProviderContext.Provider, {
 		value: null,
-		children: /*#__PURE__*/ (0, import_jsx_runtime.jsx)(FilterRoot, {
+		children: /*#__PURE__*/ (0, import__wp_global_ReactJSXRuntime.jsx)(FilterRoot, {
 			...filterProvider.options,
 			...props
 		})
@@ -11791,7 +11791,7 @@ function useCompositeItem(params = {}) {
 	const { highlightItemOnHover, highlightedIndex, onHighlightedIndexChange } = useCompositeRootContext();
 	const { ref, index } = useCompositeListItem(params);
 	const isHighlighted = highlightedIndex === index;
-	const itemRef = import__wp_global_react.useRef(null);
+	const itemRef = import__wp_global_React.useRef(null);
 	const mergedRef = useMergedRefs(ref, itemRef);
 	return {
 		compositeProps: {
@@ -11849,7 +11849,7 @@ function findRootOwnerId(node) {
 function useTriggerFocusGuards(store, triggerElementRef) {
 	function closeAndFocus(event, direction, positionerElement) {
 		const guard = event.currentTarget;
-		import__wp_global_react_dom.flushSync(() => {
+		import__wp_global_ReactDOM.flushSync(() => {
 			store.setOpen(false, createChangeEventDetails(focusOut, event.nativeEvent, guard));
 		});
 		getTabbableNearElement(guard.isConnected ? guard : triggerElementRef.current, direction, positionerElement)?.focus();
@@ -11876,8 +11876,8 @@ function useTriggerFocusGuards(store, triggerElementRef) {
 */
 function useMixedToggleClickHandler(params) {
 	const { enabled = true, mouseDownAction, open } = params;
-	const ignoreClickRef = import__wp_global_react.useRef(false);
-	return import__wp_global_react.useMemo(() => {
+	const ignoreClickRef = import__wp_global_React.useRef(false);
+	return import__wp_global_React.useMemo(() => {
 		if (!enabled) return EMPTY_OBJECT;
 		return {
 			onMouseDown: (event) => {
@@ -11919,11 +11919,11 @@ const MenuTrigger = fastComponentRef(function MenuTrigger(componentProps, forwar
 	const floatingRootContext = store.useState("floatingRootContext");
 	const isOpenedByThisTrigger = store.useState("isOpenedByTrigger", thisTriggerId);
 	const controlsId = store.useState("triggerControlsId", thisTriggerId);
-	const triggerElementRef = import__wp_global_react.useRef(null);
+	const triggerElementRef = import__wp_global_React.useRef(null);
 	const parent = useMenuParent();
 	const compositeRootContext = useCompositeRootContext(true);
 	const floatingTreeRootFromContext = useFloatingTree();
-	const floatingTreeRoot = import__wp_global_react.useMemo(() => {
+	const floatingTreeRoot = import__wp_global_React.useMemo(() => {
 		return floatingTreeRootFromContext ?? new FloatingTreeStore();
 	}, [floatingTreeRootFromContext]);
 	const floatingNodeId = useFloatingNodeId(floatingTreeRoot);
@@ -11944,14 +11944,14 @@ const MenuTrigger = fastComponentRef(function MenuTrigger(componentProps, forwar
 		disabled,
 		native: nativeButton
 	});
-	import__wp_global_react.useEffect(() => {
+	import__wp_global_React.useEffect(() => {
 		if (!isOpenedByThisTrigger && parent.type === void 0) store.context.allowMouseUpTriggerRef.current = false;
 	}, [
 		store,
 		isOpenedByThisTrigger,
 		parent.type
 	]);
-	const triggerRef = import__wp_global_react.useRef(null);
+	const triggerRef = import__wp_global_React.useRef(null);
 	const allowMouseUpTriggerTimeout = useTimeout();
 	const handleDocumentMouseUp = useStableCallback((mouseEvent) => {
 		if (!triggerRef.current) return;
@@ -11966,7 +11966,7 @@ const MenuTrigger = fastComponentRef(function MenuTrigger(componentProps, forwar
 			reason: cancelOpen
 		});
 	});
-	import__wp_global_react.useEffect(() => {
+	import__wp_global_React.useEffect(() => {
 		const doc = ownerDocument(triggerRef.current);
 		if (isOpenedByThisTrigger && store.select("lastOpenChangeReason") === "trigger-hover") {
 			doc.addEventListener("mouseup", handleDocumentMouseUp, { once: true });
@@ -12006,7 +12006,7 @@ const MenuTrigger = fastComponentRef(function MenuTrigger(componentProps, forwar
 		enabled: isInMenubar,
 		mouseDownAction: "open"
 	});
-	const localInteractionProps = import__wp_global_react.useMemo(() => mergeProps(focus.reference, click.reference), [focus.reference, click.reference]);
+	const localInteractionProps = import__wp_global_React.useMemo(() => mergeProps(focus.reference, click.reference), [focus.reference, click.reference]);
 	const rootTriggerProps = store.useState("triggerProps", isMountedByThisTrigger);
 	const filterTriggerProps = store.useState("filterTriggerProps");
 	const { handlePreFocusGuardFocus, handleFocusTargetFocus } = useTriggerFocusGuards(store, triggerElementRef);
@@ -12050,7 +12050,7 @@ const MenuTrigger = fastComponentRef(function MenuTrigger(componentProps, forwar
 		ref,
 		props
 	});
-	if (isInMenubar) return /*#__PURE__*/ (0, import_jsx_runtime.jsx)(CompositeItem, {
+	if (isInMenubar) return /*#__PURE__*/ (0, import__wp_global_ReactJSXRuntime.jsx)(CompositeItem, {
 		tag: "button",
 		render,
 		className,
@@ -12060,18 +12060,18 @@ const MenuTrigger = fastComponentRef(function MenuTrigger(componentProps, forwar
 		props,
 		stateAttributesMapping: pressableTriggerOpenStateMapping
 	});
-	if (isOpenedByThisTrigger) return /*#__PURE__*/ (0, import_jsx_runtime.jsxs)(import__wp_global_react.Fragment, { children: [
-		/*#__PURE__*/ (0, import_jsx_runtime.jsx)(FocusGuard, {
+	if (isOpenedByThisTrigger) return /*#__PURE__*/ (0, import__wp_global_ReactJSXRuntime.jsxs)(import__wp_global_React.Fragment, { children: [
+		/*#__PURE__*/ (0, import__wp_global_ReactJSXRuntime.jsx)(FocusGuard, {
 			ref: store.context.beforeTriggerFocusGuardRef,
 			onFocus: handlePreFocusGuardFocus
 		}, `${thisTriggerId}-pre-focus-guard`),
-		/*#__PURE__*/ (0, import_jsx_runtime.jsx)(import__wp_global_react.Fragment, { children: element }, thisTriggerId),
-		/*#__PURE__*/ (0, import_jsx_runtime.jsx)(FocusGuard, {
+		/*#__PURE__*/ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_React.Fragment, { children: element }, thisTriggerId),
+		/*#__PURE__*/ (0, import__wp_global_ReactJSXRuntime.jsx)(FocusGuard, {
 			ref: store.context.triggerFocusTargetRef,
 			onFocus: handleFocusTargetFocus
 		}, `${thisTriggerId}-post-focus-guard`)
 	] });
-	return /*#__PURE__*/ (0, import_jsx_runtime.jsx)(import__wp_global_react.Fragment, { children: element }, thisTriggerId);
+	return /*#__PURE__*/ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_React.Fragment, { children: element }, thisTriggerId);
 });
 MenuTrigger.displayName = "MenuTrigger";
 /**
@@ -12079,7 +12079,7 @@ MenuTrigger.displayName = "MenuTrigger";
 */
 function useStickIfOpen(open, openReason) {
 	const stickIfOpenTimeout = useTimeout();
-	const [stickIfOpen, setStickIfOpen] = import__wp_global_react.useState(false);
+	const [stickIfOpen, setStickIfOpen] = import__wp_global_React.useState(false);
 	useIsoLayoutEffect(() => {
 		if (open && openReason === "trigger-hover") {
 			setStickIfOpen(true);
@@ -12099,7 +12099,7 @@ function useStickIfOpen(open, openReason) {
 }
 function useMenuParent() {
 	const menubarContext = useMenubarContext(true);
-	return import__wp_global_react.useMemo(() => {
+	return import__wp_global_React.useMemo(() => {
 		if (menubarContext) return {
 			type: "menubar",
 			context: menubarContext
@@ -12115,7 +12115,7 @@ function useMenuParent() {
 * @returns Previous value, or null if there is no previous value.
 */
 function usePreviousValue(value) {
-	const [state, setState] = import__wp_global_react.useState({
+	const [state, setState] = import__wp_global_React.useState({
 		current: value,
 		previous: null
 	});
@@ -12152,8 +12152,8 @@ function getCssDimensions(element) {
 */
 const DirectionProvider$1 = function DirectionProvider(props) {
 	const { direction = "ltr" } = props;
-	const contextValue = import__wp_global_react.useMemo(() => ({ direction }), [direction]);
-	return /*#__PURE__*/ (0, import_jsx_runtime.jsx)(DirectionContext.Provider, {
+	const contextValue = import__wp_global_React.useMemo(() => ({ direction }), [direction]);
+	return /*#__PURE__*/ (0, import__wp_global_ReactJSXRuntime.jsx)(DirectionContext.Provider, {
 		value: contextValue,
 		children: props.children
 	});
@@ -12166,11 +12166,11 @@ function isElementDisabled(element) {
 }
 
 // node_modules/.store/@base-ui/react@1.9.0-_uE95PoFH9cb9dS8BL7S4g/node_modules/@base-ui/react/internals/csp-context/CSPContext.mjs
-const CSPContext = /*#__PURE__*/ import__wp_global_react.createContext(void 0);
+const CSPContext = /*#__PURE__*/ import__wp_global_React.createContext(void 0);
 CSPContext.displayName = "CSPContext";
 const DEFAULT_CSP_CONTEXT_VALUE = { disableStyleElements: false };
 function useCSPContext() {
-	return import__wp_global_react.useContext(CSPContext) ?? DEFAULT_CSP_CONTEXT_VALUE;
+	return import__wp_global_React.useContext(CSPContext) ?? DEFAULT_CSP_CONTEXT_VALUE;
 }
 
 // node_modules/.store/@base-ui/utils@0.5.0-gGk-knFQOMLc7RquzpC70w/node_modules/@base-ui/utils/clamp.mjs
@@ -12214,10 +12214,10 @@ function getElementTransform(element, computedStyle) {
 }
 
 // node_modules/.store/@base-ui/react@1.9.0-_uE95PoFH9cb9dS8BL7S4g/node_modules/@base-ui/react/fieldset/root/FieldsetRootContext.mjs
-const FieldsetRootContext = /*#__PURE__*/ import__wp_global_react.createContext(void 0);
+const FieldsetRootContext = /*#__PURE__*/ import__wp_global_React.createContext(void 0);
 FieldsetRootContext.displayName = "FieldsetRootContext";
 function useFieldsetRootContext(optional = false) {
-	const context = import__wp_global_react.useContext(FieldsetRootContext);
+	const context = import__wp_global_React.useContext(FieldsetRootContext);
 	if (!context && !optional) throw new Error("Base UI: FieldsetRootContext is missing. Fieldset parts must be placed within <Fieldset.Root>.");
 	return context;
 }
@@ -12225,9 +12225,9 @@ function useFieldsetRootContext(optional = false) {
 // node_modules/.store/@base-ui/react@1.9.0-_uE95PoFH9cb9dS8BL7S4g/node_modules/@base-ui/react/internals/labelable-provider/LabelableProvider.mjs
 const LabelableProvider = function LabelableProvider(props) {
 	const defaultId = useBaseUiId();
-	const [controlIdState, setControlIdState] = import__wp_global_react.useState(defaultId);
-	const [labelId, setLabelId] = import__wp_global_react.useState();
-	const [messageIds, setMessageIds] = import__wp_global_react.useState([]);
+	const [controlIdState, setControlIdState] = import__wp_global_React.useState(defaultId);
+	const [labelId, setLabelId] = import__wp_global_React.useState();
+	const [messageIds, setMessageIds] = import__wp_global_React.useState([]);
 	const controlId = controlIdState === void 0 ? defaultId : controlIdState;
 	const registrationsRef = useRefWithInit(() => /* @__PURE__ */ new Map());
 	const { messageIds: parentMessageIds } = useLabelableContext();
@@ -12248,7 +12248,7 @@ const LabelableProvider = function LabelableProvider(props) {
 	const resetControlId = useStableCallback(() => {
 		if (registrationsRef.current.size === 0) setControlIdState(defaultId);
 	});
-	const getDescriptionProps = import__wp_global_react.useCallback((externalProps) => {
+	const getDescriptionProps = import__wp_global_React.useCallback((externalProps) => {
 		const ids = externalProps["aria-describedby"] ? externalProps["aria-describedby"].split(" ") : [];
 		ids.push(...parentMessageIds, ...messageIds);
 		return {
@@ -12256,7 +12256,7 @@ const LabelableProvider = function LabelableProvider(props) {
 			"aria-describedby": Array.from(new Set(ids)).join(" ") || void 0
 		};
 	}, [parentMessageIds, messageIds]);
-	const contextValue = import__wp_global_react.useMemo(() => ({
+	const contextValue = import__wp_global_React.useMemo(() => ({
 		controlId,
 		registerControlId,
 		resetControlId,
@@ -12275,7 +12275,7 @@ const LabelableProvider = function LabelableProvider(props) {
 		setMessageIds,
 		getDescriptionProps
 	]);
-	return /*#__PURE__*/ (0, import_jsx_runtime.jsx)(LabelableContext.Provider, {
+	return /*#__PURE__*/ (0, import__wp_global_ReactJSXRuntime.jsx)(LabelableContext.Provider, {
 		value: contextValue,
 		children: props.children
 	});
@@ -12286,9 +12286,9 @@ LabelableProvider.displayName = "LabelableProvider";
 function useFieldControlRegistration(params) {
 	const { change, commit, invalid, markedDirtyRef, name, setRegisteredFieldName, registeredFieldIdRef, setValidityData, validityData } = params;
 	const { formRef } = useFormContext();
-	const activeFieldControlSourceRef = import__wp_global_react.useRef(null);
-	const registrationRef = import__wp_global_react.useRef(null);
-	const initialValueCapturedRef = import__wp_global_react.useRef(false);
+	const activeFieldControlSourceRef = import__wp_global_React.useRef(null);
+	const registrationRef = import__wp_global_React.useRef(null);
+	const initialValueCapturedRef = import__wp_global_React.useRef(false);
 	const getValueForForm = useStableCallback(() => {
 		const registration = registrationRef.current;
 		if (!registration) return;
@@ -12386,22 +12386,22 @@ function useFieldControlRegistration(params) {
 /**
 * @internal
 */
-const FieldRootInner = /*#__PURE__*/ import__wp_global_react.forwardRef(function FieldRootInner(componentProps, forwardedRef) {
+const FieldRootInner = /*#__PURE__*/ import__wp_global_React.forwardRef(function FieldRootInner(componentProps, forwardedRef) {
 	const { errors, validationMode: formValidationMode, submitCountRef } = useFormContext();
 	const { render, className, validate: validateProp, validationDebounceTime = 0, validationMode = formValidationMode, name, disabled: disabledProp = false, invalid: invalidProp, dirty: dirtyProp, touched: touchedProp, actionsRef, style, ...elementProps } = componentProps;
 	const disabledFieldset = useFieldsetRootContext(true)?.disabled;
 	const validate = useStableCallback(validateProp || (() => null));
 	const disabled = disabledFieldset || disabledProp;
-	const [touchedState, setTouchedUnwrapped] = import__wp_global_react.useState(false);
-	const [dirtyState, setDirtyUnwrapped] = import__wp_global_react.useState(false);
-	const [filled, setFilled] = import__wp_global_react.useState(false);
-	const [focused, setFocused] = import__wp_global_react.useState(false);
-	const focusOwnerRef = import__wp_global_react.useRef(void 0);
+	const [touchedState, setTouchedUnwrapped] = import__wp_global_React.useState(false);
+	const [dirtyState, setDirtyUnwrapped] = import__wp_global_React.useState(false);
+	const [filled, setFilled] = import__wp_global_React.useState(false);
+	const [focused, setFocused] = import__wp_global_React.useState(false);
+	const focusOwnerRef = import__wp_global_React.useRef(void 0);
 	const dirty = dirtyProp ?? dirtyState;
 	const touched = touchedProp ?? touchedState;
-	const markedDirtyRef = import__wp_global_react.useRef(dirty);
-	const registeredFieldIdRef = import__wp_global_react.useRef(void 0);
-	const [registeredFieldName, setRegisteredFieldName] = import__wp_global_react.useState();
+	const markedDirtyRef = import__wp_global_React.useRef(dirty);
+	const registeredFieldIdRef = import__wp_global_React.useRef(void 0);
+	const [registeredFieldName, setRegisteredFieldName] = import__wp_global_React.useState();
 	const effectiveName = name ?? registeredFieldName;
 	useIsoLayoutEffect(() => {
 		if (dirtyProp !== void 0) markedDirtyRef.current = dirtyProp;
@@ -12419,7 +12419,7 @@ const FieldRootInner = /*#__PURE__*/ import__wp_global_react.forwardRef(function
 	const formError = effectiveName && Object.hasOwn(errors, effectiveName) ? errors[effectiveName] : null;
 	const hasFormError = !!(Array.isArray(formError) ? formError.length : formError);
 	const invalid = invalidProp === true || hasFormError;
-	const [validityData, setValidityData] = import__wp_global_react.useState({
+	const [validityData, setValidityData] = import__wp_global_React.useState({
 		state: DEFAULT_VALIDITY_STATE,
 		error: "",
 		errors: [],
@@ -12427,7 +12427,7 @@ const FieldRootInner = /*#__PURE__*/ import__wp_global_react.forwardRef(function
 		initialValue: null
 	});
 	const valid = !invalid && (disabled ? null : validityData.state.valid);
-	const state = import__wp_global_react.useMemo(() => ({
+	const state = import__wp_global_React.useMemo(() => ({
 		disabled,
 		touched,
 		dirty,
@@ -12465,8 +12465,8 @@ const FieldRootInner = /*#__PURE__*/ import__wp_global_react.forwardRef(function
 		setValidityData,
 		validityData
 	});
-	import__wp_global_react.useImperativeHandle(actionsRef, () => ({ validate: validateFieldControl }), [validateFieldControl]);
-	const contextValue = import__wp_global_react.useMemo(() => ({
+	import__wp_global_React.useImperativeHandle(actionsRef, () => ({ validate: validateFieldControl }), [validateFieldControl]);
+	const contextValue = import__wp_global_React.useMemo(() => ({
 		invalid,
 		name: effectiveName,
 		validityData,
@@ -12503,14 +12503,14 @@ const FieldRootInner = /*#__PURE__*/ import__wp_global_react.forwardRef(function
 		props: elementProps,
 		stateAttributesMapping: fieldValidityMapping
 	});
-	return /*#__PURE__*/ (0, import_jsx_runtime.jsx)(FieldRootContext.Provider, {
+	return /*#__PURE__*/ (0, import__wp_global_ReactJSXRuntime.jsx)(FieldRootContext.Provider, {
 		value: contextValue,
 		children: element
 	});
 });
 FieldRootInner.displayName = "FieldRootInner";
-const FieldRoot = /*#__PURE__*/ import__wp_global_react.forwardRef(function FieldRoot(componentProps, forwardedRef) {
-	return /*#__PURE__*/ (0, import_jsx_runtime.jsx)(LabelableProvider, { children: /*#__PURE__*/ (0, import_jsx_runtime.jsx)(FieldRootInner, {
+const FieldRoot = /*#__PURE__*/ import__wp_global_React.forwardRef(function FieldRoot(componentProps, forwardedRef) {
+	return /*#__PURE__*/ (0, import__wp_global_ReactJSXRuntime.jsx)(LabelableProvider, { children: /*#__PURE__*/ (0, import__wp_global_ReactJSXRuntime.jsx)(FieldRootInner, {
 		...componentProps,
 		ref: forwardedRef
 	}) });
@@ -12524,7 +12524,7 @@ FieldRoot.displayName = "FieldRoot";
 *
 * Documentation: [Base UI Field](https://base-ui.com/react/components/field)
 */
-const FieldLabel = /*#__PURE__*/ import__wp_global_react.forwardRef(function FieldLabel(componentProps, forwardedRef) {
+const FieldLabel = /*#__PURE__*/ import__wp_global_React.forwardRef(function FieldLabel(componentProps, forwardedRef) {
 	const { render, className, style, id: idProp, nativeLabel = true, ...elementProps } = componentProps;
 	const fieldRootContext = useFieldRootContext(false);
 	const fieldItemContext = useFieldItemContext();
@@ -12533,12 +12533,12 @@ const FieldLabel = /*#__PURE__*/ import__wp_global_react.forwardRef(function Fie
 		...fieldRootContext.state,
 		disabled: fieldRootContext.disabled || fieldItemContext.disabled
 	};
-	const labelRef = import__wp_global_react.useRef(null);
+	const labelRef = import__wp_global_React.useRef(null);
 	const labelProps = useLabel({
 		id: labelId ?? idProp,
 		native: nativeLabel
 	});
-	import__wp_global_react.useEffect(() => {
+	import__wp_global_React.useEffect(() => {
 		if (!labelRef.current) return;
 		const isLabelTag = labelRef.current.tagName === "LABEL";
 		if (nativeLabel) {
@@ -12567,7 +12567,7 @@ FieldLabel.displayName = "FieldLabel";
 *
 * Documentation: [Base UI Field](https://base-ui.com/react/components/field)
 */
-const FieldDescription = /*#__PURE__*/ import__wp_global_react.forwardRef(function FieldDescription(componentProps, forwardedRef) {
+const FieldDescription = /*#__PURE__*/ import__wp_global_React.forwardRef(function FieldDescription(componentProps, forwardedRef) {
 	const { render, id: idProp, className, style, ...elementProps } = componentProps;
 	const id = useBaseUiId(idProp);
 	const fieldRootContext = useFieldRootContext(false);
@@ -12604,7 +12604,7 @@ FieldDescription.displayName = "FieldDescription";
 *
 * Documentation: [Base UI Field](https://base-ui.com/react/components/field)
 */
-const FieldControl = /*#__PURE__*/ import__wp_global_react.forwardRef(function FieldControl(componentProps, forwardedRef) {
+const FieldControl = /*#__PURE__*/ import__wp_global_React.forwardRef(function FieldControl(componentProps, forwardedRef) {
 	const { render, className, id: idProp, name: nameProp, value, disabled: disabledProp = false, onValueChange, defaultValue, autoFocus = false, style, ...elementProps } = componentProps;
 	const { state: fieldState, name: fieldName, disabled: fieldDisabled, setTouched, setDirty, validityData, setFilled, validationMode, validation } = useFieldRootContext();
 	const { clearErrors, elementRef: formElementRef, submitCountRef } = useFormContext();
@@ -12635,7 +12635,7 @@ const FieldControl = /*#__PURE__*/ import__wp_global_react.forwardRef(function F
 		setDirty(serializedValue !== (validityData.initialValue ?? ""));
 		validation.change(serializedValue);
 	});
-	const inputRef = import__wp_global_react.useRef(null);
+	const inputRef = import__wp_global_React.useRef(null);
 	const setFocused = useSetFieldFocused(disabled, inputRef);
 	const enterValidationTimeout = useTimeout();
 	return useRenderElement("input", componentProps, {
@@ -12707,8 +12707,8 @@ FieldControl.displayName = "FieldControl";
 *
 * Documentation: [Base UI Input](https://base-ui.com/react/components/input)
 */
-const Input$1 = /*#__PURE__*/ import__wp_global_react.forwardRef(function Input(props, forwardedRef) {
-	return /*#__PURE__*/ (0, import_jsx_runtime.jsx)(FieldControl, {
+const Input$1 = /*#__PURE__*/ import__wp_global_React.forwardRef(function Input(props, forwardedRef) {
+	return /*#__PURE__*/ (0, import__wp_global_ReactJSXRuntime.jsx)(FieldControl, {
 		ref: forwardedRef,
 		...props
 	});
@@ -12721,13 +12721,13 @@ const ACTIVE_COMPOSITE_ITEM = "data-composite-item-active";
 // node_modules/.store/@base-ui/react@1.9.0-_uE95PoFH9cb9dS8BL7S4g/node_modules/@base-ui/react/internals/composite/root/useCompositeRoot.mjs
 function useCompositeRoot(params) {
 	const { loopFocus = true, orientation = "both", grid, onLoop, direction, highlightedIndex: externalHighlightedIndex, onHighlightedIndexChange: externalSetHighlightedIndex, rootRef: externalRef, enableHomeAndEndKeys = false, stopEventPropagation, disabledIndices, modifierKeys = EMPTY_ARRAY$1 } = params;
-	const [internalHighlightedIndex, internalSetHighlightedIndex] = import__wp_global_react.useState(0);
+	const [internalHighlightedIndex, internalSetHighlightedIndex] = import__wp_global_React.useState(0);
 	const isGrid = grid != null;
-	const rootRef = import__wp_global_react.useRef(null);
+	const rootRef = import__wp_global_React.useRef(null);
 	const mergedRef = useMergedRefs(rootRef, externalRef);
-	const elementsRef = import__wp_global_react.useRef([]);
-	const hasSetDefaultIndexRef = import__wp_global_react.useRef(false);
-	const highlightedElementRef = import__wp_global_react.useRef(null);
+	const elementsRef = import__wp_global_React.useRef([]);
+	const hasSetDefaultIndexRef = import__wp_global_React.useRef(false);
+	const highlightedElementRef = import__wp_global_React.useRef(null);
 	const highlightedIndex = externalHighlightedIndex ?? internalHighlightedIndex;
 	const onHighlightedIndexChange = useStableCallback((index, shouldScrollIntoView = false) => {
 		highlightedElementRef.current = elementsRef.current[index] ?? null;
@@ -12904,7 +12904,7 @@ function CompositeRoot(componentProps) {
 		],
 		stateAttributesMapping
 	});
-	const contextValue = import__wp_global_react.useMemo(() => ({
+	const contextValue = import__wp_global_React.useMemo(() => ({
 		highlightedIndex,
 		onHighlightedIndexChange,
 		highlightItemOnHover,
@@ -12915,9 +12915,9 @@ function CompositeRoot(componentProps) {
 		highlightItemOnHover,
 		relayKeyboardEvent
 	]);
-	return /*#__PURE__*/ (0, import_jsx_runtime.jsx)(CompositeRootContext.Provider, {
+	return /*#__PURE__*/ (0, import__wp_global_ReactJSXRuntime.jsx)(CompositeRootContext.Provider, {
 		value: contextValue,
-		children: /*#__PURE__*/ (0, import_jsx_runtime.jsx)(CompositeList, {
+		children: /*#__PURE__*/ (0, import__wp_global_ReactJSXRuntime.jsx)(CompositeList, {
 			elementsRef,
 			onMapChange: (newMap) => {
 				onMapChangeProp?.(newMap);
@@ -12934,7 +12934,7 @@ function CompositeRoot(componentProps) {
 * For components that don't need tabbable logic, use `FloatingPortalLite`.
 * @internal
 */
-const FloatingPortalLite = /*#__PURE__*/ import__wp_global_react.forwardRef(function FloatingPortalLite(componentProps, forwardedRef) {
+const FloatingPortalLite = /*#__PURE__*/ import__wp_global_React.forwardRef(function FloatingPortalLite(componentProps, forwardedRef) {
 	const { children, container, className, render, style, ...elementProps } = componentProps;
 	const { node: portalNode, subtree: portalSubtree } = useFloatingPortalNode({
 		container,
@@ -12943,7 +12943,7 @@ const FloatingPortalLite = /*#__PURE__*/ import__wp_global_react.forwardRef(func
 		elementProps
 	});
 	if (!portalSubtree && !portalNode) return null;
-	return /*#__PURE__*/ (0, import_jsx_runtime.jsxs)(import__wp_global_react.Fragment, { children: [portalSubtree, portalNode && /*#__PURE__*/ import__wp_global_react_dom.createPortal(children, portalNode)] });
+	return /*#__PURE__*/ (0, import__wp_global_ReactJSXRuntime.jsxs)(import__wp_global_React.Fragment, { children: [portalSubtree, portalNode && /*#__PURE__*/ import__wp_global_ReactDOM.createPortal(children, portalNode)] });
 });
 FloatingPortalLite.displayName = "FloatingPortalLite";
 
@@ -12952,7 +12952,7 @@ const DISABLE_SCROLLBAR_CLASS_NAME = "base-ui-disable-scrollbar";
 const styleDisableScrollbar = {
 	className: DISABLE_SCROLLBAR_CLASS_NAME,
 	getElement(nonce) {
-		return /*#__PURE__*/ (0, import_jsx_runtime.jsx)("style", {
+		return /*#__PURE__*/ (0, import__wp_global_ReactJSXRuntime.jsx)("style", {
 			nonce,
 			href: DISABLE_SCROLLBAR_CLASS_NAME,
 			precedence: "base-ui:low",
@@ -12981,17 +12981,17 @@ function normalizeScrollOffset(value, max) {
 }
 
 // node_modules/.store/@base-ui/react@1.9.0-_uE95PoFH9cb9dS8BL7S4g/node_modules/@base-ui/react/select/root/SelectRootContext.mjs
-const SelectRootContext = /*#__PURE__*/ import__wp_global_react.createContext(void 0);
+const SelectRootContext = /*#__PURE__*/ import__wp_global_React.createContext(void 0);
 SelectRootContext.displayName = "SelectRootContext";
-const SelectFloatingContext = /*#__PURE__*/ import__wp_global_react.createContext(void 0);
+const SelectFloatingContext = /*#__PURE__*/ import__wp_global_React.createContext(void 0);
 SelectFloatingContext.displayName = "SelectFloatingContext";
 function useSelectRootContext() {
-	const store = import__wp_global_react.useContext(SelectRootContext);
+	const store = import__wp_global_React.useContext(SelectRootContext);
 	if (store === void 0) throw new Error("Base UI: SelectRootContext is missing. Select parts must be placed within <Select.Root>.");
 	return store;
 }
 function useSelectFloatingContext() {
-	const context = import__wp_global_react.useContext(SelectFloatingContext);
+	const context = import__wp_global_React.useContext(SelectFloatingContext);
 	if (context === void 0) throw new Error("Base UI: SelectFloatingContext is missing. Select parts must be placed within <Select.Root>.");
 	return context;
 }
@@ -13078,23 +13078,23 @@ function SelectRoot(props) {
 		name: "Select",
 		state: "open"
 	});
-	const listRef = import__wp_global_react.useRef([]);
-	const labelsRef = import__wp_global_react.useRef([]);
-	const popupRef = import__wp_global_react.useRef(null);
-	const scrollHandlerRef = import__wp_global_react.useRef(null);
-	const scrollArrowsMountedCountRef = import__wp_global_react.useRef(0);
-	const valueRef = import__wp_global_react.useRef(null);
-	const valuesRef = import__wp_global_react.useRef([]);
-	const typingRef = import__wp_global_react.useRef(false);
-	const firstItemTextRef = import__wp_global_react.useRef(null);
-	const selectedItemTextRef = import__wp_global_react.useRef(null);
-	const selectionRef = import__wp_global_react.useRef({
+	const listRef = import__wp_global_React.useRef([]);
+	const labelsRef = import__wp_global_React.useRef([]);
+	const popupRef = import__wp_global_React.useRef(null);
+	const scrollHandlerRef = import__wp_global_React.useRef(null);
+	const scrollArrowsMountedCountRef = import__wp_global_React.useRef(0);
+	const valueRef = import__wp_global_React.useRef(null);
+	const valuesRef = import__wp_global_React.useRef([]);
+	const typingRef = import__wp_global_React.useRef(false);
+	const firstItemTextRef = import__wp_global_React.useRef(null);
+	const selectedItemTextRef = import__wp_global_React.useRef(null);
+	const selectionRef = import__wp_global_React.useRef({
 		allowSelectedMouseUp: false,
 		allowUnselectedMouseUp: false,
 		dragY: 0
 	});
-	const alignItemWithTriggerActiveRef = import__wp_global_react.useRef(false);
-	const initialValueRef = import__wp_global_react.useRef(value);
+	const alignItemWithTriggerActiveRef = import__wp_global_React.useRef(false);
+	const initialValueRef = import__wp_global_React.useRef(value);
 	const { openMethod, triggerProps: interactionTypeProps } = useOpenInteractionType(open);
 	const store = useRefWithInit(() => new ReactStore({
 		id: generatedId,
@@ -13152,7 +13152,7 @@ function SelectRoot(props) {
 		alignItemWithTriggerActiveRef,
 		initialValueRef
 	}, selectors$1)).current;
-	const [preventUnmountOnClose, setPreventUnmountOnClose] = import__wp_global_react.useState(false);
+	const [preventUnmountOnClose, setPreventUnmountOnClose] = import__wp_global_React.useState(false);
 	const { mounted, transitionStatus, forceUnmount: handleUnmount } = useUnmountAfterClose({
 		open,
 		ref: popupRef,
@@ -13174,7 +13174,7 @@ function SelectRoot(props) {
 	const positionerElement = store.useState("positionerElement");
 	const previousOpenMethod = usePreviousValue(openMethod);
 	const renderedOpenMethod = openMethod ?? previousOpenMethod;
-	const serializedValue = import__wp_global_react.useMemo(() => {
+	const serializedValue = import__wp_global_React.useMemo(() => {
 		if (multiple) return "";
 		return stringifyAsValue(value, itemToStringValue);
 	}, [
@@ -13182,7 +13182,7 @@ function SelectRoot(props) {
 		value,
 		itemToStringValue
 	]);
-	const fieldStringValue = import__wp_global_react.useMemo(() => {
+	const fieldStringValue = import__wp_global_React.useMemo(() => {
 		if (multiple && Array.isArray(value)) return value.map((currentValue) => stringifyAsValue(currentValue, itemToStringValue));
 		return stringifyAsValue(value, itemToStringValue);
 	}, [
@@ -13227,7 +13227,7 @@ function SelectRoot(props) {
 			if (validationMode === "onBlur") validation.commit(value);
 		}
 	});
-	import__wp_global_react.useImperativeHandle(actionsRef, () => ({
+	import__wp_global_React.useImperativeHandle(actionsRef, () => ({
 		unmount: handleUnmount,
 		close: () => {
 			if (store.state.open) setOpen(false, createChangeEventDetails(imperativeAction));
@@ -13289,20 +13289,20 @@ function SelectRoot(props) {
 			typingRef.current = typing;
 		}
 	});
-	const mergedTriggerProps = import__wp_global_react.useMemo(() => mergeProps(typeahead.reference, listNavigation.reference, dismiss.reference, click.reference, interactionTypeProps), [
+	const mergedTriggerProps = import__wp_global_React.useMemo(() => mergeProps(typeahead.reference, listNavigation.reference, dismiss.reference, click.reference, interactionTypeProps), [
 		click.reference,
 		typeahead.reference,
 		listNavigation.reference,
 		dismiss.reference,
 		interactionTypeProps
 	]);
-	const popupProps = import__wp_global_react.useMemo(() => mergeProps(FOCUSABLE_POPUP_PROPS, typeahead.floating, listNavigation.floating, dismiss.floating), [
+	const popupProps = import__wp_global_React.useMemo(() => mergeProps(FOCUSABLE_POPUP_PROPS, typeahead.floating, listNavigation.floating, dismiss.floating), [
 		typeahead.floating,
 		listNavigation.floating,
 		dismiss.floating
 	]);
 	const itemProps = listNavigation.item ?? EMPTY_OBJECT;
-	const itemRoot = import__wp_global_react.useMemo(() => ({
+	const itemRoot = import__wp_global_React.useMemo(() => ({
 		props: itemProps,
 		multiple,
 		disabled,
@@ -13349,11 +13349,11 @@ function SelectRoot(props) {
 	});
 	const ref = useMergedRefs(inputRef, validation.inputRef);
 	const hiddenInputName = multiple ? void 0 : name;
-	const hiddenInputs = import__wp_global_react.useMemo(() => {
+	const hiddenInputs = import__wp_global_React.useMemo(() => {
 		if (!multiple || !Array.isArray(value) || !name) return null;
 		return value.map((v) => {
 			const currentSerializedValue = stringifyAsValue(v, itemToStringValue);
-			return /*#__PURE__*/ (0, import_jsx_runtime.jsx)("input", {
+			return /*#__PURE__*/ (0, import__wp_global_ReactJSXRuntime.jsx)("input", {
 				type: "hidden",
 				form,
 				name,
@@ -13369,14 +13369,14 @@ function SelectRoot(props) {
 		itemToStringValue,
 		disabled
 	]);
-	return /*#__PURE__*/ (0, import_jsx_runtime.jsxs)(SelectRootContext.Provider, {
+	return /*#__PURE__*/ (0, import__wp_global_ReactJSXRuntime.jsxs)(SelectRootContext.Provider, {
 		value: store,
 		children: [
-			/*#__PURE__*/ (0, import_jsx_runtime.jsx)(SelectFloatingContext.Provider, {
+			/*#__PURE__*/ (0, import__wp_global_ReactJSXRuntime.jsx)(SelectFloatingContext.Provider, {
 				value: floatingContext,
 				children
 			}),
-			/*#__PURE__*/ (0, import_jsx_runtime.jsx)("input", {
+			/*#__PURE__*/ (0, import__wp_global_ReactJSXRuntime.jsx)("input", {
 				...validation.getValidationProps(disabled, {
 					onFocus() {
 						store.state.triggerElement?.focus({ focusVisible: true });
@@ -13448,7 +13448,7 @@ const stateAttributesMapping$4 = {
 *
 * Documentation: [Base UI Select](https://base-ui.com/react/components/select)
 */
-const SelectTrigger = /*#__PURE__*/ import__wp_global_react.forwardRef(function SelectTrigger(componentProps, forwardedRef) {
+const SelectTrigger = /*#__PURE__*/ import__wp_global_React.forwardRef(function SelectTrigger(componentProps, forwardedRef) {
 	const { render, className, id: idProp, disabled: disabledProp = false, nativeButton = true, style, ...elementProps } = componentProps;
 	const { setTouched, validationMode, validation, state: fieldState, disabled: fieldDisabled } = useFieldRootContext();
 	const { labelId: fieldLabelId } = useLabelableContext();
@@ -13472,7 +13472,7 @@ const SelectTrigger = /*#__PURE__*/ import__wp_global_react.forwardRef(function 
 	const ariaLabelledBy = resolveAriaLabelledBy(fieldLabelId, selectLabelId);
 	useLabelableId({ id: idProp });
 	const positionerRef = useValueAsRef(positionerElement);
-	const triggerRef = import__wp_global_react.useRef(null);
+	const triggerRef = import__wp_global_React.useRef(null);
 	const setFocused = useSetFieldFocused(disabled, triggerRef);
 	const { getButtonProps, buttonRef } = useButton({
 		disabled,
@@ -13482,7 +13482,7 @@ const SelectTrigger = /*#__PURE__*/ import__wp_global_react.forwardRef(function 
 	const timeoutFocus = useTimeout();
 	const timeoutMouseDown = useTimeout();
 	const selectedDelayTimeout = useTimeout();
-	import__wp_global_react.useEffect(() => {
+	import__wp_global_React.useEffect(() => {
 		if (open) {
 			selectedDelayTimeout.start(SELECTED_DELAY, () => {
 				store.context.selectionRef.current.allowUnselectedMouseUp = true;
@@ -13575,7 +13575,7 @@ const stateAttributesMapping$3 = { value: () => null };
 *
 * Documentation: [Base UI Select](https://base-ui.com/react/components/select)
 */
-const SelectValue = /*#__PURE__*/ import__wp_global_react.forwardRef(function SelectValue(componentProps, forwardedRef) {
+const SelectValue = /*#__PURE__*/ import__wp_global_React.forwardRef(function SelectValue(componentProps, forwardedRef) {
 	const { className, render, children: childrenProp, placeholder, style, ...elementProps } = componentProps;
 	const store = useSelectRootContext();
 	const value = store.useState("value");
@@ -13611,12 +13611,12 @@ SelectValue.displayName = "SelectValue";
 *
 * Documentation: [Base UI Select](https://base-ui.com/react/components/select)
 */
-const SelectPortal = /*#__PURE__*/ import__wp_global_react.forwardRef(function SelectPortal(portalProps, forwardedRef) {
+const SelectPortal = /*#__PURE__*/ import__wp_global_React.forwardRef(function SelectPortal(portalProps, forwardedRef) {
 	const store = useSelectRootContext();
 	const mounted = store.useState("mounted");
 	const forceMount = store.useState("forceMount");
 	if (!(mounted || forceMount)) return null;
-	return /*#__PURE__*/ (0, import_jsx_runtime.jsx)(FloatingPortal, {
+	return /*#__PURE__*/ (0, import__wp_global_ReactJSXRuntime.jsx)(FloatingPortal, {
 		ref: forwardedRef,
 		...portalProps
 	});
@@ -13624,10 +13624,10 @@ const SelectPortal = /*#__PURE__*/ import__wp_global_react.forwardRef(function S
 SelectPortal.displayName = "SelectPortal";
 
 // node_modules/.store/@base-ui/react@1.9.0-_uE95PoFH9cb9dS8BL7S4g/node_modules/@base-ui/react/select/positioner/SelectPositionerContext.mjs
-const SelectPositionerContext = /*#__PURE__*/ import__wp_global_react.createContext(void 0);
+const SelectPositionerContext = /*#__PURE__*/ import__wp_global_React.createContext(void 0);
 SelectPositionerContext.displayName = "SelectPositionerContext";
 function useSelectPositionerContext() {
-	const context = import__wp_global_react.useContext(SelectPositionerContext);
+	const context = import__wp_global_React.useContext(SelectPositionerContext);
 	if (!context) throw new Error("Base UI: SelectPositionerContext is missing. SelectPositioner parts must be placed within <Select.Positioner>.");
 	return context;
 }
@@ -13651,7 +13651,7 @@ const FIXED = { position: "fixed" };
 *
 * Documentation: [Base UI Select](https://base-ui.com/react/components/select)
 */
-const SelectPositioner = /*#__PURE__*/ import__wp_global_react.forwardRef(function SelectPositioner(componentProps, forwardedRef) {
+const SelectPositioner = /*#__PURE__*/ import__wp_global_React.forwardRef(function SelectPositioner(componentProps, forwardedRef) {
 	const { anchor, className, render, positionMethod, side, align, sideOffset, alignOffset, collisionBoundary = "clipping-ancestors", collisionPadding, arrowPadding, sticky, disableAnchorTracking, alignItemWithTrigger = true, collisionAvoidance = DROPDOWN_COLLISION_AVOIDANCE, style, ...elementProps } = componentProps;
 	const store = useSelectRootContext();
 	const floatingRootContext = useSelectFloatingContext();
@@ -13664,12 +13664,12 @@ const SelectPositioner = /*#__PURE__*/ import__wp_global_react.forwardRef(functi
 	const triggerElement = store.useState("triggerElement");
 	const isItemEqualToValue = store.useState("isItemEqualToValue");
 	const transitionStatus = store.useState("transitionStatus");
-	const scrollUpArrowRef = import__wp_global_react.useRef(null);
-	const scrollDownArrowRef = import__wp_global_react.useRef(null);
-	const [controlledAlignItemWithTrigger, setControlledAlignItemWithTrigger] = import__wp_global_react.useState(alignItemWithTrigger);
+	const scrollUpArrowRef = import__wp_global_React.useRef(null);
+	const scrollDownArrowRef = import__wp_global_React.useRef(null);
+	const [controlledAlignItemWithTrigger, setControlledAlignItemWithTrigger] = import__wp_global_React.useState(alignItemWithTrigger);
 	const alignItemWithTriggerActive = mounted && controlledAlignItemWithTrigger && openMethod !== "touch";
 	if (!mounted && controlledAlignItemWithTrigger !== alignItemWithTrigger) setControlledAlignItemWithTrigger(alignItemWithTrigger);
-	import__wp_global_react.useImperativeHandle(store.context.alignItemWithTriggerActiveRef, () => alignItemWithTriggerActive);
+	import__wp_global_React.useImperativeHandle(store.context.alignItemWithTriggerActiveRef, () => alignItemWithTriggerActive);
 	useAnchoredPopupScrollLock((alignItemWithTriggerActive || modal) && open, openMethod === "touch", positionerElement, triggerElement);
 	const positioning = useAnchorPositioning({
 		anchor,
@@ -13708,7 +13708,7 @@ const SelectPositioner = /*#__PURE__*/ import__wp_global_react.forwardRef(functi
 		hidden: !mounted,
 		inert: !open
 	});
-	const prevMapSizeRef = import__wp_global_react.useRef(0);
+	const prevMapSizeRef = import__wp_global_React.useRef(0);
 	const onMapChange = useStableCallback((map) => {
 		if (store.context.valuesRef.current.length === 0) return;
 		const prevSize = prevMapSizeRef.current;
@@ -13745,7 +13745,7 @@ const SelectPositioner = /*#__PURE__*/ import__wp_global_react.forwardRef(functi
 			clearStyles(store.context.popupRef.current, stylesToClear);
 		}
 	});
-	const contextValue = import__wp_global_react.useMemo(() => ({
+	const contextValue = import__wp_global_React.useMemo(() => ({
 		...positioning,
 		side: renderedSide,
 		alignItemWithTriggerActive,
@@ -13758,13 +13758,13 @@ const SelectPositioner = /*#__PURE__*/ import__wp_global_react.forwardRef(functi
 		alignItemWithTriggerActive,
 		setControlledAlignItemWithTrigger
 	]);
-	return /*#__PURE__*/ (0, import_jsx_runtime.jsx)(CompositeList, {
+	return /*#__PURE__*/ (0, import__wp_global_ReactJSXRuntime.jsx)(CompositeList, {
 		elementsRef: store.context.listRef,
 		labelsRef: store.context.labelsRef,
 		onMapChange,
-		children: /*#__PURE__*/ (0, import_jsx_runtime.jsxs)(SelectPositionerContext.Provider, {
+		children: /*#__PURE__*/ (0, import__wp_global_ReactJSXRuntime.jsxs)(SelectPositionerContext.Provider, {
 			value: contextValue,
-			children: [mounted && modal && /*#__PURE__*/ (0, import_jsx_runtime.jsx)(InternalBackdrop, {
+			children: [mounted && modal && /*#__PURE__*/ (0, import__wp_global_ReactJSXRuntime.jsx)(InternalBackdrop, {
 				inert: inertValue$1(!open),
 				cutout: triggerElement
 			}), element]
@@ -13791,7 +13791,7 @@ const stateAttributesMapping$2 = {
 *
 * Documentation: [Base UI Select](https://base-ui.com/react/components/select)
 */
-const SelectPopup = /*#__PURE__*/ import__wp_global_react.forwardRef(function SelectPopup(componentProps, forwardedRef) {
+const SelectPopup = /*#__PURE__*/ import__wp_global_React.forwardRef(function SelectPopup(componentProps, forwardedRef) {
 	const { render, className, style, finalFocus, ...elementProps } = componentProps;
 	const store = useSelectRootContext();
 	const multiple = store.useState("multiple");
@@ -13811,9 +13811,9 @@ const SelectPopup = /*#__PURE__*/ import__wp_global_react.forwardRef(function Se
 	const triggerElement = store.useState("triggerElement");
 	const positionerElement = store.useState("positionerElement");
 	const listElement = store.useState("listElement");
-	const reachedMaxHeightRef = import__wp_global_react.useRef(false);
-	const initialPlacedRef = import__wp_global_react.useRef(false);
-	const originalPositionerStylesRef = import__wp_global_react.useRef({});
+	const reachedMaxHeightRef = import__wp_global_React.useRef(false);
+	const initialPlacedRef = import__wp_global_React.useRef(false);
+	const originalPositionerStylesRef = import__wp_global_React.useRef({});
 	const scrollArrowFrame = useAnimationFrame();
 	const handleScroll = useStableCallback((scroller) => {
 		if (!positionerElement || !store.context.popupRef.current || !initialPlacedRef.current) return;
@@ -13859,7 +13859,7 @@ const SelectPopup = /*#__PURE__*/ import__wp_global_react.forwardRef(function Se
 		if (nextPositionerHeight >= maxAvailableHeight - 1) reachedMaxHeightRef.current = true;
 		store.context.handleScrollArrowVisibility(scroller);
 	});
-	import__wp_global_react.useImperativeHandle(store.context.scrollHandlerRef, () => handleScroll, [handleScroll]);
+	import__wp_global_React.useImperativeHandle(store.context.scrollHandlerRef, () => handleScroll, [handleScroll]);
 	useOpenChangeComplete({
 		open,
 		ref: store.context.popupRef,
@@ -13999,7 +13999,7 @@ const SelectPopup = /*#__PURE__*/ import__wp_global_react.forwardRef(function Se
 		direction,
 		isPositioned
 	]);
-	import__wp_global_react.useEffect(() => {
+	import__wp_global_React.useEffect(() => {
 		if (!alignItemWithTriggerActive || !positionerElement || !open) return;
 		const win = getWindow(positionerElement);
 		function handleResize(event) {
@@ -14040,7 +14040,7 @@ const SelectPopup = /*#__PURE__*/ import__wp_global_react.forwardRef(function Se
 			elementProps
 		]
 	});
-	return /*#__PURE__*/ (0, import_jsx_runtime.jsxs)(import__wp_global_react.Fragment, { children: [!disableStyleElements && styleDisableScrollbar.getElement(nonce), /*#__PURE__*/ (0, import_jsx_runtime.jsx)(FloatingFocusManager, {
+	return /*#__PURE__*/ (0, import__wp_global_ReactJSXRuntime.jsxs)(import__wp_global_React.Fragment, { children: [!disableStyleElements && styleDisableScrollbar.getElement(nonce), /*#__PURE__*/ (0, import__wp_global_ReactJSXRuntime.jsx)(FloatingFocusManager, {
 		context: floatingRootContext,
 		modal: false,
 		disabled: !mounted,
@@ -14100,7 +14100,7 @@ function unsetTransformStyles(popupElement) {
 *
 * Documentation: [Base UI Select](https://base-ui.com/react/components/select)
 */
-const SelectList = /*#__PURE__*/ import__wp_global_react.forwardRef(function SelectList(componentProps, forwardedRef) {
+const SelectList = /*#__PURE__*/ import__wp_global_React.forwardRef(function SelectList(componentProps, forwardedRef) {
 	const { render, className, style, ...elementProps } = componentProps;
 	const store = useSelectRootContext();
 	const multiple = store.useState("multiple");
@@ -14128,10 +14128,10 @@ const SelectList = /*#__PURE__*/ import__wp_global_react.forwardRef(function Sel
 SelectList.displayName = "SelectList";
 
 // node_modules/.store/@base-ui/react@1.9.0-_uE95PoFH9cb9dS8BL7S4g/node_modules/@base-ui/react/select/item/SelectItemContext.mjs
-const SelectItemContext = /*#__PURE__*/ import__wp_global_react.createContext(void 0);
+const SelectItemContext = /*#__PURE__*/ import__wp_global_React.createContext(void 0);
 SelectItemContext.displayName = "SelectItemContext";
 function useSelectItemContext() {
-	const context = import__wp_global_react.useContext(SelectItemContext);
+	const context = import__wp_global_React.useContext(SelectItemContext);
 	if (!context) throw new Error("Base UI: SelectItemContext is missing. SelectItem parts must be placed within <Select.Item>.");
 	return context;
 }
@@ -14143,9 +14143,9 @@ function useSelectItemContext() {
 *
 * Documentation: [Base UI Select](https://base-ui.com/react/components/select)
 */
-const SelectItem = /*#__PURE__*/ import__wp_global_react.memo(/*#__PURE__*/ import__wp_global_react.forwardRef(function SelectItem(componentProps, forwardedRef) {
+const SelectItem = /*#__PURE__*/ import__wp_global_React.memo(/*#__PURE__*/ import__wp_global_React.forwardRef(function SelectItem(componentProps, forwardedRef) {
 	const { render, className, style, value: itemValue = null, label, disabled: disabledProp = false, nativeButton = false, ...elementProps } = componentProps;
-	const textRef = import__wp_global_react.useRef(null);
+	const textRef = import__wp_global_React.useRef(null);
 	const listItem = useCompositeListItem({
 		guess: true,
 		label,
@@ -14159,7 +14159,7 @@ const SelectItem = /*#__PURE__*/ import__wp_global_react.memo(/*#__PURE__*/ impo
 	const selected = store.useState("isSelected", itemValue);
 	const selectedByFocus = store.useState("isSelectedByFocus", listItem.index);
 	const index = listItem.index;
-	const itemRef = import__wp_global_react.useRef(null);
+	const itemRef = import__wp_global_React.useRef(null);
 	useIsoLayoutEffect(() => {
 		const values = store.context.valuesRef.current;
 		values[index] = itemValue;
@@ -14193,8 +14193,8 @@ const SelectItem = /*#__PURE__*/ import__wp_global_react.memo(/*#__PURE__*/ impo
 		store,
 		itemValue
 	]);
-	const pointerTypeRef = import__wp_global_react.useRef("mouse");
-	const allowMouseSelectionRef = import__wp_global_react.useRef(false);
+	const pointerTypeRef = import__wp_global_React.useRef("mouse");
+	const allowMouseSelectionRef = import__wp_global_React.useRef(false);
 	const { getButtonProps, buttonRef } = useButton({
 		disabled,
 		focusableWhenDisabled: true,
@@ -14280,7 +14280,7 @@ const SelectItem = /*#__PURE__*/ import__wp_global_react.memo(/*#__PURE__*/ impo
 			getButtonProps
 		]
 	});
-	const contextValue = import__wp_global_react.useMemo(() => ({
+	const contextValue = import__wp_global_React.useMemo(() => ({
 		selected,
 		index,
 		textRef,
@@ -14291,7 +14291,7 @@ const SelectItem = /*#__PURE__*/ import__wp_global_react.memo(/*#__PURE__*/ impo
 		textRef,
 		selectedByFocus
 	]);
-	return /*#__PURE__*/ (0, import_jsx_runtime.jsx)(SelectItemContext.Provider, {
+	return /*#__PURE__*/ (0, import__wp_global_ReactJSXRuntime.jsx)(SelectItemContext.Provider, {
 		value: contextValue,
 		children: element
 	});
@@ -14305,11 +14305,11 @@ SelectItem.displayName = "SelectItem";
 *
 * Documentation: [Base UI Select](https://base-ui.com/react/components/select)
 */
-const SelectItemText = /*#__PURE__*/ import__wp_global_react.memo(/*#__PURE__*/ import__wp_global_react.forwardRef(function SelectItemText(componentProps, forwardedRef) {
+const SelectItemText = /*#__PURE__*/ import__wp_global_React.memo(/*#__PURE__*/ import__wp_global_React.forwardRef(function SelectItemText(componentProps, forwardedRef) {
 	const { index, textRef, selectedByFocus } = useSelectItemContext();
 	const store = useSelectRootContext();
 	const { render, className, style, ...elementProps } = componentProps;
-	const localRef = import__wp_global_react.useCallback((node) => {
+	const localRef = import__wp_global_React.useCallback((node) => {
 		if (!node) return;
 		if (index === 0) store.context.firstItemTextRef.current = node;
 		if (selectedByFocus) store.context.selectedItemTextRef.current = node;
@@ -14330,10 +14330,10 @@ const SelectItemText = /*#__PURE__*/ import__wp_global_react.memo(/*#__PURE__*/ 
 SelectItemText.displayName = "SelectItemText";
 
 // node_modules/.store/@base-ui/react@1.9.0-_uE95PoFH9cb9dS8BL7S4g/node_modules/@base-ui/react/select/group/SelectGroupContext.mjs
-const SelectGroupContext = /*#__PURE__*/ import__wp_global_react.createContext(void 0);
+const SelectGroupContext = /*#__PURE__*/ import__wp_global_React.createContext(void 0);
 SelectGroupContext.displayName = "SelectGroupContext";
 function useSelectGroupContext() {
-	const context = import__wp_global_react.useContext(SelectGroupContext);
+	const context = import__wp_global_React.useContext(SelectGroupContext);
 	if (context === void 0) throw new Error("Base UI: SelectGroupContext is missing. SelectGroup parts must be placed within <Select.Group>.");
 	return context;
 }
@@ -14345,10 +14345,10 @@ function useSelectGroupContext() {
 *
 * Documentation: [Base UI Select](https://base-ui.com/react/components/select)
 */
-const SelectGroup = /*#__PURE__*/ import__wp_global_react.forwardRef(function SelectGroup(componentProps, forwardedRef) {
+const SelectGroup = /*#__PURE__*/ import__wp_global_React.forwardRef(function SelectGroup(componentProps, forwardedRef) {
 	const { render, className, style, ...elementProps } = componentProps;
-	const [labelId, setLabelId] = import__wp_global_react.useState();
-	const contextValue = import__wp_global_react.useMemo(() => ({
+	const [labelId, setLabelId] = import__wp_global_React.useState();
+	const contextValue = import__wp_global_React.useMemo(() => ({
 		labelId,
 		setLabelId
 	}), [labelId, setLabelId]);
@@ -14359,7 +14359,7 @@ const SelectGroup = /*#__PURE__*/ import__wp_global_react.forwardRef(function Se
 			"aria-labelledby": labelId
 		}, elementProps]
 	});
-	return /*#__PURE__*/ (0, import_jsx_runtime.jsx)(SelectGroupContext.Provider, {
+	return /*#__PURE__*/ (0, import__wp_global_ReactJSXRuntime.jsx)(SelectGroupContext.Provider, {
 		value: contextValue,
 		children: element
 	});
@@ -14373,7 +14373,7 @@ SelectGroup.displayName = "SelectGroup";
 *
 * Documentation: [Base UI Select](https://base-ui.com/react/components/select)
 */
-const SelectGroupLabel = /*#__PURE__*/ import__wp_global_react.forwardRef(function SelectGroupLabel(componentProps, forwardedRef) {
+const SelectGroupLabel = /*#__PURE__*/ import__wp_global_React.forwardRef(function SelectGroupLabel(componentProps, forwardedRef) {
 	const { render, className, style, id: idProp, ...elementProps } = componentProps;
 	const { setLabelId } = useSelectGroupContext();
 	const id = useBaseUiId(idProp);
@@ -14419,8 +14419,8 @@ function useIsHydratedModern() {
 * "not hydrated" for one render before settling.
 */
 function useIsHydratedLegacy() {
-	const [hydrated, setHydrated] = import__wp_global_react.useState(false);
-	import__wp_global_react.useEffect(() => {
+	const [hydrated, setHydrated] = import__wp_global_React.useState(false);
+	import__wp_global_React.useEffect(() => {
 		setHydrated(true);
 	}, []);
 	return hydrated;
@@ -14466,7 +14466,7 @@ function PrehydrationScript(props) {
 	const { script } = props;
 	const { nonce } = useCSPContext();
 	if (!useIsHydrating()) return null;
-	return /*#__PURE__*/ (0, import_jsx_runtime.jsx)("script", {
+	return /*#__PURE__*/ (0, import__wp_global_ReactJSXRuntime.jsx)("script", {
 		nonce,
 		dangerouslySetInnerHTML: { __html: script },
 		suppressHydrationWarning: true
@@ -14477,10 +14477,10 @@ function PrehydrationScript(props) {
 /**
 * @internal
 */
-const TabsRootContext = /*#__PURE__*/ import__wp_global_react.createContext(void 0);
+const TabsRootContext = /*#__PURE__*/ import__wp_global_React.createContext(void 0);
 TabsRootContext.displayName = "TabsRootContext";
 function useTabsRootContext() {
-	const context = import__wp_global_react.useContext(TabsRootContext);
+	const context = import__wp_global_React.useContext(TabsRootContext);
 	if (context === void 0) throw new Error("Base UI: TabsRootContext is missing. Tabs parts must be placed within <Tabs.Root>.");
 	return context;
 }
@@ -14502,11 +14502,11 @@ const tabsStateAttributesMapping = { tabActivationDirection: (dir) => ({ [activa
 *
 * Documentation: [Base UI Tabs](https://base-ui.com/react/components/tabs)
 */
-const TabsRoot = /*#__PURE__*/ import__wp_global_react.forwardRef(function TabsRoot(componentProps, forwardedRef) {
+const TabsRoot = /*#__PURE__*/ import__wp_global_React.forwardRef(function TabsRoot(componentProps, forwardedRef) {
 	const { className, defaultValue: defaultValueProp = 0, onValueChange: onValueChangeProp, orientation = "horizontal", render, value: valueProp, style, ...elementProps } = componentProps;
 	const hasExplicitDefaultValueProp = componentProps.defaultValue !== void 0;
-	const tabPanelRefs = import__wp_global_react.useRef([]);
-	const [mountedTabPanels, setMountedTabPanels] = import__wp_global_react.useState(() => /* @__PURE__ */ new Map());
+	const tabPanelRefs = import__wp_global_React.useRef([]);
+	const [mountedTabPanels, setMountedTabPanels] = import__wp_global_React.useState(() => /* @__PURE__ */ new Map());
 	const [value, setValue] = useControlled({
 		controlled: valueProp,
 		default: defaultValueProp,
@@ -14514,10 +14514,10 @@ const TabsRoot = /*#__PURE__*/ import__wp_global_react.forwardRef(function TabsR
 		state: "value"
 	});
 	const isControlled = valueProp !== void 0;
-	const [tabMap, setTabMap] = import__wp_global_react.useState(() => /* @__PURE__ */ new Map());
-	const lastKnownTabElementRef = import__wp_global_react.useRef(void 0);
-	const getTabElementBySelectedValue = import__wp_global_react.useCallback((selectedValue) => findTabElement(tabMap, selectedValue), [tabMap]);
-	const [activationDirectionState, setActivationDirectionState] = import__wp_global_react.useState(() => ({
+	const [tabMap, setTabMap] = import__wp_global_React.useState(() => /* @__PURE__ */ new Map());
+	const lastKnownTabElementRef = import__wp_global_React.useRef(void 0);
+	const getTabElementBySelectedValue = import__wp_global_React.useCallback((selectedValue) => findTabElement(tabMap, selectedValue), [tabMap]);
+	const [activationDirectionState, setActivationDirectionState] = import__wp_global_React.useState(() => ({
 		previousValue: value,
 		tabActivationDirection: "none"
 	}));
@@ -14565,13 +14565,13 @@ const TabsRoot = /*#__PURE__*/ import__wp_global_react.forwardRef(function TabsR
 			});
 		};
 	});
-	const getTabPanelIdByValue = import__wp_global_react.useCallback((tabValue) => {
+	const getTabPanelIdByValue = import__wp_global_React.useCallback((tabValue) => {
 		return mountedTabPanels.get(tabValue);
 	}, [mountedTabPanels]);
-	const getTabIdByPanelValue = import__wp_global_react.useCallback((tabPanelValue) => {
+	const getTabIdByPanelValue = import__wp_global_React.useCallback((tabPanelValue) => {
 		for (const tabMetadata of tabMap.values()) if (tabPanelValue === tabMetadata.value) return tabMetadata.id;
 	}, [tabMap]);
-	const tabsContextValue = import__wp_global_react.useMemo(() => ({
+	const tabsContextValue = import__wp_global_React.useMemo(() => ({
 		getTabElementBySelectedValue,
 		getTabIdByPanelValue,
 		getTabPanelIdByValue,
@@ -14592,16 +14592,16 @@ const TabsRoot = /*#__PURE__*/ import__wp_global_react.forwardRef(function TabsR
 		tabActivationDirection,
 		value
 	]);
-	const selectedTabMetadata = import__wp_global_react.useMemo(() => {
+	const selectedTabMetadata = import__wp_global_React.useMemo(() => {
 		for (const tabMetadata of tabMap.values()) if (tabMetadata.value === value) return tabMetadata;
 	}, [tabMap, value]);
-	const firstEnabledTabValue = import__wp_global_react.useMemo(() => {
+	const firstEnabledTabValue = import__wp_global_React.useMemo(() => {
 		for (const tabMetadata of tabMap.values()) if (!tabMetadata.disabled) return tabMetadata.value;
 	}, [tabMap]);
-	const shouldNotifyInitialValueChangeRef = import__wp_global_react.useRef(!hasExplicitDefaultValueProp);
-	const initialDefaultValueRef = import__wp_global_react.useRef(defaultValueProp);
-	const shouldHonorDisabledDefaultValueRef = import__wp_global_react.useRef(hasExplicitDefaultValueProp);
-	const didRegisterTabsRef = import__wp_global_react.useRef(false);
+	const shouldNotifyInitialValueChangeRef = import__wp_global_React.useRef(!hasExplicitDefaultValueProp);
+	const initialDefaultValueRef = import__wp_global_React.useRef(defaultValueProp);
+	const shouldHonorDisabledDefaultValueRef = import__wp_global_React.useRef(hasExplicitDefaultValueProp);
+	const didRegisterTabsRef = import__wp_global_React.useRef(false);
 	useIsoLayoutEffect(() => {
 		if (isControlled) return;
 		function commitAutomaticValueChange(fallbackValue, fallbackReason) {
@@ -14658,9 +14658,9 @@ const TabsRoot = /*#__PURE__*/ import__wp_global_react.forwardRef(function TabsR
 		props: elementProps,
 		stateAttributesMapping: tabsStateAttributesMapping
 	});
-	return /*#__PURE__*/ (0, import_jsx_runtime.jsx)(TabsRootContext.Provider, {
+	return /*#__PURE__*/ (0, import__wp_global_ReactJSXRuntime.jsx)(TabsRootContext.Provider, {
 		value: tabsContextValue,
-		children: /*#__PURE__*/ (0, import_jsx_runtime.jsx)(CompositeList, {
+		children: /*#__PURE__*/ (0, import__wp_global_ReactJSXRuntime.jsx)(CompositeList, {
 			elementsRef: tabPanelRefs,
 			children: element
 		})
@@ -14696,10 +14696,10 @@ function computeActivationDirection(oldValue, newValue, orientation, tabMap) {
 }
 
 // node_modules/.store/@base-ui/react@1.9.0-_uE95PoFH9cb9dS8BL7S4g/node_modules/@base-ui/react/tabs/list/TabsListContext.mjs
-const TabsListContext = /*#__PURE__*/ import__wp_global_react.createContext(void 0);
+const TabsListContext = /*#__PURE__*/ import__wp_global_React.createContext(void 0);
 TabsListContext.displayName = "TabsListContext";
 function useTabsListContext() {
-	const context = import__wp_global_react.useContext(TabsListContext);
+	const context = import__wp_global_React.useContext(TabsListContext);
 	if (context === void 0) throw new Error("Base UI: TabsListContext is missing. TabsList parts must be placed within <Tabs.List>.");
 	return context;
 }
@@ -14711,13 +14711,13 @@ function useTabsListContext() {
 *
 * Documentation: [Base UI Tabs](https://base-ui.com/react/components/tabs)
 */
-const TabsTab = /*#__PURE__*/ import__wp_global_react.forwardRef(function TabsTab(componentProps, forwardedRef) {
+const TabsTab = /*#__PURE__*/ import__wp_global_React.forwardRef(function TabsTab(componentProps, forwardedRef) {
 	const { className, disabled = false, render, value, id: idProp, nativeButton = true, style, ...elementProps } = componentProps;
 	const { value: activeTabValue, getTabPanelIdByValue, onValueChange, orientation, tabActivationDirection } = useTabsRootContext();
 	const { activateOnFocus, registerTabResizeObserverElement, tabsListElement } = useTabsListContext();
 	const { highlightedIndex, onHighlightedIndexChange } = useCompositeRootContext();
 	const id = useBaseUiId(idProp);
-	const tabMetadata = import__wp_global_react.useMemo(() => ({
+	const tabMetadata = import__wp_global_React.useMemo(() => ({
 		disabled,
 		id,
 		value
@@ -14728,8 +14728,8 @@ const TabsTab = /*#__PURE__*/ import__wp_global_react.forwardRef(function TabsTa
 	]);
 	const { compositeProps, compositeRef, index } = useCompositeItem({ metadata: tabMetadata });
 	const active = value === activeTabValue;
-	const isNavigatingRef = import__wp_global_react.useRef(false);
-	const unobserveTabElementRef = import__wp_global_react.useRef(null);
+	const isNavigatingRef = import__wp_global_React.useRef(false);
+	const unobserveTabElementRef = import__wp_global_React.useRef(null);
 	const observeTabElement = useStableCallback((element) => {
 		unobserveTabElementRef.current?.();
 		unobserveTabElementRef.current = element ? registerTabResizeObserverElement(element) : null;
@@ -14760,8 +14760,8 @@ const TabsTab = /*#__PURE__*/ import__wp_global_react.forwardRef(function TabsTa
 		focusableWhenDisabled: true
 	});
 	const tabPanelId = getTabPanelIdByValue(value);
-	const isPressingRef = import__wp_global_react.useRef(false);
-	const isMainButtonRef = import__wp_global_react.useRef(false);
+	const isPressingRef = import__wp_global_React.useRef(false);
+	const isMainButtonRef = import__wp_global_React.useRef(false);
 	function activate(event) {
 		onValueChange(value, createChangeEventDetails(none, event.nativeEvent, void 0, { activationDirection: "none" }));
 	}
@@ -14869,12 +14869,12 @@ const MAX_LAYOUT_ROUNDING_ERROR = 2;
 *
 * Documentation: [Base UI Tabs](https://base-ui.com/react/components/tabs)
 */
-const TabsIndicator = /*#__PURE__*/ import__wp_global_react.forwardRef(function TabsIndicator(componentProps, forwardedRef) {
+const TabsIndicator = /*#__PURE__*/ import__wp_global_React.forwardRef(function TabsIndicator(componentProps, forwardedRef) {
 	const { className, render, renderBeforeHydration = false, style: styleProp, ...elementProps } = componentProps;
 	const { getTabElementBySelectedValue, orientation, tabActivationDirection, value } = useTabsRootContext();
 	const { tabsListElement, registerIndicatorUpdateListener } = useTabsListContext();
 	const rerender = useForcedRerendering();
-	import__wp_global_react.useEffect(() => {
+	import__wp_global_React.useEffect(() => {
 		return registerIndicatorUpdateListener(rerender);
 	}, [registerIndicatorUpdateListener, rerender]);
 	let left = 0;
@@ -14948,7 +14948,7 @@ const TabsIndicator = /*#__PURE__*/ import__wp_global_react.forwardRef(function 
 		stateAttributesMapping: stateAttributesMapping$1
 	});
 	if (value == null) return null;
-	return /*#__PURE__*/ (0, import_jsx_runtime.jsxs)(import__wp_global_react.Fragment, { children: [element, renderBeforeHydration && (_PrehydrationScript || (_PrehydrationScript = /*#__PURE__*/ (0, import_jsx_runtime.jsx)(PrehydrationScript, { script: "" })))] });
+	return /*#__PURE__*/ (0, import__wp_global_ReactJSXRuntime.jsxs)(import__wp_global_React.Fragment, { children: [element, renderBeforeHydration && (_PrehydrationScript || (_PrehydrationScript = /*#__PURE__*/ (0, import__wp_global_ReactJSXRuntime.jsx)(PrehydrationScript, { script: "" })))] });
 });
 TabsIndicator.displayName = "TabsIndicator";
 function getLayoutOffset(element, ancestor) {
@@ -15034,7 +15034,7 @@ const stateAttributesMapping = {
 *
 * Documentation: [Base UI Tabs](https://base-ui.com/react/components/tabs)
 */
-const TabsPanel = /*#__PURE__*/ import__wp_global_react.forwardRef(function TabsPanel(componentProps, forwardedRef) {
+const TabsPanel = /*#__PURE__*/ import__wp_global_React.forwardRef(function TabsPanel(componentProps, forwardedRef) {
 	const { className, value, render, keepMounted = false, style, ...elementProps } = componentProps;
 	const { value: selectedValue, getTabIdByPanelValue, orientation, tabActivationDirection, registerMountedTabPanel } = useTabsRootContext();
 	const id = useBaseUiId();
@@ -15049,7 +15049,7 @@ const TabsPanel = /*#__PURE__*/ import__wp_global_react.forwardRef(function Tabs
 		tabActivationDirection,
 		transitionStatus
 	};
-	const panelRef = import__wp_global_react.useRef(null);
+	const panelRef = import__wp_global_React.useRef(null);
 	const element = useRenderElement("div", componentProps, {
 		state,
 		ref: [
@@ -15097,14 +15097,14 @@ TabsPanel.displayName = "TabsPanel";
 *
 * Documentation: [Base UI Tabs](https://base-ui.com/react/components/tabs)
 */
-const TabsList = /*#__PURE__*/ import__wp_global_react.forwardRef(function TabsList(componentProps, forwardedRef) {
+const TabsList = /*#__PURE__*/ import__wp_global_React.forwardRef(function TabsList(componentProps, forwardedRef) {
 	const { activateOnFocus = false, className, loopFocus = true, render, style, ...elementProps } = componentProps;
 	const { orientation, setTabMap, tabActivationDirection } = useTabsRootContext();
-	const [highlightedTabIndex, setHighlightedTabIndex] = import__wp_global_react.useState(0);
-	const [tabsListElement, setTabsListElement] = import__wp_global_react.useState(null);
-	const indicatorUpdateListenersRef = import__wp_global_react.useRef(/* @__PURE__ */ new Set());
-	const tabResizeObserverElementsRef = import__wp_global_react.useRef(/* @__PURE__ */ new Set());
-	const resizeObserverRef = import__wp_global_react.useRef(null);
+	const [highlightedTabIndex, setHighlightedTabIndex] = import__wp_global_React.useState(0);
+	const [tabsListElement, setTabsListElement] = import__wp_global_React.useState(null);
+	const indicatorUpdateListenersRef = import__wp_global_React.useRef(/* @__PURE__ */ new Set());
+	const tabResizeObserverElementsRef = import__wp_global_React.useRef(/* @__PURE__ */ new Set());
+	const resizeObserverRef = import__wp_global_React.useRef(null);
 	useIsoLayoutEffect(() => {
 		if (typeof ResizeObserver === "undefined") return;
 		const resizeObserver = new ResizeObserver(() => {
@@ -15144,7 +15144,7 @@ const TabsList = /*#__PURE__*/ import__wp_global_react.forwardRef(function TabsL
 		"aria-orientation": orientation === "vertical" ? "vertical" : void 0,
 		role: "tablist"
 	};
-	const tabsListContextValue = import__wp_global_react.useMemo(() => ({
+	const tabsListContextValue = import__wp_global_React.useMemo(() => ({
 		activateOnFocus,
 		registerIndicatorUpdateListener,
 		registerTabResizeObserverElement,
@@ -15155,9 +15155,9 @@ const TabsList = /*#__PURE__*/ import__wp_global_react.forwardRef(function TabsL
 		registerTabResizeObserverElement,
 		tabsListElement
 	]);
-	return /*#__PURE__*/ (0, import_jsx_runtime.jsx)(TabsListContext.Provider, {
+	return /*#__PURE__*/ (0, import__wp_global_ReactJSXRuntime.jsx)(TabsListContext.Provider, {
 		value: tabsListContextValue,
-		children: /*#__PURE__*/ (0, import_jsx_runtime.jsx)(CompositeRoot, {
+		children: /*#__PURE__*/ (0, import__wp_global_ReactJSXRuntime.jsx)(CompositeRoot, {
 			render,
 			className,
 			style,
@@ -15178,10 +15178,10 @@ const TabsList = /*#__PURE__*/ import__wp_global_react.forwardRef(function TabsL
 TabsList.displayName = "TabsList";
 
 // node_modules/.store/@base-ui/react@1.9.0-_uE95PoFH9cb9dS8BL7S4g/node_modules/@base-ui/react/tooltip/root/TooltipRootContext.mjs
-const TooltipRootContext = /*#__PURE__*/ import__wp_global_react.createContext(void 0);
+const TooltipRootContext = /*#__PURE__*/ import__wp_global_React.createContext(void 0);
 TooltipRootContext.displayName = "TooltipRootContext";
 function useTooltipRootContext(optional) {
-	const context = import__wp_global_react.useContext(TooltipRootContext);
+	const context = import__wp_global_React.useContext(TooltipRootContext);
 	if (context === void 0 && !optional) throw new Error("Base UI: TooltipRootContext is missing. Tooltip parts must be placed within <Tooltip.Root>.");
 	return context;
 }
@@ -15237,7 +15237,7 @@ function createInitialState(initialState, triggerElements, floatingId, nested = 
 }
 function createInitialContext(triggerElements) {
 	return {
-		popupRef: /*#__PURE__*/ import__wp_global_react.createRef(),
+		popupRef: /*#__PURE__*/ import__wp_global_React.createRef(),
 		onOpenChange: void 0,
 		onOpenChangeComplete: void 0,
 		triggerElements
@@ -15278,7 +15278,7 @@ const TooltipRoot = fastComponent(function TooltipRoot(props) {
 	const isInstantPhase = store.useState("isInstantPhase");
 	const instantType = store.useState("instantType");
 	const lastOpenChangeReason = store.useState("lastOpenChangeReason");
-	const previousInstantTypeRef = import__wp_global_react.useRef(null);
+	const previousInstantTypeRef = import__wp_global_React.useRef(null);
 	useIsoLayoutEffect(() => {
 		if (openState && disabled$1) store.setOpen(false, createChangeEventDetails(disabled));
 	}, [
@@ -15310,19 +15310,19 @@ const TooltipRoot = fastComponent(function TooltipRoot(props) {
 		activeTriggerId,
 		open
 	]);
-	import__wp_global_react.useImperativeHandle(actionsRef, () => ({
+	import__wp_global_React.useImperativeHandle(actionsRef, () => ({
 		unmount: forceUnmount,
 		close: () => store.setOpen(false, createChangeEventDetails(imperativeAction))
 	}), [forceUnmount, store]);
 	const shouldRenderInteractions = open || mounted || !disabled$1 && trackCursorAxis !== "none";
-	return /*#__PURE__*/ (0, import_jsx_runtime.jsxs)(TooltipRootContext.Provider, {
+	return /*#__PURE__*/ (0, import__wp_global_ReactJSXRuntime.jsxs)(TooltipRootContext.Provider, {
 		value: store,
 		children: [
-			handle && /*#__PURE__*/ (0, import_jsx_runtime.jsx)(PopupHandleAttachment, {
+			handle && /*#__PURE__*/ (0, import__wp_global_ReactJSXRuntime.jsx)(PopupHandleAttachment, {
 				handle,
 				store
 			}),
-			shouldRenderInteractions && /*#__PURE__*/ (0, import_jsx_runtime.jsx)(TooltipInteractions, {
+			shouldRenderInteractions && /*#__PURE__*/ (0, import__wp_global_ReactJSXRuntime.jsx)(TooltipInteractions, {
 				store,
 				disabled: disabled$1,
 				trackCursorAxis
@@ -15342,7 +15342,7 @@ function TooltipInteractions({ store, disabled, trackCursorAxis }) {
 		enabled: !disabled && trackCursorAxis !== "none",
 		axis: trackCursorAxis === "none" ? void 0 : trackCursorAxis
 	});
-	const triggerProps = import__wp_global_react.useMemo(() => mergeProps(clientPoint.reference, dismiss.reference), [clientPoint.reference, dismiss.reference]);
+	const triggerProps = import__wp_global_React.useMemo(() => mergeProps(clientPoint.reference, dismiss.reference), [clientPoint.reference, dismiss.reference]);
 	usePopupInteractionProps(store, {
 		activeTriggerProps: triggerProps,
 		inactiveTriggerProps: triggerProps,
@@ -15355,10 +15355,10 @@ function TooltipInteractions({ store, disabled, trackCursorAxis }) {
 /**
 * Holds the provider's `delay` value. `closeDelay` is handled by the delay group.
 */
-const TooltipProviderContext = /*#__PURE__*/ import__wp_global_react.createContext(void 0);
+const TooltipProviderContext = /*#__PURE__*/ import__wp_global_React.createContext(void 0);
 TooltipProviderContext.displayName = "TooltipProviderContext";
 function useTooltipProviderContext() {
-	return import__wp_global_react.useContext(TooltipProviderContext);
+	return import__wp_global_React.useContext(TooltipProviderContext);
 }
 
 // node_modules/.store/@base-ui/react@1.9.0-_uE95PoFH9cb9dS8BL7S4g/node_modules/@base-ui/react/tooltip/trigger/TooltipTrigger.mjs
@@ -15382,7 +15382,7 @@ const TooltipTrigger = fastComponentRef(function TooltipTrigger(componentProps, 
 	const isTriggerActive = store.useState("isTriggerActive", thisTriggerId);
 	const isOpenedByThisTrigger = store.useState("isOpenedByTrigger", thisTriggerId);
 	const floatingRootContext = store.useState("floatingRootContext");
-	const triggerElementRef = import__wp_global_react.useRef(null);
+	const triggerElementRef = import__wp_global_React.useRef(null);
 	const closeDelayWithDefault = closeDelay ?? 0;
 	const { registerTrigger, isMountedByThisTrigger } = useTriggerDataForwarding(thisTriggerId, triggerElementRef, store, {
 		payload,
@@ -15398,9 +15398,9 @@ const TooltipTrigger = fastComponentRef(function TooltipTrigger(componentProps, 
 	const disabledRef = useValueAsRef(disabled);
 	const trackCursorAxis = store.useState("trackCursorAxis");
 	const disableHoverablePopup = store.useState("disableHoverablePopup");
-	const isNestedTriggerHoveredRef = import__wp_global_react.useRef(false);
+	const isNestedTriggerHoveredRef = import__wp_global_React.useRef(false);
 	const nestedTriggerOpenTimeout = useTimeout();
-	const pointerTypeRef = import__wp_global_react.useRef(void 0);
+	const pointerTypeRef = import__wp_global_React.useRef(void 0);
 	function getOpenDelay() {
 		if (hasProvider && activeIdRef.current != null) return 0;
 		return delay ?? providerDelay ?? 600;
@@ -15508,10 +15508,10 @@ const TooltipTrigger = fastComponentRef(function TooltipTrigger(componentProps, 
 TooltipTrigger.displayName = "TooltipTrigger";
 
 // node_modules/.store/@base-ui/react@1.9.0-_uE95PoFH9cb9dS8BL7S4g/node_modules/@base-ui/react/tooltip/portal/TooltipPortalContext.mjs
-const TooltipPortalContext = /*#__PURE__*/ import__wp_global_react.createContext(void 0);
+const TooltipPortalContext = /*#__PURE__*/ import__wp_global_React.createContext(void 0);
 TooltipPortalContext.displayName = "TooltipPortalContext";
 function useTooltipPortalContext() {
-	const value = import__wp_global_react.useContext(TooltipPortalContext);
+	const value = import__wp_global_React.useContext(TooltipPortalContext);
 	if (value === void 0) throw new Error("Base UI: <Tooltip.Portal> is missing.");
 	return value;
 }
@@ -15524,12 +15524,12 @@ function useTooltipPortalContext() {
 *
 * Documentation: [Base UI Tooltip](https://base-ui.com/react/components/tooltip)
 */
-const TooltipPortal = /*#__PURE__*/ import__wp_global_react.forwardRef(function TooltipPortal(props, forwardedRef) {
+const TooltipPortal = /*#__PURE__*/ import__wp_global_React.forwardRef(function TooltipPortal(props, forwardedRef) {
 	const { keepMounted = false, ...portalProps } = props;
 	if (!(useTooltipRootContext().useState("mounted") || keepMounted)) return null;
-	return /*#__PURE__*/ (0, import_jsx_runtime.jsx)(TooltipPortalContext.Provider, {
+	return /*#__PURE__*/ (0, import__wp_global_ReactJSXRuntime.jsx)(TooltipPortalContext.Provider, {
 		value: keepMounted,
-		children: /*#__PURE__*/ (0, import_jsx_runtime.jsx)(FloatingPortalLite, {
+		children: /*#__PURE__*/ (0, import__wp_global_ReactJSXRuntime.jsx)(FloatingPortalLite, {
 			ref: forwardedRef,
 			...portalProps
 		})
@@ -15538,10 +15538,10 @@ const TooltipPortal = /*#__PURE__*/ import__wp_global_react.forwardRef(function 
 TooltipPortal.displayName = "TooltipPortal";
 
 // node_modules/.store/@base-ui/react@1.9.0-_uE95PoFH9cb9dS8BL7S4g/node_modules/@base-ui/react/tooltip/positioner/TooltipPositionerContext.mjs
-const TooltipPositionerContext = /*#__PURE__*/ import__wp_global_react.createContext(void 0);
+const TooltipPositionerContext = /*#__PURE__*/ import__wp_global_React.createContext(void 0);
 TooltipPositionerContext.displayName = "TooltipPositionerContext";
 function useTooltipPositionerContext() {
-	const context = import__wp_global_react.useContext(TooltipPositionerContext);
+	const context = import__wp_global_React.useContext(TooltipPositionerContext);
 	if (context === void 0) throw new Error("Base UI: TooltipPositionerContext is missing. TooltipPositioner parts must be placed within <Tooltip.Positioner>.");
 	return context;
 }
@@ -15553,7 +15553,7 @@ function useTooltipPositionerContext() {
 *
 * Documentation: [Base UI Tooltip](https://base-ui.com/react/components/tooltip)
 */
-const TooltipPositioner = /*#__PURE__*/ import__wp_global_react.forwardRef(function TooltipPositioner(componentProps, forwardedRef) {
+const TooltipPositioner = /*#__PURE__*/ import__wp_global_React.forwardRef(function TooltipPositioner(componentProps, forwardedRef) {
 	const { render, className, anchor, positionMethod = "absolute", side = "top", align = "center", sideOffset = 0, alignOffset = 0, collisionBoundary = "clipping-ancestors", collisionPadding = 5, arrowPadding = 5, sticky = false, disableAnchorTracking = false, collisionAvoidance = POPUP_COLLISION_AVOIDANCE, style, ...elementProps } = componentProps;
 	const store = useTooltipRootContext();
 	const keepMounted = useTooltipPortalContext();
@@ -15583,7 +15583,7 @@ const TooltipPositioner = /*#__PURE__*/ import__wp_global_react.forwardRef(funct
 		collisionAvoidance,
 		adaptiveOrigin
 	});
-	const state = import__wp_global_react.useMemo(() => ({
+	const state = import__wp_global_React.useMemo(() => ({
 		open,
 		side: positioning.side,
 		align: positioning.align,
@@ -15605,7 +15605,7 @@ const TooltipPositioner = /*#__PURE__*/ import__wp_global_react.forwardRef(funct
 		hidden: !mounted,
 		inert: !open || trackCursorAxis === "both" || disableHoverablePopup
 	});
-	return /*#__PURE__*/ (0, import_jsx_runtime.jsx)(TooltipPositionerContext.Provider, {
+	return /*#__PURE__*/ (0, import__wp_global_ReactJSXRuntime.jsx)(TooltipPositionerContext.Provider, {
 		value: positioning,
 		children: element
 	});
@@ -15619,7 +15619,7 @@ TooltipPositioner.displayName = "TooltipPositioner";
 *
 * Documentation: [Base UI Tooltip](https://base-ui.com/react/components/tooltip)
 */
-const TooltipPopup = /*#__PURE__*/ import__wp_global_react.forwardRef(function TooltipPopup(componentProps, forwardedRef) {
+const TooltipPopup = /*#__PURE__*/ import__wp_global_React.forwardRef(function TooltipPopup(componentProps, forwardedRef) {
 	const { render, className, style, ...elementProps } = componentProps;
 	const store = useTooltipRootContext();
 	const { side, align } = useTooltipPositionerContext();
@@ -15676,8 +15676,8 @@ function useRender(params) {
 	return useRenderElement(params.defaultTagName ?? "div", params, params);
 }
 
-// \0wp-global:@wordpress/compose
-var require_compose = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+// \0wp-global:wp.compose
+var require__wp_global_wp$14 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	module.exports = window.wp.compose;
 }));
 
@@ -15791,12 +15791,12 @@ var style_module_default$24 = {
 };
 
 // packages/ui/build-module/spinner/spinner.mjs
-var import_element = require_element();
+var import__wp_global_wp$17 = require__wp_global_wp$16();
 /**
 * A component used to notify users that their action is being processed.
 */
-const Spinner$9 = (0, import_element.forwardRef)(function UnforwardedSpinner({ className, color, style, ...props }, ref) {
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("svg", {
+const Spinner$9 = (0, import__wp_global_wp$17.forwardRef)(function UnforwardedSpinner({ className, color, style, ...props }, ref) {
+	return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("svg", {
 		className: clsx(style_module_default$24.spinner, className),
 		style: color === void 0 ? style : {
 			...style,
@@ -15808,7 +15808,7 @@ const Spinner$9 = (0, import_element.forwardRef)(function UnforwardedSpinner({ c
 		focusable: "false",
 		...props,
 		ref,
-		children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+		children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("path", {
 			className: style_module_default$24.indicator,
 			d: "m 12 0 a 12 12 0 0 1 0 24"
 		})
@@ -16045,44 +16045,44 @@ var focus_module_default = {
 };
 
 // packages/ui/build-module/button/button.mjs
-var import_i18n = require_i18n();
+var import__wp_global_wp$16 = require__wp_global_wp$17();
 /**
 * A versatile button component with multiple variants, tones, and sizes.
 *
 * See the [Usage Guidelines](https://wordpress.github.io/gutenberg/?path=/docs/design-system-components-button-usage-guidelines--docs)
 * for when to use `Button`, `IconButton`, `Link`, or `ButtonLink`.
 */
-const Button$9 = (0, import_element.forwardRef)(function UnforwardedButton({ tone = "brand", variant = "solid", size = "default", className, focusableWhenDisabled = true, disabled, loading, loadingAnnouncement = (0, import_i18n.__)("Loading"), children, ...props }, ref) {
+const Button$9 = (0, import__wp_global_wp$17.forwardRef)(function UnforwardedButton({ tone = "brand", variant = "solid", size = "default", className, focusableWhenDisabled = true, disabled, loading, loadingAnnouncement = (0, import__wp_global_wp$16.__)("Loading"), children, ...props }, ref) {
 	const mergedClassName = clsx(global_css_defense_module_default.button, resets_module_default["box-sizing"], focus_module_default["outset-ring--focus-except-active"], variant !== "unstyled" && style_module_default$23.button, style_module_default$23[`is-${tone}`], style_module_default$23[`is-${variant}`], style_module_default$23[`is-${size}`], loading && style_module_default$23["is-loading"], className);
-	(0, import_element.useEffect)(() => {
+	(0, import__wp_global_wp$17.useEffect)(() => {
 		if (loading && loadingAnnouncement) speak(loadingAnnouncement);
 	}, [loading, loadingAnnouncement]);
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Button$10, {
+	return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(Button$10, {
 		ref,
 		className: mergedClassName,
 		focusableWhenDisabled,
 		disabled: disabled ?? loading,
 		...props,
-		children: [children, loading && variant !== "unstyled" && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Spinner$9, { className: style_module_default$23.spinner })]
+		children: [children, loading && variant !== "unstyled" && /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Spinner$9, { className: style_module_default$23.spinner })]
 	});
 });
 
-// \0wp-global:@wordpress/primitives
-var require_primitives = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+// \0wp-global:wp.primitives
+var require__wp_global_wp$13 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	module.exports = window.wp.primitives;
 }));
 
 // packages/ui/build-module/icon/icon.mjs
-var import_primitives = require_primitives();
+var import__wp_global_wp$15 = require__wp_global_wp$13();
 /**
 * Renders an SVG icon with a 24px default size.
 */
-const Icon$1 = (0, import_element.forwardRef)(function UnforwardedIcon({ icon, size = 24, style, ...restProps }, ref) {
+const Icon$1 = (0, import__wp_global_wp$17.forwardRef)(function UnforwardedIcon({ icon, size = 24, style, ...restProps }, ref) {
 	const mergedStyle = icon.props.style || style ? {
 		...icon.props.style,
 		...style
 	} : void 0;
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_primitives.SVG, {
+	return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$15.SVG, {
 		ref,
 		...icon.props,
 		...restProps,
@@ -16093,8 +16093,8 @@ const Icon$1 = (0, import_element.forwardRef)(function UnforwardedIcon({ icon, s
 });
 
 // packages/ui/build-module/button/icon.mjs
-const ButtonIcon = (0, import_element.forwardRef)(function UnforwardedButtonIcon({ className, icon, ...props }, ref) {
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Icon$1, {
+const ButtonIcon = (0, import__wp_global_wp$17.forwardRef)(function UnforwardedButtonIcon({ className, icon, ...props }, ref) {
+	return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Icon$1, {
 		ref,
 		icon,
 		className: clsx(style_module_default$23.icon, className),
@@ -16126,13 +16126,13 @@ Icon: ButtonIcon });
 *
 * @return Icon component
 */
-var icon_default = (0, import_element.forwardRef)(({ icon, size = 24, style, ...props }, ref) => {
+var icon_default = (0, import__wp_global_wp$17.forwardRef)(({ icon, size = 24, style, ...props }, ref) => {
 	const intrinsicStyle = icon.props.style;
 	const mergedStyle = intrinsicStyle || style ? {
 		...intrinsicStyle,
 		...style
 	} : void 0;
-	return (0, import_element.cloneElement)(icon, {
+	return (0, import__wp_global_wp$17.cloneElement)(icon, {
 		width: size,
 		height: size,
 		...props,
@@ -16142,13 +16142,13 @@ var icon_default = (0, import_element.forwardRef)(({ icon, size = 24, style, ...
 });
 
 // packages/icons/build-module/library/aspect-ratio.mjs
-var aspect_ratio_default = /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_primitives.SVG, {
+var aspect_ratio_default = /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$15.SVG, {
 	xmlns: "http://www.w3.org/2000/svg",
 	viewBox: "0 0 24 24",
 	style: { fill: "none" },
 	stroke: "currentColor",
 	strokeWidth: "1.5",
-	children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_primitives.Path, { d: "M7.25 12V9.25H10M16.75 12V14.75H14M5.5 17.75H18.5C19.1904 17.75 19.75 17.1904 19.75 16.5V7.5C19.75 6.80964 19.1904 6.25 18.5 6.25H5.5C4.80964 6.25 4.25 6.80964 4.25 7.5V16.5C4.25 17.1904 4.80964 17.75 5.5 17.75Z" })
+	children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$15.Path, { d: "M7.25 12V9.25H10M16.75 12V14.75H14M5.5 17.75H18.5C19.1904 17.75 19.75 17.1904 19.75 16.5V7.5C19.75 6.80964 19.1904 6.25 18.5 6.25H5.5C4.80964 6.25 4.25 6.80964 4.25 7.5V16.5C4.25 17.1904 4.80964 17.75 5.5 17.75Z" })
 });
 
 // packages/icons/build-module/aspect-ratio-icon/utils.mjs
@@ -16198,13 +16198,13 @@ const CORNER_RADIUS = 1.25;
 function getAspectRatioIcon(ratio) {
 	const shape = getAspectRatioShape(ratio);
 	if (!shape) return aspect_ratio_default;
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_primitives.SVG, {
+	return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$15.SVG, {
 		xmlns: "http://www.w3.org/2000/svg",
 		viewBox: `0 0 ${24} ${24}`,
 		style: { fill: "none" },
 		stroke: "currentColor",
 		strokeWidth: "1.5",
-		children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_primitives.Rect, {
+		children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$15.Rect, {
 			...shape,
 			rx: CORNER_RADIUS
 		})
@@ -16212,346 +16212,346 @@ function getAspectRatioIcon(ratio) {
 }
 
 // packages/icons/build-module/library/backup.mjs
-var backup_default = /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_primitives.SVG, {
+var backup_default = /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$15.SVG, {
 	xmlns: "http://www.w3.org/2000/svg",
 	viewBox: "0 0 24 24",
 	style: { fill: "none" },
 	stroke: "currentColor",
 	strokeWidth: "1.5",
-	children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_primitives.Path, { d: "M5.18723 9.52035C6.39058 6.21416 9.79402 4.24918 13.25895 4.86014C16.72388 5.4711 19.25 8.48162 19.25 12C19.25 15.51838 16.72388 18.5289 13.25895 19.13986C9.79402 19.75082 6.39058 17.78584 5.18723 14.47965M4.5 6V9.5H8M14.5 14.5L12 12V7.75" })
+	children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$15.Path, { d: "M5.18723 9.52035C6.39058 6.21416 9.79402 4.24918 13.25895 4.86014C16.72388 5.4711 19.25 8.48162 19.25 12C19.25 15.51838 16.72388 18.5289 13.25895 19.13986C9.79402 19.75082 6.39058 17.78584 5.18723 14.47965M4.5 6V9.5H8M14.5 14.5L12 12V7.75" })
 });
 
 // packages/icons/build-module/library/caution.mjs
-var caution_default = /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_primitives.SVG, {
+var caution_default = /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$15.SVG, {
 	xmlns: "http://www.w3.org/2000/svg",
 	viewBox: "0 0 24 24",
 	style: { fill: "none" },
 	stroke: "currentColor",
 	strokeWidth: "1.5",
-	children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_primitives.Path, {
+	children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$15.Path, {
 		d: "M12 8L12 13M12 14.5L12 16M4.75 12C4.75 7.99593 7.99594 4.75 12 4.75C16.0041 4.75 19.25 7.99594 19.25 12C19.25 16.0041 16.0041 19.25 12 19.25C7.99594 19.25 4.75 16.0041 4.75 12Z",
 		strokeLinejoin: "round"
 	})
 });
 
 // packages/icons/build-module/library/check.mjs
-var check_default = /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_primitives.SVG, {
+var check_default = /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$15.SVG, {
 	xmlns: "http://www.w3.org/2000/svg",
 	viewBox: "0 0 24 24",
 	style: { fill: "none" },
 	stroke: "currentColor",
 	strokeWidth: "1.5",
-	children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_primitives.Path, { d: "M7 12L10 15L17 8" })
+	children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$15.Path, { d: "M7 12L10 15L17 8" })
 });
 
 // packages/icons/build-module/library/chevron-down.mjs
-var chevron_down_default = /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_primitives.SVG, {
+var chevron_down_default = /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$15.SVG, {
 	xmlns: "http://www.w3.org/2000/svg",
 	viewBox: "0 0 24 24",
 	style: { fill: "none" },
 	stroke: "currentColor",
 	strokeWidth: "1.5",
-	children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_primitives.Path, { d: "M7 11L12 15L17 11" })
+	children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$15.Path, { d: "M7 11L12 15L17 11" })
 });
 
 // packages/icons/build-module/library/chevron-left.mjs
-var chevron_left_default = /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_primitives.SVG, {
+var chevron_left_default = /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$15.SVG, {
 	xmlns: "http://www.w3.org/2000/svg",
 	viewBox: "0 0 24 24",
 	style: { fill: "none" },
 	stroke: "currentColor",
 	strokeWidth: "1.5",
-	children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_primitives.Path, { d: "M14 6.5L9 12L14 17.5" })
+	children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$15.Path, { d: "M14 6.5L9 12L14 17.5" })
 });
 
 // packages/icons/build-module/library/chevron-right.mjs
-var chevron_right_default = /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_primitives.SVG, {
+var chevron_right_default = /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$15.SVG, {
 	xmlns: "http://www.w3.org/2000/svg",
 	viewBox: "0 0 24 24",
 	style: { fill: "none" },
 	stroke: "currentColor",
 	strokeWidth: "1.5",
-	children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_primitives.Path, { d: "M10 6.5L15 12L10 17.5" })
+	children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$15.Path, { d: "M10 6.5L15 12L10 17.5" })
 });
 
 // packages/icons/build-module/library/close-small.mjs
-var close_small_default = /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_primitives.SVG, {
+var close_small_default = /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$15.SVG, {
 	xmlns: "http://www.w3.org/2000/svg",
 	viewBox: "0 0 24 24",
 	style: { fill: "none" },
 	stroke: "currentColor",
 	strokeWidth: "1.5",
-	children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_primitives.Path, { d: "M7.75 16.25L16.25 7.75M16.25 16.25L7.75 7.75" })
+	children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$15.Path, { d: "M7.75 16.25L16.25 7.75M16.25 16.25L7.75 7.75" })
 });
 
 // packages/icons/build-module/library/close.mjs
-var close_default = /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_primitives.SVG, {
+var close_default = /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$15.SVG, {
 	xmlns: "http://www.w3.org/2000/svg",
 	viewBox: "0 0 24 24",
 	style: { fill: "none" },
 	stroke: "currentColor",
 	strokeWidth: "1.5",
-	children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_primitives.Path, { d: "M5 19L19 5M19 19L5 5" })
+	children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$15.Path, { d: "M5 19L19 5M19 19L5 5" })
 });
 
 // packages/icons/build-module/library/copy.mjs
-var copy_default = /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_primitives.SVG, {
+var copy_default = /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(import__wp_global_wp$15.SVG, {
 	xmlns: "http://www.w3.org/2000/svg",
 	viewBox: "0 0 24 24",
 	style: { fill: "none" },
 	stroke: "currentColor",
 	strokeWidth: "1.5",
-	children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_primitives.Path, { d: "M7.75 19.25H18C18.6904 19.25 19.25 18.6904 19.25 18V7.75" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_primitives.Path, { d: "M6 16.25H15C15.6904 16.25 16.25 15.6904 16.25 15V6C16.25 5.30964 15.6904 4.75 15 4.75L6 4.75C5.30964 4.75 4.75 5.30964 4.75 6L4.75 15C4.75 15.6904 5.30964 16.25 6 16.25Z" })]
+	children: [/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$15.Path, { d: "M7.75 19.25H18C18.6904 19.25 19.25 18.6904 19.25 18V7.75" }), /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$15.Path, { d: "M6 16.25H15C15.6904 16.25 16.25 15.6904 16.25 15V6C16.25 5.30964 15.6904 4.75 15 4.75L6 4.75C5.30964 4.75 4.75 5.30964 4.75 6L4.75 15C4.75 15.6904 5.30964 16.25 6 16.25Z" })]
 });
 
 // packages/icons/build-module/library/download.mjs
-var download_default = /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_primitives.SVG, {
+var download_default = /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$15.SVG, {
 	xmlns: "http://www.w3.org/2000/svg",
 	viewBox: "0 0 24 24",
 	style: { fill: "none" },
 	stroke: "currentColor",
 	strokeWidth: "1.5",
-	children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_primitives.Path, { d: "M12 3V16M6 10.5L12 16L17.5 10.5M4.75 15V19.25H19.25V15" })
+	children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$15.Path, { d: "M12 3V16M6 10.5L12 16L17.5 10.5M4.75 15V19.25H19.25V15" })
 });
 
 // packages/icons/build-module/library/drawer-right.mjs
-var drawer_right_default = /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_primitives.SVG, {
+var drawer_right_default = /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$15.SVG, {
 	xmlns: "http://www.w3.org/2000/svg",
 	viewBox: "0 0 24 24",
 	style: { fill: "none" },
 	stroke: "currentColor",
 	strokeWidth: "1.5",
-	children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_primitives.Path, { d: "M14.25 19.25L18 19.25C18.6904 19.25 19.25 18.6904 19.25 18L19.25 6C19.25 5.30964 18.6904 4.75 18 4.75L14.25 4.75M14.25 19.25L6 19.25C5.30964 19.25 4.75 18.6904 4.75 18L4.75 6C4.75 5.30964 5.30965 4.75 6 4.75L14.25 4.75M14.25 19.25L14.25 4.75" })
+	children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$15.Path, { d: "M14.25 19.25L18 19.25C18.6904 19.25 19.25 18.6904 19.25 18L19.25 6C19.25 5.30964 18.6904 4.75 18 4.75L14.25 4.75M14.25 19.25L6 19.25C5.30964 19.25 4.75 18.6904 4.75 18L4.75 6C4.75 5.30964 5.30965 4.75 6 4.75L14.25 4.75M14.25 19.25L14.25 4.75" })
 });
 
 // packages/icons/build-module/library/envelope.mjs
-var envelope_default = /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_primitives.SVG, {
+var envelope_default = /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$15.SVG, {
 	xmlns: "http://www.w3.org/2000/svg",
 	viewBox: "0 0 24 24",
 	style: { fill: "none" },
 	stroke: "currentColor",
 	strokeWidth: "1.5",
-	children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_primitives.Path, { d: "M20.25 8.5V7C20.25 6.30964 19.6904 5.75 19 5.75H5C4.30964 5.75 3.75 6.30964 3.75 7V8.5M20.25 8.5V17C20.25 17.6904 19.6904 18.25 19 18.25H5C4.30964 18.25 3.75 17.6904 3.75 17V8.5M20.25 8.5L12 14.5L3.75 8.5" })
+	children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$15.Path, { d: "M20.25 8.5V7C20.25 6.30964 19.6904 5.75 19 5.75H5C4.30964 5.75 3.75 6.30964 3.75 7V8.5M20.25 8.5V17C20.25 17.6904 19.6904 18.25 19 18.25H5C4.30964 18.25 3.75 17.6904 3.75 17V8.5M20.25 8.5L12 14.5L3.75 8.5" })
 });
 
 // packages/icons/build-module/library/error.mjs
-var error_default = /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_primitives.SVG, {
+var error_default = /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$15.SVG, {
 	xmlns: "http://www.w3.org/2000/svg",
 	viewBox: "0 0 24 24",
 	style: { fill: "none" },
 	stroke: "currentColor",
 	strokeWidth: "1.5",
-	children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_primitives.Path, { d: "M12 9L12 14M12 15.5V17M11.1284 5.04947L3.83827 18.0097C3.46331 18.6763 3.94502 19.5 4.70985 19.5H19.2902C20.055 19.5 20.5367 18.6763 20.1617 18.0097L12.8716 5.04947C12.4893 4.36982 11.5107 4.36982 11.1284 5.04947Z" })
+	children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$15.Path, { d: "M12 9L12 14M12 15.5V17M11.1284 5.04947L3.83827 18.0097C3.46331 18.6763 3.94502 19.5 4.70985 19.5H19.2902C20.055 19.5 20.5367 18.6763 20.1617 18.0097L12.8716 5.04947C12.4893 4.36982 11.5107 4.36982 11.1284 5.04947Z" })
 });
 
 // packages/icons/build-module/library/flip-horizontal.mjs
-var flip_horizontal_default = /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_primitives.SVG, {
+var flip_horizontal_default = /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$15.SVG, {
 	xmlns: "http://www.w3.org/2000/svg",
 	viewBox: "0 0 24 24",
 	style: { fill: "none" },
 	stroke: "currentColor",
 	strokeWidth: "1.5",
-	children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_primitives.Path, { d: "M9 19.25H6C5.30964 19.25 4.75 18.6904 4.75 18V6C4.75 5.30964 5.30964 4.75 6 4.75H9M15 4.75L16.5 4.75M15 19.25H16.5M12 22V2M19.25 16.5V14.5M19.25 13V11M19.25 9.5V7.5M18 4.75C18.6904 4.75 19.25 5.30964 19.25 6M18 19.25C18.6904 19.25 19.25 18.6904 19.25 18" })
+	children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$15.Path, { d: "M9 19.25H6C5.30964 19.25 4.75 18.6904 4.75 18V6C4.75 5.30964 5.30964 4.75 6 4.75H9M15 4.75L16.5 4.75M15 19.25H16.5M12 22V2M19.25 16.5V14.5M19.25 13V11M19.25 9.5V7.5M18 4.75C18.6904 4.75 19.25 5.30964 19.25 6M18 19.25C18.6904 19.25 19.25 18.6904 19.25 18" })
 });
 
 // packages/icons/build-module/library/flip-vertical.mjs
-var flip_vertical_default = /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_primitives.SVG, {
+var flip_vertical_default = /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$15.SVG, {
 	xmlns: "http://www.w3.org/2000/svg",
 	viewBox: "0 0 24 24",
 	style: { fill: "none" },
 	stroke: "currentColor",
 	strokeWidth: "1.5",
-	children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_primitives.Path, { d: "M4.75 9L4.75 6C4.75 5.30964 5.30964 4.75 6 4.75L18 4.75C18.6904 4.75 19.25 5.30964 19.25 6L19.25 9M19.25 15L19.25 16.5M4.75 15L4.75 16.5M2 12L22 12M7.5 19.25L9.5 19.25M11 19.25L13 19.25M14.5 19.25L16.5 19.25M19.25 18C19.25 18.6904 18.6904 19.25 18 19.25M4.75 18C4.75 18.6904 5.30964 19.25 6 19.25" })
+	children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$15.Path, { d: "M4.75 9L4.75 6C4.75 5.30964 5.30964 4.75 6 4.75L18 4.75C18.6904 4.75 19.25 5.30964 19.25 6L19.25 9M19.25 15L19.25 16.5M4.75 15L4.75 16.5M2 12L22 12M7.5 19.25L9.5 19.25M11 19.25L13 19.25M14.5 19.25L16.5 19.25M19.25 18C19.25 18.6904 18.6904 19.25 18 19.25M4.75 18C4.75 18.6904 5.30964 19.25 6 19.25" })
 });
 
 // packages/icons/build-module/library/folder.mjs
-var folder_default = /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_primitives.SVG, {
+var folder_default = /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$15.SVG, {
 	xmlns: "http://www.w3.org/2000/svg",
 	viewBox: "0 0 24 24",
 	style: { fill: "none" },
 	stroke: "currentColor",
 	strokeWidth: "1.5",
-	children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_primitives.Path, { d: "M3.75 6V17.5C3.75 18.1904 4.30964 18.75 5 18.75H19C19.6904 18.75 20.25 18.1904 20.25 17.5V8.5C20.25 7.80964 19.6904 7.25 19 7.25H13.3463C12.8352 7.25 12.3755 6.93881 12.1857 6.46424L11.8143 5.53576C11.6245 5.06119 11.1648 4.75 10.6537 4.75H5C4.30964 4.75 3.75 5.30964 3.75 6Z" })
+	children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$15.Path, { d: "M3.75 6V17.5C3.75 18.1904 4.30964 18.75 5 18.75H19C19.6904 18.75 20.25 18.1904 20.25 17.5V8.5C20.25 7.80964 19.6904 7.25 19 7.25H13.3463C12.8352 7.25 12.3755 6.93881 12.1857 6.46424L11.8143 5.53576C11.6245 5.06119 11.1648 4.75 10.6537 4.75H5C4.30964 4.75 3.75 5.30964 3.75 6Z" })
 });
 
 // packages/icons/build-module/library/help.mjs
-var help_default = /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_primitives.SVG, {
+var help_default = /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(import__wp_global_wp$15.SVG, {
 	xmlns: "http://www.w3.org/2000/svg",
 	viewBox: "0 0 24 24",
 	style: { fill: "none" },
 	stroke: "currentColor",
 	strokeWidth: "1.5",
-	children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_primitives.Path, { d: "M9.75 10.25C9.75 9.00736 10.7574 8 12 8C13.2426 8 14.25 9.00736 14.25 10.25C14.25 11.4083 13.3748 12.3621 12.2496 12.4863C12.1124 12.5015 12 12.6119 12 12.75V14M12 15V16.5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_primitives.Path, {
+	children: [/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$15.Path, { d: "M9.75 10.25C9.75 9.00736 10.7574 8 12 8C13.2426 8 14.25 9.00736 14.25 10.25C14.25 11.4083 13.3748 12.3621 12.2496 12.4863C12.1124 12.5015 12 12.6119 12 12.75V14M12 15V16.5" }), /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$15.Path, {
 		d: "M19.25 12C19.25 16.0041 16.0041 19.25 12 19.25C7.99594 19.25 4.75 16.0041 4.75 12C4.75 7.99594 7.99594 4.75 12 4.75C16.0041 4.75 19.25 7.99594 19.25 12Z",
 		strokeLinejoin: "round"
 	})]
 });
 
 // packages/icons/build-module/library/info.mjs
-var info_default = /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_primitives.SVG, {
+var info_default = /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$15.SVG, {
 	xmlns: "http://www.w3.org/2000/svg",
 	viewBox: "0 0 24 24",
 	style: { fill: "none" },
 	stroke: "currentColor",
 	strokeWidth: "1.5",
-	children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_primitives.Path, {
+	children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$15.Path, {
 		d: "M12 16V11M12 9.5V8M19.25 12C19.25 16.0041 16.0041 19.25 12 19.25C7.99594 19.25 4.75 16.0041 4.75 12C4.75 7.99594 7.99594 4.75 12 4.75C16.0041 4.75 19.25 7.99594 19.25 12Z",
 		strokeLinejoin: "round"
 	})
 });
 
 // packages/icons/build-module/library/keyboard.mjs
-var keyboard_default = /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_primitives.SVG, {
+var keyboard_default = /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$15.SVG, {
 	xmlns: "http://www.w3.org/2000/svg",
 	viewBox: "0 0 24 24",
 	style: { fill: "none" },
 	stroke: "currentColor",
 	strokeWidth: "1.5",
-	children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_primitives.Path, { d: "M6.5 9H8.5M8 15H16M6.5 12H8.5M9.5 9H11.5M9.5 12H11.5M12.5 9H14.5M12.5 12H14.5M15.5 9H17.5M15.5 12H17.5M5 18.25H19C19.6904 18.25 20.25 17.6904 20.25 17V7C20.25 6.30964 19.6904 5.75 19 5.75H5C4.30964 5.75 3.75 6.30964 3.75 7V17C3.75 17.6904 4.30964 18.25 5 18.25Z" })
+	children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$15.Path, { d: "M6.5 9H8.5M8 15H16M6.5 12H8.5M9.5 9H11.5M9.5 12H11.5M12.5 9H14.5M12.5 12H14.5M15.5 9H17.5M15.5 12H17.5M5 18.25H19C19.6904 18.25 20.25 17.6904 20.25 17V7C20.25 6.30964 19.6904 5.75 19 5.75H5C4.30964 5.75 3.75 6.30964 3.75 7V17C3.75 17.6904 4.30964 18.25 5 18.25Z" })
 });
 
 // packages/icons/build-module/library/line-solid.mjs
-var line_solid_default = /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_primitives.SVG, {
+var line_solid_default = /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$15.SVG, {
 	xmlns: "http://www.w3.org/2000/svg",
 	viewBox: "0 0 24 24",
 	style: { fill: "none" },
 	stroke: "currentColor",
 	strokeWidth: "1.5",
-	children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_primitives.Path, { d: "M5 12H19" })
+	children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$15.Path, { d: "M5 12H19" })
 });
 
 // packages/icons/build-module/library/link.mjs
-var link_default = /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_primitives.SVG, {
+var link_default = /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$15.SVG, {
 	xmlns: "http://www.w3.org/2000/svg",
 	viewBox: "0 0 24 24",
 	style: { fill: "none" },
 	stroke: "currentColor",
 	strokeWidth: "1.5",
-	children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_primitives.Path, { d: "M9.5 12L14.5 12M10 7.75H8.25C5.90279 7.75 4 9.65279 4 12C4 14.3472 5.90279 16.25 8.25 16.25H10M14 16.25H15.75C18.0972 16.25 20 14.3472 20 12C20 9.65279 18.0972 7.75 15.75 7.75L14 7.75" })
+	children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$15.Path, { d: "M9.5 12L14.5 12M10 7.75H8.25C5.90279 7.75 4 9.65279 4 12C4 14.3472 5.90279 16.25 8.25 16.25H10M14 16.25H15.75C18.0972 16.25 20 14.3472 20 12C20 9.65279 18.0972 7.75 15.75 7.75L14 7.75" })
 });
 
 // packages/icons/build-module/library/mobile.mjs
-var mobile_default = /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_primitives.SVG, {
+var mobile_default = /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$15.SVG, {
 	xmlns: "http://www.w3.org/2000/svg",
 	viewBox: "0 0 24 24",
 	style: { fill: "none" },
 	stroke: "currentColor",
 	strokeWidth: "1.5",
-	children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_primitives.Path, { d: "M11 16.5H13M16.25 18V6C16.25 5.30964 15.6904 4.75 15 4.75H9C8.30964 4.75 7.75 5.30964 7.75 6L7.75 18C7.75 18.6904 8.30964 19.25 9 19.25H15C15.6904 19.25 16.25 18.6904 16.25 18Z" })
+	children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$15.Path, { d: "M11 16.5H13M16.25 18V6C16.25 5.30964 15.6904 4.75 15 4.75H9C8.30964 4.75 7.75 5.30964 7.75 6L7.75 18C7.75 18.6904 8.30964 19.25 9 19.25H15C15.6904 19.25 16.25 18.6904 16.25 18Z" })
 });
 
 // packages/icons/build-module/library/more-vertical.mjs
-var more_vertical_default = /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_primitives.SVG, {
+var more_vertical_default = /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(import__wp_global_wp$15.SVG, {
 	xmlns: "http://www.w3.org/2000/svg",
 	viewBox: "0 0 24 24",
 	style: { fill: "none" },
 	stroke: "currentColor",
 	strokeWidth: "1.5",
 	children: [
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_primitives.Path, {
+		/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$15.Path, {
 			d: "M11.75 18.25L12.25 18.25L12.25 17.75L11.75 17.75L11.75 18.25Z",
 			fill: "currentColor",
 			stroke: "none"
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_primitives.Path, {
+		/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$15.Path, {
 			d: "M11.75 12.25L12.25 12.25L12.25 11.75L11.75 11.75L11.75 12.25Z",
 			fill: "currentColor",
 			stroke: "none"
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_primitives.Path, {
+		/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$15.Path, {
 			d: "M11.75 6.25L12.25 6.25L12.25 5.75L11.75 5.75L11.75 6.25Z",
 			fill: "currentColor",
 			stroke: "none"
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_primitives.Path, { d: "M11.75 18.25L12.25 18.25L12.25 17.75L11.75 17.75L11.75 18.25Z" }),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_primitives.Path, { d: "M11.75 12.25L12.25 12.25L12.25 11.75L11.75 11.75L11.75 12.25Z" }),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_primitives.Path, { d: "M11.75 6.25L12.25 6.25L12.25 5.75L11.75 5.75L11.75 6.25Z" })
+		/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$15.Path, { d: "M11.75 18.25L12.25 18.25L12.25 17.75L11.75 17.75L11.75 18.25Z" }),
+		/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$15.Path, { d: "M11.75 12.25L12.25 12.25L12.25 11.75L11.75 11.75L11.75 12.25Z" }),
+		/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$15.Path, { d: "M11.75 6.25L12.25 6.25L12.25 5.75L11.75 5.75L11.75 6.25Z" })
 	]
 });
 
 // packages/icons/build-module/library/pencil.mjs
-var pencil_default = /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_primitives.SVG, {
+var pencil_default = /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(import__wp_global_wp$15.SVG, {
 	xmlns: "http://www.w3.org/2000/svg",
 	viewBox: "0 0 24 24",
 	style: { fill: "none" },
 	stroke: "currentColor",
 	strokeWidth: "1.5",
-	children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_primitives.Path, { d: "M5 19.25H12" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_primitives.Path, {
+	children: [/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$15.Path, { d: "M5 19.25H12" }), /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$15.Path, {
 		d: "M10 15L7.5 15.5L8 13L16 5L18 7L10 15Z",
 		fill: "currentColor"
 	})]
 });
 
 // packages/icons/build-module/library/plus.mjs
-var plus_default = /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_primitives.SVG, {
+var plus_default = /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$15.SVG, {
 	xmlns: "http://www.w3.org/2000/svg",
 	viewBox: "0 0 24 24",
 	style: { fill: "none" },
 	stroke: "currentColor",
 	strokeWidth: "1.5",
-	children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_primitives.Path, {
+	children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$15.Path, {
 		d: "M12 18V6M18 12H6",
 		strokeLinecap: "square"
 	})
 });
 
 // packages/icons/build-module/library/published.mjs
-var published_default = /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_primitives.SVG, {
+var published_default = /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(import__wp_global_wp$15.SVG, {
 	xmlns: "http://www.w3.org/2000/svg",
 	viewBox: "0 0 24 24",
 	style: { fill: "none" },
 	stroke: "currentColor",
 	strokeWidth: "1.5",
-	children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_primitives.Path, {
+	children: [/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$15.Path, {
 		d: "M12 19.25C16.0041 19.25 19.25 16.0041 19.25 12C19.25 7.99594 16.0041 4.75 12 4.75C7.99594 4.75 4.75 7.99594 4.75 12C4.75 16.0041 7.99594 19.25 12 19.25Z",
 		strokeLinejoin: "round"
-	}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_primitives.Path, { d: "M9 12L11 14L15 10" })]
+	}), /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$15.Path, { d: "M9 12L11 14L15 10" })]
 });
 
 // packages/icons/build-module/library/redo.mjs
-var redo_default = /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_primitives.SVG, {
+var redo_default = /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$15.SVG, {
 	xmlns: "http://www.w3.org/2000/svg",
 	viewBox: "0 0 24 24",
 	style: { fill: "none" },
 	stroke: "currentColor",
 	strokeWidth: "1.5",
-	children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_primitives.Path, { d: "M15 15L18.5 11L15 7M18.5 11H8C5 11 4.75 13.8 4.75 17" })
+	children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$15.Path, { d: "M15 15L18.5 11L15 7M18.5 11H8C5 11 4.75 13.8 4.75 17" })
 });
 
 // packages/icons/build-module/library/rotate-left.mjs
-var rotate_left_default = /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_primitives.SVG, {
+var rotate_left_default = /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(import__wp_global_wp$15.SVG, {
 	xmlns: "http://www.w3.org/2000/svg",
 	viewBox: "0 0 24 24",
 	style: { fill: "none" },
 	stroke: "currentColor",
 	strokeWidth: "1.5",
-	children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_primitives.Path, { d: "M12 19.25C16.0041 19.25 19.25 16.0041 19.25 12C19.25 7.99594 16.0041 4.75 12 4.75L10 4.75M12 2L10 4.75L12 7.5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_primitives.Path, {
+	children: [/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$15.Path, { d: "M12 19.25C16.0041 19.25 19.25 16.0041 19.25 12C19.25 7.99594 16.0041 4.75 12 4.75L10 4.75M12 2L10 4.75L12 7.5" }), /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$15.Path, {
 		d: "M14.7745 18.6981C11.0752 20.2304 6.83418 18.4737 5.30189 14.7745C4.27391 12.2927 4.72622 9.56712 6.25229 7.57918",
 		strokeLinejoin: "round"
 	})]
 });
 
 // packages/icons/build-module/library/rotate-right.mjs
-var rotate_right_default = /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_primitives.SVG, {
+var rotate_right_default = /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(import__wp_global_wp$15.SVG, {
 	xmlns: "http://www.w3.org/2000/svg",
 	viewBox: "0 0 24 24",
 	style: { fill: "none" },
 	stroke: "currentColor",
 	strokeWidth: "1.5",
-	children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_primitives.Path, { d: "M12 19.25C7.99593 19.25 4.75 16.0041 4.75 12C4.75 7.99594 7.99593 4.75 12 4.75L14 4.75M12 2L14 4.75L12 7.5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_primitives.Path, {
+	children: [/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$15.Path, { d: "M12 19.25C7.99593 19.25 4.75 16.0041 4.75 12C4.75 7.99594 7.99593 4.75 12 4.75L14 4.75M12 2L14 4.75L12 7.5" }), /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$15.Path, {
 		d: "M9.22553 18.6981C12.9248 20.2304 17.1658 18.4737 18.6981 14.7745C19.7261 12.2927 19.2738 9.56712 17.7477 7.57918",
 		strokeLinejoin: "round"
 	})]
 });
 
 // packages/icons/build-module/library/seen.mjs
-var seen_default = /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_primitives.SVG, {
+var seen_default = /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(import__wp_global_wp$15.SVG, {
 	xmlns: "http://www.w3.org/2000/svg",
 	viewBox: "0 0 24 24",
 	style: { fill: "none" },
 	stroke: "currentColor",
 	strokeWidth: "1.5",
-	children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_primitives.Path, { d: "M20.0645 13C18.5918 10.0366 15.5337 8 12 8C8.46631 8 5.40825 10.0366 3.93555 13" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_primitives.Circle, {
+	children: [/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$15.Path, { d: "M20.0645 13C18.5918 10.0366 15.5337 8 12 8C8.46631 8 5.40825 10.0366 3.93555 13" }), /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$15.Circle, {
 		cx: "12",
 		cy: "12.5",
 		r: "3",
@@ -16560,23 +16560,23 @@ var seen_default = /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_primitive
 });
 
 // packages/icons/build-module/library/undo.mjs
-var undo_default = /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_primitives.SVG, {
+var undo_default = /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$15.SVG, {
 	xmlns: "http://www.w3.org/2000/svg",
 	viewBox: "0 0 24 24",
 	style: { fill: "none" },
 	stroke: "currentColor",
 	strokeWidth: "1.5",
-	children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_primitives.Path, { d: "M8.25 15L4.75 11L8.25 7M4.75 11H15.25C18.25 11 18.5 13.8 18.5 17" })
+	children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$15.Path, { d: "M8.25 15L4.75 11L8.25 7M4.75 11H15.25C18.25 11 18.5 13.8 18.5 17" })
 });
 
 // packages/icons/build-module/library/unseen.mjs
-var unseen_default = /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_primitives.SVG, {
+var unseen_default = /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(import__wp_global_wp$15.SVG, {
 	xmlns: "http://www.w3.org/2000/svg",
 	viewBox: "0 0 24 24",
 	style: { fill: "none" },
 	stroke: "currentColor",
 	strokeWidth: "1.5",
-	children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_primitives.Path, { d: "M8 21L10.6587 15.1842M13.1523 9.72929L13.8553 8.19144L16 3.5M20.0645 13C19.2118 11.2841 17.8276 9.87898 16.1272 9M3.93555 13C5.40825 10.0366 8.46631 8 12 8C12.636 8 13.2566 8.06597 13.8553 8.19144M13.1523 9.72929C12.7975 9.58156 12.4083 9.5 12 9.5C10.3431 9.5 9 10.8431 9 12.5C9 13.6747 9.67519 14.6917 10.6587 15.1842M13.1523 9.72929L10.6587 15.1842M13.1755 15.261C14.2481 14.8037 15 13.7397 15 12.5C15 12.1819 14.9505 11.8753 14.8587 11.5876" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_primitives.Path, {
+	children: [/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$15.Path, { d: "M8 21L10.6587 15.1842M13.1523 9.72929L13.8553 8.19144L16 3.5M20.0645 13C19.2118 11.2841 17.8276 9.87898 16.1272 9M3.93555 13C5.40825 10.0366 8.46631 8 12 8C12.636 8 13.2566 8.06597 13.8553 8.19144M13.1523 9.72929C12.7975 9.58156 12.4083 9.5 12 9.5C10.3431 9.5 9 10.8431 9 12.5C9 13.6747 9.67519 14.6917 10.6587 15.1842M13.1523 9.72929L10.6587 15.1842M13.1755 15.261C14.2481 14.8037 15 13.7397 15 12.5C15 12.1819 14.9505 11.8753 14.8587 11.5876" }), /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$15.Path, {
 		d: "M12 9.5C10.3431 9.5 9 10.8431 9 12.5C9 13.6747 9.67519 14.6917 10.6587 15.1842L13.1523 9.72929C12.7975 9.58156 12.4083 9.5 12 9.5Z",
 		fill: "currentColor"
 	})]
@@ -16715,12 +16715,12 @@ var style_module_default$22 = {
 };
 
 // packages/ui/build-module/menu/context.mjs
-const MenuContext = (0, import_element.createContext)({ isSubmenu: false });
-const useMenuContext = () => (0, import_element.useContext)(MenuContext);
-const MenuGroupContext = (0, import_element.createContext)(null);
-const useMenuGroupContext = () => (0, import_element.useContext)(MenuGroupContext);
-const MenuItemContentContext = (0, import_element.createContext)(null);
-const useMenuItemContentContext = () => (0, import_element.useContext)(MenuItemContentContext);
+const MenuContext = (0, import__wp_global_wp$17.createContext)({ isSubmenu: false });
+const useMenuContext = () => (0, import__wp_global_wp$17.useContext)(MenuContext);
+const MenuGroupContext = (0, import__wp_global_wp$17.createContext)(null);
+const useMenuGroupContext = () => (0, import__wp_global_wp$17.useContext)(MenuGroupContext);
+const MenuItemContentContext = (0, import__wp_global_wp$17.createContext)(null);
+const useMenuItemContentContext = () => (0, import__wp_global_wp$17.useContext)(MenuItemContentContext);
 
 // packages/ui/build-module/visually-hidden/style.module.css.mjs
 const STYLE_HASH_ATTRIBUTE$25 = "data-wp-hash";
@@ -16841,7 +16841,7 @@ var style_module_default$21 = { "visually-hidden": "e2c3cbe6ada7d785__visually-h
 * component's HTML element and semantics intact, while `VisuallyHidden`
 * only adds its hiding styles.
 */
-const VisuallyHidden = (0, import_element.forwardRef)(function UnforwardedVisuallyHidden({ render, ...restProps }, ref) {
+const VisuallyHidden = (0, import__wp_global_wp$17.forwardRef)(function UnforwardedVisuallyHidden({ render, ...restProps }, ref) {
 	return useRender({
 		render,
 		ref,
@@ -16857,7 +16857,7 @@ const VisuallyHidden = (0, import_element.forwardRef)(function UnforwardedVisual
 * a shortcut is provided.
 */
 function useKeyboardShortcutProps({ "aria-describedby": ariaDescribedBy, "aria-keyshortcuts": ariaKeyShortcuts, shortcut }) {
-	const generatedDescriptionId = (0, import_element.useId)();
+	const generatedDescriptionId = (0, import__wp_global_wp$17.useId)();
 	const descriptionId = shortcut ? generatedDescriptionId : void 0;
 	return {
 		descriptionId,
@@ -16870,14 +16870,14 @@ function useKeyboardShortcutProps({ "aria-describedby": ariaDescribedBy, "aria-k
 /**
 * Renders a localized, visually hidden description for a keyboard shortcut.
 */
-const KeyboardShortcutDescription = (0, import_element.forwardRef)(function UnforwardedKeyboardShortcutDescription({ descriptionId, shortcut }, ref) {
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(VisuallyHidden, {
+const KeyboardShortcutDescription = (0, import__wp_global_wp$17.forwardRef)(function UnforwardedKeyboardShortcutDescription({ descriptionId, shortcut }, ref) {
+	return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(VisuallyHidden, {
 		id: descriptionId,
 		"aria-hidden": "true",
-		render: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { ref }),
-		children: (0, import_i18n.sprintf)(
+		render: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("span", { ref }),
+		children: (0, import__wp_global_wp$16.sprintf)(
 			/** translators: %s: keyboard shortcut. */
-			(0, import_i18n.__)("Keyboard shortcut: %s"),
+			(0, import__wp_global_wp$16.__)("Keyboard shortcut: %s"),
 			shortcut.label ?? shortcut.ariaKeyShortcut
 		)
 	});
@@ -16886,8 +16886,8 @@ const KeyboardShortcutDescription = (0, import_element.forwardRef)(function Unfo
 * Renders a visual keyboard shortcut while hiding it from assistive
 * technology.
 */
-const KeyboardShortcutDisplay = (0, import_element.forwardRef)(function UnforwardedKeyboardShortcutDisplay({ className, shortcut }, ref) {
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+const KeyboardShortcutDisplay = (0, import__wp_global_wp$17.forwardRef)(function UnforwardedKeyboardShortcutDisplay({ className, shortcut }, ref) {
+	return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("span", {
 		ref,
 		"aria-hidden": "true",
 		className,
@@ -16898,9 +16898,9 @@ const KeyboardShortcutDisplay = (0, import_element.forwardRef)(function Unforwar
 
 // packages/ui/build-module/utils/item-popup/item-content.mjs
 function parseItemContent(children, { Label, Description, validationMessage }) {
-	const [label, ...descriptions] = import_element.Children.toArray(children);
-	const hasLabel = (0, import_element.isValidElement)(label) && label.type === Label;
-	const descriptionElements = descriptions.filter((description) => (0, import_element.isValidElement)(description) && description.type === Description);
+	const [label, ...descriptions] = import__wp_global_wp$17.Children.toArray(children);
+	const hasLabel = (0, import__wp_global_wp$17.isValidElement)(label) && label.type === Label;
+	const descriptionElements = descriptions.filter((description) => (0, import__wp_global_wp$17.isValidElement)(description) && description.type === Description);
 	if (!hasLabel || descriptionElements.length !== descriptions.length) throw new Error(validationMessage);
 	return {
 		descriptionIds: descriptionElements.map((description) => description.props.id),
@@ -16909,8 +16909,8 @@ function parseItemContent(children, { Label, Description, validationMessage }) {
 	};
 }
 function useItemContent$1(children, components, { "aria-describedby": ariaDescribedBy, "aria-label": ariaLabel, "aria-labelledby": ariaLabelledBy } = {}) {
-	const generatedLabelId = (0, import_element.useId)();
-	const generatedDescriptionId = (0, import_element.useId)();
+	const generatedLabelId = (0, import__wp_global_wp$17.useId)();
+	const generatedDescriptionId = (0, import__wp_global_wp$17.useId)();
 	const { descriptionIds, hasLabel, labelId } = parseItemContent(children, components);
 	const resolvedLabelId = hasLabel ? labelId ?? generatedLabelId : void 0;
 	const resolvedDescriptionIds = descriptionIds.map((descriptionId, index) => descriptionId ?? `${generatedDescriptionId}-${index}`);
@@ -16918,13 +16918,13 @@ function useItemContent$1(children, components, { "aria-describedby": ariaDescri
 	let descriptionIndex = 0;
 	const { Label, Description, descriptionValidationToken } = components;
 	return {
-		contentChildren: import_element.Children.map(children, (child) => {
-			if (!(0, import_element.isValidElement)(child)) return child;
-			if (child.type === Label) return child.props.id === resolvedLabelId ? child : (0, import_element.cloneElement)(child, { id: resolvedLabelId });
+		contentChildren: import__wp_global_wp$17.Children.map(children, (child) => {
+			if (!(0, import__wp_global_wp$17.isValidElement)(child)) return child;
+			if (child.type === Label) return child.props.id === resolvedLabelId ? child : (0, import__wp_global_wp$17.cloneElement)(child, { id: resolvedLabelId });
 			if (child.type !== Description) return child;
 			const descriptionId = resolvedDescriptionIds[descriptionIndex++];
 			if (!descriptionValidationToken && child.props.id === descriptionId) return child;
-			return (0, import_element.cloneElement)(child, {
+			return (0, import__wp_global_wp$17.cloneElement)(child, {
 				id: descriptionId,
 				...descriptionValidationToken && { validationToken: descriptionValidationToken }
 			});
@@ -17059,7 +17059,7 @@ var style_module_default$20 = {
 * A text component for rendering content with predefined typographic variants.
 * Built on design tokens for consistent typography across the UI.
 */
-const Text$1 = (0, import_element.forwardRef)(function UnforwardedText({ variant = "body-md", render, className, ...props }, ref) {
+const Text$1 = (0, import__wp_global_wp$17.forwardRef)(function UnforwardedText({ variant = "body-md", render, className, ...props }, ref) {
 	return useRender({
 		render,
 		defaultTagName: "span",
@@ -17078,10 +17078,10 @@ const ITEM_DESCRIPTION_DIRECT_CHILD$1 = Symbol();
 * context the label cannot convey. Avoid combining a description and a prefix
 * icon in the same item.
 */
-const ItemDescription$1 = (0, import_element.forwardRef)(function MenuItemDescription(props, ref) {
+const ItemDescription$1 = (0, import__wp_global_wp$17.forwardRef)(function MenuItemDescription(props, ref) {
 	const { className, id, validationToken, ...restProps } = props;
 	if (validationToken !== ITEM_DESCRIPTION_DIRECT_CHILD$1) throw new Error("Menu.ItemDescription: Missing direct menu item parent. Render <Menu.ItemDescription> as a direct child of a menu item.");
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Text$1, {
+	return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Text$1, {
 		ref,
 		variant: "body-sm",
 		...restProps,
@@ -17095,9 +17095,9 @@ const ItemDescription$1 = (0, import_element.forwardRef)(function MenuItemDescri
 * Renders the primary label within a menu item. Use it as the first direct
 * child of every item.
 */
-const ItemLabel$1 = (0, import_element.forwardRef)(function MenuItemLabel({ children, className, id, ...props }, ref) {
+const ItemLabel$1 = (0, import__wp_global_wp$17.forwardRef)(function MenuItemLabel({ children, className, id, ...props }, ref) {
 	const itemContentContext = useMenuItemContentContext();
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Text$1, {
+	return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(Text$1, {
 		ref,
 		variant: "body-md",
 		...props,
@@ -17140,53 +17140,53 @@ function useItemContent(children, { "aria-describedby": ariaDescribedBy, "aria-k
 	};
 }
 function ItemContent({ children, prefix, shortcut, shortcutDescriptionId, suffix, trailing }) {
-	const hasPrefix = import_element.Children.toArray(prefix).some((child) => child !== "");
-	const hasSuffix = import_element.Children.toArray(suffix).some((child) => child !== "");
-	const hasTrailing = import_element.Children.toArray(trailing).some((child) => child !== "");
-	const [label, ...descriptions] = import_element.Children.toArray(children);
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
-		/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+	const hasPrefix = import__wp_global_wp$17.Children.toArray(prefix).some((child) => child !== "");
+	const hasSuffix = import__wp_global_wp$17.Children.toArray(suffix).some((child) => child !== "");
+	const hasTrailing = import__wp_global_wp$17.Children.toArray(trailing).some((child) => child !== "");
+	const [label, ...descriptions] = import__wp_global_wp$17.Children.toArray(children);
+	return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(import__wp_global_ReactJSXRuntime.Fragment, { children: [
+		/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)("span", {
 			className: clsx(style_module_default$22["item-content"], hasPrefix && style_module_default$22["has-prefix"]),
 			children: [
 				label,
-				hasSuffix && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Text$1, {
+				hasSuffix && /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Text$1, {
 					variant: "body-sm",
 					className: style_module_default$22["item-suffix"],
-					children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+					children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("span", {
 						className: style_module_default$22["accessory-content"],
 						children: suffix
 					})
 				}),
-				shortcut && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Text$1, {
+				shortcut && /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Text$1, {
 					variant: "body-sm",
 					className: style_module_default$22["item-shortcut"],
-					children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+					children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("span", {
 						className: style_module_default$22["accessory-content"],
-						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(KeyboardShortcutDisplay, { shortcut })
+						children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(KeyboardShortcutDisplay, { shortcut })
 					})
 				}),
-				hasTrailing && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+				hasTrailing && /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("span", {
 					className: style_module_default$22["item-trailing"],
-					children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+					children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("span", {
 						className: style_module_default$22["accessory-content"],
 						children: trailing
 					})
 				})
 			]
 		}),
-		descriptions.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+		descriptions.length > 0 && /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("span", {
 			className: style_module_default$22["item-descriptions"],
 			children: descriptions
 		}),
-		hasPrefix && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+		hasPrefix && /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("span", {
 			"aria-hidden": "true",
 			className: style_module_default$22["item-prefix"],
-			children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+			children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("span", {
 				className: style_module_default$22["accessory-content"],
 				children: prefix
 			})
 		}),
-		shortcut && shortcutDescriptionId && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(KeyboardShortcutDescription, {
+		shortcut && shortcutDescriptionId && /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(KeyboardShortcutDescription, {
 			descriptionId: shortcutDescriptionId,
 			shortcut
 		})
@@ -17195,7 +17195,7 @@ function ItemContent({ children, prefix, shortcut, shortcutDescriptionId, suffix
 /**
 * Renders an individual menu item.
 */
-const Item$2 = (0, import_element.forwardRef)(function MenuItem({ children, className, prefix, shortcut, suffix, "aria-describedby": ariaDescribedBy, "aria-keyshortcuts": ariaKeyShortcuts, "aria-label": ariaLabel, "aria-labelledby": ariaLabelledBy, ...props }, ref) {
+const Item$2 = (0, import__wp_global_wp$17.forwardRef)(function MenuItem({ children, className, prefix, shortcut, suffix, "aria-describedby": ariaDescribedBy, "aria-keyshortcuts": ariaKeyShortcuts, "aria-label": ariaLabel, "aria-labelledby": ariaLabelledBy, ...props }, ref) {
 	const { contentChildren, contentContextValue, itemAriaProps, shortcutDescriptionId } = useItemContent(children, {
 		"aria-describedby": ariaDescribedBy,
 		"aria-keyshortcuts": ariaKeyShortcuts,
@@ -17203,14 +17203,14 @@ const Item$2 = (0, import_element.forwardRef)(function MenuItem({ children, clas
 		"aria-labelledby": ariaLabelledBy,
 		shortcut
 	});
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(MenuItem$1, {
+	return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(MenuItem$1, {
 		ref,
 		...itemAriaProps,
 		className: clsx(global_css_defense_module_default.div, resets_module_default["box-sizing"], style_module_default$22.item, className),
 		...props,
-		children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(MenuItemContentContext.Provider, {
+		children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(MenuItemContentContext.Provider, {
 			value: contentContextValue,
-			children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ItemContent, {
+			children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(ItemContent, {
 				prefix,
 				shortcut,
 				shortcutDescriptionId,
@@ -17228,8 +17228,8 @@ const Item$2 = (0, import_element.forwardRef)(function MenuItem({ children, clas
 * Place it inside the `Menu.Group` or `Menu.RadioGroup` it labels. A label in
 * an outer group does not label an inner group.
 */
-const GroupLabel$1 = (0, import_element.forwardRef)(function MenuGroupLabel$1({ className, ...props }, ref) {
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(MenuGroupLabel, {
+const GroupLabel$1 = (0, import__wp_global_wp$17.forwardRef)(function MenuGroupLabel$1({ className, ...props }, ref) {
+	return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(MenuGroupLabel, {
 		ref,
 		className: clsx(style_module_default$22["group-label"], className),
 		...props
@@ -17259,7 +17259,7 @@ const GroupLabel$1 = (0, import_element.forwardRef)(function MenuGroupLabel$1({ 
 *                    positioner, popup subtree, etc.).
 */
 function renderSlotWithChildren(slot, defaultSlot, children) {
-	return (0, import_element.cloneElement)(slot ?? defaultSlot, { children });
+	return (0, import__wp_global_wp$17.cloneElement)(slot ?? defaultSlot, { children });
 }
 
 // packages/ui/build-module/utils/css/item-popup.module.scss.mjs
@@ -17584,8 +17584,8 @@ function getWpCompatOverlaySlot() {
 /**
 * Portals the menu popup to the document body by default.
 */
-const Portal$2 = (0, import_element.forwardRef)(function MenuPortal$1({ container, ...props }, ref) {
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(MenuPortal, {
+const Portal$2 = (0, import__wp_global_wp$17.forwardRef)(function MenuPortal$1({ container, ...props }, ref) {
+	return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(MenuPortal, {
 		ref,
 		container: container === void 0 ? getWpCompatOverlaySlot() : container,
 		...props
@@ -17604,7 +17604,7 @@ const ITEM_POPUP_POSITIONER_PROPS = {
 };
 
 // packages/ui/build-module/menu/positioner.mjs
-var import_compose = require_compose();
+var import__wp_global_wp$14 = require__wp_global_wp$14();
 const MENU_SUBMENU_POPUP_POSITIONER_PROPS = {
 	side: "inline-end",
 	align: "start",
@@ -17626,14 +17626,14 @@ function getSubmenuLabelOffset(positioner, trigger) {
 /**
 * Used to apply custom positioning to `Menu`'s floating content.
 */
-const Positioner$2 = (0, import_element.forwardRef)(function MenuPositioner$1({ className, ...props }, ref) {
+const Positioner$2 = (0, import__wp_global_wp$17.forwardRef)(function MenuPositioner$1({ className, ...props }, ref) {
 	const { isSubmenu, submenuTriggerRef } = useMenuContext();
-	const positionerRef = (0, import_element.useRef)(null);
-	const mergedRef = (0, import_compose.useMergeRefs)([ref, positionerRef]);
-	const [measuredAnchor, setMeasuredAnchor] = (0, import_element.useState)();
-	const lastOffsetRef = (0, import_element.useRef)(0);
+	const positionerRef = (0, import__wp_global_wp$17.useRef)(null);
+	const mergedRef = (0, import__wp_global_wp$14.useMergeRefs)([ref, positionerRef]);
+	const [measuredAnchor, setMeasuredAnchor] = (0, import__wp_global_wp$17.useState)();
+	const lastOffsetRef = (0, import__wp_global_wp$17.useRef)(0);
 	const defaultProps = isSubmenu ? MENU_SUBMENU_POPUP_POSITIONER_PROPS : ITEM_POPUP_POSITIONER_PROPS;
-	const alignOffset = (0, import_element.useCallback)((dimensions) => {
+	const alignOffset = (0, import__wp_global_wp$17.useCallback)((dimensions) => {
 		const { side, align } = dimensions;
 		if (side === "top" || side === "bottom" || align !== "start") return 0;
 		const positioner = positionerRef.current;
@@ -17643,7 +17643,7 @@ const Positioner$2 = (0, import_element.forwardRef)(function MenuPositioner$1({ 
 		lastOffsetRef.current = offset;
 		return offset;
 	}, [props.anchor, submenuTriggerRef]);
-	(0, import_compose.useIsomorphicLayoutEffect)(() => {
+	(0, import__wp_global_wp$14.useIsomorphicLayoutEffect)(() => {
 		if (!isSubmenu || props.anchor || props.alignOffset !== void 0 || props.disableAnchorTracking) return;
 		const positioner = positionerRef.current;
 		const trigger = submenuTriggerRef?.current;
@@ -17678,7 +17678,7 @@ const Positioner$2 = (0, import_element.forwardRef)(function MenuPositioner$1({ 
 		props.disableAnchorTracking,
 		submenuTriggerRef
 	]);
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(MenuPositioner, {
+	return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(MenuPositioner, {
 		...defaultProps,
 		anchor: isSubmenu ? measuredAnchor : void 0,
 		alignOffset: isSubmenu ? alignOffset : void 0,
@@ -17692,19 +17692,19 @@ const Positioner$2 = (0, import_element.forwardRef)(function MenuPositioner$1({ 
 /**
 * Renders the floating menu popup.
 */
-const Popup$2 = (0, import_element.forwardRef)(function MenuPopup$1({ children, className, portal, positioner, width = "sm", ...props }, ref) {
+const Popup$2 = (0, import__wp_global_wp$17.forwardRef)(function MenuPopup$1({ children, className, portal, positioner, width = "sm", ...props }, ref) {
 	const { isSubmenu } = useMenuContext();
-	const popupContent = /* @__PURE__ */ (0, import_jsx_runtime.jsx)(MenuPopup, {
+	const popupContent = /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(MenuPopup, {
 		ref,
 		className: clsx(style_module_default$22.popup, getItemPopupWidthClassName(width), isSubmenu ? style_module_default$22["is-submenu"] : style_module_default$22["is-root"], className),
 		...props,
-		children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+		children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("div", {
 			className: style_module_default$22.list,
 			children
 		})
 	});
-	const positionedPopup = renderSlotWithChildren(positioner, /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Positioner$2, {}), popupContent);
-	return renderSlotWithChildren(portal, /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Portal$2, {}), positionedPopup);
+	const positionedPopup = renderSlotWithChildren(positioner, /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Positioner$2, {}), popupContent);
+	return renderSlotWithChildren(portal, /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Portal$2, {}), positionedPopup);
 });
 
 // packages/ui/build-module/menu/prefix-icon.mjs
@@ -17720,8 +17720,8 @@ const Popup$2 = (0, import_element.forwardRef)(function MenuPopup$1({ children, 
 * Make the action clear in its label. Avoid combining a prefix icon and a
 * description in the same item.
 */
-const PrefixIcon = (0, import_element.forwardRef)(function MenuPrefixIcon({ className, size = 16, ...props }, ref) {
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Icon$1, {
+const PrefixIcon = (0, import__wp_global_wp$17.forwardRef)(function MenuPrefixIcon({ className, size = 16, ...props }, ref) {
+	return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Icon$1, {
 		...props,
 		ref,
 		size,
@@ -17737,11 +17737,11 @@ PrefixIcon.displayName = "Menu.PrefixIcon";
 * Put `Menu.GroupLabel` inside this component to label the radio group.
 * Do not wrap it in `Menu.Group` or put `Menu.Group` inside it.
 */
-const RadioGroup = (0, import_element.forwardRef)(function MenuRadioGroup$1({ className, ...props }, ref) {
+const RadioGroup = (0, import__wp_global_wp$17.forwardRef)(function MenuRadioGroup$1({ className, ...props }, ref) {
 	if (useMenuGroupContext() === "group") throw new Error("Menu.RadioGroup: Cannot be nested inside Menu.Group. Move Menu.RadioGroup outside Menu.Group and put its Menu.GroupLabel inside Menu.RadioGroup.");
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(MenuGroupContext.Provider, {
+	return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(MenuGroupContext.Provider, {
 		value: "radio-group",
-		children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(MenuRadioGroup, {
+		children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(MenuRadioGroup, {
 			ref,
 			className: clsx(style_module_default$22["radio-group"], className),
 			...props
@@ -17750,10 +17750,10 @@ const RadioGroup = (0, import_element.forwardRef)(function MenuRadioGroup$1({ cl
 });
 
 // packages/ui/build-module/menu/radio-item.mjs
-const radioCheck = /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_primitives.SVG, {
+const radioCheck = /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$15.SVG, {
 	xmlns: "http://www.w3.org/2000/svg",
 	viewBox: "0 0 24 24",
-	children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_primitives.Circle, {
+	children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$15.Circle, {
 		cx: 12,
 		cy: 12,
 		r: 3
@@ -17762,7 +17762,7 @@ const radioCheck = /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_primitives
 /**
 * Renders a menu item that works like a radio button in a group.
 */
-const RadioItem = (0, import_element.forwardRef)(function MenuRadioItem$1({ children, className, prefix, shortcut, suffix, "aria-describedby": ariaDescribedBy, "aria-keyshortcuts": ariaKeyShortcuts, "aria-label": ariaLabel, "aria-labelledby": ariaLabelledBy, ...props }, ref) {
+const RadioItem = (0, import__wp_global_wp$17.forwardRef)(function MenuRadioItem$1({ children, className, prefix, shortcut, suffix, "aria-describedby": ariaDescribedBy, "aria-keyshortcuts": ariaKeyShortcuts, "aria-label": ariaLabel, "aria-labelledby": ariaLabelledBy, ...props }, ref) {
 	const { contentChildren, contentContextValue, itemAriaProps, shortcutDescriptionId } = useItemContent(children, {
 		"aria-describedby": ariaDescribedBy,
 		"aria-keyshortcuts": ariaKeyShortcuts,
@@ -17770,22 +17770,22 @@ const RadioItem = (0, import_element.forwardRef)(function MenuRadioItem$1({ chil
 		"aria-labelledby": ariaLabelledBy,
 		shortcut
 	});
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(MenuRadioItem, {
+	return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(MenuRadioItem, {
 		ref,
 		...itemAriaProps,
 		className: clsx(global_css_defense_module_default.div, resets_module_default["box-sizing"], style_module_default$22.item, className),
 		...props,
-		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(MenuRadioItemIndicator, {
+		children: [/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(MenuRadioItemIndicator, {
 			keepMounted: true,
 			className: style_module_default$22["item-selection-indicator"],
-			children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Icon$1, {
+			children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Icon$1, {
 				icon: radioCheck,
 				className: style_module_default$22["radio-selection-icon"],
 				"aria-hidden": "true"
 			})
-		}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(MenuItemContentContext.Provider, {
+		}), /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(MenuItemContentContext.Provider, {
 			value: contentContextValue,
-			children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ItemContent, {
+			children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(ItemContent, {
 				prefix,
 				shortcut,
 				shortcutDescriptionId,
@@ -17801,8 +17801,8 @@ const RadioItem = (0, import_element.forwardRef)(function MenuRadioItem$1({ chil
 * Provides WordPress's text direction to Base UI components.
 */
 function DirectionProvider({ children }) {
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(DirectionProvider$1, {
-		direction: (0, import_i18n.isRTL)() ? "rtl" : "ltr",
+	return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(DirectionProvider$1, {
+		direction: (0, import__wp_global_wp$16.isRTL)() ? "rtl" : "ltr",
 		children
 	});
 }
@@ -17822,11 +17822,11 @@ function DirectionProvider({ children }) {
 * @param props.open         Open state when controlled.
 */
 function useCloseOnFrameFocus({ actionsRef, defaultOpen, onOpenChange, open }) {
-	const ownActionsRef = (0, import_element.useRef)(null);
+	const ownActionsRef = (0, import__wp_global_wp$17.useRef)(null);
 	const resolvedActionsRef = actionsRef ?? ownActionsRef;
-	const [uncontrolledOpen, setUncontrolledOpen] = (0, import_element.useState)(defaultOpen ?? false);
+	const [uncontrolledOpen, setUncontrolledOpen] = (0, import__wp_global_wp$17.useState)(defaultOpen ?? false);
 	const isOpen = open ?? uncontrolledOpen;
-	(0, import_element.useEffect)(() => {
+	(0, import__wp_global_wp$17.useEffect)(() => {
 		if (!isOpen) return;
 		function closeOnFrameFocus() {
 			if (document.hasFocus()) resolvedActionsRef.current?.close();
@@ -17869,11 +17869,11 @@ function Root$11(props) {
 		...props,
 		onOpenChange: handleOpenChange
 	});
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(DirectionProvider, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(MenuContext.Provider, {
+	return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(DirectionProvider, { children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(MenuContext.Provider, {
 		value: ROOT_CONTEXT_VALUE,
-		children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(MenuGroupContext.Provider, {
+		children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(MenuGroupContext.Provider, {
 			value: null,
-			children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(MenuRoot, {
+			children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(MenuRoot, {
 				...props,
 				...frameFocusProps
 			})
@@ -17885,8 +17885,8 @@ function Root$11(props) {
 /**
 * Renders the button that opens the menu.
 */
-const Trigger$4 = (0, import_element.forwardRef)(function MenuTrigger$1(props, ref) {
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(MenuTrigger, {
+const Trigger$4 = (0, import__wp_global_wp$17.forwardRef)(function MenuTrigger$1(props, ref) {
+	return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(MenuTrigger, {
 		ref,
 		...props
 	});
@@ -17897,8 +17897,8 @@ const Trigger$4 = (0, import_element.forwardRef)(function MenuTrigger$1(props, r
 * Used to apply custom portal behavior to `Tooltip`'s floating content.
 * `container` defaults to the `@wordpress/ui` compat overlay slot.
 */
-const Portal$1 = (0, import_element.forwardRef)(function TooltipPortal$1({ container, ...restProps }, ref) {
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(TooltipPortal, {
+const Portal$1 = (0, import__wp_global_wp$17.forwardRef)(function TooltipPortal$1({ container, ...restProps }, ref) {
+	return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(TooltipPortal, {
 		container: container === void 0 ? getWpCompatOverlaySlot() : container,
 		...restProps,
 		ref
@@ -18017,8 +18017,8 @@ var style_module_default$19 = {
 /**
 * Used to apply custom positioning to `Tooltip`'s floating content.
 */
-const Positioner$1 = (0, import_element.forwardRef)(function TooltipPositioner$1({ align = "center", className, side = "top", sideOffset = 4, ...props }, ref) {
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(TooltipPositioner, {
+const Positioner$1 = (0, import__wp_global_wp$17.forwardRef)(function TooltipPositioner$1({ align = "center", className, side = "top", sideOffset = 4, ...props }, ref) {
+	return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(TooltipPositioner, {
 		ref,
 		align,
 		side,
@@ -18029,20 +18029,20 @@ const Positioner$1 = (0, import_element.forwardRef)(function TooltipPositioner$1
 });
 
 // packages/ui/build-module/tooltip/popup.mjs
-const Popup$1 = (0, import_element.forwardRef)(function TooltipPopup$1({ portal, positioner, children, className, ...props }, ref) {
-	const popupContent = /* @__PURE__ */ (0, import_jsx_runtime.jsx)(TooltipPopup, {
+const Popup$1 = (0, import__wp_global_wp$17.forwardRef)(function TooltipPopup$1({ portal, positioner, children, className, ...props }, ref) {
+	const popupContent = /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(TooltipPopup, {
 		ref,
 		className: clsx(style_module_default$19.popup, className),
 		...props,
 		children
 	});
-	const positionedPopup = renderSlotWithChildren(positioner, /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Positioner$1, {}), popupContent);
-	return renderSlotWithChildren(portal, /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Portal$1, {}), positionedPopup);
+	const positionedPopup = renderSlotWithChildren(positioner, /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Positioner$1, {}), popupContent);
+	return renderSlotWithChildren(portal, /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Portal$1, {}), positionedPopup);
 });
 
 // packages/ui/build-module/tooltip/trigger.mjs
-const Trigger$3 = (0, import_element.forwardRef)(function TooltipTrigger$1(props, ref) {
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(TooltipTrigger, {
+const Trigger$3 = (0, import__wp_global_wp$17.forwardRef)(function TooltipTrigger$1(props, ref) {
+	return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(TooltipTrigger, {
 		ref,
 		...props
 	});
@@ -18063,7 +18063,7 @@ const Trigger$3 = (0, import_element.forwardRef)(function TooltipTrigger$1(props
 * @see {@link https://wordpress.github.io/gutenberg/?path=/docs/design-system-components-iconbutton--docs IconButton}
 */
 function Root$10(props) {
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(DirectionProvider, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(TooltipRoot, { ...props }) });
+	return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(DirectionProvider, { children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(TooltipRoot, { ...props }) });
 }
 
 // packages/ui/build-module/link/style.module.css.mjs
@@ -18187,7 +18187,7 @@ var style_module_default$18 = {
 * See the [Usage Guidelines](https://wordpress.github.io/gutenberg/?path=/docs/design-system-components-button-usage-guidelines--docs)
 * for when to use `Button`, `IconButton`, `Link`, or `ButtonLink`.
 */
-const Link = (0, import_element.forwardRef)(function UnforwardedLink({ children, variant = "default", tone = "brand", openInNewTab = false, target, render, className, ...props }, ref) {
+const Link = (0, import__wp_global_wp$17.forwardRef)(function UnforwardedLink({ children, variant = "default", tone = "brand", openInNewTab = false, target, render, className, ...props }, ref) {
 	const shouldShowNewTabIndicator = openInNewTab || /^_blank$/i.test(target ?? "");
 	return useRender({
 		render,
@@ -18196,22 +18196,22 @@ const Link = (0, import_element.forwardRef)(function UnforwardedLink({ children,
 		props: mergeProps(props, {
 			className: clsx(global_css_defense_module_default.a, resets_module_default["box-sizing"], focus_module_default["outset-ring--focus-except-active"], variant !== "unstyled" && style_module_default$18.link, variant !== "unstyled" && shouldShowNewTabIndicator && style_module_default$18["link-with-icon"], variant !== "unstyled" && style_module_default$18[`is-${tone}`], variant === "unstyled" && style_module_default$18["is-unstyled"], className),
 			target: target ?? (openInNewTab ? "_blank" : void 0),
-			children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [shouldShowNewTabIndicator && variant !== "unstyled" ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+			children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(import__wp_global_ReactJSXRuntime.Fragment, { children: [shouldShowNewTabIndicator && variant !== "unstyled" ? /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("span", {
 				className: style_module_default$18["link-contents"],
 				children
-			}) : children, shouldShowNewTabIndicator && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+			}) : children, shouldShowNewTabIndicator && /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("span", {
 				className: style_module_default$18["link-icon"],
 				role: "img",
 				"aria-label": 
 				/** translators: accessibility text */
-				(0, import_i18n.__)("(opens in a new tab)")
+				(0, import__wp_global_wp$16.__)("(opens in a new tab)")
 			})] })
 		})
 	});
 });
 
 // packages/react-inert-value/build-module/index.mjs
-const majorVersion = parseInt(import__wp_global_react.version, 10);
+const majorVersion = parseInt(import__wp_global_React.version, 10);
 /**
 * Returns a value for the `inert` prop that the running version of React
 * renders as the `inert` HTML attribute.
@@ -18348,7 +18348,7 @@ var style_module_default$17 = {
 /**
 * A visually contained surface that groups related content and actions.
 */
-const Root$9 = (0, import_element.forwardRef)(function Card({ render, ...restProps }, ref) {
+const Root$9 = (0, import__wp_global_wp$17.forwardRef)(function Card({ render, ...restProps }, ref) {
 	const mergedClassName = clsx(style_module_default$17.root, resets_module_default["box-sizing"]);
 	return useRender({
 		defaultTagName: "div",
@@ -18363,7 +18363,7 @@ const Root$9 = (0, import_element.forwardRef)(function Card({ render, ...restPro
 * A structural container for the card's heading area, typically containing
 * `Card.Title`.
 */
-const Header$4 = (0, import_element.forwardRef)(function CardHeader({ render, ...props }, ref) {
+const Header$4 = (0, import__wp_global_wp$17.forwardRef)(function CardHeader({ render, ...props }, ref) {
 	return useRender({
 		defaultTagName: "div",
 		render,
@@ -18376,7 +18376,7 @@ const Header$4 = (0, import_element.forwardRef)(function CardHeader({ render, ..
 /**
 * The main content area of the card.
 */
-const Content$1 = (0, import_element.forwardRef)(function CardContent({ render, ...props }, ref) {
+const Content$1 = (0, import__wp_global_wp$17.forwardRef)(function CardContent({ render, ...props }, ref) {
 	return useRender({
 		defaultTagName: "div",
 		render,
@@ -18386,13 +18386,13 @@ const Content$1 = (0, import_element.forwardRef)(function CardContent({ render, 
 });
 
 // packages/ui/build-module/card/title.mjs
-const DEFAULT_TAG$3 = /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {});
+const DEFAULT_TAG$3 = /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("div", {});
 /**
 * The title for a card. Renders as a `<div>` by default — use the `render`
 * prop to swap in a semantic heading element when appropriate.
 */
-const Title$2 = (0, import_element.forwardRef)(function CardTitle({ render = DEFAULT_TAG$3, children, ...props }, ref) {
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Text$1, {
+const Title$2 = (0, import__wp_global_wp$17.forwardRef)(function CardTitle({ render = DEFAULT_TAG$3, children, ...props }, ref) {
+	return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Text$1, {
 		ref,
 		variant: "heading-lg",
 		render,
@@ -18409,8 +18409,8 @@ const Title$2 = (0, import_element.forwardRef)(function CardTitle({ render = DEF
 * `Collapsible` is a collection of React components that combine to render
 * a collapsible panel controlled by a button.
 */
-const Panel$1 = (0, import_element.forwardRef)(function CollapsiblePanel$1(props, forwardedRef) {
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CollapsiblePanel, {
+const Panel$1 = (0, import__wp_global_wp$17.forwardRef)(function CollapsiblePanel$1(props, forwardedRef) {
+	return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(CollapsiblePanel, {
 		ref: forwardedRef,
 		...props
 	});
@@ -18423,8 +18423,8 @@ const Panel$1 = (0, import_element.forwardRef)(function CollapsiblePanel$1(props
 * `Collapsible.Root` groups the `Collapsible.Trigger` button and the
 * `Collapsible.Panel` that it controls.
 */
-const Root$8 = (0, import_element.forwardRef)(function CollapsibleRoot$1(props, forwardedRef) {
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CollapsibleRoot, {
+const Root$8 = (0, import__wp_global_wp$17.forwardRef)(function CollapsibleRoot$1(props, forwardedRef) {
+	return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(CollapsibleRoot, {
 		ref: forwardedRef,
 		...props
 	});
@@ -18437,8 +18437,8 @@ const Root$8 = (0, import_element.forwardRef)(function CollapsibleRoot$1(props, 
 * `Collapsible` is a collection of React components that combine to render
 * a collapsible panel controlled by a button.
 */
-const Trigger$2 = (0, import_element.forwardRef)(function CollapsibleTrigger$1(props, forwardedRef) {
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CollapsibleTrigger, {
+const Trigger$2 = (0, import__wp_global_wp$17.forwardRef)(function CollapsibleTrigger$1(props, forwardedRef) {
+	return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(CollapsibleTrigger, {
 		ref: forwardedRef,
 		...props
 	});
@@ -18449,10 +18449,10 @@ const Trigger$2 = (0, import_element.forwardRef)(function CollapsibleTrigger$1(p
 * A card that can be expanded and collapsed. When collapsed, only the
 * header is visible.
 */
-const Root$7 = (0, import_element.forwardRef)(function CollapsibleCardRoot({ render, ...restProps }, ref) {
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Root$8, {
+const Root$7 = (0, import__wp_global_wp$17.forwardRef)(function CollapsibleCardRoot({ render, ...restProps }, ref) {
+	return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Root$8, {
 		ref,
-		render: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Root$9, { render }),
+		render: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Root$9, { render }),
 		...restProps
 	});
 });
@@ -18574,7 +18574,7 @@ var style_module_default$16 = {
 };
 
 // packages/ui/build-module/collapsible-card/context.mjs
-const HeaderDescriptionIdContext = (0, import_element.createContext)(null);
+const HeaderDescriptionIdContext = (0, import__wp_global_wp$17.createContext)(null);
 
 // packages/ui/build-module/collapsible-card/header.mjs
 /**
@@ -18609,11 +18609,11 @@ const HeaderDescriptionIdContext = (0, import_element.createContext)(null);
 * Place everything else, including links and full-bleed media, in
 * `CollapsibleCard.Content`.
 */
-const Header$3 = (0, import_element.forwardRef)(function CollapsibleCardHeader({ children, className, render, "aria-describedby": ariaDescribedByProp, ...restProps }, ref) {
-	const [descriptionIds, setDescriptionIds] = (0, import_element.useState)([]);
-	const [orderedDescriptionIds, setOrderedDescriptionIds] = (0, import_element.useState)([]);
-	const headerContentRef = (0, import_element.useRef)(null);
-	const registerDescriptionId = (0, import_element.useCallback)((id) => {
+const Header$3 = (0, import__wp_global_wp$17.forwardRef)(function CollapsibleCardHeader({ children, className, render, "aria-describedby": ariaDescribedByProp, ...restProps }, ref) {
+	const [descriptionIds, setDescriptionIds] = (0, import__wp_global_wp$17.useState)([]);
+	const [orderedDescriptionIds, setOrderedDescriptionIds] = (0, import__wp_global_wp$17.useState)([]);
+	const headerContentRef = (0, import__wp_global_wp$17.useRef)(null);
+	const registerDescriptionId = (0, import__wp_global_wp$17.useCallback)((id) => {
 		setDescriptionIds((currentDescriptionIds) => {
 			if (currentDescriptionIds.includes(id)) return currentDescriptionIds;
 			return [...currentDescriptionIds, id];
@@ -18622,8 +18622,8 @@ const Header$3 = (0, import_element.forwardRef)(function CollapsibleCardHeader({
 			setDescriptionIds((currentDescriptionIds) => currentDescriptionIds.filter((descriptionId) => descriptionId !== id));
 		};
 	}, []);
-	const contextValue = (0, import_element.useMemo)(() => ({ registerDescriptionId }), [registerDescriptionId]);
-	(0, import_compose.useIsomorphicLayoutEffect)(() => {
+	const contextValue = (0, import__wp_global_wp$17.useMemo)(() => ({ registerDescriptionId }), [registerDescriptionId]);
+	(0, import__wp_global_wp$14.useIsomorphicLayoutEffect)(() => {
 		const registeredDescriptionIds = new Set(descriptionIds);
 		const nextDescriptionIds = Array.from(headerContentRef.current?.querySelectorAll("[id]") ?? []).map((element) => element.id).filter((id) => registeredDescriptionIds.has(id));
 		setOrderedDescriptionIds((currentDescriptionIds) => {
@@ -18638,22 +18638,22 @@ const Header$3 = (0, import_element.forwardRef)(function CollapsibleCardHeader({
 		ref,
 		props: mergeProps(restProps, {
 			className: clsx(global_css_defense_module_default.heading, style_module_default$16["heading-wrapper"], className),
-			children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(HeaderDescriptionIdContext.Provider, {
+			children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(HeaderDescriptionIdContext.Provider, {
 				value: contextValue,
-				children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Trigger$2, {
+				children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(Trigger$2, {
 					className: style_module_default$16.header,
-					render: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Header$4, {}),
+					render: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Header$4, {}),
 					nativeButton: false,
 					"aria-describedby": ariaDescribedBy,
-					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+					children: [/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("div", {
 						ref: headerContentRef,
 						className: style_module_default$16["header-content"],
 						children
-					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+					}), /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("div", {
 						className: clsx(style_module_default$16["header-trigger-positioner"]),
-						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+						children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("div", {
 							className: clsx(style_module_default$16["header-trigger-wrapper"], global_css_defense_module_default.div),
-							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Icon$1, {
+							children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Icon$1, {
 								icon: chevron_down_default,
 								className: style_module_default$16["header-trigger"]
 							})
@@ -18666,7 +18666,7 @@ const Header$3 = (0, import_element.forwardRef)(function CollapsibleCardHeader({
 });
 
 // packages/ui/build-module/collapsible-card/header-description.mjs
-const DEFAULT_TAG$2 = /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {});
+const DEFAULT_TAG$2 = /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("div", {});
 /**
 * Secondary content placed in the collapsible card header that describes
 * the trigger button via `aria-describedby`. Use it for a short status or
@@ -18683,15 +18683,15 @@ const DEFAULT_TAG$2 = /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {});
 * in the description, since it is part of the header's button. Place
 * longer explanations and links at the start of `CollapsibleCard.Content`.
 */
-const HeaderDescription = (0, import_element.forwardRef)(function CollapsibleCardHeaderDescription({ children, className, id: idProp, render = DEFAULT_TAG$2, ...restProps }, ref) {
-	const generatedId = (0, import_element.useId)();
+const HeaderDescription = (0, import__wp_global_wp$17.forwardRef)(function CollapsibleCardHeaderDescription({ children, className, id: idProp, render = DEFAULT_TAG$2, ...restProps }, ref) {
+	const generatedId = (0, import__wp_global_wp$17.useId)();
 	const descriptionId = idProp ?? generatedId;
-	const context = (0, import_element.useContext)(HeaderDescriptionIdContext);
+	const context = (0, import__wp_global_wp$17.useContext)(HeaderDescriptionIdContext);
 	if (!context) throw new Error("CollapsibleCard.HeaderDescription: Missing parent <CollapsibleCard.Header>. Render <CollapsibleCard.HeaderDescription> inside <CollapsibleCard.Header>.");
-	(0, import_element.useEffect)(() => {
+	(0, import__wp_global_wp$17.useEffect)(() => {
 		return context?.registerDescriptionId(descriptionId);
 	}, [context, descriptionId]);
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Text$1, {
+	return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Text$1, {
 		ref,
 		variant: "body-md",
 		render,
@@ -18708,13 +18708,13 @@ const HeaderDescription = (0, import_element.forwardRef)(function CollapsibleCar
 * The collapsible content area of the card. Hidden when collapsed,
 * visible when expanded.
 */
-const Content = (0, import_element.forwardRef)(function CollapsibleCardContent({ className, render, children, hiddenUntilFound = true, ...restProps }, ref) {
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Panel$1, {
+const Content = (0, import__wp_global_wp$17.forwardRef)(function CollapsibleCardContent({ className, render, children, hiddenUntilFound = true, ...restProps }, ref) {
+	return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Panel$1, {
 		ref,
 		className: (state) => clsx(style_module_default$16.content, state.open && state.transitionStatus === "idle" && style_module_default$16["overflow-visible"], className),
 		hiddenUntilFound,
 		...restProps,
-		children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Content$1, {
+		children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Content$1, {
 			className: style_module_default$16["content-inner"],
 			render,
 			children
@@ -18841,7 +18841,7 @@ const gapTokens = {
 * A flexible layout component using CSS Flexbox for consistent spacing and alignment.
 * Built on design tokens for predictable spacing values.
 */
-const Stack = (0, import_element.forwardRef)(function UnforwardedStack({ direction, gap, align, justify, wrap, render, ...props }, ref) {
+const Stack = (0, import__wp_global_wp$17.forwardRef)(function UnforwardedStack({ direction, gap, align, justify, wrap, render, ...props }, ref) {
 	const style = {
 		gap: gap && gapTokens[gap],
 		alignItems: align,
@@ -18978,18 +18978,18 @@ var style_module_default$14 = {
 * See the [Usage Guidelines](https://wordpress.github.io/gutenberg/?path=/docs/design-system-components-button-usage-guidelines--docs)
 * for when to use `Button`, `IconButton`, `Link`, or `ButtonLink`.
 */
-const IconButton = (0, import_element.forwardRef)(function UnforwardedIconButton({ label, className, children: _children, disabled, focusableWhenDisabled = true, icon, size, shortcut, positioner, "aria-describedby": ariaDescribedBy, "aria-keyshortcuts": ariaKeyShortcuts, ...restProps }, ref) {
+const IconButton = (0, import__wp_global_wp$17.forwardRef)(function UnforwardedIconButton({ label, className, children: _children, disabled, focusableWhenDisabled = true, icon, size, shortcut, positioner, "aria-describedby": ariaDescribedBy, "aria-keyshortcuts": ariaKeyShortcuts, ...restProps }, ref) {
 	const classes = clsx(style_module_default$14["icon-button"], className);
 	const { descriptionId, targetProps } = useKeyboardShortcutProps({
 		"aria-describedby": ariaDescribedBy,
 		"aria-keyshortcuts": ariaKeyShortcuts,
 		shortcut
 	});
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Root$10, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Trigger$3, {
+	return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(Root$10, { children: [/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(Trigger$3, {
 		ref,
 		...targetProps,
 		disabled: disabled && !focusableWhenDisabled,
-		render: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button$8, {
+		render: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Button$8, {
 			...restProps,
 			size,
 			"aria-label": label,
@@ -18997,17 +18997,17 @@ const IconButton = (0, import_element.forwardRef)(function UnforwardedIconButton
 			focusableWhenDisabled
 		}),
 		className: classes,
-		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Icon$1, {
+		children: [/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Icon$1, {
 			icon,
 			size: 24,
 			className: style_module_default$14.icon
-		}), shortcut && descriptionId && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(KeyboardShortcutDescription, {
+		}), shortcut && descriptionId && /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(KeyboardShortcutDescription, {
 			descriptionId,
 			shortcut
 		})]
-	}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Popup$1, {
+	}), /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(Popup$1, {
 		positioner,
-		children: [label, shortcut && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [" ", /* @__PURE__ */ (0, import_jsx_runtime.jsx)(KeyboardShortcutDisplay, { shortcut })] })]
+		children: [label, shortcut && /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(import__wp_global_ReactJSXRuntime.Fragment, { children: [" ", /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(KeyboardShortcutDisplay, { shortcut })] })]
 	})] });
 });
 
@@ -19024,10 +19024,10 @@ const IconButton = (0, import_element.forwardRef)(function UnforwardedIconButton
 *                 Wrapped in `useEvent`, so it can be an unstable closure.
 */
 function useScheduleValidation(validate) {
-	const validateEvent = (0, import_compose.useEvent)(validate);
-	const timerRef = (0, import_element.useRef)(null);
-	const unmountedRef = (0, import_element.useRef)(false);
-	const scheduleValidation = (0, import_element.useCallback)(() => {
+	const validateEvent = (0, import__wp_global_wp$14.useEvent)(validate);
+	const timerRef = (0, import__wp_global_wp$17.useRef)(null);
+	const unmountedRef = (0, import__wp_global_wp$17.useRef)(false);
+	const scheduleValidation = (0, import__wp_global_wp$17.useCallback)(() => {
 		if (unmountedRef.current) return;
 		if (timerRef.current) clearTimeout(timerRef.current);
 		timerRef.current = setTimeout(() => {
@@ -19035,7 +19035,7 @@ function useScheduleValidation(validate) {
 			timerRef.current = null;
 		}, 0);
 	}, [validateEvent]);
-	(0, import_element.useEffect)(() => {
+	(0, import__wp_global_wp$17.useEffect)(() => {
 		unmountedRef.current = false;
 		return () => {
 			unmountedRef.current = true;
@@ -19163,7 +19163,7 @@ var style_module_default$13 = {
 * search has no results. It can include a visual, a title, a description, and
 * actions.
 */
-const Root$6 = (0, import_element.forwardRef)(function EmptyStateRoot({ render, ...props }, ref) {
+const Root$6 = (0, import__wp_global_wp$17.forwardRef)(function EmptyStateRoot({ render, ...props }, ref) {
 	const className = clsx(style_module_default$13.root);
 	return useRender({
 		defaultTagName: "div",
@@ -19178,7 +19178,7 @@ const Root$6 = (0, import_element.forwardRef)(function EmptyStateRoot({ render, 
 * A container for visual content in an empty state (e.g., icons, illustrations).
 * Provides appropriate spacing and alignment for visual elements.
 */
-const Visual = (0, import_element.forwardRef)(function EmptyStateVisual({ render, ...props }, ref) {
+const Visual = (0, import__wp_global_wp$17.forwardRef)(function EmptyStateVisual({ render, ...props }, ref) {
 	const className = clsx(style_module_default$13.visual);
 	return useRender({
 		defaultTagName: "div",
@@ -19193,22 +19193,22 @@ const Visual = (0, import_element.forwardRef)(function EmptyStateVisual({ render
 * An icon visual for empty states. Renders an icon with styling treatment for
 * empty states.
 */
-const Icon$2 = (0, import_element.forwardRef)(function EmptyStateIcon({ icon, className, ...restProps }, ref) {
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Visual, {
+const Icon$2 = (0, import__wp_global_wp$17.forwardRef)(function EmptyStateIcon({ icon, className, ...restProps }, ref) {
+	return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Visual, {
 		ref,
 		className: clsx(style_module_default$13.icon, className),
 		...restProps,
-		children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Icon$1, { icon })
+		children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Icon$1, { icon })
 	});
 });
 
 // packages/ui/build-module/empty-state/title.mjs
-const DEFAULT_TAG$1 = /* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {});
+const DEFAULT_TAG$1 = /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("h2", {});
 /**
 * The title is a short heading that communicates the empty state.
 */
-const Title$1 = (0, import_element.forwardRef)(function EmptyStateTitle({ render = DEFAULT_TAG$1, className, children, ...props }, ref) {
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Text$1, {
+const Title$1 = (0, import__wp_global_wp$17.forwardRef)(function EmptyStateTitle({ render = DEFAULT_TAG$1, className, children, ...props }, ref) {
+	return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Text$1, {
 		ref,
 		variant: "heading-lg",
 		render,
@@ -19219,13 +19219,13 @@ const Title$1 = (0, import_element.forwardRef)(function EmptyStateTitle({ render
 });
 
 // packages/ui/build-module/empty-state/description.mjs
-const DEFAULT_TAG = /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {});
+const DEFAULT_TAG = /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("p", {});
 /**
 * The description text for an empty state, providing additional context and
 * guidance on what the user should do next.
 */
-const Description$2 = (0, import_element.forwardRef)(function EmptyStateDescription({ render = DEFAULT_TAG, className, children, ...props }, ref) {
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Text$1, {
+const Description$2 = (0, import__wp_global_wp$17.forwardRef)(function EmptyStateDescription({ render = DEFAULT_TAG, className, children, ...props }, ref) {
+	return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Text$1, {
 		ref,
 		variant: "body-md",
 		render,
@@ -19240,7 +19240,7 @@ const Description$2 = (0, import_element.forwardRef)(function EmptyStateDescript
 * A container for action buttons in an empty state. Actions are optional, and
 * can include a primary and optional secondary action button.
 */
-const Actions$1 = (0, import_element.forwardRef)(function EmptyStateActions({ render, ...props }, ref) {
+const Actions$1 = (0, import__wp_global_wp$17.forwardRef)(function EmptyStateActions({ render, ...props }, ref) {
 	const className = clsx(style_module_default$13.actions);
 	return useRender({
 		defaultTagName: "div",
@@ -19381,13 +19381,13 @@ const icons = {
 * Render inside `Notice.List` to announce added or changed messages. Outside
 * a list, it does not announce its content to assistive technology.
 */
-const Root$5 = (0, import_element.forwardRef)(function Notice({ intent = "neutral", children, icon, render, politeness = "polite", spokenMessage, ...restProps }, ref) {
+const Root$5 = (0, import__wp_global_wp$17.forwardRef)(function Notice({ intent = "neutral", children, icon, render, politeness = "polite", spokenMessage, ...restProps }, ref) {
 	const iconElement = icon === null ? null : icon ?? icons[intent];
 	const defaultProps = {
 		className: clsx(style_module_default$12.notice, style_module_default$12[`is-${intent}`], resets_module_default["box-sizing"]),
 		"data-wp-ui-notice-politeness": politeness,
 		"data-wp-ui-notice-spoken-message": spokenMessage,
-		children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [children, iconElement && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Icon$1, {
+		children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(import__wp_global_ReactJSXRuntime.Fragment, { children: [children, iconElement && /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Icon$1, {
 			className: style_module_default$12.icon,
 			icon: iconElement
 		})] })
@@ -19404,8 +19404,8 @@ const Root$5 = (0, import_element.forwardRef)(function Notice({ intent = "neutra
 /**
 * A short heading that communicates the main message of the notice.
 */
-const Title = (0, import_element.forwardRef)(function NoticeTitle({ className, ...props }, ref) {
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Text$1, {
+const Title = (0, import__wp_global_wp$17.forwardRef)(function NoticeTitle({ className, ...props }, ref) {
+	return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Text$1, {
 		ref,
 		variant: "heading-md",
 		className: clsx(style_module_default$12.title, className),
@@ -19417,8 +19417,8 @@ const Title = (0, import_element.forwardRef)(function NoticeTitle({ className, .
 /**
 * The description text for a notice.
 */
-const Description$1 = (0, import_element.forwardRef)(function NoticeDescription({ className, ...props }, ref) {
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Text$1, {
+const Description$1 = (0, import__wp_global_wp$17.forwardRef)(function NoticeDescription({ className, ...props }, ref) {
+	return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Text$1, {
 		ref,
 		variant: "body-md",
 		className: clsx(style_module_default$12.description, className),
@@ -19430,7 +19430,7 @@ const Description$1 = (0, import_element.forwardRef)(function NoticeDescription(
 /**
 * A container for Notice.ActionButton, Notice.ActionButtonLink and Notice.ActionLink.
 */
-const Actions = (0, import_element.forwardRef)(function NoticeActions({ render, ...props }, ref) {
+const Actions = (0, import__wp_global_wp$17.forwardRef)(function NoticeActions({ render, ...props }, ref) {
 	return useRender({
 		defaultTagName: "div",
 		render,
@@ -19443,12 +19443,12 @@ const Actions = (0, import_element.forwardRef)(function NoticeActions({ render, 
 /**
 * An action button for use within Notice.Actions.
 */
-const ActionButton = (0, import_element.forwardRef)(function NoticeActionButton({ className, loading, loadingAnnouncement, variant, ...props }, ref) {
+const ActionButton = (0, import__wp_global_wp$17.forwardRef)(function NoticeActionButton({ className, loading, loadingAnnouncement, variant, ...props }, ref) {
 	const loadingProps = loading !== void 0 ? {
 		loading,
 		loadingAnnouncement: loadingAnnouncement ?? ""
 	} : {};
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button$8, {
+	return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Button$8, {
 		...props,
 		...loadingProps,
 		ref,
@@ -19582,14 +19582,14 @@ const SCROLL_EPSILON = 1;
 * `Tabs` is a collection of React components that combine to render
 * an [ARIA-compliant tabs pattern](https://www.w3.org/WAI/ARIA/apg/patterns/tabs/).
 */
-const List = (0, import_element.forwardRef)(function TabList({ children, variant = "default", className, activateOnFocus, ...otherProps }, forwardedRef) {
-	const [listEl, setListEl] = (0, import_element.useState)(null);
-	const [overflow, setOverflow] = (0, import_element.useState)({
+const List = (0, import__wp_global_wp$17.forwardRef)(function TabList({ children, variant = "default", className, activateOnFocus, ...otherProps }, forwardedRef) {
+	const [listEl, setListEl] = (0, import__wp_global_wp$17.useState)(null);
+	const [overflow, setOverflow] = (0, import__wp_global_wp$17.useState)({
 		first: false,
 		last: false,
 		isScrolling: false
 	});
-	(0, import_element.useEffect)(() => {
+	(0, import__wp_global_wp$17.useEffect)(() => {
 		if (!listEl) return;
 		const measureOverflow = () => {
 			const { scrollWidth, clientWidth, scrollLeft } = listEl;
@@ -19632,23 +19632,23 @@ const List = (0, import_element.forwardRef)(function TabList({ children, variant
 			mutationObserver.disconnect();
 		};
 	}, [listEl]);
-	const mergedListRef = (0, import_compose.useMergeRefs)([forwardedRef, (el) => setListEl(el)]);
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(TabsList, {
+	const mergedListRef = (0, import__wp_global_wp$14.useMergeRefs)([forwardedRef, (el) => setListEl(el)]);
+	return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(TabsList, {
 		ref: mergedListRef,
 		activateOnFocus,
 		"data-select-on-move": activateOnFocus ? "true" : "false",
 		className: clsx(style_module_default$11.tablist, overflow.isScrolling && style_module_default$11["is-scrolling"], overflow.first && style_module_default$11["is-overflowing-first"], overflow.last && style_module_default$11["is-overflowing-last"], style_module_default$11[`is-${variant}-variant`], className),
 		...otherProps,
 		tabIndex: otherProps.tabIndex ?? (overflow.isScrolling ? -1 : void 0),
-		children: [children, /* @__PURE__ */ (0, import_jsx_runtime.jsx)(TabsIndicator, { className: style_module_default$11.indicator })]
+		children: [children, /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(TabsIndicator, { className: style_module_default$11.indicator })]
 	});
 });
 
 // packages/ui/build-module/tabs/context.mjs
-const TabsValidationContext = (0, import_element.createContext)(null);
+const TabsValidationContext = (0, import__wp_global_wp$17.createContext)(null);
 function useRegisterTabDev() {
-	const context = (0, import_element.useContext)(TabsValidationContext);
-	(0, import_element.useEffect)(() => {
+	const context = (0, import__wp_global_wp$17.useContext)(TabsValidationContext);
+	(0, import__wp_global_wp$17.useEffect)(() => {
 		if (context) return context.registerTab();
 	}, [context]);
 }
@@ -19657,8 +19657,8 @@ function useRegisterTabDev() {
 */
 const useRegisterTab = useRegisterTabDev;
 function useRegisterPanelDev() {
-	const context = (0, import_element.useContext)(TabsValidationContext);
-	(0, import_element.useEffect)(() => {
+	const context = (0, import__wp_global_wp$17.useContext)(TabsValidationContext);
+	(0, import__wp_global_wp$17.useEffect)(() => {
 		if (context) return context.registerPanel();
 	}, [context]);
 }
@@ -19671,14 +19671,14 @@ const useRegisterPanel = useRegisterPanelDev;
 * panels, and warns when the counts don't match.
 */
 function TabsValidationProviderDev({ children }) {
-	const tabCountRef = (0, import_element.useRef)(0);
-	const panelCountRef = (0, import_element.useRef)(0);
+	const tabCountRef = (0, import__wp_global_wp$17.useRef)(0);
+	const panelCountRef = (0, import__wp_global_wp$17.useRef)(0);
 	const scheduleValidation = useScheduleValidation(() => {
 		const tabCount = tabCountRef.current;
 		const panelCount = panelCountRef.current;
 		if (tabCount !== panelCount) throw new Error(`Tabs: Tab/Panel count mismatch (${tabCount} Tabs, ${panelCount} Panels). Each Tab must be associated with exactly one Panel. Mismatched or missing associations can break screen reader navigation and violate WAI-ARIA Tabs pattern requirements.`);
 	});
-	const registerTab = (0, import_element.useCallback)(() => {
+	const registerTab = (0, import__wp_global_wp$17.useCallback)(() => {
 		tabCountRef.current += 1;
 		scheduleValidation();
 		return () => {
@@ -19686,7 +19686,7 @@ function TabsValidationProviderDev({ children }) {
 			scheduleValidation();
 		};
 	}, [scheduleValidation]);
-	const registerPanel = (0, import_element.useCallback)(() => {
+	const registerPanel = (0, import__wp_global_wp$17.useCallback)(() => {
 		panelCountRef.current += 1;
 		scheduleValidation();
 		return () => {
@@ -19694,11 +19694,11 @@ function TabsValidationProviderDev({ children }) {
 			scheduleValidation();
 		};
 	}, [scheduleValidation]);
-	const contextValue = (0, import_element.useMemo)(() => ({
+	const contextValue = (0, import__wp_global_wp$17.useMemo)(() => ({
 		registerTab,
 		registerPanel
 	}), [registerTab, registerPanel]);
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(TabsValidationContext.Provider, {
+	return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(TabsValidationContext.Provider, {
 		value: contextValue,
 		children
 	});
@@ -19718,9 +19718,9 @@ const TabsValidationProvider = TabsValidationProviderDev;
 * `Tabs` is a collection of React components that combine to render
 * an [ARIA-compliant tabs pattern](https://www.w3.org/WAI/ARIA/apg/patterns/tabs/).
 */
-const Panel = (0, import_element.forwardRef)(function TabPanel({ className, ...otherProps }, forwardedRef) {
+const Panel = (0, import__wp_global_wp$17.forwardRef)(function TabPanel({ className, ...otherProps }, forwardedRef) {
 	useRegisterPanel();
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(TabsPanel, {
+	return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(TabsPanel, {
 		ref: forwardedRef,
 		className: clsx(global_css_defense_module_default.div, focus_module_default["outset-ring--focus-visible"], className),
 		...otherProps
@@ -19735,8 +19735,8 @@ const Panel = (0, import_element.forwardRef)(function TabPanel({ className, ...o
 * `Tabs` is a collection of React components that combine to render
 * an [ARIA-compliant tabs pattern](https://www.w3.org/WAI/ARIA/apg/patterns/tabs/).
 */
-const Root$4 = (0, import_element.forwardRef)(function TabsRoot$1({ ...otherProps }, forwardedRef) {
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(DirectionProvider, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(TabsValidationProvider, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(TabsRoot, {
+const Root$4 = (0, import__wp_global_wp$17.forwardRef)(function TabsRoot$1({ ...otherProps }, forwardedRef) {
+	return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(DirectionProvider, { children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(TabsValidationProvider, { children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(TabsRoot, {
 		ref: forwardedRef,
 		...otherProps
 	}) }) });
@@ -19749,21 +19749,21 @@ const Root$4 = (0, import_element.forwardRef)(function TabsRoot$1({ ...otherProp
 * `Tabs` is a collection of React components that combine to render
 * an [ARIA-compliant tabs pattern](https://www.w3.org/WAI/ARIA/apg/patterns/tabs/).
 */
-const Tab = (0, import_element.forwardRef)(function UnforwardedTab({ className, children, ...otherProps }, forwardedRef) {
+const Tab = (0, import__wp_global_wp$17.forwardRef)(function UnforwardedTab({ className, children, ...otherProps }, forwardedRef) {
 	useRegisterTab();
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(TabsTab, {
+	return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(TabsTab, {
 		ref: forwardedRef,
 		className: clsx(style_module_default$11.tab, className),
 		...otherProps,
-		children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+		children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)("span", {
 			className: style_module_default$11["tab-children"],
-			children: [children, /* @__PURE__ */ (0, import_jsx_runtime.jsx)("svg", {
+			children: [children, /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("svg", {
 				"aria-hidden": "true",
 				focusable: "false",
 				width: "0",
 				height: "0",
 				className: style_module_default$11["focus-ring"],
-				children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {})
+				children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("rect", {})
 			})]
 		})
 	});
@@ -19891,12 +19891,12 @@ var style_module_default$10 = {
 * A badge component for displaying labels with semantic intent.
 * Add an infotip to explain a status in a popover.
 */
-const Badge = (0, import_element.forwardRef)(function UnforwardedBadge({ intent = "none", className, children, infotip, render, ...props }, ref) {
-	const badge = /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Text$1, {
+const Badge = (0, import__wp_global_wp$17.forwardRef)(function UnforwardedBadge({ intent = "none", className, children, infotip, render, ...props }, ref) {
+	const badge = /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(Text$1, {
 		ref,
 		className: clsx(style_module_default$10.badge, style_module_default$10[`is-${intent}-intent`], className),
 		...props,
-		render: infotip ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(infotip.popover.Trigger, {
+		render: infotip ? /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(infotip.popover.Trigger, {
 			className: clsx(style_module_default$10["infotip-trigger"], global_css_defense_module_default.button),
 			openOnHover: true,
 			delay: 200,
@@ -19904,17 +19904,17 @@ const Badge = (0, import_element.forwardRef)(function UnforwardedBadge({ intent 
 			render
 		}) : render,
 		variant: "body-sm",
-		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+		children: [/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("span", {
 			className: style_module_default$10.label,
 			children
-		}), infotip && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Icon$1, {
+		}), infotip && /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Icon$1, {
 			icon: help_default,
 			size: 16,
 			"aria-hidden": "true",
 			className: style_module_default$10["infotip-icon"]
 		})]
 	});
-	return infotip ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(infotip.popover.Root, { children: [badge, infotip.popup] }) : badge;
+	return infotip ? /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(infotip.popover.Root, { children: [badge, infotip.popup] }) : badge;
 });
 
 // node_modules/.store/@date-fns/tz@1.5.0-6qk8-gBjYJv6JcqYS_Lgqg/node_modules/@date-fns/tz/tzName/index.js
@@ -23923,7 +23923,7 @@ var CalendarWeek = class {
 * @see https://daypicker.dev/guides/custom-components
 */
 function CaptionLabel(props) {
-	return import__wp_global_react.default.createElement("span", { ...props });
+	return import__wp_global_React.default.createElement("span", { ...props });
 }
 
 // node_modules/.store/react-day-picker@10.0.2-1F6RRpNiTNYM3m3qFjXQdQ/node_modules/react-day-picker/dist/esm/components/Chevron.js
@@ -23935,13 +23935,13 @@ function CaptionLabel(props) {
 */
 function Chevron(props) {
 	const { size = 24, orientation = "left", className, style } = props;
-	return import__wp_global_react.default.createElement("svg", {
+	return import__wp_global_React.default.createElement("svg", {
 		className,
 		style,
 		width: size,
 		height: size,
 		viewBox: "0 0 24 24"
-	}, orientation === "up" && import__wp_global_react.default.createElement("polygon", { points: "6.77 17 12.5 11.43 18.24 17 20 15.28 12.5 8 5 15.28" }), orientation === "down" && import__wp_global_react.default.createElement("polygon", { points: "6.77 8 12.5 13.57 18.24 8 20 9.72 12.5 17 5 9.72" }), orientation === "left" && import__wp_global_react.default.createElement("polygon", { points: "16 18.112 9.81111111 12 16 5.87733333 14.0888889 4 6 12 14.0888889 20" }), orientation === "right" && import__wp_global_react.default.createElement("polygon", { points: "8 18.112 14.18888889 12 8 5.87733333 9.91111111 4 18 12 9.91111111 20" }));
+	}, orientation === "up" && import__wp_global_React.default.createElement("polygon", { points: "6.77 17 12.5 11.43 18.24 17 20 15.28 12.5 8 5 15.28" }), orientation === "down" && import__wp_global_React.default.createElement("polygon", { points: "6.77 8 12.5 13.57 18.24 8 20 9.72 12.5 17 5 9.72" }), orientation === "left" && import__wp_global_React.default.createElement("polygon", { points: "16 18.112 9.81111111 12 16 5.87733333 14.0888889 4 6 12 14.0888889 20" }), orientation === "right" && import__wp_global_React.default.createElement("polygon", { points: "8 18.112 14.18888889 12 8 5.87733333 9.91111111 4 18 12 9.91111111 20" }));
 }
 
 // node_modules/.store/react-day-picker@10.0.2-1F6RRpNiTNYM3m3qFjXQdQ/node_modules/react-day-picker/dist/esm/components/Day.js
@@ -23957,7 +23957,7 @@ function Chevron(props) {
 */
 function Day$1(props) {
 	const { day, modifiers, ...tdProps } = props;
-	return import__wp_global_react.default.createElement("td", { ...tdProps });
+	return import__wp_global_React.default.createElement("td", { ...tdProps });
 }
 
 // node_modules/.store/react-day-picker@10.0.2-1F6RRpNiTNYM3m3qFjXQdQ/node_modules/react-day-picker/dist/esm/components/DayButton.js
@@ -23969,11 +23969,11 @@ function Day$1(props) {
 */
 function DayButton(props) {
 	const { day, modifiers, ...buttonProps } = props;
-	const ref = import__wp_global_react.default.useRef(null);
-	import__wp_global_react.default.useEffect(() => {
+	const ref = import__wp_global_React.default.useRef(null);
+	import__wp_global_React.default.useEffect(() => {
 		if (modifiers.focused) ref.current?.focus();
 	}, [modifiers.focused]);
-	return import__wp_global_react.default.createElement("button", {
+	return import__wp_global_React.default.createElement("button", {
 		ref,
 		...buttonProps
 	});
@@ -24103,7 +24103,7 @@ var Animation;
 
 // node_modules/.store/react-day-picker@10.0.2-1F6RRpNiTNYM3m3qFjXQdQ/node_modules/react-day-picker/dist/esm/useDayPicker.js
 /** @ignore */
-const dayPickerContext = (0, import__wp_global_react.createContext)(void 0);
+const dayPickerContext = (0, import__wp_global_React.createContext)(void 0);
 /**
 * Provides access to the DayPicker context, which includes properties and
 * methods to interact with the DayPicker component. This hook must be used
@@ -24117,7 +24117,7 @@ const dayPickerContext = (0, import__wp_global_react.createContext)(void 0);
 * @see https://daypicker.dev/guides/custom-components
 */
 function useDayPicker() {
-	const context = (0, import__wp_global_react.useContext)(dayPickerContext);
+	const context = (0, import__wp_global_React.useContext)(dayPickerContext);
 	if (context === void 0) throw new Error("useDayPicker() must be used within a custom component.");
 	return context;
 }
@@ -24134,22 +24134,22 @@ function Dropdown$2(props) {
 	const { classNames, components, styles } = useDayPicker();
 	const cssClassSelect = [classNames[UI.Dropdown], className].join(" ");
 	const selectedOption = options?.find(({ value }) => value === selectProps.value);
-	return import__wp_global_react.default.createElement("span", {
+	return import__wp_global_React.default.createElement("span", {
 		"data-disabled": selectProps.disabled,
 		className: classNames[UI.DropdownRoot],
 		style: styles?.[UI.DropdownRoot]
-	}, import__wp_global_react.default.createElement(components.Select, {
+	}, import__wp_global_React.default.createElement(components.Select, {
 		className: cssClassSelect,
 		...selectProps
-	}, options?.map(({ value, label, disabled }) => import__wp_global_react.default.createElement(components.Option, {
+	}, options?.map(({ value, label, disabled }) => import__wp_global_React.default.createElement(components.Option, {
 		key: value,
 		value,
 		disabled
-	}, label))), import__wp_global_react.default.createElement("span", {
+	}, label))), import__wp_global_React.default.createElement("span", {
 		className: classNames[UI.CaptionLabel],
 		style: styles?.[UI.CaptionLabel],
 		"aria-hidden": true
-	}, selectedOption?.label, import__wp_global_react.default.createElement(components.Chevron, {
+	}, selectedOption?.label, import__wp_global_React.default.createElement(components.Chevron, {
 		orientation: "down",
 		size: 18,
 		className: classNames[UI.Chevron],
@@ -24165,7 +24165,7 @@ function Dropdown$2(props) {
 * @see https://daypicker.dev/guides/custom-components
 */
 function DropdownNav(props) {
-	return import__wp_global_react.default.createElement("div", { ...props });
+	return import__wp_global_React.default.createElement("div", { ...props });
 }
 
 // node_modules/.store/react-day-picker@10.0.2-1F6RRpNiTNYM3m3qFjXQdQ/node_modules/react-day-picker/dist/esm/components/Footer.js
@@ -24176,7 +24176,7 @@ function DropdownNav(props) {
 * @see https://daypicker.dev/guides/custom-components
 */
 function Footer(props) {
-	return import__wp_global_react.default.createElement("div", { ...props });
+	return import__wp_global_React.default.createElement("div", { ...props });
 }
 
 // node_modules/.store/react-day-picker@10.0.2-1F6RRpNiTNYM3m3qFjXQdQ/node_modules/react-day-picker/dist/esm/components/Month.js
@@ -24189,7 +24189,7 @@ function Footer(props) {
 */
 function Month(props) {
 	const { calendarMonth, displayIndex, ...divProps } = props;
-	return import__wp_global_react.default.createElement("div", { ...divProps }, props.children);
+	return import__wp_global_React.default.createElement("div", { ...divProps }, props.children);
 }
 
 // node_modules/.store/react-day-picker@10.0.2-1F6RRpNiTNYM3m3qFjXQdQ/node_modules/react-day-picker/dist/esm/components/MonthCaption.js
@@ -24201,7 +24201,7 @@ function Month(props) {
 */
 function MonthCaption(props) {
 	const { calendarMonth, displayIndex, ...divProps } = props;
-	return import__wp_global_react.default.createElement("div", { ...divProps });
+	return import__wp_global_React.default.createElement("div", { ...divProps });
 }
 
 // node_modules/.store/react-day-picker@10.0.2-1F6RRpNiTNYM3m3qFjXQdQ/node_modules/react-day-picker/dist/esm/components/MonthGrid.js
@@ -24212,7 +24212,7 @@ function MonthCaption(props) {
 * @see https://daypicker.dev/guides/custom-components
 */
 function MonthGrid(props) {
-	return import__wp_global_react.default.createElement("table", { ...props });
+	return import__wp_global_React.default.createElement("table", { ...props });
 }
 
 // node_modules/.store/react-day-picker@10.0.2-1F6RRpNiTNYM3m3qFjXQdQ/node_modules/react-day-picker/dist/esm/components/Months.js
@@ -24223,7 +24223,7 @@ function MonthGrid(props) {
 * @see https://daypicker.dev/guides/custom-components
 */
 function Months(props) {
-	return import__wp_global_react.default.createElement("div", { ...props });
+	return import__wp_global_React.default.createElement("div", { ...props });
 }
 
 // node_modules/.store/react-day-picker@10.0.2-1F6RRpNiTNYM3m3qFjXQdQ/node_modules/react-day-picker/dist/esm/components/MonthsDropdown.js
@@ -24235,7 +24235,7 @@ function Months(props) {
 */
 function MonthsDropdown(props) {
 	const { components } = useDayPicker();
-	return import__wp_global_react.default.createElement(components.Dropdown, { ...props });
+	return import__wp_global_React.default.createElement(components.Dropdown, { ...props });
 }
 
 // node_modules/.store/react-day-picker@10.0.2-1F6RRpNiTNYM3m3qFjXQdQ/node_modules/react-day-picker/dist/esm/components/Nav.js
@@ -24248,13 +24248,13 @@ function MonthsDropdown(props) {
 function Nav(props) {
 	const { onPreviousClick, onNextClick, previousMonth, nextMonth, ...navProps } = props;
 	const { components, classNames, styles, labels: { labelPrevious, labelNext } } = useDayPicker();
-	const handleNextClick = (0, import__wp_global_react.useCallback)((e) => {
+	const handleNextClick = (0, import__wp_global_React.useCallback)((e) => {
 		if (nextMonth) onNextClick?.(e);
 	}, [nextMonth, onNextClick]);
-	const handlePreviousClick = (0, import__wp_global_react.useCallback)((e) => {
+	const handlePreviousClick = (0, import__wp_global_React.useCallback)((e) => {
 		if (previousMonth) onPreviousClick?.(e);
 	}, [previousMonth, onPreviousClick]);
-	return import__wp_global_react.default.createElement("nav", { ...navProps }, import__wp_global_react.default.createElement(components.PreviousMonthButton, {
+	return import__wp_global_React.default.createElement("nav", { ...navProps }, import__wp_global_React.default.createElement(components.PreviousMonthButton, {
 		type: "button",
 		className: classNames[UI.PreviousMonthButton],
 		style: styles?.[UI.PreviousMonthButton],
@@ -24262,12 +24262,12 @@ function Nav(props) {
 		"aria-disabled": previousMonth ? void 0 : true,
 		"aria-label": labelPrevious(previousMonth),
 		onClick: handlePreviousClick
-	}, import__wp_global_react.default.createElement(components.Chevron, {
+	}, import__wp_global_React.default.createElement(components.Chevron, {
 		disabled: previousMonth ? void 0 : true,
 		className: classNames[UI.Chevron],
 		style: styles?.[UI.Chevron],
 		orientation: "left"
-	})), import__wp_global_react.default.createElement(components.NextMonthButton, {
+	})), import__wp_global_React.default.createElement(components.NextMonthButton, {
 		type: "button",
 		className: classNames[UI.NextMonthButton],
 		style: styles?.[UI.NextMonthButton],
@@ -24275,7 +24275,7 @@ function Nav(props) {
 		"aria-disabled": nextMonth ? void 0 : true,
 		"aria-label": labelNext(nextMonth),
 		onClick: handleNextClick
-	}, import__wp_global_react.default.createElement(components.Chevron, {
+	}, import__wp_global_React.default.createElement(components.Chevron, {
 		disabled: nextMonth ? void 0 : true,
 		orientation: "right",
 		className: classNames[UI.Chevron],
@@ -24291,7 +24291,7 @@ function Nav(props) {
 * @see https://daypicker.dev/guides/custom-components
 */
 function NextMonthButton$1(props) {
-	return import__wp_global_react.default.createElement("button", { ...props });
+	return import__wp_global_React.default.createElement("button", { ...props });
 }
 
 // node_modules/.store/react-day-picker@10.0.2-1F6RRpNiTNYM3m3qFjXQdQ/node_modules/react-day-picker/dist/esm/components/Option.js
@@ -24302,7 +24302,7 @@ function NextMonthButton$1(props) {
 * @see https://daypicker.dev/guides/custom-components
 */
 function Option(props) {
-	return import__wp_global_react.default.createElement("option", { ...props });
+	return import__wp_global_React.default.createElement("option", { ...props });
 }
 
 // node_modules/.store/react-day-picker@10.0.2-1F6RRpNiTNYM3m3qFjXQdQ/node_modules/react-day-picker/dist/esm/components/PreviousMonthButton.js
@@ -24313,7 +24313,7 @@ function Option(props) {
 * @see https://daypicker.dev/guides/custom-components
 */
 function PreviousMonthButton$1(props) {
-	return import__wp_global_react.default.createElement("button", { ...props });
+	return import__wp_global_React.default.createElement("button", { ...props });
 }
 
 // node_modules/.store/react-day-picker@10.0.2-1F6RRpNiTNYM3m3qFjXQdQ/node_modules/react-day-picker/dist/esm/components/Root.js
@@ -24325,7 +24325,7 @@ function PreviousMonthButton$1(props) {
 */
 function Root$3(props) {
 	const { rootRef, ...rest } = props;
-	return import__wp_global_react.default.createElement("div", {
+	return import__wp_global_React.default.createElement("div", {
 		...rest,
 		ref: rootRef
 	});
@@ -24339,7 +24339,7 @@ function Root$3(props) {
 * @see https://daypicker.dev/guides/custom-components
 */
 function Select$1(props) {
-	return import__wp_global_react.default.createElement("select", { ...props });
+	return import__wp_global_React.default.createElement("select", { ...props });
 }
 
 // node_modules/.store/react-day-picker@10.0.2-1F6RRpNiTNYM3m3qFjXQdQ/node_modules/react-day-picker/dist/esm/components/Week.js
@@ -24351,7 +24351,7 @@ function Select$1(props) {
 */
 function Week(props) {
 	const { week, ...trProps } = props;
-	return import__wp_global_react.default.createElement("tr", { ...trProps });
+	return import__wp_global_React.default.createElement("tr", { ...trProps });
 }
 
 // node_modules/.store/react-day-picker@10.0.2-1F6RRpNiTNYM3m3qFjXQdQ/node_modules/react-day-picker/dist/esm/components/Weekday.js
@@ -24362,7 +24362,7 @@ function Week(props) {
 * @see https://daypicker.dev/guides/custom-components
 */
 function Weekday(props) {
-	return import__wp_global_react.default.createElement("th", { ...props });
+	return import__wp_global_React.default.createElement("th", { ...props });
 }
 
 // node_modules/.store/react-day-picker@10.0.2-1F6RRpNiTNYM3m3qFjXQdQ/node_modules/react-day-picker/dist/esm/components/Weekdays.js
@@ -24373,7 +24373,7 @@ function Weekday(props) {
 * @see https://daypicker.dev/guides/custom-components
 */
 function Weekdays(props) {
-	return import__wp_global_react.default.createElement("thead", { "aria-hidden": true }, import__wp_global_react.default.createElement("tr", { ...props }));
+	return import__wp_global_React.default.createElement("thead", { "aria-hidden": true }, import__wp_global_React.default.createElement("tr", { ...props }));
 }
 
 // node_modules/.store/react-day-picker@10.0.2-1F6RRpNiTNYM3m3qFjXQdQ/node_modules/react-day-picker/dist/esm/components/WeekNumber.js
@@ -24385,7 +24385,7 @@ function Weekdays(props) {
 */
 function WeekNumber(props) {
 	const { week, ...thProps } = props;
-	return import__wp_global_react.default.createElement("th", { ...thProps });
+	return import__wp_global_React.default.createElement("th", { ...thProps });
 }
 
 // node_modules/.store/react-day-picker@10.0.2-1F6RRpNiTNYM3m3qFjXQdQ/node_modules/react-day-picker/dist/esm/components/WeekNumberHeader.js
@@ -24396,7 +24396,7 @@ function WeekNumber(props) {
 * @see https://daypicker.dev/guides/custom-components
 */
 function WeekNumberHeader(props) {
-	return import__wp_global_react.default.createElement("th", { ...props });
+	return import__wp_global_React.default.createElement("th", { ...props });
 }
 
 // node_modules/.store/react-day-picker@10.0.2-1F6RRpNiTNYM3m3qFjXQdQ/node_modules/react-day-picker/dist/esm/components/Weeks.js
@@ -24407,7 +24407,7 @@ function WeekNumberHeader(props) {
 * @see https://daypicker.dev/guides/custom-components
 */
 function Weeks(props) {
-	return import__wp_global_react.default.createElement("tbody", { ...props });
+	return import__wp_global_React.default.createElement("tbody", { ...props });
 }
 
 // node_modules/.store/react-day-picker@10.0.2-1F6RRpNiTNYM3m3qFjXQdQ/node_modules/react-day-picker/dist/esm/components/YearsDropdown.js
@@ -24419,7 +24419,7 @@ function Weeks(props) {
 */
 function YearsDropdown(props) {
 	const { components } = useDayPicker();
-	return import__wp_global_react.default.createElement(components.Dropdown, { ...props });
+	return import__wp_global_React.default.createElement(components.Dropdown, { ...props });
 }
 
 // node_modules/.store/react-day-picker@10.0.2-1F6RRpNiTNYM3m3qFjXQdQ/node_modules/react-day-picker/dist/esm/components/custom-components.js
@@ -25358,10 +25358,10 @@ const queryWeekdaysEl = (element) => asHtmlElement(element.querySelector("[data-
 *   names, months, focused day, and the date utility library.
 */
 function useAnimation(rootElRef, enabled, { classNames, months, focused, dateLib }) {
-	const previousRootElSnapshotRef = (0, import__wp_global_react.useRef)(null);
-	const previousMonthsRef = (0, import__wp_global_react.useRef)(months);
-	const animatingRef = (0, import__wp_global_react.useRef)(false);
-	(0, import__wp_global_react.useLayoutEffect)(() => {
+	const previousRootElSnapshotRef = (0, import__wp_global_React.useRef)(null);
+	const previousMonthsRef = (0, import__wp_global_React.useRef)(months);
+	const animatingRef = (0, import__wp_global_React.useRef)(false);
+	(0, import__wp_global_React.useLayoutEffect)(() => {
 		const previousMonths = previousMonthsRef.current;
 		previousMonthsRef.current = months;
 		if (!enabled || !rootElRef.current || !(rootElRef.current instanceof HTMLElement) || months.length === 0 || previousMonths.length === 0 || months.length !== previousMonths.length) return;
@@ -25695,7 +25695,7 @@ function getWeeks(months) {
 *   update the value.
 */
 function useControlledValue$1(defaultValue, controlledValue) {
-	const [uncontrolledValue, setValue] = (0, import__wp_global_react.useState)(defaultValue);
+	const [uncontrolledValue, setValue] = (0, import__wp_global_React.useState)(defaultValue);
 	return [controlledValue === void 0 ? uncontrolledValue : controlledValue, setValue];
 }
 
@@ -25714,12 +25714,12 @@ function useCalendar(props, dateLib) {
 	const { startOfMonth, endOfMonth } = dateLib;
 	const initialMonth = getInitialMonth(props, navStart, navEnd, dateLib);
 	const [firstMonth, setFirstMonth] = useControlledValue$1(initialMonth, props.month ? initialMonth : void 0);
-	(0, import__wp_global_react.useEffect)(() => {
+	(0, import__wp_global_React.useEffect)(() => {
 		const newInitialMonth = getInitialMonth(props, navStart, navEnd, dateLib);
 		setFirstMonth(newInitialMonth);
 	}, [props.timeZone]);
 	/** The months displayed in the calendar. */
-	const { months, weeks, days, previousMonth, nextMonth } = (0, import__wp_global_react.useMemo)(() => {
+	const { months, weeks, days, previousMonth, nextMonth } = (0, import__wp_global_React.useMemo)(() => {
 		const displayMonths = getDisplayMonths(firstMonth, navEnd, { numberOfMonths: props.numberOfMonths }, dateLib);
 		const dates = getDates(displayMonths, props.endMonth ? endOfMonth(props.endMonth) : void 0, {
 			ISOWeek: props.ISOWeek,
@@ -25917,10 +25917,10 @@ function getNextFocus(moveBy, moveDir, refDay, calendarStartMonth, calendarEndMo
 */
 function useFocus(props, calendar, getModifiers, isSelected, dateLib) {
 	const { autoFocus } = props;
-	const [lastFocused, setLastFocused] = (0, import__wp_global_react.useState)();
+	const [lastFocused, setLastFocused] = (0, import__wp_global_React.useState)();
 	const focusTarget = calculateFocusTarget(calendar.days, getModifiers, isSelected || (() => false), lastFocused);
-	const [focusedDay, setFocused] = (0, import__wp_global_react.useState)(autoFocus ? focusTarget : void 0);
-	(0, import__wp_global_react.useEffect)(() => {
+	const [focusedDay, setFocused] = (0, import__wp_global_React.useState)(autoFocus ? focusTarget : void 0);
+	(0, import__wp_global_React.useEffect)(() => {
 		if (!focusedDay || !focusTarget) return;
 		if (!calendar.days.some((day) => day.isEqualTo(focusedDay))) setFocused(focusTarget);
 	}, [
@@ -26357,7 +26357,7 @@ function DayPicker(initialProps) {
 			props.modifiers = nextModifiers;
 		}
 	}
-	const { components, formatters, labels, dateLib, locale, classNames } = (0, import__wp_global_react.useMemo)(() => {
+	const { components, formatters, labels, dateLib, locale, classNames } = (0, import__wp_global_React.useMemo)(() => {
 		const locale = {
 			...enUS,
 			...props.locale
@@ -26419,14 +26419,14 @@ function DayPicker(initialProps) {
 	const { isSelected, select, selected: selectedValue } = useSelection(props, dateLib) ?? {};
 	const { blur, focused, isFocusTarget, moveFocus, setFocused } = useFocus(props, calendar, getModifiers, isSelected ?? (() => false), dateLib);
 	const { labelDayButton, labelGridcell, labelGrid, labelMonthDropdown, labelNav, labelPrevious, labelNext, labelWeekday, labelWeekNumber, labelWeekNumberHeader, labelYearDropdown } = labels;
-	const weekdays = (0, import__wp_global_react.useMemo)(() => getWeekdays(dateLib, props.ISOWeek, props.broadcastCalendar, props.today), [
+	const weekdays = (0, import__wp_global_React.useMemo)(() => getWeekdays(dateLib, props.ISOWeek, props.broadcastCalendar, props.today), [
 		dateLib,
 		props.ISOWeek,
 		props.broadcastCalendar,
 		props.today
 	]);
 	const isInteractive = mode !== void 0 || onDayClick !== void 0;
-	const handlePreviousClick = (0, import__wp_global_react.useCallback)(() => {
+	const handlePreviousClick = (0, import__wp_global_React.useCallback)(() => {
 		if (!previousMonth) return;
 		goToMonth(previousMonth);
 		onPrevClick?.(previousMonth);
@@ -26435,7 +26435,7 @@ function DayPicker(initialProps) {
 		goToMonth,
 		onPrevClick
 	]);
-	const handleNextClick = (0, import__wp_global_react.useCallback)(() => {
+	const handleNextClick = (0, import__wp_global_React.useCallback)(() => {
 		if (!nextMonth) return;
 		goToMonth(nextMonth);
 		onNextClick?.(nextMonth);
@@ -26444,7 +26444,7 @@ function DayPicker(initialProps) {
 		nextMonth,
 		onNextClick
 	]);
-	const handleDayClick = (0, import__wp_global_react.useCallback)((day, m) => (e) => {
+	const handleDayClick = (0, import__wp_global_React.useCallback)((day, m) => (e) => {
 		e.preventDefault();
 		e.stopPropagation();
 		setFocused(day);
@@ -26456,15 +26456,15 @@ function DayPicker(initialProps) {
 		onDayClick,
 		setFocused
 	]);
-	const handleDayFocus = (0, import__wp_global_react.useCallback)((day, m) => (e) => {
+	const handleDayFocus = (0, import__wp_global_React.useCallback)((day, m) => (e) => {
 		setFocused(day);
 		onDayFocus?.(day.date, m, e);
 	}, [onDayFocus, setFocused]);
-	const handleDayBlur = (0, import__wp_global_react.useCallback)((day, m) => (e) => {
+	const handleDayBlur = (0, import__wp_global_React.useCallback)((day, m) => (e) => {
 		blur();
 		onDayBlur?.(day.date, m, e);
 	}, [blur, onDayBlur]);
-	const handleDayKeyDown = (0, import__wp_global_react.useCallback)((day, modifiers) => (e) => {
+	const handleDayKeyDown = (0, import__wp_global_React.useCallback)((day, modifiers) => (e) => {
 		const keyMap = {
 			ArrowLeft: [e.shiftKey ? "month" : "day", props.dir === "rtl" ? "after" : "before"],
 			ArrowRight: [e.shiftKey ? "month" : "day", props.dir === "rtl" ? "before" : "after"],
@@ -26487,23 +26487,23 @@ function DayPicker(initialProps) {
 		onDayKeyDown,
 		props.dir
 	]);
-	const handleDayMouseEnter = (0, import__wp_global_react.useCallback)((day, modifiers) => (e) => {
+	const handleDayMouseEnter = (0, import__wp_global_React.useCallback)((day, modifiers) => (e) => {
 		onDayMouseEnter?.(day.date, modifiers, e);
 	}, [onDayMouseEnter]);
-	const handleDayMouseLeave = (0, import__wp_global_react.useCallback)((day, modifiers) => (e) => {
+	const handleDayMouseLeave = (0, import__wp_global_React.useCallback)((day, modifiers) => (e) => {
 		onDayMouseLeave?.(day.date, modifiers, e);
 	}, [onDayMouseLeave]);
-	const handleMonthChange = (0, import__wp_global_react.useCallback)((date, monthOffset) => (e) => {
+	const handleMonthChange = (0, import__wp_global_React.useCallback)((date, monthOffset) => (e) => {
 		const selectedMonth = Number(e.target.value);
 		const month = dateLib.setMonth(dateLib.startOfMonth(date), selectedMonth);
 		goToMonth(dateLib.addMonths(month, -monthOffset));
 	}, [dateLib, goToMonth]);
-	const handleYearChange = (0, import__wp_global_react.useCallback)((date, monthOffset) => (e) => {
+	const handleYearChange = (0, import__wp_global_React.useCallback)((date, monthOffset) => (e) => {
 		const selectedYear = Number(e.target.value);
 		const month = dateLib.setYear(dateLib.startOfMonth(date), selectedYear);
 		goToMonth(dateLib.addMonths(month, -monthOffset));
 	}, [dateLib, goToMonth]);
-	const { className, style } = (0, import__wp_global_react.useMemo)(() => ({
+	const { className, style } = (0, import__wp_global_React.useMemo)(() => ({
 		className: [classNames[UI.Root], props.className].filter(Boolean).join(" "),
 		style: {
 			...styles?.[UI.Root],
@@ -26525,7 +26525,7 @@ function DayPicker(initialProps) {
 			...specificDropdownStyle
 		};
 	};
-	const rootElRef = (0, import__wp_global_react.useRef)(null);
+	const rootElRef = (0, import__wp_global_React.useRef)(null);
 	useAnimation(rootElRef, Boolean(props.animate), {
 		classNames,
 		months,
@@ -26548,7 +26548,7 @@ function DayPicker(initialProps) {
 		labels,
 		formatters
 	};
-	return import__wp_global_react.default.createElement(dayPickerContext.Provider, { value: contextValue }, import__wp_global_react.default.createElement(components.Root, {
+	return import__wp_global_React.default.createElement(dayPickerContext.Provider, { value: contextValue }, import__wp_global_React.default.createElement(components.Root, {
 		rootRef: props.animate ? rootElRef : void 0,
 		className,
 		style,
@@ -26561,10 +26561,10 @@ function DayPicker(initialProps) {
 		"aria-label": props["aria-label"],
 		"aria-labelledby": props["aria-labelledby"],
 		...dataAttributes
-	}, import__wp_global_react.default.createElement(components.Months, {
+	}, import__wp_global_React.default.createElement(components.Months, {
 		className: classNames[UI.Months],
 		style: styles?.[UI.Months]
-	}, !props.hideNavigation && !navLayout && import__wp_global_react.default.createElement(components.Nav, {
+	}, !props.hideNavigation && !navLayout && import__wp_global_React.default.createElement(components.Nav, {
 		"data-animated-nav": props.animate ? "true" : void 0,
 		className: classNames[UI.Nav],
 		style: styles?.[UI.Nav],
@@ -26575,14 +26575,14 @@ function DayPicker(initialProps) {
 		nextMonth
 	}), months.map((calendarMonth, displayIndex) => {
 		const monthOffset = props.reverseMonths ? months.length - 1 - displayIndex : displayIndex;
-		return import__wp_global_react.default.createElement(components.Month, {
+		return import__wp_global_React.default.createElement(components.Month, {
 			"data-animated-month": props.animate ? "true" : void 0,
 			className: classNames[UI.Month],
 			style: styles?.[UI.Month],
 			key: displayIndex,
 			displayIndex,
 			calendarMonth
-		}, navLayout === "around" && !props.hideNavigation && displayIndex === 0 && import__wp_global_react.default.createElement(components.PreviousMonthButton, {
+		}, navLayout === "around" && !props.hideNavigation && displayIndex === 0 && import__wp_global_React.default.createElement(components.PreviousMonthButton, {
 			type: "button",
 			className: classNames[UI.PreviousMonthButton],
 			style: styles?.[UI.PreviousMonthButton],
@@ -26591,22 +26591,22 @@ function DayPicker(initialProps) {
 			"aria-label": labelPrevious(previousMonth),
 			onClick: handlePreviousClick,
 			"data-animated-button": props.animate ? "true" : void 0
-		}, import__wp_global_react.default.createElement(components.Chevron, {
+		}, import__wp_global_React.default.createElement(components.Chevron, {
 			disabled: previousMonth ? void 0 : true,
 			className: classNames[UI.Chevron],
 			style: styles?.[UI.Chevron],
 			orientation: props.dir === "rtl" ? "right" : "left"
-		})), import__wp_global_react.default.createElement(components.MonthCaption, {
+		})), import__wp_global_React.default.createElement(components.MonthCaption, {
 			"data-animated-caption": props.animate ? "true" : void 0,
 			className: classNames[UI.MonthCaption],
 			style: styles?.[UI.MonthCaption],
 			calendarMonth,
 			displayIndex
-		}, captionLayout?.startsWith("dropdown") ? import__wp_global_react.default.createElement(components.DropdownNav, {
+		}, captionLayout?.startsWith("dropdown") ? import__wp_global_React.default.createElement(components.DropdownNav, {
 			className: classNames[UI.Dropdowns],
 			style: styles?.[UI.Dropdowns]
 		}, (() => {
-			const monthControl = captionLayout === "dropdown" || captionLayout === "dropdown-months" ? import__wp_global_react.default.createElement(components.MonthsDropdown, {
+			const monthControl = captionLayout === "dropdown" || captionLayout === "dropdown-months" ? import__wp_global_React.default.createElement(components.MonthsDropdown, {
 				key: "month",
 				className: classNames[UI.MonthsDropdown],
 				"aria-label": labelMonthDropdown(),
@@ -26615,8 +26615,8 @@ function DayPicker(initialProps) {
 				options: getMonthOptions(calendarMonth.date, navStart, navEnd, formatters, dateLib),
 				style: getDropdownStyle(UI.MonthsDropdown),
 				value: dateLib.getMonth(calendarMonth.date)
-			}) : import__wp_global_react.default.createElement("span", { key: "month" }, formatMonthDropdown(calendarMonth.date, dateLib));
-			const yearControl = captionLayout === "dropdown" || captionLayout === "dropdown-years" ? import__wp_global_react.default.createElement(components.YearsDropdown, {
+			}) : import__wp_global_React.default.createElement("span", { key: "month" }, formatMonthDropdown(calendarMonth.date, dateLib));
+			const yearControl = captionLayout === "dropdown" || captionLayout === "dropdown-years" ? import__wp_global_React.default.createElement(components.YearsDropdown, {
 				key: "year",
 				className: classNames[UI.YearsDropdown],
 				"aria-label": labelYearDropdown(dateLib.options),
@@ -26625,9 +26625,9 @@ function DayPicker(initialProps) {
 				options: getYearOptions(navStart, navEnd, formatters, dateLib, Boolean(props.reverseYears)),
 				style: getDropdownStyle(UI.YearsDropdown),
 				value: dateLib.getYear(calendarMonth.date)
-			}) : import__wp_global_react.default.createElement("span", { key: "year" }, formatYearDropdown(calendarMonth.date, dateLib));
+			}) : import__wp_global_React.default.createElement("span", { key: "year" }, formatYearDropdown(calendarMonth.date, dateLib));
 			return dateLib.getMonthYearOrder() === "year-first" ? [yearControl, monthControl] : [monthControl, yearControl];
-		})(), import__wp_global_react.default.createElement("span", {
+		})(), import__wp_global_React.default.createElement("span", {
 			role: "status",
 			"aria-live": "polite",
 			style: {
@@ -26642,12 +26642,12 @@ function DayPicker(initialProps) {
 				whiteSpace: "nowrap",
 				wordWrap: "normal"
 			}
-		}, formatCaption(calendarMonth.date, dateLib.options, dateLib))) : import__wp_global_react.default.createElement(components.CaptionLabel, {
+		}, formatCaption(calendarMonth.date, dateLib.options, dateLib))) : import__wp_global_React.default.createElement(components.CaptionLabel, {
 			className: classNames[UI.CaptionLabel],
 			style: styles?.[UI.CaptionLabel],
 			role: "status",
 			"aria-live": "polite"
-		}, formatCaption(calendarMonth.date, dateLib.options, dateLib))), navLayout === "around" && !props.hideNavigation && displayIndex === numberOfMonths - 1 && import__wp_global_react.default.createElement(components.NextMonthButton, {
+		}, formatCaption(calendarMonth.date, dateLib.options, dateLib))), navLayout === "around" && !props.hideNavigation && displayIndex === numberOfMonths - 1 && import__wp_global_React.default.createElement(components.NextMonthButton, {
 			type: "button",
 			className: classNames[UI.NextMonthButton],
 			style: styles?.[UI.NextMonthButton],
@@ -26656,12 +26656,12 @@ function DayPicker(initialProps) {
 			"aria-label": labelNext(nextMonth),
 			onClick: handleNextClick,
 			"data-animated-button": props.animate ? "true" : void 0
-		}, import__wp_global_react.default.createElement(components.Chevron, {
+		}, import__wp_global_React.default.createElement(components.Chevron, {
 			disabled: nextMonth ? void 0 : true,
 			className: classNames[UI.Chevron],
 			style: styles?.[UI.Chevron],
 			orientation: props.dir === "rtl" ? "left" : "right"
-		})), displayIndex === numberOfMonths - 1 && navLayout === "after" && !props.hideNavigation && import__wp_global_react.default.createElement(components.Nav, {
+		})), displayIndex === numberOfMonths - 1 && navLayout === "after" && !props.hideNavigation && import__wp_global_React.default.createElement(components.Nav, {
 			"data-animated-nav": props.animate ? "true" : void 0,
 			className: classNames[UI.Nav],
 			style: styles?.[UI.Nav],
@@ -26670,38 +26670,38 @@ function DayPicker(initialProps) {
 			onNextClick: handleNextClick,
 			previousMonth,
 			nextMonth
-		}), import__wp_global_react.default.createElement(components.MonthGrid, {
+		}), import__wp_global_React.default.createElement(components.MonthGrid, {
 			role: "grid",
 			"aria-multiselectable": mode === "multiple" || mode === "range",
 			"aria-label": labelGrid(calendarMonth.date, dateLib.options, dateLib) || void 0,
 			className: classNames[UI.MonthGrid],
 			style: styles?.[UI.MonthGrid]
-		}, !props.hideWeekdays && import__wp_global_react.default.createElement(components.Weekdays, {
+		}, !props.hideWeekdays && import__wp_global_React.default.createElement(components.Weekdays, {
 			"data-animated-weekdays": props.animate ? "true" : void 0,
 			className: classNames[UI.Weekdays],
 			style: styles?.[UI.Weekdays]
-		}, showWeekNumber && import__wp_global_react.default.createElement(components.WeekNumberHeader, {
+		}, showWeekNumber && import__wp_global_React.default.createElement(components.WeekNumberHeader, {
 			"aria-label": labelWeekNumberHeader(dateLib.options),
 			className: classNames[UI.WeekNumberHeader],
 			style: styles?.[UI.WeekNumberHeader],
 			scope: "col"
-		}, formatWeekNumberHeader()), weekdays.map((weekday) => import__wp_global_react.default.createElement(components.Weekday, {
+		}, formatWeekNumberHeader()), weekdays.map((weekday) => import__wp_global_React.default.createElement(components.Weekday, {
 			"aria-label": labelWeekday(weekday, dateLib.options, dateLib),
 			className: classNames[UI.Weekday],
 			key: String(weekday),
 			style: styles?.[UI.Weekday],
 			scope: "col"
-		}, formatWeekdayName(weekday, dateLib.options, dateLib)))), import__wp_global_react.default.createElement(components.Weeks, {
+		}, formatWeekdayName(weekday, dateLib.options, dateLib)))), import__wp_global_React.default.createElement(components.Weeks, {
 			"data-animated-weeks": props.animate ? "true" : void 0,
 			className: classNames[UI.Weeks],
 			style: styles?.[UI.Weeks]
 		}, calendarMonth.weeks.map((week) => {
-			return import__wp_global_react.default.createElement(components.Week, {
+			return import__wp_global_React.default.createElement(components.Week, {
 				className: classNames[UI.Week],
 				key: week.weekNumber,
 				style: styles?.[UI.Week],
 				week
-			}, showWeekNumber && import__wp_global_react.default.createElement(components.WeekNumber, {
+			}, showWeekNumber && import__wp_global_React.default.createElement(components.WeekNumber, {
 				week,
 				style: styles?.[UI.WeekNumber],
 				"aria-label": labelWeekNumber(week.weekNumber, { locale }),
@@ -26722,7 +26722,7 @@ function DayPicker(initialProps) {
 				const style = getStyleForModifiers(modifiers, styles, props.modifiersStyles);
 				const className = getClassNamesForModifiers(modifiers, classNames, props.modifiersClassNames);
 				const ariaLabel = !isInteractive && !modifiers.hidden ? labelGridcell(date, modifiers, dateLib.options, dateLib) : void 0;
-				return import__wp_global_react.default.createElement(components.Day, {
+				return import__wp_global_React.default.createElement(components.Day, {
 					key: `${day.isoDate}_${day.displayMonthId}`,
 					day,
 					modifiers,
@@ -26739,7 +26739,7 @@ function DayPicker(initialProps) {
 					"data-outside": day.outside || void 0,
 					"data-focused": modifiers.focused || void 0,
 					"data-today": modifiers.today || void 0
-				}, !modifiers.hidden && isInteractive ? import__wp_global_react.default.createElement(components.DayButton, {
+				}, !modifiers.hidden && isInteractive ? import__wp_global_React.default.createElement(components.DayButton, {
 					className: classNames[UI.DayButton],
 					style: styles?.[UI.DayButton],
 					type: "button",
@@ -26758,7 +26758,7 @@ function DayPicker(initialProps) {
 				}, formatDay(date, dateLib.options, dateLib)) : !modifiers.hidden && formatDay(day.date, dateLib.options, dateLib));
 			}));
 		}))));
-	})), props.footer && import__wp_global_react.default.createElement(components.Footer, {
+	})), props.footer && import__wp_global_React.default.createElement(components.Footer, {
 		className: classNames[UI.Footer],
 		style: styles?.[UI.Footer],
 		role: "status",
@@ -26775,7 +26775,7 @@ function DayPicker(initialProps) {
 * The `Root` override is therefore declared once at module scope, and reads the
 * per-instance root props from this context instead of closing over them.
 */
-const RootContext = (0, import_element.createContext)({});
+const RootContext = (0, import__wp_global_wp$17.createContext)({});
 
 // packages/ui/build-module/calendar/utils/components.mjs
 /**
@@ -26786,9 +26786,9 @@ const RootContext = (0, import_element.createContext)({});
 */
 function Day(props) {
 	const { day, modifiers, children, ...tdProps } = props;
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("td", {
+	return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)("td", {
 		...tdProps,
-		children: [modifiers.preview && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("svg", {
+		children: [modifiers.preview && /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("svg", {
 			"aria-hidden": "true",
 			fill: "none",
 			stroke: "currentColor",
@@ -26796,7 +26796,7 @@ function Day(props) {
 			strokeDashoffset: "2",
 			"data-preview-start": modifiers.preview_start || void 0,
 			"data-preview-end": modifiers.preview_end || void 0,
-			children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("rect", {})
+			children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("rect", {})
 		}), children]
 	});
 }
@@ -26808,20 +26808,20 @@ function Day(props) {
 * @see https://daypicker.dev/guides/custom-components
 */
 function Root$2({ rootRef, ...props }) {
-	const { render, ref, role, defaultAriaLabel } = (0, import_element.useContext)(RootContext);
+	const { render, ref, role, defaultAriaLabel } = (0, import__wp_global_wp$17.useContext)(RootContext);
 	const { months, labels } = useDayPicker();
 	const hasExplicitLabel = props["aria-label"] !== void 0 || props["aria-labelledby"] !== void 0;
 	let ariaLabel = props["aria-label"];
 	if (!hasExplicitLabel && defaultAriaLabel && role === "application") {
 		const currentMonth = months[0];
-		ariaLabel = currentMonth ? (0, import_i18n.sprintf)(
+		ariaLabel = currentMonth ? (0, import__wp_global_wp$16.sprintf)(
 			/** translators: 1: Calendar type. 2: Current month and year. */
-			(0, import_i18n.__)("%1$s, %2$s"),
+			(0, import__wp_global_wp$16.__)("%1$s, %2$s"),
 			defaultAriaLabel,
 			labels.labelGrid(currentMonth.date)
 		) : defaultAriaLabel;
 	}
-	const mergedRef = (0, import_compose.useMergeRefs)([rootRef ?? null, ref ?? null]);
+	const mergedRef = (0, import__wp_global_wp$14.useMergeRefs)([rootRef ?? null, ref ?? null]);
 	return useRender({
 		render,
 		defaultTagName: "div",
@@ -26844,7 +26844,7 @@ function Root$2({ rootRef, ...props }) {
 * @see https://daypicker.dev/guides/custom-components
 */
 function NavButton({ icon, className, children: _children, "aria-label": label, "aria-disabled": ariaDisabled, ...props }) {
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(IconButton, {
+	return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(IconButton, {
 		...props,
 		className,
 		label,
@@ -26857,13 +26857,13 @@ function NavButton({ icon, className, children: _children, "aria-label": label, 
 	});
 }
 function PreviousMonthButton(props) {
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(NavButton, {
+	return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(NavButton, {
 		...props,
 		icon: chevron_left_default
 	});
 }
 function NextMonthButton(props) {
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(NavButton, {
+	return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(NavButton, {
 		...props,
 		icon: chevron_right_default
 	});
@@ -27075,9 +27075,9 @@ function clampNumberOfMonths(numberOfMonths) {
 */
 function useControlledValue({ defaultValue, onChange, value: valueProp }) {
 	const hasValue = typeof valueProp !== "undefined";
-	const [state, setState] = (0, import_element.useState)(hasValue ? valueProp : defaultValue);
+	const [state, setState] = (0, import__wp_global_wp$17.useState)(hasValue ? valueProp : defaultValue);
 	const value = hasValue ? valueProp : state;
-	const uncontrolledSetValue = (0, import_element.useCallback)((nextValue, ...args) => {
+	const uncontrolledSetValue = (0, import__wp_global_wp$17.useCallback)((nextValue, ...args) => {
 		setState(nextValue);
 		onChange?.(nextValue, ...args);
 	}, [onChange]);
@@ -27138,13 +27138,13 @@ function getWeekStartsOn(locale) {
 * @param props.mode
 */
 const useLocalizationProps = ({ locale, timeZone, mode }) => {
-	return (0, import_element.useMemo)(() => {
+	return (0, import__wp_global_wp$17.useMemo)(() => {
 		const isLocaleString = typeof locale === "string";
 		const dateFnsLocale = isLocaleString || locale === void 0 ? enUS$1 : locale;
 		const supportedLocaleCode = getSupportedLocaleCode(isLocaleString ? locale : locale?.code);
 		const localeCode = supportedLocaleCode ?? "en-US";
 		const intlLocale = new Intl.Locale(localeCode);
-		const isRightToLeft = supportedLocaleCode !== void 0 ? isLocaleRTL(intlLocale) : (0, import_i18n.isRTL)();
+		const isRightToLeft = supportedLocaleCode !== void 0 ? isLocaleRTL(intlLocale) : (0, import__wp_global_wp$16.isRTL)();
 		const weekStartsOn = isLocaleString || supportedLocaleCode !== void 0 ? getWeekStartsOn(intlLocale) : void 0;
 		const monthNameFormatter = new Intl.DateTimeFormat(localeCode, {
 			calendar: "gregory",
@@ -27176,10 +27176,10 @@ const useLocalizationProps = ({ locale, timeZone, mode }) => {
 			timeZone
 		});
 		return {
-			"aria-label": mode === "single" ? (0, import_i18n.__)("Date calendar") : (0, import_i18n.__)("Date range calendar"),
+			"aria-label": mode === "single" ? (0, import__wp_global_wp$16.__)("Date calendar") : (0, import__wp_global_wp$16.__)("Date range calendar"),
 			labels: {
 				/** The label for the navigation toolbar. */
-				labelNav: () => (0, import_i18n.__)("Navigation bar"),
+				labelNav: () => (0, import__wp_global_wp$16.__)("Navigation bar"),
 				/**
 				* The label for the month grid.
 				* @param date
@@ -27193,17 +27193,17 @@ const useLocalizationProps = ({ locale, timeZone, mode }) => {
 				labelGridcell: (date, modifiers) => {
 					const formattedDate = fullDateFormatter.format(date);
 					let label = formattedDate;
-					if (modifiers?.today) label = (0, import_i18n.sprintf)(
+					if (modifiers?.today) label = (0, import__wp_global_wp$16.sprintf)(
 						/** translators: %s is the full date (e.g. "Monday, April 29, 2025") */
-						(0, import_i18n.__)("Today, %s"),
+						(0, import__wp_global_wp$16.__)("Today, %s"),
 						formattedDate
 					);
 					return label;
 				},
 				/** The label for the "next month" button. */
-				labelNext: () => (0, import_i18n.__)("Next month"),
+				labelNext: () => (0, import__wp_global_wp$16.__)("Next month"),
 				/** The label for the "previous month" button. */
-				labelPrevious: () => (0, import_i18n.__)("Previous month"),
+				labelPrevious: () => (0, import__wp_global_wp$16.__)("Previous month"),
 				/**
 				* The label for the day button.
 				* @param date
@@ -27212,19 +27212,19 @@ const useLocalizationProps = ({ locale, timeZone, mode }) => {
 				labelDayButton: (date, modifiers) => {
 					const formattedDate = fullDateFormatter.format(date);
 					let label = formattedDate;
-					if (modifiers?.today && modifiers?.selected) return (0, import_i18n.sprintf)(
+					if (modifiers?.today && modifiers?.selected) return (0, import__wp_global_wp$16.sprintf)(
 						/** translators: %s is the full date (e.g. "Monday, April 29, 2025") */
-						(0, import_i18n.__)("Today, %s, selected"),
+						(0, import__wp_global_wp$16.__)("Today, %s, selected"),
 						formattedDate
 					);
-					if (modifiers?.today) label = (0, import_i18n.sprintf)(
+					if (modifiers?.today) label = (0, import__wp_global_wp$16.sprintf)(
 						/** translators: %s is the full date (e.g. "Monday, April 29, 2025") */
-						(0, import_i18n.__)("Today, %s"),
+						(0, import__wp_global_wp$16.__)("Today, %s"),
 						formattedDate
 					);
-					if (modifiers?.selected) label = (0, import_i18n.sprintf)(
+					if (modifiers?.selected) label = (0, import__wp_global_wp$16.sprintf)(
 						/** translators: %s is the full date (e.g. "Monday, April 29, 2025") */
-						(0, import_i18n.__)("%s, selected"),
+						(0, import__wp_global_wp$16.__)("%s, selected"),
 						formattedDate
 					);
 					return label;
@@ -27268,17 +27268,17 @@ const useLocalizationProps = ({ locale, timeZone, mode }) => {
 * @see https://github.com/gpbl/react-day-picker/pull/3010
 */
 function usePreserveDayFocus(forwardedRef, month) {
-	const rootRef = (0, import_element.useRef)(null);
-	const hadDayFocusRef = (0, import_element.useRef)(false);
-	const mergedRef = (0, import_compose.useMergeRefs)([rootRef, forwardedRef]);
+	const rootRef = (0, import__wp_global_wp$17.useRef)(null);
+	const hadDayFocusRef = (0, import__wp_global_wp$17.useRef)(false);
+	const mergedRef = (0, import__wp_global_wp$14.useMergeRefs)([rootRef, forwardedRef]);
 	const monthIndex = month ? month.getFullYear() * 12 + month.getMonth() : void 0;
-	const onDayFocus = (0, import_element.useCallback)(() => {
+	const onDayFocus = (0, import__wp_global_wp$17.useCallback)(() => {
 		hadDayFocusRef.current = true;
 	}, []);
-	const onDayBlur = (0, import_element.useCallback)(() => {
+	const onDayBlur = (0, import__wp_global_wp$17.useCallback)(() => {
 		hadDayFocusRef.current = false;
 	}, []);
-	(0, import_element.useEffect)(() => {
+	(0, import__wp_global_wp$17.useEffect)(() => {
 		if (!hadDayFocusRef.current) return;
 		const root = rootRef.current;
 		if (!root) return;
@@ -27310,17 +27310,17 @@ function usePreserveDayFocus(forwardedRef, month) {
 * practices for calendar widgets. It provides keyboard navigation, screen reader
 * support, and customizable labels for internationalization.
 */
-const Calendar = (0, import_element.forwardRef)(function UnforwardedCalendar({ defaultValue, value: valueProp, onValueChange, numberOfMonths = 1, locale, timeZone, month, render, role = "application", "aria-label": ariaLabel, labels: customLabels, ...props }, ref) {
+const Calendar = (0, import__wp_global_wp$17.forwardRef)(function UnforwardedCalendar({ defaultValue, value: valueProp, onValueChange, numberOfMonths = 1, locale, timeZone, month, render, role = "application", "aria-label": ariaLabel, labels: customLabels, ...props }, ref) {
 	const { "aria-label": defaultAriaLabel, ...localizationProps } = useLocalizationProps({
 		locale,
 		timeZone,
 		mode: "single"
 	});
-	const labels = (0, import_element.useMemo)(() => customLabels ? {
+	const labels = (0, import__wp_global_wp$17.useMemo)(() => customLabels ? {
 		...localizationProps.labels,
 		...customLabels
 	} : localizationProps.labels, [localizationProps.labels, customLabels]);
-	const onChange = (0, import_element.useCallback)((selected, triggerDate, modifiers, e) => {
+	const onChange = (0, import__wp_global_wp$17.useCallback)((selected, triggerDate, modifiers, e) => {
 		onValueChange?.(selected ?? null, triggerDate, modifiers, e);
 	}, [onValueChange]);
 	const [selected, setSelected] = useControlledValue({
@@ -27329,7 +27329,7 @@ const Calendar = (0, import_element.forwardRef)(function UnforwardedCalendar({ d
 		onChange
 	});
 	const dayFocusProps = usePreserveDayFocus(ref, month);
-	const rootContextValue = (0, import_element.useMemo)(() => ({
+	const rootContextValue = (0, import__wp_global_wp$17.useMemo)(() => ({
 		render,
 		ref: dayFocusProps.ref,
 		role,
@@ -27340,9 +27340,9 @@ const Calendar = (0, import_element.forwardRef)(function UnforwardedCalendar({ d
 		role,
 		defaultAriaLabel
 	]);
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(RootContext.Provider, {
+	return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(RootContext.Provider, {
 		value: rootContextValue,
-		children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(DayPicker, {
+		children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(DayPicker, {
 			...COMMON_PROPS,
 			...localizationProps,
 			...props,
@@ -29794,7 +29794,7 @@ function subYears(date, amount, options) {
 
 // packages/ui/build-module/calendar/range-calendar.mjs
 function usePreviewRange({ value, hoveredDate, excludeDisabled, resetOnSelect, min, max, disabled }) {
-	return (0, import_element.useMemo)(() => {
+	return (0, import__wp_global_wp$17.useMemo)(() => {
 		if (!hoveredDate || !value?.from) return;
 		if (resetOnSelect && value.to) return {
 			from: hoveredDate,
@@ -29861,17 +29861,17 @@ function usePreviewRange({ value, hoveredDate, excludeDisabled, resetOnSelect, m
 * practices for calendar widgets. It provides keyboard navigation, screen reader
 * support, and customizable labels for internationalization.
 */
-const RangeCalendar = (0, import_element.forwardRef)(function UnforwardedRangeCalendar({ defaultValue, value: valueProp, onValueChange, numberOfMonths = 1, excludeDisabled, resetOnSelect = true, min, max, disabled, locale, timeZone, month, render, role = "application", "aria-label": ariaLabel, labels: customLabels, ...props }, ref) {
+const RangeCalendar = (0, import__wp_global_wp$17.forwardRef)(function UnforwardedRangeCalendar({ defaultValue, value: valueProp, onValueChange, numberOfMonths = 1, excludeDisabled, resetOnSelect = true, min, max, disabled, locale, timeZone, month, render, role = "application", "aria-label": ariaLabel, labels: customLabels, ...props }, ref) {
 	const { "aria-label": defaultAriaLabel, ...localizationProps } = useLocalizationProps({
 		locale,
 		timeZone,
 		mode: "range"
 	});
-	const labels = (0, import_element.useMemo)(() => customLabels ? {
+	const labels = (0, import__wp_global_wp$17.useMemo)(() => customLabels ? {
 		...localizationProps.labels,
 		...customLabels
 	} : localizationProps.labels, [localizationProps.labels, customLabels]);
-	const onChange = (0, import_element.useCallback)((selected, triggerDate, modifiers, e) => {
+	const onChange = (0, import__wp_global_wp$17.useCallback)((selected, triggerDate, modifiers, e) => {
 		onValueChange?.(selected ?? null, triggerDate, modifiers, e);
 	}, [onValueChange]);
 	const [selected, setSelected] = useControlledValue({
@@ -29880,7 +29880,7 @@ const RangeCalendar = (0, import_element.forwardRef)(function UnforwardedRangeCa
 		onChange
 	});
 	const dayFocusProps = usePreserveDayFocus(ref, month);
-	const [hoveredDate, setHoveredDate] = (0, import_element.useState)(void 0);
+	const [hoveredDate, setHoveredDate] = (0, import__wp_global_wp$17.useState)(void 0);
 	const previewRange = usePreviewRange({
 		value: selected,
 		hoveredDate,
@@ -29890,14 +29890,14 @@ const RangeCalendar = (0, import_element.forwardRef)(function UnforwardedRangeCa
 		max,
 		disabled
 	});
-	const modifiers = (0, import_element.useMemo)(() => {
+	const modifiers = (0, import__wp_global_wp$17.useMemo)(() => {
 		return {
 			preview: previewRange,
 			preview_start: previewRange?.from,
 			preview_end: previewRange?.to
 		};
 	}, [previewRange]);
-	const rootContextValue = (0, import_element.useMemo)(() => ({
+	const rootContextValue = (0, import__wp_global_wp$17.useMemo)(() => ({
 		render,
 		ref: dayFocusProps.ref,
 		role,
@@ -29908,9 +29908,9 @@ const RangeCalendar = (0, import_element.forwardRef)(function UnforwardedRangeCa
 		role,
 		defaultAriaLabel
 	]);
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(RootContext.Provider, {
+	return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(RootContext.Provider, {
 		value: rootContextValue,
-		children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(DayPicker, {
+		children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(DayPicker, {
 			...COMMON_PROPS,
 			...localizationProps,
 			...props,
@@ -30163,19 +30163,19 @@ var style_module_default$7 = {
 * A low-level component that handles the visual layout of an input-like field,
 * including disabled states and standard prefix/suffix slots.
 */
-const InputLayout$1 = (0, import_element.forwardRef)(function UnforwardedInputLayout({ className, children, visuallyDisabled, size = "default", isBorderless, prefix, suffix, ...restProps }, ref) {
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+const InputLayout$1 = (0, import__wp_global_wp$17.forwardRef)(function UnforwardedInputLayout({ className, children, visuallyDisabled, size = "default", isBorderless, prefix, suffix, ...restProps }, ref) {
+	return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)("div", {
 		ref,
 		className: clsx(global_css_defense_module_default.div, resets_module_default["box-sizing"], style_module_default$7["input-layout"], style_module_default$7[`is-size-${size}`], visuallyDisabled && style_module_default$7["is-disabled"], isBorderless && style_module_default$7["is-borderless"], className),
 		...restProps,
 		children: [
-			import_element.Children.count(prefix) > 0 && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+			import__wp_global_wp$17.Children.count(prefix) > 0 && /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("div", {
 				className: style_module_default$7["slot-wrapper"],
 				"data-slot-type": "prefix",
 				children: prefix
 			}),
 			children,
-			import_element.Children.count(suffix) > 0 && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+			import__wp_global_wp$17.Children.count(suffix) > 0 && /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("div", {
 				className: style_module_default$7["slot-wrapper"],
 				"data-slot-type": "suffix",
 				children: suffix
@@ -30188,8 +30188,8 @@ const InputLayout$1 = (0, import_element.forwardRef)(function UnforwardedInputLa
 /**
 * A layout helper to add paddings in a prefix or suffix.
 */
-const InputLayoutSlot = (0, import_element.forwardRef)(function UnforwardedInputLayoutSlot({ padding = "default", className, ...restProps }, ref) {
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+const InputLayoutSlot = (0, import__wp_global_wp$17.forwardRef)(function UnforwardedInputLayoutSlot({ padding = "default", className, ...restProps }, ref) {
+	return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("div", {
 		ref,
 		className: clsx(style_module_default$7["input-layout-slot"], style_module_default$7[`is-padding-${padding}`], className),
 		...restProps
@@ -30224,9 +30224,9 @@ function useNumberValueText(props) {
 	const { type, value, defaultValue, "aria-valuetext": ariaValueText, onValueChange } = props;
 	const needsValueText = type === "number" && ariaValueText === void 0;
 	const tracksValue = needsValueText && value === void 0;
-	const ref = (0, import_element.useRef)(null);
-	const [uncontrolledValue, setUncontrolledValue] = (0, import_element.useState)(() => toValueText(defaultValue));
-	(0, import_element.useEffect)(() => {
+	const ref = (0, import__wp_global_wp$17.useRef)(null);
+	const [uncontrolledValue, setUncontrolledValue] = (0, import__wp_global_wp$17.useState)(() => toValueText(defaultValue));
+	(0, import__wp_global_wp$17.useEffect)(() => {
 		const input = ref.current;
 		if (!tracksValue || !input) return;
 		setUncontrolledValue(input.value);
@@ -30255,7 +30255,7 @@ function useNumberValueText(props) {
 * A low-level primitive for an input field. Prefer `InputControl` when using
 * with a standard label and description.
 */
-const Input = (0, import_element.forwardRef)(function UnforwardedInput({ className, size = "default", prefix, suffix, style, "aria-valuetext": ariaValueText, onValueChange, ...restProps }, ref) {
+const Input = (0, import__wp_global_wp$17.forwardRef)(function UnforwardedInput({ className, size = "default", prefix, suffix, style, "aria-valuetext": ariaValueText, onValueChange, ...restProps }, ref) {
 	const { ref: valueTextRef, ...valueTextProps } = useNumberValueText({
 		type: restProps.type,
 		value: restProps.value,
@@ -30263,15 +30263,15 @@ const Input = (0, import_element.forwardRef)(function UnforwardedInput({ classNa
 		"aria-valuetext": ariaValueText,
 		onValueChange
 	});
-	const mergedRef = (0, import_compose.useMergeRefs)([ref, valueTextRef]);
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(InputLayout, {
+	const mergedRef = (0, import__wp_global_wp$14.useMergeRefs)([ref, valueTextRef]);
+	return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(InputLayout, {
 		className: clsx(style_module_default$8.layout, focus_module_default["outset-ring--focus-within"], className),
 		style,
 		size,
 		visuallyDisabled: restProps.disabled,
 		prefix,
 		suffix,
-		children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Input$1, {
+		children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Input$1, {
 			ref: mergedRef,
 			className: clsx(global_css_defense_module_default.input, style_module_default$8.input),
 			...valueTextProps,
@@ -30406,10 +30406,10 @@ const ICON = {
 * custom validated control the same presentation.
 */
 function ValidityIndicator({ id, type, message }) {
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
+	return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)("p", {
 		id,
 		className: clsx(global_css_defense_module_default.p, style_module_default$6.indicator, style_module_default$6[`is-${type}`]),
-		children: [type === "validating" ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Spinner$9, { className: style_module_default$6["indicator-spinner"] }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Icon$1, {
+		children: [type === "validating" ? /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Spinner$9, { className: style_module_default$6["indicator-spinner"] }) : /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Icon$1, {
 			className: style_module_default$6["indicator-icon"],
 			icon: ICON[type],
 			size: 16,
@@ -30419,7 +30419,7 @@ function ValidityIndicator({ id, type, message }) {
 }
 
 // packages/ui/build-module/form/primitives/control-with-error/control-with-error.mjs
-const DEFAULT_RENDER$1 = (props) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Stack, {
+const DEFAULT_RENDER$1 = (props) => /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Stack, {
 	...props,
 	direction: "column",
 	gap: "sm"
@@ -30428,13 +30428,13 @@ function appendRequiredIndicator(label, required, markWhenOptional) {
 	let format;
 	if (required && !markWhenOptional)
  /** translators: %s: Field label. */
-	format = (0, import_i18n.__)("%s (Required)");
+	format = (0, import__wp_global_wp$16.__)("%s (Required)");
 	else if (!required && markWhenOptional)
  /** translators: %s: Field label. */
-	format = (0, import_i18n.__)("%s (Optional)");
+	format = (0, import__wp_global_wp$16.__)("%s (Optional)");
 	if (!format) return label;
-	if (typeof label === "string") return (0, import_i18n.sprintf)(format, label);
-	return (0, import_element.createInterpolateElement)((0, import_i18n.sprintf)(format, "<Label />"), { Label: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_jsx_runtime.Fragment, { children: label }) });
+	if (typeof label === "string") return (0, import__wp_global_wp$16.sprintf)(format, label);
+	return (0, import__wp_global_wp$17.createInterpolateElement)((0, import__wp_global_wp$16.sprintf)(format, "<Label />"), { Label: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_ReactJSXRuntime.Fragment, { children: label }) });
 }
 const VALIDITY_VISIBLE_ATTRIBUTE = "data-validity-visible";
 function getValidity(customValidity, validityTarget) {
@@ -30463,12 +30463,12 @@ function isSameValidity(a, b) {
 * control empty, so tabbing or clicking through a form doesn't report missing
 * values before the user has entered anything.
 */
-const ControlWithError = (0, import_element.forwardRef)(function UnforwardedControlWithError({ required, markWhenOptional, customValidity, getValidityTarget, getInteractiveTarget, children, render = DEFAULT_RENDER$1, ...restProps }, forwardedRef) {
-	const [validity, setValidity] = (0, import_element.useState)();
-	const [showMessage, setShowMessage] = (0, import_element.useState)(false);
-	const [isTouched, setIsTouched] = (0, import_element.useState)(false);
-	const wrapperRef = (0, import_element.useRef)(null);
-	(0, import_element.useEffect)(() => {
+const ControlWithError = (0, import__wp_global_wp$17.forwardRef)(function UnforwardedControlWithError({ required, markWhenOptional, customValidity, getValidityTarget, getInteractiveTarget, children, render = DEFAULT_RENDER$1, ...restProps }, forwardedRef) {
+	const [validity, setValidity] = (0, import__wp_global_wp$17.useState)();
+	const [showMessage, setShowMessage] = (0, import__wp_global_wp$17.useState)(false);
+	const [isTouched, setIsTouched] = (0, import__wp_global_wp$17.useState)(false);
+	const wrapperRef = (0, import__wp_global_wp$17.useRef)(null);
+	(0, import__wp_global_wp$17.useEffect)(() => {
 		const validityTarget = getValidityTarget();
 		const handler = () => {
 			if (customValidity?.type !== "validating") setValidity(getValidity(customValidity, validityTarget));
@@ -30478,7 +30478,7 @@ const ControlWithError = (0, import_element.forwardRef)(function UnforwardedCont
 		validityTarget?.addEventListener("invalid", handler);
 		return () => validityTarget?.removeEventListener("invalid", handler);
 	}, [customValidity, getValidityTarget]);
-	(0, import_element.useEffect)(() => {
+	(0, import__wp_global_wp$17.useEffect)(() => {
 		const validityTarget = getValidityTarget();
 		const suppressNativePopover = (event) => {
 			event.preventDefault();
@@ -30495,13 +30495,13 @@ const ControlWithError = (0, import_element.forwardRef)(function UnforwardedCont
 			radioSiblings.forEach((sibling) => sibling.removeEventListener("invalid", suppressNativePopover));
 		};
 	}, [getValidityTarget]);
-	(0, import_element.useEffect)(() => {
+	(0, import__wp_global_wp$17.useEffect)(() => {
 		const validityTarget = getValidityTarget();
 		validityTarget?.setCustomValidity(customValidity?.type === "invalid" ? customValidity.message ?? "" : "");
 		const nextValidity = getValidity(customValidity, validityTarget);
 		if (!isSameValidity(nextValidity, validity)) setValidity(nextValidity);
 	});
-	(0, import_element.useEffect)(() => {
+	(0, import__wp_global_wp$17.useEffect)(() => {
 		if (!isTouched || showMessage) return;
 		if (customValidity?.type === "validating") {
 			const timer = setTimeout(() => {
@@ -30529,14 +30529,14 @@ const ControlWithError = (0, import_element.forwardRef)(function UnforwardedCont
 			if (!isValidating) setValidity(getValidity(customValidity, validityTarget));
 		});
 	};
-	const messageId = (0, import_element.useId)();
-	const message = validity ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ValidityIndicator, {
+	const messageId = (0, import__wp_global_wp$17.useId)();
+	const message = validity ? /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(ValidityIndicator, {
 		id: messageId,
 		type: validity.type,
 		message: validity.message
 	}) : null;
 	const visibleMessage = showMessage ? message : null;
-	(0, import_element.useEffect)(() => {
+	(0, import__wp_global_wp$17.useEffect)(() => {
 		const target = getInteractiveTarget ? getInteractiveTarget() : getValidityTarget();
 		if (!target) return;
 		function setDescribedBy(el, shouldAdd) {
@@ -30558,7 +30558,7 @@ const ControlWithError = (0, import_element.forwardRef)(function UnforwardedCont
 		ref: [forwardedRef, wrapperRef],
 		props: mergeProps(restProps, {
 			onBlur,
-			children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [(0, import_element.cloneElement)(children, {
+			children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(import__wp_global_ReactJSXRuntime.Fragment, { children: [(0, import__wp_global_wp$17.cloneElement)(children, {
 				label: appendRequiredIndicator(children.props.label, required, markWhenOptional),
 				required
 			}), visibleMessage] })
@@ -30678,7 +30678,7 @@ var select_trigger_module_default = {
 };
 
 // packages/ui/build-module/form/primitives/field/root.mjs
-const DEFAULT_RENDER = (props) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Stack, {
+const DEFAULT_RENDER = (props) => /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Stack, {
 	...props,
 	direction: "column",
 	gap: "sm"
@@ -30691,8 +30691,8 @@ const DEFAULT_RENDER = (props) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(St
 * Simply wrapping a control with this component does not guarantee
 * accessible labeling. See examples for how to associate the label in different cases.
 */
-const Root$1 = (0, import_element.forwardRef)(function UnforwardedRoot({ className, render = DEFAULT_RENDER, ...restProps }, ref) {
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(FieldRoot, {
+const Root$1 = (0, import__wp_global_wp$17.forwardRef)(function UnforwardedRoot({ className, render = DEFAULT_RENDER, ...restProps }, ref) {
+	return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(FieldRoot, {
 		ref,
 		className: clsx(resets_module_default["box-sizing"], className),
 		render,
@@ -30810,19 +30810,19 @@ var field_module_default = {
 };
 
 // packages/ui/build-module/form/primitives/field/label.mjs
-const Label = (0, import_element.forwardRef)(function UnforwardedLabel({ className, hideFromVision, variant, ...restProps }, ref) {
-	const label = /* @__PURE__ */ (0, import_jsx_runtime.jsx)(FieldLabel, {
+const Label = (0, import__wp_global_wp$17.forwardRef)(function UnforwardedLabel({ className, hideFromVision, variant, ...restProps }, ref) {
+	const label = /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(FieldLabel, {
 		ref,
 		className: clsx(field_module_default.label, variant && field_module_default[`is-${variant}`], className),
 		...restProps
 	});
-	if (hideFromVision) return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(VisuallyHidden, { render: label });
+	if (hideFromVision) return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(VisuallyHidden, { render: label });
 	return label;
 });
 
 // packages/ui/build-module/form/primitives/field/description.mjs
-const Description = (0, import_element.forwardRef)(function UnforwardedDescription({ className, ...restProps }, ref) {
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(FieldDescription, {
+const Description = (0, import__wp_global_wp$17.forwardRef)(function UnforwardedDescription({ className, ...restProps }, ref) {
+	return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(FieldDescription, {
 		ref,
 		className: clsx(global_css_defense_module_default.p, field_module_default.description, className),
 		...restProps
@@ -30842,11 +30842,11 @@ const Description = (0, import_element.forwardRef)(function UnforwardedDescripti
 * If the content only includes plain text, use `Field.Description` instead,
 * so the readout is not unnecessarily verbose for screen reader users.
 */
-const Details = (0, import_element.forwardRef)(function UnforwardedDetails({ className, ...restProps }, ref) {
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(VisuallyHidden, {
-		render: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(FieldDescription, {}),
-		children: (0, import_i18n.__)("More details follow the field.")
-	}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+const Details = (0, import__wp_global_wp$17.forwardRef)(function UnforwardedDetails({ className, ...restProps }, ref) {
+	return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(import__wp_global_ReactJSXRuntime.Fragment, { children: [/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(VisuallyHidden, {
+		render: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(FieldDescription, {}),
+		children: (0, import__wp_global_wp$16.__)("More details follow the field.")
+	}), /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("div", {
 		ref,
 		className: clsx(field_module_default.description, className),
 		...restProps
@@ -30858,8 +30858,8 @@ const Details = (0, import_element.forwardRef)(function UnforwardedDetails({ cla
 * Groups related items together with an associated label rendered by
 * `Select.GroupLabel`.
 */
-const Group = (0, import_element.forwardRef)(function UnforwardedGroup({ className, children, ...restProps }, ref) {
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectGroup, {
+const Group = (0, import__wp_global_wp$17.forwardRef)(function UnforwardedGroup({ className, children, ...restProps }, ref) {
+	return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(SelectGroup, {
 		className: clsx(item_popup_module_default.group, className),
 		ref,
 		...restProps,
@@ -30872,11 +30872,11 @@ const Group = (0, import_element.forwardRef)(function UnforwardedGroup({ classNa
 * Renders a label for a `Select.Group`, describing the group of items
 * it is associated with.
 */
-const GroupLabel = (0, import_element.forwardRef)(function UnforwardedGroupLabel({ className, children, ...restProps }, ref) {
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Text$1, {
+const GroupLabel = (0, import__wp_global_wp$17.forwardRef)(function UnforwardedGroupLabel({ className, children, ...restProps }, ref) {
+	return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Text$1, {
 		variant: "heading-sm",
 		className: clsx(item_popup_module_default["group-label"], className),
-		render: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectGroupLabel, {
+		render: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(SelectGroupLabel, {
 			ref,
 			...restProps
 		}),
@@ -30891,10 +30891,10 @@ const ITEM_DESCRIPTION_DIRECT_CHILD = Symbol();
 * accessible description. Use it as a direct child after `Select.ItemLabel`.
 * Content should be text or non-interactive inline markup.
 */
-const ItemDescription = (0, import_element.forwardRef)(function UnforwardedItemDescription(props, ref) {
+const ItemDescription = (0, import__wp_global_wp$17.forwardRef)(function UnforwardedItemDescription(props, ref) {
 	const { className, validationToken, ...restProps } = props;
 	if (validationToken !== ITEM_DESCRIPTION_DIRECT_CHILD) throw new Error("Select.ItemDescription: Missing direct select item parent. Render <Select.ItemDescription> as a direct child of <Select.Item>.");
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Text$1, {
+	return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Text$1, {
 		ref,
 		variant: "body-sm",
 		className: clsx(item_popup_module_default["item-description"], className),
@@ -30909,11 +30909,11 @@ const ItemDescription = (0, import_element.forwardRef)(function UnforwardedItemD
 * still comes from the selected item's `label` (via `items` or an object
 * value) or from `Select.Trigger` children.
 */
-const ItemLabel = (0, import_element.forwardRef)(function UnforwardedItemLabel({ children, className, render, ...restProps }, ref) {
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Text$1, {
+const ItemLabel = (0, import__wp_global_wp$17.forwardRef)(function UnforwardedItemLabel({ children, className, render, ...restProps }, ref) {
+	return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Text$1, {
 		ref,
 		variant: "body-md",
-		render: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectItemText, { render }),
+		render: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(SelectItemText, { render }),
 		className: clsx(item_popup_module_default["item-label"], className),
 		...restProps,
 		children
@@ -30927,26 +30927,26 @@ const ITEM_CONTENT_COMPONENTS = {
 	descriptionValidationToken: ITEM_DESCRIPTION_DIRECT_CHILD,
 	validationMessage: "Select.ItemLabel must be the first direct child of every select item, followed only by Select.ItemDescription components."
 };
-const Item$1 = (0, import_element.forwardRef)(function UnforwardedItem({ className, value, size = "default", children, "aria-describedby": ariaDescribedBy, "aria-label": ariaLabel, "aria-labelledby": ariaLabelledBy, ...restProps }, ref) {
+const Item$1 = (0, import__wp_global_wp$17.forwardRef)(function UnforwardedItem({ className, value, size = "default", children, "aria-describedby": ariaDescribedBy, "aria-label": ariaLabel, "aria-labelledby": ariaLabelledBy, ...restProps }, ref) {
 	const { contentChildren, itemAriaProps } = useItemContent$1(children, ITEM_CONTENT_COMPONENTS, {
 		"aria-describedby": ariaDescribedBy,
 		"aria-label": ariaLabel,
 		"aria-labelledby": ariaLabelledBy
 	});
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(SelectItem, {
+	return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(SelectItem, {
 		className: clsx(global_css_defense_module_default.div, resets_module_default["box-sizing"], item_popup_module_default.item, size === "small" && item_popup_module_default["is-size-small"], className),
 		value,
 		ref,
 		...itemAriaProps,
 		...restProps,
-		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+		children: [/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("span", {
 			className: item_popup_module_default["item-icon"],
-			children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Icon$1, {
+			children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Icon$1, {
 				icon: check_default,
 				className: item_popup_module_default["item-indicator-icon"],
 				size: 20
 			})
-		}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+		}), /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("div", {
 			className: item_popup_module_default["item-text"],
 			children: contentChildren
 		})]
@@ -30958,8 +30958,8 @@ const Item$1 = (0, import_element.forwardRef)(function UnforwardedItem({ classNa
 * Used to apply custom portal behavior to `Select`'s listbox content.
 * `container` defaults to the `@wordpress/ui` compat overlay slot.
 */
-const Portal = (0, import_element.forwardRef)(function SelectPortal$1({ container, ...restProps }, ref) {
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectPortal, {
+const Portal = (0, import__wp_global_wp$17.forwardRef)(function SelectPortal$1({ container, ...restProps }, ref) {
+	return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(SelectPortal, {
 		container: container === void 0 ? getWpCompatOverlaySlot() : container,
 		...restProps,
 		ref
@@ -31078,8 +31078,8 @@ var style_module_default$5 = {
 /**
 * Used to apply custom positioning to `Select`'s listbox content.
 */
-const Positioner = (0, import_element.forwardRef)(function SelectPositioner$1({ className, alignItemWithTrigger = true, ...props }, ref) {
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectPositioner, {
+const Positioner = (0, import__wp_global_wp$17.forwardRef)(function SelectPositioner$1({ className, alignItemWithTrigger = true, ...props }, ref) {
+	return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(SelectPositioner, {
 		...ITEM_POPUP_POSITIONER_PROPS,
 		...props,
 		alignItemWithTrigger,
@@ -31089,18 +31089,18 @@ const Positioner = (0, import_element.forwardRef)(function SelectPositioner$1({ 
 });
 
 // packages/ui/build-module/form/primitives/select/popup.mjs
-const Popup = (0, import_element.forwardRef)(function UnforwardedPopup({ className, portal, positioner, width, children, ...restProps }, ref) {
-	const popupContent = /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectPopup, {
+const Popup = (0, import__wp_global_wp$17.forwardRef)(function UnforwardedPopup({ className, portal, positioner, width, children, ...restProps }, ref) {
+	const popupContent = /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(SelectPopup, {
 		ref,
 		className: clsx(item_popup_module_default.popup, getItemPopupWidthClassName(width), className),
 		...restProps,
-		children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectList, {
+		children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(SelectList, {
 			className: clsx(item_popup_module_default["list-chrome"], item_popup_module_default["list-scroller"], style_module_default$5.list),
 			children
 		})
 	});
-	const positionedPopup = renderSlotWithChildren(positioner, /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Positioner, {}), popupContent);
-	return renderSlotWithChildren(portal, /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Portal, {}), positionedPopup);
+	const positionedPopup = renderSlotWithChildren(positioner, /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Positioner, {}), popupContent);
+	return renderSlotWithChildren(portal, /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Portal, {}), positionedPopup);
 });
 
 // packages/ui/build-module/form/primitives/select/root.mjs
@@ -31118,7 +31118,7 @@ const Popup = (0, import_element.forwardRef)(function UnforwardedPopup({ classNa
 */
 function Root(props) {
 	const frameFocusProps = useCloseOnFrameFocus(props);
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(DirectionProvider, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectRoot, {
+	return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(DirectionProvider, { children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(SelectRoot, {
 		...props,
 		...frameFocusProps
 	}) });
@@ -31128,8 +31128,8 @@ function Root(props) {
 /**
 * Renders a visual separator between select items or groups.
 */
-const Separator = (0, import_element.forwardRef)(function SelectSeparator$1({ className, orientation: _orientation, ...props }, ref) {
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectSeparator, {
+const Separator = (0, import__wp_global_wp$17.forwardRef)(function SelectSeparator$1({ className, orientation: _orientation, ...props }, ref) {
+	return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(SelectSeparator, {
 		ref,
 		className: clsx(item_popup_module_default.separator, className),
 		...props
@@ -31137,21 +31137,21 @@ const Separator = (0, import_element.forwardRef)(function SelectSeparator$1({ cl
 });
 
 // packages/ui/build-module/form/primitives/select/trigger.mjs
-const Trigger$1 = (0, import_element.forwardRef)(function UnforwardedTrigger({ className, size, variant, children, placeholder = (0, import_i18n.__)("Select"), ...restProps }, ref) {
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(InputLayout, {
+const Trigger$1 = (0, import__wp_global_wp$17.forwardRef)(function UnforwardedTrigger({ className, size, variant, children, placeholder = (0, import__wp_global_wp$16.__)("Select"), ...restProps }, ref) {
+	return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(InputLayout, {
 		className: clsx(focus_module_default["outset-ring--focus-within-except-active"], select_trigger_module_default["trigger-wrapper"], variant === "minimal" && select_trigger_module_default["is-minimal"], className),
 		size,
 		isBorderless: variant === "minimal",
-		children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(SelectTrigger, {
+		children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(SelectTrigger, {
 			...restProps,
 			className: clsx(select_trigger_module_default.trigger, variant === "minimal" && select_trigger_module_default["is-minimal"]),
 			"data-can-disable-input-layout": true,
 			ref,
-			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectValue, {
+			children: [/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(SelectValue, {
 				placeholder,
 				className: select_trigger_module_default["trigger-value"],
 				children
-			}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Icon$1, {
+			}), /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Icon$1, {
 				className: select_trigger_module_default["trigger-caret"],
 				icon: chevron_down_default,
 				size: 18
@@ -31269,7 +31269,7 @@ var style_module_default$4 = {
 };
 
 // packages/ui/build-module/form/primitives/textarea/textarea.mjs
-const TextareaElement = (0, import_element.forwardRef)(function UnforwardedTextareaElement({ render, ...props }, ref) {
+const TextareaElement = (0, import__wp_global_wp$17.forwardRef)(function UnforwardedTextareaElement({ render, ...props }, ref) {
 	return useRender({
 		render,
 		defaultTagName: "textarea",
@@ -31281,12 +31281,12 @@ const TextareaElement = (0, import_element.forwardRef)(function UnforwardedTexta
 * A low-level primitive for a textarea field. Prefer `TextareaControl` when
 * using with a standard label and description.
 */
-const Textarea$1 = (0, import_element.forwardRef)(function UnforwardedTextarea({ className, defaultValue, disabled, onValueChange, render, rows = 4, style, value, ...restProps }, ref) {
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Input, {
+const Textarea$1 = (0, import__wp_global_wp$17.forwardRef)(function UnforwardedTextarea({ className, defaultValue, disabled, onValueChange, render, rows = 4, style, value, ...restProps }, ref) {
+	return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Input, {
 		ref,
 		className: clsx(style_module_default$4.wrapper, className),
 		style,
-		render: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(TextareaElement, {
+		render: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(TextareaElement, {
 			className: clsx(global_css_defense_module_default.textarea, style_module_default$4.textarea),
 			rows,
 			...restProps,
@@ -31408,33 +31408,33 @@ var style_module_default$3 = { "root": "df5861c8fb684609__root" };
 /**
 * A complete input field with integrated label and description.
 */
-const InputControl = (0, import_element.forwardRef)(function UnforwardedInputControl({ className, label, description, details, hideLabelFromVision, ...restProps }, ref) {
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Root$1, {
+const InputControl = (0, import__wp_global_wp$17.forwardRef)(function UnforwardedInputControl({ className, label, description, details, hideLabelFromVision, ...restProps }, ref) {
+	return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(Root$1, {
 		className: clsx(style_module_default$3.root, className),
 		children: [
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Label, {
+			/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Label, {
 				hideFromVision: hideLabelFromVision,
 				children: label
 			}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Input, {
+			/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Input, {
 				ref,
 				...restProps
 			}),
-			description && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Description, { children: description }),
-			details && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Details, { children: details })
+			description && /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Description, { children: description }),
+			details && /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Details, { children: details })
 		]
 	});
 });
 
 // packages/ui/build-module/form/select-control/dev-warnings.mjs
-var import_warning = /* @__PURE__ */ __toESM(require_warning(), 1);
+var import__wp_global_wp$13 = /* @__PURE__ */ __toESM(require__wp_global_wp$15(), 1);
 function warnSelectControlProps(items, itemToStringValue) {
-	if (!itemToStringValue && items?.some((item) => item.value === "")) (0, import_warning.default)("SelectControl: empty string item values are treated as empty selections by default. Use a non-empty item value or return a non-empty string from `itemToStringValue`. Use `null` for an option that clears the selection.");
+	if (!itemToStringValue && items?.some((item) => item.value === "")) (0, import__wp_global_wp$13.default)("SelectControl: empty string item values are treated as empty selections by default. Use a non-empty item value or return a non-empty string from `itemToStringValue`. Use `null` for an option that clears the selection.");
 }
 
 // packages/ui/build-module/form/select-control/item.mjs
-const Item = (0, import_element.forwardRef)(function UnforwardedItem(props, ref) {
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Item$1, {
+const Item = (0, import__wp_global_wp$17.forwardRef)(function UnforwardedItem(props, ref) {
+	return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Item$1, {
 		ref,
 		...props
 	});
@@ -31444,19 +31444,19 @@ const Item = (0, import_element.forwardRef)(function UnforwardedItem(props, ref)
 /**
 * The trigger button for a `SelectControl`.
 */
-const Trigger = (0, import_element.forwardRef)(function UnforwardedTrigger(props, ref) {
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Trigger$1, {
+const Trigger = (0, import__wp_global_wp$17.forwardRef)(function UnforwardedTrigger(props, ref) {
+	return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Trigger$1, {
 		ref,
 		...props
 	});
 });
 
 // packages/ui/build-module/form/select-control/select-control.mjs
-const DEFAULT_TRIGGER = /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Trigger, {});
+const DEFAULT_TRIGGER = /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Trigger, {});
 /**
 * A complete select field with integrated label and description.
 */
-const SelectControl$1 = (0, import_element.forwardRef)(function UnforwardedSelectControl({ className, children, items, label, description, details, hideLabelFromVision, placeholder, popupWidth = "content", size = "default", trigger, ...restProps }, ref) {
+const SelectControl$1 = (0, import__wp_global_wp$17.forwardRef)(function UnforwardedSelectControl({ className, children, items, label, description, details, hideLabelFromVision, placeholder, popupWidth = "content", size = "default", trigger, ...restProps }, ref) {
 	warnSelectControlProps(items, restProps.itemToStringValue);
 	const triggerElement = useRender({
 		render: trigger ?? DEFAULT_TRIGGER,
@@ -31466,28 +31466,28 @@ const SelectControl$1 = (0, import_element.forwardRef)(function UnforwardedSelec
 			size
 		}
 	});
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Root$1, {
+	return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(Root$1, {
 		className,
 		children: [
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Label, {
+			/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Label, {
 				hideFromVision: hideLabelFromVision,
 				children: label
 			}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Root, {
+			/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(Root, {
 				items,
 				...restProps,
-				children: [triggerElement, /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Popup, {
+				children: [triggerElement, /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Popup, {
 					width: popupWidth,
-					children: children !== void 0 ? children : items?.map((item) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Item, {
+					children: children !== void 0 ? children : items?.map((item) => /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(Item, {
 						value: item,
 						label: item.label,
 						disabled: item.disabled,
-						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ItemLabel, { children: item.label }), item.description ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ItemDescription, { children: item.description }) : null]
+						children: [/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(ItemLabel, { children: item.label }), item.description ? /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(ItemDescription, { children: item.description }) : null]
 					}, item.value ?? "null"))
 				})]
 			}),
-			description && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Description, { children: description }),
-			details && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Details, { children: details })
+			description && /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Description, { children: description }),
+			details && /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Details, { children: details })
 		]
 	});
 });
@@ -31540,20 +31540,20 @@ const SelectControl$2 = Object.assign(SelectControl$1, {
 /**
 * A complete textarea field with integrated label and description.
 */
-const TextareaControl = (0, import_element.forwardRef)(function UnforwardedTextareaControl({ className, label, description, details, hideLabelFromVision, ...restProps }, ref) {
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Root$1, {
+const TextareaControl = (0, import__wp_global_wp$17.forwardRef)(function UnforwardedTextareaControl({ className, label, description, details, hideLabelFromVision, ...restProps }, ref) {
+	return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(Root$1, {
 		className,
 		children: [
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Label, {
+			/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Label, {
 				hideFromVision: hideLabelFromVision,
 				children: label
 			}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Textarea$1, {
+			/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Textarea$1, {
 				ref,
 				...restProps
 			}),
-			description && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Description, { children: description }),
-			details && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Details, { children: details })
+			description && /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Description, { children: description }),
+			details && /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Details, { children: details })
 		]
 	});
 });
@@ -31570,15 +31570,15 @@ const TextareaControl = (0, import_element.forwardRef)(function UnforwardedTexta
 * control doesn't reveal its messages, unless the user has left it with a
 * value before.
 */
-const ValidatedInputControl = (0, import_element.forwardRef)(function UnforwardedValidatedInputControl({ required, markWhenOptional, customValidity, ...restProps }, forwardedRef) {
-	const validityTargetRef = (0, import_element.useRef)(null);
-	const mergedRefs = (0, import_compose.useMergeRefs)([forwardedRef, validityTargetRef]);
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ControlWithError, {
+const ValidatedInputControl = (0, import__wp_global_wp$17.forwardRef)(function UnforwardedValidatedInputControl({ required, markWhenOptional, customValidity, ...restProps }, forwardedRef) {
+	const validityTargetRef = (0, import__wp_global_wp$17.useRef)(null);
+	const mergedRefs = (0, import__wp_global_wp$14.useMergeRefs)([forwardedRef, validityTargetRef]);
+	return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(ControlWithError, {
 		required,
 		markWhenOptional,
 		customValidity,
 		getValidityTarget: () => validityTargetRef.current,
-		children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(InputControl, {
+		children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(InputControl, {
 			ref: mergedRefs,
 			...restProps
 		})
@@ -31597,15 +31597,15 @@ const ValidatedInputControl = (0, import_element.forwardRef)(function Unforwarde
 * control doesn't reveal its messages, unless the user has left it with a
 * value before.
 */
-const ValidatedTextareaControl = (0, import_element.forwardRef)(function UnforwardedValidatedTextareaControl({ required, markWhenOptional, customValidity, ...restProps }, forwardedRef) {
-	const validityTargetRef = (0, import_element.useRef)(null);
-	const mergedRefs = (0, import_compose.useMergeRefs)([forwardedRef, validityTargetRef]);
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ControlWithError, {
+const ValidatedTextareaControl = (0, import__wp_global_wp$17.forwardRef)(function UnforwardedValidatedTextareaControl({ required, markWhenOptional, customValidity, ...restProps }, forwardedRef) {
+	const validityTargetRef = (0, import__wp_global_wp$17.useRef)(null);
+	const mergedRefs = (0, import__wp_global_wp$14.useMergeRefs)([forwardedRef, validityTargetRef]);
+	return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(ControlWithError, {
 		required,
 		markWhenOptional,
 		customValidity,
 		getValidityTarget: () => validityTargetRef.current,
-		children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(TextareaControl, {
+		children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(TextareaControl, {
 			ref: mergedRefs,
 			...restProps
 		})
@@ -31752,35 +31752,35 @@ const Breadcrumbs = ({ items }) => {
 		const invalidItem = precedingItems.find((item) => !item.to);
 		if (invalidItem) throw new Error(`Breadcrumbs: item "${invalidItem.label}" is missing a \`to\` prop. All items except the last one must have a \`to\` prop.`);
 	}
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("nav", {
-		"aria-label": (0, import_i18n._x)("Breadcrumbs", "aria label"),
-		children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Stack, {
-			render: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("ul", {}),
+	return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("nav", {
+		"aria-label": (0, import__wp_global_wp$16._x)("Breadcrumbs", "aria label"),
+		children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(Stack, {
+			render: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("ul", {}),
 			direction: "row",
 			align: "center",
 			className: style_module_default$2.list,
-			children: [precedingItems.map((item, index) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("li", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Text$1, {
+			children: [precedingItems.map((item, index) => /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)("li", { children: [/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Text$1, {
 				variant: "body-lg",
-				render: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Link, {
+				render: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Link, {
 					tone: "neutral",
-					render: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Link$1, { to: item.to })
+					render: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Link$1, { to: item.to })
 				}),
 				children: item.label
-			}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Text$1, {
+			}), /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Text$1, {
 				variant: "body-lg",
 				"aria-hidden": "true",
 				className: style_module_default$2.separator,
 				children: "/"
-			})] }, index)), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("li", { children: lastItem.to ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Text$1, {
+			})] }, index)), /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("li", { children: lastItem.to ? /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Text$1, {
 				variant: "body-lg",
-				render: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Link, {
+				render: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Link, {
 					tone: "neutral",
-					render: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Link$1, { to: lastItem.to })
+					render: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Link$1, { to: lastItem.to })
 				}),
 				children: lastItem.label
-			}) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Text$1, {
+			}) : /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Text$1, {
 				variant: "heading-lg",
-				render: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("h1", {}),
+				render: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("h1", {}),
 				className: style_module_default$2.current,
 				children: lastItem.label
 			}) })]
@@ -31789,8 +31789,8 @@ const Breadcrumbs = ({ items }) => {
 };
 
 // packages/admin-ui/build-module/navigable-region/index.mjs
-const NavigableRegion = (0, import_element.forwardRef)(({ children, className, ariaLabel, as: Tag = "div", ...props }, ref) => {
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Tag, {
+const NavigableRegion = (0, import__wp_global_wp$17.forwardRef)(({ children, className, ariaLabel, as: Tag = "div", ...props }, ref) => {
+	return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Tag, {
 		ref,
 		className: clsx("admin-ui-navigable-region", className),
 		"aria-label": ariaLabel,
@@ -31919,7 +31919,7 @@ var style_module_default$1 = {
 *
 * Internal to the package: configured through the `Page` `navigation` prop.
 */
-const Navigation = ({ items, currentHref, ariaLabel = (0, import_i18n.__)("Sections"), linkComponent, className }) => {
+const Navigation = ({ items, currentHref, ariaLabel = (0, import__wp_global_wp$16.__)("Sections"), linkComponent, className }) => {
 	if (!items.length) return null;
 	const LinkComponent = linkComponent ?? "a";
 	{
@@ -31928,24 +31928,24 @@ const Navigation = ({ items, currentHref, ariaLabel = (0, import_i18n.__)("Secti
 		const duplicate = items.find((item, index) => items.findIndex((other) => other.href === item.href) !== index);
 		if (duplicate) throw new Error(`Navigation: duplicate \`href\` "${duplicate.href}". Each item must have a unique \`href\` so a single item receives \`aria-current="page"\`.`);
 	}
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("nav", {
+	return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("nav", {
 		"aria-label": ariaLabel,
 		className,
-		children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Stack, {
-			render: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("ul", { role: "list" }),
+		children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Stack, {
+			render: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("ul", { role: "list" }),
 			direction: "row",
 			align: "center",
 			gap: "md",
 			className: style_module_default$1.list,
-			children: items.map((item) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("li", {
+			children: items.map((item) => /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("li", {
 				className: style_module_default$1.li,
-				children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Text$1, {
+				children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Text$1, {
 					variant: "body-md",
 					className: style_module_default$1.item,
-					render: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Link, {
+					render: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Link, {
 						variant: "unstyled",
 						"aria-current": item.href === currentHref ? "page" : void 0,
-						render: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(LinkComponent, { href: item.href })
+						render: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(LinkComponent, { href: item.href })
 					}),
 					children: item.label
 				})
@@ -31954,14 +31954,14 @@ const Navigation = ({ items, currentHref, ariaLabel = (0, import_i18n.__)("Secti
 	});
 };
 
-// \0wp-global:@wordpress/components
-var require_components = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+// \0wp-global:wp.components
+var require__wp_global_wp$12 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	module.exports = window.wp.components;
 }));
 
 // packages/admin-ui/build-module/page/sidebar-toggle-slot.mjs
-var import_components = require_components();
-const { Fill: SidebarToggleFill, Slot: SidebarToggleSlot } = (0, import_components.createSlotFill)("SidebarToggle");
+var import__wp_global_wp$12 = require__wp_global_wp$12();
+const { Fill: SidebarToggleFill, Slot: SidebarToggleSlot } = (0, import__wp_global_wp$12.createSlotFill)("SidebarToggle");
 
 // packages/admin-ui/build-module/page/style.module.css.mjs
 const STYLE_HASH_ATTRIBUTE = "data-wp-hash";
@@ -32086,41 +32086,41 @@ var style_module_default = {
 function Header$2({ headingLevel = 1, breadcrumbs, badges, visual, title, subTitle, actions, navigation, components, showSidebarToggle = true }) {
 	const HeadingTag = `h${headingLevel}`;
 	const hasNavigation = !!navigation?.items?.length;
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Stack, {
+	return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(Stack, {
 		direction: "column",
 		className: clsx(style_module_default.header, hasNavigation && style_module_default["has-navigation"]),
 		children: [
-			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Stack, {
+			/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(Stack, {
 				className: style_module_default["header-content"],
 				direction: "row",
 				gap: "sm",
 				justify: "space-between",
-				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Stack, {
+				children: [/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(Stack, {
 					direction: "row",
 					gap: "sm",
 					align: "center",
 					justify: "start",
 					className: style_module_default["header-lockup"],
 					children: [
-						showSidebarToggle && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SidebarToggleSlot, {
+						showSidebarToggle && /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(SidebarToggleSlot, {
 							bubblesVirtually: true,
 							className: style_module_default["sidebar-toggle-slot"]
 						}),
-						visual && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+						visual && /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("div", {
 							className: style_module_default["header-visual"],
 							"aria-hidden": "true",
 							children: visual
 						}),
-						title && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Text$1, {
+						title && /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Text$1, {
 							className: style_module_default["header-title"],
-							render: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(HeadingTag, {}),
+							render: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(HeadingTag, {}),
 							variant: "heading-lg",
 							children: title
 						}),
 						breadcrumbs,
 						badges
 					]
-				}), actions && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Stack, {
+				}), actions && /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Stack, {
 					align: "center",
 					className: style_module_default["header-actions"],
 					direction: "row",
@@ -32128,13 +32128,13 @@ function Header$2({ headingLevel = 1, breadcrumbs, badges, visual, title, subTit
 					children: actions
 				})]
 			}),
-			subTitle && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Text$1, {
-				render: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {}),
+			subTitle && /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Text$1, {
+				render: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("p", {}),
 				variant: "body-md",
 				className: style_module_default["header-subtitle"],
 				children: subTitle
 			}),
-			hasNavigation && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Navigation, {
+			hasNavigation && /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Navigation, {
 				...navigation,
 				linkComponent: components?.link,
 				className: style_module_default["header-navigation"]
@@ -32151,10 +32151,10 @@ function Header$2({ headingLevel = 1, breadcrumbs, badges, visual, title, subTit
 */
 function Page({ headingLevel, breadcrumbs, badges, visual, title, subTitle, children, className, actions, navigation, components, ariaLabel, hasPadding = false, showSidebarToggle = true }) {
 	const classes = clsx(style_module_default.page, className);
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(NavigableRegion, {
+	return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(NavigableRegion, {
 		className: classes,
 		ariaLabel: ariaLabel ?? (typeof title === "string" ? title : ""),
-		children: [(title || breadcrumbs || badges || actions || visual || !!navigation?.items?.length) && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Header$2, {
+		children: [(title || breadcrumbs || badges || actions || visual || !!navigation?.items?.length) && /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Header$2, {
 			headingLevel,
 			breadcrumbs,
 			badges,
@@ -32165,7 +32165,7 @@ function Page({ headingLevel, breadcrumbs, badges, visual, title, subTitle, chil
 			navigation,
 			components,
 			showSidebarToggle
-		}), hasPadding ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+		}), hasPadding ? /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("div", {
 			className: clsx(style_module_default.content, style_module_default["has-padding"]),
 			children
 		}) : children]
@@ -32173,28 +32173,28 @@ function Page({ headingLevel, breadcrumbs, badges, visual, title, subTitle, chil
 }
 Page.SidebarToggleFill = SidebarToggleFill;
 
-// \0wp-global:@wordpress/core-data
-var require_core_data = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+// \0wp-global:wp.coreData
+var require__wp_global_wp$11 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	module.exports = window.wp.coreData;
 }));
 
-// \0wp-global:@wordpress/data
-var require_data = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+// \0wp-global:wp.data
+var require__wp_global_wp$10 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	module.exports = window.wp.data;
 }));
 
-// \0wp-global:@wordpress/editor
-var require_editor = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+// \0wp-global:wp.editor
+var require__wp_global_wp$9 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	module.exports = window.wp.editor;
 }));
 
-// \0wp-global:@wordpress/html-entities
-var require_html_entities = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+// \0wp-global:wp.htmlEntities
+var require__wp_global_wp$8 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	module.exports = window.wp.htmlEntities;
 }));
 
 // packages/media-editor/build-module/components/media-editor-provider/index.mjs
-const MediaEditorContext = (0, import_element.createContext)(void 0);
+const MediaEditorContext = (0, import__wp_global_wp$17.createContext)(void 0);
 function MediaEditorProvider({ value, onChange, settings = {}, children }) {
 	const contextValue = {
 		media: value,
@@ -32202,7 +32202,7 @@ function MediaEditorProvider({ value, onChange, settings = {}, children }) {
 		fields: settings.fields || [],
 		form: settings.form
 	};
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(MediaEditorContext.Provider, {
+	return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(MediaEditorContext.Provider, {
 		value: contextValue,
 		children
 	});
@@ -32215,7 +32215,7 @@ function MediaEditorProvider({ value, onChange, settings = {}, children }) {
 * @return MediaEditorContextValue value with media, onChange, and fields, etc.
 */
 function useMediaEditorContext() {
-	const context = (0, import_element.useContext)(MediaEditorContext);
+	const context = (0, import__wp_global_wp$17.useContext)(MediaEditorContext);
 	if (!context) throw new Error("useMediaEditorContext must be used within MediaEditorProvider");
 	return context;
 }
@@ -32268,11 +32268,11 @@ const COPY_RESULT_ICONS = {
 * @param text The text to copy.
 */
 function useCopyWithFeedback(text) {
-	const [feedback, setFeedback] = (0, import_element.useState)({
+	const [feedback, setFeedback] = (0, import__wp_global_wp$17.useState)({
 		result: "idle",
 		id: 0
 	});
-	(0, import_element.useEffect)(() => {
+	(0, import__wp_global_wp$17.useEffect)(() => {
 		if (feedback.result === "idle") return;
 		const timeoutId = setTimeout(() => setFeedback({
 			result: "idle",
@@ -32287,7 +32287,7 @@ function useCopyWithFeedback(text) {
 		}));
 		speak(message);
 	}
-	const ref = (0, import_compose.useCopyToClipboard)(text, () => report("copied", (0, import_i18n.__)("Copied URL to clipboard.")), () => report("error", (0, import_i18n.__)("Couldn't copy URL to clipboard.")));
+	const ref = (0, import__wp_global_wp$14.useCopyToClipboard)(text, () => report("copied", (0, import__wp_global_wp$16.__)("Copied URL to clipboard.")), () => report("error", (0, import__wp_global_wp$16.__)("Couldn't copy URL to clipboard.")));
 	return {
 		result: feedback.result,
 		ref
@@ -32295,69 +32295,69 @@ function useCopyWithFeedback(text) {
 }
 function MediaPreviewFileActions({ mediaUrl }) {
 	const { result, ref } = useCopyWithFeedback(mediaUrl);
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_components.Button, {
+	return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(import__wp_global_ReactJSXRuntime.Fragment, { children: [/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$12.Button, {
 		__next40pxDefaultSize: true,
 		variant: "primary",
 		href: mediaUrl,
 		target: "_blank",
 		download: true,
 		icon: download_default,
-		children: (0, import_i18n.__)("Download")
-	}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_components.Button, {
+		children: (0, import__wp_global_wp$16.__)("Download")
+	}), /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$12.Button, {
 		__next40pxDefaultSize: true,
 		variant: "secondary",
 		ref,
 		icon: COPY_RESULT_ICONS[result],
-		children: (0, import_i18n.__)("Copy URL")
+		children: (0, import__wp_global_wp$16.__)("Copy URL")
 	})] });
 }
 function MediaPreviewFileInfo({ mediaUrl, fileName, fileDetails }) {
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Root$6, { children: [
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Icon$2, { icon: folder_default }),
-		!!fileName && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Title$1, {
+	return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(Root$6, { children: [
+		/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Icon$2, { icon: folder_default }),
+		!!fileName && /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Title$1, {
 			className: "media-editor-preview__file-name",
 			children: fileName
 		}),
-		!!fileDetails && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Description$2, { children: fileDetails }),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Actions$1, {
+		!!fileDetails && /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Description$2, { children: fileDetails }),
+		/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Actions$1, {
 			className: "media-editor-preview__actions",
-			children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(MediaPreviewFileActions, { mediaUrl })
+			children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(MediaPreviewFileActions, { mediaUrl })
 		})
 	] });
 }
 function MediaPreviewContent({ previewType, mediaUrl, altText, displayTitle, fileName, fileDetails, onLoad, onError, loadingState }) {
 	switch (previewType) {
-		case "image": return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("img", {
+		case "image": return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("img", {
 			className: loadingState === "loaded" ? "loaded" : "",
 			src: mediaUrl,
 			alt: altText || "",
 			onLoad,
 			onError
 		});
-		case "video": return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("video", {
+		case "video": return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("video", {
 			src: mediaUrl,
 			controls: true,
 			onError,
 			children: displayTitle
 		});
-		case "audio": return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("audio", {
+		case "audio": return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("audio", {
 			src: mediaUrl,
 			controls: true,
 			onError,
 			children: displayTitle
 		});
-		case "pdf": return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("object", {
+		case "pdf": return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("object", {
 			className: "media-editor-preview__pdf",
 			data: `${mediaUrl}#view=Fit&zoom=page-fit`,
 			type: "application/pdf",
-			"aria-label": (0, import_i18n.__)("Embed of the selected PDF file."),
-			children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(MediaPreviewFileInfo, {
+			"aria-label": (0, import__wp_global_wp$16.__)("Embed of the selected PDF file."),
+			children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(MediaPreviewFileInfo, {
 				mediaUrl,
 				fileName,
 				fileDetails
 			})
 		});
-		default: return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(MediaPreviewFileInfo, {
+		default: return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(MediaPreviewFileInfo, {
 			mediaUrl,
 			fileName,
 			fileDetails
@@ -32372,46 +32372,46 @@ function MediaPreviewContent({ previewType, mediaUrl, altText, displayTitle, fil
 * @return The MediaPreview component.
 */
 function MediaPreview(props) {
-	const [loadingState, setLoadingState] = (0, import_element.useState)("loading");
+	const [loadingState, setLoadingState] = (0, import__wp_global_wp$17.useState)("loading");
 	const { media, fields } = useMediaEditorContext();
 	const { source_url: mediaUrl, mime_type: mimeType, alt_text: altText, title } = media || {};
 	const mediaType = getMediaTypeFromMimeType(mimeType);
 	const previewType = mimeType === "application/pdf" && window.navigator.pdfViewerEnabled ? "pdf" : mediaType.type;
-	if (!mediaUrl) return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+	if (!mediaUrl) return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("div", {
 		className: "media-editor-preview media-editor-preview--empty is-placeholder",
-		children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Root$6, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Icon$2, { icon: folder_default }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Title$1, { children: (0, import_i18n.__)("No media file available.") })] })
+		children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(Root$6, { children: [/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Icon$2, { icon: folder_default }), /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Title$1, { children: (0, import__wp_global_wp$16.__)("No media file available.") })] })
 	});
 	const displayTitle = typeof title === "string" ? title : title?.rendered || title?.raw;
 	const fileName = media && getFieldValue$1(fields, "filename", media) || displayTitle;
 	const fileSize = media ? getFieldValue$1(fields, "filesize", media) : "";
-	const fileDetails = mimeType && fileSize ? (0, import_i18n.sprintf)(
+	const fileDetails = mimeType && fileSize ? (0, import__wp_global_wp$16.sprintf)(
 		/** translators: 1: File type, e.g. "application/zip". 2: File size, e.g. "2.4 MB". */
-		(0, import_i18n._x)("%1$s · %2$s", "file type and size"),
+		(0, import__wp_global_wp$16._x)("%1$s · %2$s", "file type and size"),
 		mimeType,
 		fileSize
 	) : mimeType || fileSize;
-	if (loadingState === "error") return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+	if (loadingState === "error") return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("div", {
 		className: "media-editor-preview media-editor-preview--error is-placeholder",
-		children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Root$6, { children: [
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Icon$2, { icon: folder_default }),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Title$1, { children: (0, import_i18n.__)("Failed to load media file.") }),
-			!!fileName && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Description$2, {
+		children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(Root$6, { children: [
+			/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Icon$2, { icon: folder_default }),
+			/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Title$1, { children: (0, import__wp_global_wp$16.__)("Failed to load media file.") }),
+			!!fileName && /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Description$2, {
 				className: "media-editor-preview__file-name",
 				children: fileName
 			}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Actions$1, {
+			/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Actions$1, {
 				className: "media-editor-preview__actions",
-				children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(MediaPreviewFileActions, { mediaUrl })
+				children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(MediaPreviewFileActions, { mediaUrl })
 			})
 		] })
 	});
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+	return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)("div", {
 		...props,
 		className: clsx("media-editor-preview", `media-editor-preview--${previewType}`, { "is-placeholder": previewType === "application" }),
-		children: [previewType === "image" && loadingState === "loading" && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+		children: [previewType === "image" && loadingState === "loading" && /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("div", {
 			className: "media-editor-preview__spinner",
-			children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_components.Spinner, {})
-		}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(MediaPreviewContent, {
+			children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$12.Spinner, {})
+		}), /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(MediaPreviewContent, {
 			previewType,
 			mediaUrl,
 			altText,
@@ -32447,12 +32447,12 @@ const OPERATOR_NOT_CONTAINS = "notContains";
 const OPERATOR_STARTS_WITH = "startsWith";
 const OPERATOR_NOT_ON = "notOn";
 const sortLabels = {
-	asc: (0, import_i18n.__)("Sort ascending"),
-	desc: (0, import_i18n.__)("Sort descending")
+	asc: (0, import__wp_global_wp$16.__)("Sort ascending"),
+	desc: (0, import__wp_global_wp$16.__)("Sort descending")
 };
 
-// \0wp-global:@wordpress/keycodes
-var require_keycodes = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+// \0wp-global:wp.keycodes
+var require__wp_global_wp$7 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	module.exports = window.wp.keycodes;
 }));
 
@@ -32462,10 +32462,10 @@ var require_keycodes = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 * table layout sets it for the cells of its columns. Elsewhere values keep
 * their own layout, so the same render works in every layout.
 */
-const TruncateValuesContext = (0, import_element.createContext)(false);
+const TruncateValuesContext = (0, import__wp_global_wp$17.createContext)(false);
 function useIsClamped(element, isExpanded, content) {
-	const [isClamped, setIsClamped] = (0, import_element.useState)(false);
-	(0, import_compose.useIsomorphicLayoutEffect)(() => {
+	const [isClamped, setIsClamped] = (0, import__wp_global_wp$17.useState)(false);
+	(0, import__wp_global_wp$14.useIsomorphicLayoutEffect)(() => {
 		if (!element || isExpanded) return;
 		const measure = () => setIsClamped(element.scrollHeight > element.clientHeight);
 		measure();
@@ -32485,26 +32485,26 @@ function useIsClamped(element, isExpanded, content) {
 * `TruncateValuesContext`, it renders the value as is.
 */
 function TruncatedValue({ children }) {
-	const shouldTruncate = (0, import_element.useContext)(TruncateValuesContext);
-	const [element, setElement] = (0, import_element.useState)(null);
-	const [isExpanded, setIsExpanded] = (0, import_element.useState)(false);
+	const shouldTruncate = (0, import__wp_global_wp$17.useContext)(TruncateValuesContext);
+	const [element, setElement] = (0, import__wp_global_wp$17.useState)(null);
+	const [isExpanded, setIsExpanded] = (0, import__wp_global_wp$17.useState)(false);
 	const isClamped = useIsClamped(element, isExpanded, children);
-	const id = (0, import_element.useId)();
-	if (!shouldTruncate) return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_jsx_runtime.Fragment, { children });
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+	const id = (0, import__wp_global_wp$17.useId)();
+	if (!shouldTruncate) return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_ReactJSXRuntime.Fragment, { children });
+	return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)("div", {
 		className: "dataviews-truncated-value",
-		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+		children: [/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("div", {
 			ref: setElement,
 			id,
 			className: clsx("dataviews-truncated-value__text", { "is-expanded": isExpanded }),
 			children
-		}), (isClamped || isExpanded) && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+		}), (isClamped || isExpanded) && /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("button", {
 			type: "button",
 			className: "dataviews-truncated-value__toggle",
 			"aria-expanded": isExpanded,
 			"aria-controls": id,
 			onClick: () => setIsExpanded(!isExpanded),
-			children: isExpanded ? (0, import_i18n.__)("Show less") : (0, import_i18n.__)("Show more")
+			children: isExpanded ? (0, import__wp_global_wp$16.__)("Show less") : (0, import__wp_global_wp$16.__)("Show more")
 		})]
 	});
 }
@@ -32513,9 +32513,9 @@ function TruncatedValue({ children }) {
 const EMPTY_ARRAY = [];
 function useElements({ elements, getElements }) {
 	const staticElements = Array.isArray(elements) && elements.length > 0 ? elements : EMPTY_ARRAY;
-	const [records, setRecords] = (0, import_element.useState)(staticElements);
-	const [isLoading, setIsLoading] = (0, import_element.useState)(false);
-	(0, import_element.useEffect)(() => {
+	const [records, setRecords] = (0, import__wp_global_wp$17.useState)(staticElements);
+	const [isLoading, setIsLoading] = (0, import__wp_global_wp$17.useState)(false);
+	(0, import__wp_global_wp$17.useEffect)(() => {
 		if (!getElements) {
 			setRecords(staticElements);
 			return;
@@ -32589,8 +32589,8 @@ var require_es6 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	};
 }));
 
-// \0wp-global:@wordpress/date
-var require_date = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+// \0wp-global:wp.date
+var require__wp_global_wp$6 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	module.exports = window.wp.date;
 }));
 
@@ -32616,10 +32616,10 @@ function parseTime(value) {
 }
 
 // packages/dataviews/build-module/utils/operators.mjs
-var import_date = require_date();
+var import__wp_global_wp$11 = require__wp_global_wp$6();
 const filterTextWrappers = {
-	Name: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "dataviews-filters__summary-filter-text-name" }),
-	Value: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "dataviews-filters__summary-filter-text-value" })
+	Name: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("span", { className: "dataviews-filters__summary-filter-text-name" }),
+	Value: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("span", { className: "dataviews-filters__summary-filter-text-value" })
 };
 /**
 * Reduces a value and the value it is compared against to numbers. The filter
@@ -32638,7 +32638,7 @@ const filterTextWrappers = {
 function toComparableTemporals(fieldValue, filterValue) {
 	const filterTime = parseTime(filterValue);
 	if (filterTime !== null) return [parseTime(fieldValue) ?? NaN, filterTime];
-	return [(0, import_date.getDate)(fieldValue).getTime(), (0, import_date.getDate)(filterValue).getTime()];
+	return [(0, import__wp_global_wp$11.getDate)(fieldValue).getTime(), (0, import__wp_global_wp$11.getDate)(filterValue).getTime()];
 }
 /**
 * Calculates a date offset from now.
@@ -32657,13 +32657,13 @@ function getRelativeDate(value, unit) {
 	}
 }
 const isNoneOperatorDefinition = {
-	label: (0, import_i18n.__)(
+	label: (0, import__wp_global_wp$16.__)(
 		/** translators: DataViews operator name */
 		"Is none of"
 	),
-	filterText: (filter, activeElements) => (0, import_element.createInterpolateElement)((0, import_i18n.sprintf)(
+	filterText: (filter, activeElements) => (0, import__wp_global_wp$17.createInterpolateElement)((0, import__wp_global_wp$16.sprintf)(
 		/** translators: 1: Filter name (e.g. "Author"). 2: Filter value (e.g. "Admin"): "Author is none of: Admin, Editor". */
-		(0, import_i18n.__)("<Name>%1$s is none of: </Name><Value>%2$s</Value>"),
+		(0, import__wp_global_wp$16.__)("<Name>%1$s is none of: </Name><Value>%2$s</Value>"),
 		filter.name,
 		activeElements.map((element) => element.label).join(", ")
 	), filterTextWrappers),
@@ -32679,13 +32679,13 @@ const isNoneOperatorDefinition = {
 const OPERATORS = [
 	{
 		name: OPERATOR_IS_ANY,
-		label: (0, import_i18n.__)(
+		label: (0, import__wp_global_wp$16.__)(
 			/** translators: DataViews operator name */
 			"Includes"
 		),
-		filterText: (filter, activeElements) => (0, import_element.createInterpolateElement)((0, import_i18n.sprintf)(
+		filterText: (filter, activeElements) => (0, import__wp_global_wp$17.createInterpolateElement)((0, import__wp_global_wp$16.sprintf)(
 			/** translators: 1: Filter name (e.g. "Author"). 2: Filter value (e.g. "Admin"): "Author is any: Admin, Editor". */
-			(0, import_i18n.__)("<Name>%1$s includes: </Name><Value>%2$s</Value>"),
+			(0, import__wp_global_wp$16.__)("<Name>%1$s includes: </Name><Value>%2$s</Value>"),
 			filter.name,
 			activeElements.map((element) => element.label).join(", ")
 		), filterTextWrappers),
@@ -32704,13 +32704,13 @@ const OPERATORS = [
 	},
 	{
 		name: OPERATOR_IS_ALL,
-		label: (0, import_i18n.__)(
+		label: (0, import__wp_global_wp$16.__)(
 			/** translators: DataViews operator name */
 			"Includes all"
 		),
-		filterText: (filter, activeElements) => (0, import_element.createInterpolateElement)((0, import_i18n.sprintf)(
+		filterText: (filter, activeElements) => (0, import__wp_global_wp$17.createInterpolateElement)((0, import__wp_global_wp$16.sprintf)(
 			/** translators: 1: Filter name (e.g. "Author"). 2: Filter value (e.g. "Admin"): "Author includes all: Admin, Editor". */
-			(0, import_i18n.__)("<Name>%1$s includes all: </Name><Value>%2$s</Value>"),
+			(0, import__wp_global_wp$16.__)("<Name>%1$s includes all: </Name><Value>%2$s</Value>"),
 			filter.name,
 			activeElements.map((element) => element.label).join(", ")
 		), filterTextWrappers),
@@ -32728,13 +32728,13 @@ const OPERATORS = [
 	},
 	{
 		name: OPERATOR_BETWEEN,
-		label: (0, import_i18n.__)(
+		label: (0, import__wp_global_wp$16.__)(
 			/** translators: DataViews operator name */
 			"Between (inc)"
 		),
-		filterText: (filter, activeElements) => (0, import_element.createInterpolateElement)((0, import_i18n.sprintf)(
+		filterText: (filter, activeElements) => (0, import__wp_global_wp$17.createInterpolateElement)((0, import__wp_global_wp$16.sprintf)(
 			/** translators: 1: Filter name (e.g. "Item count"). 2: Filter value min. 3: Filter value max. e.g.: "Item count between (inc): 10 and 180". */
-			(0, import_i18n.__)("<Name>%1$s between (inc): </Name><Value>%2$s and %3$s</Value>"),
+			(0, import__wp_global_wp$16.__)("<Name>%1$s between (inc): </Name><Value>%2$s and %3$s</Value>"),
 			filter.name,
 			activeElements[0].label[0],
 			activeElements[0].label[1]
@@ -32754,52 +32754,52 @@ const OPERATORS = [
 	},
 	{
 		name: OPERATOR_IN_THE_PAST,
-		label: (0, import_i18n.__)(
+		label: (0, import__wp_global_wp$16.__)(
 			/** translators: DataViews operator name */
 			"In the past"
 		),
-		filterText: (filter, activeElements) => (0, import_element.createInterpolateElement)((0, import_i18n.sprintf)(
+		filterText: (filter, activeElements) => (0, import__wp_global_wp$17.createInterpolateElement)((0, import__wp_global_wp$16.sprintf)(
 			/** translators: 1: Filter name (e.g. "Date"). 2: Filter value (e.g. "7 days"): "Date is in the past: 7 days". */
-			(0, import_i18n.__)("<Name>%1$s is in the past: </Name><Value>%2$s</Value>"),
+			(0, import__wp_global_wp$16.__)("<Name>%1$s is in the past: </Name><Value>%2$s</Value>"),
 			filter.name,
 			`${activeElements[0].value.value} ${activeElements[0].value.unit}`
 		), filterTextWrappers),
 		filter(item, field, filterValue) {
 			if (filterValue?.value === void 0 || filterValue?.unit === void 0) return true;
 			const targetDate = getRelativeDate(filterValue.value, filterValue.unit);
-			const fieldValue = (0, import_date.getDate)(field.getValue({ item }));
+			const fieldValue = (0, import__wp_global_wp$11.getDate)(field.getValue({ item }));
 			return fieldValue >= targetDate && fieldValue <= /* @__PURE__ */ new Date();
 		},
 		selection: "custom"
 	},
 	{
 		name: OPERATOR_OVER,
-		label: (0, import_i18n.__)(
+		label: (0, import__wp_global_wp$16.__)(
 			/** translators: DataViews operator name */
 			"Over"
 		),
-		filterText: (filter, activeElements) => (0, import_element.createInterpolateElement)((0, import_i18n.sprintf)(
+		filterText: (filter, activeElements) => (0, import__wp_global_wp$17.createInterpolateElement)((0, import__wp_global_wp$16.sprintf)(
 			/** translators: 1: Filter name (e.g. "Date"). 2: Filter value (e.g. "7 days"): "Date is over: 7 days". */
-			(0, import_i18n.__)("<Name>%1$s is over: </Name><Value>%2$s</Value>"),
+			(0, import__wp_global_wp$16.__)("<Name>%1$s is over: </Name><Value>%2$s</Value>"),
 			filter.name,
 			`${activeElements[0].value.value} ${activeElements[0].value.unit}`
 		), filterTextWrappers),
 		filter(item, field, filterValue) {
 			if (filterValue?.value === void 0 || filterValue?.unit === void 0) return true;
 			const targetDate = getRelativeDate(filterValue.value, filterValue.unit);
-			return (0, import_date.getDate)(field.getValue({ item })) < targetDate;
+			return (0, import__wp_global_wp$11.getDate)(field.getValue({ item })) < targetDate;
 		},
 		selection: "custom"
 	},
 	{
 		name: "is",
-		label: (0, import_i18n.__)(
+		label: (0, import__wp_global_wp$16.__)(
 			/** translators: DataViews operator name */
 			"Is"
 		),
-		filterText: (filter, activeElements) => (0, import_element.createInterpolateElement)((0, import_i18n.sprintf)(
+		filterText: (filter, activeElements) => (0, import__wp_global_wp$17.createInterpolateElement)((0, import__wp_global_wp$16.sprintf)(
 			/** translators: 1: Filter name (e.g. "Author"). 2: Filter value (e.g. "Admin"): "Author is: Admin". */
-			(0, import_i18n.__)("<Name>%1$s is: </Name><Value>%2$s</Value>"),
+			(0, import__wp_global_wp$16.__)("<Name>%1$s is: </Name><Value>%2$s</Value>"),
 			filter.name,
 			activeElements[0].label
 		), filterTextWrappers),
@@ -32810,13 +32810,13 @@ const OPERATORS = [
 	},
 	{
 		name: OPERATOR_IS_NOT,
-		label: (0, import_i18n.__)(
+		label: (0, import__wp_global_wp$16.__)(
 			/** translators: DataViews operator name */
 			"Is not"
 		),
-		filterText: (filter, activeElements) => (0, import_element.createInterpolateElement)((0, import_i18n.sprintf)(
+		filterText: (filter, activeElements) => (0, import__wp_global_wp$17.createInterpolateElement)((0, import__wp_global_wp$16.sprintf)(
 			/** translators: 1: Filter name (e.g. "Author"). 2: Filter value (e.g. "Admin"): "Author is not: Admin". */
-			(0, import_i18n.__)("<Name>%1$s is not: </Name><Value>%2$s</Value>"),
+			(0, import__wp_global_wp$16.__)("<Name>%1$s is not: </Name><Value>%2$s</Value>"),
 			filter.name,
 			activeElements[0].label
 		), filterTextWrappers),
@@ -32827,13 +32827,13 @@ const OPERATORS = [
 	},
 	{
 		name: OPERATOR_LESS_THAN,
-		label: (0, import_i18n.__)(
+		label: (0, import__wp_global_wp$16.__)(
 			/** translators: DataViews operator name */
 			"Less than"
 		),
-		filterText: (filter, activeElements) => (0, import_element.createInterpolateElement)((0, import_i18n.sprintf)(
+		filterText: (filter, activeElements) => (0, import__wp_global_wp$17.createInterpolateElement)((0, import__wp_global_wp$16.sprintf)(
 			/** translators: 1: Filter name (e.g. "Count"). 2: Filter value (e.g. "10"): "Count is less than: 10". */
-			(0, import_i18n.__)("<Name>%1$s is less than: </Name><Value>%2$s</Value>"),
+			(0, import__wp_global_wp$16.__)("<Name>%1$s is less than: </Name><Value>%2$s</Value>"),
 			filter.name,
 			activeElements[0].label
 		), filterTextWrappers),
@@ -32845,13 +32845,13 @@ const OPERATORS = [
 	},
 	{
 		name: OPERATOR_GREATER_THAN,
-		label: (0, import_i18n.__)(
+		label: (0, import__wp_global_wp$16.__)(
 			/** translators: DataViews operator name */
 			"Greater than"
 		),
-		filterText: (filter, activeElements) => (0, import_element.createInterpolateElement)((0, import_i18n.sprintf)(
+		filterText: (filter, activeElements) => (0, import__wp_global_wp$17.createInterpolateElement)((0, import__wp_global_wp$16.sprintf)(
 			/** translators: 1: Filter name (e.g. "Count"). 2: Filter value (e.g. "10"): "Count is greater than: 10". */
-			(0, import_i18n.__)("<Name>%1$s is greater than: </Name><Value>%2$s</Value>"),
+			(0, import__wp_global_wp$16.__)("<Name>%1$s is greater than: </Name><Value>%2$s</Value>"),
 			filter.name,
 			activeElements[0].label
 		), filterTextWrappers),
@@ -32863,13 +32863,13 @@ const OPERATORS = [
 	},
 	{
 		name: OPERATOR_LESS_THAN_OR_EQUAL,
-		label: (0, import_i18n.__)(
+		label: (0, import__wp_global_wp$16.__)(
 			/** translators: DataViews operator name */
 			"Less than or equal"
 		),
-		filterText: (filter, activeElements) => (0, import_element.createInterpolateElement)((0, import_i18n.sprintf)(
+		filterText: (filter, activeElements) => (0, import__wp_global_wp$17.createInterpolateElement)((0, import__wp_global_wp$16.sprintf)(
 			/** translators: 1: Filter name (e.g. "Count"). 2: Filter value (e.g. "10"): "Count is less than or equal to: 10". */
-			(0, import_i18n.__)("<Name>%1$s is less than or equal to: </Name><Value>%2$s</Value>"),
+			(0, import__wp_global_wp$16.__)("<Name>%1$s is less than or equal to: </Name><Value>%2$s</Value>"),
 			filter.name,
 			activeElements[0].label
 		), filterTextWrappers),
@@ -32881,13 +32881,13 @@ const OPERATORS = [
 	},
 	{
 		name: OPERATOR_GREATER_THAN_OR_EQUAL,
-		label: (0, import_i18n.__)(
+		label: (0, import__wp_global_wp$16.__)(
 			/** translators: DataViews operator name */
 			"Greater than or equal"
 		),
-		filterText: (filter, activeElements) => (0, import_element.createInterpolateElement)((0, import_i18n.sprintf)(
+		filterText: (filter, activeElements) => (0, import__wp_global_wp$17.createInterpolateElement)((0, import__wp_global_wp$16.sprintf)(
 			/** translators: 1: Filter name (e.g. "Count"). 2: Filter value (e.g. "10"): "Count is greater than or equal to: 10". */
-			(0, import_i18n.__)("<Name>%1$s is greater than or equal to: </Name><Value>%2$s</Value>"),
+			(0, import__wp_global_wp$16.__)("<Name>%1$s is greater than or equal to: </Name><Value>%2$s</Value>"),
 			filter.name,
 			activeElements[0].label
 		), filterTextWrappers),
@@ -32899,13 +32899,13 @@ const OPERATORS = [
 	},
 	{
 		name: OPERATOR_BEFORE,
-		label: (0, import_i18n.__)(
+		label: (0, import__wp_global_wp$16.__)(
 			/** translators: DataViews operator name */
 			"Before"
 		),
-		filterText: (filter, activeElements) => (0, import_element.createInterpolateElement)((0, import_i18n.sprintf)(
+		filterText: (filter, activeElements) => (0, import__wp_global_wp$17.createInterpolateElement)((0, import__wp_global_wp$16.sprintf)(
 			/** translators: 1: Filter name (e.g. "Date"). 2: Filter value (e.g. "2024-01-01"): "Date is before: 2024-01-01". */
-			(0, import_i18n.__)("<Name>%1$s is before: </Name><Value>%2$s</Value>"),
+			(0, import__wp_global_wp$16.__)("<Name>%1$s is before: </Name><Value>%2$s</Value>"),
 			filter.name,
 			activeElements[0].label
 		), filterTextWrappers),
@@ -32918,13 +32918,13 @@ const OPERATORS = [
 	},
 	{
 		name: OPERATOR_AFTER,
-		label: (0, import_i18n.__)(
+		label: (0, import__wp_global_wp$16.__)(
 			/** translators: DataViews operator name */
 			"After"
 		),
-		filterText: (filter, activeElements) => (0, import_element.createInterpolateElement)((0, import_i18n.sprintf)(
+		filterText: (filter, activeElements) => (0, import__wp_global_wp$17.createInterpolateElement)((0, import__wp_global_wp$16.sprintf)(
 			/** translators: 1: Filter name (e.g. "Date"). 2: Filter value (e.g. "2024-01-01"): "Date is after: 2024-01-01". */
-			(0, import_i18n.__)("<Name>%1$s is after: </Name><Value>%2$s</Value>"),
+			(0, import__wp_global_wp$16.__)("<Name>%1$s is after: </Name><Value>%2$s</Value>"),
 			filter.name,
 			activeElements[0].label
 		), filterTextWrappers),
@@ -32937,13 +32937,13 @@ const OPERATORS = [
 	},
 	{
 		name: OPERATOR_BEFORE_INC,
-		label: (0, import_i18n.__)(
+		label: (0, import__wp_global_wp$16.__)(
 			/** translators: DataViews operator name */
 			"Before (inc)"
 		),
-		filterText: (filter, activeElements) => (0, import_element.createInterpolateElement)((0, import_i18n.sprintf)(
+		filterText: (filter, activeElements) => (0, import__wp_global_wp$17.createInterpolateElement)((0, import__wp_global_wp$16.sprintf)(
 			/** translators: 1: Filter name (e.g. "Date"). 2: Filter value (e.g. "2024-01-01"): "Date is on or before: 2024-01-01". */
-			(0, import_i18n.__)("<Name>%1$s is on or before: </Name><Value>%2$s</Value>"),
+			(0, import__wp_global_wp$16.__)("<Name>%1$s is on or before: </Name><Value>%2$s</Value>"),
 			filter.name,
 			activeElements[0].label
 		), filterTextWrappers),
@@ -32956,13 +32956,13 @@ const OPERATORS = [
 	},
 	{
 		name: OPERATOR_AFTER_INC,
-		label: (0, import_i18n.__)(
+		label: (0, import__wp_global_wp$16.__)(
 			/** translators: DataViews operator name */
 			"After (inc)"
 		),
-		filterText: (filter, activeElements) => (0, import_element.createInterpolateElement)((0, import_i18n.sprintf)(
+		filterText: (filter, activeElements) => (0, import__wp_global_wp$17.createInterpolateElement)((0, import__wp_global_wp$16.sprintf)(
 			/** translators: 1: Filter name (e.g. "Date"). 2: Filter value (e.g. "2024-01-01"): "Date is on or after: 2024-01-01". */
-			(0, import_i18n.__)("<Name>%1$s is on or after: </Name><Value>%2$s</Value>"),
+			(0, import__wp_global_wp$16.__)("<Name>%1$s is on or after: </Name><Value>%2$s</Value>"),
 			filter.name,
 			activeElements[0].label
 		), filterTextWrappers),
@@ -32975,13 +32975,13 @@ const OPERATORS = [
 	},
 	{
 		name: OPERATOR_CONTAINS,
-		label: (0, import_i18n.__)(
+		label: (0, import__wp_global_wp$16.__)(
 			/** translators: DataViews operator name */
 			"Contains"
 		),
-		filterText: (filter, activeElements) => (0, import_element.createInterpolateElement)((0, import_i18n.sprintf)(
+		filterText: (filter, activeElements) => (0, import__wp_global_wp$17.createInterpolateElement)((0, import__wp_global_wp$16.sprintf)(
 			/** translators: 1: Filter name (e.g. "Title"). 2: Filter value (e.g. "Hello"): "Title contains: Hello". */
-			(0, import_i18n.__)("<Name>%1$s contains: </Name><Value>%2$s</Value>"),
+			(0, import__wp_global_wp$16.__)("<Name>%1$s contains: </Name><Value>%2$s</Value>"),
 			filter.name,
 			activeElements[0].label
 		), filterTextWrappers),
@@ -32994,13 +32994,13 @@ const OPERATORS = [
 	},
 	{
 		name: OPERATOR_NOT_CONTAINS,
-		label: (0, import_i18n.__)(
+		label: (0, import__wp_global_wp$16.__)(
 			/** translators: DataViews operator name */
 			"Doesn't contain"
 		),
-		filterText: (filter, activeElements) => (0, import_element.createInterpolateElement)((0, import_i18n.sprintf)(
+		filterText: (filter, activeElements) => (0, import__wp_global_wp$17.createInterpolateElement)((0, import__wp_global_wp$16.sprintf)(
 			/** translators: 1: Filter name (e.g. "Title"). 2: Filter value (e.g. "Hello"): "Title doesn't contain: Hello". */
-			(0, import_i18n.__)("<Name>%1$s doesn't contain: </Name><Value>%2$s</Value>"),
+			(0, import__wp_global_wp$16.__)("<Name>%1$s doesn't contain: </Name><Value>%2$s</Value>"),
 			filter.name,
 			activeElements[0].label
 		), filterTextWrappers),
@@ -33013,13 +33013,13 @@ const OPERATORS = [
 	},
 	{
 		name: OPERATOR_STARTS_WITH,
-		label: (0, import_i18n.__)(
+		label: (0, import__wp_global_wp$16.__)(
 			/** translators: DataViews operator name */
 			"Starts with"
 		),
-		filterText: (filter, activeElements) => (0, import_element.createInterpolateElement)((0, import_i18n.sprintf)(
+		filterText: (filter, activeElements) => (0, import__wp_global_wp$17.createInterpolateElement)((0, import__wp_global_wp$16.sprintf)(
 			/** translators: 1: Filter name (e.g. "Title"). 2: Filter value (e.g. "Hello"): "Title starts with: Hello". */
-			(0, import_i18n.__)("<Name>%1$s starts with: </Name><Value>%2$s</Value>"),
+			(0, import__wp_global_wp$16.__)("<Name>%1$s starts with: </Name><Value>%2$s</Value>"),
 			filter.name,
 			activeElements[0].label
 		), filterTextWrappers),
@@ -33032,13 +33032,13 @@ const OPERATORS = [
 	},
 	{
 		name: "on",
-		label: (0, import_i18n.__)(
+		label: (0, import__wp_global_wp$16.__)(
 			/** translators: DataViews operator name */
 			"On"
 		),
-		filterText: (filter, activeElements) => (0, import_element.createInterpolateElement)((0, import_i18n.sprintf)(
+		filterText: (filter, activeElements) => (0, import__wp_global_wp$17.createInterpolateElement)((0, import__wp_global_wp$16.sprintf)(
 			/** translators: 1: Filter name (e.g. "Author"). 2: Filter value (e.g. "Admin"): "Author is: Admin". */
-			(0, import_i18n.__)("<Name>%1$s is: </Name><Value>%2$s</Value>"),
+			(0, import__wp_global_wp$16.__)("<Name>%1$s is: </Name><Value>%2$s</Value>"),
 			filter.name,
 			activeElements[0].label
 		), filterTextWrappers),
@@ -33051,13 +33051,13 @@ const OPERATORS = [
 	},
 	{
 		name: OPERATOR_NOT_ON,
-		label: (0, import_i18n.__)(
+		label: (0, import__wp_global_wp$16.__)(
 			/** translators: DataViews operator name */
 			"Not on"
 		),
-		filterText: (filter, activeElements) => (0, import_element.createInterpolateElement)((0, import_i18n.sprintf)(
+		filterText: (filter, activeElements) => (0, import__wp_global_wp$17.createInterpolateElement)((0, import__wp_global_wp$16.sprintf)(
 			/** translators: 1: Filter name (e.g. "Author"). 2: Filter value (e.g. "Admin"): "Author is not: Admin". */
-			(0, import_i18n.__)("<Name>%1$s is not: </Name><Value>%2$s</Value>"),
+			(0, import__wp_global_wp$16.__)("<Name>%1$s is not: </Name><Value>%2$s</Value>"),
 			filter.name,
 			activeElements[0].label
 		), filterTextWrappers),
@@ -33074,59 +33074,59 @@ const getAllOperatorNames = () => OPERATORS.map((op) => op.name);
 
 // packages/dataviews/build-module/components/validated-form-controls/checkbox-control.mjs
 const UnforwardedValidatedCheckboxControl = ({ required, customValidity, markWhenOptional, ...restProps }, forwardedRef) => {
-	const validityTargetRef = (0, import_element.useRef)(null);
-	const mergedRefs = (0, import_compose.useMergeRefs)([forwardedRef, validityTargetRef]);
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ControlWithError, {
+	const validityTargetRef = (0, import__wp_global_wp$17.useRef)(null);
+	const mergedRefs = (0, import__wp_global_wp$14.useMergeRefs)([forwardedRef, validityTargetRef]);
+	return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(ControlWithError, {
 		className: "dataviews-validated-control",
 		required,
 		markWhenOptional,
 		ref: mergedRefs,
 		customValidity,
 		getValidityTarget: () => validityTargetRef.current?.querySelector("input[type=\"checkbox\"]"),
-		children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_components.CheckboxControl, { ...restProps })
+		children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$12.CheckboxControl, { ...restProps })
 	});
 };
-const ValidatedCheckboxControl = (0, import_element.forwardRef)(UnforwardedValidatedCheckboxControl);
+const ValidatedCheckboxControl = (0, import__wp_global_wp$17.forwardRef)(UnforwardedValidatedCheckboxControl);
 ValidatedCheckboxControl.displayName = "ValidatedCheckboxControl";
 
 // packages/dataviews/build-module/components/validated-form-controls/combobox-control.mjs
 const UnforwardedValidatedComboboxControl = ({ required, customValidity, markWhenOptional, ...restProps }, forwardedRef) => {
-	const validityTargetRef = (0, import_element.useRef)(null);
-	const mergedRefs = (0, import_compose.useMergeRefs)([forwardedRef, validityTargetRef]);
+	const validityTargetRef = (0, import__wp_global_wp$17.useRef)(null);
+	const mergedRefs = (0, import__wp_global_wp$14.useMergeRefs)([forwardedRef, validityTargetRef]);
 	const hasSelection = !!restProps.value;
-	(0, import_element.useEffect)(() => {
+	(0, import__wp_global_wp$17.useEffect)(() => {
 		const input = validityTargetRef.current?.querySelector("input[role=\"combobox\"]");
 		if (input) input.required = !!required && !hasSelection;
 	}, [required, hasSelection]);
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ControlWithError, {
+	return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(ControlWithError, {
 		className: "dataviews-validated-control",
 		required,
 		markWhenOptional,
 		ref: mergedRefs,
 		customValidity,
 		getValidityTarget: () => validityTargetRef.current?.querySelector("input[role=\"combobox\"]"),
-		children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_components.ComboboxControl, { ...restProps })
+		children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$12.ComboboxControl, { ...restProps })
 	});
 };
-const ValidatedComboboxControl = (0, import_element.forwardRef)(UnforwardedValidatedComboboxControl);
+const ValidatedComboboxControl = (0, import__wp_global_wp$17.forwardRef)(UnforwardedValidatedComboboxControl);
 ValidatedComboboxControl.displayName = "ValidatedComboboxControl";
 
 // packages/dataviews/build-module/components/validated-form-controls/form-token-field.mjs
 const UnforwardedValidatedFormTokenField = ({ required, customValidity, markWhenOptional, ...restProps }, forwardedRef) => {
-	const validityTargetRef = (0, import_element.useRef)(null);
+	const validityTargetRef = (0, import__wp_global_wp$17.useRef)(null);
 	const getInteractiveTarget = () => validityTargetRef.current?.previousElementSibling?.querySelector("input[type=\"text\"]");
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+	return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)("div", {
 		className: "dataviews-validated-control__wrapper-with-error-delegate",
 		ref: forwardedRef,
-		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ControlWithError, {
+		children: [/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(ControlWithError, {
 			className: "dataviews-validated-control",
 			required,
 			markWhenOptional,
 			customValidity,
 			getValidityTarget: () => validityTargetRef.current,
 			getInteractiveTarget,
-			children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_components.FormTokenField, { ...restProps })
-		}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+			children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$12.FormTokenField, { ...restProps })
+		}), /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("input", {
 			className: "dataviews-validated-control__error-delegate",
 			type: "text",
 			ref: validityTargetRef,
@@ -33139,104 +33139,104 @@ const UnforwardedValidatedFormTokenField = ({ required, customValidity, markWhen
 		})]
 	});
 };
-const ValidatedFormTokenField = (0, import_element.forwardRef)(UnforwardedValidatedFormTokenField);
+const ValidatedFormTokenField = (0, import__wp_global_wp$17.forwardRef)(UnforwardedValidatedFormTokenField);
 ValidatedFormTokenField.displayName = "ValidatedFormTokenField";
 
 // packages/dataviews/build-module/components/validated-form-controls/number-control.mjs
 const UnforwardedValidatedNumberControl = ({ required, customValidity, markWhenOptional, ...restProps }, forwardedRef) => {
-	const validityTargetRef = (0, import_element.useRef)(null);
-	const mergedRefs = (0, import_compose.useMergeRefs)([forwardedRef, validityTargetRef]);
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ControlWithError, {
+	const validityTargetRef = (0, import__wp_global_wp$17.useRef)(null);
+	const mergedRefs = (0, import__wp_global_wp$14.useMergeRefs)([forwardedRef, validityTargetRef]);
+	return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(ControlWithError, {
 		className: "dataviews-validated-control",
 		required,
 		markWhenOptional,
 		customValidity,
 		getValidityTarget: () => validityTargetRef.current,
-		children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_components.__experimentalNumberControl, {
+		children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$12.__experimentalNumberControl, {
 			ref: mergedRefs,
 			...restProps
 		})
 	});
 };
-const ValidatedNumberControl = (0, import_element.forwardRef)(UnforwardedValidatedNumberControl);
+const ValidatedNumberControl = (0, import__wp_global_wp$17.forwardRef)(UnforwardedValidatedNumberControl);
 ValidatedNumberControl.displayName = "ValidatedNumberControl";
 
 // packages/dataviews/build-module/components/validated-form-controls/radio-control.mjs
 const UnforwardedValidatedRadioControl = ({ required, customValidity, markWhenOptional, ...restProps }, forwardedRef) => {
-	const validityTargetRef = (0, import_element.useRef)(null);
-	const mergedRefs = (0, import_compose.useMergeRefs)([forwardedRef, validityTargetRef]);
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ControlWithError, {
+	const validityTargetRef = (0, import__wp_global_wp$17.useRef)(null);
+	const mergedRefs = (0, import__wp_global_wp$14.useMergeRefs)([forwardedRef, validityTargetRef]);
+	return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(ControlWithError, {
 		className: "dataviews-validated-control",
 		required,
 		markWhenOptional,
 		ref: mergedRefs,
 		customValidity,
 		getValidityTarget: () => validityTargetRef.current?.querySelector("input[type=\"radio\"]"),
-		children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_components.RadioControl, { ...restProps })
+		children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$12.RadioControl, { ...restProps })
 	});
 };
-const ValidatedRadioControl = (0, import_element.forwardRef)(UnforwardedValidatedRadioControl);
+const ValidatedRadioControl = (0, import__wp_global_wp$17.forwardRef)(UnforwardedValidatedRadioControl);
 ValidatedRadioControl.displayName = "ValidatedRadioControl";
 
 // packages/dataviews/build-module/components/validated-form-controls/select-control.mjs
 const UnforwardedValidatedSelectControl = ({ required, customValidity, markWhenOptional, ...restProps }, forwardedRef) => {
-	const validityTargetRef = (0, import_element.useRef)(null);
-	const mergedRefs = (0, import_compose.useMergeRefs)([forwardedRef, validityTargetRef]);
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ControlWithError, {
+	const validityTargetRef = (0, import__wp_global_wp$17.useRef)(null);
+	const mergedRefs = (0, import__wp_global_wp$14.useMergeRefs)([forwardedRef, validityTargetRef]);
+	return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(ControlWithError, {
 		className: "dataviews-validated-control",
 		required,
 		markWhenOptional,
 		customValidity,
 		getValidityTarget: () => validityTargetRef.current,
-		children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_components.SelectControl, {
+		children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$12.SelectControl, {
 			ref: mergedRefs,
 			...restProps
 		})
 	});
 };
-const ValidatedSelectControl = (0, import_element.forwardRef)(UnforwardedValidatedSelectControl);
+const ValidatedSelectControl = (0, import__wp_global_wp$17.forwardRef)(UnforwardedValidatedSelectControl);
 ValidatedSelectControl.displayName = "ValidatedSelectControl";
 
 // packages/dataviews/build-module/components/validated-form-controls/toggle-control.mjs
 const UnforwardedValidatedToggleControl = ({ required, customValidity, markWhenOptional, ...restProps }, forwardedRef) => {
-	const validityTargetRef = (0, import_element.useRef)(null);
-	const mergedRefs = (0, import_compose.useMergeRefs)([forwardedRef, validityTargetRef]);
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ControlWithError, {
+	const validityTargetRef = (0, import__wp_global_wp$17.useRef)(null);
+	const mergedRefs = (0, import__wp_global_wp$14.useMergeRefs)([forwardedRef, validityTargetRef]);
+	return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(ControlWithError, {
 		className: "dataviews-validated-control",
 		required,
 		markWhenOptional,
 		customValidity,
 		getValidityTarget: () => validityTargetRef.current,
-		children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_components.ToggleControl, {
+		children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$12.ToggleControl, {
 			ref: mergedRefs,
 			required,
 			...restProps
 		})
 	});
 };
-const ValidatedToggleControl = (0, import_element.forwardRef)(UnforwardedValidatedToggleControl);
+const ValidatedToggleControl = (0, import__wp_global_wp$17.forwardRef)(UnforwardedValidatedToggleControl);
 ValidatedToggleControl.displayName = "ValidatedToggleControl";
 
 // packages/dataviews/build-module/components/validated-form-controls/toggle-group-control.mjs
 const UnforwardedValidatedToggleGroupControl = ({ required, customValidity, markWhenOptional, ...restProps }, forwardedRef) => {
-	const validityTargetRef = (0, import_element.useRef)(null);
-	const groupRef = (0, import_element.useRef)(null);
-	const mergedRef = (0, import_compose.useMergeRefs)([groupRef, forwardedRef]);
-	const nameAttr = (0, import_element.useId)();
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+	const validityTargetRef = (0, import__wp_global_wp$17.useRef)(null);
+	const groupRef = (0, import__wp_global_wp$17.useRef)(null);
+	const mergedRef = (0, import__wp_global_wp$14.useMergeRefs)([groupRef, forwardedRef]);
+	const nameAttr = (0, import__wp_global_wp$17.useId)();
+	return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)("div", {
 		className: "dataviews-validated-control__wrapper-with-error-delegate",
-		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ControlWithError, {
+		children: [/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(ControlWithError, {
 			className: "dataviews-validated-control",
 			required,
 			markWhenOptional,
 			customValidity,
 			getValidityTarget: () => validityTargetRef.current,
 			getInteractiveTarget: () => groupRef.current,
-			children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_components.__experimentalToggleGroupControl, {
+			children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$12.__experimentalToggleGroupControl, {
 				ref: mergedRef,
 				...restProps
 			})
-		}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+		}), /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("input", {
 			className: "dataviews-validated-control__error-delegate",
 			type: "radio",
 			ref: validityTargetRef,
@@ -33252,7 +33252,7 @@ const UnforwardedValidatedToggleGroupControl = ({ required, customValidity, mark
 		})]
 	});
 };
-const ValidatedToggleGroupControl = (0, import_element.forwardRef)(UnforwardedValidatedToggleGroupControl);
+const ValidatedToggleGroupControl = (0, import__wp_global_wp$17.forwardRef)(UnforwardedValidatedToggleGroupControl);
 ValidatedToggleGroupControl.displayName = "ValidatedToggleGroupControl";
 
 // packages/dataviews/build-module/components/dataform-controls/utils/get-custom-validity.mjs
@@ -33279,7 +33279,7 @@ function Checkbox({ field, onChange, data, hideLabelFromVision, markWhenOptional
 		item: data,
 		field
 	});
-	const onChangeControl = (0, import_element.useCallback)(() => {
+	const onChangeControl = (0, import__wp_global_wp$17.useCallback)(() => {
 		onChange(setValue({
 			item: data,
 			value: !getValue({ item: data })
@@ -33290,7 +33290,7 @@ function Checkbox({ field, onChange, data, hideLabelFromVision, markWhenOptional
 		onChange,
 		setValue
 	]);
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ValidatedCheckboxControl, {
+	return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(ValidatedCheckboxControl, {
 		required: !!field.isValid?.required,
 		markWhenOptional,
 		customValidity: getCustomValidity(isValid, validity),
@@ -33307,7 +33307,7 @@ function Checkbox({ field, onChange, data, hideLabelFromVision, markWhenOptional
 function Combobox({ data, field, onChange, hideLabelFromVision, validity }) {
 	const { label, description, placeholder, getValue, setValue, isValid } = field;
 	const value = getValue({ item: data }) ?? "";
-	const onChangeControl = (0, import_element.useCallback)((newValue) => onChange(setValue({
+	const onChangeControl = (0, import__wp_global_wp$17.useCallback)((newValue) => onChange(setValue({
 		item: data,
 		value: newValue ?? ""
 	})), [
@@ -33319,8 +33319,8 @@ function Combobox({ data, field, onChange, hideLabelFromVision, validity }) {
 		elements: field.elements,
 		getElements: field.getElements
 	});
-	if (isLoading) return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_components.Spinner, {});
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ValidatedComboboxControl, {
+	if (isLoading) return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$12.Spinner, {});
+	return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(ValidatedComboboxControl, {
 		required: !!field.isValid?.required,
 		customValidity: getCustomValidity(isValid, validity),
 		label,
@@ -33340,37 +33340,37 @@ const TIME_UNITS_OPTIONS = {
 	[OPERATOR_IN_THE_PAST]: [
 		{
 			value: "days",
-			label: (0, import_i18n.__)("Days")
+			label: (0, import__wp_global_wp$16.__)("Days")
 		},
 		{
 			value: "weeks",
-			label: (0, import_i18n.__)("Weeks")
+			label: (0, import__wp_global_wp$16.__)("Weeks")
 		},
 		{
 			value: "months",
-			label: (0, import_i18n.__)("Months")
+			label: (0, import__wp_global_wp$16.__)("Months")
 		},
 		{
 			value: "years",
-			label: (0, import_i18n.__)("Years")
+			label: (0, import__wp_global_wp$16.__)("Years")
 		}
 	],
 	[OPERATOR_OVER]: [
 		{
 			value: "days",
-			label: (0, import_i18n.__)("Days ago")
+			label: (0, import__wp_global_wp$16.__)("Days ago")
 		},
 		{
 			value: "weeks",
-			label: (0, import_i18n.__)("Weeks ago")
+			label: (0, import__wp_global_wp$16.__)("Weeks ago")
 		},
 		{
 			value: "months",
-			label: (0, import_i18n.__)("Months ago")
+			label: (0, import__wp_global_wp$16.__)("Months ago")
 		},
 		{
 			value: "years",
-			label: (0, import_i18n.__)("Years ago")
+			label: (0, import__wp_global_wp$16.__)("Years ago")
 		}
 	]
 };
@@ -33384,7 +33384,7 @@ function RelativeDateControl({ className, data, field, onChange, hideLabelFromVi
 	const fieldValue = getValue({ item: data });
 	const { value: relValue = "", unit = options[0].value } = fieldValue && typeof fieldValue === "object" ? fieldValue : {};
 	const selectedUnitItem = options.find((item) => item.value === unit) ?? options[0];
-	const onChangeValue = (0, import_element.useCallback)((newValue) => onChange(setValue({
+	const onChangeValue = (0, import__wp_global_wp$17.useCallback)((newValue) => onChange(setValue({
 		item: data,
 		value: {
 			value: Number(newValue),
@@ -33396,7 +33396,7 @@ function RelativeDateControl({ className, data, field, onChange, hideLabelFromVi
 		data,
 		unit
 	]);
-	const onChangeUnit = (0, import_element.useCallback)((newUnit) => onChange(setValue({
+	const onChangeUnit = (0, import__wp_global_wp$17.useCallback)((newUnit) => onChange(setValue({
 		item: data,
 		value: {
 			value: relValue,
@@ -33408,16 +33408,16 @@ function RelativeDateControl({ className, data, field, onChange, hideLabelFromVi
 		data,
 		relValue
 	]);
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_components.BaseControl, {
+	return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$12.BaseControl, {
 		id,
 		className: clsx(className, "dataviews-controls__relative-date"),
 		label,
 		hideLabelFromVision,
 		help: description,
-		children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Stack, {
+		children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(Stack, {
 			direction: "row",
 			gap: "sm",
-			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_components.__experimentalNumberControl, {
+			children: [/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$12.__experimentalNumberControl, {
 				className: "dataviews-controls__relative-date-number",
 				spinControls: "none",
 				min: 1,
@@ -33425,9 +33425,9 @@ function RelativeDateControl({ className, data, field, onChange, hideLabelFromVi
 				value: relValue,
 				onChange: onChangeValue,
 				disabled
-			}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectControl$2, {
+			}), /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(SelectControl$2, {
 				className: "dataviews-controls__relative-date-unit",
-				label: (0, import_i18n.__)("Unit"),
+				label: (0, import__wp_global_wp$16.__)("Unit"),
 				value: selectedUnitItem,
 				items: options,
 				onValueChange: (item) => {
@@ -33463,7 +33463,7 @@ function useDisabledDateMatchers(isValid, parseDateFn) {
 	return {
 		minConstraint,
 		maxConstraint,
-		disabledMatchers: (0, import_element.useMemo)(() => {
+		disabledMatchers: (0, import__wp_global_wp$17.useMemo)(() => {
 			const matchers = [];
 			if (minConstraint) {
 				const minDate = parseDateFn(minConstraint);
@@ -33517,18 +33517,18 @@ function getCalendarLocale(wpLocale) {
 * spelling out the frame would be noise.
 */
 function getTimezoneDescription() {
-	const { timezone } = (0, import_date.getSettings)();
+	const { timezone } = (0, import__wp_global_wp$11.getSettings)();
 	const userTimezoneOffset = -1 * ((/* @__PURE__ */ new Date()).getTimezoneOffset() / 60);
 	if (Number(timezone.offset) === userTimezoneOffset) return;
 	const offsetSymbol = Number(timezone.offset) >= 0 ? "+" : "";
 	const zoneAbbr = "" !== timezone.abbr && isNaN(Number(timezone.abbr)) ? timezone.abbr : `UTC${offsetSymbol}${timezone.offsetFormatted}`;
 	const prettyTimezoneString = timezone.string.replaceAll("_", " ");
 	let timezoneDetail = zoneAbbr;
-	if ("UTC" === timezone.string) timezoneDetail = (0, import_i18n.__)("Coordinated Universal Time");
+	if ("UTC" === timezone.string) timezoneDetail = (0, import__wp_global_wp$16.__)("Coordinated Universal Time");
 	else if (prettyTimezoneString.trim().length > 0) timezoneDetail = `(${zoneAbbr}) ${prettyTimezoneString}`;
-	return (0, import_i18n.sprintf)(
+	return (0, import__wp_global_wp$16.sprintf)(
 		/** translators: %s: timezone detail, e.g. "CEST", "(CEST) Europe/Madrid" or "UTC+3". */
-		(0, import_i18n.__)("Timezone: %s"),
+		(0, import__wp_global_wp$16.__)("Timezone: %s"),
 		timezoneDetail
 	);
 }
@@ -33536,14 +33536,14 @@ function getTimezoneDescription() {
 // packages/dataviews/build-module/field-types/utils/parse-date-time.mjs
 function parseDateTime(dateTimeString) {
 	if (!dateTimeString) return null;
-	const parsed = (0, import_date.getDate)(dateTimeString);
+	const parsed = (0, import__wp_global_wp$11.getDate)(dateTimeString);
 	return parsed && isValid(parsed) ? parsed : null;
 }
 
 // packages/dataviews/build-module/components/dataform-controls/datetime.mjs
 const formatDateTime = (value) => {
 	if (!value) return "";
-	return (0, import_date.dateI18n)("Y-m-d\\TH:i", (0, import_date.getDate)(value));
+	return (0, import__wp_global_wp$11.dateI18n)("Y-m-d\\TH:i", (0, import__wp_global_wp$11.getDate)(value));
 };
 function CalendarDateTimeControl({ data, field, onChange, hideLabelFromVision, markWhenOptional, validity, config }) {
 	const { compact } = config || {};
@@ -33554,23 +33554,23 @@ function CalendarDateTimeControl({ data, field, onChange, hideLabelFromVision, m
 	});
 	const fieldValue = getValue({ item: data });
 	const value = typeof fieldValue === "string" ? fieldValue : void 0;
-	const { timezone } = (0, import_date.getSettings)();
-	const timeZone = timezone.string || (0, import_date.dateI18n)("P");
-	const [calendarMonth, setCalendarMonth] = (0, import_element.useState)(() => {
+	const { timezone } = (0, import__wp_global_wp$11.getSettings)();
+	const timeZone = timezone.string || (0, import__wp_global_wp$11.dateI18n)("P");
+	const [calendarMonth, setCalendarMonth] = (0, import__wp_global_wp$17.useState)(() => {
 		const parsedDate = parseDateTime(value);
 		return toCalendarDate(parsedDate || /* @__PURE__ */ new Date(), timeZone);
 	});
-	(0, import_element.useEffect)(() => {
+	(0, import__wp_global_wp$17.useEffect)(() => {
 		const parsedDate = parseDateTime(value);
 		if (parsedDate) {
 			const targetMonth = toCalendarDate(parsedDate, timeZone);
 			setCalendarMonth((currentMonth) => isSameMonth(targetMonth, toCalendarDate(currentMonth, timeZone)) ? currentMonth : targetMonth);
 		}
 	}, [timeZone, value]);
-	const inputControlRef = (0, import_element.useRef)(null);
-	const validationTimeoutRef = (0, import_element.useRef)(void 0);
+	const inputControlRef = (0, import__wp_global_wp$17.useRef)(null);
+	const validationTimeoutRef = (0, import__wp_global_wp$17.useRef)(void 0);
 	const { minConstraint, maxConstraint, disabledMatchers } = useDisabledDateMatchers(isValid, parseDateTime);
-	const onChangeCallback = (0, import_element.useCallback)((newValue) => onChange(setValue({
+	const onChangeCallback = (0, import__wp_global_wp$17.useCallback)((newValue) => onChange(setValue({
 		item: data,
 		value: newValue
 	})), [
@@ -33578,14 +33578,14 @@ function CalendarDateTimeControl({ data, field, onChange, hideLabelFromVision, m
 		onChange,
 		setValue
 	]);
-	(0, import_element.useEffect)(() => {
+	(0, import__wp_global_wp$17.useEffect)(() => {
 		return () => clearTimeout(validationTimeoutRef.current);
 	}, []);
-	const onSelectDate = (0, import_element.useCallback)((newDate) => {
+	const onSelectDate = (0, import__wp_global_wp$17.useCallback)((newDate) => {
 		if (newDate) {
-			const wpDate = (0, import_date.dateI18n)("Y-m-d", newDate);
-			const wpTime = value ? (0, import_date.dateI18n)("H:i", (0, import_date.getDate)(value)) : "00:00";
-			const finalDateTime = (0, import_date.getDate)(`${wpDate}T${wpTime}`);
+			const wpDate = (0, import__wp_global_wp$11.dateI18n)("Y-m-d", newDate);
+			const wpTime = value ? (0, import__wp_global_wp$11.dateI18n)("H:i", (0, import__wp_global_wp$11.getDate)(value)) : "00:00";
+			const finalDateTime = (0, import__wp_global_wp$11.getDate)(`${wpDate}T${wpTime}`);
 			onChangeCallback(finalDateTime.toISOString());
 		} else onChangeCallback(void 0);
 		clearTimeout(validationTimeoutRef.current);
@@ -33596,42 +33596,42 @@ function CalendarDateTimeControl({ data, field, onChange, hideLabelFromVision, m
 			if (input.validationMessage) speak(input.validationMessage);
 		}, 0);
 	}, [onChangeCallback, value]);
-	const handleManualDateTimeChange = (0, import_element.useCallback)((newValue) => {
+	const handleManualDateTimeChange = (0, import__wp_global_wp$17.useCallback)((newValue) => {
 		if (newValue) {
-			const dateTime = (0, import_date.getDate)(newValue);
+			const dateTime = (0, import__wp_global_wp$11.getDate)(newValue);
 			onChangeCallback(dateTime.toISOString());
 			const parsedDate = parseDateTime(dateTime.toISOString());
 			if (parsedDate) setCalendarMonth(toCalendarDate(parsedDate, timeZone));
 		} else onChangeCallback(void 0);
 	}, [onChangeCallback, timeZone]);
 	const { format: fieldFormat } = field;
-	const weekStartsOn = fieldFormat.weekStartsOn ?? (0, import_date.getSettings)().l10n.startOfWeek;
-	const locale = getCalendarLocale((0, import_date.getSettings)().l10n.locale);
+	const weekStartsOn = fieldFormat.weekStartsOn ?? (0, import__wp_global_wp$11.getSettings)().l10n.startOfWeek;
+	const locale = getCalendarLocale((0, import__wp_global_wp$11.getSettings)().l10n.locale);
 	let displayLabel = label;
-	if (isValid?.required && !markWhenOptional && !hideLabelFromVision) displayLabel = (0, import_i18n.sprintf)(
+	if (isValid?.required && !markWhenOptional && !hideLabelFromVision) displayLabel = (0, import__wp_global_wp$16.sprintf)(
 		/** translators: %s: Field label. */
-		(0, import_i18n.__)("%s (Required)"),
+		(0, import__wp_global_wp$16.__)("%s (Required)"),
 		label
 	);
-	else if (!isValid?.required && markWhenOptional && !hideLabelFromVision) displayLabel = (0, import_i18n.sprintf)(
+	else if (!isValid?.required && markWhenOptional && !hideLabelFromVision) displayLabel = (0, import__wp_global_wp$16.sprintf)(
 		/** translators: %s: Field label. */
-		(0, import_i18n.__)("%s (Optional)"),
+		(0, import__wp_global_wp$16.__)("%s (Optional)"),
 		label
 	);
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_components.BaseControl, {
+	return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$12.BaseControl, {
 		id,
 		label: displayLabel,
 		help: description,
 		hideLabelFromVision,
-		children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Stack, {
+		children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(Stack, {
 			direction: "column",
 			gap: "lg",
-			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ValidatedInputControl, {
+			children: [/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(ValidatedInputControl, {
 				ref: inputControlRef,
 				required: !!isValid?.required,
 				customValidity: getCustomValidity(isValid, validity),
 				type: "datetime-local",
-				label: (0, import_i18n.__)("Date time"),
+				label: (0, import__wp_global_wp$16.__)("Date time"),
 				hideLabelFromVision: true,
 				value: formatDateTime(value),
 				onValueChange: handleManualDateTimeChange,
@@ -33639,7 +33639,7 @@ function CalendarDateTimeControl({ data, field, onChange, hideLabelFromVision, m
 				description: getTimezoneDescription(),
 				min: minConstraint ? formatDateTime(minConstraint) : void 0,
 				max: maxConstraint ? formatDateTime(maxConstraint) : void 0
-			}), !compact && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Calendar, {
+			}), !compact && /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Calendar, {
 				style: { width: "100%" },
 				value: value ? parseDateTime(value) : null,
 				onValueChange: onSelectDate,
@@ -33647,7 +33647,7 @@ function CalendarDateTimeControl({ data, field, onChange, hideLabelFromVision, m
 				onMonthChange: setCalendarMonth,
 				timeZone,
 				locale,
-				dir: (0, import_i18n.isRTL)() ? "rtl" : "ltr",
+				dir: (0, import__wp_global_wp$16.isRTL)() ? "rtl" : "ltr",
 				weekStartsOn,
 				disabled: disabled || disabledMatchers
 			})]
@@ -33655,7 +33655,7 @@ function CalendarDateTimeControl({ data, field, onChange, hideLabelFromVision, m
 	});
 }
 function DateTime({ data, field, onChange, hideLabelFromVision, markWhenOptional, operator, validity, config }) {
-	if (operator === "inThePast" || operator === "over") return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(RelativeDateControl, {
+	if (operator === "inThePast" || operator === "over") return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(RelativeDateControl, {
 		className: "dataviews-controls__datetime",
 		data,
 		field,
@@ -33663,7 +33663,7 @@ function DateTime({ data, field, onChange, hideLabelFromVision, markWhenOptional
 		hideLabelFromVision,
 		operator
 	});
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CalendarDateTimeControl, {
+	return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(CalendarDateTimeControl, {
 		data,
 		field,
 		onChange,
@@ -33678,30 +33678,30 @@ function DateTime({ data, field, onChange, hideLabelFromVision, markWhenOptional
 const DATE_PRESETS = [
 	{
 		id: "today",
-		label: (0, import_i18n.__)("Today"),
-		getValue: () => (0, import_date.getDate)(null)
+		label: (0, import__wp_global_wp$16.__)("Today"),
+		getValue: () => (0, import__wp_global_wp$11.getDate)(null)
 	},
 	{
 		id: "yesterday",
-		label: (0, import_i18n.__)("Yesterday"),
+		label: (0, import__wp_global_wp$16.__)("Yesterday"),
 		getValue: () => {
-			const today = (0, import_date.getDate)(null);
+			const today = (0, import__wp_global_wp$11.getDate)(null);
 			return subDays(today, 1);
 		}
 	},
 	{
 		id: "past-week",
-		label: (0, import_i18n.__)("Past week"),
+		label: (0, import__wp_global_wp$16.__)("Past week"),
 		getValue: () => {
-			const today = (0, import_date.getDate)(null);
+			const today = (0, import__wp_global_wp$11.getDate)(null);
 			return subDays(today, 7);
 		}
 	},
 	{
 		id: "past-month",
-		label: (0, import_i18n.__)("Past month"),
+		label: (0, import__wp_global_wp$16.__)("Past month"),
 		getValue: () => {
-			const today = (0, import_date.getDate)(null);
+			const today = (0, import__wp_global_wp$11.getDate)(null);
 			return subMonths(today, 1);
 		}
 	}
@@ -33709,41 +33709,41 @@ const DATE_PRESETS = [
 const DATE_RANGE_PRESETS = [
 	{
 		id: "last-7-days",
-		label: (0, import_i18n.__)("Last 7 days"),
+		label: (0, import__wp_global_wp$16.__)("Last 7 days"),
 		getValue: () => {
-			const today = (0, import_date.getDate)(null);
+			const today = (0, import__wp_global_wp$11.getDate)(null);
 			return [subDays(today, 7), today];
 		}
 	},
 	{
 		id: "last-30-days",
-		label: (0, import_i18n.__)("Last 30 days"),
+		label: (0, import__wp_global_wp$16.__)("Last 30 days"),
 		getValue: () => {
-			const today = (0, import_date.getDate)(null);
+			const today = (0, import__wp_global_wp$11.getDate)(null);
 			return [subDays(today, 30), today];
 		}
 	},
 	{
 		id: "month-to-date",
-		label: (0, import_i18n.__)("Month to date"),
+		label: (0, import__wp_global_wp$16.__)("Month to date"),
 		getValue: () => {
-			const today = (0, import_date.getDate)(null);
+			const today = (0, import__wp_global_wp$11.getDate)(null);
 			return [startOfMonth(today), today];
 		}
 	},
 	{
 		id: "last-year",
-		label: (0, import_i18n.__)("Last year"),
+		label: (0, import__wp_global_wp$16.__)("Last year"),
 		getValue: () => {
-			const today = (0, import_date.getDate)(null);
+			const today = (0, import__wp_global_wp$11.getDate)(null);
 			return [subYears(today, 1), today];
 		}
 	},
 	{
 		id: "year-to-date",
-		label: (0, import_i18n.__)("Year to date"),
+		label: (0, import__wp_global_wp$16.__)("Year to date"),
 		getValue: () => {
-			const today = (0, import_date.getDate)(null);
+			const today = (0, import__wp_global_wp$11.getDate)(null);
 			return [startOfYear(today), today];
 		}
 	}
@@ -33759,8 +33759,8 @@ const formatDate = (date) => {
 };
 function ValidatedDateControl({ field, validity, inputRefs, isTouched, setIsTouched, children }) {
 	const { isValid } = field;
-	const [customValidity, setCustomValidity] = (0, import_element.useState)(void 0);
-	const validateRefs = (0, import_element.useCallback)(() => {
+	const [customValidity, setCustomValidity] = (0, import__wp_global_wp$17.useState)(void 0);
+	const validateRefs = (0, import__wp_global_wp$17.useCallback)(() => {
 		const refs = Array.isArray(inputRefs) ? inputRefs : [inputRefs];
 		for (const ref of refs) {
 			const input = ref.current;
@@ -33774,7 +33774,7 @@ function ValidatedDateControl({ field, validity, inputRefs, isTouched, setIsTouc
 		}
 		setCustomValidity(void 0);
 	}, [inputRefs]);
-	(0, import_element.useEffect)(() => {
+	(0, import__wp_global_wp$17.useEffect)(() => {
 		const refs = Array.isArray(inputRefs) ? inputRefs : [inputRefs];
 		const result = validity ? getCustomValidity(isValid, validity) : void 0;
 		for (const ref of refs) {
@@ -33786,7 +33786,7 @@ function ValidatedDateControl({ field, validity, inputRefs, isTouched, setIsTouc
 		isValid,
 		validity
 	]);
-	(0, import_element.useEffect)(() => {
+	(0, import__wp_global_wp$17.useEffect)(() => {
 		const refs = Array.isArray(inputRefs) ? inputRefs : [inputRefs];
 		const handleInvalid = (event) => {
 			event.preventDefault();
@@ -33797,7 +33797,7 @@ function ValidatedDateControl({ field, validity, inputRefs, isTouched, setIsTouc
 			for (const ref of refs) ref.current?.removeEventListener("invalid", handleInvalid);
 		};
 	}, [inputRefs, setIsTouched]);
-	(0, import_element.useEffect)(() => {
+	(0, import__wp_global_wp$17.useEffect)(() => {
 		if (!isTouched) return;
 		const result = validity ? getCustomValidity(isValid, validity) : void 0;
 		if (result) setCustomValidity(result);
@@ -33808,18 +33808,18 @@ function ValidatedDateControl({ field, validity, inputRefs, isTouched, setIsTouc
 		validity,
 		validateRefs
 	]);
-	(0, import_element.useEffect)(() => {
+	(0, import__wp_global_wp$17.useEffect)(() => {
 		if (isTouched && customValidity?.message) speak(customValidity.message);
 	}, [isTouched, customValidity?.message]);
 	const onBlur = (event) => {
 		if (isTouched) return;
 		if (!event.relatedTarget || !event.currentTarget.contains(event.relatedTarget)) setIsTouched(true);
 	};
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Stack, {
+	return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(Stack, {
 		direction: "column",
 		gap: "sm",
 		onBlur,
-		children: [children, customValidity && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ValidityIndicator, {
+		children: [children, customValidity && /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(ValidityIndicator, {
 			type: customValidity.type,
 			message: customValidity.message
 		})]
@@ -33831,22 +33831,22 @@ function CalendarDateControl({ data, field, onChange, hideLabelFromVision, markW
 		item: data,
 		field
 	});
-	const [selectedPresetId, setSelectedPresetId] = (0, import_element.useState)(null);
-	const weekStartsOn = fieldFormat.weekStartsOn ?? (0, import_date.getSettings)().l10n.startOfWeek;
-	const locale = getCalendarLocale((0, import_date.getSettings)().l10n.locale);
+	const [selectedPresetId, setSelectedPresetId] = (0, import__wp_global_wp$17.useState)(null);
+	const weekStartsOn = fieldFormat.weekStartsOn ?? (0, import__wp_global_wp$11.getSettings)().l10n.startOfWeek;
+	const locale = getCalendarLocale((0, import__wp_global_wp$11.getSettings)().l10n.locale);
 	const fieldValue = getValue({ item: data });
 	const value = typeof fieldValue === "string" ? fieldValue : void 0;
-	const [calendarMonth, setCalendarMonth] = (0, import_element.useState)(() => {
+	const [calendarMonth, setCalendarMonth] = (0, import__wp_global_wp$17.useState)(() => {
 		return parseDate(value) || /* @__PURE__ */ new Date();
 	});
-	(0, import_element.useEffect)(() => {
+	(0, import__wp_global_wp$17.useEffect)(() => {
 		const parsedDate = parseDate(value);
 		if (parsedDate) setCalendarMonth((currentMonth) => isSameMonth(parsedDate, currentMonth) ? currentMonth : parsedDate);
 	}, [value]);
-	const [isTouched, setIsTouched] = (0, import_element.useState)(false);
-	const validityTargetRef = (0, import_element.useRef)(null);
+	const [isTouched, setIsTouched] = (0, import__wp_global_wp$17.useState)(false);
+	const validityTargetRef = (0, import__wp_global_wp$17.useRef)(null);
 	const { minConstraint, maxConstraint, disabledMatchers } = useDisabledDateMatchers(isValid, parseDate);
-	const onChangeCallback = (0, import_element.useCallback)((newValue) => onChange(setValue({
+	const onChangeCallback = (0, import__wp_global_wp$17.useCallback)((newValue) => onChange(setValue({
 		item: data,
 		value: newValue
 	})), [
@@ -33854,13 +33854,13 @@ function CalendarDateControl({ data, field, onChange, hideLabelFromVision, markW
 		onChange,
 		setValue
 	]);
-	const onSelectDate = (0, import_element.useCallback)((newDate) => {
+	const onSelectDate = (0, import__wp_global_wp$17.useCallback)((newDate) => {
 		const dateValue = newDate ? formatDate(newDate) : void 0;
 		onChangeCallback(dateValue);
 		setSelectedPresetId(null);
 		setIsTouched(true);
 	}, [onChangeCallback]);
-	const handlePresetClick = (0, import_element.useCallback)((preset) => {
+	const handlePresetClick = (0, import__wp_global_wp$17.useCallback)((preset) => {
 		const presetDate = preset.getValue();
 		const dateValue = formatDate(presetDate);
 		setCalendarMonth(presetDate);
@@ -33868,7 +33868,7 @@ function CalendarDateControl({ data, field, onChange, hideLabelFromVision, markW
 		setSelectedPresetId(preset.id);
 		setIsTouched(true);
 	}, [onChangeCallback]);
-	const handleManualDateChange = (0, import_element.useCallback)((newValue) => {
+	const handleManualDateChange = (0, import__wp_global_wp$17.useCallback)((newValue) => {
 		onChangeCallback(newValue);
 		if (newValue) {
 			const parsedDate = parseDate(newValue);
@@ -33878,40 +33878,40 @@ function CalendarDateControl({ data, field, onChange, hideLabelFromVision, markW
 		setIsTouched(true);
 	}, [onChangeCallback]);
 	let displayLabel = label;
-	if (isValid?.required && !markWhenOptional) displayLabel = (0, import_i18n.sprintf)(
+	if (isValid?.required && !markWhenOptional) displayLabel = (0, import__wp_global_wp$16.sprintf)(
 		/** translators: %s: Field label. */
-		(0, import_i18n.__)("%s (Required)"),
+		(0, import__wp_global_wp$16.__)("%s (Required)"),
 		label
 	);
-	else if (!isValid?.required && markWhenOptional) displayLabel = (0, import_i18n.sprintf)(
+	else if (!isValid?.required && markWhenOptional) displayLabel = (0, import__wp_global_wp$16.sprintf)(
 		/** translators: %s: Field label. */
-		(0, import_i18n.__)("%s (Optional)"),
+		(0, import__wp_global_wp$16.__)("%s (Optional)"),
 		label
 	);
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ValidatedDateControl, {
+	return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(ValidatedDateControl, {
 		field,
 		validity,
 		inputRefs: validityTargetRef,
 		isTouched,
 		setIsTouched,
-		children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_components.BaseControl, {
+		children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$12.BaseControl, {
 			id,
 			className: "dataviews-controls__date",
 			label: displayLabel,
 			help: description,
 			hideLabelFromVision,
-			children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Stack, {
+			children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(Stack, {
 				direction: "column",
 				gap: "lg",
 				children: [
-					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Stack, {
+					/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(Stack, {
 						direction: "row",
 						gap: "sm",
 						wrap: "wrap",
 						justify: "flex-start",
 						children: [DATE_PRESETS.map((preset) => {
 							const isSelected = selectedPresetId === preset.id;
-							return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_components.Button, {
+							return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$12.Button, {
 								className: "dataviews-controls__date-preset",
 								variant: "tertiary",
 								isPressed: isSelected,
@@ -33921,20 +33921,20 @@ function CalendarDateControl({ data, field, onChange, hideLabelFromVision, markW
 								onClick: () => handlePresetClick(preset),
 								children: preset.label
 							}, preset.id);
-						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_components.Button, {
+						}), /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$12.Button, {
 							className: "dataviews-controls__date-preset",
 							variant: "tertiary",
 							isPressed: !selectedPresetId,
 							size: "small",
 							disabled: !!selectedPresetId || disabled,
 							accessibleWhenDisabled: true,
-							children: (0, import_i18n.__)("Custom")
+							children: (0, import__wp_global_wp$16.__)("Custom")
 						})]
 					}),
-					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_components.__experimentalInputControl, {
+					/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$12.__experimentalInputControl, {
 						ref: validityTargetRef,
 						type: "date",
-						label: (0, import_i18n.__)("Date"),
+						label: (0, import__wp_global_wp$16.__)("Date"),
 						hideLabelFromVision: true,
 						value,
 						onChange: handleManualDateChange,
@@ -33943,14 +33943,14 @@ function CalendarDateControl({ data, field, onChange, hideLabelFromVision, markW
 						min: minConstraint,
 						max: maxConstraint
 					}),
-					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Calendar, {
+					/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Calendar, {
 						style: { width: "100%" },
 						value: value ? parseDate(value) : null,
 						onValueChange: onSelectDate,
 						month: calendarMonth,
 						onMonthChange: setCalendarMonth,
 						locale,
-						dir: (0, import_i18n.isRTL)() ? "rtl" : "ltr",
+						dir: (0, import__wp_global_wp$16.isRTL)() ? "rtl" : "ltr",
 						weekStartsOn,
 						disabled: disabled || disabledMatchers,
 						disableNavigation: disabled
@@ -33969,10 +33969,10 @@ function CalendarDateRangeControl({ data, field, onChange, hideLabelFromVision, 
 	let value;
 	const fieldValue = getValue({ item: data });
 	if (Array.isArray(fieldValue) && fieldValue.length === 2 && fieldValue.every((date) => typeof date === "string")) value = fieldValue;
-	const weekStartsOn = fieldFormat.weekStartsOn ?? (0, import_date.getSettings)().l10n.startOfWeek;
-	const locale = getCalendarLocale((0, import_date.getSettings)().l10n.locale);
+	const weekStartsOn = fieldFormat.weekStartsOn ?? (0, import__wp_global_wp$11.getSettings)().l10n.startOfWeek;
+	const locale = getCalendarLocale((0, import__wp_global_wp$11.getSettings)().l10n.locale);
 	const { minConstraint, maxConstraint, disabledMatchers } = useDisabledDateMatchers(isValid, parseDate);
-	const onChangeCallback = (0, import_element.useCallback)((newValue) => {
+	const onChangeCallback = (0, import__wp_global_wp$17.useCallback)((newValue) => {
 		onChange(setValue({
 			item: data,
 			value: newValue
@@ -33982,8 +33982,8 @@ function CalendarDateRangeControl({ data, field, onChange, hideLabelFromVision, 
 		onChange,
 		setValue
 	]);
-	const [selectedPresetId, setSelectedPresetId] = (0, import_element.useState)(null);
-	const selectedRange = (0, import_element.useMemo)(() => {
+	const [selectedPresetId, setSelectedPresetId] = (0, import__wp_global_wp$17.useState)(null);
+	const selectedRange = (0, import__wp_global_wp$17.useMemo)(() => {
 		if (!value) return null;
 		const [from, to] = value;
 		return {
@@ -33991,11 +33991,11 @@ function CalendarDateRangeControl({ data, field, onChange, hideLabelFromVision, 
 			to: parseDate(to) || void 0
 		};
 	}, [value]);
-	const [calendarMonth, setCalendarMonth] = (0, import_element.useState)(() => {
+	const [calendarMonth, setCalendarMonth] = (0, import__wp_global_wp$17.useState)(() => {
 		return selectedRange?.from || /* @__PURE__ */ new Date();
 	});
 	const [fromValue, toValue] = value ?? [];
-	(0, import_element.useEffect)(() => {
+	(0, import__wp_global_wp$17.useEffect)(() => {
 		setCalendarMonth((currentMonth) => {
 			const from = parseDate(fromValue);
 			const to = parseDate(toValue);
@@ -34010,29 +34010,29 @@ function CalendarDateRangeControl({ data, field, onChange, hideLabelFromVision, 
 			return targetMonth && !isRangeVisible ? targetMonth : currentMonth;
 		});
 	}, [fromValue, toValue]);
-	const [isTouched, setIsTouched] = (0, import_element.useState)(false);
-	const fromInputRef = (0, import_element.useRef)(null);
-	const toInputRef = (0, import_element.useRef)(null);
-	const updateDateRange = (0, import_element.useCallback)((fromDate, toDate) => {
+	const [isTouched, setIsTouched] = (0, import__wp_global_wp$17.useState)(false);
+	const fromInputRef = (0, import__wp_global_wp$17.useRef)(null);
+	const toInputRef = (0, import__wp_global_wp$17.useRef)(null);
+	const updateDateRange = (0, import__wp_global_wp$17.useCallback)((fromDate, toDate) => {
 		if (!fromDate && !toDate) {
 			onChangeCallback(void 0);
 			return;
 		}
 		onChangeCallback([formatDate(fromDate), formatDate(toDate)]);
 	}, [onChangeCallback]);
-	const onSelectCalendarRange = (0, import_element.useCallback)((newRange) => {
+	const onSelectCalendarRange = (0, import__wp_global_wp$17.useCallback)((newRange) => {
 		updateDateRange(newRange?.from, newRange?.to);
 		setSelectedPresetId(null);
 		setIsTouched(true);
 	}, [updateDateRange]);
-	const handlePresetClick = (0, import_element.useCallback)((preset) => {
+	const handlePresetClick = (0, import__wp_global_wp$17.useCallback)((preset) => {
 		const [startDate, endDate] = preset.getValue();
 		setCalendarMonth(startDate);
 		updateDateRange(startDate, endDate);
 		setSelectedPresetId(preset.id);
 		setIsTouched(true);
 	}, [updateDateRange]);
-	const handleManualDateChange = (0, import_element.useCallback)((fromOrTo, newValue) => {
+	const handleManualDateChange = (0, import__wp_global_wp$17.useCallback)((fromOrTo, newValue) => {
 		const [currentFrom, currentTo] = value || [void 0, void 0];
 		updateDateRange(fromOrTo === "from" ? newValue : currentFrom, fromOrTo === "to" ? newValue : currentTo);
 		if (newValue) {
@@ -34043,40 +34043,40 @@ function CalendarDateRangeControl({ data, field, onChange, hideLabelFromVision, 
 		setIsTouched(true);
 	}, [value, updateDateRange]);
 	let displayLabel = label;
-	if (field.isValid?.required && !markWhenOptional) displayLabel = (0, import_i18n.sprintf)(
+	if (field.isValid?.required && !markWhenOptional) displayLabel = (0, import__wp_global_wp$16.sprintf)(
 		/** translators: %s: Field label. */
-		(0, import_i18n.__)("%s (Required)"),
+		(0, import__wp_global_wp$16.__)("%s (Required)"),
 		label
 	);
-	else if (!field.isValid?.required && markWhenOptional) displayLabel = (0, import_i18n.sprintf)(
+	else if (!field.isValid?.required && markWhenOptional) displayLabel = (0, import__wp_global_wp$16.sprintf)(
 		/** translators: %s: Field label. */
-		(0, import_i18n.__)("%s (Optional)"),
+		(0, import__wp_global_wp$16.__)("%s (Optional)"),
 		label
 	);
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ValidatedDateControl, {
+	return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(ValidatedDateControl, {
 		field,
 		validity,
 		inputRefs: [fromInputRef, toInputRef],
 		isTouched,
 		setIsTouched,
-		children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_components.BaseControl, {
+		children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$12.BaseControl, {
 			id,
 			className: "dataviews-controls__date",
 			label: displayLabel,
 			help: description,
 			hideLabelFromVision,
-			children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Stack, {
+			children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(Stack, {
 				direction: "column",
 				gap: "lg",
 				children: [
-					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Stack, {
+					/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(Stack, {
 						direction: "row",
 						gap: "sm",
 						wrap: "wrap",
 						justify: "flex-start",
 						children: [DATE_RANGE_PRESETS.map((preset) => {
 							const isSelected = selectedPresetId === preset.id;
-							return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_components.Button, {
+							return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$12.Button, {
 								className: "dataviews-controls__date-preset",
 								variant: "tertiary",
 								isPressed: isSelected,
@@ -34086,25 +34086,25 @@ function CalendarDateRangeControl({ data, field, onChange, hideLabelFromVision, 
 								onClick: () => handlePresetClick(preset),
 								children: preset.label
 							}, preset.id);
-						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_components.Button, {
+						}), /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$12.Button, {
 							className: "dataviews-controls__date-preset",
 							variant: "tertiary",
 							isPressed: !selectedPresetId,
 							size: "small",
 							accessibleWhenDisabled: true,
 							disabled: !!selectedPresetId || disabled,
-							children: (0, import_i18n.__)("Custom")
+							children: (0, import__wp_global_wp$16.__)("Custom")
 						})]
 					}),
-					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Stack, {
+					/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(Stack, {
 						direction: "row",
 						gap: "sm",
 						justify: "space-between",
 						className: "dataviews-controls__date-range-inputs",
-						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_components.__experimentalInputControl, {
+						children: [/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$12.__experimentalInputControl, {
 							ref: fromInputRef,
 							type: "date",
-							label: (0, import_i18n.__)("From"),
+							label: (0, import__wp_global_wp$16.__)("From"),
 							hideLabelFromVision: true,
 							value: value?.[0],
 							onChange: (newValue) => handleManualDateChange("from", newValue),
@@ -34112,10 +34112,10 @@ function CalendarDateRangeControl({ data, field, onChange, hideLabelFromVision, 
 							disabled,
 							min: minConstraint,
 							max: maxConstraint
-						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_components.__experimentalInputControl, {
+						}), /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$12.__experimentalInputControl, {
 							ref: toInputRef,
 							type: "date",
-							label: (0, import_i18n.__)("To"),
+							label: (0, import__wp_global_wp$16.__)("To"),
 							hideLabelFromVision: true,
 							value: value?.[1],
 							onChange: (newValue) => handleManualDateChange("to", newValue),
@@ -34125,14 +34125,14 @@ function CalendarDateRangeControl({ data, field, onChange, hideLabelFromVision, 
 							max: maxConstraint
 						})]
 					}),
-					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(RangeCalendar, {
+					/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(RangeCalendar, {
 						style: { width: "100%" },
 						value: selectedRange,
 						onValueChange: onSelectCalendarRange,
 						month: calendarMonth,
 						onMonthChange: setCalendarMonth,
 						locale,
-						dir: (0, import_i18n.isRTL)() ? "rtl" : "ltr",
+						dir: (0, import__wp_global_wp$16.isRTL)() ? "rtl" : "ltr",
 						weekStartsOn,
 						disabled: disabled || disabledMatchers
 					})
@@ -34142,7 +34142,7 @@ function CalendarDateRangeControl({ data, field, onChange, hideLabelFromVision, 
 	});
 }
 function DateControl({ data, field, onChange, hideLabelFromVision, markWhenOptional, operator, validity }) {
-	if (operator === "inThePast" || operator === "over") return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(RelativeDateControl, {
+	if (operator === "inThePast" || operator === "over") return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(RelativeDateControl, {
 		className: "dataviews-controls__date",
 		data,
 		field,
@@ -34150,7 +34150,7 @@ function DateControl({ data, field, onChange, hideLabelFromVision, markWhenOptio
 		hideLabelFromVision,
 		operator
 	});
-	if (operator === "between") return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CalendarDateRangeControl, {
+	if (operator === "between") return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(CalendarDateRangeControl, {
 		data,
 		field,
 		onChange,
@@ -34158,7 +34158,7 @@ function DateControl({ data, field, onChange, hideLabelFromVision, markWhenOptio
 		markWhenOptional,
 		validity
 	});
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CalendarDateControl, {
+	return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(CalendarDateControl, {
 		data,
 		field,
 		onChange,
@@ -34177,7 +34177,7 @@ function Select({ data, field, onChange, hideLabelFromVision, markWhenOptional, 
 	});
 	const isMultiple = type === "array";
 	const value = getValue({ item: data }) ?? (isMultiple ? [] : "");
-	const onChangeControl = (0, import_element.useCallback)((newValue) => onChange(setValue({
+	const onChangeControl = (0, import__wp_global_wp$17.useCallback)((newValue) => onChange(setValue({
 		item: data,
 		value: newValue
 	})), [
@@ -34189,8 +34189,8 @@ function Select({ data, field, onChange, hideLabelFromVision, markWhenOptional, 
 		elements: field.elements,
 		getElements: field.getElements
 	});
-	if (isLoading) return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_components.Spinner, {});
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ValidatedSelectControl, {
+	if (isLoading) return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$12.Spinner, {});
+	return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(ValidatedSelectControl, {
 		required: !!field.isValid?.required,
 		markWhenOptional,
 		customValidity: getCustomValidity(isValid, validity),
@@ -34213,8 +34213,8 @@ function AdaptiveSelect(props) {
 		elements: field.elements,
 		getElements: field.getElements
 	});
-	if (elements.length >= ELEMENTS_THRESHOLD) return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Combobox, { ...props });
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Select, { ...props });
+	if (elements.length >= ELEMENTS_THRESHOLD) return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Combobox, { ...props });
+	return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Select, { ...props });
 }
 
 // packages/dataviews/build-module/components/dataform-controls/utils/validated-input.mjs
@@ -34225,7 +34225,7 @@ function ValidatedText({ data, field, onChange, hideLabelFromVision, markWhenOpt
 		item: data,
 		field
 	});
-	const onValueChangeControl = (0, import_element.useCallback)((newValue) => onChange(setValue({
+	const onValueChangeControl = (0, import__wp_global_wp$17.useCallback)((newValue) => onChange(setValue({
 		item: data,
 		value: newValue
 	})), [
@@ -34233,7 +34233,7 @@ function ValidatedText({ data, field, onChange, hideLabelFromVision, markWhenOpt
 		setValue,
 		onChange
 	]);
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ValidatedInputControl, {
+	return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(ValidatedInputControl, {
 		required: !!isValid.required,
 		markWhenOptional,
 		customValidity: getCustomValidity(isValid, validity),
@@ -34256,7 +34256,7 @@ function ValidatedText({ data, field, onChange, hideLabelFromVision, markWhenOpt
 
 // packages/dataviews/build-module/components/dataform-controls/email.mjs
 function Email({ data, field, onChange, hideLabelFromVision, markWhenOptional, validity }) {
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ValidatedText, {
+	return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(ValidatedText, {
 		data,
 		field,
 		onChange,
@@ -34264,16 +34264,16 @@ function Email({ data, field, onChange, hideLabelFromVision, markWhenOptional, v
 		markWhenOptional,
 		validity,
 		type: "email",
-		prefix: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(InputLayout.Slot, {
+		prefix: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(InputLayout.Slot, {
 			padding: "minimal",
-			children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Icon$1, { icon: envelope_default })
+			children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Icon$1, { icon: envelope_default })
 		})
 	});
 }
 
 // packages/dataviews/build-module/components/dataform-controls/telephone.mjs
 function Telephone({ data, field, onChange, hideLabelFromVision, markWhenOptional, validity }) {
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ValidatedText, {
+	return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(ValidatedText, {
 		data,
 		field,
 		onChange,
@@ -34281,16 +34281,16 @@ function Telephone({ data, field, onChange, hideLabelFromVision, markWhenOptiona
 		markWhenOptional,
 		validity,
 		type: "tel",
-		prefix: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(InputLayout.Slot, {
+		prefix: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(InputLayout.Slot, {
 			padding: "minimal",
-			children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Icon$1, { icon: mobile_default })
+			children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Icon$1, { icon: mobile_default })
 		})
 	});
 }
 
 // packages/dataviews/build-module/components/dataform-controls/url.mjs
 function Url({ data, field, onChange, hideLabelFromVision, markWhenOptional, validity }) {
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ValidatedText, {
+	return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(ValidatedText, {
 		data,
 		field,
 		onChange,
@@ -34298,9 +34298,9 @@ function Url({ data, field, onChange, hideLabelFromVision, markWhenOptional, val
 		markWhenOptional,
 		validity,
 		type: "url",
-		prefix: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(InputLayout.Slot, {
+		prefix: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(InputLayout.Slot, {
 			padding: "minimal",
-			children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Icon$1, { icon: link_default })
+			children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Icon$1, { icon: link_default })
 		})
 	});
 }
@@ -34313,22 +34313,22 @@ function toNumberOrEmpty(value) {
 }
 function BetweenControls$1({ value, onChange, hideLabelFromVision, step }) {
 	const [min = "", max = ""] = value;
-	const onChangeMin = (0, import_element.useCallback)((newValue) => onChange([toNumberOrEmpty(newValue), max]), [onChange, max]);
-	const onChangeMax = (0, import_element.useCallback)((newValue) => onChange([min, toNumberOrEmpty(newValue)]), [onChange, min]);
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_components.BaseControl, {
-		help: (0, import_i18n.__)("The max. value must be greater than the min. value."),
-		children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_components.Flex, {
+	const onChangeMin = (0, import__wp_global_wp$17.useCallback)((newValue) => onChange([toNumberOrEmpty(newValue), max]), [onChange, max]);
+	const onChangeMax = (0, import__wp_global_wp$17.useCallback)((newValue) => onChange([min, toNumberOrEmpty(newValue)]), [onChange, min]);
+	return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$12.BaseControl, {
+		help: (0, import__wp_global_wp$16.__)("The max. value must be greater than the min. value."),
+		children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(import__wp_global_wp$12.Flex, {
 			direction: "row",
 			gap: 4,
-			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_components.__experimentalNumberControl, {
-				label: (0, import_i18n.__)("Min."),
+			children: [/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$12.__experimentalNumberControl, {
+				label: (0, import__wp_global_wp$16.__)("Min."),
 				value: min,
 				max: max ? Number(max) - step : void 0,
 				onChange: onChangeMin,
 				hideLabelFromVision,
 				step
-			}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_components.__experimentalNumberControl, {
-				label: (0, import_i18n.__)("Max."),
+			}), /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$12.__experimentalNumberControl, {
+				label: (0, import__wp_global_wp$16.__)("Max."),
 				value: max,
 				min: min ? Number(min) + step : void 0,
 				onChange: onChangeMax,
@@ -34347,7 +34347,7 @@ function ValidatedNumber({ data, field, onChange, hideLabelFromVision, markWhenO
 		item: data,
 		field
 	});
-	const onChangeControl = (0, import_element.useCallback)((newValue) => {
+	const onChangeControl = (0, import__wp_global_wp$17.useCallback)((newValue) => {
 		onChange(setValue({
 			item: data,
 			value: ["", void 0].includes(newValue) ? void 0 : Number(newValue)
@@ -34357,7 +34357,7 @@ function ValidatedNumber({ data, field, onChange, hideLabelFromVision, markWhenO
 		onChange,
 		setValue
 	]);
-	const onChangeBetweenControls = (0, import_element.useCallback)((newValue) => {
+	const onChangeBetweenControls = (0, import__wp_global_wp$17.useCallback)((newValue) => {
 		onChange(setValue({
 			item: data,
 			value: newValue
@@ -34370,14 +34370,14 @@ function ValidatedNumber({ data, field, onChange, hideLabelFromVision, markWhenO
 	if (operator === "between") {
 		let valueBetween = ["", ""];
 		if (Array.isArray(value) && value.length === 2 && value.every((element) => typeof element === "number" || element === "")) valueBetween = value;
-		return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(BetweenControls$1, {
+		return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(BetweenControls$1, {
 			value: valueBetween,
 			onChange: onChangeBetweenControls,
 			hideLabelFromVision,
 			step
 		});
 	}
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ValidatedNumberControl, {
+	return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(ValidatedNumberControl, {
 		required: !!isValid.required,
 		markWhenOptional,
 		customValidity: getCustomValidity(isValid, validity),
@@ -34395,12 +34395,12 @@ function ValidatedNumber({ data, field, onChange, hideLabelFromVision, markWhenO
 
 // packages/dataviews/build-module/components/dataform-controls/integer.mjs
 function Integer(props) {
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ValidatedNumber, { ...props });
+	return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(ValidatedNumber, { ...props });
 }
 
 // packages/dataviews/build-module/components/dataform-controls/number.mjs
 function Number$1(props) {
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ValidatedNumber, { ...props });
+	return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(ValidatedNumber, { ...props });
 }
 
 // packages/dataviews/build-module/components/dataform-controls/radio.mjs
@@ -34415,7 +34415,7 @@ function Radio({ data, field, onChange, hideLabelFromVision, markWhenOptional, v
 		getElements: field.getElements
 	});
 	const value = getValue({ item: data });
-	const onChangeControl = (0, import_element.useCallback)((newValue) => onChange(setValue({
+	const onChangeControl = (0, import__wp_global_wp$17.useCallback)((newValue) => onChange(setValue({
 		item: data,
 		value: newValue
 	})), [
@@ -34423,8 +34423,8 @@ function Radio({ data, field, onChange, hideLabelFromVision, markWhenOptional, v
 		onChange,
 		setValue
 	]);
-	if (isLoading) return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_components.Spinner, {});
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ValidatedRadioControl, {
+	if (isLoading) return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$12.Spinner, {});
+	return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(ValidatedRadioControl, {
 		required: !!field.isValid?.required,
 		markWhenOptional,
 		customValidity: getCustomValidity(isValid, validity),
@@ -34441,20 +34441,20 @@ function Radio({ data, field, onChange, hideLabelFromVision, markWhenOptional, v
 // packages/dataviews/build-module/components/dataform-controls/text.mjs
 function Text({ data, field, onChange, hideLabelFromVision, markWhenOptional, config, validity }) {
 	const { prefix, prefixPadding, suffix, suffixPadding } = config || {};
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ValidatedText, {
+	return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(ValidatedText, {
 		data,
 		field,
 		onChange,
 		hideLabelFromVision,
 		markWhenOptional,
 		validity,
-		prefix: prefix ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(InputLayout.Slot, {
+		prefix: prefix ? /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(InputLayout.Slot, {
 			padding: prefixPadding,
-			children: typeof prefix === "string" ? prefix : (0, import_element.createElement)(prefix)
+			children: typeof prefix === "string" ? prefix : (0, import__wp_global_wp$17.createElement)(prefix)
 		}) : void 0,
-		suffix: suffix ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(InputLayout.Slot, {
+		suffix: suffix ? /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(InputLayout.Slot, {
 			padding: suffixPadding,
-			children: typeof suffix === "string" ? suffix : (0, import_element.createElement)(suffix)
+			children: typeof suffix === "string" ? suffix : (0, import__wp_global_wp$17.createElement)(suffix)
 		}) : void 0
 	});
 }
@@ -34472,17 +34472,17 @@ function toInputValue(value) {
 }
 function BetweenControls({ value, onChange, hideLabelFromVision, disabled, step, min, max }) {
 	const [from = "", to = ""] = value;
-	const onChangeFrom = (0, import_element.useCallback)((newValue) => onChange([newValue ?? "", to]), [onChange, to]);
-	const onChangeTo = (0, import_element.useCallback)((newValue) => onChange([from, newValue ?? ""]), [onChange, from]);
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_components.BaseControl, {
-		help: (0, import_i18n.__)("The end time must be later than the start time."),
-		children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Stack, {
+	const onChangeFrom = (0, import__wp_global_wp$17.useCallback)((newValue) => onChange([newValue ?? "", to]), [onChange, to]);
+	const onChangeTo = (0, import__wp_global_wp$17.useCallback)((newValue) => onChange([from, newValue ?? ""]), [onChange, from]);
+	return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$12.BaseControl, {
+		help: (0, import__wp_global_wp$16.__)("The end time must be later than the start time."),
+		children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(Stack, {
 			direction: "row",
 			gap: "sm",
 			justify: "space-between",
-			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ValidatedInputControl, {
+			children: [/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(ValidatedInputControl, {
 				type: "time",
-				label: (0, import_i18n.__)("From"),
+				label: (0, import__wp_global_wp$16.__)("From"),
 				value: from,
 				onValueChange: onChangeFrom,
 				hideLabelFromVision,
@@ -34490,9 +34490,9 @@ function BetweenControls({ value, onChange, hideLabelFromVision, disabled, step,
 				step,
 				min,
 				max: to || max
-			}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ValidatedInputControl, {
+			}), /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(ValidatedInputControl, {
 				type: "time",
-				label: (0, import_i18n.__)("To"),
+				label: (0, import__wp_global_wp$16.__)("To"),
 				value: to,
 				onValueChange: onChangeTo,
 				hideLabelFromVision,
@@ -34514,7 +34514,7 @@ function Time({ data, field, onChange, hideLabelFromVision, markWhenOptional, op
 	const timeFormat = field.format?.time;
 	const min = typeof isValid.min?.constraint === "string" ? isValid.min.constraint : void 0;
 	const max = typeof isValid.max?.constraint === "string" ? isValid.max.constraint : void 0;
-	const onChangeControl = (0, import_element.useCallback)((newValue) => onChange(setValue({
+	const onChangeControl = (0, import__wp_global_wp$17.useCallback)((newValue) => onChange(setValue({
 		item: data,
 		value: newValue === "" ? void 0 : newValue
 	})), [
@@ -34522,7 +34522,7 @@ function Time({ data, field, onChange, hideLabelFromVision, markWhenOptional, op
 		onChange,
 		setValue
 	]);
-	const onChangeBetweenControls = (0, import_element.useCallback)(([from, to]) => onChange(setValue({
+	const onChangeBetweenControls = (0, import__wp_global_wp$17.useCallback)(([from, to]) => onChange(setValue({
 		item: data,
 		value: [from || void 0, to || void 0]
 	})), [
@@ -34533,7 +34533,7 @@ function Time({ data, field, onChange, hideLabelFromVision, markWhenOptional, op
 	if (operator === "between") {
 		let valueBetween = ["", ""];
 		if (Array.isArray(value) && value.length === 2) valueBetween = [toInputValue(value[0]), toInputValue(value[1])];
-		return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(BetweenControls, {
+		return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(BetweenControls, {
 			value: valueBetween,
 			onChange: onChangeBetweenControls,
 			hideLabelFromVision,
@@ -34543,7 +34543,7 @@ function Time({ data, field, onChange, hideLabelFromVision, markWhenOptional, op
 			max
 		});
 	}
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ValidatedInputControl, {
+	return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(ValidatedInputControl, {
 		required: !!isValid.required,
 		markWhenOptional,
 		customValidity: getCustomValidity(isValid, validity),
@@ -34569,7 +34569,7 @@ function Toggle({ field, onChange, data, hideLabelFromVision, markWhenOptional, 
 		item: data,
 		field
 	});
-	const onChangeControl = (0, import_element.useCallback)(() => {
+	const onChangeControl = (0, import__wp_global_wp$17.useCallback)(() => {
 		onChange(setValue({
 			item: data,
 			value: !getValue({ item: data })
@@ -34580,7 +34580,7 @@ function Toggle({ field, onChange, data, hideLabelFromVision, markWhenOptional, 
 		data,
 		getValue
 	]);
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ValidatedToggleControl, {
+	return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(ValidatedToggleControl, {
 		required: !!isValid.required,
 		markWhenOptional,
 		customValidity: getCustomValidity(isValid, validity),
@@ -34602,7 +34602,7 @@ function Textarea({ data, field, onChange, hideLabelFromVision, markWhenOptional
 	});
 	const { label, placeholder, description, setValue, isValid } = field;
 	const value = field.getValue({ item: data });
-	const onValueChangeControl = (0, import_element.useCallback)((newValue) => onChange(setValue({
+	const onValueChangeControl = (0, import__wp_global_wp$17.useCallback)((newValue) => onChange(setValue({
 		item: data,
 		value: newValue
 	})), [
@@ -34610,7 +34610,7 @@ function Textarea({ data, field, onChange, hideLabelFromVision, markWhenOptional
 		onChange,
 		setValue
 	]);
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ValidatedTextareaControl, {
+	return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(ValidatedTextareaControl, {
 		required: !!isValid.required,
 		markWhenOptional,
 		customValidity: getCustomValidity(isValid, validity),
@@ -34636,7 +34636,7 @@ function ToggleGroup({ data, field, onChange, hideLabelFromVision, markWhenOptio
 		field
 	});
 	const value = getValue({ item: data });
-	const onChangeControl = (0, import_element.useCallback)((newValue) => onChange(setValue({
+	const onChangeControl = (0, import__wp_global_wp$17.useCallback)((newValue) => onChange(setValue({
 		item: data,
 		value: newValue
 	})), [
@@ -34648,10 +34648,10 @@ function ToggleGroup({ data, field, onChange, hideLabelFromVision, markWhenOptio
 		elements: field.elements,
 		getElements: field.getElements
 	});
-	if (isLoading) return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_components.Spinner, {});
+	if (isLoading) return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$12.Spinner, {});
 	if (elements.length === 0) return null;
 	const selectedOption = elements.find((el) => el.value === value);
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ValidatedToggleGroupControl, {
+	return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(ValidatedToggleGroupControl, {
 		required: !!field.isValid?.required,
 		markWhenOptional,
 		customValidity: getCustomValidity(isValid, validity),
@@ -34661,7 +34661,7 @@ function ToggleGroup({ data, field, onChange, hideLabelFromVision, markWhenOptio
 		onChange: onChangeControl,
 		value,
 		hideLabelFromVision,
-		children: elements.map((el) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_components.__experimentalToggleGroupControlOption, {
+		children: elements.map((el) => /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$12.__experimentalToggleGroupControlOption, {
 			label: el.label,
 			value: el.value,
 			disabled
@@ -34681,13 +34681,13 @@ function ArrayControl({ data, field, onChange, hideLabelFromVision, markWhenOpti
 		elements: field.elements,
 		getElements: field.getElements
 	});
-	const arrayValueAsElements = (0, import_element.useMemo)(() => Array.isArray(value) ? value.map((token) => {
+	const arrayValueAsElements = (0, import__wp_global_wp$17.useMemo)(() => Array.isArray(value) ? value.map((token) => {
 		return elements?.find((suggestion) => suggestion.value === token) || {
 			value: token,
 			label: token
 		};
 	}) : [], [value, elements]);
-	const onChangeControl = (0, import_element.useCallback)((tokens) => {
+	const onChangeControl = (0, import__wp_global_wp$17.useCallback)((tokens) => {
 		const valueTokens = tokens.map((token) => {
 			if (typeof token === "object" && "value" in token) return token.value;
 			return token;
@@ -34701,8 +34701,8 @@ function ArrayControl({ data, field, onChange, hideLabelFromVision, markWhenOpti
 		setValue,
 		data
 	]);
-	if (isLoading) return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_components.Spinner, {});
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ValidatedFormTokenField, {
+	if (isLoading) return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$12.Spinner, {});
+	return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(ValidatedFormTokenField, {
 		required: !!isValid?.required,
 		markWhenOptional,
 		customValidity: getCustomValidity(isValid, validity),
@@ -34726,9 +34726,9 @@ function ArrayControl({ data, field, onChange, hideLabelFromVision, markWhenOpti
 		__experimentalRenderItem: ({ item }) => {
 			if (typeof item === "string" && elements) {
 				const element = elements.find((el) => el.value === item);
-				return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: element?.label || item });
+				return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("span", { children: element?.label || item });
 			}
-			return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: item });
+			return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("span", { children: item });
 		}
 	});
 }
@@ -35050,20 +35050,20 @@ var q = function(r) {
 // packages/dataviews/build-module/components/dataform-controls/color.mjs
 const ColorPickerDropdown = ({ color, onColorChange, disabled }) => {
 	const validColor = color && q(color).isValid() ? color : "#ffffff";
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_components.Dropdown, {
+	return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$12.Dropdown, {
 		className: "dataviews-controls__color-picker-dropdown",
 		popoverProps: { resize: false },
-		renderToggle: ({ onToggle }) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_components.Button, {
+		renderToggle: ({ onToggle }) => /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$12.Button, {
 			onClick: onToggle,
-			"aria-label": (0, import_i18n.__)("Open color picker"),
+			"aria-label": (0, import__wp_global_wp$16.__)("Open color picker"),
 			size: "small",
 			disabled,
 			accessibleWhenDisabled: true,
-			icon: () => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_components.ColorIndicator, { colorValue: validColor })
+			icon: () => /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$12.ColorIndicator, { colorValue: validColor })
 		}),
-		renderContent: () => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_components.__experimentalDropdownContentWrapper, {
+		renderContent: () => /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$12.__experimentalDropdownContentWrapper, {
 			paddingSize: "none",
-			children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_components.ColorPicker, {
+			children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$12.ColorPicker, {
 				color: validColor,
 				onChange: onColorChange,
 				enableAlpha: true
@@ -35078,7 +35078,7 @@ function Color({ data, field, onChange, hideLabelFromVision, markWhenOptional, v
 		field
 	});
 	const value = field.getValue({ item: data }) || "";
-	const handleColorChange = (0, import_element.useCallback)((newColor) => {
+	const handleColorChange = (0, import__wp_global_wp$17.useCallback)((newColor) => {
 		onChange(setValue({
 			item: data,
 			value: newColor
@@ -35088,7 +35088,7 @@ function Color({ data, field, onChange, hideLabelFromVision, markWhenOptional, v
 		onChange,
 		setValue
 	]);
-	const handleInputChange = (0, import_element.useCallback)((newValue) => {
+	const handleInputChange = (0, import__wp_global_wp$17.useCallback)((newValue) => {
 		onChange(setValue({
 			item: data,
 			value: newValue || ""
@@ -35098,7 +35098,7 @@ function Color({ data, field, onChange, hideLabelFromVision, markWhenOptional, v
 		onChange,
 		setValue
 	]);
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ValidatedInputControl, {
+	return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(ValidatedInputControl, {
 		required: !!field.isValid?.required,
 		markWhenOptional,
 		customValidity: getCustomValidity(isValid, validity),
@@ -35111,9 +35111,9 @@ function Color({ data, field, onChange, hideLabelFromVision, markWhenOptional, v
 		hideLabelFromVision,
 		type: "text",
 		disabled,
-		prefix: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(InputLayout.Slot, {
+		prefix: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(InputLayout.Slot, {
 			padding: "minimal",
-			children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ColorPickerDropdown, {
+			children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(ColorPickerDropdown, {
 				color: value,
 				onColorChange: handleColorChange,
 				disabled
@@ -35124,15 +35124,15 @@ function Color({ data, field, onChange, hideLabelFromVision, markWhenOptional, v
 
 // packages/dataviews/build-module/components/dataform-controls/password.mjs
 function Password({ data, field, onChange, hideLabelFromVision, markWhenOptional, validity }) {
-	const [isVisible, setIsVisible] = (0, import_element.useState)(false);
+	const [isVisible, setIsVisible] = (0, import__wp_global_wp$17.useState)(false);
 	const disabled = field.isDisabled({
 		item: data,
 		field
 	});
-	const toggleVisibility = (0, import_element.useCallback)(() => {
+	const toggleVisibility = (0, import__wp_global_wp$17.useCallback)(() => {
 		setIsVisible((prev) => !prev);
 	}, []);
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ValidatedText, {
+	return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(ValidatedText, {
 		data,
 		field,
 		onChange,
@@ -35140,13 +35140,13 @@ function Password({ data, field, onChange, hideLabelFromVision, markWhenOptional
 		markWhenOptional,
 		validity,
 		type: isVisible ? "text" : "password",
-		suffix: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(InputLayout.Slot, {
+		suffix: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(InputLayout.Slot, {
 			padding: "minimal",
-			children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_components.Button, {
+			children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$12.Button, {
 				icon: isVisible ? unseen_default : seen_default,
 				onClick: toggleVisibility,
 				size: "small",
-				label: isVisible ? (0, import_i18n.__)("Hide password") : (0, import_i18n.__)("Show password"),
+				label: isVisible ? (0, import__wp_global_wp$16.__)("Hide password") : (0, import__wp_global_wp$16.__)("Show password"),
 				disabled,
 				accessibleWhenDisabled: true
 			})
@@ -35190,7 +35190,7 @@ function createConfiguredControl(config) {
 	const BaseControlType = getControlByType(control);
 	if (BaseControlType === null) return null;
 	return function ConfiguredControl(props) {
-		return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(BaseControlType, {
+		return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(BaseControlType, {
 			...props,
 			config: controlConfig
 		});
@@ -35256,7 +35256,7 @@ function RenderFromElements({ item, field }) {
 
 // packages/dataviews/build-module/field-types/utils/render-default.mjs
 function render$2({ item, field }) {
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(TruncatedValue, { children: field.hasElements ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(RenderFromElements, {
+	return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(TruncatedValue, { children: field.hasElements ? /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(RenderFromElements, {
 		item,
 		field
 	}) : field.getValueFormatted({
@@ -35342,7 +35342,7 @@ function isValidCustom$5(item, field) {
 		void 0,
 		"",
 		null
-	].includes(value) && !emailRegex.test(value)) return (0, import_i18n.__)("Value must be a valid email address.");
+	].includes(value) && !emailRegex.test(value)) return (0, import__wp_global_wp$16.__)("Value must be a valid email address.");
 	return null;
 }
 var email_default = {
@@ -35425,7 +35425,7 @@ function isValidCustom$4(item, field) {
 		void 0,
 		"",
 		null
-	].includes(value) && !Number.isInteger(value)) return (0, import_i18n.__)("Value must be an integer.");
+	].includes(value) && !Number.isInteger(value)) return (0, import__wp_global_wp$16.__)("Value must be an integer.");
 	return null;
 }
 var integer_default = {
@@ -35491,7 +35491,7 @@ function isEmpty(value) {
 }
 function isValidCustom$3(item, field) {
 	const value = field.getValue({ item });
-	if (!isEmpty(value) && !Number.isFinite(value)) return (0, import_i18n.__)("Value must be a number.");
+	if (!isEmpty(value) && !Number.isFinite(value)) return (0, import__wp_global_wp$16.__)("Value must be a number.");
 	return null;
 }
 var number_default = {
@@ -35566,7 +35566,7 @@ var text_default = {
 // packages/dataviews/build-module/field-types/utils/is-valid-boundary.mjs
 function parseDateLike(value) {
 	if (!isValid(new Date(value))) return null;
-	const parsed = (0, import_date.getDate)(value);
+	const parsed = (0, import__wp_global_wp$11.getDate)(value);
 	return parsed && isValid(parsed) ? parsed.getTime() : null;
 }
 /**
@@ -35609,8 +35609,8 @@ function isValidMaxTime(item, field) {
 
 // packages/dataviews/build-module/field-types/datetime.mjs
 const format$2 = {
-	datetime: (0, import_date.getSettings)().formats.datetime,
-	weekStartsOn: (0, import_date.getSettings)().l10n.startOfWeek
+	datetime: (0, import__wp_global_wp$11.getSettings)().formats.datetime,
+	weekStartsOn: (0, import__wp_global_wp$11.getSettings)().l10n.startOfWeek
 };
 function getValueFormatted$5({ item, field }) {
 	const value = field.getValue({ item });
@@ -35622,7 +35622,7 @@ function getValueFormatted$5({ item, field }) {
 	let formatDatetime;
 	if (field.type !== "datetime") formatDatetime = format$2;
 	else formatDatetime = field.format;
-	return (0, import_date.dateI18n)(formatDatetime.datetime, (0, import_date.getDate)(value));
+	return (0, import__wp_global_wp$11.dateI18n)(formatDatetime.datetime, (0, import__wp_global_wp$11.getDate)(value));
 }
 const sort$6 = (a, b, direction) => {
 	const timeA = new Date(a).getTime();
@@ -35668,8 +35668,8 @@ var datetime_default = {
 
 // packages/dataviews/build-module/field-types/date.mjs
 const format$1 = {
-	date: (0, import_date.getSettings)().formats.date,
-	weekStartsOn: (0, import_date.getSettings)().l10n.startOfWeek
+	date: (0, import__wp_global_wp$11.getSettings)().formats.date,
+	weekStartsOn: (0, import__wp_global_wp$11.getSettings)().l10n.startOfWeek
 };
 function getValueFormatted$4({ item, field }) {
 	const value = field.getValue({ item });
@@ -35681,7 +35681,7 @@ function getValueFormatted$4({ item, field }) {
 	let formatDate;
 	if (field.type !== "date") formatDate = format$1;
 	else formatDate = field.format;
-	return (0, import_date.dateI18n)(formatDate.date, (0, import_date.getDate)(value));
+	return (0, import__wp_global_wp$11.dateI18n)(formatDate.date, (0, import__wp_global_wp$11.getDate)(value));
 }
 const sort$5 = (a, b, direction) => {
 	const timeA = new Date(a).getTime();
@@ -35728,7 +35728,7 @@ var date_default = {
 };
 
 // packages/dataviews/build-module/field-types/time.mjs
-const format = { time: (0, import_date.getSettings)().formats.time };
+const format = { time: (0, import__wp_global_wp$11.getSettings)().formats.time };
 const ANCHOR_DATE = "2000-01-01";
 function toAnchoredDate(secondsSinceMidnight) {
 	const time = [
@@ -35736,7 +35736,7 @@ function toAnchoredDate(secondsSinceMidnight) {
 		Math.floor(secondsSinceMidnight % 3600 / 60),
 		secondsSinceMidnight % 60
 	].map((part) => String(part).padStart(2, "0")).join(":");
-	return (0, import_date.getDate)(`${ANCHOR_DATE}T${time}`);
+	return (0, import__wp_global_wp$11.getDate)(`${ANCHOR_DATE}T${time}`);
 }
 function getValueFormatted$3({ item, field }) {
 	const secondsSinceMidnight = parseTime(field.getValue({ item }));
@@ -35744,7 +35744,7 @@ function getValueFormatted$3({ item, field }) {
 	let formatTime;
 	if (field.type !== "time") formatTime = format;
 	else formatTime = field.format;
-	return (0, import_date.dateI18n)(formatTime.time, toAnchoredDate(secondsSinceMidnight));
+	return (0, import__wp_global_wp$11.dateI18n)(formatTime.time, toAnchoredDate(secondsSinceMidnight));
 }
 const sort$4 = (a, b, direction) => {
 	const timeA = parseTime(a);
@@ -35798,8 +35798,8 @@ function isValidRequiredForBool(item, field) {
 // packages/dataviews/build-module/field-types/boolean.mjs
 function getValueFormatted$2({ item, field }) {
 	const value = field.getValue({ item });
-	if (value === true) return (0, import_i18n.__)("True");
-	if (value === false) return (0, import_i18n.__)("False");
+	if (value === true) return (0, import__wp_global_wp$16.__)("True");
+	if (value === false) return (0, import__wp_global_wp$16.__)("False");
 	return "";
 }
 function isValidCustom$2(item, field) {
@@ -35808,7 +35808,7 @@ function isValidCustom$2(item, field) {
 		void 0,
 		"",
 		null
-	].includes(value) && ![true, false].includes(value)) return (0, import_i18n.__)("Value must be true, false, or undefined");
+	].includes(value) && ![true, false].includes(value)) return (0, import__wp_global_wp$16.__)("Value must be true, false, or undefined");
 	return null;
 }
 const sort$3 = (a, b, direction) => {
@@ -35866,7 +35866,7 @@ function getValueFormatted$1({ item, field }) {
 	return (Array.isArray(value) ? value : []).join(", ");
 }
 function render$1({ item, field }) {
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(TruncatedValue, { children: getValueFormatted$1({
+	return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(TruncatedValue, { children: getValueFormatted$1({
 		item,
 		field
 	}) });
@@ -35878,8 +35878,8 @@ function isValidCustom$1(item, field) {
 		"",
 		null
 	].includes(value)) return null;
-	if (!Array.isArray(value)) return (0, import_i18n.__)("Value must be an array.");
-	if (!value.every((v) => typeof v === "string")) return (0, import_i18n.__)("Every value must be a string.");
+	if (!Array.isArray(value)) return (0, import__wp_global_wp$16.__)("Value must be an array.");
+	if (!value.every((v) => typeof v === "string")) return (0, import__wp_global_wp$16.__)("Every value must be a string.");
 	return null;
 }
 const sort$2 = (a, b, direction) => {
@@ -35969,7 +35969,7 @@ var telephone_default = {
 
 // packages/dataviews/build-module/field-types/color.mjs
 function render({ item, field }) {
-	if (field.hasElements) return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(RenderFromElements, {
+	if (field.hasElements) return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(RenderFromElements, {
 		item,
 		field
 	});
@@ -35978,20 +35978,20 @@ function render({ item, field }) {
 		field
 	});
 	if (!value || !q(value).isValid()) return value;
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+	return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)("div", {
 		style: {
 			display: "flex",
 			alignItems: "center",
 			gap: "8px"
 		},
-		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { style: {
+		children: [/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("div", { style: {
 			width: "16px",
 			height: "16px",
 			borderRadius: "50%",
 			backgroundColor: value,
 			border: "1px solid #ddd",
 			flexShrink: 0
-		} }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: value })]
+		} }), /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("span", { children: value })]
 	});
 }
 function isValidCustom(item, field) {
@@ -36000,7 +36000,7 @@ function isValidCustom(item, field) {
 		void 0,
 		"",
 		null
-	].includes(value) && !q(value).isValid()) return (0, import_i18n.__)("Value must be a valid color.");
+	].includes(value) && !q(value).isValid()) return (0, import__wp_global_wp$16.__)("Value must be a valid color.");
 	return null;
 }
 const sort$1 = (a, b, direction) => {
@@ -36238,10 +36238,10 @@ function normalizeFields(fields) {
 }
 
 // packages/dataviews/build-module/components/dataform-context/index.mjs
-const DataFormContext = (0, import_element.createContext)({ fields: [] });
+const DataFormContext = (0, import__wp_global_wp$17.createContext)({ fields: [] });
 DataFormContext.displayName = "DataFormContext";
 function DataFormProvider({ fields, children }) {
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(DataFormContext.Provider, {
+	return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(DataFormContext.Provider, {
 		value: { fields },
 		children
 	});
@@ -36298,13 +36298,13 @@ function normalizeLayout(layout) {
 		let normalizedOpenAs;
 		if (typeof openAs === "object" && openAs.type === "modal") normalizedOpenAs = {
 			type: "modal",
-			applyLabel: openAs.applyLabel?.trim() || (0, import_i18n.__)("Apply"),
-			cancelLabel: openAs.cancelLabel?.trim() || (0, import_i18n.__)("Cancel")
+			applyLabel: openAs.applyLabel?.trim() || (0, import__wp_global_wp$16.__)("Apply"),
+			cancelLabel: openAs.cancelLabel?.trim() || (0, import__wp_global_wp$16.__)("Cancel")
 		};
 		else if (openAs === "modal") normalizedOpenAs = {
 			type: "modal",
-			applyLabel: (0, import_i18n.__)("Apply"),
-			cancelLabel: (0, import_i18n.__)("Cancel")
+			applyLabel: (0, import__wp_global_wp$16.__)("Apply"),
+			cancelLabel: (0, import__wp_global_wp$16.__)("Cancel")
 		};
 		else normalizedOpenAs = { type: "dropdown" };
 		normalizedLayout = {
@@ -36372,14 +36372,14 @@ function normalizeForm(form) {
 
 // packages/dataviews/build-module/components/dataform-layouts/regular/index.mjs
 function Header$1({ title }) {
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Stack, {
+	return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Stack, {
 		direction: "column",
 		className: "dataforms-layouts-regular__header",
 		gap: "lg",
-		children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Stack, {
+		children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Stack, {
 			direction: "row",
 			align: "center",
-			children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_components.__experimentalHeading, {
+			children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$12.__experimentalHeading, {
 				level: 2,
 				size: 13,
 				children: title
@@ -36388,13 +36388,13 @@ function Header$1({ title }) {
 	});
 }
 function FormRegularField({ data, field, onChange, hideLabelFromVision, markWhenOptional, validity }) {
-	const { fields } = (0, import_element.useContext)(DataFormContext);
+	const { fields } = (0, import__wp_global_wp$17.useContext)(DataFormContext);
 	const layout = field.layout;
-	const form = (0, import_element.useMemo)(() => ({
+	const form = (0, import__wp_global_wp$17.useMemo)(() => ({
 		layout: DEFAULT_LAYOUT,
 		fields: !!field.children ? field.children : []
 	}), [field]);
-	if (!!field.children) return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [!hideLabelFromVision && field.label && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Header$1, { title: field.label }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(DataFormLayout, {
+	if (!!field.children) return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(import__wp_global_ReactJSXRuntime.Fragment, { children: [!hideLabelFromVision && field.label && /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Header$1, { title: field.label }), /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(DataFormLayout, {
 		data,
 		form,
 		onChange,
@@ -36403,19 +36403,19 @@ function FormRegularField({ data, field, onChange, hideLabelFromVision, markWhen
 	const labelPosition = layout.labelPosition;
 	const fieldDefinition = fields.find((fieldDef) => fieldDef.id === field.id);
 	if (!canRenderField(fieldDefinition)) return null;
-	if (labelPosition === "side") return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Stack, {
+	if (labelPosition === "side") return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(Stack, {
 		direction: "row",
 		className: "dataforms-layouts-regular__field",
 		gap: "sm",
-		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+		children: [/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("div", {
 			className: clsx("dataforms-layouts-regular__field-label", `dataforms-layouts-regular__field-label--label-position-${labelPosition}`),
-			children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_components.BaseControl.VisualLabel, { children: fieldDefinition.label })
-		}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+			children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$12.BaseControl.VisualLabel, { children: fieldDefinition.label })
+		}), /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("div", {
 			className: "dataforms-layouts-regular__field-control",
-			children: fieldDefinition.readOnly === true ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(fieldDefinition.render, {
+			children: fieldDefinition.readOnly === true ? /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(fieldDefinition.render, {
 				item: data,
 				field: fieldDefinition
-			}) : fieldDefinition.Edit && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(fieldDefinition.Edit, {
+			}) : fieldDefinition.Edit && /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(fieldDefinition.Edit, {
 				data,
 				field: fieldDefinition,
 				onChange,
@@ -36425,12 +36425,12 @@ function FormRegularField({ data, field, onChange, hideLabelFromVision, markWhen
 			}, fieldDefinition.id)
 		})]
 	});
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+	return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("div", {
 		className: "dataforms-layouts-regular__field",
-		children: fieldDefinition.readOnly === true ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_jsx_runtime.Fragment, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [!hideLabelFromVision && labelPosition !== "none" && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_components.BaseControl.VisualLabel, { children: fieldDefinition.label }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(fieldDefinition.render, {
+		children: fieldDefinition.readOnly === true ? /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_ReactJSXRuntime.Fragment, { children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(import__wp_global_ReactJSXRuntime.Fragment, { children: [!hideLabelFromVision && labelPosition !== "none" && /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$12.BaseControl.VisualLabel, { children: fieldDefinition.label }), /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(fieldDefinition.render, {
 			item: data,
 			field: fieldDefinition
-		})] }) }) : fieldDefinition.Edit && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(fieldDefinition.Edit, {
+		})] }) }) : fieldDefinition.Edit && /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(fieldDefinition.Edit, {
 			data,
 			field: fieldDefinition,
 			onChange,
@@ -36530,15 +36530,15 @@ function getLabelClassName(labelPosition, showError) {
 
 // packages/dataviews/build-module/components/dataform-layouts/panel/field-label-content.mjs
 function FieldLabelContent({ showError, errorMessage, fieldLabel, errorId }) {
-	if (!showError) return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_jsx_runtime.Fragment, { children: fieldLabel });
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+	if (!showError) return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_ReactJSXRuntime.Fragment, { children: fieldLabel });
+	return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)("span", {
 		className: "dataforms-layouts-panel__field-label-error-content",
 		children: [
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_components.Icon, {
+			/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$12.Icon, {
 				icon: error_default,
 				size: 16
 			}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(VisuallyHidden, {
+			/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(VisuallyHidden, {
 				id: errorId,
 				children: errorMessage
 			}),
@@ -36568,11 +36568,11 @@ function getFirstValidationError(validity) {
 
 // packages/dataviews/build-module/components/dataform-layouts/panel/summary-button.mjs
 function SummaryValue({ item, field, showPlaceholderIfEmpty }) {
-	if (!showPlaceholderIfEmpty || !field.placeholder) return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(field.render, {
+	if (!showPlaceholderIfEmpty || !field.placeholder) return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(field.render, {
 		item,
 		field
 	});
-	const placeholder = /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+	const placeholder = /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("span", {
 		className: "dataforms-layouts-panel__field-placeholder",
 		children: field.placeholder
 	});
@@ -36581,9 +36581,9 @@ function SummaryValue({ item, field, showPlaceholderIfEmpty }) {
 		null,
 		""
 	].includes(field.getValue({ item }))) return placeholder;
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+	return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(import__wp_global_ReactJSXRuntime.Fragment, { children: [/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("span", {
 		className: "dataforms-layouts-panel__field-value",
-		children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(field.render, {
+		children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(field.render, {
 			item,
 			field
 		})
@@ -36598,38 +36598,38 @@ function SummaryButton({ data, field, fieldLabel, summaryFields, validity, touch
 		"is-disabled": disabled,
 		"dataforms-layouts-panel__field-trigger--edit-always": editVisibility === "always"
 	});
-	const controlId = (0, import_compose.useInstanceId)(SummaryButton, "dataforms-layouts-panel__field-control");
+	const controlId = (0, import__wp_global_wp$14.useInstanceId)(SummaryButton, "dataforms-layouts-panel__field-control");
 	const errorId = `${controlId}-error`;
-	const ariaLabel = showError ? (0, import_i18n.sprintf)(
+	const ariaLabel = showError ? (0, import__wp_global_wp$16.sprintf)(
 		/** translators: %s: Field name. */
-		(0, import_i18n._x)("Edit %s (has errors)", "field"),
+		(0, import__wp_global_wp$16._x)("Edit %s (has errors)", "field"),
 		fieldLabel || ""
-	) : (0, import_i18n.sprintf)(
+	) : (0, import__wp_global_wp$16.sprintf)(
 		/** translators: %s: Field name. */
-		(0, import_i18n._x)("Edit %s", "field"),
+		(0, import__wp_global_wp$16._x)("Edit %s", "field"),
 		fieldLabel || ""
 	);
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+	return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)("div", {
 		className,
 		children: [
-			labelPosition !== "none" && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+			labelPosition !== "none" && /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("span", {
 				className: labelClassName,
-				children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(FieldLabelContent, {
+				children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(FieldLabelContent, {
 					showError,
 					errorMessage,
 					fieldLabel,
 					errorId
 				})
 			}),
-			labelPosition === "none" && showError && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(FieldLabelContent, {
+			labelPosition === "none" && showError && /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(FieldLabelContent, {
 				showError: true,
 				errorMessage,
 				errorId
 			}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+			/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("span", {
 				id: `${controlId}`,
 				className: "dataforms-layouts-panel__field-control",
-				children: summaryFields.length > 1 ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+				children: summaryFields.length > 1 ? /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("span", {
 					style: {
 						display: "flex",
 						flexDirection: "column",
@@ -36637,21 +36637,21 @@ function SummaryButton({ data, field, fieldLabel, summaryFields, validity, touch
 						width: "100%",
 						gap: "2px"
 					},
-					children: summaryFields.map((summaryField) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+					children: summaryFields.map((summaryField) => /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("span", {
 						style: { width: "100%" },
-						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SummaryValue, {
+						children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(SummaryValue, {
 							item: data,
 							field: summaryField,
 							showPlaceholderIfEmpty
 						})
 					}, summaryField.id))
-				}) : summaryFields.map((summaryField) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SummaryValue, {
+				}) : summaryFields.map((summaryField) => /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(SummaryValue, {
 					item: data,
 					field: summaryField,
 					showPlaceholderIfEmpty
 				}, summaryField.id))
 			}),
-			!disabled && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(IconButton, {
+			!disabled && /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(IconButton, {
 				className: "dataforms-layouts-panel__field-trigger-icon",
 				label: ariaLabel,
 				icon: pencil_default,
@@ -36753,7 +36753,7 @@ function handleElementsValidationAsync(promise, formField, promiseHandler) {
 			setFormValidity((prev) => {
 				return setValidityAtPath(prev, { elements: {
 					type: "invalid",
-					message: (0, import_i18n.__)("Could not validate elements.")
+					message: (0, import__wp_global_wp$16.__)("Could not validate elements.")
 				} }, [...path, formField.id]);
 			});
 			return;
@@ -36764,7 +36764,7 @@ function handleElementsValidationAsync(promise, formField, promiseHandler) {
 		})) setFormValidity((prev) => {
 			return setValidityAtPath(prev, { elements: {
 				type: "invalid",
-				message: (0, import_i18n.__)("Value must be one of the elements.")
+				message: (0, import__wp_global_wp$16.__)("Value must be one of the elements.")
 			} }, [...path, formField.id]);
 		});
 		else setFormValidity((prev) => {
@@ -36774,7 +36774,7 @@ function handleElementsValidationAsync(promise, formField, promiseHandler) {
 		if (currentToken !== elementsCounterRef.current[formField.id]) return;
 		let errorMessage;
 		if (error instanceof Error) errorMessage = error.message;
-		else errorMessage = String(error) || (0, import_i18n.__)("Unknown error when running elements validation asynchronously.");
+		else errorMessage = String(error) || (0, import__wp_global_wp$16.__)("Unknown error when running elements validation asynchronously.");
 		setFormValidity((prev) => {
 			return setValidityAtPath(prev, { elements: {
 				type: "invalid",
@@ -36807,14 +36807,14 @@ function handleCustomValidationAsync(promise, formField, promiseHandler) {
 		setFormValidity((prev) => {
 			return setValidityAtPath(prev, { custom: {
 				type: "invalid",
-				message: (0, import_i18n.__)("Validation could not be processed.")
+				message: (0, import__wp_global_wp$16.__)("Validation could not be processed.")
 			} }, [...path, formField.id]);
 		});
 	}).catch((error) => {
 		if (currentToken !== customCounterRef.current[formField.id]) return;
 		let errorMessage;
 		if (error instanceof Error) errorMessage = error.message;
-		else errorMessage = String(error) || (0, import_i18n.__)("Unknown error when running custom validation asynchronously.");
+		else errorMessage = String(error) || (0, import__wp_global_wp$16.__)("Unknown error when running custom validation asynchronously.");
 		setFormValidity((prev) => {
 			return setValidityAtPath(prev, { custom: {
 				type: "invalid",
@@ -36836,27 +36836,27 @@ function validateFormField(item, formField, promiseHandler) {
 	if (formField.field?.isValid.required && !formField.field.isValid.required.validate(item, formField.field)) return { required: { type: "invalid" } };
 	if (formField.field?.isValid.pattern && !formField.field.isValid.pattern.validate(item, formField.field)) return { pattern: {
 		type: "invalid",
-		message: (0, import_i18n.__)("Value does not match the required pattern.")
+		message: (0, import__wp_global_wp$16.__)("Value does not match the required pattern.")
 	} };
 	if (formField.field?.isValid.min && !formField.field.isValid.min.validate(item, formField.field)) return { min: {
 		type: "invalid",
-		message: (0, import_i18n.__)("Value is below the minimum.")
+		message: (0, import__wp_global_wp$16.__)("Value is below the minimum.")
 	} };
 	if (formField.field?.isValid.max && !formField.field.isValid.max.validate(item, formField.field)) return { max: {
 		type: "invalid",
-		message: (0, import_i18n.__)("Value is above the maximum.")
+		message: (0, import__wp_global_wp$16.__)("Value is above the maximum.")
 	} };
 	if (formField.field?.isValid.minLength && !formField.field.isValid.minLength.validate(item, formField.field)) return { minLength: {
 		type: "invalid",
-		message: (0, import_i18n.__)("Value is too short.")
+		message: (0, import__wp_global_wp$16.__)("Value is too short.")
 	} };
 	if (formField.field?.isValid.maxLength && !formField.field.isValid.maxLength.validate(item, formField.field)) return { maxLength: {
 		type: "invalid",
-		message: (0, import_i18n.__)("Value is too long.")
+		message: (0, import__wp_global_wp$16.__)("Value is too long.")
 	} };
 	if (formField.field?.isValid.elements && formField.field.hasElements && !formField.field.getElements && Array.isArray(formField.field.elements) && !formField.field.isValid.elements.validate(item, formField.field)) return { elements: {
 		type: "invalid",
-		message: (0, import_i18n.__)("Value must be one of the elements.")
+		message: (0, import__wp_global_wp$16.__)("Value must be one of the elements.")
 	} };
 	let customError;
 	if (!!formField.field && formField.field.isValid.custom) try {
@@ -36868,7 +36868,7 @@ function validateFormField(item, formField, promiseHandler) {
 	} catch (error) {
 		let errorMessage;
 		if (error instanceof Error) errorMessage = error.message;
-		else errorMessage = String(error) || (0, import_i18n.__)("Unknown error when running custom validation.");
+		else errorMessage = String(error) || (0, import__wp_global_wp$16.__)("Unknown error when running custom validation.");
 		return { custom: {
 			type: "invalid",
 			message: errorMessage
@@ -36883,14 +36883,14 @@ function validateFormField(item, formField, promiseHandler) {
 		handleElementsValidationAsync(formField.field.getElements(), formField, promiseHandler);
 		fieldValidity.elements = {
 			type: "validating",
-			message: (0, import_i18n.__)("Validating…")
+			message: (0, import__wp_global_wp$16.__)("Validating…")
 		};
 	}
 	if (customError instanceof Promise) {
 		handleCustomValidationAsync(customError, formField, promiseHandler);
 		fieldValidity.custom = {
 			type: "validating",
-			message: (0, import_i18n.__)("Validating…")
+			message: (0, import__wp_global_wp$16.__)("Validating…")
 		};
 	}
 	if (Object.keys(fieldValidity).length > 0) return fieldValidity;
@@ -36937,11 +36937,11 @@ function getFormFieldValue(formField, item) {
 * @return Record of field IDs to error messages (undefined means no error).
 */
 function useFormValidity(item, fields, form) {
-	const [formValidity, setFormValidity] = (0, import_element.useState)();
-	const customCounterRef = (0, import_element.useRef)({});
-	const elementsCounterRef = (0, import_element.useRef)({});
-	const previousValuesRef = (0, import_element.useRef)({});
-	const validate = (0, import_element.useCallback)(() => {
+	const [formValidity, setFormValidity] = (0, import__wp_global_wp$17.useState)();
+	const customCounterRef = (0, import__wp_global_wp$17.useRef)({});
+	const elementsCounterRef = (0, import__wp_global_wp$17.useRef)({});
+	const previousValuesRef = (0, import__wp_global_wp$17.useRef)({});
+	const validate = (0, import__wp_global_wp$17.useCallback)(() => {
 		const promiseHandler = {
 			customCounterRef,
 			elementsCounterRef,
@@ -36984,7 +36984,7 @@ function useFormValidity(item, fields, form) {
 		fields,
 		form
 	]);
-	(0, import_element.useEffect)(() => {
+	(0, import__wp_global_wp$17.useEffect)(() => {
 		validate();
 	}, [validate]);
 	return {
@@ -37014,7 +37014,7 @@ function useFormValidity(item, fields, form) {
 *         how many inputs it revealed an error for.
 */
 function useRevealValidity(ref, shouldReveal) {
-	const revealValidity = (0, import_element.useCallback)(() => {
+	const revealValidity = (0, import__wp_global_wp$17.useCallback)(() => {
 		const inputs = ref.current?.querySelectorAll("input, textarea, select");
 		let revealedCount = 0;
 		inputs?.forEach((input) => {
@@ -37025,7 +37025,7 @@ function useRevealValidity(ref, shouldReveal) {
 		});
 		return revealedCount;
 	}, [ref]);
-	(0, import_element.useEffect)(() => {
+	(0, import__wp_global_wp$17.useEffect)(() => {
 		if (shouldReveal) revealValidity();
 	}, [shouldReveal, revealValidity]);
 	return revealValidity;
@@ -37075,7 +37075,7 @@ const getFieldDefinition = (field, fields) => {
 * @return Object containing fieldDefinition, fieldLabel, and summaryFields
 */
 function useFieldFromFormField(field) {
-	const { fields } = (0, import_element.useContext)(DataFormContext);
+	const { fields } = (0, import__wp_global_wp$17.useContext)(DataFormContext);
 	const layout = field.layout;
 	const summaryFields = getSummaryFields(layout.summary, fields);
 	const fieldDefinition = getFieldDefinition(field, fields);
@@ -37096,12 +37096,12 @@ function useFieldFromFormField(field) {
 function ModalContent({ data, field, onChange, fieldLabel, onClose, touched }) {
 	const { openAs } = field.layout;
 	const { applyLabel, cancelLabel } = openAs;
-	const { fields } = (0, import_element.useContext)(DataFormContext);
-	const [changes, setChanges] = (0, import_element.useState)({});
-	const modalData = (0, import_element.useMemo)(() => {
+	const { fields } = (0, import__wp_global_wp$17.useContext)(DataFormContext);
+	const [changes, setChanges] = (0, import__wp_global_wp$17.useState)({});
+	const modalData = (0, import__wp_global_wp$17.useMemo)(() => {
 		return (0, import_cjs.default)(data, changes, { arrayMerge: (target, source) => source });
 	}, [data, changes]);
-	const form = (0, import_element.useMemo)(() => ({
+	const form = (0, import__wp_global_wp$17.useMemo)(() => ({
 		layout: DEFAULT_LAYOUT,
 		fields: !!field.children ? field.children : [{
 			id: field.id,
@@ -37129,24 +37129,24 @@ function ModalContent({ data, field, onChange, fieldLabel, onClose, touched }) {
 	const handleOnChange = (newValue) => {
 		setChanges((prev) => (0, import_cjs.default)(prev, newValue, { arrayMerge: (target, source) => source }));
 	};
-	const focusOnMountRef = (0, import_compose.useFocusOnMount)("firstInputElement");
-	const contentRef = (0, import_element.useRef)(null);
-	const mergedRef = (0, import_compose.useMergeRefs)([focusOnMountRef, contentRef]);
+	const focusOnMountRef = (0, import__wp_global_wp$14.useFocusOnMount)("firstInputElement");
+	const contentRef = (0, import__wp_global_wp$17.useRef)(null);
+	const mergedRef = (0, import__wp_global_wp$14.useMergeRefs)([focusOnMountRef, contentRef]);
 	useRevealValidity(contentRef, touched);
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_components.Modal, {
+	return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(import__wp_global_wp$12.Modal, {
 		className: "dataforms-layouts-panel__modal",
 		onRequestClose: onClose,
 		isFullScreen: false,
 		title: fieldLabel,
 		size: "medium",
-		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+		children: [/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("div", {
 			ref: mergedRef,
-			children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(DataFormLayout, {
+			children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(DataFormLayout, {
 				data: modalData,
 				form,
 				onChange: handleOnChange,
 				validity,
-				children: (FieldLayout, childField, childFieldValidity, markWhenOptional) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(FieldLayout, {
+				children: (FieldLayout, childField, childFieldValidity, markWhenOptional) => /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(FieldLayout, {
 					data: modalData,
 					field: childField,
 					onChange: handleOnChange,
@@ -37155,19 +37155,19 @@ function ModalContent({ data, field, onChange, fieldLabel, onClose, touched }) {
 					validity: childFieldValidity
 				}, childField.id)
 			})
-		}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Stack, {
+		}), /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(Stack, {
 			direction: "row",
 			className: "dataforms-layouts-panel__modal-footer",
 			gap: "md",
 			children: [
-				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_components.__experimentalSpacer, { style: { flex: 1 } }),
-				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_components.Button, {
+				/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$12.__experimentalSpacer, { style: { flex: 1 } }),
+				/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$12.Button, {
 					variant: "tertiary",
 					onClick: onClose,
 					__next40pxDefaultSize: true,
 					children: cancelLabel
 				}),
-				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_components.Button, {
+				/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$12.Button, {
 					variant: "primary",
 					onClick: onApply,
 					__next40pxDefaultSize: true,
@@ -37178,8 +37178,8 @@ function ModalContent({ data, field, onChange, fieldLabel, onClose, touched }) {
 	});
 }
 function PanelModal({ data, field, onChange, validity }) {
-	const [touched, setTouched] = (0, import_element.useState)(false);
-	const [isOpen, setIsOpen] = (0, import_element.useState)(false);
+	const [touched, setTouched] = (0, import__wp_global_wp$17.useState)(false);
+	const [isOpen, setIsOpen] = (0, import__wp_global_wp$17.useState)(false);
 	const { fieldDefinition, fieldLabel, summaryFields } = useFieldFromFormField(field);
 	if (!fieldDefinition) return null;
 	const isDisabled = fieldDefinition.readOnly === true || fieldDefinition.isDisabled({
@@ -37190,7 +37190,7 @@ function PanelModal({ data, field, onChange, validity }) {
 		setIsOpen(false);
 		setTouched(true);
 	};
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SummaryButton, {
+	return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(import__wp_global_ReactJSXRuntime.Fragment, { children: [/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(SummaryButton, {
 		data,
 		field,
 		fieldLabel,
@@ -37200,7 +37200,7 @@ function PanelModal({ data, field, onChange, validity }) {
 		disabled: isDisabled,
 		onClick: () => setIsOpen(true),
 		isOpen
-	}), isOpen && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ModalContent, {
+	}), isOpen && /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(ModalContent, {
 		data,
 		field,
 		onChange,
@@ -37212,23 +37212,23 @@ function PanelModal({ data, field, onChange, validity }) {
 
 // packages/dataviews/build-module/components/dataform-layouts/panel/dropdown.mjs
 function DropdownHeader({ title, onClose }) {
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Stack, {
+	return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Stack, {
 		direction: "column",
 		className: "dataforms-layouts-panel__dropdown-header",
 		gap: "lg",
-		children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Stack, {
+		children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(Stack, {
 			direction: "row",
 			gap: "sm",
 			align: "center",
 			children: [
-				title && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_components.__experimentalHeading, {
+				title && /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$12.__experimentalHeading, {
 					level: 2,
 					size: 13,
 					children: title
 				}),
-				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_components.__experimentalSpacer, { style: { flex: 1 } }),
-				onClose && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_components.Button, {
-					label: (0, import_i18n.__)("Close"),
+				/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$12.__experimentalSpacer, { style: { flex: 1 } }),
+				onClose && /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$12.Button, {
+					label: (0, import__wp_global_wp$16.__)("Close"),
 					icon: close_small_default,
 					onClick: onClose,
 					size: "small"
@@ -37238,31 +37238,31 @@ function DropdownHeader({ title, onClose }) {
 	});
 }
 function DropdownContentWithValidation({ touched, children }) {
-	const ref = (0, import_element.useRef)(null);
+	const ref = (0, import__wp_global_wp$17.useRef)(null);
 	useRevealValidity(ref, touched);
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+	return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("div", {
 		ref,
 		children
 	});
 }
 function PanelDropdown({ data, field, onChange, validity }) {
-	const [touched, setTouched] = (0, import_element.useState)(false);
-	const [popoverAnchor, setPopoverAnchor] = (0, import_element.useState)(null);
-	const popoverProps = (0, import_element.useMemo)(() => ({
+	const [touched, setTouched] = (0, import__wp_global_wp$17.useState)(false);
+	const [popoverAnchor, setPopoverAnchor] = (0, import__wp_global_wp$17.useState)(null);
+	const popoverProps = (0, import__wp_global_wp$17.useMemo)(() => ({
 		anchor: popoverAnchor,
 		placement: "left-start",
 		offset: 36,
 		shift: true
 	}), [popoverAnchor]);
-	const [dialogRef, dialogProps] = (0, import_compose.__experimentalUseDialog)({ focusOnMount: "firstInputElement" });
-	const form = (0, import_element.useMemo)(() => ({
+	const [dialogRef, dialogProps] = (0, import__wp_global_wp$14.__experimentalUseDialog)({ focusOnMount: "firstInputElement" });
+	const form = (0, import__wp_global_wp$17.useMemo)(() => ({
 		layout: DEFAULT_LAYOUT,
 		fields: !!field.children ? field.children : [{
 			id: field.id,
 			layout: DEFAULT_LAYOUT
 		}]
 	}), [field]);
-	const formValidity = (0, import_element.useMemo)(() => {
+	const formValidity = (0, import__wp_global_wp$17.useMemo)(() => {
 		if (validity === void 0) return;
 		if (!!field.children) return validity?.children;
 		return { [field.id]: validity };
@@ -37273,17 +37273,17 @@ function PanelDropdown({ data, field, onChange, validity }) {
 		item: data,
 		field: fieldDefinition
 	});
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+	return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("div", {
 		ref: setPopoverAnchor,
 		className: "dataforms-layouts-panel__field-dropdown-anchor",
-		children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_components.Dropdown, {
+		children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$12.Dropdown, {
 			contentClassName: "dataforms-layouts-panel__field-dropdown",
 			popoverProps,
 			focusOnMount: false,
 			onToggle: (willOpen) => {
 				if (!willOpen) setTouched(true);
 			},
-			renderToggle: ({ isOpen, onToggle }) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SummaryButton, {
+			renderToggle: ({ isOpen, onToggle }) => /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(SummaryButton, {
 				data,
 				field,
 				fieldLabel,
@@ -37294,20 +37294,20 @@ function PanelDropdown({ data, field, onChange, validity }) {
 				isOpen,
 				onClick: onToggle
 			}),
-			renderContent: ({ onClose }) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(DropdownContentWithValidation, {
+			renderContent: ({ onClose }) => /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(DropdownContentWithValidation, {
 				touched,
-				children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)("div", {
 					ref: dialogRef,
 					...dialogProps,
-					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(DropdownHeader, {
+					children: [/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(DropdownHeader, {
 						title: fieldLabel,
 						onClose
-					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(DataFormLayout, {
+					}), /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(DataFormLayout, {
 						data,
 						form,
 						onChange,
 						validity: formValidity,
-						children: (FieldLayout, childField, childFieldValidity, markWhenOptional) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(FieldLayout, {
+						children: (FieldLayout, childField, childFieldValidity, markWhenOptional) => /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(FieldLayout, {
 							data,
 							field: childField,
 							onChange,
@@ -37324,13 +37324,13 @@ function PanelDropdown({ data, field, onChange, validity }) {
 
 // packages/dataviews/build-module/components/dataform-layouts/panel/index.mjs
 function FormPanelField({ data, field, onChange, validity }) {
-	if (field.layout.openAs.type === "modal") return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(PanelModal, {
+	if (field.layout.openAs.type === "modal") return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(PanelModal, {
 		data,
 		field,
 		onChange,
 		validity
 	});
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(PanelDropdown, {
+	return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(PanelDropdown, {
 		data,
 		field,
 		onChange,
@@ -37357,9 +37357,9 @@ function countInvalidFields(validity) {
 function getValidationMessage(validity) {
 	const invalidCount = countInvalidFields(validity);
 	if (invalidCount === 0) return;
-	return (0, import_i18n.sprintf)(
+	return (0, import__wp_global_wp$16.sprintf)(
 		/** translators: %d: Number of fields that need attention */
-		(0, import_i18n._n)("%d field needs attention", "%d fields need attention", invalidCount),
+		(0, import__wp_global_wp$16._n)("%d field needs attention", "%d fields need attention", invalidCount),
 		invalidCount
 	);
 }
@@ -37368,7 +37368,7 @@ function getValidationMessage(validity) {
 function ValidationBadge({ validity }) {
 	const message = getValidationMessage(validity);
 	if (!message) return null;
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Badge, {
+	return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Badge, {
 		intent: "high",
 		children: message
 	});
@@ -37392,39 +37392,39 @@ function HeaderContent({ data, fields, label, description, layout, isOpen, touch
 	const hasBadge = touched && layout.isCollapsible;
 	const hasSummary = visibleSummaryFields.length > 0 && layout.withHeader;
 	const HeadingTag = layout.withHeader && !layout.isCollapsible && layout.headingLevel ? `h${layout.headingLevel}` : void 0;
-	const status = (hasBadge || hasSummary) && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [hasBadge && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ValidationBadge, { validity }), hasSummary && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+	const status = (hasBadge || hasSummary) && /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(import__wp_global_ReactJSXRuntime.Fragment, { children: [hasBadge && /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(ValidationBadge, { validity }), hasSummary && /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("div", {
 		className: "dataforms-layouts-card__field-summary",
-		children: visibleSummaryFields.map((summaryField) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(summaryField.render, {
+		children: visibleSummaryFields.map((summaryField) => /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(summaryField.render, {
 			item: data,
 			field: summaryField
 		}, summaryField.id))
 	})] });
-	const titleRow = /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Stack, {
+	const titleRow = /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(Stack, {
 		align: "center",
 		justify: "space-between",
 		className: "dataforms-layouts-card__field-header-content",
-		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Title$2, {
-			render: HeadingTag && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(HeadingTag, {}),
+		children: [/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Title$2, {
+			render: HeadingTag && /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(HeadingTag, {}),
 			children: label
-		}), status && (layout.isCollapsible ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(HeaderDescription, {
+		}), status && (layout.isCollapsible ? /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(HeaderDescription, {
 			className: "dataforms-layouts-card__field-header-content-description",
 			children: status
-		}) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Text$1, {
-			render: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {}),
+		}) : /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Text$1, {
+			render: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("div", {}),
 			variant: "body-md",
 			className: "dataforms-layouts-card__field-header-content-description",
 			children: status
 		}))]
 	});
 	if (!description) return titleRow;
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Stack, {
+	return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(Stack, {
 		direction: "column",
 		gap: "xs",
-		children: [titleRow, layout.isCollapsible ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(HeaderDescription, {
+		children: [titleRow, layout.isCollapsible ? /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(HeaderDescription, {
 			className: "dataforms-layouts-card__field-header-description",
 			children: description
-		}) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Text$1, {
-			render: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {}),
+		}) : /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Text$1, {
+			render: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("p", {}),
 			variant: "body-md",
 			className: "dataforms-layouts-card__field-header-description",
 			children: description
@@ -37432,10 +37432,10 @@ function HeaderContent({ data, fields, label, description, layout, isOpen, touch
 	});
 }
 function BodyContent({ data, field, form, onChange, hideLabelFromVision, markWhenOptional, validity, withHeader, withDescription }) {
-	if (field.children) return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [withDescription && field.description && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+	if (field.children) return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(import__wp_global_ReactJSXRuntime.Fragment, { children: [withDescription && field.description && /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("div", {
 		className: "dataforms-layouts-card__field-description",
 		children: field.description
-	}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(DataFormLayout, {
+	}), /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(DataFormLayout, {
 		data,
 		form,
 		onChange,
@@ -37443,7 +37443,7 @@ function BodyContent({ data, field, form, onChange, hideLabelFromVision, markWhe
 	})] });
 	const SingleFieldLayout = getFormFieldLayout("regular")?.component;
 	if (!SingleFieldLayout) return null;
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SingleFieldLayout, {
+	return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(SingleFieldLayout, {
 		data,
 		field,
 		onChange,
@@ -37453,29 +37453,29 @@ function BodyContent({ data, field, form, onChange, hideLabelFromVision, markWhe
 	});
 }
 function FormCardField({ data, field, onChange, hideLabelFromVision, markWhenOptional, validity }) {
-	const { fields } = (0, import_element.useContext)(DataFormContext);
+	const { fields } = (0, import__wp_global_wp$17.useContext)(DataFormContext);
 	const layout = field.layout;
-	const contentRef = (0, import_element.useRef)(null);
-	const hasFocusedContentRef = (0, import_element.useRef)(false);
-	const form = (0, import_element.useMemo)(() => ({
+	const contentRef = (0, import__wp_global_wp$17.useRef)(null);
+	const hasFocusedContentRef = (0, import__wp_global_wp$17.useRef)(false);
+	const form = (0, import__wp_global_wp$17.useMemo)(() => ({
 		layout: DEFAULT_LAYOUT,
 		fields: field.children ?? []
 	}), [field]);
 	const { isOpened, isCollapsible } = layout;
-	const [isOpen, setIsOpen] = (0, import_element.useState)(isOpened);
-	const [touched, setTouched] = (0, import_element.useState)(false);
-	(0, import_element.useEffect)(() => {
+	const [isOpen, setIsOpen] = (0, import__wp_global_wp$17.useState)(isOpened);
+	const [touched, setTouched] = (0, import__wp_global_wp$17.useState)(false);
+	(0, import__wp_global_wp$17.useEffect)(() => {
 		setIsOpen(isOpened);
 	}, [isOpened]);
-	const handleOpenChange = (0, import_element.useCallback)((open) => {
+	const handleOpenChange = (0, import__wp_global_wp$17.useCallback)((open) => {
 		if (!open) setTouched(true);
 		setIsOpen(open);
 	}, []);
 	const revealValidity = useRevealValidity(contentRef, (isCollapsible ? isOpen : true) && touched);
-	const handleContentFocus = (0, import_element.useCallback)(() => {
+	const handleContentFocus = (0, import__wp_global_wp$17.useCallback)(() => {
 		hasFocusedContentRef.current = true;
 	}, []);
-	const handleFocusOutside = (0, import_element.useCallback)(() => {
+	const handleFocusOutside = (0, import__wp_global_wp$17.useCallback)(() => {
 		if (!hasFocusedContentRef.current) return;
 		setTouched(true);
 		if (isCollapsible && !isOpen) return;
@@ -37488,7 +37488,7 @@ function FormCardField({ data, field, onChange, hideLabelFromVision, markWhenOpt
 		revealValidity,
 		validity
 	]);
-	const focusOutsideProps = (0, import_compose.__experimentalUseFocusOutside)(handleFocusOutside);
+	const focusOutsideProps = (0, import__wp_global_wp$14.__experimentalUseFocusOutside)(handleFocusOutside);
 	let label = field.label;
 	let withHeader;
 	if (field.children) withHeader = !!label && layout.withHeader;
@@ -37500,7 +37500,7 @@ function FormCardField({ data, field, onChange, hideLabelFromVision, markWhenOpt
 	}
 	const description = field.children ? field.description : void 0;
 	const isDescriptionInHeader = withHeader && layout.withHeader && layout.descriptionVisibility === "always";
-	const bodyContent = /* @__PURE__ */ (0, import_jsx_runtime.jsx)(BodyContent, {
+	const bodyContent = /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(BodyContent, {
 		data,
 		field,
 		form,
@@ -37516,7 +37516,7 @@ function FormCardField({ data, field, onChange, hideLabelFromVision, markWhenOpt
 		role: "heading",
 		"aria-level": headingLevel
 	} : {};
-	const headerContent = /* @__PURE__ */ (0, import_jsx_runtime.jsx)(HeaderContent, {
+	const headerContent = /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(HeaderContent, {
 		data,
 		fields,
 		label,
@@ -37526,24 +37526,24 @@ function FormCardField({ data, field, onChange, hideLabelFromVision, markWhenOpt
 		touched,
 		validity
 	});
-	if (withHeader && isCollapsible) return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Root$7, {
+	if (withHeader && isCollapsible) return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(Root$7, {
 		className: "dataforms-layouts-card__field",
 		open: isOpen,
 		onOpenChange: handleOpenChange,
 		...focusOutsideProps,
-		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Header$3, {
+		children: [/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Header$3, {
 			...collapsibleHeadingProps,
 			children: headerContent
-		}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Content, {
+		}), /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Content, {
 			ref: contentRef,
 			onFocus: handleContentFocus,
 			children: bodyContent
 		})]
 	});
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Root$9, {
+	return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(Root$9, {
 		className: "dataforms-layouts-card__field",
 		...focusOutsideProps,
-		children: [withHeader && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Header$4, { children: headerContent }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Content$1, {
+		children: [withHeader && /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Header$4, { children: headerContent }), /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Content$1, {
 			ref: contentRef,
 			onFocus: handleContentFocus,
 			children: bodyContent
@@ -37553,14 +37553,14 @@ function FormCardField({ data, field, onChange, hideLabelFromVision, markWhenOpt
 
 // packages/dataviews/build-module/components/dataform-layouts/row/index.mjs
 function Header({ title }) {
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Stack, {
+	return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Stack, {
 		direction: "column",
 		className: "dataforms-layouts-row__header",
 		gap: "lg",
-		children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Stack, {
+		children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Stack, {
 			direction: "row",
 			align: "center",
-			children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_components.__experimentalHeading, {
+			children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$12.__experimentalHeading, {
 				level: 2,
 				size: 13,
 				children: title
@@ -37568,7 +37568,7 @@ function Header({ title }) {
 		})
 	});
 }
-const EMPTY_WRAPPER = ({ children }) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_jsx_runtime.Fragment, { children });
+const EMPTY_WRAPPER = ({ children }) => /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_ReactJSXRuntime.Fragment, { children });
 function FormRowField({ data, field, onChange, hideLabelFromVision, markWhenOptional, validity }) {
 	const layout = field.layout;
 	if (!!field.children) {
@@ -37576,22 +37576,22 @@ function FormRowField({ data, field, onChange, hideLabelFromVision, markWhenOpti
 			layout: DEFAULT_LAYOUT,
 			fields: field.children
 		};
-		return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+		return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)("div", {
 			className: "dataforms-layouts-row__field",
-			children: [!hideLabelFromVision && field.label && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Header, { title: field.label }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Stack, {
+			children: [!hideLabelFromVision && field.label && /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Header, { title: field.label }), /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Stack, {
 				direction: "row",
 				align: layout.alignment,
 				gap: "lg",
-				children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(DataFormLayout, {
+				children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(DataFormLayout, {
 					data,
 					form,
 					onChange,
 					validity: validity?.children,
 					as: EMPTY_WRAPPER,
-					children: (FieldLayout, childField, childFieldValidity) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+					children: (FieldLayout, childField, childFieldValidity) => /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("div", {
 						className: "dataforms-layouts-row__field-control",
 						style: layout.styles[childField.id],
-						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(FieldLayout, {
+						children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(FieldLayout, {
 							data,
 							field: childField,
 							onChange,
@@ -37606,9 +37606,9 @@ function FormRowField({ data, field, onChange, hideLabelFromVision, markWhenOpti
 	}
 	const RegularLayout = getFormFieldLayout("regular")?.component;
 	if (!RegularLayout) return null;
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_jsx_runtime.Fragment, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+	return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_ReactJSXRuntime.Fragment, { children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("div", {
 		className: "dataforms-layouts-row__field-control",
-		children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(RegularLayout, {
+		children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(RegularLayout, {
 			data,
 			field,
 			onChange,
@@ -37620,17 +37620,17 @@ function FormRowField({ data, field, onChange, hideLabelFromVision, markWhenOpti
 
 // packages/dataviews/build-module/components/dataform-layouts/details/index.mjs
 function FormDetailsField({ data, field, onChange, validity }) {
-	const { fields } = (0, import_element.useContext)(DataFormContext);
-	const detailsRef = (0, import_element.useRef)(null);
-	const contentRef = (0, import_element.useRef)(null);
-	const hasFocusedContentRef = (0, import_element.useRef)(false);
-	const [touched, setTouched] = (0, import_element.useState)(false);
-	const [isOpen, setIsOpen] = (0, import_element.useState)(false);
-	const form = (0, import_element.useMemo)(() => ({
+	const { fields } = (0, import__wp_global_wp$17.useContext)(DataFormContext);
+	const detailsRef = (0, import__wp_global_wp$17.useRef)(null);
+	const contentRef = (0, import__wp_global_wp$17.useRef)(null);
+	const hasFocusedContentRef = (0, import__wp_global_wp$17.useRef)(false);
+	const [touched, setTouched] = (0, import__wp_global_wp$17.useState)(false);
+	const [isOpen, setIsOpen] = (0, import__wp_global_wp$17.useState)(false);
+	const form = (0, import__wp_global_wp$17.useMemo)(() => ({
 		layout: DEFAULT_LAYOUT,
 		fields: field.children ?? []
 	}), [field]);
-	(0, import_element.useEffect)(() => {
+	(0, import__wp_global_wp$17.useEffect)(() => {
 		const details = detailsRef.current;
 		if (!details) return;
 		const handleToggle = () => {
@@ -37644,10 +37644,10 @@ function FormDetailsField({ data, field, onChange, validity }) {
 		};
 	}, []);
 	const revealValidity = useRevealValidity(contentRef, isOpen && touched);
-	const handleContentFocus = (0, import_element.useCallback)(() => {
+	const handleContentFocus = (0, import__wp_global_wp$17.useCallback)(() => {
 		hasFocusedContentRef.current = true;
 	}, []);
-	const handleFocusOutside = (0, import_element.useCallback)(() => {
+	const handleFocusOutside = (0, import__wp_global_wp$17.useCallback)(() => {
 		if (!hasFocusedContentRef.current) return;
 		setTouched(true);
 		if (!detailsRef.current?.open) return;
@@ -37655,34 +37655,34 @@ function FormDetailsField({ data, field, onChange, validity }) {
 		const message = getValidationMessage(validity);
 		if (revealedCount > 0 && message) speak(message, "polite");
 	}, [revealValidity, validity]);
-	const focusOutsideProps = (0, import_compose.__experimentalUseFocusOutside)(handleFocusOutside);
+	const focusOutsideProps = (0, import__wp_global_wp$14.__experimentalUseFocusOutside)(handleFocusOutside);
 	if (!field.children) return null;
 	const summaryFieldId = field.layout.summary ?? "";
 	const summaryField = summaryFieldId ? fields.find((fieldDef) => fieldDef.id === summaryFieldId) : void 0;
 	let summaryContent;
-	if (summaryField && summaryField.render) summaryContent = /* @__PURE__ */ (0, import_jsx_runtime.jsx)(summaryField.render, {
+	if (summaryField && summaryField.render) summaryContent = /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(summaryField.render, {
 		item: data,
 		field: summaryField
 	});
-	else summaryContent = field.label || (0, import_i18n.__)("More details");
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("details", {
+	else summaryContent = field.label || (0, import__wp_global_wp$16.__)("More details");
+	return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)("details", {
 		ref: detailsRef,
 		className: "dataforms-layouts-details__details",
 		...focusOutsideProps,
-		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("summary", {
+		children: [/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("summary", {
 			className: "dataforms-layouts-details__summary",
-			children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Stack, {
+			children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(Stack, {
 				direction: "row",
 				align: "center",
 				gap: "md",
 				className: "dataforms-layouts-details__summary-content",
-				children: [summaryContent, touched && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ValidationBadge, { validity })]
+				children: [summaryContent, touched && /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(ValidationBadge, { validity })]
 			})
-		}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+		}), /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("div", {
 			ref: contentRef,
 			className: "dataforms-layouts-details__content",
 			onFocus: handleContentFocus,
-			children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(DataFormLayout, {
+			children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(DataFormLayout, {
 				data,
 				form,
 				onChange,
@@ -37697,7 +37697,7 @@ const FORM_FIELD_LAYOUTS = [
 	{
 		type: "regular",
 		component: FormRegularField,
-		wrapper: ({ children }) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Stack, {
+		wrapper: ({ children }) => /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Stack, {
 			direction: "column",
 			className: "dataforms-layouts__wrapper",
 			gap: "lg",
@@ -37707,7 +37707,7 @@ const FORM_FIELD_LAYOUTS = [
 	{
 		type: "panel",
 		component: FormPanelField,
-		wrapper: ({ children }) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Stack, {
+		wrapper: ({ children }) => /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Stack, {
 			direction: "column",
 			className: "dataforms-layouts__wrapper",
 			gap: "md",
@@ -37717,7 +37717,7 @@ const FORM_FIELD_LAYOUTS = [
 	{
 		type: "card",
 		component: FormCardField,
-		wrapper: ({ children }) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Stack, {
+		wrapper: ({ children }) => /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Stack, {
 			direction: "column",
 			className: "dataforms-layouts__wrapper",
 			gap: "xl",
@@ -37727,13 +37727,13 @@ const FORM_FIELD_LAYOUTS = [
 	{
 		type: "row",
 		component: FormRowField,
-		wrapper: ({ children, layout }) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Stack, {
+		wrapper: ({ children, layout }) => /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Stack, {
 			direction: "column",
 			className: "dataforms-layouts__wrapper",
 			gap: "lg",
-			children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+			children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("div", {
 				className: "dataforms-layouts-row__field",
-				children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Stack, {
+				children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Stack, {
 					direction: "row",
 					gap: "lg",
 					align: layout.alignment,
@@ -37752,15 +37752,15 @@ function getFormFieldLayout(type) {
 }
 
 // packages/dataviews/build-module/components/dataform-layouts/data-form-layout.mjs
-const DEFAULT_WRAPPER = ({ children }) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Stack, {
+const DEFAULT_WRAPPER = ({ children }) => /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Stack, {
 	direction: "column",
 	className: "dataforms-layouts__wrapper",
 	gap: "lg",
 	children
 });
 function DataFormLayout({ data, form, onChange, validity, children, as }) {
-	const { fields: fieldDefinitions } = (0, import_element.useContext)(DataFormContext);
-	const markWhenOptional = (0, import_element.useMemo)(() => {
+	const { fields: fieldDefinitions } = (0, import__wp_global_wp$17.useContext)(DataFormContext);
+	const markWhenOptional = (0, import__wp_global_wp$17.useMemo)(() => {
 		const requiredCount = fieldDefinitions.filter((f) => !!f.isValid?.required).length;
 		return requiredCount > fieldDefinitions.length - requiredCount;
 	}, [fieldDefinitions]);
@@ -37768,7 +37768,7 @@ function DataFormLayout({ data, form, onChange, validity, children, as }) {
 		return fieldDefinitions.find((fieldDefinition) => fieldDefinition.id === field.id);
 	}
 	const Wrapper = as ?? getFormFieldLayout(form.layout.type)?.wrapper ?? DEFAULT_WRAPPER;
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Wrapper, {
+	return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Wrapper, {
 		layout: form.layout,
 		children: form.fields.map((formField) => {
 			const FieldLayout = getFormFieldLayout(formField.layout.type)?.component;
@@ -37776,7 +37776,7 @@ function DataFormLayout({ data, form, onChange, validity, children, as }) {
 			const fieldDefinition = !formField.children ? getFieldDefinition(formField) : void 0;
 			if (fieldDefinition && fieldDefinition.isVisible && !fieldDefinition.isVisible(data)) return null;
 			if (children) return children(FieldLayout, formField, validity?.[formField.id], markWhenOptional);
-			return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(FieldLayout, {
+			return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(FieldLayout, {
 				data,
 				field: formField,
 				onChange,
@@ -37794,12 +37794,12 @@ function DataFormLayout({ data, form, onChange, validity, children, as }) {
 * edit items of a dataset, often alongside `DataViews`.
 */
 function DataForm({ data, form, fields, onChange, validity }) {
-	const normalizedForm = (0, import_element.useMemo)(() => normalizeForm(form), [form]);
-	const normalizedFields = (0, import_element.useMemo)(() => normalizeFields(fields), [fields]);
+	const normalizedForm = (0, import__wp_global_wp$17.useMemo)(() => normalizeForm(form), [form]);
+	const normalizedFields = (0, import__wp_global_wp$17.useMemo)(() => normalizeFields(fields), [fields]);
 	if (!form.fields) return null;
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(DataFormProvider, {
+	return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(DataFormProvider, {
 		fields: normalizedFields,
-		children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(DataFormLayout, {
+		children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(DataFormLayout, {
 			data,
 			form: normalizedForm,
 			onChange,
@@ -37855,22 +37855,22 @@ const DEFAULT_FORM = {
 */
 function MediaForm({ form: formOverrides, header }) {
 	const { media, fields, form: settingsForm, onChange } = useMediaEditorContext();
-	if (!media || !onChange) return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+	if (!media || !onChange) return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("div", {
 		className: "media-editor-form media-editor-form--loading",
-		children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_components.Spinner, {})
+		children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$12.Spinner, {})
 	});
 	const form = formOverrides || settingsForm || DEFAULT_FORM;
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+	return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("div", {
 		className: "media-editor-form",
-		children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_components.__experimentalVStack, {
+		children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(import__wp_global_wp$12.__experimentalVStack, {
 			spacing: 4,
 			children: [
-				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(VisuallyHidden, {
-					render: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {}),
-					children: (0, import_i18n.__)("Media details")
+				/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(VisuallyHidden, {
+					render: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("h2", {}),
+					children: (0, import__wp_global_wp$16.__)("Media details")
 				}),
 				header,
-				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(DataForm, {
+				/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(DataForm, {
 					data: media,
 					fields,
 					form,
@@ -37881,14 +37881,14 @@ function MediaForm({ form: formOverrides, header }) {
 	});
 }
 
-// \0wp-global:@wordpress/private-apis
-var require_private_apis = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+// \0wp-global:wp.privateApis
+var require__wp_global_wp$5 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	module.exports = window.wp.privateApis;
 }));
 
 // packages/media-editor/build-module/lock-unlock.mjs
-var import_private_apis = require_private_apis();
-const { lock: lock$2, unlock: unlock$2 } = (0, import_private_apis.__dangerousOptInToUnstableAPIsOnlyForCoreModules)("I acknowledge private features are not for use in themes or plugins and doing so will break in the next version of WordPress.", "@wordpress/media-editor");
+var import__wp_global_wp$10 = require__wp_global_wp$5();
+const { lock: lock$2, unlock: unlock$2 } = (0, import__wp_global_wp$10.__dangerousOptInToUnstableAPIsOnlyForCoreModules)("I acknowledge private features are not for use in themes or plugins and doing so will break in the next version of WordPress.", "@wordpress/media-editor");
 
 // packages/media-editor/build-module/store/reducer.mjs
 const DEFAULT_STATE$1 = {
@@ -37961,26 +37961,26 @@ function getOnClose(state) {
 const STORE_NAME = "core/media-editor";
 
 // packages/media-editor/build-module/store/index.mjs
-var import_data = require_data();
-const store$6 = (0, import_data.createReduxStore)(STORE_NAME, {
+var import__wp_global_wp$9 = require__wp_global_wp$10();
+const store$6 = (0, import__wp_global_wp$9.createReduxStore)(STORE_NAME, {
 	reducer,
 	actions: actions_exports,
 	selectors: selectors_exports
 });
-(0, import_data.register)(store$6);
+(0, import__wp_global_wp$9.register)(store$6);
 
-// \0wp-global:@wordpress/keyboard-shortcuts
-var require_keyboard_shortcuts = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+// \0wp-global:wp.keyboardShortcuts
+var require__wp_global_wp$4 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	module.exports = window.wp.keyboardShortcuts;
 }));
 
-// \0wp-global:@wordpress/notices
-var require_notices = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+// \0wp-global:wp.notices
+var require__wp_global_wp$3 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	module.exports = window.wp.notices;
 }));
 
-// \0wp-global:@wordpress/plugins
-var require_plugins = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+// \0wp-global:wp.plugins
+var require__wp_global_wp$2 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	module.exports = window.wp.plugins;
 }));
 
@@ -39813,30 +39813,30 @@ function isHandledKeyboardZoom(event) {
 * @return Event handler props for the container element.
 */
 function useInteraction(state, actions, containerSize, imageSize, options) {
-	const [isDragging, setIsDragging] = (0, import_element.useState)(false);
-	const [isZooming, setIsZooming] = (0, import_element.useState)(false);
-	const [isGestureActive, setIsGestureActive] = (0, import_element.useState)(false);
-	const [isKeyboardPanning, setIsKeyboardPanning] = (0, import_element.useState)(false);
-	const keyboardInteractionTimerRef = (0, import_element.useRef)(void 0);
-	const isKeyboardGestureActiveRef = (0, import_element.useRef)(false);
-	const stateRef = (0, import_element.useRef)(state);
+	const [isDragging, setIsDragging] = (0, import__wp_global_wp$17.useState)(false);
+	const [isZooming, setIsZooming] = (0, import__wp_global_wp$17.useState)(false);
+	const [isGestureActive, setIsGestureActive] = (0, import__wp_global_wp$17.useState)(false);
+	const [isKeyboardPanning, setIsKeyboardPanning] = (0, import__wp_global_wp$17.useState)(false);
+	const keyboardInteractionTimerRef = (0, import__wp_global_wp$17.useRef)(void 0);
+	const isKeyboardGestureActiveRef = (0, import__wp_global_wp$17.useRef)(false);
+	const stateRef = (0, import__wp_global_wp$17.useRef)(state);
 	stateRef.current = state;
-	const containerSizeRef = (0, import_element.useRef)(containerSize);
+	const containerSizeRef = (0, import__wp_global_wp$17.useRef)(containerSize);
 	containerSizeRef.current = containerSize;
-	const imageSizeRef = (0, import_element.useRef)(imageSize);
+	const imageSizeRef = (0, import__wp_global_wp$17.useRef)(imageSize);
 	imageSizeRef.current = imageSize;
-	const optionsRef = (0, import_element.useRef)(options);
+	const optionsRef = (0, import__wp_global_wp$17.useRef)(options);
 	optionsRef.current = options;
-	const actionsRef = (0, import_element.useRef)(actions);
+	const actionsRef = (0, import__wp_global_wp$17.useRef)(actions);
 	actionsRef.current = actions;
-	const controllerRef = (0, import_element.useRef)(null);
-	const startPlacementGesture = (0, import_element.useCallback)(() => {
+	const controllerRef = (0, import__wp_global_wp$17.useRef)(null);
+	const startPlacementGesture = (0, import__wp_global_wp$17.useCallback)(() => {
 		setIsGestureActive(true);
 	}, []);
-	const stopPlacementGesture = (0, import_element.useCallback)(() => {
+	const stopPlacementGesture = (0, import__wp_global_wp$17.useCallback)(() => {
 		setIsGestureActive(false);
 	}, []);
-	const signalKeyboardGesture = (0, import_element.useCallback)(() => {
+	const signalKeyboardGesture = (0, import__wp_global_wp$17.useCallback)(() => {
 		if (!isKeyboardGestureActiveRef.current) {
 			isKeyboardGestureActiveRef.current = true;
 			optionsRef.current?.onGestureStart?.();
@@ -39848,12 +39848,12 @@ function useInteraction(state, actions, containerSize, imageSize, options) {
 			optionsRef.current?.onGestureEnd?.();
 		}, KEYBOARD_INTERACTION_IDLE_MS);
 	}, []);
-	(0, import_element.useEffect)(() => {
+	(0, import__wp_global_wp$17.useEffect)(() => {
 		return () => {
 			clearTimeout(keyboardInteractionTimerRef.current);
 		};
 	}, []);
-	(0, import_element.useEffect)(() => {
+	(0, import__wp_global_wp$17.useEffect)(() => {
 		const controller = new InteractionController({
 			getState: () => stateRef.current,
 			actions: {
@@ -39900,7 +39900,7 @@ function useInteraction(state, actions, containerSize, imageSize, options) {
 		};
 	}, [startPlacementGesture, stopPlacementGesture]);
 	const isDisabled = options?.disabled ?? false;
-	(0, import_element.useEffect)(() => {
+	(0, import__wp_global_wp$17.useEffect)(() => {
 		if (!isDisabled) return;
 		controllerRef.current?.destroy();
 		setIsDragging(false);
@@ -39918,18 +39918,18 @@ function useInteraction(state, actions, containerSize, imageSize, options) {
 		isGestureActive,
 		stopPlacementGesture
 	]);
-	const onPointerDown = (0, import_element.useCallback)((e) => {
+	const onPointerDown = (0, import__wp_global_wp$17.useCallback)((e) => {
 		if (optionsRef.current?.disabled) return;
 		const el = e.currentTarget;
 		controllerRef.current?.handlePointerDown(e.nativeEvent, el);
 	}, []);
-	const onTouchStart = (0, import_element.useCallback)((e) => {
+	const onTouchStart = (0, import__wp_global_wp$17.useCallback)((e) => {
 		if (optionsRef.current?.disabled) return;
 		const el = e.currentTarget;
 		const rect = el.getBoundingClientRect();
 		controllerRef.current?.handleTouchStart(e.nativeEvent, rect, el.ownerDocument);
 	}, []);
-	const onKeyDown = (0, import_element.useCallback)((e) => {
+	const onKeyDown = (0, import__wp_global_wp$17.useCallback)((e) => {
 		if (optionsRef.current?.disabled) return;
 		if (isHandledKeyboardPan(e.nativeEvent)) {
 			setIsKeyboardPanning(true);
@@ -39937,7 +39937,7 @@ function useInteraction(state, actions, containerSize, imageSize, options) {
 		} else if (isHandledKeyboardZoom(e.nativeEvent)) signalKeyboardGesture();
 		controllerRef.current?.handleKeyDown(e.nativeEvent);
 	}, [signalKeyboardGesture]);
-	const onWheelNative = (0, import_element.useCallback)((e) => {
+	const onWheelNative = (0, import__wp_global_wp$17.useCallback)((e) => {
 		if (optionsRef.current?.disabled) return;
 		controllerRef.current?.handleWheel(e);
 	}, []);
@@ -40000,7 +40000,7 @@ function computeTransformStyle(state, imageSize) {
 * @return A CSS transform string.
 */
 function useTransformStyle(state, imageSize) {
-	return (0, import_element.useMemo)(() => computeTransformStyle(state, imageSize), [state, imageSize]);
+	return (0, import__wp_global_wp$17.useMemo)(() => computeTransformStyle(state, imageSize), [state, imageSize]);
 }
 
 // packages/image-editor/build-module/react/hooks/use-aria-announcer.mjs
@@ -40009,10 +40009,10 @@ const ARIA_DEBOUNCE_MS = 300;
 function getFlipAnnouncement(state, previousState) {
 	if (!previousState || previousState.flip.horizontal === state.flip.horizontal && previousState.flip.vertical === state.flip.vertical) return;
 	const { horizontal, vertical } = state.flip;
-	if (horizontal && vertical) return (0, import_i18n.__)("Flipped horizontally and vertically");
-	if (horizontal) return (0, import_i18n.__)("Flipped horizontally");
-	if (vertical) return (0, import_i18n.__)("Flipped vertically");
-	return (0, import_i18n.__)("Flip removed");
+	if (horizontal && vertical) return (0, import__wp_global_wp$16.__)("Flipped horizontally and vertically");
+	if (horizontal) return (0, import__wp_global_wp$16.__)("Flipped horizontally");
+	if (vertical) return (0, import__wp_global_wp$16.__)("Flipped vertically");
+	return (0, import__wp_global_wp$16.__)("Flip removed");
 }
 function getRotationAnnouncement(state, previousState) {
 	if (previousState && Math.round(previousState.rotation) === Math.round(state.rotation)) return;
@@ -40020,15 +40020,15 @@ function getRotationAnnouncement(state, previousState) {
 	let visualRotation = Math.round(state.rotation) * visualDir % 360;
 	if (visualRotation > 180) visualRotation -= 360;
 	if (visualRotation <= -180) visualRotation += 360;
-	if (visualRotation === 0) return previousState ? (0, import_i18n.__)("Rotation 0 degrees") : void 0;
-	if (visualRotation > 0) return (0, import_i18n.sprintf)(
+	if (visualRotation === 0) return previousState ? (0, import__wp_global_wp$16.__)("Rotation 0 degrees") : void 0;
+	if (visualRotation > 0) return (0, import__wp_global_wp$16.sprintf)(
 		/** translators: %d: rotation angle in degrees. */
-		(0, import_i18n.__)("Rotated %d degrees clockwise"),
+		(0, import__wp_global_wp$16.__)("Rotated %d degrees clockwise"),
 		visualRotation
 	);
-	return (0, import_i18n.sprintf)(
+	return (0, import__wp_global_wp$16.sprintf)(
 		/** translators: %d: rotation angle in degrees. */
-		(0, import_i18n.__)("Rotated %d degrees counterclockwise"),
+		(0, import__wp_global_wp$16.__)("Rotated %d degrees counterclockwise"),
 		Math.abs(visualRotation)
 	);
 }
@@ -40042,18 +40042,18 @@ function getCropAnnouncement(state, previousState) {
 		});
 		if (previousSize && Math.round(previousSize.width) === Math.round(size.width) && Math.round(previousSize.height) === Math.round(size.height)) return;
 	}
-	return (0, import_i18n.sprintf)(
+	return (0, import__wp_global_wp$16.sprintf)(
 		/** translators: 1: crop width in pixels, 2: crop height in pixels. */
-		(0, import_i18n.__)("Crop %1$d by %2$d pixels"),
+		(0, import__wp_global_wp$16.__)("Crop %1$d by %2$d pixels"),
 		Math.round(size.width),
 		Math.round(size.height)
 	);
 }
 function getZoomAnnouncement(state, previousState) {
 	if (previousState && Math.round(previousState.zoom * 100) === Math.round(state.zoom * 100)) return;
-	return (0, import_i18n.sprintf)(
+	return (0, import__wp_global_wp$16.sprintf)(
 		/** translators: %d: zoom level as a percentage. */
-		(0, import_i18n.__)("Zoom %d%%"),
+		(0, import__wp_global_wp$16.__)("Zoom %d%%"),
 		Math.round(state.zoom * 100)
 	);
 }
@@ -40078,14 +40078,14 @@ function buildAnnouncement(state, previousState) {
 * @param state The current editor state to announce.
 */
 function useAriaAnnouncer(state) {
-	const timerRef = (0, import_element.useRef)(void 0);
-	const prevMessageRef = (0, import_element.useRef)("");
-	const prevStateRef = (0, import_element.useRef)(null);
-	const latestStateRef = (0, import_element.useRef)(state);
-	(0, import_element.useLayoutEffect)(() => {
+	const timerRef = (0, import__wp_global_wp$17.useRef)(void 0);
+	const prevMessageRef = (0, import__wp_global_wp$17.useRef)("");
+	const prevStateRef = (0, import__wp_global_wp$17.useRef)(null);
+	const latestStateRef = (0, import__wp_global_wp$17.useRef)(state);
+	(0, import__wp_global_wp$17.useLayoutEffect)(() => {
 		latestStateRef.current = state;
 	}, [state]);
-	(0, import_element.useEffect)(() => {
+	(0, import__wp_global_wp$17.useEffect)(() => {
 		clearTimeout(timerRef.current);
 		timerRef.current = setTimeout(() => {
 			const current = latestStateRef.current;
@@ -40159,14 +40159,14 @@ const ALL_POSITIONS = [
 */
 function getHandleLabel(pos) {
 	switch (pos) {
-		case "n": return (0, import_i18n.__)("Resize from top edge");
-		case "s": return (0, import_i18n.__)("Resize from bottom edge");
-		case "e": return (0, import_i18n.__)("Resize from right edge");
-		case "w": return (0, import_i18n.__)("Resize from left edge");
-		case "nw": return (0, import_i18n.__)("Resize from top-left corner");
-		case "ne": return (0, import_i18n.__)("Resize from top-right corner");
-		case "sw": return (0, import_i18n.__)("Resize from bottom-left corner");
-		case "se": return (0, import_i18n.__)("Resize from bottom-right corner");
+		case "n": return (0, import__wp_global_wp$16.__)("Resize from top edge");
+		case "s": return (0, import__wp_global_wp$16.__)("Resize from bottom edge");
+		case "e": return (0, import__wp_global_wp$16.__)("Resize from right edge");
+		case "w": return (0, import__wp_global_wp$16.__)("Resize from left edge");
+		case "nw": return (0, import__wp_global_wp$16.__)("Resize from top-left corner");
+		case "ne": return (0, import__wp_global_wp$16.__)("Resize from top-right corner");
+		case "sw": return (0, import__wp_global_wp$16.__)("Resize from bottom-left corner");
+		case "se": return (0, import__wp_global_wp$16.__)("Resize from bottom-right corner");
 	}
 }
 /** Delay before keyboard resize triggers settle (ms). */
@@ -40201,7 +40201,7 @@ function RectangleStencil({ cropRect, containerSize, imageSize, onCropChange, on
 	const boundsMinY = cropBounds?.minY ?? 0;
 	const boundsMaxX = cropBounds?.maxX ?? 1;
 	const boundsMaxY = cropBounds?.maxY ?? 1;
-	const bounds = (0, import_element.useMemo)(() => ({
+	const bounds = (0, import__wp_global_wp$17.useMemo)(() => ({
 		minX: boundsMinX,
 		minY: boundsMinY,
 		maxX: boundsMaxX,
@@ -40212,20 +40212,20 @@ function RectangleStencil({ cropRect, containerSize, imageSize, onCropChange, on
 		boundsMaxX,
 		boundsMaxY
 	]);
-	const keyboardSettleTimerRef = (0, import_element.useRef)(void 0);
-	const keyboardResizeActiveRef = (0, import_element.useRef)(false);
-	const resizeHandleDescriptionId = (0, import_element.useId)();
+	const keyboardSettleTimerRef = (0, import__wp_global_wp$17.useRef)(void 0);
+	const keyboardResizeActiveRef = (0, import__wp_global_wp$17.useRef)(false);
+	const resizeHandleDescriptionId = (0, import__wp_global_wp$17.useId)();
 	const hasLockedRatio = !!(aspectRatio && aspectRatio > 0);
-	const activePointerResizeRef = (0, import_element.useRef)(null);
-	(0, import_element.useEffect)(() => {
+	const activePointerResizeRef = (0, import__wp_global_wp$17.useRef)(null);
+	(0, import__wp_global_wp$17.useEffect)(() => {
 		return () => {
 			clearTimeout(keyboardSettleTimerRef.current);
 			keyboardResizeActiveRef.current = false;
 			activePointerResizeRef.current?.cancel(false);
 		};
 	}, []);
-	const latestHandlersRef = (0, import_element.useRef)(null);
-	const normalizedRatio = (0, import_element.useMemo)(() => {
+	const latestHandlersRef = (0, import__wp_global_wp$17.useRef)(null);
+	const normalizedRatio = (0, import__wp_global_wp$17.useMemo)(() => {
 		if (!hasLockedRatio || imageSize.width === 0) return 0;
 		return aspectRatio * imageSize.height / imageSize.width;
 	}, [
@@ -40245,7 +40245,7 @@ function RectangleStencil({ cropRect, containerSize, imageSize, onCropChange, on
 	* synchronously so no events are missed between capture and the
 	* next React commit.
 	*/
-	const handlePointerDown = (0, import_element.useCallback)((handle, event) => {
+	const handlePointerDown = (0, import__wp_global_wp$17.useCallback)((handle, event) => {
 		if (isResizeDisabled || event.pointerType === "touch" && event.isPrimary === false) {
 			event.preventDefault();
 			event.stopPropagation();
@@ -40321,7 +40321,7 @@ function RectangleStencil({ cropRect, containerSize, imageSize, onCropChange, on
 	* Compute the new crop rect for a free (no aspect ratio) resize.
 	* Delegates to the pure function in core/stencil-math.ts.
 	*/
-	const computeFreeRect = (0, import_element.useCallback)((drag, clientX, clientY) => computeFreeResizeRect(drag, clientX, clientY, imageSize, bounds, minCropSize), [
+	const computeFreeRect = (0, import__wp_global_wp$17.useCallback)((drag, clientX, clientY) => computeFreeResizeRect(drag, clientX, clientY, imageSize, bounds, minCropSize), [
 		imageSize,
 		bounds,
 		minCropSize
@@ -40330,7 +40330,7 @@ function RectangleStencil({ cropRect, containerSize, imageSize, onCropChange, on
 	* Compute the new crop rect for a locked-aspect-ratio corner resize.
 	* Delegates to the pure function in core/stencil-math.ts.
 	*/
-	const computeLockedRect = (0, import_element.useCallback)((drag, clientX, clientY, driverAxis) => computeLockedResizeRect(drag, clientX, clientY, imageSize, bounds, normalizedRatio, minCropSize, driverAxis), [
+	const computeLockedRect = (0, import__wp_global_wp$17.useCallback)((drag, clientX, clientY, driverAxis) => computeLockedResizeRect(drag, clientX, clientY, imageSize, bounds, normalizedRatio, minCropSize, driverAxis), [
 		imageSize,
 		bounds,
 		normalizedRatio,
@@ -40340,7 +40340,7 @@ function RectangleStencil({ cropRect, containerSize, imageSize, onCropChange, on
 		hasLockedRatio,
 		computeLockedRect,
 		computeFreeRect,
-		computeShiftLockedRect: (0, import_element.useCallback)((drag, clientX, clientY) => computeShiftLockedResizeRect(drag, clientX, clientY, imageSize, bounds, minCropSize), [
+		computeShiftLockedRect: (0, import__wp_global_wp$17.useCallback)((drag, clientX, clientY) => computeShiftLockedResizeRect(drag, clientX, clientY, imageSize, bounds, minCropSize), [
 			imageSize,
 			bounds,
 			minCropSize
@@ -40349,7 +40349,7 @@ function RectangleStencil({ cropRect, containerSize, imageSize, onCropChange, on
 		onResizeEnd,
 		snapCropRect
 	};
-	(0, import_element.useEffect)(() => {
+	(0, import__wp_global_wp$17.useEffect)(() => {
 		if (!isResizeDisabled) return;
 		activePointerResizeRef.current?.cancel();
 		if (keyboardResizeActiveRef.current) {
@@ -40363,7 +40363,7 @@ function RectangleStencil({ cropRect, containerSize, imageSize, onCropChange, on
 	* Arrow keys resize; Escape returns focus to the canvas.
 	* Shift multiplies the step size by 10 for coarser movement.
 	*/
-	const handleKeyDown = (0, import_element.useCallback)((handle, event) => {
+	const handleKeyDown = (0, import__wp_global_wp$17.useCallback)((handle, event) => {
 		const key = event.key;
 		if (isResizeDisabled) return;
 		if (key === "Escape") {
@@ -40439,7 +40439,7 @@ function RectangleStencil({ cropRect, containerSize, imageSize, onCropChange, on
 	]);
 	if (containerSize.width === 0 || containerSize.height === 0) return null;
 	const handles = hasLockedRatio ? CORNER_POSITIONS : ALL_POSITIONS;
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+	return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)("div", {
 		className: "wp-image-editor__stencil",
 		"data-testid": "image-editor-stencil",
 		style: {
@@ -40450,12 +40450,12 @@ function RectangleStencil({ cropRect, containerSize, imageSize, onCropChange, on
 			transition: stencilTransition
 		},
 		children: [
-			freeformCrop && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+			freeformCrop && /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("div", {
 				id: resizeHandleDescriptionId,
 				style: VISUALLY_HIDDEN_STYLE,
-				children: (0, import_i18n.__)("Use arrow keys to resize the crop area. Hold Shift for larger steps.")
+				children: (0, import__wp_global_wp$16.__)("Use arrow keys to resize the crop area. Hold Shift for larger steps.")
 			}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+			/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("div", {
 				className: "wp-image-editor__stencil-rect",
 				style: {
 					width: "100%",
@@ -40464,7 +40464,7 @@ function RectangleStencil({ cropRect, containerSize, imageSize, onCropChange, on
 					left: 0
 				}
 			}),
-			freeformCrop && handles.map((pos) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+			freeformCrop && handles.map((pos) => /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("button", {
 				type: "button",
 				className: `wp-image-editor__handle wp-image-editor__handle--${pos}`,
 				onPointerDown: (event) => handlePointerDown(pos, event),
@@ -40490,7 +40490,7 @@ function DimmingOverlay({ cropRect, containerSize, imageSize, transition }) {
 	const width = cropRect.width * imageSize.width;
 	const height = cropRect.height * imageSize.height;
 	const composedTransition = transition ? `${transition}, box-shadow 0.15s ease` : void 0;
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+	return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("div", {
 		className: "wp-image-editor__dimming",
 		"data-testid": "image-editor-dimming",
 		style: {
@@ -40526,7 +40526,7 @@ function GridOverlay({ cropRect, containerSize, imageSize }) {
 	const height = cropRect.height * imageSize.height;
 	const thirdW = width / 3;
 	const thirdH = height / 3;
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+	return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)("div", {
 		className: "wp-image-editor__grid",
 		"data-testid": "image-editor-grid",
 		style: {
@@ -40536,19 +40536,19 @@ function GridOverlay({ cropRect, containerSize, imageSize }) {
 			height
 		},
 		children: [
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+			/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("div", {
 				className: "wp-image-editor__grid-line wp-image-editor__grid-line--horizontal",
 				style: { top: thirdH }
 			}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+			/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("div", {
 				className: "wp-image-editor__grid-line wp-image-editor__grid-line--horizontal",
 				style: { top: thirdH * 2 }
 			}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+			/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("div", {
 				className: "wp-image-editor__grid-line wp-image-editor__grid-line--vertical",
 				style: { left: thirdW }
 			}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+			/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("div", {
 				className: "wp-image-editor__grid-line wp-image-editor__grid-line--vertical",
 				style: { left: thirdW * 2 }
 			})
@@ -40649,9 +40649,9 @@ function fittingSide(preferred, handlePos, length, containerLength) {
 * @param props.outputHeight
 */
 function DimensionsOverlay({ cropRect, containerSize, imageSize, activeHandle, outputWidth, outputHeight }) {
-	const tooltipRef = (0, import_element.useRef)(null);
-	const [tooltipSize, setTooltipSize] = (0, import_element.useState)(null);
-	(0, import_element.useLayoutEffect)(() => {
+	const tooltipRef = (0, import__wp_global_wp$17.useRef)(null);
+	const [tooltipSize, setTooltipSize] = (0, import__wp_global_wp$17.useState)(null);
+	(0, import__wp_global_wp$17.useLayoutEffect)(() => {
 		if (!tooltipRef.current) return;
 		const rect = tooltipRef.current.getBoundingClientRect();
 		setTooltipSize((prev) => {
@@ -40680,7 +40680,7 @@ function DimensionsOverlay({ cropRect, containerSize, imageSize, activeHandle, o
 		x: fittingSide(preferred.x, handleX, tooltipSize.width, containerSize.width),
 		y: fittingSide(preferred.y, handleY, tooltipSize.height, containerSize.height)
 	} : preferred;
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+	return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("div", {
 		ref: tooltipRef,
 		className: "wp-image-editor__dimensions-tooltip",
 		"data-testid": "image-editor-dimensions-tooltip",
@@ -40923,23 +40923,23 @@ function viewportReducer(state, action) {
 
 // packages/image-editor/build-module/react/hooks/use-viewport-state.mjs
 function useViewportState() {
-	const [viewport, dispatch] = (0, import_element.useReducer)(viewportReducer, DEFAULT_VIEWPORT_STATE);
-	const setViewportZoom = (0, import_element.useCallback)((zoom) => {
+	const [viewport, dispatch] = (0, import__wp_global_wp$17.useReducer)(viewportReducer, DEFAULT_VIEWPORT_STATE);
+	const setViewportZoom = (0, import__wp_global_wp$17.useCallback)((zoom) => {
 		dispatch({
 			type: "SET_VIEWPORT_ZOOM",
 			payload: zoom
 		});
 	}, []);
-	const setViewportPan = (0, import_element.useCallback)((pan) => {
+	const setViewportPan = (0, import__wp_global_wp$17.useCallback)((pan) => {
 		dispatch({
 			type: "SET_VIEWPORT_PAN",
 			payload: pan
 		});
 	}, []);
-	const resetViewport = (0, import_element.useCallback)(() => {
+	const resetViewport = (0, import__wp_global_wp$17.useCallback)(() => {
 		dispatch({ type: "RESET_VIEWPORT" });
 	}, []);
-	return (0, import_element.useMemo)(() => ({
+	return (0, import__wp_global_wp$17.useMemo)(() => ({
 		viewport,
 		setViewportZoom,
 		setViewportPan,
@@ -40953,16 +40953,16 @@ function useViewportState() {
 }
 
 // packages/image-editor/build-module/react/components/viewport-provider.mjs
-const ViewportContext = (0, import_element.createContext)(null);
+const ViewportContext = (0, import__wp_global_wp$17.createContext)(null);
 function ViewportProvider({ children }) {
 	const viewportState = useViewportState();
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ViewportContext.Provider, {
+	return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(ViewportContext.Provider, {
 		value: viewportState,
 		children
 	});
 }
 function useViewport() {
-	const context = (0, import_element.useContext)(ViewportContext);
+	const context = (0, import__wp_global_wp$17.useContext)(ViewportContext);
 	if (!context) throw new Error("useViewport must be used within a ViewportProvider.");
 	return context;
 }
@@ -41013,33 +41013,33 @@ function ImageEditorCanvasInner({ src, controller: publicController, showGrid = 
 	const { state, setImage, setCropRect, settleCrop, adjustCropRectForViewport } = controller;
 	const { aspectRatio } = state;
 	const { viewport: viewportState, setViewportPan, resetViewport } = useViewport();
-	const canvasRef = (0, import_element.useRef)(null);
-	const cropAreaDescriptionId = (0, import_element.useId)();
-	const [isCropAreaFocused, setIsCropAreaFocused] = (0, import_element.useState)(focusOnMount);
-	const [isFocusVisible, setIsFocusVisible] = (0, import_element.useState)(false);
-	const [canvasSize, setCanvasSize] = (0, import_element.useState)({
+	const canvasRef = (0, import__wp_global_wp$17.useRef)(null);
+	const cropAreaDescriptionId = (0, import__wp_global_wp$17.useId)();
+	const [isCropAreaFocused, setIsCropAreaFocused] = (0, import__wp_global_wp$17.useState)(focusOnMount);
+	const [isFocusVisible, setIsFocusVisible] = (0, import__wp_global_wp$17.useState)(false);
+	const [canvasSize, setCanvasSize] = (0, import__wp_global_wp$17.useState)({
 		width: 0,
 		height: 0
 	});
-	(0, import_element.useLayoutEffect)(() => {
+	(0, import__wp_global_wp$17.useLayoutEffect)(() => {
 		if (focusOnMount) canvasRef.current?.focus({ preventScroll: true });
 	}, [focusOnMount]);
-	const handleCropAreaFocus = (0, import_element.useCallback)((event) => {
+	const handleCropAreaFocus = (0, import__wp_global_wp$17.useCallback)((event) => {
 		const target = event.target;
 		if (target === event.currentTarget) setIsCropAreaFocused(true);
 		if (event.relatedTarget !== null && target.matches(":focus-visible")) setIsFocusVisible(true);
 	}, []);
-	const handleCropAreaBlur = (0, import_element.useCallback)((event) => {
+	const handleCropAreaBlur = (0, import__wp_global_wp$17.useCallback)((event) => {
 		if (event.target === event.currentTarget) setIsCropAreaFocused(false);
 		if (!event.currentTarget.contains(event.relatedTarget)) setIsFocusVisible(false);
 	}, []);
-	(0, import_element.useEffect)(() => {
+	(0, import__wp_global_wp$17.useEffect)(() => {
 		const element = canvasRef.current;
 		if (!element) return;
 		const observer = new ResizeObserver((entries) => {
 			for (const entry of entries) {
 				const { width, height } = entry.contentRect;
-				(0, import_element.flushSync)(() => {
+				(0, import__wp_global_wp$17.flushSync)(() => {
 					setCanvasSize((prev) => {
 						if (prev.width === width && prev.height === height) return prev;
 						return {
@@ -41058,7 +41058,7 @@ function ImageEditorCanvasInner({ src, controller: publicController, showGrid = 
 	useAriaAnnouncer(state);
 	const naturalWidth = state.image?.naturalWidth ?? 0;
 	const naturalHeight = state.image?.naturalHeight ?? 0;
-	const { elementSize, visualSize } = (0, import_element.useMemo)(() => getImageFit(canvasSize, {
+	const { elementSize, visualSize } = (0, import__wp_global_wp$17.useMemo)(() => getImageFit(canvasSize, {
 		width: naturalWidth,
 		height: naturalHeight
 	}, state.rotation), [
@@ -41067,7 +41067,7 @@ function ImageEditorCanvasInner({ src, controller: publicController, showGrid = 
 		naturalHeight,
 		state.rotation
 	]);
-	(0, import_element.useEffect)(() => {
+	(0, import__wp_global_wp$17.useEffect)(() => {
 		if (freeformCrop || visualSize.width === 0 || visualSize.height === 0 || !aspectRatio || aspectRatio <= 0) return;
 		const rect = computeInscribedRect(aspectRatio, visualSize);
 		const current = state.cropRect;
@@ -41080,7 +41080,7 @@ function ImageEditorCanvasInner({ src, controller: publicController, showGrid = 
 		adjustCropRectForViewport,
 		state.cropRect
 	]);
-	const cropBounds = (0, import_element.useMemo)(() => {
+	const cropBounds = (0, import__wp_global_wp$17.useMemo)(() => {
 		if (!state.image || elementSize.width === 0) return;
 		return getImageCropBounds(state, elementSize, visualSize);
 	}, [
@@ -41088,24 +41088,24 @@ function ImageEditorCanvasInner({ src, controller: publicController, showGrid = 
 		elementSize,
 		visualSize
 	]);
-	const [isResizing, setIsResizing] = (0, import_element.useState)(false);
-	const isResizingRef = (0, import_element.useRef)(false);
-	const isSettlingRef = (0, import_element.useRef)(false);
-	const [isTouchPinching, setIsTouchPinchingState] = (0, import_element.useState)(false);
-	const isTouchPinchingRef = (0, import_element.useRef)(false);
-	const setTouchPinching = (0, import_element.useCallback)((isPinching) => {
+	const [isResizing, setIsResizing] = (0, import__wp_global_wp$17.useState)(false);
+	const isResizingRef = (0, import__wp_global_wp$17.useRef)(false);
+	const isSettlingRef = (0, import__wp_global_wp$17.useRef)(false);
+	const [isTouchPinching, setIsTouchPinchingState] = (0, import__wp_global_wp$17.useState)(false);
+	const isTouchPinchingRef = (0, import__wp_global_wp$17.useRef)(false);
+	const setTouchPinching = (0, import__wp_global_wp$17.useCallback)((isPinching) => {
 		isTouchPinchingRef.current = isPinching;
 		setIsTouchPinchingState(isPinching);
 	}, []);
-	const [activeHandle, setActiveHandle] = (0, import_element.useState)(null);
-	const viewScaleRest = (0, import_element.useMemo)(() => getViewScale(state.cropRect, canvasSize, visualSize, SETTLE_TARGET_CANVAS_FILL, 8), [
+	const [activeHandle, setActiveHandle] = (0, import__wp_global_wp$17.useState)(null);
+	const viewScaleRest = (0, import__wp_global_wp$17.useMemo)(() => getViewScale(state.cropRect, canvasSize, visualSize, SETTLE_TARGET_CANVAS_FILL, 8), [
 		state.cropRect,
 		canvasSize,
 		visualSize
 	]);
-	const [frozenViewScale, setFrozenViewScale] = (0, import_element.useState)(1);
+	const [frozenViewScale, setFrozenViewScale] = (0, import__wp_global_wp$17.useState)(1);
 	const viewScale = isResizing ? frozenViewScale : viewScaleRest;
-	const scaledVisualSize = (0, import_element.useMemo)(() => ({
+	const scaledVisualSize = (0, import__wp_global_wp$17.useMemo)(() => ({
 		width: visualSize.width * viewScale,
 		height: visualSize.height * viewScale
 	}), [
@@ -41114,7 +41114,7 @@ function ImageEditorCanvasInner({ src, controller: publicController, showGrid = 
 		viewScale
 	]);
 	const displayScale = naturalWidth > 0 ? elementSize.width / naturalWidth * state.zoom * viewScale : 0;
-	const keyboardResizeStep = (0, import_element.useMemo)(() => {
+	const keyboardResizeStep = (0, import__wp_global_wp$17.useMemo)(() => {
 		if (displayScale < 1 || aspectRatio && aspectRatio > 0 || naturalWidth <= 0 || naturalHeight <= 0) return;
 		const snapRotation = Math.round(state.rotation / 90) * 90;
 		if (Math.abs(state.rotation - snapRotation) >= CARDINAL_ROTATION_EPSILON) return;
@@ -41132,7 +41132,7 @@ function ImageEditorCanvasInner({ src, controller: publicController, showGrid = 
 		state.rotation,
 		state.zoom
 	]);
-	const minCropSize = (0, import_element.useMemo)(() => {
+	const minCropSize = (0, import__wp_global_wp$17.useMemo)(() => {
 		if (naturalWidth <= 0 || naturalHeight <= 0) return;
 		const snapRotation = Math.round(state.rotation / 90) * 90;
 		const bbox = getRotatedBBox(naturalWidth, naturalHeight, snapRotation);
@@ -41148,7 +41148,7 @@ function ImageEditorCanvasInner({ src, controller: publicController, showGrid = 
 		state.zoom,
 		displayScale
 	]);
-	const snapCropRect = (0, import_element.useCallback)((rect, handle) => {
+	const snapCropRect = (0, import__wp_global_wp$17.useCallback)((rect, handle) => {
 		if (displayScale < 1 || naturalWidth <= 0 || naturalHeight <= 0) return rect;
 		return snapCropRectToSourcePixels(state, {
 			width: naturalWidth,
@@ -41160,8 +41160,8 @@ function ImageEditorCanvasInner({ src, controller: publicController, showGrid = 
 		naturalHeight,
 		state
 	]);
-	const wasPixelSnapEnabledRef = (0, import_element.useRef)(false);
-	(0, import_element.useEffect)(() => {
+	const wasPixelSnapEnabledRef = (0, import__wp_global_wp$17.useRef)(false);
+	(0, import__wp_global_wp$17.useEffect)(() => {
 		const isPixelSnapEnabled = freeformCrop && (!aspectRatio || aspectRatio <= 0) && displayScale >= 1 && naturalWidth > 0 && naturalHeight > 0;
 		const wasPixelSnapEnabled = wasPixelSnapEnabledRef.current;
 		wasPixelSnapEnabledRef.current = isPixelSnapEnabled;
@@ -41223,7 +41223,7 @@ function ImageEditorCanvasInner({ src, controller: publicController, showGrid = 
 			setIsFocusVisible(false);
 		}
 	};
-	(0, import_element.useEffect)(() => {
+	(0, import__wp_global_wp$17.useEffect)(() => {
 		const el = canvasRef.current;
 		if (!el) return;
 		const handleWheel = (event) => {
@@ -41242,7 +41242,7 @@ function ImageEditorCanvasInner({ src, controller: publicController, showGrid = 
 	/**
 	* Handle the image load event.
 	*/
-	const handleImageLoad = (0, import_element.useCallback)((event) => {
+	const handleImageLoad = (0, import__wp_global_wp$17.useCallback)((event) => {
 		const img = event.currentTarget;
 		const size = {
 			width: img.naturalWidth,
@@ -41259,7 +41259,7 @@ function ImageEditorCanvasInner({ src, controller: publicController, showGrid = 
 		setImage,
 		onImageLoaded
 	]);
-	const handleCropChange = (0, import_element.useCallback)((rect) => {
+	const handleCropChange = (0, import__wp_global_wp$17.useCallback)((rect) => {
 		if (isTouchPinchingRef.current) return;
 		setCropRect(rect);
 		if (isResizingRef.current && scaledVisualSize.width > 0 && scaledVisualSize.height > 0) {
@@ -41280,21 +41280,21 @@ function ImageEditorCanvasInner({ src, controller: publicController, showGrid = 
 		canvasSize,
 		scaledVisualSize
 	]);
-	const [settling, setSettling] = (0, import_element.useState)(false);
-	const settleTimerRef = (0, import_element.useRef)(void 0);
-	const finishSettling = (0, import_element.useCallback)(() => {
+	const [settling, setSettling] = (0, import__wp_global_wp$17.useState)(false);
+	const settleTimerRef = (0, import__wp_global_wp$17.useRef)(void 0);
+	const finishSettling = (0, import__wp_global_wp$17.useCallback)(() => {
 		clearTimeout(settleTimerRef.current);
 		isSettlingRef.current = false;
 		setSettling(false);
 	}, []);
-	(0, import_element.useEffect)(() => {
+	(0, import__wp_global_wp$17.useEffect)(() => {
 		return () => {
 			clearTimeout(settleTimerRef.current);
 		};
 	}, []);
 	const isInteractiveGrid = showGrid === "interactive";
 	const showInteractiveGrid = isInteractiveGrid && (isInteractionPlacementActive || isResizing);
-	const outputSize = (0, import_element.useMemo)(() => {
+	const outputSize = (0, import__wp_global_wp$17.useMemo)(() => {
 		if (!showDimensions || !activeHandle || !state.image) return null;
 		return getOutputSize(state);
 	}, [
@@ -41306,11 +41306,11 @@ function ImageEditorCanvasInner({ src, controller: publicController, showGrid = 
 	* Handle Escape on a resize handle — return focus to the canvas so
 	* arrow keys pan the image rather than resize.
 	*/
-	const handleEscape = (0, import_element.useCallback)(() => {
+	const handleEscape = (0, import__wp_global_wp$17.useCallback)(() => {
 		setIsFocusVisible(true);
 		canvasRef.current?.focus({ preventScroll: true });
 	}, []);
-	const handleResizeStart = (0, import_element.useCallback)((handle) => {
+	const handleResizeStart = (0, import__wp_global_wp$17.useCallback)((handle) => {
 		if (isTouchPinchingRef.current) return;
 		setFrozenViewScale(viewScaleRest);
 		isResizingRef.current = true;
@@ -41329,7 +41329,7 @@ function ImageEditorCanvasInner({ src, controller: publicController, showGrid = 
 	* Handle resize end — settle the crop rect (re-center, fill height)
 	* and reset the viewport pan back to neutral.
 	*/
-	const handleResizeEnd = (0, import_element.useCallback)(() => {
+	const handleResizeEnd = (0, import__wp_global_wp$17.useCallback)(() => {
 		const isCancellingForPinch = isTouchPinchingRef.current;
 		isResizingRef.current = false;
 		setIsResizing(false);
@@ -41360,7 +41360,7 @@ function ImageEditorCanvasInner({ src, controller: publicController, showGrid = 
 	* height) also bubble up, so only the transform transition should clear the
 	* settle state.
 	*/
-	const handleSettleTransitionEnd = (0, import_element.useCallback)((event) => {
+	const handleSettleTransitionEnd = (0, import__wp_global_wp$17.useCallback)((event) => {
 		if (!isSettlingRef.current || event.propertyName !== "transform") return;
 		finishSettling();
 	}, [finishSettling]);
@@ -41368,7 +41368,7 @@ function ImageEditorCanvasInner({ src, controller: publicController, showGrid = 
 	if (settling) imageTransition = SETTLE_TRANSFORM_TRANSITION;
 	else if (isZooming) imageTransition = "transform 150ms linear";
 	const settleStencilTransition = settling ? SETTLE_STENCIL_TRANSITION : void 0;
-	const imageStyle = (0, import_element.useMemo)(() => {
+	const imageStyle = (0, import__wp_global_wp$17.useMemo)(() => {
 		if (elementSize.width === 0 || elementSize.height === 0) return {};
 		const centerX = (canvasSize.width - elementSize.width) / 2;
 		const centerY = (canvasSize.height - elementSize.height) / 2;
@@ -41404,30 +41404,30 @@ function ImageEditorCanvasInner({ src, controller: publicController, showGrid = 
 		transition: settleTransition,
 		willChange
 	};
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+	return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("div", {
 		ref,
 		className: clsx("wp-image-editor", isDragging && "wp-image-editor--dragging", className),
-		children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+		children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)("div", {
 			ref: canvasRef,
 			className: clsx("wp-image-editor__canvas", isInteractiveGrid && "wp-image-editor__canvas--grid-interactive", showInteractiveGrid && "wp-image-editor__canvas--show-grid", settling && "wp-image-editor__canvas--settling", isFocusVisible && "wp-image-editor__canvas--focus-visible"),
 			tabIndex: 0,
 			role: "group",
-			"aria-label": (0, import_i18n.__)("Crop area"),
+			"aria-label": (0, import__wp_global_wp$16.__)("Crop area"),
 			"aria-describedby": isCropAreaFocused ? cropAreaDescriptionId : void 0,
 			onFocus: handleCropAreaFocus,
 			onBlur: handleCropAreaBlur,
 			...canvasHandlers,
-			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+			children: [/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("div", {
 				id: cropAreaDescriptionId,
 				style: VISUALLY_HIDDEN_STYLE,
-				children: (0, import_i18n.__)("When this area is focused, use arrow keys to move the image and plus or minus to zoom. Tab to resize handles and controls.")
-			}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				children: (0, import__wp_global_wp$16.__)("When this area is focused, use arrow keys to move the image and plus or minus to zoom. Tab to resize handles and controls.")
+			}), /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)("div", {
 				className: "wp-image-editor__stage",
 				"data-testid": "image-editor-stage",
 				style: stageStyle,
 				onTransitionEnd: handleSettleTransitionEnd,
 				children: [
-					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("img", {
+					/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("img", {
 						className: "wp-image-editor__image",
 						"data-testid": "image-editor-image",
 						src,
@@ -41437,13 +41437,13 @@ function ImageEditorCanvasInner({ src, controller: publicController, showGrid = 
 						style: imageStyle,
 						draggable: false
 					}),
-					showDimming && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(DimmingOverlay, {
+					showDimming && /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(DimmingOverlay, {
 						cropRect: state.cropRect,
 						containerSize: canvasSize,
 						imageSize: scaledVisualSize,
 						transition: settleStencilTransition
 					}),
-					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(RectangleStencil, {
+					/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(RectangleStencil, {
 						cropRect: state.cropRect,
 						containerSize: canvasSize,
 						imageSize: scaledVisualSize,
@@ -41460,12 +41460,12 @@ function ImageEditorCanvasInner({ src, controller: publicController, showGrid = 
 						snapCropRect,
 						keyboardResizeStep
 					}),
-					(showGrid === true || isInteractiveGrid) && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(GridOverlay, {
+					(showGrid === true || isInteractiveGrid) && /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(GridOverlay, {
 						cropRect: state.cropRect,
 						containerSize: canvasSize,
 						imageSize: scaledVisualSize
 					}),
-					activeHandle && outputSize && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(DimensionsOverlay, {
+					activeHandle && outputSize && /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(DimensionsOverlay, {
 						cropRect: state.cropRect,
 						containerSize: canvasSize,
 						imageSize: scaledVisualSize,
@@ -41478,8 +41478,8 @@ function ImageEditorCanvasInner({ src, controller: publicController, showGrid = 
 		})
 	});
 }
-const ImageEditorCanvasInnerWithRef = (0, import_element.forwardRef)(ImageEditorCanvasInner);
-const ImageEditorCanvas = (0, import_element.forwardRef)((props, ref) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ViewportProvider, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ImageEditorCanvasInnerWithRef, {
+const ImageEditorCanvasInnerWithRef = (0, import__wp_global_wp$17.forwardRef)(ImageEditorCanvasInner);
+const ImageEditorCanvas = (0, import__wp_global_wp$17.forwardRef)((props, ref) => /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(ViewportProvider, { children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(ImageEditorCanvasInnerWithRef, {
 	...props,
 	ref
 }) }));
@@ -42032,7 +42032,7 @@ function createImageEditorState(options = {}) {
 function useInternalImageEditor(options = {}) {
 	const { initialState, state: controlledState, onChange } = options;
 	const isControlled = controlledState !== void 0;
-	const [ownState, setOwnState] = (0, import_element.useState)(() => enforceContainment({
+	const [ownState, setOwnState] = (0, import__wp_global_wp$17.useState)(() => enforceContainment({
 		...DEFAULT_STATE,
 		...initialState
 	}));
@@ -42041,17 +42041,17 @@ function useInternalImageEditor(options = {}) {
 		type: "SET_CROP_RECT",
 		payload: suppliedState.cropRect
 	}) : suppliedState;
-	const [baseline, setBaseline] = (0, import_element.useState)(() => state);
-	const hasEditedRef = (0, import_element.useRef)(false);
-	const latestRef = (0, import_element.useRef)(state);
-	(0, import_element.useLayoutEffect)(() => {
+	const [baseline, setBaseline] = (0, import__wp_global_wp$17.useState)(() => state);
+	const hasEditedRef = (0, import__wp_global_wp$17.useRef)(false);
+	const latestRef = (0, import__wp_global_wp$17.useRef)(state);
+	(0, import__wp_global_wp$17.useLayoutEffect)(() => {
 		latestRef.current = state;
 	}, [state]);
-	const onChangeRef = (0, import_element.useRef)(onChange);
-	(0, import_element.useLayoutEffect)(() => {
+	const onChangeRef = (0, import__wp_global_wp$17.useRef)(onChange);
+	(0, import__wp_global_wp$17.useLayoutEffect)(() => {
 		onChangeRef.current = onChange;
 	}, [onChange]);
-	(0, import_element.useLayoutEffect)(() => {
+	(0, import__wp_global_wp$17.useLayoutEffect)(() => {
 		if (!isControlled || state === suppliedState) return;
 		if (!hasEditedRef.current) setBaseline((current) => areImageEditorStatesEqual(current, state) ? current : state);
 		onChangeRef.current?.(state, { isEdit: false });
@@ -42060,7 +42060,7 @@ function useInternalImageEditor(options = {}) {
 		state,
 		suppliedState
 	]);
-	const apply = (0, import_element.useCallback)((action, isEdit = true) => {
+	const apply = (0, import__wp_global_wp$17.useCallback)((action, isEdit = true) => {
 		const next = imageEditorReducer(latestRef.current, action);
 		if (next === latestRef.current) return next;
 		latestRef.current = next;
@@ -42070,7 +42070,7 @@ function useInternalImageEditor(options = {}) {
 		else setOwnState(next);
 		return next;
 	}, [isControlled]);
-	const setImage = (0, import_element.useCallback)((image) => {
+	const setImage = (0, import__wp_global_wp$17.useCallback)((image) => {
 		const current = latestRef.current;
 		if (areImagesEqual$1(current.image, image)) {
 			if (fitCropToLockedRatio(current) !== current) apply({
@@ -42095,7 +42095,7 @@ function useInternalImageEditor(options = {}) {
 			payload: image
 		}, false);
 	}, [apply]);
-	const reset = (0, import_element.useCallback)((resetState) => {
+	const reset = (0, import__wp_global_wp$17.useCallback)((resetState) => {
 		const next = apply({
 			type: "RESET",
 			payload: {
@@ -42107,18 +42107,18 @@ function useInternalImageEditor(options = {}) {
 		hasEditedRef.current = false;
 		setBaseline(next);
 	}, [apply, baseline]);
-	const setters = (0, import_element.useMemo)(() => buildImageEditorSetters((action) => {
+	const setters = (0, import__wp_global_wp$17.useMemo)(() => buildImageEditorSetters((action) => {
 		apply(action);
 	}, () => latestRef.current), [apply]);
 	const isDirty = isStateDirty(state, baseline);
-	const adjustCropRectForViewport = (0, import_element.useCallback)((rect) => {
+	const adjustCropRectForViewport = (0, import__wp_global_wp$17.useCallback)((rect) => {
 		apply({
 			type: "SET_CROP_RECT",
 			payload: rect
 		}, false);
 	}, [apply]);
 	const minZoom = getMinZoom(state);
-	return (0, import_element.useMemo)(() => ({
+	return (0, import__wp_global_wp$17.useMemo)(() => ({
 		...setters,
 		state,
 		setImage,
@@ -42185,39 +42185,39 @@ function mapImageEdit(edit, handlers) {
 */
 const DEFAULT_ASPECT_RATIOS = [
 	{
-		label: (0, import_i18n.__)("Free"),
+		label: (0, import__wp_global_wp$16.__)("Free"),
 		value: 0
 	},
 	{
-		label: (0, import_i18n.__)("Original"),
+		label: (0, import__wp_global_wp$16.__)("Original"),
 		value: -1
 	},
 	{
-		label: (0, import_i18n.__)("Square (1:1)"),
+		label: (0, import__wp_global_wp$16.__)("Square (1:1)"),
 		value: 1
 	},
 	{
-		label: (0, import_i18n.__)("Landscape (16:9)"),
+		label: (0, import__wp_global_wp$16.__)("Landscape (16:9)"),
 		value: 16 / 9
 	},
 	{
-		label: (0, import_i18n.__)("Portrait (9:16)"),
+		label: (0, import__wp_global_wp$16.__)("Portrait (9:16)"),
 		value: 9 / 16
 	},
 	{
-		label: (0, import_i18n.__)("Classic (4:3)"),
+		label: (0, import__wp_global_wp$16.__)("Classic (4:3)"),
 		value: 4 / 3
 	},
 	{
-		label: (0, import_i18n.__)("Classic portrait (3:4)"),
+		label: (0, import__wp_global_wp$16.__)("Classic portrait (3:4)"),
 		value: .75
 	},
 	{
-		label: (0, import_i18n.__)("Photo (3:2)"),
+		label: (0, import__wp_global_wp$16.__)("Photo (3:2)"),
 		value: 1.5
 	},
 	{
-		label: (0, import_i18n.__)("Photo portrait (2:3)"),
+		label: (0, import__wp_global_wp$16.__)("Photo portrait (2:3)"),
 		value: 2 / 3
 	}
 ];
@@ -42361,16 +42361,16 @@ function areImagesEqual(a, b) {
 * @return The media editor session.
 */
 function useMediaEditorState() {
-	const [state, dispatch] = (0, import_element.useReducer)(mediaEditorReducer, null, () => buildInitialMediaEditorState(createImageEditorState()));
-	const [initialBaseline, setInitialBaseline] = (0, import_element.useState)(() => state);
-	const stateRef = (0, import_element.useRef)(state);
-	const historyRef = (0, import_element.useRef)([]);
-	const redoStackRef = (0, import_element.useRef)([]);
-	const [hasUndo, setHasUndo] = (0, import_element.useState)(false);
-	const [hasRedo, setHasRedo] = (0, import_element.useState)(false);
-	const isGestureOpenRef = (0, import_element.useRef)(false);
-	const gestureSnapshotRef = (0, import_element.useRef)(null);
-	const pushSnapshot = (0, import_element.useCallback)((snapshot) => {
+	const [state, dispatch] = (0, import__wp_global_wp$17.useReducer)(mediaEditorReducer, null, () => buildInitialMediaEditorState(createImageEditorState()));
+	const [initialBaseline, setInitialBaseline] = (0, import__wp_global_wp$17.useState)(() => state);
+	const stateRef = (0, import__wp_global_wp$17.useRef)(state);
+	const historyRef = (0, import__wp_global_wp$17.useRef)([]);
+	const redoStackRef = (0, import__wp_global_wp$17.useRef)([]);
+	const [hasUndo, setHasUndo] = (0, import__wp_global_wp$17.useState)(false);
+	const [hasRedo, setHasRedo] = (0, import__wp_global_wp$17.useState)(false);
+	const isGestureOpenRef = (0, import__wp_global_wp$17.useRef)(false);
+	const gestureSnapshotRef = (0, import__wp_global_wp$17.useRef)(null);
+	const pushSnapshot = (0, import__wp_global_wp$17.useCallback)((snapshot) => {
 		const last = historyRef.current[historyRef.current.length - 1];
 		if (last && areMediaEditorStatesEqual(last, snapshot)) return;
 		historyRef.current = [...historyRef.current, snapshot];
@@ -42378,7 +42378,7 @@ function useMediaEditorState() {
 		setHasUndo(true);
 		setHasRedo(false);
 	}, []);
-	const dispatchWithHistory = (0, import_element.useCallback)((action, recordHistory = true) => {
+	const dispatchWithHistory = (0, import__wp_global_wp$17.useCallback)((action, recordHistory = true) => {
 		const preState = stateRef.current;
 		const postState = mediaEditorReducer(preState, action);
 		if (recordHistory && !areMediaEditorStatesEqual(preState, postState)) {
@@ -42389,18 +42389,18 @@ function useMediaEditorState() {
 		stateRef.current = postState;
 		dispatch(action);
 	}, [pushSnapshot]);
-	const beginGesture = (0, import_element.useCallback)(() => {
+	const beginGesture = (0, import__wp_global_wp$17.useCallback)(() => {
 		if (isGestureOpenRef.current) return;
 		isGestureOpenRef.current = true;
 		gestureSnapshotRef.current = null;
 	}, []);
-	const endGesture = (0, import_element.useCallback)(() => {
+	const endGesture = (0, import__wp_global_wp$17.useCallback)(() => {
 		const snapshot = gestureSnapshotRef.current;
 		if (snapshot && !areMediaEditorStatesEqual(snapshot, stateRef.current)) pushSnapshot(snapshot);
 		gestureSnapshotRef.current = null;
 		isGestureOpenRef.current = false;
 	}, [pushSnapshot]);
-	const asOneUndoEntry = (0, import_element.useCallback)((run) => {
+	const asOneUndoEntry = (0, import__wp_global_wp$17.useCallback)((run) => {
 		if (isGestureOpenRef.current) {
 			run();
 			return;
@@ -42409,7 +42409,7 @@ function useMediaEditorState() {
 		run();
 		endGesture();
 	}, [beginGesture, endGesture]);
-	const setSourceImage = (0, import_element.useCallback)((image) => {
+	const setSourceImage = (0, import__wp_global_wp$17.useCallback)((image) => {
 		if (areImagesEqual(stateRef.current.imageEditor.image, image)) return;
 		const next = buildInitialMediaEditorState(createImageEditorState({ image }));
 		stateRef.current = next;
@@ -42425,7 +42425,7 @@ function useMediaEditorState() {
 		setHasUndo(false);
 		setHasRedo(false);
 	}, []);
-	const handleImageEditorChange = (0, import_element.useCallback)((nextState, { isEdit }) => {
+	const handleImageEditorChange = (0, import__wp_global_wp$17.useCallback)((nextState, { isEdit }) => {
 		if (!areImagesEqual(stateRef.current.imageEditor.image, nextState.image)) {
 			setSourceImage(nextState.image);
 			return;
@@ -42439,7 +42439,7 @@ function useMediaEditorState() {
 		state: state.imageEditor,
 		onChange: handleImageEditorChange
 	});
-	const setAspectRatioValue = (0, import_element.useCallback)((presetKey) => {
+	const setAspectRatioValue = (0, import__wp_global_wp$17.useCallback)((presetKey) => {
 		asOneUndoEntry(() => {
 			dispatchWithHistory({
 				type: "SET_ASPECT_RATIO_VALUE",
@@ -42452,10 +42452,10 @@ function useMediaEditorState() {
 		dispatchWithHistory,
 		imageEditorController
 	]);
-	const reset = (0, import_element.useCallback)(() => {
+	const reset = (0, import__wp_global_wp$17.useCallback)(() => {
 		dispatchWithHistory({ type: "RESET" });
 	}, [dispatchWithHistory]);
-	const setEdit = (0, import_element.useCallback)((name, value) => {
+	const setEdit = (0, import__wp_global_wp$17.useCallback)((name, value) => {
 		dispatchWithHistory({
 			type: "SET_EDIT",
 			payload: {
@@ -42464,7 +42464,7 @@ function useMediaEditorState() {
 			}
 		});
 	}, [dispatchWithHistory]);
-	const undo = (0, import_element.useCallback)(() => {
+	const undo = (0, import__wp_global_wp$17.useCallback)(() => {
 		endGesture();
 		const prev = historyRef.current[historyRef.current.length - 1];
 		if (!prev) return;
@@ -42478,7 +42478,7 @@ function useMediaEditorState() {
 			payload: prev
 		});
 	}, [endGesture]);
-	const redo = (0, import_element.useCallback)(() => {
+	const redo = (0, import__wp_global_wp$17.useCallback)(() => {
 		endGesture();
 		const next = redoStackRef.current[0];
 		if (!next) return;
@@ -42492,12 +42492,12 @@ function useMediaEditorState() {
 			payload: next
 		});
 	}, [endGesture]);
-	const imageEditor = (0, import_element.useMemo)(() => ({
+	const imageEditor = (0, import__wp_global_wp$17.useMemo)(() => ({
 		...imageEditorController,
 		setImage: setSourceImage
 	}), [imageEditorController, setSourceImage]);
 	const isDirty = !areMediaEditorStatesEqual(state, initialBaseline);
-	return (0, import_element.useMemo)(() => ({
+	return (0, import__wp_global_wp$17.useMemo)(() => ({
 		imageEditor,
 		cropOptions: state.cropOptions,
 		setAspectRatioValue,
@@ -42532,7 +42532,7 @@ function useMediaEditorState() {
 }
 
 // packages/media-editor/build-module/state/media-editor-state-provider.mjs
-const MediaEditorStateContext = (0, import_element.createContext)(null);
+const MediaEditorStateContext = (0, import__wp_global_wp$17.createContext)(null);
 /**
 * Provider that vends the media editor session via context. Wrap
 * the media editor in this so every consumer (canvas, toolbar,
@@ -42543,7 +42543,7 @@ const MediaEditorStateContext = (0, import_element.createContext)(null);
 */
 function MediaEditorStateProvider({ children }) {
 	const controller = useMediaEditorState();
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(MediaEditorStateContext.Provider, {
+	return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(MediaEditorStateContext.Provider, {
 		value: controller,
 		children
 	});
@@ -42555,7 +42555,7 @@ function MediaEditorStateProvider({ children }) {
 * @return The media editor session.
 */
 function useMediaEditor() {
-	const context = (0, import_element.useContext)(MediaEditorStateContext);
+	const context = (0, import__wp_global_wp$17.useContext)(MediaEditorStateContext);
 	if (!context) throw new Error("useMediaEditor must be used within a MediaEditorStateProvider.");
 	return context;
 }
@@ -42579,12 +42579,12 @@ function MediaEditorCanvas({ isPlacementActive = false, onGestureStart, onGestur
 	const { media } = useMediaEditorContext();
 	const session = useMediaEditor();
 	const { beginGesture, endGesture, setSourceImage } = session;
-	const [settled, setSettled] = (0, import_element.useState)();
-	const handleGestureStart = (0, import_element.useCallback)(() => {
+	const [settled, setSettled] = (0, import__wp_global_wp$17.useState)();
+	const handleGestureStart = (0, import__wp_global_wp$17.useCallback)(() => {
 		beginGesture();
 		onGestureStart?.();
 	}, [beginGesture, onGestureStart]);
-	const handleGestureEnd = (0, import_element.useCallback)(() => {
+	const handleGestureEnd = (0, import__wp_global_wp$17.useCallback)(() => {
 		endGesture();
 		onGestureEnd?.();
 	}, [endGesture, onGestureEnd]);
@@ -42592,7 +42592,7 @@ function MediaEditorCanvas({ isPlacementActive = false, onGestureStart, onGestur
 	const mediaType = getMediaTypeFromMimeType(media?.mime_type);
 	const mediaWidth = Number(media?.media_details?.width);
 	const mediaHeight = Number(media?.media_details?.height);
-	(0, import_element.useEffect)(() => {
+	(0, import__wp_global_wp$17.useEffect)(() => {
 		if (!mediaUrl || !Number.isFinite(mediaWidth) || !Number.isFinite(mediaHeight) || mediaWidth <= 0 || mediaHeight <= 0) return;
 		setSourceImage({
 			src: mediaUrl,
@@ -42607,35 +42607,35 @@ function MediaEditorCanvas({ isPlacementActive = false, onGestureStart, onGestur
 	]);
 	const isImage = mediaType.type === "image";
 	const status = settled && settled.url === mediaUrl ? settled.status : "loading";
-	const handleImageLoaded = (0, import_element.useCallback)(() => {
+	const handleImageLoaded = (0, import__wp_global_wp$17.useCallback)(() => {
 		setSettled({
 			url: mediaUrl,
 			status: "loaded"
 		});
 	}, [mediaUrl]);
-	const handleImageError = (0, import_element.useCallback)(() => {
+	const handleImageError = (0, import__wp_global_wp$17.useCallback)(() => {
 		setSettled({
 			url: mediaUrl,
 			status: "error"
 		});
 	}, [mediaUrl]);
 	if (!mediaUrl || !isImage) return null;
-	if (status === "error") return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+	if (status === "error") return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("div", {
 		className: "media-editor-canvas",
-		children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+		children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("div", {
 			className: "media-editor-canvas__error",
 			role: "alert",
-			children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { children: (0, import_i18n.__)("Failed to load image.") })
+			children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("p", { children: (0, import__wp_global_wp$16.__)("Failed to load image.") })
 		})
 	});
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+	return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)("div", {
 		className: "media-editor-canvas",
-		children: [status === "loading" && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+		children: [status === "loading" && /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("div", {
 			className: "media-editor-canvas__spinner",
-			children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_components.Spinner, {})
-		}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+			children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$12.Spinner, {})
+		}), /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("div", {
 			className: clsx("media-editor-canvas__image-editor", { "is-loaded": status === "loaded" }),
-			children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ImageEditorCanvas, {
+			children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(ImageEditorCanvas, {
 				src: mediaUrl,
 				controller: session.imageEditor,
 				freeformCrop: true,
@@ -42678,26 +42678,26 @@ const KEYBOARD_GESTURE_IDLE_MS = 300;
 function useCropGestureHandlers(options = {}) {
 	const { commitOnKeyUp = true } = options;
 	const { beginGesture, endGesture } = useMediaEditor();
-	const keyboardTimerRef = (0, import_element.useRef)(void 0);
-	const clearKeyboardTimer = (0, import_element.useCallback)(() => {
+	const keyboardTimerRef = (0, import__wp_global_wp$17.useRef)(void 0);
+	const clearKeyboardTimer = (0, import__wp_global_wp$17.useCallback)(() => {
 		clearTimeout(keyboardTimerRef.current);
 	}, []);
-	const scheduleKeyboardEnd = (0, import_element.useCallback)(() => {
+	const scheduleKeyboardEnd = (0, import__wp_global_wp$17.useCallback)(() => {
 		clearKeyboardTimer();
 		keyboardTimerRef.current = setTimeout(() => {
 			endGesture();
 		}, KEYBOARD_GESTURE_IDLE_MS);
 	}, [clearKeyboardTimer, endGesture]);
-	(0, import_element.useEffect)(() => clearKeyboardTimer, [clearKeyboardTimer]);
-	const handlePointerDownCapture = (0, import_element.useCallback)(() => {
+	(0, import__wp_global_wp$17.useEffect)(() => clearKeyboardTimer, [clearKeyboardTimer]);
+	const handlePointerDownCapture = (0, import__wp_global_wp$17.useCallback)(() => {
 		clearKeyboardTimer();
 		beginGesture();
 	}, [beginGesture, clearKeyboardTimer]);
-	const handlePointerEnd = (0, import_element.useCallback)(() => {
+	const handlePointerEnd = (0, import__wp_global_wp$17.useCallback)(() => {
 		clearKeyboardTimer();
 		endGesture();
 	}, [clearKeyboardTimer, endGesture]);
-	const handleKeyDownCapture = (0, import_element.useCallback)(() => {
+	const handleKeyDownCapture = (0, import__wp_global_wp$17.useCallback)(() => {
 		beginGesture();
 		if (!commitOnKeyUp) scheduleKeyboardEnd();
 	}, [
@@ -42705,7 +42705,7 @@ function useCropGestureHandlers(options = {}) {
 		commitOnKeyUp,
 		scheduleKeyboardEnd
 	]);
-	const handleKeyUp = (0, import_element.useCallback)(() => {
+	const handleKeyUp = (0, import__wp_global_wp$17.useCallback)(() => {
 		if (commitOnKeyUp) {
 			endGesture();
 			return;
@@ -42779,7 +42779,7 @@ function quantize(value, step) {
 */
 function useRulerDrag(options) {
 	const { value, onChange, min, max, step, pixelsPerStep, disabled, onPointerDownStart } = options;
-	const latestRef = (0, import_element.useRef)({
+	const latestRef = (0, import__wp_global_wp$17.useRef)({
 		value,
 		startX: 0,
 		startValue: 0,
@@ -42789,7 +42789,7 @@ function useRulerDrag(options) {
 		capturePointerId: 0,
 		windowPointerUp: null
 	});
-	const endDrag = (0, import_element.useCallback)(() => {
+	const endDrag = (0, import__wp_global_wp$17.useCallback)(() => {
 		const state = latestRef.current;
 		if (!state.dragging) return;
 		state.dragging = false;
@@ -42801,12 +42801,12 @@ function useRulerDrag(options) {
 			state.windowPointerUp = null;
 		}
 	}, []);
-	(0, import_element.useEffect)(() => endDrag, [endDrag]);
-	(0, import_element.useEffect)(() => {
+	(0, import__wp_global_wp$17.useEffect)(() => endDrag, [endDrag]);
+	(0, import__wp_global_wp$17.useEffect)(() => {
 		if (disabled) endDrag();
 	}, [disabled, endDrag]);
 	return {
-		onPointerDown: (0, import_element.useCallback)((event) => {
+		onPointerDown: (0, import__wp_global_wp$17.useCallback)((event) => {
 			if (disabled || event.button !== 0) return;
 			const state = latestRef.current;
 			event.currentTarget.setPointerCapture(event.pointerId);
@@ -42829,7 +42829,7 @@ function useRulerDrag(options) {
 			step,
 			value
 		]),
-		onPointerMove: (0, import_element.useCallback)((event) => {
+		onPointerMove: (0, import__wp_global_wp$17.useCallback)((event) => {
 			const state = latestRef.current;
 			if (disabled || !state.dragging) return;
 			const requestedStep = event.shiftKey ? step / 2 : step;
@@ -42871,7 +42871,7 @@ const TICK_HEIGHT_MAJOR = 14;
 * @param max Upper bound of the ruler in value units.
 */
 function useTicks(min, max) {
-	return (0, import_element.useMemo)(() => {
+	return (0, import__wp_global_wp$17.useMemo)(() => {
 		const out = [];
 		for (let v = Math.ceil(min); v <= Math.floor(max); v += 1) {
 			let kind = "minor";
@@ -42913,8 +42913,8 @@ function formatValue(value) {
 */
 function RotationRuler(props) {
 	const { value, onChange, min = -45, max = 45, step = 1, label, unit = "°", pixelsPerStep = 6, className, id, disabled = false } = props;
-	const inputRef = (0, import_element.useRef)(null);
-	const generatedId = (0, import_element.useId)();
+	const inputRef = (0, import__wp_global_wp$17.useRef)(null);
+	const generatedId = (0, import__wp_global_wp$17.useId)();
 	const inputId = id ?? generatedId;
 	const dragHandlers = useRulerDrag({
 		value,
@@ -42940,7 +42940,7 @@ function RotationRuler(props) {
 	const display = `${formatValue(value)}${unit}`;
 	const ticks = useTicks(min, max);
 	const pxPerUnit = pixelsPerStep / step;
-	const stripStyle = (0, import_element.useMemo)(() => {
+	const stripStyle = (0, import__wp_global_wp$17.useMemo)(() => {
 		return { transform: `translateX(calc(-50% + ${-value * pxPerUnit}px))` };
 	}, [value, pxPerUnit]);
 	const closestMajor = Math.round(value / MAJOR_INTERVAL) * MAJOR_INTERVAL;
@@ -42948,14 +42948,14 @@ function RotationRuler(props) {
 	const isNegative = numberText.startsWith("-");
 	const digits = isNegative ? numberText.slice(1) : numberText;
 	const majorTicks = ticks.filter((tick) => tick.kind === "major");
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+	return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)("div", {
 		className: clsx("rotation-ruler", className),
 		role: "presentation",
 		"data-testid": "rotation-ruler",
 		"data-disabled": disabled || void 0,
 		...dragHandlers,
 		children: [
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+			/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("input", {
 				ref: inputRef,
 				id: inputId,
 				type: "range",
@@ -42970,23 +42970,23 @@ function RotationRuler(props) {
 				onChange: (event) => onChange(clampValue(event.target.valueAsNumber, min, max)),
 				onKeyDown: handleKeyDown
 			}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+			/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("div", {
 				className: "rotation-ruler__strip",
 				"aria-hidden": "true",
-				children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("svg", {
+				children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)("svg", {
 					className: "rotation-ruler__ticks",
 					style: stripStyle,
 					width: (max - min) * pxPerUnit,
 					height: STRIP_HEIGHT,
 					viewBox: `${min * pxPerUnit} 0 ${(max - min) * pxPerUnit} ${STRIP_HEIGHT}`,
 					preserveAspectRatio: "xMidYMid meet",
-					children: [ticks.map((tick) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+					children: [ticks.map((tick) => /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("line", {
 						x1: tick.value * pxPerUnit,
 						x2: tick.value * pxPerUnit,
 						y1: STRIP_HEIGHT - tick.height,
 						y2: STRIP_HEIGHT,
 						className: `rotation-ruler__tick rotation-ruler__tick--${tick.kind}`
-					}, tick.value)), majorTicks.map((tick) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("text", {
+					}, tick.value)), majorTicks.map((tick) => /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)("text", {
 						x: tick.value * pxPerUnit,
 						y: LABEL_BASELINE_Y,
 						textAnchor: "middle",
@@ -42995,25 +42995,25 @@ function RotationRuler(props) {
 					}, tick.value))]
 				})
 			}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+			/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("div", {
 				className: "rotation-ruler__active-label",
 				"aria-hidden": "true",
-				children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+				children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)("span", {
 					className: "rotation-ruler__active-label-number",
 					children: [
-						isNegative && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+						isNegative && /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("span", {
 							className: "rotation-ruler__active-label-sign",
 							children: "-"
 						}),
 						digits,
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+						/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("span", {
 							className: "rotation-ruler__active-label-unit",
 							children: unit
 						})
 					]
 				})
 			}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+			/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("div", {
 				className: "rotation-ruler__pointer",
 				"aria-hidden": "true"
 			})
@@ -43044,12 +43044,12 @@ function MediaEditorFineRotation({ onPlacementControlInteraction, disabled = fal
 		onPlacementControlInteraction?.();
 		setRotation(baseAngle + clamped * visualDir);
 	};
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+	return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("div", {
 		role: "presentation",
 		className: "media-editor-fine-rotation",
 		...rotationGestureHandlers,
-		children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(RotationRuler, {
-			label: (0, import_i18n.__)("Fine rotation"),
+		children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(RotationRuler, {
+			label: (0, import__wp_global_wp$16.__)("Fine rotation"),
 			min: -maxRotationOffset,
 			max: maxRotationOffset,
 			value: fineOffset,
@@ -43085,7 +43085,7 @@ function getAspectRatioOptions(aspectRatioPresets) {
 function useCropOptions({ aspectRatioPresets } = {}) {
 	const controller = useMediaEditor();
 	const { aspectRatioValue } = controller.cropOptions;
-	const aspectRatioOptions = (0, import_element.useMemo)(() => getAspectRatioOptions(aspectRatioPresets), [aspectRatioPresets]);
+	const aspectRatioOptions = (0, import__wp_global_wp$17.useMemo)(() => getAspectRatioOptions(aspectRatioPresets), [aspectRatioPresets]);
 	const resolvedAspectRatio = controller.imageEditor.state.aspectRatio;
 	return {
 		aspectRatioValue,
@@ -43124,27 +43124,27 @@ function MediaEditorImageControls({ withLabels = false, showAspectRatioControl =
 	const zoomByFactor = (factor) => {
 		setZoom(Math.min(maxZoom, Math.max(minZoom, state.zoom * factor)));
 	};
-	const rotateButtons = /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_components.Button, {
+	const rotateButtons = /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(import__wp_global_ReactJSXRuntime.Fragment, { children: [/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$12.Button, {
 		size: "compact",
 		icon: rotate_left_default,
-		label: (0, import_i18n.__)("Rotate 90° counter-clockwise"),
+		label: (0, import__wp_global_wp$16.__)("Rotate 90° counter-clockwise"),
 		showTooltip: true,
 		disabled,
 		accessibleWhenDisabled: true,
 		onClick: () => snapRotate90(-1)
-	}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_components.Button, {
+	}), /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$12.Button, {
 		size: "compact",
 		icon: rotate_right_default,
-		label: (0, import_i18n.__)("Rotate 90° clockwise"),
+		label: (0, import__wp_global_wp$16.__)("Rotate 90° clockwise"),
 		showTooltip: true,
 		disabled,
 		accessibleWhenDisabled: true,
 		onClick: () => snapRotate90(1)
 	})] });
-	const flipButtons = /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_components.Button, {
+	const flipButtons = /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(import__wp_global_ReactJSXRuntime.Fragment, { children: [/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$12.Button, {
 		size: "compact",
 		icon: flip_horizontal_default,
-		label: (0, import_i18n.__)("Flip horizontal"),
+		label: (0, import__wp_global_wp$16.__)("Flip horizontal"),
 		showTooltip: true,
 		isPressed: state.flip.horizontal,
 		disabled,
@@ -43153,10 +43153,10 @@ function MediaEditorImageControls({ withLabels = false, showAspectRatioControl =
 			horizontal: !state.flip.horizontal,
 			vertical: state.flip.vertical
 		})
-	}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_components.Button, {
+	}), /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$12.Button, {
 		size: "compact",
 		icon: flip_vertical_default,
-		label: (0, import_i18n.__)("Flip vertical"),
+		label: (0, import__wp_global_wp$16.__)("Flip vertical"),
 		showTooltip: true,
 		isPressed: state.flip.vertical,
 		disabled,
@@ -43166,94 +43166,94 @@ function MediaEditorImageControls({ withLabels = false, showAspectRatioControl =
 			vertical: !state.flip.vertical
 		})
 	})] });
-	const zoomButtons = /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_components.Button, {
+	const zoomButtons = /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(import__wp_global_ReactJSXRuntime.Fragment, { children: [/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$12.Button, {
 		size: "compact",
 		icon: plus_default,
-		label: (0, import_i18n.__)("Zoom in"),
+		label: (0, import__wp_global_wp$16.__)("Zoom in"),
 		showTooltip: true,
 		disabled: disabled || state.zoom >= maxZoom,
 		accessibleWhenDisabled: true,
 		onClick: () => zoomByFactor(zoomFactor)
-	}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_components.Button, {
+	}), /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$12.Button, {
 		size: "compact",
 		icon: line_solid_default,
-		label: (0, import_i18n.__)("Zoom out"),
+		label: (0, import__wp_global_wp$16.__)("Zoom out"),
 		showTooltip: true,
 		disabled: disabled || state.zoom <= minZoom,
 		accessibleWhenDisabled: true,
 		onClick: () => zoomByFactor(1 / zoomFactor)
 	})] });
-	const aspectRatioDropdown = hasAspectRatioControl ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Root$11, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Trigger$4, {
+	const aspectRatioDropdown = hasAspectRatioControl ? /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(Root$11, { children: [/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Trigger$4, {
 		disabled,
-		render: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_components.Button, {
+		render: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$12.Button, {
 			size: "compact",
 			icon: aspect_ratio_default,
-			label: (0, import_i18n.__)("Aspect ratio"),
+			label: (0, import__wp_global_wp$16.__)("Aspect ratio"),
 			accessibleWhenDisabled: true
 		})
-	}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Popup$2, {
-		positioner: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Positioner$2, {
+	}), /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Popup$2, {
+		positioner: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Positioner$2, {
 			side: "top",
 			align: "center"
 		}),
-		children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(RadioGroup, {
+		children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(RadioGroup, {
 			value: aspectRatioValue,
 			onValueChange: (value) => {
 				if (!disabled) setAspectRatioValue(value);
 			},
-			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(GroupLabel$1, { children: (0, import_i18n.__)("Aspect ratio") }), aspectRatioOptions.map((preset) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(RadioItem, {
+			children: [/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(GroupLabel$1, { children: (0, import__wp_global_wp$16.__)("Aspect ratio") }), aspectRatioOptions.map((preset) => /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(RadioItem, {
 				value: preset.value.toString(),
 				closeOnClick: true,
 				disabled,
-				prefix: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(PrefixIcon, { icon: getAspectRatioIcon(preset.value) }),
-				children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ItemLabel$1, { children: preset.label })
+				prefix: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(PrefixIcon, { icon: getAspectRatioIcon(preset.value) }),
+				children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(ItemLabel$1, { children: preset.label })
 			}, preset.value))]
 		})
 	})] }) : null;
-	if (withLabels) return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+	if (withLabels) return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)("div", {
 		className: "media-editor-image-controls is-stacked",
-		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+		children: [/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)("div", {
 			className: "media-editor-image-controls__transforms",
-			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+			children: [/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)("div", {
 				className: "media-editor-image-controls__group",
 				role: "group",
-				"aria-label": (0, import_i18n.__)("Rotate"),
-				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+				"aria-label": (0, import__wp_global_wp$16.__)("Rotate"),
+				children: [/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("span", {
 					className: "media-editor-image-controls__label",
 					"aria-hidden": "true",
-					children: (0, import_i18n.__)("Rotate")
-				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+					children: (0, import__wp_global_wp$16.__)("Rotate")
+				}), /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("div", {
 					className: "media-editor-image-controls__buttons",
 					children: rotateButtons
 				})]
-			}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+			}), /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)("div", {
 				className: "media-editor-image-controls__group",
 				role: "group",
-				"aria-label": (0, import_i18n.__)("Flip"),
-				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+				"aria-label": (0, import__wp_global_wp$16.__)("Flip"),
+				children: [/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("span", {
 					className: "media-editor-image-controls__label",
 					"aria-hidden": "true",
-					children: (0, import_i18n.__)("Flip")
-				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+					children: (0, import__wp_global_wp$16.__)("Flip")
+				}), /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("div", {
 					className: "media-editor-image-controls__buttons",
 					children: flipButtons
 				})]
 			})]
-		}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+		}), /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)("div", {
 			className: "media-editor-image-controls__group",
 			role: "group",
-			"aria-label": (0, import_i18n.__)("Zoom"),
-			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+			"aria-label": (0, import__wp_global_wp$16.__)("Zoom"),
+			children: [/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("span", {
 				className: "media-editor-image-controls__label",
 				"aria-hidden": "true",
-				children: (0, import_i18n.__)("Zoom")
-			}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+				children: (0, import__wp_global_wp$16.__)("Zoom")
+			}), /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("div", {
 				className: "media-editor-image-controls__buttons",
 				children: zoomButtons
 			})]
 		})]
 	});
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+	return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)("div", {
 		className: "media-editor-image-controls",
 		children: [
 			rotateButtons,
@@ -43280,40 +43280,40 @@ function MediaEditorCropPanel({ aspectRatioValue, onAspectRatioChange, aspectRat
 		label: preset.label,
 		value: preset.value.toString()
 	}));
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Stack, {
+	return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(Stack, {
 		direction: "column",
 		gap: "xl",
 		[CROP_CONTROL_ATTR]: true,
 		children: [
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(VisuallyHidden, {
-				render: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {}),
-				children: (0, import_i18n.__)("Crop options")
+			/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(VisuallyHidden, {
+				render: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("h2", {}),
+				children: (0, import__wp_global_wp$16.__)("Crop options")
 			}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(MediaEditorImageControls, {
+			/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(MediaEditorImageControls, {
 				withLabels: true,
 				disabled
 			}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectControl$2, {
-				label: (0, import_i18n.__)("Aspect ratio"),
+			/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(SelectControl$2, {
+				label: (0, import__wp_global_wp$16.__)("Aspect ratio"),
 				value: items.find((item) => item.value === aspectRatioValue) ?? null,
 				onValueChange: (item) => {
 					if (item && item.value !== null) onAspectRatioChange(item.value);
 				},
 				disabled,
 				items,
-				trigger: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectControl$2.Trigger, { children: (item) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+				trigger: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(SelectControl$2.Trigger, { children: (item) => /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)("span", {
 					className: "media-editor-crop-panel__aspect-ratio-option",
-					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(icon_default, { icon: getAspectRatioIcon(Number(item.value)) }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+					children: [/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(icon_default, { icon: getAspectRatioIcon(Number(item.value)) }), /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("span", {
 						className: "media-editor-crop-panel__aspect-ratio-label",
 						children: item.label
 					})]
 				}) }),
-				children: items.map((item) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectControl$2.Item, {
+				children: items.map((item) => /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(SelectControl$2.Item, {
 					value: item,
 					label: item.label,
-					children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectControl$2.ItemLabel, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+					children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(SelectControl$2.ItemLabel, { children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)("span", {
 						className: "media-editor-crop-panel__aspect-ratio-option",
-						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(icon_default, { icon: getAspectRatioIcon(Number(item.value)) }), item.label]
+						children: [/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(icon_default, { icon: getAspectRatioIcon(Number(item.value)) }), item.label]
 					}) })
 				}, item.value))
 			})
@@ -43324,30 +43324,30 @@ function MediaEditorCropPanel({ aspectRatioValue, onAspectRatioChange, aspectRat
 // packages/media-editor/build-module/components/media-editor-panel/error-boundary.mjs
 function getMessage(title) {
 	return {
-		title: (0, import_i18n.sprintf)(
+		title: (0, import__wp_global_wp$16.sprintf)(
 			/** translators: %s: the panel's title. */
-			(0, import_i18n.__)("The \"%s\" panel could not be shown"),
+			(0, import__wp_global_wp$16.__)("The \"%s\" panel could not be shown"),
 			title
 		),
-		description: (0, import_i18n.__)("An unknown error occurred. Reload your browser to try again, or copy the error to report the problem or search.")
+		description: (0, import__wp_global_wp$16.__)("An unknown error occurred. Reload your browser to try again, or copy the error to report the problem or search.")
 	};
 }
 function CopyErrorButton({ error }) {
-	const ref = (0, import_compose.useCopyToClipboard)(() => {
+	const ref = (0, import__wp_global_wp$14.useCopyToClipboard)(() => {
 		const { message, stack } = error ?? {};
 		return [[error, message].find((part) => typeof part === "string" && part) ?? "An unknown error occurred.", stack].filter((part) => typeof part === "string" && part).join("\n\n");
 	});
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ActionButton, {
+	return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(ActionButton, {
 		variant: "outline",
 		ref,
-		children: (0, import_i18n._x)("Copy error", "button label")
+		children: (0, import__wp_global_wp$16._x)("Copy error", "button label")
 	});
 }
 /**
 * Keeps a panel's failure inside its tab, so the rest of the editor stays
 * usable.
 */
-var MediaEditorPanelErrorBoundary = class extends import_element.Component {
+var MediaEditorPanelErrorBoundary = class extends import__wp_global_wp$17.Component {
 	state = {
 		hasError: false,
 		error: null
@@ -43365,19 +43365,19 @@ var MediaEditorPanelErrorBoundary = class extends import_element.Component {
 	render() {
 		if (!this.state.hasError) return this.props.children;
 		const { title, description } = getMessage(this.props.title);
-		return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Root$5, {
+		return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(Root$5, {
 			intent: "error",
 			children: [
-				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Title, { children: title }),
-				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Description$1, { children: description }),
-				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Actions, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CopyErrorButton, { error: this.state.error }) })
+				/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Title, { children: title }),
+				/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Description$1, { children: description }),
+				/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Actions, { children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(CopyErrorButton, { error: this.state.error }) })
 			]
 		});
 	}
 };
 
 // packages/media-editor/build-module/components/media-editor-panel/index.mjs
-const MediaEditorPanelsContext = (0, import_element.createContext)(null);
+const MediaEditorPanelsContext = (0, import__wp_global_wp$17.createContext)(null);
 const MediaEditorPanelsProvider = MediaEditorPanelsContext.Provider;
 /** The `registerPlugin` scope the editor mounts. */
 const MEDIA_EDITOR_PLUGIN_SCOPE = "media-editor";
@@ -43392,9 +43392,9 @@ function getPanelSlotName(name) {
 * @return The panels, in the order they mounted, and the context value to provide to them.
 */
 function useMediaEditorPanels() {
-	const [panels, setPanels] = (0, import_element.useState)({});
-	const ownersRef = (0, import_element.useRef)(/* @__PURE__ */ new Map());
-	const register = (0, import_element.useCallback)((panel, instance) => {
+	const [panels, setPanels] = (0, import__wp_global_wp$17.useState)({});
+	const ownersRef = (0, import__wp_global_wp$17.useRef)(/* @__PURE__ */ new Map());
+	const register = (0, import__wp_global_wp$17.useCallback)((panel, instance) => {
 		const owner = ownersRef.current.get(panel.name);
 		if (owner && owner !== instance) throw new Error(`A media editor panel named "${panel.name}" is already registered. Give each panel a unique name.`);
 		ownersRef.current.set(panel.name, instance);
@@ -43406,7 +43406,7 @@ function useMediaEditorPanels() {
 			};
 		});
 	}, []);
-	const unregister = (0, import_element.useCallback)((name, instance) => {
+	const unregister = (0, import__wp_global_wp$17.useCallback)((name, instance) => {
 		if (ownersRef.current.get(name) !== instance) return;
 		ownersRef.current.delete(name);
 		setPanels((current) => {
@@ -43416,25 +43416,25 @@ function useMediaEditorPanels() {
 			return next;
 		});
 	}, []);
-	const contextValue = (0, import_element.useMemo)(() => ({
+	const contextValue = (0, import__wp_global_wp$17.useMemo)(() => ({
 		register,
 		unregister
 	}), [register, unregister]);
 	return {
-		panels: (0, import_element.useMemo)(() => Object.values(panels), [panels]),
+		panels: (0, import__wp_global_wp$17.useMemo)(() => Object.values(panels), [panels]),
 		contextValue
 	};
 }
 /** A tab in the media editor's sidebar, filled with its children. */
 function MediaEditorPanel({ name, title, mediaTypes, children }) {
-	const context = (0, import_element.useContext)(MediaEditorPanelsContext);
+	const context = (0, import__wp_global_wp$17.useContext)(MediaEditorPanelsContext);
 	if (!context) throw new Error("MediaEditorPanel is rendered outside the media editor.");
 	const { register, unregister } = context;
-	const [instance] = (0, import_element.useState)(() => ({}));
-	(0, import_element.useLayoutEffect)(() => {
-		if (!PANEL_NAME_PATTERN.test(name)) (0, import_warning.default)(`The media editor panel name "${name}" should be namespaced, like "my-plugin/my-panel": lowercase letters, digits and dashes, with one slash.`);
+	const [instance] = (0, import__wp_global_wp$17.useState)(() => ({}));
+	(0, import__wp_global_wp$17.useLayoutEffect)(() => {
+		if (!PANEL_NAME_PATTERN.test(name)) (0, import__wp_global_wp$13.default)(`The media editor panel name "${name}" should be namespaced, like "my-plugin/my-panel": lowercase letters, digits and dashes, with one slash.`);
 		mediaTypes?.forEach((type) => {
-			if (!MEDIA_TYPES.includes(type)) (0, import_warning.default)(`The media editor panel "${name}" lists the media type "${type}", which the editor does not know, so the panel would never show for it. Known types: ${MEDIA_TYPES.join(", ")}.`);
+			if (!MEDIA_TYPES.includes(type)) (0, import__wp_global_wp$13.default)(`The media editor panel "${name}" lists the media type "${type}", which the editor does not know, so the panel would never show for it. Known types: ${MEDIA_TYPES.join(", ")}.`);
 		});
 		register({
 			name,
@@ -43448,18 +43448,18 @@ function MediaEditorPanel({ name, title, mediaTypes, children }) {
 		register,
 		instance
 	]);
-	(0, import_element.useLayoutEffect)(() => {
+	(0, import__wp_global_wp$17.useLayoutEffect)(() => {
 		return () => unregister(name, instance);
 	}, [
 		name,
 		unregister,
 		instance
 	]);
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_components.Fill, {
+	return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$12.Fill, {
 		name: getPanelSlotName(name),
-		children: (fillProps) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(MediaEditorPanelErrorBoundary, {
+		children: (fillProps) => /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(MediaEditorPanelErrorBoundary, {
 			title,
-			children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(MediaEditorPanelContent, {
+			children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(MediaEditorPanelContent, {
 				fillProps,
 				children
 			})
@@ -43475,61 +43475,61 @@ function MediaEditorPanelContent({ fillProps, children }) {
 }
 
 // packages/media-editor/build-module/components/media-editor-keyboard-shortcuts-modal/index.mjs
-var import_keycodes = require_keycodes();
+var import__wp_global_wp$8 = require__wp_global_wp$7();
 const SHORTCUTS = [
 	{
-		description: (0, import_i18n.__)("Undo"),
+		description: (0, import__wp_global_wp$16.__)("Undo"),
 		keyCombination: {
 			modifier: "primary",
 			character: "z"
 		}
 	},
 	{
-		description: (0, import_i18n.__)("Redo"),
+		description: (0, import__wp_global_wp$16.__)("Redo"),
 		keyCombination: {
 			modifier: "primaryShift",
 			character: "z"
 		}
 	},
 	{
-		description: (0, import_i18n.__)("Pan"),
+		description: (0, import__wp_global_wp$16.__)("Pan"),
 		keyCombination: { character: [
 			"↑",
 			"↓",
 			"←",
 			"→"
 		] },
-		label: (0, import_i18n.__)("Arrow keys")
+		label: (0, import__wp_global_wp$16.__)("Arrow keys")
 	},
 	{
-		description: (0, import_i18n.__)("Zoom in"),
+		description: (0, import__wp_global_wp$16.__)("Zoom in"),
 		keyCombination: { character: "+" }
 	},
 	{
-		description: (0, import_i18n.__)("Zoom out"),
+		description: (0, import__wp_global_wp$16.__)("Zoom out"),
 		keyCombination: { character: "-" }
 	},
 	{
-		description: (0, import_i18n.__)("Rotate 90° clockwise"),
+		description: (0, import__wp_global_wp$16.__)("Rotate 90° clockwise"),
 		keyCombination: { character: "R" }
 	},
 	{
-		description: (0, import_i18n.__)("Rotate 90° counter-clockwise"),
+		description: (0, import__wp_global_wp$16.__)("Rotate 90° counter-clockwise"),
 		keyCombination: {
 			modifier: "shift",
 			character: "R"
 		}
 	},
 	{
-		description: (0, import_i18n.__)("Flip horizontal"),
+		description: (0, import__wp_global_wp$16.__)("Flip horizontal"),
 		keyCombination: { character: "H" }
 	},
 	{
-		description: (0, import_i18n.__)("Flip vertical"),
+		description: (0, import__wp_global_wp$16.__)("Flip vertical"),
 		keyCombination: { character: "V" }
 	},
 	{
-		description: (0, import_i18n.__)("Pan or resize crop (large step)"),
+		description: (0, import__wp_global_wp$16.__)("Pan or resize crop (large step)"),
 		keyCombination: {
 			modifier: "shift",
 			character: [
@@ -43539,25 +43539,25 @@ const SHORTCUTS = [
 				"→"
 			]
 		},
-		label: (0, import_i18n.__)("Shift + Arrow keys")
+		label: (0, import__wp_global_wp$16.__)("Shift + Arrow keys")
 	}
 ];
 function KeyCombinationDisplay({ keyCombination, label }) {
 	const { character, modifier } = keyCombination;
 	const normalizedModifier = modifier ?? "undefined";
 	const characters = Array.isArray(character) ? character : [character];
-	const formatted = import_keycodes.displayShortcutList[normalizedModifier](characters[0] ?? "");
+	const formatted = import__wp_global_wp$8.displayShortcutList[normalizedModifier](characters[0] ?? "");
 	const prefix = formatted.slice(0, -1);
 	const keys = Array.isArray(character) ? [...prefix, ...character] : formatted;
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("kbd", {
+	return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)("kbd", {
 		className: "media-editor-keyboard-shortcuts-modal__shortcut-term",
 		dir: "ltr",
-		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(VisuallyHidden, {
-			render: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {}),
-			children: label || import_keycodes.shortcutAriaLabel[normalizedModifier](characters.join(""))
-		}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+		children: [/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(VisuallyHidden, {
+			render: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("span", {}),
+			children: label || import__wp_global_wp$8.shortcutAriaLabel[normalizedModifier](characters.join(""))
+		}), /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("span", {
 			"aria-hidden": "true",
-			children: keys.map((key, keyIndex) => key === "+" && keyIndex < prefix.length ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_element.Fragment, { children: key }, keyIndex) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)("kbd", {
+			children: keys.map((key, keyIndex) => key === "+" && keyIndex < prefix.length ? /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$17.Fragment, { children: key }, keyIndex) : /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("kbd", {
 				className: "media-editor-keyboard-shortcuts-modal__shortcut-key",
 				children: key
 			}, keyIndex))
@@ -43565,36 +43565,36 @@ function KeyCombinationDisplay({ keyCombination, label }) {
 	});
 }
 function MediaEditorKeyboardShortcutsModal({ onClose }) {
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_components.Modal, {
+	return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(import__wp_global_wp$12.Modal, {
 		className: "media-editor-keyboard-shortcuts-modal",
-		title: (0, import_i18n.__)("Keyboard shortcuts"),
+		title: (0, import__wp_global_wp$16.__)("Keyboard shortcuts"),
 		onRequestClose: onClose,
-		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+		children: [/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("p", {
 			className: "media-editor-keyboard-shortcuts-modal__note",
-			children: (0, import_i18n.__)("These shortcuts work when the image editor has focus.")
-		}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("ul", {
+			children: (0, import__wp_global_wp$16.__)("These shortcuts work when the image editor has focus.")
+		}), /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("ul", {
 			className: "media-editor-keyboard-shortcuts-modal__shortcut-list",
 			role: "list",
-			children: SHORTCUTS.map((shortcut, index) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("li", {
+			children: SHORTCUTS.map((shortcut, index) => /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)("li", {
 				className: "media-editor-keyboard-shortcuts-modal__shortcut",
-				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+				children: [/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("span", {
 					className: "media-editor-keyboard-shortcuts-modal__shortcut-description",
 					children: shortcut.description
-				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(KeyCombinationDisplay, { ...shortcut })]
+				}), /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(KeyCombinationDisplay, { ...shortcut })]
 			}, index))
 		})]
 	});
 }
 
-// \0wp-global:@wordpress/api-fetch
-var require_api_fetch = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+// \0wp-global:wp.apiFetch
+var require__wp_global_wp$1 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	module.exports = window.wp.apiFetch;
 }));
 
 // packages/media-editor/build-module/components/media-editor/use-save-media-editor.mjs
-var import_api_fetch = /* @__PURE__ */ __toESM(require_api_fetch(), 1);
-var import_core_data = require_core_data();
-var import_notices = require_notices();
+var import__wp_global_wp$5 = /* @__PURE__ */ __toESM(require__wp_global_wp$1(), 1);
+var import__wp_global_wp$6 = require__wp_global_wp$11();
+var import__wp_global_wp$7 = require__wp_global_wp$3();
 const METADATA_EDIT_KEYS = [
 	"title",
 	"caption",
@@ -43634,13 +43634,13 @@ function getMetadataEdits(pendingEdits, media) {
 	return metadataEdits;
 }
 function useSaveMediaEditor({ session, id, isImage, media, onSaved, replacementSource }) {
-	const registry = (0, import_data.useRegistry)();
-	const { clearEntityRecordEdits, receiveEntityRecords, saveEditedEntityRecord } = (0, import_data.useDispatch)(import_core_data.store);
-	const { createErrorNotice, removeAllNotices } = (0, import_data.useDispatch)(import_notices.store);
-	const [isSaving, setIsSaving] = (0, import_element.useState)(false);
+	const registry = (0, import__wp_global_wp$9.useRegistry)();
+	const { clearEntityRecordEdits, receiveEntityRecords, saveEditedEntityRecord } = (0, import__wp_global_wp$9.useDispatch)(import__wp_global_wp$6.store);
+	const { createErrorNotice, removeAllNotices } = (0, import__wp_global_wp$9.useDispatch)(import__wp_global_wp$7.store);
+	const [isSaving, setIsSaving] = (0, import__wp_global_wp$17.useState)(false);
 	return {
 		isSaving,
-		save: (0, import_element.useCallback)(async () => {
+		save: (0, import__wp_global_wp$17.useCallback)(async () => {
 			removeAllNotices("snackbar", MEDIA_EDITOR_NOTICES_CONTEXT);
 			setIsSaving(true);
 			try {
@@ -43654,8 +43654,8 @@ function useSaveMediaEditor({ session, id, isImage, media, onSaved, replacementS
 					url: media.source_url
 				} : void 0;
 				if (modifiers.length > 0) {
-					const metadataEdits = getMetadataEdits(registry.select(import_core_data.store).getEntityRecordNonTransientEdits("postType", "attachment", targetId), targetMedia);
-					saved = await (0, import_api_fetch.default)({
+					const metadataEdits = getMetadataEdits(registry.select(import__wp_global_wp$6.store).getEntityRecordNonTransientEdits("postType", "attachment", targetId), targetMedia);
+					saved = await (0, import__wp_global_wp$5.default)({
 						path: `/wp/v2/media/${targetId}/edit`,
 						method: "POST",
 						data: {
@@ -43665,7 +43665,7 @@ function useSaveMediaEditor({ session, id, isImage, media, onSaved, replacementS
 						}
 					});
 					if (saved) receiveEntityRecords("postType", "attachment", saved, void 0, true);
-				} else if (replacementSource && !registry.select(import_core_data.store).hasEditsForEntityRecord("postType", "attachment", targetId)) saved = replacementSource.media;
+				} else if (replacementSource && !registry.select(import__wp_global_wp$6.store).hasEditsForEntityRecord("postType", "attachment", targetId)) saved = replacementSource.media;
 				else saved = await saveEditedEntityRecord("postType", "attachment", targetId, { throwOnError: true });
 				const next = saved ?? targetMedia;
 				if (next && next.id !== targetId) clearEntityRecordEdits("postType", "attachment", targetId);
@@ -43679,14 +43679,14 @@ function useSaveMediaEditor({ session, id, isImage, media, onSaved, replacementS
 					});
 				}
 			} catch (error) {
-				const message = error instanceof Error ? error.message : error?.message ?? (0, import_i18n.__)("An unknown error occurred.");
-				createErrorNotice(isImage ? (0, import_i18n.sprintf)(
+				const message = error instanceof Error ? error.message : error?.message ?? (0, import__wp_global_wp$16.__)("An unknown error occurred.");
+				createErrorNotice(isImage ? (0, import__wp_global_wp$16.sprintf)(
 					/** translators: %s: Error message. */
-					(0, import_i18n.__)("Could not save image. %s"),
+					(0, import__wp_global_wp$16.__)("Could not save image. %s"),
 					message
-				) : (0, import_i18n.sprintf)(
+				) : (0, import__wp_global_wp$16.sprintf)(
 					/** translators: %s: Error message. */
-					(0, import_i18n.__)("Could not save media. %s"),
+					(0, import__wp_global_wp$16.__)("Could not save media. %s"),
 					message
 				), {
 					type: "snackbar",
@@ -43713,7 +43713,7 @@ function useSaveMediaEditor({ session, id, isImage, media, onSaved, replacementS
 }
 
 // packages/media-editor/build-module/components/media-editor/index.mjs
-var import_plugins = require_plugins();
+var import__wp_global_wp$4 = require__wp_global_wp$2();
 const ATTACHMENT_EMBED_QUERY = { _embed: "author,wp:attached-to" };
 const PLACEMENT_CONTROL_IDLE_MS = 300;
 /**
@@ -43736,32 +43736,32 @@ const sidebarVariants = {
 	})
 };
 function MediaEditorSidebar({ tabs, activeTab, onSelectTab, disabled = false }) {
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(NavigableRegion, {
+	return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(NavigableRegion, {
 		className: "media-editor__sidebar",
-		ariaLabel: (0, import_i18n.__)("Media settings"),
-		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(VisuallyHidden, {
-			render: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {}),
-			children: (0, import_i18n.__)("Media settings")
-		}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Root$4, {
+		ariaLabel: (0, import__wp_global_wp$16.__)("Media settings"),
+		children: [/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(VisuallyHidden, {
+			render: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("h2", {}),
+			children: (0, import__wp_global_wp$16.__)("Media settings")
+		}), /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(Root$4, {
 			className: "media-editor__tabs",
 			value: activeTab,
 			onValueChange: onSelectTab,
-			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+			children: [/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("div", {
 				className: "media-editor__tablist",
-				children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(List, {
+				children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(List, {
 					variant: "minimal",
-					children: tabs.map((tab) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Tab, {
+					children: tabs.map((tab) => /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Tab, {
 						value: tab.id,
 						disabled,
 						children: tab.title
 					}, tab.id))
 				})
-			}), tabs.map((tab) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Panel, {
+			}), tabs.map((tab) => /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Panel, {
 				value: tab.id,
 				tabIndex: -1,
 				className: "media-editor__panel",
 				inert: inertValue(disabled),
-				children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Stack, {
+				children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Stack, {
 					direction: "column",
 					gap: "lg",
 					children: tab.render()
@@ -43770,7 +43770,7 @@ function MediaEditorSidebar({ tabs, activeTab, onSelectTab, disabled = false }) 
 		})]
 	});
 }
-const MediaEditorFrameContext = (0, import_element.createContext)(null);
+const MediaEditorFrameContext = (0, import__wp_global_wp$17.createContext)(null);
 /**
 * Hook to access the media editor's frame context.
 *
@@ -43779,14 +43779,14 @@ const MediaEditorFrameContext = (0, import_element.createContext)(null);
 * @return MediaEditorFrameContextValue the values those sub-components read.
 */
 function useMediaEditorFrameContext() {
-	const context = (0, import_element.useContext)(MediaEditorFrameContext);
+	const context = (0, import__wp_global_wp$17.useContext)(MediaEditorFrameContext);
 	if (!context) throw new Error("useMediaEditorFrameContext must be used within MediaEditor");
 	return context;
 }
 function CropPanelContent({ disabled }) {
 	const { aspectRatioPresets } = useMediaEditorFrameContext();
 	const { aspectRatioValue, setAspectRatioValue, aspectRatioOptions } = useCropOptions({ aspectRatioPresets });
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(MediaEditorCropPanel, {
+	return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(MediaEditorCropPanel, {
 		aspectRatioValue,
 		onAspectRatioChange: setAspectRatioValue,
 		aspectRatioOptions,
@@ -43796,10 +43796,10 @@ function CropPanelContent({ disabled }) {
 function PanelToggle() {
 	const { isWide, activePanel, onTogglePanel } = useMediaEditorFrameContext();
 	const isPanelOpen = !!activePanel;
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_components.Button, {
+	return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$12.Button, {
 		size: "compact",
 		icon: drawer_right_default,
-		label: (0, import_i18n.__)("Media settings"),
+		label: (0, import__wp_global_wp$16.__)("Media settings"),
 		isPressed: isPanelOpen,
 		"aria-expanded": isWide ? isPanelOpen : void 0,
 		onClick: onTogglePanel
@@ -43810,13 +43810,13 @@ function getActionLabel(action, items) {
 }
 function MediaActionModal({ action, items, closeModal }) {
 	const header = typeof action.modalHeader === "function" ? action.modalHeader(items) : action.modalHeader;
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_components.Modal, {
+	return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$12.Modal, {
 		title: header || getActionLabel(action, items),
 		__experimentalHideHeader: !!action.hideModalHeader,
 		onRequestClose: closeModal,
 		focusOnMount: action.modalFocusOnMount ?? true,
 		size: action.modalSize || "medium",
-		children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(action.RenderModal, {
+		children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(action.RenderModal, {
 			items,
 			closeModal
 		})
@@ -43824,28 +43824,28 @@ function MediaActionModal({ action, items, closeModal }) {
 }
 function MoreMenu({ actions = [], item }) {
 	const { mediaType, isSaving } = useMediaEditorFrameContext();
-	const registry = (0, import_data.useRegistry)();
-	const [isShortcutsModalOpen, setIsShortcutsModalOpen] = (0, import_element.useState)(false);
-	const [activeModalAction, setActiveModalAction] = (0, import_element.useState)(null);
+	const registry = (0, import__wp_global_wp$9.useRegistry)();
+	const [isShortcutsModalOpen, setIsShortcutsModalOpen] = (0, import__wp_global_wp$17.useState)(false);
+	const [activeModalAction, setActiveModalAction] = (0, import__wp_global_wp$17.useState)(null);
 	const items = item ? [item] : [];
-	const eligibleActions = (0, import_element.useMemo)(() => item ? actions.filter((action) => !action.isEligible || action.isEligible(item)) : [], [actions, item]);
+	const eligibleActions = (0, import__wp_global_wp$17.useMemo)(() => item ? actions.filter((action) => !action.isEligible || action.isEligible(item)) : [], [actions, item]);
 	if (mediaType !== "image" && !eligibleActions.length) return null;
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_components.DropdownMenu, {
+	return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(import__wp_global_ReactJSXRuntime.Fragment, { children: [
+		/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$12.DropdownMenu, {
 			icon: more_vertical_default,
-			label: (0, import_i18n.__)("More options"),
+			label: (0, import__wp_global_wp$16.__)("More options"),
 			toggleProps: { size: "compact" },
-			children: ({ onClose: closeMenu }) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [mediaType === "image" && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_components.MenuGroup, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_components.MenuItem, {
+			children: ({ onClose: closeMenu }) => /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(import__wp_global_ReactJSXRuntime.Fragment, { children: [mediaType === "image" && /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$12.MenuGroup, { children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$12.MenuItem, {
 				icon: keyboard_default,
 				iconPosition: "left",
 				onClick: () => {
 					setIsShortcutsModalOpen(true);
 					closeMenu();
 				},
-				children: (0, import_i18n.__)("Keyboard shortcuts")
-			}) }), !!eligibleActions.length && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_components.MenuGroup, { children: eligibleActions.map((action) => {
+				children: (0, import__wp_global_wp$16.__)("Keyboard shortcuts")
+			}) }), !!eligibleActions.length && /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$12.MenuGroup, { children: eligibleActions.map((action) => {
 				const label = getActionLabel(action, items);
-				return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_components.MenuItem, {
+				return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$12.MenuItem, {
 					disabled: isSaving || action.disabled,
 					"aria-haspopup": "RenderModal" in action ? "dialog" : void 0,
 					onClick: () => {
@@ -43856,16 +43856,16 @@ function MoreMenu({ actions = [], item }) {
 						}
 						action.callback(items, { registry });
 					},
-					children: "RenderModal" in action ? (0, import_i18n.sprintf)(
+					children: "RenderModal" in action ? (0, import__wp_global_wp$16.sprintf)(
 						/** translators: %s: Action label. Use the ellipsis and spacing appropriate for your language. */
-						(0, import_i18n._x)("%s…", "menu item requiring further input"),
+						(0, import__wp_global_wp$16._x)("%s…", "menu item requiring further input"),
 						label
 					) : label
 				}, action.id);
 			}) })] })
 		}),
-		isShortcutsModalOpen && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(MediaEditorKeyboardShortcutsModal, { onClose: () => setIsShortcutsModalOpen(false) }),
-		activeModalAction && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(MediaActionModal, {
+		isShortcutsModalOpen && /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(MediaEditorKeyboardShortcutsModal, { onClose: () => setIsShortcutsModalOpen(false) }),
+		activeModalAction && /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(MediaActionModal, {
 			action: activeModalAction,
 			items,
 			closeModal: () => setActiveModalAction(null)
@@ -43874,18 +43874,18 @@ function MoreMenu({ actions = [], item }) {
 }
 function HeaderActions({ showCloseButton = false }) {
 	const { isSaving, onCancel } = useMediaEditorFrameContext();
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Stack, {
+	return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(Stack, {
 		className: "media-editor__header-actions",
 		justify: "flex-end",
 		align: "center",
 		gap: "sm",
 		children: [
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(PanelToggle, {}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(MoreMenu, {}),
-			showCloseButton && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_components.Button, {
+			/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(PanelToggle, {}),
+			/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(MoreMenu, {}),
+			showCloseButton && /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$12.Button, {
 				size: "compact",
 				icon: close_default,
-				label: (0, import_i18n.__)("Close"),
+				label: (0, import__wp_global_wp$16.__)("Close"),
 				onClick: onCancel,
 				disabled: isSaving,
 				accessibleWhenDisabled: true
@@ -43909,55 +43909,55 @@ function HistoryActions() {
 		if (isUndoRedoDisabled) return;
 		reset();
 	};
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Stack, {
+	return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(Stack, {
 		className: "media-editor__history-actions",
 		align: "center",
 		gap: "sm",
 		children: [
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_components.Button, {
+			/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$12.Button, {
 				size: "compact",
 				icon: undo_default,
-				label: (0, import_i18n.__)("Undo"),
+				label: (0, import__wp_global_wp$16.__)("Undo"),
 				showTooltip: true,
-				shortcut: import_keycodes.displayShortcut.primary("z"),
+				shortcut: import__wp_global_wp$8.displayShortcut.primary("z"),
 				disabled: isUndoRedoDisabled || !hasUndo,
 				accessibleWhenDisabled: true,
 				onClick: handleUndo
 			}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_components.Button, {
+			/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$12.Button, {
 				size: "compact",
 				icon: redo_default,
-				label: (0, import_i18n.__)("Redo"),
+				label: (0, import__wp_global_wp$16.__)("Redo"),
 				showTooltip: true,
-				shortcut: (0, import_keycodes.isAppleOS)() ? import_keycodes.displayShortcut.primaryShift("z") : import_keycodes.displayShortcut.primary("y"),
+				shortcut: (0, import__wp_global_wp$8.isAppleOS)() ? import__wp_global_wp$8.displayShortcut.primaryShift("z") : import__wp_global_wp$8.displayShortcut.primary("y"),
 				disabled: isUndoRedoDisabled || !hasRedo,
 				accessibleWhenDisabled: true,
 				onClick: handleRedo
 			}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_components.DropdownMenu, {
+			/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$12.DropdownMenu, {
 				icon: backup_default,
-				label: (0, import_i18n.__)("History"),
+				label: (0, import__wp_global_wp$16.__)("History"),
 				popoverProps: { placement: "top-start" },
 				toggleProps: {
 					size: "compact",
 					disabled: isUndoRedoDisabled || !isDirty && !canRestoreOriginal,
 					accessibleWhenDisabled: true
 				},
-				children: ({ onClose: closeMenu }) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_components.MenuGroup, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_components.MenuItem, {
+				children: ({ onClose: closeMenu }) => /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(import__wp_global_ReactJSXRuntime.Fragment, { children: [/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$12.MenuGroup, { children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$12.MenuItem, {
 					disabled: isUndoRedoDisabled || !isDirty,
 					onClick: () => {
 						handleReset();
 						closeMenu();
 					},
-					children: (0, import_i18n.__)("Reset image edits")
-				}) }), canRestoreOriginal && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_components.MenuGroup, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_components.MenuItem, {
+					children: (0, import__wp_global_wp$16.__)("Reset image edits")
+				}) }), canRestoreOriginal && /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$12.MenuGroup, { children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$12.MenuItem, {
 					disabled: isSourceReplaced || isSaving,
-					info: (0, import_i18n.__)("Discards unsaved changes."),
+					info: (0, import__wp_global_wp$16.__)("Discards unsaved changes."),
 					onClick: () => {
 						onRestoreOriginal();
 						closeMenu();
 					},
-					children: opensOriginal ? (0, import_i18n.__)("Edit original") : (0, import_i18n.__)("Restore original")
+					children: opensOriginal ? (0, import__wp_global_wp$16.__)("Edit original") : (0, import__wp_global_wp$16.__)("Restore original")
 				}) })] })
 			})
 		]
@@ -43966,20 +43966,20 @@ function HistoryActions() {
 function SaveActions({ size = "default" }) {
 	const { isSaving, hasMedia, hasChanges, onCancel, onSave } = useMediaEditorFrameContext();
 	const saveDisabled = isSaving || !hasMedia || !hasChanges;
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Stack, {
+	return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(Stack, {
 		className: "media-editor__save-actions",
 		justify: "flex-end",
 		align: "center",
 		gap: "sm",
-		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_components.Button, {
+		children: [/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$12.Button, {
 			__next40pxDefaultSize: true,
 			size,
 			variant: "tertiary",
 			onClick: onCancel,
 			disabled: isSaving,
 			accessibleWhenDisabled: true,
-			children: (0, import_i18n.__)("Cancel")
-		}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_components.Button, {
+			children: (0, import__wp_global_wp$16.__)("Cancel")
+		}), /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$12.Button, {
 			__next40pxDefaultSize: true,
 			size,
 			variant: "primary",
@@ -43987,16 +43987,16 @@ function SaveActions({ size = "default" }) {
 			isBusy: isSaving,
 			disabled: saveDisabled,
 			accessibleWhenDisabled: true,
-			children: (0, import_i18n.__)("Save")
+			children: (0, import__wp_global_wp$16.__)("Save")
 		})]
 	});
 }
 function MediaEditorContent({ fields = [], form, id, aspectRatioPresets, onClose, onSaved, onEditOriginal, renderFrame, noticesClassName = "media-editor__snackbar", noticesPortalElement, shouldCloseOnEsc = false, defaultPanel = DETAILS_PANEL }) {
 	const session = useMediaEditor();
-	const isWide = (0, import_compose.useViewportMatch)("small");
+	const isWide = (0, import__wp_global_wp$14.useViewportMatch)("small");
 	const sidebarTransition = {
 		type: "tween",
-		duration: (0, import_compose.useReducedMotion)() || !isWide ? 0 : SIDEBAR_ANIMATION_DURATION,
+		duration: (0, import__wp_global_wp$14.useReducedMotion)() || !isWide ? 0 : SIDEBAR_ANIMATION_DURATION,
 		ease: [
 			.6,
 			0,
@@ -44004,48 +44004,48 @@ function MediaEditorContent({ fields = [], form, id, aspectRatioPresets, onClose
 			1
 		]
 	};
-	const [chosenPanel, setChosenPanel] = (0, import_element.useState)();
-	const [chosenTab, setChosenTab] = (0, import_element.useState)(null);
+	const [chosenPanel, setChosenPanel] = (0, import__wp_global_wp$17.useState)();
+	const [chosenTab, setChosenTab] = (0, import__wp_global_wp$17.useState)(null);
 	const layout = isWide ? "wide" : "narrow";
-	const sourceMedia = (0, import_data.useSelect)((select) => select(import_core_data.store).getEntityRecord("postType", "attachment", id), [id]);
-	const { clearEntityRecordEdits, editEntityRecord, invalidateResolution } = (0, import_data.useDispatch)(import_core_data.store);
-	const { createErrorNotice, removeAllNotices } = (0, import_data.useDispatch)(import_notices.store);
-	const handlePluginError = (0, import_element.useCallback)((name) => {
-		createErrorNotice((0, import_i18n.sprintf)(
+	const sourceMedia = (0, import__wp_global_wp$9.useSelect)((select) => select(import__wp_global_wp$6.store).getEntityRecord("postType", "attachment", id), [id]);
+	const { clearEntityRecordEdits, editEntityRecord, invalidateResolution } = (0, import__wp_global_wp$9.useDispatch)(import__wp_global_wp$6.store);
+	const { createErrorNotice, removeAllNotices } = (0, import__wp_global_wp$9.useDispatch)(import__wp_global_wp$7.store);
+	const handlePluginError = (0, import__wp_global_wp$17.useCallback)((name) => {
+		createErrorNotice((0, import__wp_global_wp$16.sprintf)(
 			/** translators: %s: plugin name */
-			(0, import_i18n.__)("The \"%s\" plugin has encountered an error and cannot be rendered."),
+			(0, import__wp_global_wp$16.__)("The \"%s\" plugin has encountered an error and cannot be rendered."),
 			name
 		), {
 			type: "snackbar",
 			context: MEDIA_EDITOR_NOTICES_CONTEXT
 		});
 	}, [createErrorNotice]);
-	const [isDiscardDialogOpen, setIsDiscardDialogOpen] = (0, import_element.useState)(false);
-	const [isPlacementActive, setIsPlacementActive] = (0, import_element.useState)(false);
-	const [isCanvasGestureActive, setIsCanvasGestureActive] = (0, import_element.useState)(false);
-	const [isSourceReplaced, setIsSourceReplaced] = (0, import_element.useState)(false);
-	const placementControlTimerRef = (0, import_element.useRef)(void 0);
-	const signalPlacementControlInteraction = (0, import_element.useCallback)(() => {
+	const [isDiscardDialogOpen, setIsDiscardDialogOpen] = (0, import__wp_global_wp$17.useState)(false);
+	const [isPlacementActive, setIsPlacementActive] = (0, import__wp_global_wp$17.useState)(false);
+	const [isCanvasGestureActive, setIsCanvasGestureActive] = (0, import__wp_global_wp$17.useState)(false);
+	const [isSourceReplaced, setIsSourceReplaced] = (0, import__wp_global_wp$17.useState)(false);
+	const placementControlTimerRef = (0, import__wp_global_wp$17.useRef)(void 0);
+	const signalPlacementControlInteraction = (0, import__wp_global_wp$17.useCallback)(() => {
 		setIsPlacementActive(true);
 		clearTimeout(placementControlTimerRef.current);
 		placementControlTimerRef.current = setTimeout(() => {
 			setIsPlacementActive(false);
 		}, PLACEMENT_CONTROL_IDLE_MS);
 	}, []);
-	const handleCanvasGestureStart = (0, import_element.useCallback)(() => {
+	const handleCanvasGestureStart = (0, import__wp_global_wp$17.useCallback)(() => {
 		setIsCanvasGestureActive(true);
 	}, []);
-	const handleCanvasGestureEnd = (0, import_element.useCallback)(() => {
+	const handleCanvasGestureEnd = (0, import__wp_global_wp$17.useCallback)(() => {
 		setIsCanvasGestureActive(false);
 	}, []);
 	const isCropInteractionActive = isPlacementActive || isCanvasGestureActive;
-	(0, import_element.useEffect)(() => {
+	(0, import__wp_global_wp$17.useEffect)(() => {
 		return () => {
 			clearTimeout(placementControlTimerRef.current);
 		};
 	}, []);
 	const originalId = sourceMedia?.edit_root;
-	const originalRecord = (0, import_data.useSelect)((select) => originalId ? select(import_core_data.store).getEntityRecord("postType", "attachment", originalId) : void 0, [originalId]);
+	const originalRecord = (0, import__wp_global_wp$9.useSelect)((select) => originalId ? select(import__wp_global_wp$6.store).getEntityRecord("postType", "attachment", originalId) : void 0, [originalId]);
 	const originalWidth = Number(originalRecord?.media_details?.width);
 	const originalHeight = Number(originalRecord?.media_details?.height);
 	const originalUrl = originalRecord?.source_url;
@@ -44061,15 +44061,15 @@ function MediaEditorContent({ fields = [], form, id, aspectRatioPresets, onClose
 		media: originalSource.media
 	} : void 0;
 	const activeId = replacementSource?.id ?? id;
-	const { media, hasEdits } = (0, import_data.useSelect)((select) => {
-		const { getEditedEntityRecord, getEntityRecord, hasEditsForEntityRecord } = select(import_core_data.store);
+	const { media, hasEdits } = (0, import__wp_global_wp$9.useSelect)((select) => {
+		const { getEditedEntityRecord, getEntityRecord, hasEditsForEntityRecord } = select(import__wp_global_wp$6.store);
 		getEntityRecord("postType", "attachment", activeId, ATTACHMENT_EMBED_QUERY);
 		return {
 			media: getEditedEntityRecord("postType", "attachment", activeId),
 			hasEdits: hasEditsForEntityRecord("postType", "attachment", activeId)
 		};
 	}, [activeId]);
-	(0, import_element.useEffect)(() => {
+	(0, import__wp_global_wp$17.useEffect)(() => {
 		invalidateResolution("getEntityRecord", [
 			"postType",
 			"attachment",
@@ -44077,7 +44077,7 @@ function MediaEditorContent({ fields = [], form, id, aspectRatioPresets, onClose
 			ATTACHMENT_EMBED_QUERY
 		]);
 	}, [activeId, invalidateResolution]);
-	const handleRestoreOriginal = (0, import_element.useCallback)(() => {
+	const handleRestoreOriginal = (0, import__wp_global_wp$17.useCallback)(() => {
 		clearEntityRecordEdits("postType", "attachment", id);
 		if (onEditOriginal && originalId) {
 			onEditOriginal(originalId);
@@ -44096,11 +44096,11 @@ function MediaEditorContent({ fields = [], form, id, aspectRatioPresets, onClose
 	const currentTab = chosenTab ?? (isWide ? defaultPanel : DETAILS_PANEL);
 	let activePanel = chosenPanel;
 	if (activePanel === void 0) activePanel = isWide ? currentTab : null;
-	const selectPanel = (0, import_element.useCallback)((panel) => {
+	const selectPanel = (0, import__wp_global_wp$17.useCallback)((panel) => {
 		setChosenTab(panel);
 		setChosenPanel((chosen) => chosen === void 0 ? chosen : panel);
 	}, []);
-	const togglePanel = (0, import_element.useCallback)(() => {
+	const togglePanel = (0, import__wp_global_wp$17.useCallback)(() => {
 		setChosenPanel(activePanel ? null : currentTab);
 	}, [activePanel, currentTab]);
 	const { isSaving, save: saveMediaEditor } = useSaveMediaEditor({
@@ -44129,9 +44129,9 @@ function MediaEditorContent({ fields = [], form, id, aspectRatioPresets, onClose
 		}
 		discardAndClose();
 	};
-	const handleKeyDown = (0, import_keycodes.withIgnoreIMEEvents)((event) => {
-		const isUndoShortcut = import_keycodes.isKeyboardEvent.primary(event, "z");
-		const isRedoShortcut = import_keycodes.isKeyboardEvent.primaryShift(event, "z") || !(0, import_keycodes.isAppleOS)() && import_keycodes.isKeyboardEvent.primary(event, "y");
+	const handleKeyDown = (0, import__wp_global_wp$8.withIgnoreIMEEvents)((event) => {
+		const isUndoShortcut = import__wp_global_wp$8.isKeyboardEvent.primary(event, "z");
+		const isRedoShortcut = import__wp_global_wp$8.isKeyboardEvent.primaryShift(event, "z") || !(0, import__wp_global_wp$8.isAppleOS)() && import__wp_global_wp$8.isKeyboardEvent.primary(event, "y");
 		if ((isUndoShortcut || isRedoShortcut) && isImage) {
 			const target = event.target;
 			if (!((target.tagName === "INPUT" || target.tagName === "TEXTAREA" || target.isContentEditable) && !target.closest(`[${"data-crop-control"}]`))) {
@@ -44153,11 +44153,11 @@ function MediaEditorContent({ fields = [], form, id, aspectRatioPresets, onClose
 			}
 		}
 	});
-	const snackbar = /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_notices.SnackbarNotices, {
+	const snackbar = /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$7.SnackbarNotices, {
 		className: noticesClassName,
 		context: MEDIA_EDITOR_NOTICES_CONTEXT
 	});
-	const imageControls = isImage && !isWide ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(MediaEditorImageControls, {
+	const imageControls = isImage && !isWide ? /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(MediaEditorImageControls, {
 		showAspectRatioControl: true,
 		aspectRatioPresets,
 		disabled: isSaving
@@ -44166,7 +44166,7 @@ function MediaEditorContent({ fields = [], form, id, aspectRatioPresets, onClose
 	const availableTabs = panels.filter((panel) => !panel.mediaTypes || panel.mediaTypes.includes(mediaType)).map((panel) => ({
 		id: panel.name,
 		title: panel.title,
-		render: () => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_components.Slot, {
+		render: () => /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$12.Slot, {
 			bubblesVirtually: true,
 			name: getPanelSlotName(panel.name),
 			fillProps: { disabled: isSaving }
@@ -44174,44 +44174,44 @@ function MediaEditorContent({ fields = [], form, id, aspectRatioPresets, onClose
 	}));
 	const defaultTab = availableTabs.find((tab) => tab.id === defaultPanel);
 	const tabs = defaultTab ? [defaultTab, ...availableTabs.filter((tab) => tab !== defaultTab)] : availableTabs;
-	const ruler = isImage ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(MediaEditorFineRotation, {
+	const ruler = isImage ? /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(MediaEditorFineRotation, {
 		onPlacementControlInteraction: signalPlacementControlInteraction,
 		disabled: isSaving
 	}) : null;
-	const children = /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+	const children = /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(import__wp_global_ReactJSXRuntime.Fragment, { children: [
+		/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("div", {
 			className: "media-editor",
-			children: !media ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+			children: !media ? /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("div", {
 				className: "media-editor__loading",
-				children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_components.Spinner, {})
-			}) : /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$12.Spinner, {})
+			}) : /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)("div", {
 				className: clsx("media-editor__body", { "has-panel-open": !!activePanel }),
-				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(NavigableRegion, {
+				children: [/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(NavigableRegion, {
 					className: "media-editor__content",
-					ariaLabel: isImage ? (0, import_i18n.__)("Image editor") : (0, import_i18n.__)("Media preview"),
-					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+					ariaLabel: isImage ? (0, import__wp_global_wp$16.__)("Image editor") : (0, import__wp_global_wp$16.__)("Media preview"),
+					children: [/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("div", {
 						className: "media-editor__canvas-area",
-						children: isImage ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(MediaEditorCanvas, {
+						children: isImage ? /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(MediaEditorCanvas, {
 							isPlacementActive,
 							onGestureStart: handleCanvasGestureStart,
 							onGestureEnd: handleCanvasGestureEnd,
 							disabled: isSaving
-						}) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(MediaPreview, {})
-					}), isImage && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						}) : /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(MediaPreview, {})
+					}), isImage && /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)("div", {
 						className: "media-editor__canvas-toolbar",
 						children: [ruler, imageControls]
 					})]
-				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_components.__unstableAnimatePresence, {
+				}), /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$12.__unstableAnimatePresence, {
 					initial: false,
 					custom: sidebarTransition,
-					children: !!activePanel && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_components.__unstableMotion.div, {
+					children: !!activePanel && /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$12.__unstableMotion.div, {
 						className: "media-editor__sidebar-container",
 						variants: sidebarVariants,
 						initial: "closed",
 						animate: "open",
 						exit: "closed",
 						transition: sidebarTransition,
-						children: tabs.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(MediaEditorSidebar, {
+						children: tabs.length > 0 && /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(MediaEditorSidebar, {
 							tabs,
 							activeTab: tabs.some((tab) => tab.id === activePanel) ? activePanel : DETAILS_PANEL,
 							onSelectTab: selectPanel,
@@ -44221,18 +44221,18 @@ function MediaEditorContent({ fields = [], form, id, aspectRatioPresets, onClose
 				})]
 			})
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_components.__experimentalConfirmDialog, {
+		/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$12.__experimentalConfirmDialog, {
 			isOpen: isDiscardDialogOpen,
-			confirmButtonText: (0, import_i18n.__)("Discard"),
-			cancelButtonText: (0, import_i18n.__)("Keep editing"),
+			confirmButtonText: (0, import__wp_global_wp$16.__)("Discard"),
+			cancelButtonText: (0, import__wp_global_wp$16.__)("Keep editing"),
 			onCancel: () => setIsDiscardDialogOpen(false),
 			onConfirm: () => {
 				setIsDiscardDialogOpen(false);
 				discardAndClose();
 			},
-			children: (0, import_i18n.__)("Are you sure you want to discard your unsaved changes?")
+			children: (0, import__wp_global_wp$16.__)("Are you sure you want to discard your unsaved changes?")
 		}),
-		noticesPortalElement ? (0, import_element.createPortal)(snackbar, noticesPortalElement) : snackbar
+		noticesPortalElement ? (0, import__wp_global_wp$17.createPortal)(snackbar, noticesPortalElement) : snackbar
 	] });
 	const contextValue = {
 		mediaType: media ? mediaType : null,
@@ -44251,10 +44251,10 @@ function MediaEditorContent({ fields = [], form, id, aspectRatioPresets, onClose
 		opensOriginal: !!onEditOriginal,
 		onRestoreOriginal: handleRestoreOriginal
 	};
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(MediaEditorFrameContext.Provider, {
+	return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(MediaEditorFrameContext.Provider, {
 		value: contextValue,
 		children: renderFrame({
-			children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(MediaEditorProvider, {
+			children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(MediaEditorProvider, {
 				value: media ?? void 0,
 				onChange: handleChange,
 				settings: {
@@ -44264,21 +44264,21 @@ function MediaEditorContent({ fields = [], form, id, aspectRatioPresets, onClose
 					})) : fields,
 					form
 				},
-				children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_components.SlotFillProvider, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(MediaEditorPanelsProvider, {
+				children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$12.SlotFillProvider, { children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(MediaEditorPanelsProvider, {
 					value: panelsContextValue,
 					children: [
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(MediaEditorPanel, {
+						/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(MediaEditorPanel, {
 							name: CROP_PANEL,
-							title: (0, import_i18n.__)("Crop"),
+							title: (0, import__wp_global_wp$16.__)("Crop"),
 							mediaTypes: CROP_MEDIA_TYPES,
-							children: ({ disabled }) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CropPanelContent, { disabled })
+							children: ({ disabled }) => /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(CropPanelContent, { disabled })
 						}),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(MediaEditorPanel, {
+						/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(MediaEditorPanel, {
 							name: DETAILS_PANEL,
-							title: (0, import_i18n.__)("Details"),
-							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(MediaForm, {})
+							title: (0, import__wp_global_wp$16.__)("Details"),
+							children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(MediaForm, {})
 						}),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_plugins.PluginArea, {
+						/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$4.PluginArea, {
 							scope: MEDIA_EDITOR_PLUGIN_SCOPE,
 							onError: handlePluginError
 						}),
@@ -44298,7 +44298,7 @@ function MediaEditorContent({ fields = [], form, id, aspectRatioPresets, onClose
 	});
 }
 function MediaEditor$1(props) {
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(MediaEditorStateProvider, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(MediaEditorContent, { ...props }) }, props.id);
+	return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(MediaEditorStateProvider, { children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(MediaEditorContent, { ...props }) }, props.id);
 }
 MediaEditor$1.HeaderActions = HeaderActions;
 MediaEditor$1.PanelToggle = PanelToggle;
@@ -44307,7 +44307,7 @@ MediaEditor$1.HistoryActions = HistoryActions;
 MediaEditor$1.SaveActions = SaveActions;
 
 // packages/media-editor/build-module/components/media-editor-modal/index.mjs
-var import_keyboard_shortcuts = require_keyboard_shortcuts();
+var import__wp_global_wp$3 = require__wp_global_wp$4();
 /**
 * The modal's footer chrome. The fine-rotation ruler and the image controls
 * both live under the canvas (in `media-editor__content`), never here, so the
@@ -44315,15 +44315,15 @@ var import_keyboard_shortcuts = require_keyboard_shortcuts();
 * the right.
 */
 function ModalFooter() {
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+	return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)("div", {
 		className: "media-editor-modal__footer",
 		role: "region",
-		"aria-label": (0, import_i18n.__)("Editor actions"),
-		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(MediaEditor$1.HistoryActions, {}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(MediaEditor$1.SaveActions, {})]
+		"aria-label": (0, import__wp_global_wp$16.__)("Editor actions"),
+		children: [/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(MediaEditor$1.HistoryActions, {}), /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(MediaEditor$1.SaveActions, {})]
 	});
 }
 function MediaEditorModal({ fields = [], form, aspectRatioPresets }) {
-	const { isModalOpen, id, onUpdate, onUndo, onClose } = (0, import_data.useSelect)((select) => {
+	const { isModalOpen, id, onUpdate, onUndo, onClose } = (0, import__wp_global_wp$9.useSelect)((select) => {
 		const { isOpen, getId, getOnUpdate, getOnUndo, getOnClose } = select(store$6);
 		return {
 			isModalOpen: isOpen(),
@@ -44333,8 +44333,8 @@ function MediaEditorModal({ fields = [], form, aspectRatioPresets }) {
 			onClose: getOnClose()
 		};
 	}, []);
-	const { closeMediaEditorModal } = (0, import_data.useDispatch)(store$6);
-	const { createSuccessNotice } = (0, import_data.useDispatch)(import_notices.store);
+	const { closeMediaEditorModal } = (0, import__wp_global_wp$9.useDispatch)(store$6);
+	const { createSuccessNotice } = (0, import__wp_global_wp$9.useDispatch)(import__wp_global_wp$7.store);
 	if (!isModalOpen || !id) return null;
 	const portalElement = typeof document === "undefined" ? null : document.body;
 	const stopKeyDownPropagation = (event) => {
@@ -44344,7 +44344,7 @@ function MediaEditorModal({ fields = [], form, aspectRatioPresets }) {
 		closeMediaEditorModal();
 		onClose?.();
 	};
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(MediaEditor$1, {
+	return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(MediaEditor$1, {
 		id,
 		fields,
 		form,
@@ -44360,10 +44360,10 @@ function MediaEditorModal({ fields = [], form, aspectRatioPresets }) {
 				url
 			});
 			handleClose();
-			if (previous && savedId !== previous.id && onUpdate) createSuccessNotice((0, import_i18n.__)("Image edited."), {
+			if (previous && savedId !== previous.id && onUpdate) createSuccessNotice((0, import__wp_global_wp$16.__)("Image edited."), {
 				type: "snackbar",
 				actions: [{
-					label: (0, import_i18n.__)("Undo"),
+					label: (0, import__wp_global_wp$16.__)("Undo"),
 					onClick: () => {
 						if (onUndo) {
 							onUndo();
@@ -44377,19 +44377,19 @@ function MediaEditorModal({ fields = [], form, aspectRatioPresets }) {
 				}]
 			});
 		},
-		renderFrame: ({ children, onRequestClose, onKeyDown, shouldCloseOnClickOutside }) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_keyboard_shortcuts.ShortcutProvider, {
+		renderFrame: ({ children, onRequestClose, onKeyDown, shouldCloseOnClickOutside }) => /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$3.ShortcutProvider, {
 			className: "media-editor-modal__shortcut-scope",
 			onKeyDown: stopKeyDownPropagation,
-			children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_components.Modal, {
+			children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(import__wp_global_wp$12.Modal, {
 				className: "media-editor-modal",
-				title: (0, import_i18n.__)("Edit media"),
+				title: (0, import__wp_global_wp$16.__)("Edit media"),
 				size: "fill",
 				isDismissible: false,
 				shouldCloseOnClickOutside,
 				onKeyDown,
 				onRequestClose,
-				headerActions: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(MediaEditor$1.HeaderActions, { showCloseButton: true }),
-				children: [children, /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ModalFooter, {})]
+				headerActions: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(MediaEditor$1.HeaderActions, { showCloseButton: true }),
+				children: [children, /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(ModalFooter, {})]
 			})
 		})
 	});
@@ -44404,20 +44404,20 @@ lock$2(privateApis, {
 });
 
 // routes/lock-unlock/index.ts
-var import_editor = require_editor();
-var import_html_entities = require_html_entities();
-const { lock: lock$1, unlock: unlock$1 } = (0, import_private_apis.__dangerousOptInToUnstableAPIsOnlyForCoreModules)("I acknowledge private features are not for use in themes or plugins and doing so will break in the next version of WordPress.", "@wordpress/routes");
+var import__wp_global_wp = require__wp_global_wp$9();
+var import__wp_global_wp$1 = require__wp_global_wp$8();
+const { lock: lock$1, unlock: unlock$1 } = (0, import__wp_global_wp$10.__dangerousOptInToUnstableAPIsOnlyForCoreModules)("I acknowledge private features are not for use in themes or plugins and doing so will break in the next version of WordPress.", "@wordpress/routes");
 
-// \0wp-global:@wordpress/preferences
-var require_preferences = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+// \0wp-global:wp.preferences
+var require__wp_global_wp = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	module.exports = window.wp.preferences;
 }));
 
 // packages/views/build-module/use-view.mjs
-var import_preferences = require_preferences();
+var import__wp_global_wp$2 = require__wp_global_wp();
 
 // packages/views/build-module/lock-unlock.mjs
-const { lock, unlock } = (0, import_private_apis.__dangerousOptInToUnstableAPIsOnlyForCoreModules)("I acknowledge private features are not for use in themes or plugins and doing so will break in the next version of WordPress.", "@wordpress/views");
+const { lock, unlock } = (0, import__wp_global_wp$10.__dangerousOptInToUnstableAPIsOnlyForCoreModules)("I acknowledge private features are not for use in themes or plugins and doing so will break in the next version of WordPress.", "@wordpress/views");
 
 // packages/views/build-module/use-view-config.mjs
 /**
@@ -44438,8 +44438,8 @@ const { lock, unlock } = (0, import_private_apis.__dangerousOptInToUnstableAPIsO
 function useViewConfig({ kind, name, fields }) {
 	const fieldList = Array.isArray(fields) ? fields : fields?.split(",");
 	const fieldsKey = fieldList ? fieldList.toSorted().join(",") : void 0;
-	return (0, import_data.useSelect)((select) => {
-		return unlock(select(import_core_data.store)).getViewConfig(kind, name, fieldsKey ? { fields: fieldsKey } : void 0);
+	return (0, import__wp_global_wp$9.useSelect)((select) => {
+		return unlock(select(import__wp_global_wp$6.store)).getViewConfig(kind, name, fieldsKey ? { fields: fieldsKey } : void 0);
 	}, [
 		kind,
 		name,
@@ -44494,7 +44494,7 @@ if (typeof document !== "undefined" && !document.head.querySelector("style[data-
 }
 
 // routes/media-editor/stage.tsx
-const { usePostActions, usePostFields } = unlock$1(import_editor.privateApis);
+const { usePostActions, usePostFields } = unlock$1(import__wp_global_wp.privateApis);
 const { MediaEditor } = unlock$1(privateApis);
 const { useCanGoBack } = unlock$1(privateApis$1);
 /**
@@ -44512,7 +44512,7 @@ function isMediaEditorAdminPage() {
 }
 function getMediaTitle(media) {
 	const title = typeof media?.title === "string" ? media.title : media?.title?.rendered || media?.title?.raw;
-	return title ? (0, import_html_entities.decodeEntities)(title) : (0, import_i18n.__)("Edit media");
+	return title ? (0, import__wp_global_wp$1.decodeEntities)(title) : (0, import__wp_global_wp$16.__)("Edit media");
 }
 /**
 * Returns the value of one of the attachment fields for the media, or an
@@ -44544,16 +44544,16 @@ function getFileExtension(filename) {
 */
 function MediaEditorFileDetails({ fileType, fileSize }) {
 	if (!fileType && !fileSize) return null;
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Text$1, {
+	return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(Text$1, {
 		variant: "body-md",
 		className: "media-editor-route__file-details",
 		children: [
-			fileType && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: fileType }),
-			fileType && fileSize && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+			fileType && /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("span", { children: fileType }),
+			fileType && fileSize && /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("span", {
 				"aria-hidden": "true",
 				children: "·"
 			}),
-			fileSize && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: fileSize })
+			fileSize && /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("span", { children: fileSize })
 		]
 	});
 }
@@ -44568,9 +44568,9 @@ function MediaEditorRoute() {
 		fields: VIEW_CONFIG_FIELDS
 	});
 	const isStandaloneAdminPage = isMediaEditorAdminPage();
-	const media = (0, import_data.useSelect)((select) => select(import_core_data.store).getEditedEntityRecord("postType", "attachment", attachmentId), [attachmentId]);
-	const permissions = (0, import_data.useSelect)((select) => unlock$1(select(import_core_data.store)).getEntityRecordPermissions("postType", "attachment", attachmentId), [attachmentId]);
-	const actionItem = (0, import_element.useMemo)(() => media ? {
+	const media = (0, import__wp_global_wp$9.useSelect)((select) => select(import__wp_global_wp$6.store).getEditedEntityRecord("postType", "attachment", attachmentId), [attachmentId]);
+	const permissions = (0, import__wp_global_wp$9.useSelect)((select) => unlock$1(select(import__wp_global_wp$6.store)).getEntityRecordPermissions("postType", "attachment", attachmentId), [attachmentId]);
+	const actionItem = (0, import__wp_global_wp$17.useMemo)(() => media ? {
 		...media,
 		permissions
 	} : void 0, [media, permissions]);
@@ -44578,7 +44578,7 @@ function MediaEditorRoute() {
 	const fileType = getFileExtension(getFieldValue(fields, "filename", media));
 	const fileSize = getFieldValue(fields, "filesize", media);
 	const canGoBack = useCanGoBack();
-	const navigateBack = (0, import_element.useCallback)(({ replace = false } = {}) => {
+	const navigateBack = (0, import__wp_global_wp$17.useCallback)(({ replace = false } = {}) => {
 		if (canGoBack) {
 			window.history.back();
 			return;
@@ -44604,10 +44604,10 @@ function MediaEditorRoute() {
 		to: `/media-editor/${newId}`,
 		replace: true
 	});
-	const registry = (0, import_data.useRegistry)();
-	const { removeAllNotices } = (0, import_data.useDispatch)(import_notices.store);
-	const onActionPerformed = (0, import_element.useCallback)((actionId) => {
-		if (!DELETE_ACTION_IDS.includes(actionId) || registry.select(import_core_data.store).getLastEntityDeleteError("postType", "attachment", attachmentId)) return;
+	const registry = (0, import__wp_global_wp$9.useRegistry)();
+	const { removeAllNotices } = (0, import__wp_global_wp$9.useDispatch)(import__wp_global_wp$7.store);
+	const onActionPerformed = (0, import__wp_global_wp$17.useCallback)((actionId) => {
+		if (!DELETE_ACTION_IDS.includes(actionId) || registry.select(import__wp_global_wp$6.store).getLastEntityDeleteError("postType", "attachment", attachmentId)) return;
 		if (isStandaloneAdminPage) {
 			removeAllNotices("snackbar");
 			window.location.assign(getMediaLibraryUrlAfterDelete(actionId, attachmentId));
@@ -44625,8 +44625,8 @@ function MediaEditorRoute() {
 		postType: "attachment",
 		onActionPerformed
 	});
-	const actions = (0, import_element.useMemo)(() => postActions.filter((action) => !EXCLUDED_ACTION_IDS.includes(action.id)), [postActions]);
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(MediaEditor, {
+	const actions = (0, import__wp_global_wp$17.useMemo)(() => postActions.filter((action) => !EXCLUDED_ACTION_IDS.includes(action.id)), [postActions]);
+	return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(MediaEditor, {
 		id: attachmentId,
 		fields,
 		form,
@@ -44637,36 +44637,36 @@ function MediaEditorRoute() {
 		onEditOriginal: openAttachment,
 		renderFrame: ({ children, mediaType, layout, onKeyDown }) => {
 			const isNarrow = layout === "narrow";
-			return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+			return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("div", {
 				className: "media-editor-route__shortcut-scope",
 				onKeyDown,
-				children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Page, {
+				children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(Page, {
 					className: "media-editor-route",
 					ariaLabel: title,
-					breadcrumbs: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [!isNarrow && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(MediaEditor.HistoryActions, {}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					breadcrumbs: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(import__wp_global_ReactJSXRuntime.Fragment, { children: [!isNarrow && /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(MediaEditor.HistoryActions, {}), /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)("div", {
 						className: "media-editor-route__title",
-						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Breadcrumbs, { items: isStandaloneAdminPage ? [{ label: title }] : [{
-							label: (0, import_i18n.__)("Media"),
+						children: [/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Breadcrumbs, { items: isStandaloneAdminPage ? [{ label: title }] : [{
+							label: (0, import__wp_global_wp$16.__)("Media"),
 							to: MEDIA_LIST_PATH
-						}, { label: title }] }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(MediaEditorFileDetails, {
+						}, { label: title }] }), /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(MediaEditorFileDetails, {
 							fileType,
 							fileSize
 						})]
 					})] }),
-					actions: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(MediaEditor.PanelToggle, {}),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(MediaEditor.SaveActions, { size: "compact" }),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(MediaEditor.MoreMenu, {
+					actions: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(import__wp_global_ReactJSXRuntime.Fragment, { children: [
+						/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(MediaEditor.PanelToggle, {}),
+						/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(MediaEditor.SaveActions, { size: "compact" }),
+						/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(MediaEditor.MoreMenu, {
 							actions,
 							item: actionItem
 						})
 					] }),
-					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+					children: [/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("div", {
 						className: "media-editor-route__content",
 						children
-					}), isNarrow && mediaType === "image" && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+					}), isNarrow && mediaType === "image" && /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("div", {
 						className: "media-editor-route__toolbar",
-						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(MediaEditor.HistoryActions, {})
+						children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(MediaEditor.HistoryActions, {})
 					})]
 				})
 			});

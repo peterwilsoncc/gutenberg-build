@@ -1,4 +1,4 @@
-(function(exports, _wordpress_data, _wordpress_compose, _wordpress_undo_manager, _wordpress_api_fetch, _wordpress_blocks, _wordpress_i18n, _wordpress_block_editor, _wordpress_private_apis, _wordpress_rich_text, _wordpress_url, _wordpress_deprecated, _wordpress_warning, _wordpress_notices, _wordpress_html_entities, _wordpress_element, react_jsx_runtime, _wordpress_hooks, _wordpress_primitives, _wordpress_components) {
+(function(exports) {
 
 "use strict";
 // \0rolldown/runtime.js
@@ -41,9 +41,10 @@
 		enumerable: true
 	}) : target, mod));
 
-_wordpress_api_fetch = __toESM(_wordpress_api_fetch, 1);
-_wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
-_wordpress_warning = __toESM(_wordpress_warning, 1);
+// \0wp-global:wp.data
+	var require__wp_global_wp$17 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+		module.exports = window.wp.data;
+	}));
 
 // node_modules/.store/fast-deep-equal@3.1.3-Dk0kpzcWCOUHE1bkOO2LLA/node_modules/fast-deep-equal/es6/index.js
 	var require_es6 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
@@ -90,6 +91,16 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 			}
 			return a !== a && b !== b;
 		};
+	}));
+
+// \0wp-global:wp.compose
+	var require__wp_global_wp$16 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+		module.exports = window.wp.compose;
+	}));
+
+// \0wp-global:wp.undoManager
+	var require__wp_global_wp$15 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+		module.exports = window.wp.undoManager;
 	}));
 
 // packages/core-data/build-module/utils/clear-unchanged-edits.mjs
@@ -278,7 +289,10 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 	}
 
 // packages/core-data/build-module/utils/get-nested-value.mjs
-/**
+	var import__wp_global_wp$14 = require__wp_global_wp$17();
+	var import__wp_global_wp$7 = require__wp_global_wp$16();
+	var import__wp_global_wp$6 = require__wp_global_wp$15();
+	/**
 	* Helper util to return a value from a certain path of the object.
 	* Path is specified as either:
 	* - a string of properties, separated by dots, for example: "x.y".
@@ -386,6 +400,11 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 		const entries = Object.entries(query).filter(([k, v]) => (k === "context" || k === "_fields") && v !== void 0 && v !== null);
 		return entries.length > 0 ? Object.fromEntries(entries) : void 0;
 	}
+
+// \0wp-global:wp.apiFetch
+	var require__wp_global_wp$14 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+		module.exports = window.wp.apiFetch;
+	}));
 
 // node_modules/.store/lib0@0.2.120-vwG2VsDdzgspfNNxTQ33aw/node_modules/lib0/map.js
 /**
@@ -12483,6 +12502,11 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 		};
 	}
 
+// \0wp-global:wp.hooks
+	var require__wp_global_wp$13 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+		module.exports = window.wp.hooks;
+	}));
+
 // node_modules/.store/y-protocols@1.0.7-XY3DbTg9sd-g3r8bU6rSDg/node_modules/y-protocols/sync.js
 /**
 	* @module sync-protocol
@@ -12595,6 +12619,7 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 	};
 
 // packages/sync/build-module/providers/http-polling/config.mjs
+	var import__wp_global_wp$17 = require__wp_global_wp$13();
 	const ERROR_RETRY_DELAYS_SOLO_MS = [
 		2e3,
 		4e3,
@@ -12615,7 +12640,7 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 	const DEFAULT_POLLING_INTERVAL_IN_MS = 4e3;
 	const DEFAULT_POLLING_INTERVAL_WITH_COLLABORATORS_IN_MS = 1e3;
 	function getFilteredPollingInterval(hookName, defaultInterval) {
-		const filteredInterval = (0, _wordpress_hooks.applyFilters)(hookName, defaultInterval);
+		const filteredInterval = (0, import__wp_global_wp$17.applyFilters)(hookName, defaultInterval);
 		if (typeof filteredInterval !== "number" || !Number.isFinite(filteredInterval) || filteredInterval <= 0) return defaultInterval;
 		return Math.min(filteredInterval, defaultInterval);
 	}
@@ -12640,6 +12665,7 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 	}({});
 
 // packages/sync/build-module/providers/http-polling/utils.mjs
+	var import__wp_global_wp$16 = /* @__PURE__ */ __toESM(require__wp_global_wp$14(), 1);
 	const SYNC_API_PATH = "/wp-sync/v1/updates";
 	function uint8ArrayToBase64(data) {
 		let binary = "";
@@ -12713,7 +12739,7 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 	* @return The sync server response
 	*/
 	function postSyncUpdate(payload) {
-		return (0, _wordpress_api_fetch.default)({
+		return (0, import__wp_global_wp$16.default)({
 			method: "POST",
 			path: SYNC_API_PATH,
 			data: payload
@@ -12727,7 +12753,7 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 	*/
 	function postSyncUpdateNonBlocking(payload) {
 		if (payload.rooms.length === 0) return;
-		(0, _wordpress_api_fetch.default)({
+		(0, import__wp_global_wp$16.default)({
 			method: "POST",
 			path: SYNC_API_PATH,
 			data: payload,
@@ -12942,7 +12968,7 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 	function checkConnectionLimit(awareness, roomState) {
 		if (!roomState.isPrimaryRoom || hasCheckedConnectionLimit) return false;
 		hasCheckedConnectionLimit = true;
-		const maxClientsPerRoom = (0, _wordpress_hooks.applyFilters)("sync.pollingProvider.maxClientsPerRoom", 3, roomState.room);
+		const maxClientsPerRoom = (0, import__wp_global_wp$17.applyFilters)("sync.pollingProvider.maxClientsPerRoom", 3, roomState.room);
 		const clientCount = Object.keys(awareness).length;
 		const validatedLimit = intValueOrDefault(maxClientsPerRoom, 3);
 		if (clientCount > validatedLimit) {
@@ -13500,7 +13526,7 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 		/**
 		* Filter the available provider creators.
 		*/
-		const filteredProviderCreators = (0, _wordpress_hooks.applyFilters)("sync.providers", getDefaultProviderCreators());
+		const filteredProviderCreators = (0, import__wp_global_wp$17.applyFilters)("sync.providers", getDefaultProviderCreators());
 		if (!Array.isArray(filteredProviderCreators)) {
 			providerCreators = [];
 			return providerCreators;
@@ -15351,7 +15377,13 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 		}
 	};
 
+// \0wp-global:wp.warning
+	var require__wp_global_wp$12 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+		module.exports = window.wp.warning;
+	}));
+
 // packages/core-data/build-module/entity-sync.mjs
+	var import__wp_global_wp$15 = /* @__PURE__ */ __toESM(require__wp_global_wp$12(), 1);
 	let registeredManager;
 	/**
 	* Registers the entity sync manager. Only one can be active. The first
@@ -15364,7 +15396,7 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 	*/
 	function registerEntitySyncManager(manager) {
 		if (registeredManager && registeredManager !== manager) {
-			(0, _wordpress_warning.default)("registerEntitySyncManager: an entity sync manager is already registered. The new manager was ignored.");
+			(0, import__wp_global_wp$15.default)("registerEntitySyncManager: an entity sync manager is already registered. The new manager was ignored.");
 			return () => {};
 		}
 		registeredManager = manager;
@@ -15472,8 +15504,26 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 		}, options));
 	}
 
+// \0wp-global:wp.blocks
+	var require__wp_global_wp$11 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+		module.exports = window.wp.blocks;
+	}));
+
+// \0wp-global:wp.i18n
+	var require__wp_global_wp$10 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+		module.exports = window.wp.i18n;
+	}));
+
+// \0wp-global:wp.blockEditor
+	var require__wp_global_wp$9 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+		module.exports = window.wp.blockEditor;
+	}));
+
 // packages/core-data/build-module/awareness/config.mjs
-/**
+	var import__wp_global_wp$10 = require__wp_global_wp$11();
+	var import__wp_global_wp$9 = require__wp_global_wp$10();
+	var import__wp_global_wp$12 = require__wp_global_wp$9();
+	/**
 	* Delay in milliseconds before removing a collaborator from presence indicators.
 	*/
 	const REMOVAL_DELAY_IN_MS = 5e3;
@@ -15813,7 +15863,7 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 		async setCurrentCollaboratorInfo() {
 			let currentUser;
 			try {
-				currentUser = await (0, _wordpress_data.resolveSelect)(STORE_NAME).getCurrentUser();
+				currentUser = await (0, import__wp_global_wp$14.resolveSelect)(STORE_NAME).getCurrentUser();
 			} catch {}
 			this.setLocalStateField("collaboratorInfo", generateCollaboratorInfo(currentUser, this.clientID));
 		}
@@ -15823,8 +15873,14 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 		equalityFieldChecks = baseEqualityFieldChecks;
 	};
 
+// \0wp-global:wp.privateApis
+	var require__wp_global_wp$8 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+		module.exports = window.wp.privateApis;
+	}));
+
 // packages/core-data/build-module/lock-unlock.mjs
-	const { lock, unlock } = (0, _wordpress_private_apis.__dangerousOptInToUnstableAPIsOnlyForCoreModules)("I acknowledge private features are not for use in themes or plugins and doing so will break in the next version of WordPress.", "@wordpress/core-data");
+	var import__wp_global_wp$13 = require__wp_global_wp$8();
+	const { lock, unlock } = (0, import__wp_global_wp$13.__dangerousOptInToUnstableAPIsOnlyForCoreModules)("I acknowledge private features are not for use in themes or plugins and doing so will break in the next version of WordPress.", "@wordpress/core-data");
 
 // packages/core-data/build-module/awareness/block-lookup.mjs
 /**
@@ -15908,15 +15964,21 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 	* @return The blocks that correspond to the Yjs document root.
 	*/
 	function usePostContentBlocks() {
-		return (0, _wordpress_data.useSelect)((select) => {
-			const { getBlocksByName, getClientIdsTree } = unlock(select(_wordpress_block_editor.store));
+		return (0, import__wp_global_wp$14.useSelect)((select) => {
+			const { getBlocksByName, getClientIdsTree } = unlock(select(import__wp_global_wp$12.store));
 			const [postContentClientId] = getBlocksByName("core/post-content");
 			return getClientIdsTree(postContentClientId ?? "");
 		}, []);
 	}
 
+// \0wp-global:wp.richText
+	var require__wp_global_wp$7 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+		module.exports = window.wp.richText;
+	}));
+
 // packages/core-data/build-module/utils/crdt-utils.mjs
-/**
+	var import__wp_global_wp$11 = require__wp_global_wp$7();
+	/**
 	* Get or create a root-level Map for the given Y.Doc. Use this instead of
 	* doc.getMap() for additional type safety.
 	*
@@ -16032,7 +16094,7 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 		const marker = pickMarker(html);
 		if (!marker) return asRichTextOffset(htmlIndex);
 		const withMarker = html.slice(0, htmlIndex) + marker + html.slice(htmlIndex);
-		const markerPos = (0, _wordpress_rich_text.create)({ html: withMarker }).text.indexOf(marker);
+		const markerPos = (0, import__wp_global_wp$11.create)({ html: withMarker }).text.indexOf(marker);
 		return asRichTextOffset(markerPos === -1 ? htmlIndex : markerPos);
 	}
 	/**
@@ -16048,11 +16110,11 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 		if (!html.includes("<") && !html.includes("&")) return asHtmlStringIndex(richTextOffset);
 		const marker = pickMarker(html);
 		if (!marker) return asHtmlStringIndex(richTextOffset);
-		const value = (0, _wordpress_rich_text.create)({ html });
-		const markerValue = (0, _wordpress_rich_text.create)({ text: marker });
+		const value = (0, import__wp_global_wp$11.create)({ html });
+		const markerValue = (0, import__wp_global_wp$11.create)({ text: marker });
 		if (value.formats[richTextOffset]) markerValue.formats[0] = value.formats[richTextOffset];
-		const withMarker = (0, _wordpress_rich_text.insert)(value, markerValue, richTextOffset, richTextOffset);
-		const markerIndex = (0, _wordpress_rich_text.toHTMLString)({ value: withMarker }).indexOf(marker);
+		const withMarker = (0, import__wp_global_wp$11.insert)(value, markerValue, richTextOffset, richTextOffset);
+		const markerIndex = (0, import__wp_global_wp$11.toHTMLString)({ value: withMarker }).indexOf(marker);
 		return asHtmlStringIndex(markerIndex === -1 ? richTextOffset : markerIndex);
 	}
 	function findBlockByClientIdInBlocks(blockId, blocks) {
@@ -16235,7 +16297,7 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 	* @return The index path from root, or null if not resolvable.
 	*/
 	function getBlockPathForLocalClientId(clientId) {
-		const { getBlockIndex, getBlockRootClientId, getBlockName } = (0, _wordpress_data.select)(_wordpress_block_editor.store);
+		const { getBlockIndex, getBlockRootClientId, getBlockName } = (0, import__wp_global_wp$14.select)(import__wp_global_wp$12.store);
 		const path = [];
 		let current = clientId;
 		while (current) {
@@ -16351,12 +16413,12 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 		* Subscribe to collaborator selection changes and update the selection state.
 		*/
 		subscribeToCollaboratorSelectionChanges() {
-			const { getSelectionStart, getSelectionEnd, getSelectedBlocksInitialCaretPosition } = (0, _wordpress_data.select)(_wordpress_block_editor.store);
+			const { getSelectionStart, getSelectionEnd, getSelectedBlocksInitialCaretPosition } = (0, import__wp_global_wp$14.select)(import__wp_global_wp$12.store);
 			let selectionStart = getSelectionStart();
 			let selectionEnd = getSelectionEnd();
 			let localCursorTimeout = null;
 			let selectionBeforeDebounce = null;
-			(0, _wordpress_data.subscribe)(() => {
+			(0, import__wp_global_wp$14.subscribe)(() => {
 				const newSelectionStart = getSelectionStart();
 				const newSelectionEnd = getSelectionEnd();
 				if (newSelectionStart === selectionStart && newSelectionEnd === selectionEnd) return;
@@ -16393,7 +16455,7 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 				selectionEnd,
 				initialPosition
 			} };
-			(0, _wordpress_data.dispatch)(STORE_NAME).editEntityRecord(this.kind, this.name, this.postId, edits, { undoIgnore: true });
+			(0, import__wp_global_wp$14.dispatch)(STORE_NAME).editEntityRecord(this.kind, this.name, this.postId, edits, { undoIgnore: true });
 		}
 		/**
 		* Check if two editor states are equal.
@@ -16595,7 +16657,7 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 		return function(value) {
 			const cached = cache.get(value);
 			if (cached) return cached;
-			const result = _wordpress_rich_text.RichTextData.fromHTMLString(value);
+			const result = import__wp_global_wp$11.RichTextData.fromHTMLString(value);
 			if (cache.size >= maxSize) cache.delete(cache.keys().next().value);
 			cache.set(value, result);
 			return result;
@@ -16879,7 +16941,7 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 	* @return The value with all RichTextData instances replaced by strings.
 	*/
 	function serializeAttributeValue(value) {
-		if (value instanceof _wordpress_rich_text.RichTextData) return value.valueOf();
+		if (value instanceof import__wp_global_wp$11.RichTextData) return value.valueOf();
 		if (Array.isArray(value)) return value.map(serializeAttributeValue);
 		if (value && typeof value === "object") {
 			const result = {};
@@ -16986,12 +17048,12 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 	* @return True when at least one block should be re-parsed from the content.
 	*/
 	function shouldReparseBlocks(blocks) {
-		const missingBlockName = (0, _wordpress_blocks.getUnregisteredTypeHandlerName)();
+		const missingBlockName = (0, import__wp_global_wp$10.getUnregisteredTypeHandlerName)();
 		return blocks.some((block) => {
 			if (block.name === missingBlockName) {
 				const { originalName } = block.attributes ?? {};
-				if ("string" === typeof originalName && (0, _wordpress_blocks.getBlockType)(originalName)) return true;
-			} else if (!(0, _wordpress_blocks.getBlockType)(block.name)) return true;
+				if ("string" === typeof originalName && (0, import__wp_global_wp$10.getBlockType)(originalName)) return true;
+			} else if (!(0, import__wp_global_wp$10.getBlockType)(block.name)) return true;
 			else if (false === block.isValid && isBlockValidNow(block)) return true;
 			return shouldReparseBlocks(block.innerBlocks ?? []);
 		});
@@ -17007,7 +17069,7 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 	* @return True when the parser would now build a valid block from its markup.
 	*/
 	function isBlockValidNow(block) {
-		const [reparsedBlock] = (0, _wordpress_blocks.parse)((0, _wordpress_blocks.serialize)([block]));
+		const [reparsedBlock] = (0, import__wp_global_wp$10.parse)((0, import__wp_global_wp$10.serialize)([block]));
 		return true === reparsedBlock?.isValid;
 	}
 	/**
@@ -17317,7 +17379,7 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 	function getCachedBlockAttributeSchema(blockName) {
 		if (!cachedBlockAttributeSchemas) {
 			const schemas = /* @__PURE__ */ new Map();
-			for (const blockType of (0, _wordpress_blocks.getBlockTypes)()) {
+			for (const blockType of (0, import__wp_global_wp$10.getBlockTypes)()) {
 				const attributes = blockType.attributes ?? {};
 				schemas.set(blockType.name, {
 					attributes: new Map(Object.entries(attributes).map(([name, definition]) => {
@@ -17634,12 +17696,12 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 	function restoreSelection(selectionHistory, ydoc) {
 		const selectionToRestore = findSelectionFromHistory(ydoc, selectionHistory);
 		if (selectionToRestore === null) return;
-		const { getBlock } = (0, _wordpress_data.select)(_wordpress_block_editor.store);
-		const { resetSelection } = (0, _wordpress_data.dispatch)(_wordpress_block_editor.store);
+		const { getBlock } = (0, import__wp_global_wp$14.select)(import__wp_global_wp$12.store);
+		const { resetSelection } = (0, import__wp_global_wp$14.dispatch)(import__wp_global_wp$12.store);
 		const { selectionStart, selectionEnd } = selectionToRestore;
 		if (selectionStart.clientId === selectionEnd.clientId) {
 			const block = getBlock(selectionStart.clientId);
-			const isBlockEmpty = block && (0, _wordpress_blocks.isUnmodifiedBlock)(block);
+			const isBlockEmpty = block && (0, import__wp_global_wp$10.isUnmodifiedBlock)(block);
 			if (0 === selectionStart.offset && 0 === selectionEnd.offset && isBlockEmpty && !selectionStart.attributeKey && !selectionEnd.attributeKey) resetSelection({ clientId: selectionStart.clientId }, { clientId: selectionEnd.clientId }, 0);
 			else resetSelection(selectionStart, selectionEnd, 0);
 		} else resetSelection(selectionEnd, selectionEnd, 0);
@@ -17787,7 +17849,7 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 			currentBlocks = new YArray();
 			ymap.set("blocks", currentBlocks);
 		}
-		mergeCrdtBlocks(currentBlocks, (0, _wordpress_blocks.parse)(rawContent), cursorPosition, { preserveClientIds: true });
+		mergeCrdtBlocks(currentBlocks, (0, import__wp_global_wp$10.parse)(rawContent), cursorPosition, { preserveClientIds: true });
 	}
 	/**
 	* Only returns a selection object if it describes a selection within a block, with
@@ -17830,7 +17892,7 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 					if (ydoc.meta?.get("fromPersistence") && editedRecord.content) {
 						const blocksJson = deserializeBlockAttributes(ymap.get("blocks")?.toJSON() ?? []);
 						if (shouldReparseBlocks(blocksJson)) return true;
-						return (0, _wordpress_blocks.__unstableSerializeAndClean)(blocksJson).trim() !== getRawValue(editedRecord.content);
+						return (0, import__wp_global_wp$10.__unstableSerializeAndClean)(blocksJson).trim() !== getRawValue(editedRecord.content);
 					}
 					return true;
 				case "date":
@@ -17859,7 +17921,7 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 		if (changes.blocks) changes.blocks = deserializeBlockAttributes(changes.blocks);
 		if (changes.blocks && !changes.content) {
 			const capturedBlocks = changes.blocks;
-			changes.content = () => (0, _wordpress_blocks.__unstableSerializeAndClean)(capturedBlocks);
+			changes.content = () => (0, import__wp_global_wp$10.__unstableSerializeAndClean)(capturedBlocks);
 		}
 		if ("object" === typeof changes.meta) changes.meta = {
 			...editedRecord.meta,
@@ -17921,12 +17983,12 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 		"content"
 	];
 	const blocksTransientEdits = { blocks: {
-		read: (record) => (0, _wordpress_blocks.parse)(record.content?.raw ?? ""),
-		write: (record) => ({ content: (0, _wordpress_blocks.__unstableSerializeAndClean)(record.blocks) })
+		read: (record) => (0, import__wp_global_wp$10.parse)(record.content?.raw ?? ""),
+		write: (record) => ({ content: (0, import__wp_global_wp$10.__unstableSerializeAndClean)(record.blocks) })
 	} };
 	const rootEntitiesConfig = [
 		{
-			label: (0, _wordpress_i18n.__)("Base"),
+			label: (0, import__wp_global_wp$9.__)("Base"),
 			kind: "root",
 			key: false,
 			name: "__unstableBase",
@@ -17954,7 +18016,7 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 			supportsPagination: false
 		},
 		{
-			label: (0, _wordpress_i18n.__)("Post Type"),
+			label: (0, import__wp_global_wp$9.__)("Post Type"),
 			name: "postType",
 			kind: "root",
 			key: "slug",
@@ -17969,7 +18031,7 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 			baseURL: "/wp/v2/media",
 			baseURLParams: { context: "edit" },
 			plural: "mediaItems",
-			label: (0, _wordpress_i18n.__)("Media"),
+			label: (0, import__wp_global_wp$9.__)("Media"),
 			rawAttributes: [
 				"caption",
 				"title",
@@ -17984,7 +18046,7 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 			baseURL: "/wp/v2/taxonomies",
 			baseURLParams: { context: "edit" },
 			plural: "taxonomies",
-			label: (0, _wordpress_i18n.__)("Taxonomy"),
+			label: (0, import__wp_global_wp$9.__)("Taxonomy"),
 			supportsPagination: false
 		},
 		{
@@ -17994,7 +18056,7 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 			baseURLParams: { context: "edit" },
 			plural: "sidebars",
 			transientEdits: { blocks: true },
-			label: (0, _wordpress_i18n.__)("Widget areas"),
+			label: (0, import__wp_global_wp$9.__)("Widget areas"),
 			supportsPagination: false
 		},
 		{
@@ -18004,7 +18066,7 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 			baseURLParams: { context: "edit" },
 			plural: "widgets",
 			transientEdits: { blocks: true },
-			label: (0, _wordpress_i18n.__)("Widgets"),
+			label: (0, import__wp_global_wp$9.__)("Widgets"),
 			supportsPagination: false
 		},
 		{
@@ -18013,11 +18075,11 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 			baseURL: "/wp/v2/widget-types",
 			baseURLParams: { context: "edit" },
 			plural: "widgetTypes",
-			label: (0, _wordpress_i18n.__)("Widget types"),
+			label: (0, import__wp_global_wp$9.__)("Widget types"),
 			supportsPagination: false
 		},
 		{
-			label: (0, _wordpress_i18n.__)("User"),
+			label: (0, import__wp_global_wp$9.__)("User"),
 			name: "user",
 			kind: "root",
 			baseURL: "/wp/v2/users",
@@ -18032,7 +18094,7 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 			baseURL: "/wp/v2/comments",
 			baseURLParams: { context: "edit" },
 			plural: "comments",
-			label: (0, _wordpress_i18n.__)("Comment"),
+			label: (0, import__wp_global_wp$9.__)("Comment"),
 			supportsPagination: true,
 			...globalThis.window?.__experimentalEnableRealTimeCollaboration ? { syncConfig: defaultCollectionSyncConfig } : {}
 		},
@@ -18042,7 +18104,7 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 			baseURL: "/wp/v2/menus",
 			baseURLParams: { context: "edit" },
 			plural: "menus",
-			label: (0, _wordpress_i18n.__)("Menu"),
+			label: (0, import__wp_global_wp$9.__)("Menu"),
 			supportsPagination: true
 		},
 		{
@@ -18051,7 +18113,7 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 			baseURL: "/wp/v2/menu-items",
 			baseURLParams: { context: "edit" },
 			plural: "menuItems",
-			label: (0, _wordpress_i18n.__)("Menu Item"),
+			label: (0, import__wp_global_wp$9.__)("Menu Item"),
 			rawAttributes: ["title"],
 			supportsPagination: true
 		},
@@ -18061,23 +18123,23 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 			baseURL: "/wp/v2/menu-locations",
 			baseURLParams: { context: "edit" },
 			plural: "menuLocations",
-			label: (0, _wordpress_i18n.__)("Menu Location"),
+			label: (0, import__wp_global_wp$9.__)("Menu Location"),
 			key: "name",
 			supportsPagination: false
 		},
 		{
-			label: (0, _wordpress_i18n.__)("Global Styles"),
+			label: (0, import__wp_global_wp$9.__)("Global Styles"),
 			name: "globalStyles",
 			kind: "root",
 			baseURL: "/wp/v2/global-styles",
 			baseURLParams: { context: "edit" },
 			plural: "globalStylesVariations",
-			getTitle: () => (0, _wordpress_i18n.__)("Custom Styles"),
+			getTitle: () => (0, import__wp_global_wp$9.__)("Custom Styles"),
 			getRevisionsUrl: (parentId, revisionId) => `/wp/v2/global-styles/${parentId}/revisions${revisionId ? "/" + revisionId : ""}`,
 			supportsPagination: true
 		},
 		{
-			label: (0, _wordpress_i18n.__)("Themes"),
+			label: (0, import__wp_global_wp$9.__)("Themes"),
 			name: "theme",
 			kind: "root",
 			baseURL: "/wp/v2/themes",
@@ -18087,7 +18149,7 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 			supportsPagination: false
 		},
 		{
-			label: (0, _wordpress_i18n.__)("Plugins"),
+			label: (0, import__wp_global_wp$9.__)("Plugins"),
 			name: "plugin",
 			kind: "root",
 			baseURL: "/wp/v2/plugins",
@@ -18097,7 +18159,7 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 			supportsPagination: false
 		},
 		{
-			label: (0, _wordpress_i18n.__)("Status"),
+			label: (0, import__wp_global_wp$9.__)("Status"),
 			name: "status",
 			kind: "root",
 			baseURL: "/wp/v2/statuses",
@@ -18107,7 +18169,7 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 			supportsPagination: false
 		},
 		{
-			label: (0, _wordpress_i18n.__)("Font Collections"),
+			label: (0, import__wp_global_wp$9.__)("Font Collections"),
 			name: "fontCollection",
 			kind: "root",
 			baseURL: "/wp/v2/font-collections",
@@ -18117,7 +18179,7 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 			supportsPagination: true
 		},
 		{
-			label: (0, _wordpress_i18n.__)("Icons"),
+			label: (0, import__wp_global_wp$9.__)("Icons"),
 			name: "icon",
 			kind: "root",
 			baseURL: "/wp/v2/icons",
@@ -18127,7 +18189,7 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 			supportsPagination: false
 		},
 		{
-			label: (0, _wordpress_i18n.__)("Icon Collections"),
+			label: (0, import__wp_global_wp$9.__)("Icon Collections"),
 			name: "iconCollection",
 			kind: "root",
 			baseURL: "/wp/v2/icon-collections",
@@ -18193,8 +18255,8 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 	* @return Entities promise
 	*/
 	async function loadPostTypeEntities() {
-		const postTypesPromise = (0, _wordpress_api_fetch.default)({ path: "/wp/v2/types?context=view" });
-		const taxonomiesPromise = window.__experimentalEnableRealTimeCollaboration ? (0, _wordpress_api_fetch.default)({ path: "/wp/v2/taxonomies?context=view" }) : Promise.resolve({});
+		const postTypesPromise = (0, import__wp_global_wp$16.default)({ path: "/wp/v2/types?context=view" });
+		const taxonomiesPromise = window.__experimentalEnableRealTimeCollaboration ? (0, import__wp_global_wp$16.default)({ path: "/wp/v2/taxonomies?context=view" }) : Promise.resolve({});
 		const [postTypes, taxonomies] = await Promise.all([postTypesPromise, taxonomiesPromise]);
 		return Object.entries(postTypes ?? {}).map(([name, postType]) => {
 			const isTemplate = ["wp_template", "wp_template_part"].includes(name);
@@ -18287,7 +18349,7 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 	* @return Entities promise
 	*/
 	async function loadTaxonomyEntities() {
-		const taxonomies = await (0, _wordpress_api_fetch.default)({ path: "/wp/v2/taxonomies?context=view" });
+		const taxonomies = await (0, import__wp_global_wp$16.default)({ path: "/wp/v2/taxonomies?context=view" });
 		return Object.entries(taxonomies ?? {}).map(([name, taxonomy]) => {
 			const entity = {
 				kind: "taxonomy",
@@ -18309,7 +18371,7 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 	*/
 	async function loadSiteEntity() {
 		const entity = {
-			label: (0, _wordpress_i18n.__)("Site"),
+			label: (0, import__wp_global_wp$9.__)("Site"),
 			name: "site",
 			kind: "root",
 			key: false,
@@ -18317,7 +18379,7 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 			supportsPagination: false,
 			meta: {}
 		};
-		const site = await (0, _wordpress_api_fetch.default)({
+		const site = await (0, import__wp_global_wp$16.default)({
 			path: entity.baseURL,
 			method: "OPTIONS"
 		});
@@ -18436,9 +18498,9 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 		}));
 	}
 	const defaultDataAccess = {
-		select: _wordpress_data.select,
-		dispatch: _wordpress_data.dispatch,
-		resolveSelect: _wordpress_data.resolveSelect
+		select: import__wp_global_wp$14.select,
+		dispatch: import__wp_global_wp$14.dispatch,
+		resolveSelect: import__wp_global_wp$14.resolveSelect
 	};
 	function toObjectId(recordId) {
 		return recordId;
@@ -18583,7 +18645,7 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 	async function serializeAndSaveCRDTDoc(objectType, objectId, room) {
 		const serializedDoc = await getSyncManager()?.createPersistedCRDTDoc(objectType, objectId);
 		if (!serializedDoc) return;
-		await (0, _wordpress_api_fetch.default)({
+		await (0, import__wp_global_wp$16.default)({
 			path: SYNC_SAVE_API_PATH,
 			method: "POST",
 			data: {
@@ -18625,8 +18687,14 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 		};
 	}
 
+// \0wp-global:wp.url
+	var require__wp_global_wp$6 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+		module.exports = window.wp.url;
+	}));
+
 // packages/core-data/build-module/queried-data/get-query-parts.mjs
-/**
+	var import__wp_global_wp$8 = require__wp_global_wp$6();
+	/**
 	* Given a query object, returns an object of parts, including pagination
 	* details (`page` and `perPage`, or default values). All other properties are
 	* encoded into a stable (idempotent) `stableKey` value.
@@ -18674,7 +18742,7 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 						parts.include = (getNormalizedCommaSeparable(value) ?? []).map(Number);
 						value = parts.include.join();
 					}
-					parts.stableKey += (parts.stableKey ? "&" : "") + (0, _wordpress_url.addQueryArgs)("", { [key]: value }).slice(1);
+					parts.stableKey += (parts.stableKey ? "&" : "") + (0, import__wp_global_wp$8.addQueryArgs)("", { [key]: value }).slice(1);
 			}
 		}
 		return parts;
@@ -18797,7 +18865,7 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 	*
 	* @return Next state.
 	*/
-	const receiveQueries = (0, _wordpress_compose.compose)([
+	const receiveQueries = (0, import__wp_global_wp$7.compose)([
 		ifMatchingAction((action) => "query" in action && Array.isArray(action.items)),
 		replaceAction((action) => {
 			if (action.query) return {
@@ -18806,8 +18874,8 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 			};
 			return action;
 		}),
-		(0, _wordpress_data.keyedReducer)("context"),
-		(0, _wordpress_data.keyedReducer)("stableKey")
+		(0, import__wp_global_wp$14.keyedReducer)("context"),
+		(0, import__wp_global_wp$14.keyedReducer)("stableKey")
 	])((state = {}, action) => {
 		if (action.type !== "RECEIVE_ITEMS") return state;
 		const key = action.key ?? "id";
@@ -18873,7 +18941,7 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 			default: return state;
 		}
 	};
-	var reducer_default$1 = (0, _wordpress_data.combineReducers)({
+	var reducer_default$1 = (0, import__wp_global_wp$14.combineReducers)({
 		items,
 		itemIsComplete,
 		queries
@@ -19338,7 +19406,7 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 	* @return Reducer.
 	*/
 	function entity(entityConfig) {
-		return (0, _wordpress_compose.compose)([
+		return (0, import__wp_global_wp$7.compose)([
 			withMultiEntityRecordEdits,
 			ifMatchingAction((action) => action.name && action.kind && action.name === entityConfig.name && action.kind === entityConfig.kind),
 			replaceAction((action) => {
@@ -19347,7 +19415,7 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 					...action
 				};
 			})
-		])((0, _wordpress_data.combineReducers)({
+		])((0, import__wp_global_wp$14.combineReducers)({
 			queriedData: reducer_default$1,
 			edits: (state = {}, action) => {
 				switch (action.type) {
@@ -19462,8 +19530,8 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 				acc[kind].push(record);
 				return acc;
 			}, {});
-			entitiesDataReducer = (0, _wordpress_data.combineReducers)(Object.fromEntries(Object.entries(entitiesByKind).map(([kind, subEntities]) => {
-				return [kind, (0, _wordpress_data.combineReducers)(Object.fromEntries(subEntities.map((entityConfig) => [entityConfig.name, entity(entityConfig)])))];
+			entitiesDataReducer = (0, import__wp_global_wp$14.combineReducers)(Object.fromEntries(Object.entries(entitiesByKind).map(([kind, subEntities]) => {
+				return [kind, (0, import__wp_global_wp$14.combineReducers)(Object.fromEntries(subEntities.map((entityConfig) => [entityConfig.name, entity(entityConfig)])))];
 			})));
 		}
 		const newData = entitiesDataReducer(state.records, action);
@@ -19474,7 +19542,7 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 			config: newConfig
 		};
 	};
-	function undoManager(state = (0, _wordpress_undo_manager.createUndoManager)()) {
+	function undoManager(state = (0, import__wp_global_wp$6.createUndoManager)()) {
 		return state;
 	}
 	function undoManagerReference(state = {}, action) {
@@ -19764,7 +19832,7 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 		}
 		return state;
 	}
-	var reducer_default = (0, _wordpress_data.combineReducers)({
+	var reducer_default = (0, import__wp_global_wp$14.combineReducers)({
 		users,
 		currentTheme,
 		currentGlobalStylesId,
@@ -19794,7 +19862,13 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 		entityActionsConfigs
 	});
 
+// \0wp-global:wp.deprecated
+	var require__wp_global_wp$5 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+		module.exports = window.wp.deprecated;
+	}));
+
 // packages/core-data/build-module/utils/log-entity-deprecation.mjs
+	var import__wp_global_wp$5 = /* @__PURE__ */ __toESM(require__wp_global_wp$5(), 1);
 	let loggedAlready = false;
 	/**
 	* Logs a deprecation warning for an entity, if it's deprecated.
@@ -19814,7 +19888,7 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 			const message = isShorthandSelector ? `'${functionName}'` : `The '${kind}', '${name}' entity (used via '${functionName}')`;
 			let alternativeMessage = `the '${alternative.kind}', '${alternative.name}' entity`;
 			if (alternativeFunctionName) alternativeMessage += ` via the '${alternativeFunctionName}' function`;
-			(0, _wordpress_deprecated.default)(message, {
+			(0, import__wp_global_wp$5.default)(message, {
 				...deprecation,
 				alternative: alternativeMessage
 			});
@@ -19865,11 +19939,11 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 	function getNavigationFallbackId$1(state) {
 		return state.navigationFallbackId;
 	}
-	const getBlockPatternsForPostType = (0, _wordpress_data.createRegistrySelector)((select) => (0, _wordpress_data.createSelector)((state, postType) => select(STORE_NAME).getBlockPatterns().filter(({ postTypes }) => !postTypes || Array.isArray(postTypes) && postTypes.includes(postType)), () => [select(STORE_NAME).getBlockPatterns()]));
+	const getBlockPatternsForPostType = (0, import__wp_global_wp$14.createRegistrySelector)((select) => (0, import__wp_global_wp$14.createSelector)((state, postType) => select(STORE_NAME).getBlockPatterns().filter(({ postTypes }) => !postTypes || Array.isArray(postTypes) && postTypes.includes(postType)), () => [select(STORE_NAME).getBlockPatterns()]));
 	/**
 	* Returns the entity records permissions for the given entity record ids.
 	*/
-	const getEntityRecordsPermissions = (0, _wordpress_data.createRegistrySelector)((select) => (0, _wordpress_data.createSelector)((state, kind, name, ids) => {
+	const getEntityRecordsPermissions = (0, import__wp_global_wp$14.createRegistrySelector)((select) => (0, import__wp_global_wp$14.createSelector)((state, kind, name, ids) => {
 		return (Array.isArray(ids) ? ids : [ids]).map((id) => ({
 			delete: select(STORE_NAME).canUser("delete", {
 				kind,
@@ -19913,7 +19987,7 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 		if (Number(value) === 0) return null;
 		return value.toString();
 	}
-	const getHomePage = (0, _wordpress_data.createRegistrySelector)((select) => (0, _wordpress_data.createSelector)(() => {
+	const getHomePage = (0, import__wp_global_wp$14.createRegistrySelector)((select) => (0, import__wp_global_wp$14.createSelector)(() => {
 		const siteData = select(STORE_NAME).getEntityRecord("root", "__unstableBase");
 		if (!siteData) return null;
 		const homepageId = siteData?.show_on_front === "page" ? normalizePageId(siteData.page_on_front) : null;
@@ -19933,11 +20007,11 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 		getEntityRecord$1(state, "root", "__unstableBase"),
 		getDefaultTemplateId$1(state, { slug: "front-page" })
 	]));
-	const getPostsPageId = (0, _wordpress_data.createRegistrySelector)((select) => () => {
+	const getPostsPageId = (0, import__wp_global_wp$14.createRegistrySelector)((select) => () => {
 		const siteData = select(STORE_NAME).getEntityRecord("root", "__unstableBase");
 		return siteData?.show_on_front === "page" ? normalizePageId(siteData.page_for_posts) : null;
 	});
-	const getTemplateId = (0, _wordpress_data.createRegistrySelector)((select) => (state, postType, postId) => {
+	const getTemplateId = (0, import__wp_global_wp$14.createRegistrySelector)((select) => (state, postType, postId) => {
 		const homepage = unlock(select(STORE_NAME)).getHomePage();
 		if (!homepage) return;
 		if (postType === "page" && postType === homepage?.postType && postId.toString() === homepage?.postId) {
@@ -20143,7 +20217,7 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 	*
 	* @return Whether a request is in progress for an embed preview.
 	*/
-	const isRequestingEmbedPreview = (0, _wordpress_data.createRegistrySelector)((select) => (state, url) => {
+	const isRequestingEmbedPreview = (0, import__wp_global_wp$14.createRegistrySelector)((select) => (state, url) => {
 		return select(STORE_NAME).isResolving("getEmbedPreview", [url]);
 	});
 	/**
@@ -20157,11 +20231,11 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 	* @return Authors list.
 	*/
 	function getAuthors$1(state, query) {
-		(0, _wordpress_deprecated.default)("select( 'core' ).getAuthors()", {
+		(0, import__wp_global_wp$5.default)("select( 'core' ).getAuthors()", {
 			since: "5.9",
 			alternative: "select( 'core' ).getUsers({ who: 'authors' })"
 		});
-		const path = (0, _wordpress_url.addQueryArgs)("/wp/v2/users/?who=authors&per_page=100", query);
+		const path = (0, import__wp_global_wp$8.addQueryArgs)("/wp/v2/users/?who=authors&per_page=100", query);
 		return getUserQueryResults(state, path);
 	}
 	/**
@@ -20182,7 +20256,7 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 	*
 	* @return Users list.
 	*/
-	const getUserQueryResults = (0, _wordpress_data.createSelector)((state, queryID) => {
+	const getUserQueryResults = (0, import__wp_global_wp$14.createSelector)((state, queryID) => {
 		return (state.users.queries[queryID] ?? []).map((id) => state.users.byId[id]);
 	}, (state, queryID) => [state.users.queries[queryID], state.users.byId]);
 	/**
@@ -20195,7 +20269,7 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 	* @return Array of entities with config matching kind.
 	*/
 	function getEntitiesByKind(state, kind) {
-		(0, _wordpress_deprecated.default)("wp.data.select( 'core' ).getEntitiesByKind()", {
+		(0, import__wp_global_wp$5.default)("wp.data.select( 'core' ).getEntitiesByKind()", {
 			since: "6.0",
 			alternative: "wp.data.select( 'core' ).getEntitiesConfig()"
 		});
@@ -20209,7 +20283,7 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 	*
 	* @return Array of entities with config matching kind.
 	*/
-	const getEntitiesConfig$1 = (0, _wordpress_data.createSelector)((state, kind) => state.entities.config.filter((entity) => entity.kind === kind), (state, kind) => state.entities.config);
+	const getEntitiesConfig$1 = (0, import__wp_global_wp$14.createSelector)((state, kind) => state.entities.config.filter((entity) => entity.kind === kind), (state, kind) => state.entities.config);
 	/**
 	* Returns the entity config given its kind and name.
 	*
@@ -20221,7 +20295,7 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 	* @return Entity config
 	*/
 	function getEntity(state, kind, name) {
-		(0, _wordpress_deprecated.default)("wp.data.select( 'core' ).getEntity()", {
+		(0, import__wp_global_wp$5.default)("wp.data.select( 'core' ).getEntity()", {
 			since: "6.0",
 			alternative: "wp.data.select( 'core' ).getEntityConfig()"
 		});
@@ -20336,7 +20410,7 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 	*
 	* @return Object with the entity's raw attributes.
 	*/
-	const getRawEntityRecord$1 = (0, _wordpress_data.createSelector)((state, kind, name, recordId) => {
+	const getRawEntityRecord$1 = (0, import__wp_global_wp$14.createSelector)((state, kind, name, recordId) => {
 		logEntityDeprecation(kind, name, "getRawEntityRecord");
 		const record = getEntityRecord$1(state, kind, name, recordId);
 		const config = getEntityConfig$1(state, kind, name);
@@ -20433,7 +20507,7 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 	*
 	* @return The list of updated records
 	*/
-	const __experimentalGetDirtyEntityRecords = (0, _wordpress_data.createSelector)((state) => {
+	const __experimentalGetDirtyEntityRecords = (0, import__wp_global_wp$14.createSelector)((state) => {
 		const { entities: { records } } = state;
 		const dirtyRecords = [];
 		Object.keys(records).forEach((kind) => {
@@ -20462,7 +20536,7 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 	*
 	* @return The list of records being saved.
 	*/
-	const __experimentalGetEntitiesBeingSaved = (0, _wordpress_data.createSelector)((state) => {
+	const __experimentalGetEntitiesBeingSaved = (0, import__wp_global_wp$14.createSelector)((state) => {
 		const { entities: { records } } = state;
 		const recordsBeingSaved = [];
 		Object.keys(records).forEach((kind) => {
@@ -20512,7 +20586,7 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 	*
 	* @return The entity record's non transient edits.
 	*/
-	const getEntityRecordNonTransientEdits = (0, _wordpress_data.createSelector)((state, kind, name, recordId) => {
+	const getEntityRecordNonTransientEdits = (0, import__wp_global_wp$14.createSelector)((state, kind, name, recordId) => {
 		logEntityDeprecation(kind, name, "getEntityRecordNonTransientEdits");
 		const { transientEdits } = getEntityConfig$1(state, kind, name) || {};
 		const edits = getEntityRecordEdits(state, kind, name, recordId) || {};
@@ -20547,7 +20621,7 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 	*
 	* @return The entity record, merged with its edits.
 	*/
-	const getEditedEntityRecord$1 = (0, _wordpress_data.createSelector)((state, kind, name, recordId) => {
+	const getEditedEntityRecord$1 = (0, import__wp_global_wp$14.createSelector)((state, kind, name, recordId) => {
 		logEntityDeprecation(kind, name, "getEditedEntityRecord");
 		const raw = getRawEntityRecord$1(state, kind, name, recordId);
 		const edited = getEntityRecordEdits(state, kind, name, recordId);
@@ -20647,7 +20721,7 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 	* @return The edit.
 	*/
 	function getUndoEdit(state) {
-		(0, _wordpress_deprecated.default)("select( 'core' ).getUndoEdit()", { since: "6.3" });
+		(0, import__wp_global_wp$5.default)("select( 'core' ).getUndoEdit()", { since: "6.3" });
 	}
 	/**
 	* Returns the next edit from the current undo offset
@@ -20660,7 +20734,7 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 	* @return The edit.
 	*/
 	function getRedoEdit(state) {
-		(0, _wordpress_deprecated.default)("select( 'core' ).getRedoEdit()", { since: "6.3" });
+		(0, import__wp_global_wp$5.default)("select( 'core' ).getRedoEdit()", { since: "6.3" });
 	}
 	/**
 	* Returns true if there is a previous edit from the current undo offset
@@ -20785,7 +20859,7 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 	* or `undefined` if the OPTIONS request is still being made.
 	*/
 	function canUserEditEntityRecord$1(state, kind, name, recordId) {
-		(0, _wordpress_deprecated.default)(`wp.data.select( 'core' ).canUserEditEntityRecord()`, {
+		(0, import__wp_global_wp$5.default)(`wp.data.select( 'core' ).canUserEditEntityRecord()`, {
 			since: "6.7",
 			alternative: `wp.data.select( 'core' ).canUser( 'update', { kind, name, id } )`
 		});
@@ -20833,7 +20907,7 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 	*
 	* @return True if the REST request was completed. False otherwise.
 	*/
-	const hasFetchedAutosaves = (0, _wordpress_data.createRegistrySelector)((select) => (state, postType, postId) => {
+	const hasFetchedAutosaves = (0, import__wp_global_wp$14.createRegistrySelector)((select) => (state, postType, postId) => {
 		return select(STORE_NAME).hasFinishedResolution("getAutosaves", [postType, postId]);
 	});
 	/**
@@ -20921,7 +20995,7 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 	* @return The current global styles.
 	*/
 	function getCurrentThemeGlobalStylesRevisions$1(state) {
-		(0, _wordpress_deprecated.default)("select( 'core' ).getCurrentThemeGlobalStylesRevisions()", {
+		(0, import__wp_global_wp$5.default)("select( 'core' ).getCurrentThemeGlobalStylesRevisions()", {
 			since: "6.5.0",
 			alternative: "select( 'core' ).getRevisions( 'root', 'globalStyles', ${ recordKey } )"
 		});
@@ -21042,13 +21116,13 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 	*         (if not ).
 	*/
 	async function defaultProcessor(requests) {
-		if (maxItems === null) maxItems = (await (0, _wordpress_api_fetch.default)({
+		if (maxItems === null) maxItems = (await (0, import__wp_global_wp$16.default)({
 			path: "/batch/v1",
 			method: "OPTIONS"
 		})).endpoints[0].args.requests.maxItems;
 		const results = [];
 		for (const batchRequests of chunk(requests, maxItems)) {
-			const batchResponse = await (0, _wordpress_api_fetch.default)({
+			const batchResponse = await (0, import__wp_global_wp$16.default)({
 				path: "/batch/v1",
 				method: "POST",
 				data: {
@@ -21504,7 +21578,7 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 	* @return Action object.
 	*/
 	function receiveThemeSupports() {
-		(0, _wordpress_deprecated.default)("wp.data.dispatch( 'core' ).receiveThemeSupports", { since: "5.9" });
+		(0, import__wp_global_wp$5.default)("wp.data.dispatch( 'core' ).receiveThemeSupports", { since: "5.9" });
 		return { type: "DO_NOTHING" };
 	}
 	/**
@@ -21521,7 +21595,7 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 	* @return Action object.
 	*/
 	function receiveThemeGlobalStyleRevisions(currentId, revisions) {
-		(0, _wordpress_deprecated.default)("wp.data.dispatch( 'core' ).receiveThemeGlobalStyleRevisions()", {
+		(0, import__wp_global_wp$5.default)("wp.data.dispatch( 'core' ).receiveThemeGlobalStyleRevisions()", {
 			since: "6.5.0",
 			alternative: "wp.data.dispatch( 'core' ).receiveRevisions"
 		});
@@ -21565,7 +21639,7 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 	* @param options.throwOnError    If false, this action suppresses all
 	*                                the exceptions. Defaults to false.
 	*/
-	const deleteEntityRecord = (kind, name, recordId, query, { __unstableFetch = _wordpress_api_fetch.default, throwOnError = false } = {}) => async ({ dispatch, resolveSelect }) => {
+	const deleteEntityRecord = (kind, name, recordId, query, { __unstableFetch = import__wp_global_wp$16.default, throwOnError = false } = {}) => async ({ dispatch, resolveSelect }) => {
 		logEntityDeprecation(kind, name, "deleteEntityRecord");
 		const entityConfig = await resolveSelect.getEntityConfig(kind, name);
 		let error;
@@ -21590,7 +21664,7 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 			try {
 				if (!isSafeEntityKey(recordId)) throw new Error("Invalid entity record key.");
 				let path = `${baseURL}/${recordId}`;
-				if (query) path = (0, _wordpress_url.addQueryArgs)(path, query);
+				if (query) path = (0, import__wp_global_wp$8.addQueryArgs)(path, query);
 				deletedRecord = await __unstableFetch({
 					path,
 					method: "DELETE"
@@ -21748,7 +21822,7 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 	* @param options.throwOnError    If false, this action suppresses all
 	*                                the exceptions. Defaults to false.
 	*/
-	const saveEntityRecord = (kind, name, record, { isAutosave = false, __unstableFetch = _wordpress_api_fetch.default, throwOnError = false } = {}) => async ({ select, resolveSelect, dispatch }) => {
+	const saveEntityRecord = (kind, name, record, { isAutosave = false, __unstableFetch = import__wp_global_wp$16.default, throwOnError = false } = {}) => async ({ select, resolveSelect, dispatch }) => {
 		logEntityDeprecation(kind, name, "saveEntityRecord");
 		const entityConfig = await resolveSelect.getEntityConfig(kind, name);
 		if (!entityConfig) return;
@@ -21966,7 +22040,7 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 	* @return Action object.
 	*/
 	function receiveUploadPermissions(hasUploadPermissions) {
-		(0, _wordpress_deprecated.default)("wp.data.dispatch( 'core' ).receiveUploadPermissions", {
+		(0, import__wp_global_wp$5.default)("wp.data.dispatch( 'core' ).receiveUploadPermissions", {
 			since: "5.9",
 			alternative: "receiveUserPermission"
 		});
@@ -22085,6 +22159,16 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 		});
 	};
 
+// \0wp-global:wp.notices
+	var require__wp_global_wp$4 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+		module.exports = window.wp.notices;
+	}));
+
+// \0wp-global:wp.htmlEntities
+	var require__wp_global_wp$3 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+		module.exports = window.wp.htmlEntities;
+	}));
+
 // packages/core-data/build-module/private-actions.mjs
 	var private_actions_exports = /* @__PURE__ */ __exportAll({
 		editMediaEntity: () => editMediaEntity,
@@ -22099,6 +22183,8 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 		setCollaborationSupported: () => setCollaborationSupported,
 		setSyncConnectionStatus: () => setSyncConnectionStatus
 	}, 1);
+	var import__wp_global_wp$3 = require__wp_global_wp$4();
+	var import__wp_global_wp$4 = require__wp_global_wp$3();
 	/**
 	* Returns an action object used in signalling that the registered post meta
 	* fields for a post type have been received.
@@ -22126,7 +22212,7 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 	*
 	* @return Promise resolving to the updated record.
 	*/
-	const editMediaEntity = (recordId, edits = {}, { __unstableFetch = _wordpress_api_fetch.default, throwOnError = false } = {}) => async ({ dispatch, resolveSelect }) => {
+	const editMediaEntity = (recordId, edits = {}, { __unstableFetch = import__wp_global_wp$16.default, throwOnError = false } = {}) => async ({ dispatch, resolveSelect }) => {
 		if (!recordId) return;
 		const kind = "postType";
 		const name = "attachment";
@@ -22324,7 +22410,7 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 		}];
 		const saveNoticeId = "site-editor-save-success";
 		const homeUrl = registry.select(STORE_NAME).getEntityRecord("root", "__unstableBase")?.home;
-		registry.dispatch(_wordpress_notices.store).removeNotice(saveNoticeId);
+		registry.dispatch(import__wp_global_wp$3.store).removeNotice(saveNoticeId);
 		const entitiesToSave = dirtyEntityRecords.filter(({ kind, name, key, property }) => {
 			return !entitiesToSkip.some((elt) => elt.kind === kind && elt.name === name && elt.key === key && elt.property === property);
 		});
@@ -22339,7 +22425,7 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 			}
 		});
 		if (siteItemsToSave.length) pendingSavedRecords.push(registry.dispatch(STORE_NAME).__experimentalSaveSpecifiedEntityEdits("root", "site", void 0, siteItemsToSave, { throwOnError: true }).catch(ensureError));
-		registry.dispatch(_wordpress_block_editor.store).__unstableMarkLastChangeAsPersistent();
+		registry.dispatch(import__wp_global_wp$12.store).__unstableMarkLastChangeAsPersistent();
 		return Promise.all(pendingSavedRecords).then(async (values) => {
 			if (onSave) await onSave();
 			return values;
@@ -22347,20 +22433,20 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 			const errors = values.filter((v) => v instanceof Error);
 			if (errors.length) {
 				const firstMessage = errors.find((e) => e.message)?.message;
-				registry.dispatch(_wordpress_notices.store).createErrorNotice((0, _wordpress_html_entities.decodeEntities)(firstMessage || (0, _wordpress_i18n.__)("Saving failed.")), {
+				registry.dispatch(import__wp_global_wp$3.store).createErrorNotice((0, import__wp_global_wp$4.decodeEntities)(firstMessage || (0, import__wp_global_wp$9.__)("Saving failed.")), {
 					type: "snackbar",
 					id: saveNoticeId
 				});
-			} else registry.dispatch(_wordpress_notices.store).createSuccessNotice(successNoticeContent || (0, _wordpress_i18n.__)("Site updated."), {
+			} else registry.dispatch(import__wp_global_wp$3.store).createSuccessNotice(successNoticeContent || (0, import__wp_global_wp$9.__)("Site updated."), {
 				type: "snackbar",
 				id: saveNoticeId,
 				actions: [{
-					label: (0, _wordpress_i18n.__)("View site"),
+					label: (0, import__wp_global_wp$9.__)("View site"),
 					url: homeUrl,
 					openInNewTab: true
 				}]
 			});
-		}).catch((error) => registry.dispatch(_wordpress_notices.store).createErrorNotice((0, _wordpress_html_entities.decodeEntities)(error?.message || (0, _wordpress_i18n.__)("Saving failed.")), {
+		}).catch((error) => registry.dispatch(import__wp_global_wp$3.store).createErrorNotice((0, import__wp_global_wp$4.decodeEntities)(error?.message || (0, import__wp_global_wp$9.__)("Saving failed.")), {
 			type: "snackbar",
 			id: saveNoticeId
 		}));
@@ -22409,7 +22495,7 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 		} : searchOptions;
 		const { disablePostFormats = false } = editorSettings;
 		const queries = [];
-		if (!type || type === "post") queries.push((0, _wordpress_api_fetch.default)({ path: (0, _wordpress_url.addQueryArgs)("/wp/v2/search", {
+		if (!type || type === "post") queries.push((0, import__wp_global_wp$16.default)({ path: (0, import__wp_global_wp$8.addQueryArgs)("/wp/v2/search", {
 			search,
 			page,
 			per_page: perPage,
@@ -22420,13 +22506,13 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 				return {
 					id: result.id,
 					url: result.url,
-					title: (0, _wordpress_html_entities.decodeEntities)(result.title || "") || (0, _wordpress_i18n.__)("(no title)"),
+					title: (0, import__wp_global_wp$4.decodeEntities)(result.title || "") || (0, import__wp_global_wp$9.__)("(no title)"),
 					type: result.subtype || result.type,
 					kind: "post-type"
 				};
 			});
 		}).catch(() => []));
-		if (!type || type === "term") queries.push((0, _wordpress_api_fetch.default)({ path: (0, _wordpress_url.addQueryArgs)("/wp/v2/search", {
+		if (!type || type === "term") queries.push((0, import__wp_global_wp$16.default)({ path: (0, import__wp_global_wp$8.addQueryArgs)("/wp/v2/search", {
 			search,
 			page,
 			per_page: perPage,
@@ -22437,13 +22523,13 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 				return {
 					id: result.id,
 					url: result.url,
-					title: (0, _wordpress_html_entities.decodeEntities)(result.title || "") || (0, _wordpress_i18n.__)("(no title)"),
+					title: (0, import__wp_global_wp$4.decodeEntities)(result.title || "") || (0, import__wp_global_wp$9.__)("(no title)"),
 					type: result.subtype || result.type,
 					kind: "taxonomy"
 				};
 			});
 		}).catch(() => []));
-		if (!disablePostFormats && (!type || type === "post-format")) queries.push((0, _wordpress_api_fetch.default)({ path: (0, _wordpress_url.addQueryArgs)("/wp/v2/search", {
+		if (!disablePostFormats && (!type || type === "post-format")) queries.push((0, import__wp_global_wp$16.default)({ path: (0, import__wp_global_wp$8.addQueryArgs)("/wp/v2/search", {
 			search,
 			page,
 			per_page: perPage,
@@ -22454,13 +22540,13 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 				return {
 					id: result.id,
 					url: result.url,
-					title: (0, _wordpress_html_entities.decodeEntities)(result.title || "") || (0, _wordpress_i18n.__)("(no title)"),
+					title: (0, import__wp_global_wp$4.decodeEntities)(result.title || "") || (0, import__wp_global_wp$9.__)("(no title)"),
 					type: result.subtype || result.type,
 					kind: "taxonomy"
 				};
 			});
 		}).catch(() => []));
-		if (!type || type === "attachment") queries.push((0, _wordpress_api_fetch.default)({ path: (0, _wordpress_url.addQueryArgs)("/wp/v2/media", {
+		if (!type || type === "attachment") queries.push((0, import__wp_global_wp$16.default)({ path: (0, import__wp_global_wp$8.addQueryArgs)("/wp/v2/media", {
 			search,
 			page,
 			per_page: perPage
@@ -22469,7 +22555,7 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 				return {
 					id: result.id,
 					url: result.source_url,
-					title: (0, _wordpress_html_entities.decodeEntities)(result.title.rendered || "") || (0, _wordpress_i18n.__)("(no title)"),
+					title: (0, import__wp_global_wp$4.decodeEntities)(result.title.rendered || "") || (0, import__wp_global_wp$9.__)("(no title)"),
 					type: result.type,
 					kind: "media"
 				};
@@ -22696,13 +22782,13 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 	*/
 	const fetchUrlData = async (url, options = {}) => {
 		const endpoint = "/wp-block-editor/v1/url-details";
-		const args = { url: (0, _wordpress_url.prependHTTP)(url) };
-		if (!(0, _wordpress_url.isURL)(url)) return Promise.reject(`${url} is not a valid URL.`);
-		const protocol = (0, _wordpress_url.getProtocol)(url);
-		if (!protocol || !(0, _wordpress_url.isValidProtocol)(protocol) || !protocol.startsWith("http") || !/^https?:\/\/[^\/\s]/i.test(url)) return Promise.reject(`${url} does not have a valid protocol. URLs must be "http" based`);
+		const args = { url: (0, import__wp_global_wp$8.prependHTTP)(url) };
+		if (!(0, import__wp_global_wp$8.isURL)(url)) return Promise.reject(`${url} is not a valid URL.`);
+		const protocol = (0, import__wp_global_wp$8.getProtocol)(url);
+		if (!protocol || !(0, import__wp_global_wp$8.isValidProtocol)(protocol) || !protocol.startsWith("http") || !/^https?:\/\/[^\/\s]/i.test(url)) return Promise.reject(`${url} does not have a valid protocol. URLs must be "http" based`);
 		if (CACHE.has(url)) return CACHE.get(url);
-		return (0, _wordpress_api_fetch.default)({
-			path: (0, _wordpress_url.addQueryArgs)(endpoint, args),
+		return (0, import__wp_global_wp$16.default)({
+			path: (0, import__wp_global_wp$8.addQueryArgs)(endpoint, args),
 			...options
 		}).then((res) => {
 			CACHE.set(url, res);
@@ -22712,7 +22798,7 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 
 // packages/core-data/build-module/fetch/index.mjs
 	async function fetchBlockPatterns() {
-		const restPatterns = await (0, _wordpress_api_fetch.default)({ path: "/wp/v2/block-patterns/patterns" });
+		const restPatterns = await (0, import__wp_global_wp$16.default)({ path: "/wp/v2/block-patterns/patterns" });
 		if (!restPatterns) return [];
 		return restPatterns.map((pattern) => Object.fromEntries(Object.entries(pattern).map(([key, value]) => [camelCase(key), value])));
 	}
@@ -22751,7 +22837,7 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 	* @return Registered block types.
 	*/
 	function getBlockTypes$1() {
-		return (0, _wordpress_data.select)(_wordpress_blocks.store).getBlockTypes();
+		return (0, import__wp_global_wp$14.select)(import__wp_global_wp$10.store).getBlockTypes();
 	}
 	/**
 	* Returns the blocks cached for an entity, if they were parsed from the
@@ -22837,15 +22923,15 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 	*              include with request.
 	*/
 	const getAuthors = (query) => async ({ dispatch }) => {
-		const path = (0, _wordpress_url.addQueryArgs)("/wp/v2/users/?who=authors&per_page=100", query);
-		const users = await (0, _wordpress_api_fetch.default)({ path });
+		const path = (0, import__wp_global_wp$8.addQueryArgs)("/wp/v2/users/?who=authors&per_page=100", query);
+		const users = await (0, import__wp_global_wp$16.default)({ path });
 		dispatch.receiveUserQuery(path, users);
 	};
 	/**
 	* Requests the current user from the REST API.
 	*/
 	const getCurrentUser = () => async ({ dispatch }) => {
-		const currentUser = await (0, _wordpress_api_fetch.default)({ path: "/wp/v2/users/me" });
+		const currentUser = await (0, import__wp_global_wp$16.default)({ path: "/wp/v2/users/me" });
 		dispatch.receiveCurrentUser(currentUser);
 	};
 	/**
@@ -22879,11 +22965,11 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 				if (select.hasEntityRecord(kind, name, key, query)) return;
 			}
 			const { baseURL } = entityConfig;
-			const path = (0, _wordpress_url.addQueryArgs)(baseURL + (key ? "/" + key : ""), {
+			const path = (0, import__wp_global_wp$8.addQueryArgs)(baseURL + (key ? "/" + key : ""), {
 				...entityConfig.baseURLParams,
 				...query
 			});
-			const response = await (0, _wordpress_api_fetch.default)({
+			const response = await (0, import__wp_global_wp$16.default)({
 				path,
 				parse: false
 			});
@@ -22922,7 +23008,7 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 					},
 					getEditedRecord: async () => await resolveSelect.getEditedEntityRecord(kind, name, key),
 					refetchRecord: async () => {
-						dispatch.receiveEntityRecords(kind, name, await (0, _wordpress_api_fetch.default)({
+						dispatch.receiveEntityRecords(kind, name, await (0, import__wp_global_wp$16.default)({
 							path,
 							parse: true
 						}), query);
@@ -22986,13 +23072,13 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 				_fields: [.../* @__PURE__ */ new Set([...getNormalizedCommaSeparable(query._fields) || [], key])].join()
 			};
 			const { baseURL } = entityConfig;
-			const path = (0, _wordpress_url.addQueryArgs)(baseURL, {
+			const path = (0, import__wp_global_wp$8.addQueryArgs)(baseURL, {
 				...entityConfig.baseURLParams,
 				...query
 			});
 			let records = [], meta;
 			if (entityConfig.supportsPagination && query.per_page !== -1) {
-				const response = await (0, _wordpress_api_fetch.default)({
+				const response = await (0, import__wp_global_wp$16.default)({
 					path,
 					parse: false
 				});
@@ -23002,8 +23088,8 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 				let page = 1;
 				let totalPages;
 				do {
-					const response = await (0, _wordpress_api_fetch.default)({
-						path: (0, _wordpress_url.addQueryArgs)(path, {
+					const response = await (0, import__wp_global_wp$16.default)({
+						path: (0, import__wp_global_wp$8.addQueryArgs)(path, {
 							page,
 							per_page: 100
 						}),
@@ -23024,14 +23110,14 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 					page++;
 				} while (page <= totalPages);
 			} else {
-				records = Object.values(await (0, _wordpress_api_fetch.default)({ path }));
+				records = Object.values(await (0, import__wp_global_wp$16.default)({ path }));
 				meta = {
 					totalItems: records.length,
 					totalPages: 1
 				};
 			}
 			if (-1 === query.per_page) getEntitySyncManager()?.loadCollection?.(kind, name, { refetchRecords: async () => {
-				dispatch.receiveEntityRecords(kind, name, await (0, _wordpress_api_fetch.default)({
+				dispatch.receiveEntityRecords(kind, name, await (0, import__wp_global_wp$16.default)({
 					path,
 					parse: true
 				}), query);
@@ -23102,7 +23188,7 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 	*/
 	const getEmbedPreview = (url) => async ({ dispatch }) => {
 		try {
-			const embedProxyResponse = await (0, _wordpress_api_fetch.default)({ path: (0, _wordpress_url.addQueryArgs)("/oembed/1.0/proxy", { url }) });
+			const embedProxyResponse = await (0, import__wp_global_wp$16.default)({ path: (0, import__wp_global_wp$8.addQueryArgs)("/oembed/1.0/proxy", { url }) });
 			dispatch.receiveEmbedPreview(url, embedProxyResponse);
 		} catch {
 			dispatch.receiveEmbedPreview(url, false);
@@ -23130,7 +23216,7 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 		}
 		let response;
 		try {
-			response = await (0, _wordpress_api_fetch.default)({
+			response = await (0, import__wp_global_wp$16.default)({
 				path: resourcePath,
 				method: "OPTIONS",
 				parse: false
@@ -23180,7 +23266,7 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 		if (!isSafeEntityKey(postId)) return;
 		const { rest_base: restBase, rest_namespace: restNamespace = "wp/v2", supports } = await resolveSelect.getPostType(postType);
 		if (!supports?.autosave) return;
-		const autosaves = await (0, _wordpress_api_fetch.default)({ path: `/${restNamespace}/${restBase}/${postId}/autosaves?context=edit` });
+		const autosaves = await (0, import__wp_global_wp$16.default)({ path: `/${restNamespace}/${restBase}/${postId}/autosaves?context=edit` });
 		if (autosaves && autosaves.length) dispatch.receiveAutosaves(postId, autosaves);
 	};
 	/**
@@ -23204,12 +23290,12 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 	};
 	const __experimentalGetCurrentThemeBaseGlobalStyles = () => async ({ resolveSelect, dispatch }) => {
 		const currentTheme = await resolveSelect.getCurrentTheme();
-		const themeGlobalStyles = await (0, _wordpress_api_fetch.default)({ path: `/wp/v2/global-styles/themes/${currentTheme.stylesheet}?context=view` });
+		const themeGlobalStyles = await (0, import__wp_global_wp$16.default)({ path: `/wp/v2/global-styles/themes/${currentTheme.stylesheet}?context=view` });
 		dispatch.__experimentalReceiveThemeBaseGlobalStyles(currentTheme.stylesheet, themeGlobalStyles);
 	};
 	const __experimentalGetCurrentThemeGlobalStylesVariations = () => async ({ resolveSelect, dispatch }) => {
 		const currentTheme = await resolveSelect.getCurrentTheme();
-		const variations = await (0, _wordpress_api_fetch.default)({ path: `/wp/v2/global-styles/themes/${currentTheme.stylesheet}/variations?context=view` });
+		const variations = await (0, import__wp_global_wp$16.default)({ path: `/wp/v2/global-styles/themes/${currentTheme.stylesheet}/variations?context=view` });
 		dispatch.__experimentalReceiveThemeGlobalStyleVariations(currentTheme.stylesheet, variations);
 	};
 	/**
@@ -23219,7 +23305,7 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 		const globalStylesId = await resolveSelect.__experimentalGetCurrentGlobalStylesId();
 		const revisionsURL = (globalStylesId ? await resolveSelect.getEntityRecord("root", "globalStyles", globalStylesId) : void 0)?._links?.["version-history"]?.[0]?.href;
 		if (revisionsURL) {
-			const revisions = (await (0, _wordpress_api_fetch.default)({ url: revisionsURL }))?.map((revision) => Object.fromEntries(Object.entries(revision).map(([key, value]) => [camelCase(key), value])));
+			const revisions = (await (0, import__wp_global_wp$16.default)({ url: revisionsURL }))?.map((revision) => Object.fromEntries(Object.entries(revision).map(([key, value]) => [camelCase(key), value])));
 			dispatch.receiveThemeGlobalStyleRevisions(globalStylesId, revisions);
 		}
 	};
@@ -23235,7 +23321,7 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 	const getBlockPatternCategories = () => async ({ dispatch }) => {
 		dispatch({
 			type: "RECEIVE_BLOCK_PATTERN_CATEGORIES",
-			categories: await (0, _wordpress_api_fetch.default)({ path: "/wp/v2/block-patterns/categories" })
+			categories: await (0, import__wp_global_wp$16.default)({ path: "/wp/v2/block-patterns/categories" })
 		});
 	};
 	const getUserPatternCategories = () => async ({ dispatch, resolveSelect }) => {
@@ -23247,13 +23333,13 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 				context: "view"
 			}))?.map((userCategory) => ({
 				...userCategory,
-				label: (0, _wordpress_html_entities.decodeEntities)(userCategory.name),
+				label: (0, import__wp_global_wp$4.decodeEntities)(userCategory.name),
 				name: userCategory.slug
 			})) || []
 		});
 	};
 	const getNavigationFallbackId = () => async ({ dispatch, select, registry }) => {
-		const fallback = await (0, _wordpress_api_fetch.default)({ path: (0, _wordpress_url.addQueryArgs)("/wp-block-editor/v1/navigation-fallback", { _embed: true }) });
+		const fallback = await (0, import__wp_global_wp$16.default)({ path: (0, import__wp_global_wp$8.addQueryArgs)("/wp-block-editor/v1/navigation-fallback", { _embed: true }) });
 		const record = fallback?._embedded?.self;
 		registry.batch(() => {
 			dispatch.receiveNavigationFallbackId(fallback?.id);
@@ -23268,7 +23354,7 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 		});
 	};
 	const getDefaultTemplateId = (query) => async ({ dispatch, registry, resolveSelect }) => {
-		const template = await (0, _wordpress_api_fetch.default)({ path: (0, _wordpress_url.addQueryArgs)("/wp/v2/templates/lookup", query) });
+		const template = await (0, import__wp_global_wp$16.default)({ path: (0, import__wp_global_wp$8.addQueryArgs)("/wp/v2/templates/lookup", query) });
 		await resolveSelect.getEntityConfig("postType", "wp_template");
 		const id = template?.id;
 		registry.batch(() => {
@@ -23311,12 +23397,12 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 				...query,
 				_fields: [.../* @__PURE__ */ new Set([...getNormalizedCommaSeparable(query._fields) || [], entityConfig.revisionKey || "id"])].join()
 			};
-			const path = (0, _wordpress_url.addQueryArgs)(entityConfig.getRevisionsUrl(recordKey), query);
+			const path = (0, import__wp_global_wp$8.addQueryArgs)(entityConfig.getRevisionsUrl(recordKey), query);
 			let records, response;
 			const meta = {};
 			const isPaginated = entityConfig.supportsPagination && query.per_page !== -1;
 			try {
-				response = await (0, _wordpress_api_fetch.default)({
+				response = await (0, import__wp_global_wp$16.default)({
 					path,
 					parse: !isPaginated
 				});
@@ -23380,10 +23466,10 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 		], { exclusive: false });
 		try {
 			if (select.hasRevision(kind, name, recordKey, revisionKey, query)) return;
-			const path = (0, _wordpress_url.addQueryArgs)(entityConfig.getRevisionsUrl(recordKey, revisionKey), query);
+			const path = (0, import__wp_global_wp$8.addQueryArgs)(entityConfig.getRevisionsUrl(recordKey, revisionKey), query);
 			let record;
 			try {
-				record = await (0, _wordpress_api_fetch.default)({ path });
+				record = await (0, import__wp_global_wp$16.default)({ path });
 			} catch {
 				return;
 			}
@@ -23401,7 +23487,7 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 		let options;
 		try {
 			const { rest_namespace: restNamespace = "wp/v2", rest_base: restBase } = await resolveSelect.getPostType(postType) || {};
-			options = await (0, _wordpress_api_fetch.default)({
+			options = await (0, import__wp_global_wp$16.default)({
 				path: `${restNamespace}/${restBase}/?context=edit`,
 				method: "OPTIONS"
 			});
@@ -23458,14 +23544,14 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 	* Requests editor settings from the REST API.
 	*/
 	const getEditorSettings = () => async ({ dispatch }) => {
-		const settings = await (0, _wordpress_api_fetch.default)({ path: "/wp-block-editor/v1/settings" });
+		const settings = await (0, import__wp_global_wp$16.default)({ path: "/wp-block-editor/v1/settings" });
 		dispatch.receiveEditorSettings(settings);
 	};
 	/**
 	* Requests editor assets from the REST API.
 	*/
 	const getEditorAssets = () => async ({ dispatch }) => {
-		const assets = await (0, _wordpress_api_fetch.default)({ path: "/wp-block-editor/v1/assets" });
+		const assets = await (0, import__wp_global_wp$16.default)({ path: "/wp-block-editor/v1/assets" });
 		dispatch.receiveEditorAssets(assets);
 	};
 	/**
@@ -23486,7 +23572,7 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 		};
 		const fields = getNormalizedCommaSeparable(options.fields);
 		if (fields?.length) query._fields = fields.join(",");
-		const config = await (0, _wordpress_api_fetch.default)({ path: (0, _wordpress_url.addQueryArgs)("/wp/v2/view-config", query) });
+		const config = await (0, import__wp_global_wp$16.default)({ path: (0, import__wp_global_wp$8.addQueryArgs)("/wp/v2/view-config", query) });
 		dispatch.receiveViewConfig(kind, name, config);
 	};
 	/**
@@ -23497,7 +23583,7 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 	* @param name Entity name.
 	*/
 	const getFieldsConfig = (kind, name) => async ({ dispatch }) => {
-		const config = await (0, _wordpress_api_fetch.default)({ path: (0, _wordpress_url.addQueryArgs)("/wp/v2/entity-fields", {
+		const config = await (0, import__wp_global_wp$16.default)({ path: (0, import__wp_global_wp$8.addQueryArgs)("/wp/v2/entity-fields", {
 			kind,
 			name
 		}) });
@@ -23511,7 +23597,7 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 	* @param name Entity name.
 	*/
 	const getEntityActionsConfig = (kind, name) => async ({ dispatch }) => {
-		const config = await (0, _wordpress_api_fetch.default)({ path: (0, _wordpress_url.addQueryArgs)("/wp/v2/entity-actions", {
+		const config = await (0, import__wp_global_wp$16.default)({ path: (0, import__wp_global_wp$8.addQueryArgs)("/wp/v2/entity-actions", {
 			kind,
 			name
 		}) });
@@ -23702,12 +23788,24 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 	let dynamicActions;
 	let dynamicSelectors;
 
+// \0wp-global:wp.element
+	var require__wp_global_wp$2 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+		module.exports = window.wp.element;
+	}));
+
 // packages/core-data/build-module/entity-context.mjs
-	const EntityContext = (0, _wordpress_element.createContext)({});
+	var import__wp_global_wp$2 = require__wp_global_wp$2();
+	const EntityContext = (0, import__wp_global_wp$2.createContext)({});
 	EntityContext.displayName = "EntityContext";
 
+// \0wp-global:ReactJSXRuntime
+	var require__wp_global_ReactJSXRuntime = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+		module.exports = window.ReactJSXRuntime;
+	}));
+
 // packages/core-data/build-module/entity-provider.mjs
-/**
+	var import__wp_global_ReactJSXRuntime = require__wp_global_ReactJSXRuntime();
+	/**
 	* Context provider component for providing
 	* an entity for a specific entity.
 	*
@@ -23727,7 +23825,7 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 	*         the entity's context provider.
 	*/
 	function EntityProvider({ kind, type, id, revisionId, children }) {
-		return /* @__PURE__ */ (0, react_jsx_runtime.jsx)(PrivateEntityProvider, {
+		return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(PrivateEntityProvider, {
 			kind,
 			type,
 			id,
@@ -23752,9 +23850,9 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 	*         the entity's context provider.
 	*/
 	function PrivateEntityProvider({ kind, type: name, id, revisionId, revision, children }) {
-		const parent = (0, _wordpress_element.useContext)(EntityContext);
+		const parent = (0, import__wp_global_wp$2.useContext)(EntityContext);
 		const providedRevision = revision ?? revisionId;
-		const childContext = (0, _wordpress_element.useMemo)(() => ({
+		const childContext = (0, import__wp_global_wp$2.useMemo)(() => ({
 			...parent,
 			...kind && { [kind]: {
 				...parent?.[kind],
@@ -23774,7 +23872,7 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 			id,
 			providedRevision
 		]);
-		return /* @__PURE__ */ (0, react_jsx_runtime.jsx)(EntityContext.Provider, {
+		return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(EntityContext.Provider, {
 			value: childContext,
 			children
 		});
@@ -23910,8 +24008,8 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 	* @template RecordType
 	*/
 	function useEntityRecord(kind, name, recordId, options = { enabled: true }) {
-		const { editEntityRecord, saveEditedEntityRecord } = (0, _wordpress_data.useDispatch)(store);
-		const mutations = (0, _wordpress_element.useMemo)(() => ({
+		const { editEntityRecord, saveEditedEntityRecord } = (0, import__wp_global_wp$14.useDispatch)(store);
+		const mutations = (0, import__wp_global_wp$2.useMemo)(() => ({
 			edit: (record, editOptions = {}) => editEntityRecord(kind, name, recordId, record, editOptions),
 			save: (saveOptions = {}) => saveEditedEntityRecord(kind, name, recordId, {
 				throwOnError: true,
@@ -23924,7 +24022,7 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 			recordId,
 			saveEditedEntityRecord
 		]);
-		const { record, editedRecord, hasEdits, edits, ...resolution } = (0, _wordpress_data.useSelect)((select) => {
+		const { record, editedRecord, hasEdits, edits, ...resolution } = (0, import__wp_global_wp$14.useSelect)((select) => {
 			if (!options.enabled) return {
 				record: null,
 				editedRecord: EMPTY_OBJECT$1,
@@ -23961,7 +24059,7 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 		};
 	}
 	function useDeprecatedEntityRecord(kind, name, recordId, options) {
-		(0, _wordpress_deprecated.default)(`wp.data.__experimentalUseEntityRecord`, {
+		(0, import__wp_global_wp$5.default)(`wp.data.__experimentalUseEntityRecord`, {
 			alternative: "wp.data.useEntityRecord",
 			since: "6.1"
 		});
@@ -24011,8 +24109,8 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 	* @template RecordType
 	*/
 	function useEntityRecords(kind, name, queryArgs = {}, options = { enabled: true }) {
-		const queryAsString = (0, _wordpress_url.addQueryArgs)("", queryArgs);
-		const { records, totalItems, totalPages, ...rest } = (0, _wordpress_data.useSelect)((select) => {
+		const queryAsString = (0, import__wp_global_wp$8.addQueryArgs)("", queryArgs);
+		const { records, totalItems, totalPages, ...rest } = (0, import__wp_global_wp$14.useSelect)((select) => {
 			if (!options.enabled) return {
 				records: EMPTY_ARRAY$2,
 				totalItems: null,
@@ -24045,20 +24143,20 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 		};
 	}
 	function useDeprecatedEntityRecords(kind, name, queryArgs, options) {
-		(0, _wordpress_deprecated.default)(`wp.data.__experimentalUseEntityRecords`, {
+		(0, import__wp_global_wp$5.default)(`wp.data.__experimentalUseEntityRecords`, {
 			alternative: "wp.data.useEntityRecords",
 			since: "6.1"
 		});
 		return useEntityRecords(kind, name, queryArgs, options);
 	}
 	function useEntityRecordsWithPermissions(kind, name, queryArgs = {}, options = { enabled: true }) {
-		const entityConfig = (0, _wordpress_data.useSelect)((select) => select(store).getEntityConfig(kind, name), [kind, name]);
+		const entityConfig = (0, import__wp_global_wp$14.useSelect)((select) => select(store).getEntityConfig(kind, name), [kind, name]);
 		const { records: data, ...ret } = useEntityRecords(kind, name, {
 			...queryArgs,
 			...queryArgs._fields ? { _fields: [.../* @__PURE__ */ new Set([...getNormalizedCommaSeparable(queryArgs._fields) || [], "_links"])].join() } : {}
 		}, options);
-		const ids = (0, _wordpress_element.useMemo)(() => data?.map((record) => record[entityConfig?.key ?? "id"]) ?? [], [data, entityConfig?.key]);
-		const permissions = (0, _wordpress_data.useSelect)((select) => {
+		const ids = (0, import__wp_global_wp$2.useMemo)(() => data?.map((record) => record[entityConfig?.key ?? "id"]) ?? [], [data, entityConfig?.key]);
+		const permissions = (0, import__wp_global_wp$14.useSelect)((select) => {
 			const { getEntityRecordsPermissions } = unlock(select(store));
 			return getEntityRecordsPermissions(kind, name, ids);
 		}, [
@@ -24067,7 +24165,7 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 			name
 		]);
 		return {
-			records: (0, _wordpress_element.useMemo)(() => data?.map((record, index) => ({
+			records: (0, import__wp_global_wp$2.useMemo)(() => data?.map((record, index) => ({
 				...record,
 				permissions: permissions[index]
 			})) ?? [], [data, permissions]),
@@ -24143,8 +24241,8 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 	function useResourcePermissions(resource, id) {
 		const isEntity = typeof resource === "object";
 		const resourceAsString = isEntity ? JSON.stringify(resource) : resource;
-		if (isEntity && typeof id !== "undefined") (0, _wordpress_warning.default)(`When 'resource' is an entity object, passing 'id' as a separate argument isn't supported.`);
-		return (0, _wordpress_data.useSelect)((select) => {
+		if (isEntity && typeof id !== "undefined") (0, import__wp_global_wp$15.default)(`When 'resource' is an entity object, passing 'id' as a separate argument isn't supported.`);
+		return (0, import__wp_global_wp$14.useSelect)((select) => {
 			const hasId = isEntity ? !!resource.id : !!id;
 			const { canUser, getResolutionState } = select(store);
 			const check = (...args) => ({
@@ -24192,7 +24290,7 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 		}, [resourceAsString, id]);
 	}
 	function useDeprecatedResourcePermissions(resource, id) {
-		(0, _wordpress_deprecated.default)(`wp.data.__experimentalUseResourcePermissions`, {
+		(0, import__wp_global_wp$5.default)(`wp.data.__experimentalUseResourcePermissions`, {
 			alternative: "wp.data.useResourcePermissions",
 			since: "6.1"
 		});
@@ -24208,14 +24306,14 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 	* @param name The entity name.
 	*/
 	function useEntityId(kind, name) {
-		return (0, _wordpress_element.useContext)(EntityContext)?.[kind]?.[name];
+		return (0, import__wp_global_wp$2.useContext)(EntityContext)?.[kind]?.[name];
 	}
 
 // packages/core-data/build-module/footnotes/get-rich-text-values-cached.mjs
 	let unlockedApis;
 	const cache$1 = /* @__PURE__ */ new WeakMap();
 	function getRichTextValuesCached(block) {
-		if (!unlockedApis) unlockedApis = unlock(_wordpress_block_editor.privateApis);
+		if (!unlockedApis) unlockedApis = unlock(import__wp_global_wp$12.privateApis);
 		if (!cache$1.has(block)) {
 			const values = unlockedApis.getRichTextValues([block]);
 			cache$1.set(block, values);
@@ -24267,8 +24365,8 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 		let footnotes = [];
 		if (Array.isArray(parsed)) {
 			footnotes = parsed.filter(isFootnote);
-			if (footnotes.length !== parsed.length) (0, _wordpress_warning.default)("Footnotes post meta has items that are not footnotes; ignoring them.");
-		} else (0, _wordpress_warning.default)("Footnotes post meta is not a JSON array; ignoring it.");
+			if (footnotes.length !== parsed.length) (0, import__wp_global_wp$15.default)("Footnotes post meta has items that are not footnotes; ignoring them.");
+		} else (0, import__wp_global_wp$15.default)("Footnotes post meta is not a JSON array; ignoring it.");
 		if (footnotes.map((fn) => fn.id).join("") === newOrder.join("")) return output;
 		const newFootnotes = newOrder.map((fnId) => footnotes.find((fn) => fn.id === fnId) || oldFootnotes[fnId] || {
 			id: fnId,
@@ -24283,18 +24381,18 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 					attributes[key] = value.map(updateAttributes);
 					continue;
 				}
-				if (typeof value !== "string" && !(value instanceof _wordpress_rich_text.RichTextData)) continue;
-				const richTextValue = typeof value === "string" ? _wordpress_rich_text.RichTextData.fromHTMLString(value) : new _wordpress_rich_text.RichTextData(value);
+				if (typeof value !== "string" && !(value instanceof import__wp_global_wp$11.RichTextData)) continue;
+				const richTextValue = typeof value === "string" ? import__wp_global_wp$11.RichTextData.fromHTMLString(value) : new import__wp_global_wp$11.RichTextData(value);
 				let hasFootnotes = false;
 				richTextValue.replacements.forEach((replacement) => {
 					if (replacement.type === "core/footnote") {
 						const id = replacement.attributes["data-fn"];
 						const index = newOrder.indexOf(id);
-						const countValue = (0, _wordpress_rich_text.create)({ html: replacement.innerHTML });
+						const countValue = (0, import__wp_global_wp$11.create)({ html: replacement.innerHTML });
 						countValue.text = String(index + 1);
 						countValue.formats = Array.from({ length: countValue.text.length }, () => countValue.formats[0]);
 						countValue.replacements = Array.from({ length: countValue.text.length }, () => countValue.replacements[0]);
-						replacement.innerHTML = (0, _wordpress_rich_text.toHTMLString)({ value: countValue });
+						replacement.innerHTML = (0, import__wp_global_wp$11.toHTMLString)({ value: countValue });
 						hasFootnotes = true;
 					}
 				});
@@ -24351,7 +24449,7 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 	function useEntityBlockEditor(kind, name, { id: _id } = {}) {
 		const providerId = useEntityId(kind, name);
 		const id = _id ?? providerId;
-		const { content, editedBlocks, meta } = (0, _wordpress_data.useSelect)((select) => {
+		const { content, editedBlocks, meta } = (0, import__wp_global_wp$14.useSelect)((select) => {
 			if (!id) return {};
 			const { getEditedEntityRecord } = select(store);
 			const editedRecord = getEditedEntityRecord(kind, name, id);
@@ -24365,14 +24463,14 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 			name,
 			id
 		]);
-		const { __unstableCreateUndoLevel, editEntityRecord } = (0, _wordpress_data.useDispatch)(store);
-		const blocks = (0, _wordpress_element.useMemo)(() => {
+		const { __unstableCreateUndoLevel, editEntityRecord } = (0, import__wp_global_wp$14.useDispatch)(store);
+		const blocks = (0, import__wp_global_wp$2.useMemo)(() => {
 			if (!id) return;
 			if (editedBlocks) return editedBlocks;
 			if (!content || typeof content !== "string") return EMPTY_ARRAY$1;
 			let _blocks = getCachedBlocks(kind, name, id, content);
 			if (!_blocks) {
-				_blocks = (0, _wordpress_blocks.parse)(content);
+				_blocks = (0, import__wp_global_wp$10.parse)(content);
 				setCachedBlocks(kind, name, id, content, _blocks);
 			}
 			return _blocks;
@@ -24383,12 +24481,12 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 			editedBlocks,
 			content
 		]);
-		const onChange = (0, _wordpress_element.useCallback)((newBlocks, options) => {
+		const onChange = (0, import__wp_global_wp$2.useCallback)((newBlocks, options) => {
 			if (blocks === newBlocks) return __unstableCreateUndoLevel();
 			const { selection, ...rest } = options;
 			const edits = {
 				selection,
-				content: ({ blocks: blocksForSerialization = [] }) => (0, _wordpress_blocks.__unstableSerializeAndClean)(blocksForSerialization),
+				content: ({ blocks: blocksForSerialization = [] }) => (0, import__wp_global_wp$10.__unstableSerializeAndClean)(blocksForSerialization),
 				...updateFootnotesFromMeta(newBlocks, meta)
 			};
 			editEntityRecord(kind, name, id, edits, {
@@ -24406,7 +24504,7 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 		]);
 		return [
 			blocks,
-			(0, _wordpress_element.useCallback)((newBlocks, options) => {
+			(0, import__wp_global_wp$2.useCallback)((newBlocks, options) => {
 				const { selection, ...rest } = options;
 				const edits = {
 					selection,
@@ -24452,12 +24550,12 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 	function useEntityProp(kind, name, prop, _id) {
 		const providerId = useEntityId(kind, name);
 		const id = _id ?? providerId;
-		const context = (0, _wordpress_element.useContext)(EntityContext);
+		const context = (0, import__wp_global_wp$2.useContext)(EntityContext);
 		const providedRevision = String(id) === String(providerId) ? context?.revision?.[kind]?.[name] : void 0;
 		const revisionRecord = typeof providedRevision === "object" ? providedRevision : void 0;
 		const revisionId = revisionRecord ? void 0 : providedRevision;
 		const isRevision = !!(revisionRecord || revisionId);
-		const { value, fullValue } = (0, _wordpress_data.useSelect)((select) => {
+		const { value, fullValue } = (0, import__wp_global_wp$14.useSelect)((select) => {
 			if (revisionRecord ? prop in revisionRecord : revisionId) {
 				const propValue = (revisionRecord ?? select(store).getRevision(kind, name, id, revisionId, REVISION_QUERY))?.[prop];
 				if (propValue === void 0) return {};
@@ -24481,10 +24579,10 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 			revisionId,
 			revisionRecord
 		]);
-		const { editEntityRecord } = (0, _wordpress_data.useDispatch)(store);
+		const { editEntityRecord } = (0, import__wp_global_wp$14.useDispatch)(store);
 		return [
 			value,
-			(0, _wordpress_element.useCallback)((newValue) => {
+			(0, import__wp_global_wp$2.useCallback)((newValue) => {
 				if (isRevision) return;
 				editEntityRecord(kind, name, id, { [prop]: newValue });
 			}, [
@@ -24525,8 +24623,8 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 		};
 	}
 	function usePostEditorAwarenessState(postId, postType) {
-		const [state, setState] = (0, _wordpress_element.useState)(defaultState);
-		(0, _wordpress_element.useEffect)(() => {
+		const [state, setState] = (0, import__wp_global_wp$2.useState)(defaultState);
+		(0, import__wp_global_wp$2.useEffect)(() => {
 			if (null === postId || null === postType) {
 				setState(defaultState);
 				return;
@@ -24566,7 +24664,7 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 	function useResolvedSelection(postId, postType) {
 		const blocks = usePostContentBlocks();
 		const awarenessState = usePostEditorAwarenessState(postId, postType);
-		return (0, _wordpress_element.useCallback)((selection) => awarenessState.resolveSelection(selection, blocks), [blocks, awarenessState]);
+		return (0, import__wp_global_wp$2.useCallback)((selection) => awarenessState.resolveSelection(selection, blocks), [blocks, awarenessState]);
 	}
 	/**
 	* Hook that subscribes to the CRDT state map and returns the most recent
@@ -24577,8 +24675,8 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 	* @param postType The type of the post.
 	*/
 	function useLastPostSave(postId, postType) {
-		const [lastSave, setLastSave] = (0, _wordpress_element.useState)(null);
-		(0, _wordpress_element.useEffect)(() => {
+		const [lastSave, setLastSave] = (0, import__wp_global_wp$2.useState)(null);
+		(0, import__wp_global_wp$2.useEffect)(() => {
 			if (null === postId || null === postType) {
 				setLastSave(null);
 				return;
@@ -24628,8 +24726,8 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 	*/
 	function useOnCollaboratorJoin(postId, postType, callback) {
 		const { activeCollaborators } = usePostEditorAwarenessState(postId, postType);
-		const prevCollaborators = (0, _wordpress_compose.usePrevious)(activeCollaborators);
-		(0, _wordpress_element.useEffect)(() => {
+		const prevCollaborators = (0, import__wp_global_wp$7.usePrevious)(activeCollaborators);
+		(0, import__wp_global_wp$2.useEffect)(() => {
 			if (!prevCollaborators || prevCollaborators.length === 0) return;
 			const prevMap = new Map(prevCollaborators.map((collaborator) => [collaborator.clientId, collaborator]));
 			const me = activeCollaborators.find((collaborator) => collaborator.isMe);
@@ -24653,8 +24751,8 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 	*/
 	function useOnCollaboratorLeave(postId, postType, callback) {
 		const { activeCollaborators } = usePostEditorAwarenessState(postId, postType);
-		const prevCollaborators = (0, _wordpress_compose.usePrevious)(activeCollaborators);
-		(0, _wordpress_element.useEffect)(() => {
+		const prevCollaborators = (0, import__wp_global_wp$7.usePrevious)(activeCollaborators);
+		(0, import__wp_global_wp$2.useEffect)(() => {
 			if (!prevCollaborators || prevCollaborators.length === 0) return;
 			const newMap = new Map(activeCollaborators.map((collaborator) => [collaborator.clientId, collaborator]));
 			for (const prevCollab of prevCollaborators) {
@@ -24681,8 +24779,8 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 	function useOnPostSave(postId, postType, callback) {
 		const { activeCollaborators } = usePostEditorAwarenessState(postId, postType);
 		const lastPostSave = useLastPostSave(postId, postType);
-		const prevPostSave = (0, _wordpress_compose.usePrevious)(lastPostSave);
-		(0, _wordpress_element.useEffect)(() => {
+		const prevPostSave = (0, import__wp_global_wp$7.usePrevious)(lastPostSave);
+		(0, import__wp_global_wp$2.useEffect)(() => {
 			if (!lastPostSave) return;
 			if (prevPostSave && lastPostSave.savedAt === prevPostSave.savedAt) return;
 			const saver = activeCollaborators.find((collaborator) => collaborator.clientId === lastPostSave.savedByClientId && !collaborator.isMe);
@@ -24696,79 +24794,85 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 		]);
 	}
 
+// \0wp-global:wp.primitives
+	var require__wp_global_wp$1 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+		module.exports = window.wp.primitives;
+	}));
+
 // packages/icons/build-module/library/footer.mjs
-	var footer_default = /* @__PURE__ */ (0, react_jsx_runtime.jsxs)(_wordpress_primitives.SVG, {
+	var import__wp_global_wp$1 = require__wp_global_wp$1();
+	var footer_default = /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(import__wp_global_wp$1.SVG, {
 		xmlns: "http://www.w3.org/2000/svg",
 		viewBox: "0 0 24 24",
 		style: { fill: "none" },
 		stroke: "currentColor",
 		strokeWidth: "1.5",
-		children: [/* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_primitives.Path, { d: "M9.75 4.75H18C18.6904 4.75 19.25 5.30964 19.25 6V14.25M9.75 4.75H6C5.30964 4.75 4.75 5.30964 4.75 6V14.25M9.75 4.75V14.25M19.25 14.25V18C19.25 18.6904 18.6904 19.25 18 19.25H6C5.30964 19.25 4.75 18.6904 4.75 18V14.25M19.25 14.25H9.75M9.75 14.25H4.75" }), /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_primitives.Path, {
+		children: [/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$1.Path, { d: "M9.75 4.75H18C18.6904 4.75 19.25 5.30964 19.25 6V14.25M9.75 4.75H6C5.30964 4.75 4.75 5.30964 4.75 6V14.25M9.75 4.75V14.25M19.25 14.25V18C19.25 18.6904 18.6904 19.25 18 19.25H6C5.30964 19.25 4.75 18.6904 4.75 18V14.25M19.25 14.25H9.75M9.75 14.25H4.75" }), /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$1.Path, {
 			d: "M19.25 15.5V18C19.25 18.6904 18.6904 19.25 18 19.25H6C5.30964 19.25 4.75 18.6904 4.75 18V15.5C4.75 14.8096 5.30964 14.25 6 14.25H18C18.6904 14.25 19.25 14.8096 19.25 15.5Z",
 			fill: "currentColor"
 		})]
 	});
 
 // packages/icons/build-module/library/header.mjs
-	var header_default = /* @__PURE__ */ (0, react_jsx_runtime.jsxs)(_wordpress_primitives.SVG, {
+	var header_default = /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(import__wp_global_wp$1.SVG, {
 		xmlns: "http://www.w3.org/2000/svg",
 		viewBox: "0 0 24 24",
 		style: { fill: "none" },
 		stroke: "currentColor",
 		strokeWidth: "1.5",
-		children: [/* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_primitives.Path, { d: "M9.75 19.25H18C18.6904 19.25 19.25 18.6904 19.25 18V9.75M9.75 19.25H6C5.30964 19.25 4.75 18.6904 4.75 18V9.75M9.75 19.25V9.75M19.25 9.75V6C19.25 5.30964 18.6904 4.75 18 4.75H6C5.30964 4.75 4.75 5.30964 4.75 6V9.75M19.25 9.75H9.75M9.75 9.75H4.75" }), /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_primitives.Path, {
+		children: [/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$1.Path, { d: "M9.75 19.25H18C18.6904 19.25 19.25 18.6904 19.25 18V9.75M9.75 19.25H6C5.30964 19.25 4.75 18.6904 4.75 18V9.75M9.75 19.25V9.75M19.25 9.75V6C19.25 5.30964 18.6904 4.75 18 4.75H6C5.30964 4.75 4.75 5.30964 4.75 6V9.75M19.25 9.75H9.75M9.75 9.75H4.75" }), /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$1.Path, {
 			d: "M19.25 8.5V6C19.25 5.30964 18.6904 4.75 18 4.75H6C5.30964 4.75 4.75 5.30964 4.75 6V8.5C4.75 9.19036 5.30964 9.75 6 9.75H18C18.6904 9.75 19.25 9.19036 19.25 8.5Z",
 			fill: "currentColor"
 		})]
 	});
 
 // packages/icons/build-module/library/layout.mjs
-	var layout_default = /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_primitives.SVG, {
+	var layout_default = /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$1.SVG, {
 		xmlns: "http://www.w3.org/2000/svg",
 		viewBox: "0 0 24 24",
 		style: { fill: "none" },
 		stroke: "currentColor",
 		strokeWidth: "1.5",
-		children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_primitives.Path, { d: "M9.75 19.25H18C18.6904 19.25 19.25 18.6904 19.25 18V9.75M9.75 19.25H6C5.30964 19.25 4.75 18.6904 4.75 18V9.75M9.75 19.25V9.75M19.25 9.75V6C19.25 5.30964 18.6904 4.75 18 4.75H6C5.30964 4.75 4.75 5.30964 4.75 6V9.75M19.25 9.75H9.75M9.75 9.75H4.75" })
+		children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$1.Path, { d: "M9.75 19.25H18C18.6904 19.25 19.25 18.6904 19.25 18V9.75M9.75 19.25H6C5.30964 19.25 4.75 18.6904 4.75 18V9.75M9.75 19.25V9.75M19.25 9.75V6C19.25 5.30964 18.6904 4.75 18 4.75H6C5.30964 4.75 4.75 5.30964 4.75 6V9.75M19.25 9.75H9.75M9.75 9.75H4.75" })
 	});
 
 // packages/icons/build-module/library/navigation-overlay.mjs
-	var navigation_overlay_default = /* @__PURE__ */ (0, react_jsx_runtime.jsxs)(_wordpress_primitives.SVG, {
+	var navigation_overlay_default = /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(import__wp_global_wp$1.SVG, {
 		xmlns: "http://www.w3.org/2000/svg",
 		viewBox: "0 0 24 24",
 		style: { fill: "none" },
 		stroke: "currentColor",
 		strokeWidth: "1.5",
-		children: [/* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_primitives.Path, { d: "M4.75 9.25V16C4.75 16.6904 5.30964 17.25 6 17.25H8M4.75 9.25V6C4.75 5.30964 5.30964 4.75 6 4.75H16C16.6904 4.75 17.25 5.30964 17.25 6V8M4.75 9.25H8" }), /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_primitives.Path, {
+		children: [/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$1.Path, { d: "M4.75 9.25V16C4.75 16.6904 5.30964 17.25 6 17.25H8M4.75 9.25V6C4.75 5.30964 5.30964 4.75 6 4.75H16C16.6904 4.75 17.25 5.30964 17.25 6V8M4.75 9.25H8" }), /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$1.Path, {
 			d: "M10.75 11.25C10.75 10.9739 10.9739 10.75 11.25 10.75H18.75C19.0261 10.75 19.25 10.9739 19.25 11.25V18.75C19.25 19.0261 19.0261 19.25 18.75 19.25H11.25C10.9739 19.25 10.75 19.0261 10.75 18.75V11.25Z",
 			fill: "currentColor"
 		})]
 	});
 
 // packages/icons/build-module/library/sidebar.mjs
-	var sidebar_default = /* @__PURE__ */ (0, react_jsx_runtime.jsxs)(_wordpress_primitives.SVG, {
+	var sidebar_default = /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(import__wp_global_wp$1.SVG, {
 		xmlns: "http://www.w3.org/2000/svg",
 		viewBox: "0 0 24 24",
 		style: { fill: "none" },
 		stroke: "currentColor",
 		strokeWidth: "1.5",
-		children: [/* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_primitives.Path, { d: "M9.75 19.25H18C18.6904 19.25 19.25 18.6904 19.25 18V9.75M9.75 19.25H6C5.30964 19.25 4.75 18.6904 4.75 18V9.75M9.75 19.25V9.75M19.25 9.75V6C19.25 5.30964 18.6904 4.75 18 4.75H6C5.30964 4.75 4.75 5.30964 4.75 6V9.75M19.25 9.75H9.75M9.75 9.75H4.75" }), /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_primitives.Path, {
+		children: [/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$1.Path, { d: "M9.75 19.25H18C18.6904 19.25 19.25 18.6904 19.25 18V9.75M9.75 19.25H6C5.30964 19.25 4.75 18.6904 4.75 18V9.75M9.75 19.25V9.75M19.25 9.75V6C19.25 5.30964 18.6904 4.75 18 4.75H6C5.30964 4.75 4.75 5.30964 4.75 6V9.75M19.25 9.75H9.75M9.75 9.75H4.75" }), /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$1.Path, {
 			d: "M6 19.25H9.75V9.75H4.75V18C4.75 18.6904 5.30964 19.25 6 19.25Z",
 			fill: "currentColor"
 		})]
 	});
 
 // packages/icons/build-module/library/symbol-filled.mjs
-	var symbol_filled_default = /* @__PURE__ */ (0, react_jsx_runtime.jsxs)(_wordpress_primitives.SVG, {
+	var symbol_filled_default = /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(import__wp_global_wp$1.SVG, {
 		xmlns: "http://www.w3.org/2000/svg",
 		viewBox: "0 0 24 24",
 		style: { fill: "none" },
 		stroke: "currentColor",
 		strokeWidth: "1.5",
-		children: [/* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_primitives.Path, {
+		children: [/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$1.Path, {
 			d: "M15.2071 6.20711L20.2929 11.2929C20.6834 11.6834 20.6834 12.3166 20.2929 12.7071L15.2071 17.7929C14.8166 18.1834 14.1834 18.1834 13.7929 17.7929L8.70711 12.7071C8.31658 12.3166 8.31658 11.6834 8.70711 11.2929L13.7929 6.20711C14.1834 5.81658 14.8166 5.81658 15.2071 6.20711Z",
 			fill: "currentColor"
-		}), /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_primitives.Path, { d: "M9.5 5.5L3.70711 11.2929C3.31658 11.6834 3.31658 12.3166 3.70711 12.7071L9.5 18.5" })]
+		}), /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$1.Path, { d: "M9.5 5.5L3.70711 11.2929C3.31658 11.6834 3.31658 12.3166 3.70711 12.7071L9.5 18.5" })]
 	});
 
 // packages/core-data/build-module/utils/get-template-part-icon.mjs
@@ -24828,6 +24932,11 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 		for (var e, t, f = 0, n = "", o = arguments.length; f < o; f++) (e = arguments[f]) && (t = r(e)) && (n && (n += " "), n += t);
 		return n;
 	}
+
+// \0wp-global:wp.components
+	var require__wp_global_wp = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+		module.exports = window.wp.components;
+	}));
 
 // node_modules/.store/memize@2.1.1-roXbtpG2bis3Lggp7SQpAA/node_modules/memize/dist/index.js
 /**
@@ -24924,32 +25033,32 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 	const globalStylesChangesCache = /* @__PURE__ */ new Map();
 	const EMPTY_ARRAY = [];
 	const translationMap = {
-		caption: (0, _wordpress_i18n.__)("Caption"),
-		link: (0, _wordpress_i18n.__)("Link"),
-		button: (0, _wordpress_i18n.__)("Button"),
-		heading: (0, _wordpress_i18n.__)("Heading"),
-		h1: (0, _wordpress_i18n.__)("H1"),
-		h2: (0, _wordpress_i18n.__)("H2"),
-		h3: (0, _wordpress_i18n.__)("H3"),
-		h4: (0, _wordpress_i18n.__)("H4"),
-		h5: (0, _wordpress_i18n.__)("H5"),
-		h6: (0, _wordpress_i18n.__)("H6"),
-		"settings.color": (0, _wordpress_i18n.__)("Color"),
-		"settings.typography": (0, _wordpress_i18n.__)("Typography"),
-		"settings.shadow": (0, _wordpress_i18n.__)("Shadow"),
-		"settings.layout": (0, _wordpress_i18n.__)("Layout"),
-		"styles.color": (0, _wordpress_i18n.__)("Colors"),
-		"styles.spacing": (0, _wordpress_i18n.__)("Spacing"),
-		"styles.background": (0, _wordpress_i18n.__)("Background"),
-		"styles.typography": (0, _wordpress_i18n.__)("Typography"),
-		"styles.border": (0, _wordpress_i18n.__)("Border"),
-		"styles.shadow": (0, _wordpress_i18n.__)("Shadow"),
-		"styles.outline": (0, _wordpress_i18n.__)("Outline"),
-		"styles.filter": (0, _wordpress_i18n.__)("Filter"),
-		"styles.dimensions": (0, _wordpress_i18n.__)("Dimensions"),
-		"styles.transform": (0, _wordpress_i18n._x)("Transform", "Visual transform styles such as rotate, move and scale")
+		caption: (0, import__wp_global_wp$9.__)("Caption"),
+		link: (0, import__wp_global_wp$9.__)("Link"),
+		button: (0, import__wp_global_wp$9.__)("Button"),
+		heading: (0, import__wp_global_wp$9.__)("Heading"),
+		h1: (0, import__wp_global_wp$9.__)("H1"),
+		h2: (0, import__wp_global_wp$9.__)("H2"),
+		h3: (0, import__wp_global_wp$9.__)("H3"),
+		h4: (0, import__wp_global_wp$9.__)("H4"),
+		h5: (0, import__wp_global_wp$9.__)("H5"),
+		h6: (0, import__wp_global_wp$9.__)("H6"),
+		"settings.color": (0, import__wp_global_wp$9.__)("Color"),
+		"settings.typography": (0, import__wp_global_wp$9.__)("Typography"),
+		"settings.shadow": (0, import__wp_global_wp$9.__)("Shadow"),
+		"settings.layout": (0, import__wp_global_wp$9.__)("Layout"),
+		"styles.color": (0, import__wp_global_wp$9.__)("Colors"),
+		"styles.spacing": (0, import__wp_global_wp$9.__)("Spacing"),
+		"styles.background": (0, import__wp_global_wp$9.__)("Background"),
+		"styles.typography": (0, import__wp_global_wp$9.__)("Typography"),
+		"styles.border": (0, import__wp_global_wp$9.__)("Border"),
+		"styles.shadow": (0, import__wp_global_wp$9.__)("Shadow"),
+		"styles.outline": (0, import__wp_global_wp$9.__)("Outline"),
+		"styles.filter": (0, import__wp_global_wp$9.__)("Filter"),
+		"styles.dimensions": (0, import__wp_global_wp$9.__)("Dimensions"),
+		"styles.transform": (0, import__wp_global_wp$9._x)("Transform", "Visual transform styles such as rotate, move and scale")
 	};
-	const getBlockNames = memize(() => (0, _wordpress_blocks.getBlockTypes)().reduce((accumulator, { name, title }) => {
+	const getBlockNames = memize(() => (0, import__wp_global_wp$10.getBlockTypes)().reduce((accumulator, { name, title }) => {
 		accumulator[name] = title;
 		return accumulator;
 	}, {}));
@@ -25066,32 +25175,32 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 				const changeValuesLength = changeValues.length;
 				const joinedChangesValue = changeValues.join(
 					/** translators: Used between list items, there is a space after the comma. */
-					(0, _wordpress_i18n.__)(", ")
+					(0, import__wp_global_wp$9.__)(", ")
 				);
 				switch (key) {
-					case "blocks": return (0, _wordpress_i18n.sprintf)(
+					case "blocks": return (0, import__wp_global_wp$9.sprintf)(
 						/** translators: %s: a list of block names separated by a comma. */
-						(0, _wordpress_i18n._n)("%s block.", "%s blocks.", changeValuesLength),
+						(0, import__wp_global_wp$9._n)("%s block.", "%s blocks.", changeValuesLength),
 						joinedChangesValue
 					);
-					case "elements": return (0, _wordpress_i18n.sprintf)(
+					case "elements": return (0, import__wp_global_wp$9.sprintf)(
 						/** translators: %s: a list of element names separated by a comma. */
-						(0, _wordpress_i18n._n)("%s element.", "%s elements.", changeValuesLength),
+						(0, import__wp_global_wp$9._n)("%s element.", "%s elements.", changeValuesLength),
 						joinedChangesValue
 					);
-					case "settings": return (0, _wordpress_i18n.sprintf)(
+					case "settings": return (0, import__wp_global_wp$9.sprintf)(
 						/** translators: %s: a list of theme.json setting labels separated by a comma. */
-						(0, _wordpress_i18n.__)("%s settings."),
+						(0, import__wp_global_wp$9.__)("%s settings."),
 						joinedChangesValue
 					);
-					case "styles": return (0, _wordpress_i18n.sprintf)(
+					case "styles": return (0, import__wp_global_wp$9.sprintf)(
 						/** translators: %s: a list of theme.json top-level styles labels separated by a comma. */
-						(0, _wordpress_i18n.__)("%s styles."),
+						(0, import__wp_global_wp$9.__)("%s styles."),
 						joinedChangesValue
 					);
-					default: return (0, _wordpress_i18n.sprintf)(
+					default: return (0, import__wp_global_wp$9.sprintf)(
 						/** translators: %s: a list of global styles changes separated by a comma. */
-						(0, _wordpress_i18n.__)("%s."),
+						(0, import__wp_global_wp$9.__)("%s."),
 						joinedChangesValue
 					);
 				}
@@ -25101,9 +25210,10 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 	}
 
 // packages/core-data/build-module/components/entities-saved-states/entity-record-item.mjs
+	var import__wp_global_wp = require__wp_global_wp();
 	function EntityRecordItem({ record, checked, onChange }) {
 		const { name, kind, title, key } = record;
-		const { entityRecordTitle } = (0, _wordpress_data.useSelect)((select) => {
+		const { entityRecordTitle } = (0, import__wp_global_wp$14.useSelect)((select) => {
 			if ("postType" !== kind || "wp_template" !== name) return { entityRecordTitle: title };
 			const template = select(store).getEditedEntityRecord(kind, name, key);
 			const { default_template_types: templateTypes = [] } = select(store).getCurrentTheme() ?? {};
@@ -25117,8 +25227,8 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 			title,
 			key
 		]);
-		return /* @__PURE__ */ (0, react_jsx_runtime.jsx)(react_jsx_runtime.Fragment, { children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.PanelRow, { children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.CheckboxControl, {
-			label: (0, _wordpress_html_entities.decodeEntities)(entityRecordTitle) || (0, _wordpress_i18n.__)("Untitled"),
+		return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_ReactJSXRuntime.Fragment, { children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp.PanelRow, { children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp.CheckboxControl, {
+			label: (0, import__wp_global_wp$4.decodeEntities)(entityRecordTitle) || (0, import__wp_global_wp$9.__)("Untitled"),
 			checked,
 			onChange,
 			className: "entities-saved-states__change-control"
@@ -25128,14 +25238,14 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 // packages/core-data/build-module/components/entities-saved-states/entity-type-list.mjs
 	function getEntityDescription(entity, count) {
 		switch (entity) {
-			case "site": return 1 === count ? (0, _wordpress_i18n.__)("This change will affect your whole site.") : (0, _wordpress_i18n.__)("These changes will affect your whole site.");
-			case "wp_template": return (0, _wordpress_i18n.__)("This change will affect other parts of your site that use this template.");
+			case "site": return 1 === count ? (0, import__wp_global_wp$9.__)("This change will affect your whole site.") : (0, import__wp_global_wp$9.__)("These changes will affect your whole site.");
+			case "wp_template": return (0, import__wp_global_wp$9.__)("This change will affect other parts of your site that use this template.");
 			case "page":
-			case "post": return (0, _wordpress_i18n.__)("The following has been modified.");
+			case "post": return (0, import__wp_global_wp$9.__)("The following has been modified.");
 		}
 	}
 	function GlobalStylesDescription({ record }) {
-		const { editedRecord, savedRecord } = (0, _wordpress_data.useSelect)((select) => {
+		const { editedRecord, savedRecord } = (0, import__wp_global_wp$14.useSelect)((select) => {
 			const { getEditedEntityRecord, getEntityRecord } = select(store);
 			return {
 				editedRecord: getEditedEntityRecord(record.kind, record.name, record.key),
@@ -25147,38 +25257,38 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 			record.key
 		]);
 		const globalStylesChanges = getGlobalStylesChanges(editedRecord, savedRecord, { maxResults: 10 });
-		return globalStylesChanges.length ? /* @__PURE__ */ (0, react_jsx_runtime.jsx)("ul", {
+		return globalStylesChanges.length ? /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("ul", {
 			className: "entities-saved-states__changes",
-			children: globalStylesChanges.map((change) => /* @__PURE__ */ (0, react_jsx_runtime.jsx)("li", { children: change }, change))
+			children: globalStylesChanges.map((change) => /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("li", { children: change }, change))
 		}) : null;
 	}
 	function EntityDescription({ record, count }) {
 		if ("globalStyles" === record?.name) return null;
 		const description = getEntityDescription(record?.name, count);
-		return description ? /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.PanelRow, { children: description }) : null;
+		return description ? /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp.PanelRow, { children: description }) : null;
 	}
 	function EntityTypeList({ list, unselectedEntities, setUnselectedEntities }) {
 		const count = list.length;
 		const firstRecord = list[0];
-		let entityLabel = (0, _wordpress_data.useSelect)((select) => select(store).getEntityConfig(firstRecord.kind, firstRecord.name), [firstRecord.kind, firstRecord.name]).label;
-		if (firstRecord?.name === "wp_template_part") entityLabel = 1 === count ? (0, _wordpress_i18n.__)("Template Part") : (0, _wordpress_i18n.__)("Template Parts");
-		return /* @__PURE__ */ (0, react_jsx_runtime.jsxs)(_wordpress_components.PanelBody, {
+		let entityLabel = (0, import__wp_global_wp$14.useSelect)((select) => select(store).getEntityConfig(firstRecord.kind, firstRecord.name), [firstRecord.kind, firstRecord.name]).label;
+		if (firstRecord?.name === "wp_template_part") entityLabel = 1 === count ? (0, import__wp_global_wp$9.__)("Template Part") : (0, import__wp_global_wp$9.__)("Template Parts");
+		return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(import__wp_global_wp.PanelBody, {
 			title: entityLabel,
 			initialOpen: true,
 			className: "entities-saved-states__panel-body",
 			children: [
-				/* @__PURE__ */ (0, react_jsx_runtime.jsx)(EntityDescription, {
+				/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(EntityDescription, {
 					record: firstRecord,
 					count
 				}),
 				list.map((record) => {
-					return /* @__PURE__ */ (0, react_jsx_runtime.jsx)(EntityRecordItem, {
+					return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(EntityRecordItem, {
 						record,
 						checked: !unselectedEntities.some((elt) => elt.kind === record.kind && elt.name === record.name && elt.key === record.key && elt.property === record.property),
 						onChange: (value) => setUnselectedEntities(record, value)
 					}, record.key || record.property);
 				}),
-				"globalStyles" === firstRecord?.name && /* @__PURE__ */ (0, react_jsx_runtime.jsx)(GlobalStylesDescription, { record: firstRecord })
+				"globalStyles" === firstRecord?.name && /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(GlobalStylesDescription, { record: firstRecord })
 			]
 		});
 	}
@@ -25194,7 +25304,7 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 	*   - unselectedEntities: An array of unselected entities.
 	*/
 	const useIsDirty = () => {
-		const { editedEntities, siteEdits, siteEntityConfig } = (0, _wordpress_data.useSelect)((select) => {
+		const { editedEntities, siteEdits, siteEntityConfig } = (0, import__wp_global_wp$14.useSelect)((select) => {
 			const { __experimentalGetDirtyEntityRecords, getEntityRecordEdits, getEntityConfig } = select(store);
 			return {
 				editedEntities: __experimentalGetDirtyEntityRecords(),
@@ -25202,7 +25312,7 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 				siteEntityConfig: getEntityConfig("root", "site")
 			};
 		}, []);
-		const dirtyEntityRecords = (0, _wordpress_element.useMemo)(() => {
+		const dirtyEntityRecords = (0, import__wp_global_wp$2.useMemo)(() => {
 			const editedEntitiesWithoutSite = editedEntities.filter((record) => !(record.kind === "root" && record.name === "site"));
 			const siteEntityLabels = siteEntityConfig?.meta?.labels ?? {};
 			const { title: siteTitleEdit, description: siteDescriptionEdit, site_logo: siteLogoEdit, site_icon: siteIconEdit, ...otherSiteEdits } = siteEdits ?? {};
@@ -25224,7 +25334,7 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 			siteEdits,
 			siteEntityConfig
 		]);
-		const [unselectedEntities, _setUnselectedEntities] = (0, _wordpress_element.useState)([]);
+		const [unselectedEntities, _setUnselectedEntities] = (0, import__wp_global_wp$2.useState)([]);
 		const setUnselectedEntities = ({ kind, name, key, property }, checked) => {
 			if (checked) _setUnselectedEntities(unselectedEntities.filter((elt) => elt.kind !== kind || elt.name !== name || elt.key !== key || elt.property !== property));
 			else _setUnselectedEntities([...unselectedEntities, {
@@ -25255,7 +25365,7 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 	*/
 	function EntitiesSavedStates({ close, renderDialog, variant }) {
 		const isDirtyProps = useIsDirty();
-		return /* @__PURE__ */ (0, react_jsx_runtime.jsx)(EntitiesSavedStatesExtensible, {
+		return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(EntitiesSavedStatesExtensible, {
 			close,
 			renderDialog,
 			variant,
@@ -25281,9 +25391,9 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 	*
 	* @return The rendered component.
 	*/
-	function EntitiesSavedStatesExtensible({ additionalPrompt = void 0, close, onSave = void 0, saveEnabled: saveEnabledProp = void 0, saveLabel = (0, _wordpress_i18n.__)("Save"), renderDialog, dirtyEntityRecords, isDirty, setUnselectedEntities, unselectedEntities, variant = "default", successNoticeContent }) {
-		const saveButtonRef = (0, _wordpress_element.useRef)(void 0);
-		const { saveDirtyEntities } = unlock((0, _wordpress_data.useDispatch)(store));
+	function EntitiesSavedStatesExtensible({ additionalPrompt = void 0, close, onSave = void 0, saveEnabled: saveEnabledProp = void 0, saveLabel = (0, import__wp_global_wp$9.__)("Save"), renderDialog, dirtyEntityRecords, isDirty, setUnselectedEntities, unselectedEntities, variant = "default", successNoticeContent }) {
+		const saveButtonRef = (0, import__wp_global_wp$2.useRef)(void 0);
+		const { saveDirtyEntities } = unlock((0, import__wp_global_wp$14.useDispatch)(store));
 		const { site: siteSavables, wp_template: templateSavables, wp_template_part: templatePartSavables, ...contentSavables } = dirtyEntityRecords.reduce((acc, record) => {
 			const { name } = record;
 			if (!acc[name]) acc[name] = [];
@@ -25297,22 +25407,22 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 			...Object.values(contentSavables)
 		].filter(Array.isArray);
 		const saveEnabled = saveEnabledProp ?? isDirty;
-		const dismissPanel = (0, _wordpress_element.useCallback)(() => close(), [close]);
-		const [saveDialogRef, saveDialogProps] = (0, _wordpress_compose.__experimentalUseDialog)({ onClose: () => dismissPanel() });
-		const dialogLabelId = (0, _wordpress_compose.useInstanceId)(EntitiesSavedStatesExtensible, "entities-saved-states__panel-label");
-		const dialogDescriptionId = (0, _wordpress_compose.useInstanceId)(EntitiesSavedStatesExtensible, "entities-saved-states__panel-description");
-		const selectItemsToSaveDescription = !!dirtyEntityRecords.length ? (0, _wordpress_i18n.__)("Select the items you want to save.") : void 0;
+		const dismissPanel = (0, import__wp_global_wp$2.useCallback)(() => close(), [close]);
+		const [saveDialogRef, saveDialogProps] = (0, import__wp_global_wp$7.__experimentalUseDialog)({ onClose: () => dismissPanel() });
+		const dialogLabelId = (0, import__wp_global_wp$7.useInstanceId)(EntitiesSavedStatesExtensible, "entities-saved-states__panel-label");
+		const dialogDescriptionId = (0, import__wp_global_wp$7.useInstanceId)(EntitiesSavedStatesExtensible, "entities-saved-states__panel-description");
+		const selectItemsToSaveDescription = !!dirtyEntityRecords.length ? (0, import__wp_global_wp$9.__)("Select the items you want to save.") : void 0;
 		const isInline = variant === "inline";
-		const actionButtons = /* @__PURE__ */ (0, react_jsx_runtime.jsxs)(react_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.FlexItem, {
+		const actionButtons = /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(import__wp_global_ReactJSXRuntime.Fragment, { children: [/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp.FlexItem, {
 			isBlock: isInline ? false : true,
-			as: _wordpress_components.Button,
+			as: import__wp_global_wp.Button,
 			variant: isInline ? "tertiary" : "secondary",
 			size: isInline ? void 0 : "compact",
 			onClick: dismissPanel,
-			children: (0, _wordpress_i18n.__)("Cancel")
-		}), /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.FlexItem, {
+			children: (0, import__wp_global_wp$9.__)("Cancel")
+		}), /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp.FlexItem, {
 			isBlock: isInline ? false : true,
-			as: _wordpress_components.Button,
+			as: import__wp_global_wp.Button,
 			ref: saveButtonRef,
 			variant: "primary",
 			size: isInline ? void 0 : "compact",
@@ -25328,7 +25438,7 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 			className: "entities-saved-states__save-button",
 			children: saveLabel
 		})] });
-		return /* @__PURE__ */ (0, react_jsx_runtime.jsxs)("div", {
+		return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)("div", {
 			ref: renderDialog ? saveDialogRef : void 0,
 			...renderDialog && saveDialogProps,
 			className: clsx("entities-saved-states__panel", { "is-inline": isInline }),
@@ -25336,40 +25446,40 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 			"aria-labelledby": renderDialog ? dialogLabelId : void 0,
 			"aria-describedby": renderDialog ? dialogDescriptionId : void 0,
 			children: [
-				!isInline && /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.Flex, {
+				!isInline && /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp.Flex, {
 					className: "entities-saved-states__panel-header",
 					gap: 2,
 					children: actionButtons
 				}),
-				/* @__PURE__ */ (0, react_jsx_runtime.jsxs)("div", {
+				/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)("div", {
 					className: "entities-saved-states__text-prompt",
-					children: [/* @__PURE__ */ (0, react_jsx_runtime.jsx)("div", {
+					children: [/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("div", {
 						className: "entities-saved-states__text-prompt--header-wrapper",
-						children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)("strong", {
+						children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("strong", {
 							id: renderDialog ? dialogLabelId : void 0,
 							className: "entities-saved-states__text-prompt--header",
-							children: (0, _wordpress_i18n.__)("Are you ready to save?")
+							children: (0, import__wp_global_wp$9.__)("Are you ready to save?")
 						})
-					}), /* @__PURE__ */ (0, react_jsx_runtime.jsxs)("div", {
+					}), /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)("div", {
 						id: renderDialog ? dialogDescriptionId : void 0,
-						children: [additionalPrompt, /* @__PURE__ */ (0, react_jsx_runtime.jsx)("p", {
+						children: [additionalPrompt, /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("p", {
 							className: "entities-saved-states__text-prompt--changes-count",
-							children: isDirty ? (0, _wordpress_element.createInterpolateElement)((0, _wordpress_i18n.sprintf)(
+							children: isDirty ? (0, import__wp_global_wp$2.createInterpolateElement)((0, import__wp_global_wp$9.sprintf)(
 								/** translators: %d: number of site changes waiting to be saved. */
-								(0, _wordpress_i18n._n)("There is <strong>%d site change</strong> waiting to be saved.", "There are <strong>%d site changes</strong> waiting to be saved.", dirtyEntityRecords.length),
+								(0, import__wp_global_wp$9._n)("There is <strong>%d site change</strong> waiting to be saved.", "There are <strong>%d site changes</strong> waiting to be saved.", dirtyEntityRecords.length),
 								dirtyEntityRecords.length
-							), { strong: /* @__PURE__ */ (0, react_jsx_runtime.jsx)("strong", {}) }) : selectItemsToSaveDescription
+							), { strong: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("strong", {}) }) : selectItemsToSaveDescription
 						})]
 					})]
 				}),
 				sortedPartitionedSavables.map((list) => {
-					return /* @__PURE__ */ (0, react_jsx_runtime.jsx)(EntityTypeList, {
+					return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(EntityTypeList, {
 						list,
 						unselectedEntities,
 						setUnselectedEntities
 					}, list[0].name);
 				}),
-				isInline && /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_components.Flex, {
+				isInline && /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp.Flex, {
 					direction: "row",
 					justify: "flex-end",
 					className: "entities-saved-states__panel-footer",
@@ -25387,8 +25497,8 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 	* @return The component.
 	*/
 	function UnsavedChangesWarning() {
-		const { __experimentalGetDirtyEntityRecords } = (0, _wordpress_data.useSelect)(store);
-		(0, _wordpress_element.useEffect)(() => {
+		const { __experimentalGetDirtyEntityRecords } = (0, import__wp_global_wp$14.useSelect)(store);
+		(0, import__wp_global_wp$2.useEffect)(() => {
 			/**
 			* Warns the user if there are unsaved changes before leaving the editor.
 			*
@@ -25398,7 +25508,7 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 			*/
 			const warnIfUnsavedChanges = (event) => {
 				if (__experimentalGetDirtyEntityRecords().length > 0) {
-					event.returnValue = (0, _wordpress_i18n.__)("You have unsaved changes. If you proceed, they will be lost.");
+					event.returnValue = (0, import__wp_global_wp$9.__)("You have unsaved changes. If you proceed, they will be lost.");
 					return event.returnValue;
 				}
 			};
@@ -25526,10 +25636,10 @@ _wordpress_warning = __toESM(_wordpress_warning, 1);
 	*
 	* @see https://github.com/WordPress/gutenberg/blob/HEAD/packages/data/README.md#createReduxStore
 	*/
-	const store = (0, _wordpress_data.createReduxStore)(STORE_NAME, storeConfig());
+	const store = (0, import__wp_global_wp$14.createReduxStore)(STORE_NAME, storeConfig());
 	unlock(store).registerPrivateSelectors(private_selectors_exports);
 	unlock(store).registerPrivateActions(private_actions_exports);
-	(0, _wordpress_data.register)(store);
+	(0, import__wp_global_wp$14.register)(store);
 
 exports.EntityProvider = EntityProvider;
 exports.__experimentalFetchLinkSuggestions = fetchLinkSuggestions;
@@ -25549,5 +25659,5 @@ exports.useResourcePermissions = useResourcePermissions;
 Object.defineProperty(exports, '__esModule', { value: true });
 (window.wp ||= {}).coreData = exports;
 return exports;
-})({}, window.wp.data, window.wp.compose, window.wp.undoManager, window.wp.apiFetch, window.wp.blocks, window.wp.i18n, window.wp.blockEditor, window.wp.privateApis, window.wp.richText, window.wp.url, window.wp.deprecated, window.wp.warning, window.wp.notices, window.wp.htmlEntities, window.wp.element, window.ReactJSXRuntime, window.wp.hooks, window.wp.primitives, window.wp.components);
+})({});
 //# sourceMappingURL=index.js.map

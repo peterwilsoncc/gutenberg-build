@@ -1,4 +1,4 @@
-(function(exports, _wordpress_deprecated, _wordpress_redux_routine, _wordpress_compose, _wordpress_private_apis, _wordpress_element, _wordpress_priority_queue, _wordpress_is_shallow_equal, react_jsx_runtime) {
+(function(exports) {
 
 "use strict";
 // \0rolldown/runtime.js
@@ -41,10 +41,13 @@
 		enumerable: true
 	}) : target, mod));
 
-_wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
-_wordpress_redux_routine = __toESM(_wordpress_redux_routine, 1);
+// \0wp-global:wp.deprecated
+	var require__wp_global_wp$6 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+		module.exports = window.wp.deprecated;
+	}));
 
 // node_modules/.store/redux@5.0.1-9v7mxaXuTbeaBW_YNRLQKQ/node_modules/redux/dist/redux.mjs
+	var import__wp_global_wp$5 = /* @__PURE__ */ __toESM(require__wp_global_wp$6(), 1);
 	var symbol_observable_default = /* @__PURE__ */ (() => typeof Symbol === "function" && Symbol.observable || "@@observable")();
 	var randomString = () => Math.random().toString(36).substring(7).split("").join(".");
 	var actionTypes_default = {
@@ -396,8 +399,20 @@ _wordpress_redux_routine = __toESM(_wordpress_redux_routine, 1);
 		module.exports = EquivalentKeyMap;
 	}));
 
+// \0wp-global:wp.reduxRoutine
+	var require__wp_global_wp$5 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+		module.exports = window.wp.reduxRoutine;
+	}));
+
+// \0wp-global:wp.compose
+	var require__wp_global_wp$4 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+		module.exports = window.wp.compose;
+	}));
+
 // packages/data/build-module/redux-store/combine-reducers.mjs
 	var import_equivalent_key_map = /* @__PURE__ */ __toESM(require_equivalent_key_map(), 1);
+	var import__wp_global_wp$3 = /* @__PURE__ */ __toESM(require__wp_global_wp$5(), 1);
+	var import__wp_global_wp$4 = require__wp_global_wp$4();
 	function combineReducers$1(reducers) {
 		const keys = Object.keys(reducers);
 		return function combinedReducer(state = {}, action) {
@@ -609,8 +624,14 @@ _wordpress_redux_routine = __toESM(_wordpress_redux_routine, 1);
 		[DISPATCH]: createRegistryControl((registry) => ({ storeKey, actionName, args }) => registry.dispatch(storeKey)[actionName](...args))
 	};
 
+// \0wp-global:wp.privateApis
+	var require__wp_global_wp$3 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+		module.exports = window.wp.privateApis;
+	}));
+
 // packages/data/build-module/lock-unlock.mjs
-	const { lock, unlock } = (0, _wordpress_private_apis.__dangerousOptInToUnstableAPIsOnlyForCoreModules)("I acknowledge private features are not for use in themes or plugins and doing so will break in the next version of WordPress.", "@wordpress/data");
+	var import__wp_global_wp$6 = require__wp_global_wp$3();
+	const { lock, unlock } = (0, import__wp_global_wp$6.__dangerousOptInToUnstableAPIsOnlyForCoreModules)("I acknowledge private features are not for use in themes or plugins and doing so will break in the next version of WordPress.", "@wordpress/data");
 
 // node_modules/.store/is-promise@4.0.0-DcZ_LsgUAVaKHNNDXMEENg/node_modules/is-promise/index.mjs
 	function isPromise(obj) {
@@ -1056,7 +1077,7 @@ _wordpress_redux_routine = __toESM(_wordpress_redux_routine, 1);
 	* @return isResolving value.
 	*/
 	function getIsResolving(state, selectorName, args) {
-		(0, _wordpress_deprecated.default)("wp.data.select( store ).getIsResolving", {
+		(0, import__wp_global_wp$5.default)("wp.data.select( store ).getIsResolving", {
 			since: "6.6",
 			version: "6.8",
 			alternative: "wp.data.select( store ).getResolutionState"
@@ -1561,7 +1582,7 @@ _wordpress_redux_routine = __toESM(_wordpress_redux_routine, 1);
 		const middlewares = [
 			createResolversCacheMiddleware(registry, key),
 			promiseMiddleware,
-			(0, _wordpress_redux_routine.default)(normalizedControls),
+			(0, import__wp_global_wp$3.default)(normalizedControls),
 			createThunkMiddleware(thunkArgs)
 		];
 		const enhancers = [applyMiddleware(...middlewares)];
@@ -1575,7 +1596,7 @@ _wordpress_redux_routine = __toESM(_wordpress_redux_routine, 1);
 			metadata: isResolved,
 			root: reducer
 		});
-		return createStore(enhancedReducer, { root: initialState }, (0, _wordpress_compose.compose)(...enhancers));
+		return createStore(enhancedReducer, { root: initialState }, (0, import__wp_global_wp$4.compose)(...enhancers));
 	}
 	/**
 	* Maps selectors to functions that return a resolution promise for them.
@@ -2012,7 +2033,7 @@ _wordpress_redux_routine = __toESM(_wordpress_redux_routine, 1);
 			registerStoreInstance(store.name, () => store.instantiate(registry));
 		}
 		function registerGenericStore(name, store) {
-			(0, _wordpress_deprecated.default)("wp.data.registerGenericStore", {
+			(0, import__wp_global_wp$5.default)("wp.data.registerGenericStore", {
 				since: "5.9",
 				alternative: "wp.data.register( storeDescriptor )"
 			});
@@ -2349,8 +2370,26 @@ _wordpress_redux_routine = __toESM(_wordpress_redux_routine, 1);
 // packages/data/build-module/plugins/index.mjs
 	var plugins_exports = /* @__PURE__ */ __exportAll({ persistence: () => persistence_default }, 1);
 
+// \0wp-global:wp.element
+	var require__wp_global_wp$2 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+		module.exports = window.wp.element;
+	}));
+
+// \0wp-global:wp.priorityQueue
+	var require__wp_global_wp$1 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+		module.exports = window.wp.priorityQueue;
+	}));
+
+// \0wp-global:wp.isShallowEqual
+	var require__wp_global_wp = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+		module.exports = window.wp.isShallowEqual;
+	}));
+
 // packages/data/build-module/components/registry-provider/context.mjs
-	const Context$1 = (0, _wordpress_element.createContext)(defaultRegistry);
+	var import__wp_global_wp = require__wp_global_wp$1();
+	var import__wp_global_wp$1 = require__wp_global_wp();
+	var import__wp_global_wp$2 = require__wp_global_wp$2();
+	const Context$1 = (0, import__wp_global_wp$2.createContext)(defaultRegistry);
 	Context$1.displayName = "RegistryProviderContext";
 	const { Consumer, Provider } = Context$1;
 	/**
@@ -2427,11 +2466,11 @@ _wordpress_redux_routine = __toESM(_wordpress_redux_routine, 1);
 	* @return A custom React hook exposing the registry context value.
 	*/
 	function useRegistry() {
-		return (0, _wordpress_element.useContext)(Context$1);
+		return (0, import__wp_global_wp$2.useContext)(Context$1);
 	}
 
 // packages/data/build-module/components/async-mode-provider/context.mjs
-	const Context = (0, _wordpress_element.createContext)(false);
+	const Context = (0, import__wp_global_wp$2.createContext)(false);
 	Context.displayName = "AsyncModeContext";
 	/**
 	* Context Provider Component used to switch the data module component rerendering
@@ -2471,11 +2510,11 @@ _wordpress_redux_routine = __toESM(_wordpress_redux_routine, 1);
 
 // packages/data/build-module/components/async-mode-provider/use-async-mode.mjs
 	function useAsyncMode() {
-		return (0, _wordpress_element.useContext)(Context);
+		return (0, import__wp_global_wp$2.useContext)(Context);
 	}
 
 // packages/data/build-module/components/use-select/index.mjs
-	const renderQueue = (0, _wordpress_priority_queue.createQueue)();
+	const renderQueue = (0, import__wp_global_wp.createQueue)();
 	function warnOnUnstableReference(a, b) {
 		if (!a || !b) return;
 		const keys = typeof a === "object" && typeof b === "object" ? Object.keys(a).filter((k) => a[k] !== b[k]) : [];
@@ -2600,7 +2639,7 @@ _wordpress_redux_routine = __toESM(_wordpress_redux_routine, 1);
 				const mapResult = registry.__unstableMarkListeningStores(() => mapSelect(select, registry), listeningStores);
 				if (!didWarnUnstableReference) {
 					const secondMapResult = mapSelect(select, registry);
-					if (!(0, _wordpress_is_shallow_equal.isShallowEqual)(mapResult, secondMapResult)) {
+					if (!(0, import__wp_global_wp$1.isShallowEqual)(mapResult, secondMapResult)) {
 						warnOnUnstableReference(mapResult, secondMapResult);
 						didWarnUnstableReference = true;
 					}
@@ -2609,7 +2648,7 @@ _wordpress_redux_routine = __toESM(_wordpress_redux_routine, 1);
 					for (const name of listeningStores.current) storeStatesOnMount.set(name, getStoreState(name));
 					subscriber = createSubscriber(listeningStores.current);
 				} else subscriber.updateStores(listeningStores.current);
-				if (!(0, _wordpress_is_shallow_equal.isShallowEqual)(lastMapResult, mapResult)) lastMapResult = mapResult;
+				if (!(0, import__wp_global_wp$1.isShallowEqual)(lastMapResult, mapResult)) lastMapResult = mapResult;
 				lastMapSelect = mapSelect;
 				lastMapResultValid = true;
 			}
@@ -2637,9 +2676,9 @@ _wordpress_redux_routine = __toESM(_wordpress_redux_routine, 1);
 	function _useMappingSelect(suspense, mapSelect, deps) {
 		const registry = useRegistry();
 		const isAsync = useAsyncMode();
-		const { subscribe, getValue } = (0, _wordpress_element.useMemo)(() => Store(registry, suspense), [registry, suspense])((0, _wordpress_element.useCallback)(mapSelect, deps), isAsync);
-		const result = (0, _wordpress_element.useSyncExternalStore)(subscribe, getValue, getValue);
-		(0, _wordpress_element.useDebugValue)(result);
+		const { subscribe, getValue } = (0, import__wp_global_wp$2.useMemo)(() => Store(registry, suspense), [registry, suspense])((0, import__wp_global_wp$2.useCallback)(mapSelect, deps), isAsync);
+		const result = (0, import__wp_global_wp$2.useSyncExternalStore)(subscribe, getValue, getValue);
+		(0, import__wp_global_wp$2.useDebugValue)(result);
 		return result;
 	}
 	/**
@@ -2708,7 +2747,7 @@ _wordpress_redux_routine = __toESM(_wordpress_redux_routine, 1);
 	*/
 	function useSelect(mapSelect, deps) {
 		const staticSelectMode = typeof mapSelect !== "function";
-		const staticSelectModeRef = (0, _wordpress_element.useRef)(staticSelectMode);
+		const staticSelectModeRef = (0, import__wp_global_wp$2.useRef)(staticSelectMode);
 		if (staticSelectMode !== staticSelectModeRef.current) {
 			const prevMode = staticSelectModeRef.current ? "static" : "mapping";
 			throw new Error(`Switching useSelect from ${prevMode} to ${staticSelectMode ? "static" : "mapping"} is not allowed`);
@@ -2737,8 +2776,14 @@ _wordpress_redux_routine = __toESM(_wordpress_redux_routine, 1);
 		return _useMappingSelect(true, mapSelect, deps);
 	}
 
+// \0wp-global:ReactJSXRuntime
+	var require__wp_global_ReactJSXRuntime = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+		module.exports = window.ReactJSXRuntime;
+	}));
+
 // packages/data/build-module/components/with-select/index.mjs
-/**
+	var import__wp_global_ReactJSXRuntime = require__wp_global_ReactJSXRuntime();
+	/**
 	* Higher-order component used to inject state-derived props using registered
 	* selectors.
 	*
@@ -2778,10 +2823,10 @@ _wordpress_redux_routine = __toESM(_wordpress_redux_routine, 1);
 	*
 	* @return Enhanced component with merged state data props.
 	*/
-	const withSelect = (mapSelectToProps) => (0, _wordpress_compose.createHigherOrderComponent)((WrappedComponent) => (0, _wordpress_element.memo)((0, _wordpress_element.forwardRef)(function WithSelect(ownProps, ref) {
+	const withSelect = (mapSelectToProps) => (0, import__wp_global_wp$4.createHigherOrderComponent)((WrappedComponent) => (0, import__wp_global_wp$2.memo)((0, import__wp_global_wp$2.forwardRef)(function WithSelect(ownProps, ref) {
 		const mapSelect = (select, registry) => mapSelectToProps(select, ownProps, registry);
 		const mergeProps = useSelect(mapSelect);
-		return /* @__PURE__ */ (0, react_jsx_runtime.jsx)(WrappedComponent, {
+		return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(WrappedComponent, {
 			ref,
 			...ownProps,
 			...mergeProps
@@ -2857,11 +2902,11 @@ _wordpress_redux_routine = __toESM(_wordpress_redux_routine, 1);
 	*/
 	const useDispatchWithMap = (dispatchMap, deps) => {
 		const registry = useRegistry();
-		const currentDispatchMapRef = (0, _wordpress_element.useRef)(dispatchMap);
-		(0, _wordpress_compose.useIsomorphicLayoutEffect)(() => {
+		const currentDispatchMapRef = (0, import__wp_global_wp$2.useRef)(dispatchMap);
+		(0, import__wp_global_wp$4.useIsomorphicLayoutEffect)(() => {
 			currentDispatchMapRef.current = dispatchMap;
 		});
-		return (0, _wordpress_element.useMemo)(() => {
+		return (0, import__wp_global_wp$2.useMemo)(() => {
 			const currentDispatchProps = currentDispatchMapRef.current(registry.dispatch, registry);
 			return Object.fromEntries(Object.entries(currentDispatchProps).map(([propName, dispatcher]) => {
 				if (typeof dispatcher !== "function") console.warn(`Property ${propName} returned from dispatchMap in useDispatchWithMap must be a function.`);
@@ -2952,10 +2997,10 @@ _wordpress_redux_routine = __toESM(_wordpress_redux_routine, 1);
 	*
 	* @return Enhanced component with merged dispatcher props.
 	*/
-	const withDispatch = (mapDispatchToProps) => (0, _wordpress_compose.createHigherOrderComponent)((WrappedComponent) => (ownProps) => {
+	const withDispatch = (mapDispatchToProps) => (0, import__wp_global_wp$4.createHigherOrderComponent)((WrappedComponent) => (ownProps) => {
 		const mapDispatch = (dispatch, registry) => mapDispatchToProps(dispatch, ownProps, registry);
 		const dispatchProps = useDispatchWithMap(mapDispatch, []);
-		return /* @__PURE__ */ (0, react_jsx_runtime.jsx)(WrappedComponent, {
+		return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(WrappedComponent, {
 			...ownProps,
 			...dispatchProps
 		});
@@ -2966,7 +3011,7 @@ _wordpress_redux_routine = __toESM(_wordpress_redux_routine, 1);
 	* Higher-order component which renders the original component with the current
 	* registry context passed as its `registry` prop.
 	*/
-	const withRegistry = (0, _wordpress_compose.createHigherOrderComponent)((OriginalComponent) => (props) => /* @__PURE__ */ (0, react_jsx_runtime.jsx)(RegistryConsumer, { children: (registry) => /* @__PURE__ */ (0, react_jsx_runtime.jsx)(OriginalComponent, {
+	const withRegistry = (0, import__wp_global_wp$4.createHigherOrderComponent)((OriginalComponent) => (props) => /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(RegistryConsumer, { children: (registry) => /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(OriginalComponent, {
 		...props,
 		registry
 	}) }), "withRegistry");
@@ -3211,5 +3256,5 @@ exports.withSelect = withSelect;
 Object.defineProperty(exports, '__esModule', { value: true });
 (window.wp ||= {}).data = exports;
 return exports;
-})({}, window.wp.deprecated, window.wp.reduxRoutine, window.wp.compose, window.wp.privateApis, window.wp.element, window.wp.priorityQueue, window.wp.isShallowEqual, window.ReactJSXRuntime);
+})({});
 //# sourceMappingURL=index.js.map

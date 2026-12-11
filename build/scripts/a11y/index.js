@@ -1,4 +1,4 @@
-(function(exports, _wordpress_dom_ready, _wordpress_i18n) {
+(function(exports) {
 
 "use strict";
 // \0rolldown/runtime.js
@@ -8,6 +8,7 @@
 	var __getOwnPropNames = Object.getOwnPropertyNames;
 	var __getProtoOf = Object.getPrototypeOf;
 	var __hasOwnProp = Object.prototype.hasOwnProperty;
+	var __commonJSMin = (cb, mod) => () => (mod || (cb((mod = { exports: {} }).exports, mod, mod.exports), cb = null), mod.exports);
 	var __copyProps = (to, from, except, desc) => {
 		if (from && typeof from === "object" || typeof from === "function") {
 			for (let key of __getOwnPropNames(from)) {
@@ -27,10 +28,14 @@
 		enumerable: true
 	}) : target, mod));
 
-_wordpress_dom_ready = __toESM(_wordpress_dom_ready, 1);
+// \0wp-global:wp.domReady
+	var require__wp_global_wp$1 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+		module.exports = window.wp.domReady;
+	}));
 
 // packages/a11y/build-module/script/add-container.mjs
-/**
+	var import__wp_global_wp = /* @__PURE__ */ __toESM(require__wp_global_wp$1(), 1);
+	/**
 	* Build the live regions markup.
 	*
 	* @param {'polite'|'assertive'} [ariaLive] Value for the 'aria-live' attribute; default: 'polite'.
@@ -50,8 +55,14 @@ _wordpress_dom_ready = __toESM(_wordpress_dom_ready, 1);
 		return container;
 	}
 
+// \0wp-global:wp.i18n
+	var require__wp_global_wp = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+		module.exports = window.wp.i18n;
+	}));
+
 // packages/a11y/build-module/script/add-intro-text.mjs
-/**
+	var import__wp_global_wp$1 = require__wp_global_wp();
+	/**
 	* Build the explanatory text to be placed before the aria live regions.
 	*
 	* This text is initially hidden from assistive technologies by using a `hidden`
@@ -63,7 +74,7 @@ _wordpress_dom_ready = __toESM(_wordpress_dom_ready, 1);
 		const introText = document.createElement("p");
 		introText.id = "a11y-speak-intro-text";
 		introText.className = "a11y-speak-intro-text";
-		introText.textContent = (0, _wordpress_i18n.__)("Notifications");
+		introText.textContent = (0, import__wp_global_wp$1.__)("Notifications");
 		introText.setAttribute("style", "position:absolute;margin:-1px;padding:0;height:1px;width:1px;overflow:hidden;clip-path:inset(50%);border:0;word-wrap:normal !important;word-break:normal !important;");
 		introText.setAttribute("hidden", "");
 		const { body } = document;
@@ -181,12 +192,12 @@ _wordpress_dom_ready = __toESM(_wordpress_dom_ready, 1);
 	/**
 	* Run setup on domReady.
 	*/
-	(0, _wordpress_dom_ready.default)(setup);
+	(0, import__wp_global_wp.default)(setup);
 
 exports.setup = setup;
 exports.speak = speak;
 Object.defineProperty(exports, '__esModule', { value: true });
 (window.wp ||= {}).a11y = exports;
 return exports;
-})({}, window.wp.domReady, window.wp.i18n);
+})({});
 //# sourceMappingURL=index.js.map

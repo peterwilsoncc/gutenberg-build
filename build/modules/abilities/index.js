@@ -38,19 +38,19 @@ var __toESM = (mod, isNodeMode, target) => (target = mod != null ? __create(__ge
 	enumerable: true
 }) : target, mod));
 
-// \0wp-global:@wordpress/data
-var require_data$1 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+// \0wp-global:wp.data
+var require__wp_global_wp$1 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	module.exports = window.wp.data;
 }));
 
-// \0wp-global:@wordpress/i18n
-var require_i18n = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+// \0wp-global:wp.i18n
+var require__wp_global_wp = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	module.exports = window.wp.i18n;
 }));
 
 // packages/abilities/build-module/store/constants.mjs
-var import_data = require_data$1();
-var import_i18n = require_i18n();
+var import__wp_global_wp$1 = require__wp_global_wp$1();
+var import__wp_global_wp = require__wp_global_wp();
 /**
 * Store constants
 */
@@ -162,7 +162,7 @@ function categoriesBySlug(state = DEFAULT_CATEGORIES_STATE, action) {
 		default: return state;
 	}
 }
-var reducer_default = (0, import_data.combineReducers)({
+var reducer_default = (0, import__wp_global_wp$1.combineReducers)({
 	abilitiesByName,
 	categoriesBySlug
 });
@@ -202,13 +202,13 @@ function registerAbility$1(ability) {
 	return ({ select, dispatch }) => {
 		if (!ability.name) throw new Error("Ability name is required");
 		if (!ABILITY_NAME_PATTERN.test(ability.name)) throw new Error("Ability name must be a string containing a namespace prefix with 2-4 segments, e.g. \"my-plugin/my-ability\" or \"core/posts/find\". It can only contain lowercase alphanumeric characters, dashes and the forward slash.");
-		if (!ability.label) throw new Error((0, import_i18n.sprintf)("Ability \"%s\" must have a label", ability.name));
-		if (!ability.description) throw new Error((0, import_i18n.sprintf)("Ability \"%s\" must have a description", ability.name));
-		if (!ability.category) throw new Error((0, import_i18n.sprintf)("Ability \"%s\" must have a category", ability.name));
-		if (!CATEGORY_SLUG_PATTERN.test(ability.category)) throw new Error((0, import_i18n.sprintf)("Ability \"%1$s\" has an invalid category. Category must be lowercase alphanumeric with dashes only. Got: \"%2$s\"", ability.name, ability.category));
-		if (!select.getAbilityCategories().find((cat) => cat.slug === ability.category)) throw new Error((0, import_i18n.sprintf)("Ability \"%1$s\" references non-existent category \"%2$s\". Please register the category first.", ability.name, ability.category));
-		if (ability.callback && typeof ability.callback !== "function") throw new Error((0, import_i18n.sprintf)("Ability \"%s\" has an invalid callback. Callback must be a function", ability.name));
-		if (select.getAbility(ability.name)) throw new Error((0, import_i18n.sprintf)("Ability \"%s\" is already registered", ability.name));
+		if (!ability.label) throw new Error((0, import__wp_global_wp.sprintf)("Ability \"%s\" must have a label", ability.name));
+		if (!ability.description) throw new Error((0, import__wp_global_wp.sprintf)("Ability \"%s\" must have a description", ability.name));
+		if (!ability.category) throw new Error((0, import__wp_global_wp.sprintf)("Ability \"%s\" must have a category", ability.name));
+		if (!CATEGORY_SLUG_PATTERN.test(ability.category)) throw new Error((0, import__wp_global_wp.sprintf)("Ability \"%1$s\" has an invalid category. Category must be lowercase alphanumeric with dashes only. Got: \"%2$s\"", ability.name, ability.category));
+		if (!select.getAbilityCategories().find((cat) => cat.slug === ability.category)) throw new Error((0, import__wp_global_wp.sprintf)("Ability \"%1$s\" references non-existent category \"%2$s\". Please register the category first.", ability.name, ability.category));
+		if (ability.callback && typeof ability.callback !== "function") throw new Error((0, import__wp_global_wp.sprintf)("Ability \"%s\" has an invalid callback. Callback must be a function", ability.name));
+		if (select.getAbility(ability.name)) throw new Error((0, import__wp_global_wp.sprintf)("Ability \"%s\" is already registered", ability.name));
 		const annotations = filterAnnotations(ability.meta?.annotations, [
 			"readonly",
 			"destructive",
@@ -257,7 +257,7 @@ function registerAbilityCategory$1(slug, args) {
 	return ({ select, dispatch }) => {
 		if (!slug) throw new Error("Category slug is required");
 		if (!CATEGORY_SLUG_PATTERN.test(slug)) throw new Error("Category slug must contain only lowercase alphanumeric characters and dashes.");
-		if (select.getAbilityCategory(slug)) throw new Error((0, import_i18n.sprintf)("Category \"%s\" is already registered.", slug));
+		if (select.getAbilityCategory(slug)) throw new Error((0, import__wp_global_wp.sprintf)("Category \"%s\" is already registered.", slug));
 		if (!args.label || typeof args.label !== "string") throw new Error("The category properties must contain a `label` string.");
 		if (!args.description || typeof args.description !== "string") throw new Error("The category properties must contain a `description` string.");
 		if (args.meta !== void 0 && (typeof args.meta !== "object" || Array.isArray(args.meta))) throw new Error("The category properties should provide a valid `meta` object.");
@@ -307,7 +307,7 @@ var selectors_exports = /* @__PURE__ */ __exportAll({
 * @param args  Optional query arguments to filter. Defaults to empty object.
 * @return Array of abilities.
 */
-const getAbilities$1 = (0, import_data.createSelector)((state, { category } = {}) => {
+const getAbilities$1 = (0, import__wp_global_wp$1.createSelector)((state, { category } = {}) => {
 	const abilities = Object.values(state.abilitiesByName);
 	if (category) return abilities.filter((ability) => ability.category === category);
 	return abilities;
@@ -328,7 +328,7 @@ function getAbility$1(state, name) {
 * @param state Store state.
 * @return Array of categories.
 */
-const getAbilityCategories$1 = (0, import_data.createSelector)((state) => {
+const getAbilityCategories$1 = (0, import__wp_global_wp$1.createSelector)((state) => {
 	return Object.values(state.categoriesBySlug);
 }, (state) => [state.categoriesBySlug]);
 /**
@@ -346,12 +346,12 @@ function getAbilityCategory$1(state, slug) {
 /**
 * The abilities store definition.
 */
-const store = (0, import_data.createReduxStore)(STORE_NAME, {
+const store = (0, import__wp_global_wp$1.createReduxStore)(STORE_NAME, {
 	reducer: reducer_default,
 	actions: actions_exports,
 	selectors: selectors_exports
 });
-(0, import_data.register)(store);
+(0, import__wp_global_wp$1.register)(store);
 
 // node_modules/.store/ajv@8.20.0-xnZCgYFhAmm6ZISfOswP4w/node_modules/ajv/dist/compile/codegen/code.js
 var require_code$1 = /* @__PURE__ */ __commonJSMin(((exports) => {
@@ -7543,7 +7543,7 @@ function validateValueFromSchema(value, args, param = "") {
 * @return Array of matching abilities.
 */
 function getAbilities(args = {}) {
-	return (0, import_data.select)(store).getAbilities(args);
+	return (0, import__wp_global_wp$1.select)(store).getAbilities(args);
 }
 /**
 * Get a specific ability by name.
@@ -7552,7 +7552,7 @@ function getAbilities(args = {}) {
 * @return The ability or undefined if not found.
 */
 function getAbility(name) {
-	return (0, import_data.select)(store).getAbility(name);
+	return (0, import__wp_global_wp$1.select)(store).getAbility(name);
 }
 /**
 * Get all available ability categories.
@@ -7560,7 +7560,7 @@ function getAbility(name) {
 * @return Array of categories.
 */
 function getAbilityCategories() {
-	return (0, import_data.select)(store).getAbilityCategories();
+	return (0, import__wp_global_wp$1.select)(store).getAbilityCategories();
 }
 /**
 * Get a specific ability category by slug.
@@ -7569,7 +7569,7 @@ function getAbilityCategories() {
 * @return The category or undefined if not found.
 */
 function getAbilityCategory(slug) {
-	return (0, import_data.select)(store).getAbilityCategory(slug);
+	return (0, import__wp_global_wp$1.select)(store).getAbilityCategory(slug);
 }
 /**
 * Register a client-side ability.
@@ -7602,7 +7602,7 @@ function getAbilityCategory(slug) {
 * ```
 */
 function registerAbility(ability) {
-	(0, import_data.dispatch)(store).registerAbility(ability);
+	(0, import__wp_global_wp$1.dispatch)(store).registerAbility(ability);
 }
 /**
 * Unregister a client-side ability from the store.
@@ -7611,7 +7611,7 @@ function registerAbility(ability) {
 * @throws {Error} If the ability is server-side and cannot be unregistered.
 */
 function unregisterAbility(name) {
-	(0, import_data.dispatch)(store).unregisterAbility(name);
+	(0, import__wp_global_wp$1.dispatch)(store).unregisterAbility(name);
 }
 /**
 * Register a client-side ability category.
@@ -7646,7 +7646,7 @@ function unregisterAbility(name) {
 * ```
 */
 function registerAbilityCategory(slug, args) {
-	(0, import_data.dispatch)(store).registerAbilityCategory(slug, args);
+	(0, import__wp_global_wp$1.dispatch)(store).registerAbilityCategory(slug, args);
 }
 /**
 * Unregister an ability category.
@@ -7659,7 +7659,7 @@ function registerAbilityCategory(slug, args) {
 * ```
 */
 function unregisterAbilityCategory(slug) {
-	(0, import_data.dispatch)(store).unregisterAbilityCategory(slug);
+	(0, import__wp_global_wp$1.dispatch)(store).unregisterAbilityCategory(slug);
 }
 /**
 * Execute an ability.
@@ -7677,11 +7677,11 @@ function unregisterAbilityCategory(slug) {
 */
 async function executeAbility(name, input) {
 	const ability = getAbility(name);
-	if (!ability) throw new Error((0, import_i18n.sprintf)("Ability not found: %s", name));
-	if (!ability.callback) throw new Error((0, import_i18n.sprintf)("Ability \"%s\" is missing callback. Please ensure the ability is properly registered.", ability.name));
+	if (!ability) throw new Error((0, import__wp_global_wp.sprintf)("Ability not found: %s", name));
+	if (!ability.callback) throw new Error((0, import__wp_global_wp.sprintf)("Ability \"%s\" is missing callback. Please ensure the ability is properly registered.", ability.name));
 	if (ability.permissionCallback) {
 		if (!await ability.permissionCallback(input)) {
-			const error = new Error((0, import_i18n.sprintf)("Permission denied for ability: %s", ability.name));
+			const error = new Error((0, import__wp_global_wp.sprintf)("Permission denied for ability: %s", ability.name));
 			error.code = "ability_permission_denied";
 			throw error;
 		}
@@ -7689,7 +7689,7 @@ async function executeAbility(name, input) {
 	if (ability.input_schema) {
 		const inputValidation = validateValueFromSchema(input, ability.input_schema, "input");
 		if (inputValidation !== true) {
-			const error = new Error((0, import_i18n.sprintf)("Ability \"%1$s\" has invalid input. Reason: %2$s", ability.name, inputValidation));
+			const error = new Error((0, import__wp_global_wp.sprintf)("Ability \"%1$s\" has invalid input. Reason: %2$s", ability.name, inputValidation));
 			error.code = "ability_invalid_input";
 			throw error;
 		}
@@ -7705,7 +7705,7 @@ async function executeAbility(name, input) {
 		const outputValidation = validateValueFromSchema(result, ability.output_schema, "output");
 		if (outputValidation !== true) {
 			const message = ability.meta?.annotations?.readonly === true ? "Ability \"%1$s\" returned a result that failed validation. Reason: %2$s" : "Ability \"%1$s\" ran, but its result failed validation. The requested action may already have taken effect. Check the outcome before retrying. Reason: %2$s";
-			const error = new Error((0, import_i18n.sprintf)(message, ability.name, outputValidation));
+			const error = new Error((0, import__wp_global_wp.sprintf)(message, ability.name, outputValidation));
 			error.code = "ability_output_schema_mismatch";
 			throw error;
 		}

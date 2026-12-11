@@ -3,40 +3,40 @@ import { notFound } from "@wordpress/route";
 // \0rolldown/runtime.js
 var __commonJSMin = (cb, mod) => () => (mod || (cb((mod = { exports: {} }).exports, mod, mod.exports), cb = null), mod.exports);
 
-// \0wp-global:@wordpress/data
-var require_data = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+// \0wp-global:wp.data
+var require__wp_global_wp$4 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	module.exports = window.wp.data;
 }));
 
-// \0wp-global:@wordpress/core-data
-var require_core_data = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+// \0wp-global:wp.coreData
+var require__wp_global_wp$3 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	module.exports = window.wp.coreData;
 }));
 
-// \0wp-global:@wordpress/html-entities
-var require_html_entities = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+// \0wp-global:wp.htmlEntities
+var require__wp_global_wp$2 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	module.exports = window.wp.htmlEntities;
 }));
 
-// \0wp-global:@wordpress/i18n
-var require_i18n = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+// \0wp-global:wp.i18n
+var require__wp_global_wp$1 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	module.exports = window.wp.i18n;
 }));
 
-// \0wp-global:@wordpress/url
-var require_url = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+// \0wp-global:wp.url
+var require__wp_global_wp = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	module.exports = window.wp.url;
 }));
 
 // routes/styles/previewed-theme.ts
-var import_data = require_data();
-var import_core_data = require_core_data();
-var import_html_entities = require_html_entities();
-var import_i18n = require_i18n();
-var import_url = require_url();
+var import__wp_global_wp = require__wp_global_wp$4();
+var import__wp_global_wp$1 = require__wp_global_wp$3();
+var import__wp_global_wp$2 = require__wp_global_wp$2();
+var import__wp_global_wp$3 = require__wp_global_wp$1();
+var import__wp_global_wp$4 = require__wp_global_wp();
 const THEME_PREVIEW_ADMIN_PAGE = "theme-preview-wp-admin";
 const previewedStylesheet = (() => {
-	const value = (0, import_url.getQueryArg)(window.location.href, "wp_theme_preview");
+	const value = (0, import__wp_global_wp$4.getQueryArg)(window.location.href, "wp_theme_preview");
 	return typeof value === "string" ? value : "";
 })();
 function getPreviewedStylesheet() {
@@ -55,16 +55,16 @@ function isThemePreviewAdminPage() {
 * @param themeName The previewed theme's decoded name, when known.
 */
 function getPreviewTitle(themeName) {
-	return themeName ? (0, import_i18n.sprintf)(
+	return themeName ? (0, import__wp_global_wp$3.sprintf)(
 		/** translators: %s: Theme name. */
-		(0, import_i18n.__)("Previewing %s"),
+		(0, import__wp_global_wp$3.__)("Previewing %s"),
 		themeName
-	) : (0, import_i18n.__)("Theme Preview");
+	) : (0, import__wp_global_wp$3.__)("Theme Preview");
 }
 
 // routes/styles/route.ts
 async function isBlockTheme() {
-	return !!(await (0, import_data.resolveSelect)(import_core_data.store).getCurrentTheme())?.is_block_theme;
+	return !!(await (0, import__wp_global_wp.resolveSelect)(import__wp_global_wp$1.store).getCurrentTheme())?.is_block_theme;
 }
 /**
 * Route configuration for styles.
@@ -79,9 +79,9 @@ const route = {
 		if (isThemePreviewAdminPage() && !getPreviewedStylesheet()) throw notFound();
 	},
 	title: async () => {
-		if (!getPreviewedStylesheet()) return (0, import_i18n.__)("Styles");
-		const theme = await (0, import_data.resolveSelect)(import_core_data.store).getCurrentTheme();
-		return getPreviewTitle(theme?.name?.rendered ? (0, import_html_entities.decodeEntities)(theme.name.rendered) : void 0);
+		if (!getPreviewedStylesheet()) return (0, import__wp_global_wp$3.__)("Styles");
+		const theme = await (0, import__wp_global_wp.resolveSelect)(import__wp_global_wp$1.store).getCurrentTheme();
+		return getPreviewTitle(theme?.name?.rendered ? (0, import__wp_global_wp$2.decodeEntities)(theme.name.rendered) : void 0);
 	},
 	stage: isBlockTheme,
 	async canvas(context) {
