@@ -36719,11 +36719,11 @@ Icon: ButtonIcon });
 			}, [canReset, setUser])
 		};
 	};
-	const getGlobalStylesOpenRevisionsCommands = () => function useGlobalStylesOpenRevisionsCommands() {
+	const getGlobalStylesOpenRevisionsInEditorCommands = () => function useGlobalStylesOpenRevisionsInEditorCommands() {
 		const { openGeneralSidebar } = unlock$3((0, _wordpress_data.useDispatch)(store));
 		const { setStylesPath } = unlock$3((0, _wordpress_data.useDispatch)(_wordpress_editor.store));
-		const { params } = useLocation$21();
-		const { canvas = "view" } = params;
+		const { query } = useLocation$21();
+		const isEditMode = query.canvas === "edit";
 		const history = useHistory$19();
 		const hasRevisions = (0, _wordpress_data.useSelect)((select) => {
 			const { getEntityRecord, __experimentalGetCurrentGlobalStylesId } = select(_wordpress_core_data.store);
@@ -36733,14 +36733,14 @@ Icon: ButtonIcon });
 		return {
 			isLoading: false,
 			commands: (0, _wordpress_element.useMemo)(() => {
-				if (!hasRevisions) return [];
+				if (!hasRevisions || !isEditMode) return [];
 				return [{
 					name: "core/edit-site/open-styles-revisions",
 					label: (0, _wordpress_i18n.__)("Open style revisions"),
 					icon: backup_default,
 					callback: ({ close }) => {
 						close();
-						if (canvas !== "edit") history.navigate("/styles?canvas=edit", { transition: "canvas-mode-edit-transition" });
+						history.navigate("/styles?canvas=edit", { transition: "canvas-mode-edit-transition" });
 						setStylesPath("/revisions");
 						openGeneralSidebar("edit-site/global-styles");
 					}
@@ -36750,7 +36750,7 @@ Icon: ButtonIcon });
 				openGeneralSidebar,
 				setStylesPath,
 				hasRevisions,
-				canvas
+				isEditMode
 			])
 		};
 	};
@@ -36764,8 +36764,8 @@ Icon: ButtonIcon });
 			hook: getGlobalStylesResetCommands()
 		});
 		(0, _wordpress_commands.useCommandLoader)({
-			name: "core/edit-site/open-styles-revisions",
-			hook: getGlobalStylesOpenRevisionsCommands()
+			name: "core/edit-site/open-styles-revisions-in-editor",
+			hook: getGlobalStylesOpenRevisionsInEditorCommands()
 		});
 	}
 

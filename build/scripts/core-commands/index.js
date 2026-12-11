@@ -1,6 +1,16 @@
 (function(exports, _wordpress_element, _wordpress_router, _wordpress_commands, _wordpress_i18n, _wordpress_primitives, react_jsx_runtime, _wordpress_core_data, _wordpress_data, _wordpress_url, _wordpress_compose, _wordpress_html_entities, _wordpress_private_apis) {
 
 "use strict";
+// packages/icons/build-module/library/backup.mjs
+	var backup_default = /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_primitives.SVG, {
+		xmlns: "http://www.w3.org/2000/svg",
+		viewBox: "0 0 24 24",
+		style: { fill: "none" },
+		stroke: "currentColor",
+		strokeWidth: "1.5",
+		children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_primitives.Path, { d: "M5.18723 9.52035C6.39058 6.21416 9.79402 4.24918 13.25895 4.86014C16.72388 5.4711 19.25 8.48162 19.25 12C19.25 15.51838 16.72388 18.5289 13.25895 19.13986C9.79402 19.75082 6.39058 17.78584 5.18723 14.47965M4.5 6V9.5H8M14.5 14.5L12 12V7.75" })
+	});
+
 // packages/icons/build-module/library/external.mjs
 	var external_default = /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_wordpress_primitives.SVG, {
 		xmlns: "http://www.w3.org/2000/svg",
@@ -417,6 +427,45 @@
 			])
 		};
 	};
+	const getGlobalStylesOpenRevisionsCommands = () => function useGlobalStylesOpenRevisionsCommands() {
+		const history = useHistory();
+		const isClassicSiteEditor = !!(0, _wordpress_url.getPath)(window.location.href)?.includes("site-editor.php");
+		const isClassicSiteEditorEditMode = isClassicSiteEditor && (0, _wordpress_url.getQueryArg)(window.location.href, "canvas") === "edit";
+		const { hasRevisions, isBlockBasedTheme } = (0, _wordpress_data.useSelect)((select) => {
+			const { getEntityRecord, __experimentalGetCurrentGlobalStylesId, getCurrentTheme } = select(_wordpress_core_data.store);
+			const globalStylesId = __experimentalGetCurrentGlobalStylesId();
+			return {
+				hasRevisions: !!(globalStylesId ? getEntityRecord("root", "globalStyles", globalStylesId) : void 0)?._links?.["version-history"]?.[0]?.count,
+				isBlockBasedTheme: getCurrentTheme()?.is_block_theme
+			};
+		}, []);
+		return {
+			isLoading: false,
+			commands: (0, _wordpress_element.useMemo)(() => {
+				if (!hasRevisions || !isBlockBasedTheme || isClassicSiteEditorEditMode) return [];
+				return [{
+					name: "core/edit-site/open-styles-revisions",
+					label: (0, _wordpress_i18n.__)("Open style revisions"),
+					icon: backup_default,
+					callback: ({ close }) => {
+						close();
+						if (isClassicSiteEditor) history.navigate("/styles?section=/revisions");
+						else if (window.__experimentalExtensibleSiteEditor) document.location = (0, _wordpress_url.addQueryArgs)(getSiteEditorPage(), { p: "/styles?section=/revisions" });
+						else document.location = (0, _wordpress_url.addQueryArgs)(getSiteEditorPage(), {
+							p: "/styles",
+							section: "/revisions"
+						});
+					}
+				}];
+			}, [
+				history,
+				hasRevisions,
+				isBlockBasedTheme,
+				isClassicSiteEditor,
+				isClassicSiteEditorEditMode
+			])
+		};
+	};
 	function useSiteEditorNavigationCommands(isNetworkAdmin) {
 		(0, _wordpress_commands.useCommandLoader)({
 			name: "core/edit-site/navigate-pages",
@@ -447,6 +496,11 @@
 		(0, _wordpress_commands.useCommandLoader)({
 			name: "core/edit-site/global-styles-css",
 			hook: getGlobalStylesOpenCssCommands(),
+			disabled: isNetworkAdmin
+		});
+		(0, _wordpress_commands.useCommandLoader)({
+			name: "core/edit-site/open-styles-revisions",
+			hook: getGlobalStylesOpenRevisionsCommands(),
 			disabled: isNetworkAdmin
 		});
 	}
