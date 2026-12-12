@@ -87176,7 +87176,7 @@ Icon: ButtonIcon });
 		$schema: "https://schemas.wp.org/trunk/block.json",
 		apiVersion: 3,
 		name: "core/term-count",
-		title: "Term Count",
+		title: "Term Post Count",
 		category: "theme",
 		description: "Displays the post count of a taxonomy term.",
 		textdomain: "default",
