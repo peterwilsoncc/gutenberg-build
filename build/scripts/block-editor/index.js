@@ -66928,7 +66928,6 @@ Icon: ButtonIcon });
 					}, category.slug);
 				}),
 				didRenderAllCategories && uncategorizedItems.length > 0 && /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(InserterPanel, {
-					className: "block-editor-inserter__uncategorized-blocks-panel",
 					title: (0, import__wp_global_wp$26.__)("Uncategorized"),
 					children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(BlockTypesList, {
 						items: uncategorizedItems,
@@ -86608,14 +86607,11 @@ If there's a particular need for this, please submit a feature request at https:
 	}
 
 // packages/block-editor/build-module/components/inner-blocks/button-block-appender.mjs
-	function ButtonBlockAppender({ showSeparator, isFloating, onAddBlock, isToggle }) {
+	function ButtonBlockAppender({ isToggle }) {
 		const { clientId } = useBlockEditContext();
 		return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(button_block_appender_default, {
 			className: clsx({ "block-list-appender__toggle": isToggle }),
-			rootClientId: clientId,
-			showSeparator,
-			isFloating,
-			onAddBlock
+			rootClientId: clientId
 		});
 	}
 
@@ -87814,7 +87810,7 @@ If there's a particular need for this, please submit a feature request at https:
 	* @param props The component props.
 	*/
 	function UncontrolledInnerBlocks(props) {
-		const { clientId, allowedBlocks, prioritizedInserterBlocks, defaultBlock, directInsert, __experimentalDefaultBlock, __experimentalDirectInsert, template, templateLock, wrapperRef, templateInsertUpdatesSelection, __experimentalCaptureToolbars: captureToolbars, __experimentalAppenderTagName, renderAppender, orientation, placeholder, layout, name, blockType, parentLock, defaultLayout } = props;
+		const { clientId, allowedBlocks, prioritizedInserterBlocks, defaultBlock, directInsert, __experimentalDefaultBlock, __experimentalDirectInsert, template, templateLock, templateInsertUpdatesSelection, __experimentalCaptureToolbars: captureToolbars, __experimentalAppenderTagName, renderAppender, orientation, placeholder, layout, name, blockType, parentLock, defaultLayout } = props;
 		useNestedSettingsUpdate(clientId, parentLock, allowedBlocks, prioritizedInserterBlocks, defaultBlock, directInsert, __experimentalDefaultBlock, __experimentalDirectInsert, templateLock, captureToolbars, orientation, layout);
 		useInnerBlockTemplateSync(clientId, template, templateLock, templateInsertUpdatesSelection);
 		const defaultLayoutBlockSupport = (0, import__wp_global_wp$24.getBlockSupport)(name, "layout") || (0, import__wp_global_wp$24.getBlockSupport)(name, "__experimentalLayout") || EMPTY_OBJECT$3;
@@ -87834,7 +87830,6 @@ If there's a particular need for this, please submit a feature request at https:
 			renderAppender,
 			__experimentalAppenderTagName,
 			layout: memoedLayout,
-			wrapperRef,
 			placeholder
 		});
 		if (!blockType?.providesContext || Object.keys(blockType.providesContext).length === 0) return items;
@@ -93343,7 +93338,7 @@ If there's a particular need for this, please submit a feature request at https:
 								ref: gridVisualizerRef
 							})
 						}),
-						isZoomOutMode && !isDragging && /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(ZoomOutModeInserters, { __unstableContentRef })
+						isZoomOutMode && !isDragging && /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(ZoomOutModeInserters, {})
 					]
 				}),
 				renamingBlockClientId && /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(BlockRenameModal, {
@@ -117507,7 +117502,6 @@ If there's a particular need for this, please submit a feature request at https:
 		return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(button_block_appender_default, {
 			rootClientId: gridClientId,
 			className: "block-editor-grid-visualizer__appender",
-			style: { color: gridInfo.currentColor },
 			onSelect: (block) => {
 				if (!block) return;
 				updateBlockAttributes(block.clientId, { style: { layout: {
