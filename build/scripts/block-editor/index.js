@@ -109844,13 +109844,13 @@ If there's a particular need for this, please submit a feature request at https:
 					const updates = { fitText: newFitText };
 					if (newFitText) {
 						if (fontSize) updates.fontSize = void 0;
-						if (style?.typography?.fontSize) updates.style = {
+						if (style?.typography?.fontSize) updates.style = cleanEmptyObject({
 							...style,
 							typography: {
 								...style?.typography,
 								fontSize: void 0
 							}
-						};
+						});
 					}
 					setAttributes(updates);
 				},
