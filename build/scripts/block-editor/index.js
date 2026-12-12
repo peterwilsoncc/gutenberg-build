@@ -107479,7 +107479,6 @@ If there's a particular need for this, please submit a feature request at https:
 						onChange,
 						settings,
 						inheritedValue,
-						defaultControls,
 						defaultValues
 					})
 				}),
@@ -108967,8 +108966,7 @@ If there's a particular need for this, please submit a feature request at https:
 						onChange: setTextColumns,
 						placeholder: isTextColumnsPlaceholder ? inheritedTextColumns : void 0,
 						spinControls: "custom",
-						value: localTextColumns,
-						initialPosition: 1
+						value: localTextColumns
 					})
 				}),
 				hasTextDecorationControl && /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$27.__experimentalToolsPanelItem, {
@@ -108980,8 +108978,7 @@ If there's a particular need for this, please submit a feature request at https:
 					panelId,
 					children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(TextDecorationControl, {
 						value: textDecoration,
-						onChange: setTextDecorationWithInheritedCommit,
-						__unstableInputWidth: "auto"
+						onChange: setTextDecorationWithInheritedCommit
 					})
 				}),
 				hasWritingModeControl && /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$27.__experimentalToolsPanelItem, {
@@ -109004,9 +109001,7 @@ If there's a particular need for this, please submit a feature request at https:
 					panelId,
 					children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(TextTransformControl, {
 						value: textTransform,
-						onChange: setTextTransformWithInheritedCommit,
-						showNone: true,
-						isBlock: true
+						onChange: setTextTransformWithInheritedCommit
 					})
 				}),
 				hasTextShadowControl && /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$27.__experimentalToolsPanelItem, {
@@ -113401,8 +113396,6 @@ If there's a particular need for this, please submit a feature request at https:
 						onChange: setPaddingValues,
 						label: (0, import__wp_global_wp$26.__)("Padding"),
 						sides: paddingSides,
-						units,
-						allowReset: false,
 						onMouseOver: onMouseOverPadding,
 						onMouseOut: onMouseLeaveControls
 					})]
@@ -113440,8 +113433,6 @@ If there's a particular need for this, please submit a feature request at https:
 						minimumCustomValue: -1e400,
 						label: (0, import__wp_global_wp$26.__)("Margin"),
 						sides: marginSides,
-						units,
-						allowReset: false,
 						onMouseOver: onMouseOverMargin,
 						onMouseOut: onMouseLeaveControls
 					})]
@@ -113458,7 +113449,6 @@ If there's a particular need for this, please submit a feature request at https:
 					panelId,
 					children: [!showSpacingPresetsControl && (isAxialGap ? /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$27.BoxControl, {
 						label: (0, import__wp_global_wp$26.__)("Block spacing"),
-						min: 0,
 						onChange: setGapValues,
 						units,
 						sides: gapSides,
@@ -113474,12 +113464,10 @@ If there's a particular need for this, please submit a feature request at https:
 						placeholder: isGapPlaceholder ? inheritedGapForSingleInput : void 0
 					})), showSpacingPresetsControl && /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(SpacingSizesControl, {
 						label: (0, import__wp_global_wp$26.__)("Block spacing"),
-						min: 0,
 						onChange: setGapValues,
 						showSideInLabel: false,
 						sides: isAxialGap ? gapSides : ["top"],
-						values: gapValues,
-						allowReset: false
+						values: gapValues
 					}, isAxialGap ? "axial-gap" : "single-gap")]
 				}),
 				showChildLayoutControl && /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(ChildLayoutControl, {
