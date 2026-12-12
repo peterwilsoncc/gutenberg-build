@@ -53114,10 +53114,17 @@ VisualLabel });
 	const OptionAsOption = (0, import__wp_global_wp$15.forwardRef)(UnforwardedOptionAsOption);
 	function Option$1({ className, isSelected, selectedIconProps = {}, tooltipText, ...additionalProps }) {
 		const { baseId, presentation = "toggle-buttons" } = (0, import__wp_global_wp$15.useContext)(CircularOptionPickerContext);
+		const id = (0, import__wp_global_wp$11.useInstanceId)(Option$1, baseId || "components-circular-option-picker__option");
+		const { style } = additionalProps;
 		const commonProps = {
-			id: (0, import__wp_global_wp$11.useInstanceId)(Option$1, baseId || "components-circular-option-picker__option"),
+			id,
 			className: "components-circular-option-picker__option",
-			...additionalProps
+			...additionalProps,
+			style: {
+				...style,
+				"--_wp-components-circular-option-picker-option-color": style?.color,
+				"--_wp-components-circular-option-picker-option-background": style?.background ?? style?.backgroundColor
+			}
 		};
 		const optionControl = presentation === "listbox" ? /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(OptionAsOption, {
 			...commonProps,
