@@ -58900,6 +58900,7 @@ If there's a particular need for this, please submit a feature request at https:
 		const { highlightedColors } = useStylesPreviewColors();
 		const scaledSwatchSize = normalizedColorSwatchSize * ratio;
 		return highlightedColors.map(({ slug, color }, index) => /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$16.__unstableMotion.div, {
+			className: "global-styles-ui-preview__highlighted-color",
 			style: {
 				height: scaledSwatchSize,
 				width: scaledSwatchSize,

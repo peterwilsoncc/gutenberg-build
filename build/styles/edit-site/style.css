@@ -3940,6 +3940,12 @@ button.font-library__upload-area {
   cursor: var(--wpds-cursor-control, pointer);
 }
 
+@media (forced-colors: active) {
+  .global-styles-ui-preview__highlighted-color {
+    forced-color-adjust: none;
+    box-shadow: inset 0 0 0 var(--wpds-border-width-xs, 1px) CanvasText;
+  }
+}
 .global-styles-ui-typography-preview {
   display: flex;
   align-items: center;

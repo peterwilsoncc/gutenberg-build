@@ -48303,6 +48303,7 @@ Icon: ButtonIcon });
 		const { highlightedColors } = useStylesPreviewColors();
 		const scaledSwatchSize = normalizedColorSwatchSize * ratio;
 		return highlightedColors.map(({ slug, color }, index) => /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$14.__unstableMotion.div, {
+			className: "global-styles-ui-preview__highlighted-color",
 			style: {
 				height: scaledSwatchSize,
 				width: scaledSwatchSize,
