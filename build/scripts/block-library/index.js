@@ -40492,13 +40492,14 @@ Icon: ButtonIcon });
 			{
 				type: "block",
 				blocks: ["core/video"],
-				transform: ({ caption, src, align, id, anchor }) => (0, import__wp_global_wp$22.createBlock)("core/cover", {
+				transform: ({ caption, src, align, id, anchor, poster }) => (0, import__wp_global_wp$22.createBlock)("core/cover", {
 					dimRatio: 50,
 					url: src,
 					align,
 					id,
 					backgroundType: VIDEO_BACKGROUND_TYPE,
-					anchor
+					anchor,
+					poster
 				}, [(0, import__wp_global_wp$22.createBlock)("core/paragraph", {
 					content: caption,
 					fontSize: "large",
@@ -40562,12 +40563,13 @@ Icon: ButtonIcon });
 					if (url) return backgroundType === VIDEO_BACKGROUND_TYPE;
 					return !overlayColor && !customOverlayColor && !gradient && !customGradient;
 				},
-				transform: ({ title, url, align, id, anchor }) => (0, import__wp_global_wp$22.createBlock)("core/video", {
+				transform: ({ title, url, align, id, anchor, poster }) => (0, import__wp_global_wp$22.createBlock)("core/video", {
 					caption: title,
 					src: url,
 					id,
 					align,
-					anchor
+					anchor,
+					poster
 				})
 			},
 			{
