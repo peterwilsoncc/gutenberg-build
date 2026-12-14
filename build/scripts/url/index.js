@@ -358,7 +358,7 @@
 				"prototype"
 			].includes(key) ? key.toUpperCase() : key;
 			const isNextKeyArrayIndex = !isNaN(Number(path[i + 1]));
-			object[key] = i === lastIndex ? value : object[key] || (isNextKeyArrayIndex ? [] : {});
+			object[key] = i === lastIndex ? value : typeof object[key] === "object" && object[key] || (isNextKeyArrayIndex ? [] : {});
 			if (Array.isArray(object[key]) && !isNextKeyArrayIndex) object[key] = { ...object[key] };
 			object = object[key];
 		}
