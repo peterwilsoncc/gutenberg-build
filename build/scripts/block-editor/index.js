@@ -13211,7 +13211,7 @@
 			return;
 		}
 		if (!blockAType.merge) {
-			if ((0, import__wp_global_wp$24.isUnmodifiedBlock)(blockB, "content")) dispatch.removeBlock(clientIdB, select.isBlockSelected(clientIdB));
+			if ((0, import__wp_global_wp$24.getBlockType)(blockB.name)?.merge && (0, import__wp_global_wp$24.isUnmodifiedBlock)(blockB, "content")) dispatch.removeBlock(clientIdB, select.isBlockSelected(clientIdB));
 			else dispatch.selectBlock(blockA.clientId);
 			return;
 		}
