@@ -43767,8 +43767,10 @@ function getFilterBy(field, defaultOperators, validOperators) {
 const getValueFromId = (id) => ({ item }) => {
 	const path = id.split(".");
 	let value = item;
-	for (const segment of path) if (value.hasOwnProperty(segment)) value = value[segment];
-	else value = void 0;
+	for (const segment of path) {
+		if (value === null || value === void 0 || !Object.prototype.hasOwnProperty.call(value, segment)) return;
+		value = value[segment];
+	}
 	return value;
 };
 
