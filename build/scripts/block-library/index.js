@@ -2569,6 +2569,21 @@
 		}, { enabled: !!postId });
 	}
 	/**
+	* Holds the temporary URL of a media file while it uploads.
+	*
+	* @param blob Value of the block's `blob` attribute.
+	* @return The temporary URL, and a function to set it.
+	*/
+	function useTemporaryURL(blob) {
+		const [temporaryURL, setTemporaryURL] = (0, import__wp_global_wp$25.useState)(blob);
+		const [previousBlob, setPreviousBlob] = (0, import__wp_global_wp$25.useState)(blob);
+		if (blob !== previousBlob) {
+			setPreviousBlob(blob);
+			if (!blob) setTemporaryURL(void 0);
+		}
+		return [temporaryURL, setTemporaryURL];
+	}
+	/**
 	* Handles uploading a media file from a blob URL on mount.
 	*
 	* @param args Upload media arguments.
@@ -2584,8 +2599,8 @@
 			const file = (0, import__wp_global_wp$26.getBlobByURL)(args.url);
 			if (!file) return;
 			const { url, allowedTypes } = args;
-			const { mediaUpload } = getSettings();
-			if (!mediaUpload) return;
+			const { mediaUpload, isPreviewMode } = getSettings();
+			if (!mediaUpload || isPreviewMode) return;
 			hasUploadStartedRef.current = true;
 			mediaUpload({
 				filesList: [file],
@@ -28545,7 +28560,7 @@ Icon: ButtonIcon });
 	*/
 	function AudioEdit({ attributes, className, setAttributes, onReplace, isSelected: isSingleSelected, insertBlocksAfter }) {
 		const { id, autoplay, loop, preload, src } = attributes;
-		const [temporaryURL, setTemporaryURL] = (0, import__wp_global_wp$25.useState)(attributes.blob);
+		const [temporaryURL, setTemporaryURL] = useTemporaryURL(attributes.blob);
 		const hasNonContentControls = (0, import__wp_global_wp$27.useBlockEditingMode)() === "default";
 		useUploadMediaFromBlobURL({
 			url: temporaryURL,
@@ -42618,7 +42633,7 @@ Icon: ButtonIcon });
 	}
 	function FileEdit({ attributes, isSelected, setAttributes, clientId }) {
 		const { id, fileName, href, textLinkHref, textLinkTarget, showDownloadButton, downloadButtonText, displayPreview, previewHeight } = attributes;
-		const [temporaryURL, setTemporaryURL] = (0, import__wp_global_wp$25.useState)(attributes.blob);
+		const [temporaryURL, setTemporaryURL] = useTemporaryURL(attributes.blob);
 		const { media } = (0, import__wp_global_wp$24.useSelect)((select) => ({ media: !!id ? select(import__wp_global_wp$28.store).getEntityRecord("postType", "attachment", id, { context: "view" }) : void 0 }), [id]);
 		const { createErrorNotice } = (0, import__wp_global_wp$24.useDispatch)(import__wp_global_wp$14.store);
 		const { toggleSelection } = (0, import__wp_global_wp$24.useDispatch)(import__wp_global_wp$27.store);
@@ -42637,7 +42652,8 @@ Icon: ButtonIcon });
 					id: void 0,
 					fileId: void 0,
 					displayPreview: void 0,
-					previewHeight: void 0
+					previewHeight: void 0,
+					blob: void 0
 				});
 				setTemporaryURL(void 0);
 				return;
@@ -53105,7 +53121,7 @@ Icon: ButtonIcon });
 	}
 	function ImageEdit({ attributes, setAttributes, isSelected: isSingleSelected, className, insertBlocksAfter, onReplace, context, clientId, __unstableParentLayout: parentLayout }) {
 		const { url = "", id, width, height, sizeSlug, aspectRatio, scale, align, metadata } = attributes;
-		const [temporaryURL, setTemporaryURL] = (0, import__wp_global_wp$25.useState)(attributes.blob);
+		const [temporaryURL, setTemporaryURL] = useTemporaryURL(attributes.blob);
 		const [resizeSize, setResizeSize] = (0, import__wp_global_wp$25.useState)(null);
 		const containerRef = (0, import__wp_global_wp$25.useRef)(null);
 		const layoutType = parentLayout?.type || parentLayout?.default?.type;
@@ -67905,7 +67921,7 @@ Icon: ButtonIcon });
 	const TRACK_IMAGE_ALLOWED_MEDIA_TYPES = ["image"];
 	const PlaylistTrackEdit = ({ attributes, setAttributes, context, clientId, isSelected }) => {
 		const { id, src, album, artist, image, imageAlt, length, title } = attributes;
-		const [temporaryURL, setTemporaryURL] = (0, import__wp_global_wp$25.useState)(attributes.blob);
+		const [temporaryURL, setTemporaryURL] = useTemporaryURL(attributes.blob);
 		const [temporaryImageURL, setTemporaryImageURL] = (0, import__wp_global_wp$25.useState)();
 		const showArtists = context?.showArtists;
 		const showImages = context?.showImages ?? true;
@@ -89680,7 +89696,7 @@ Icon: ButtonIcon });
 			...(0, import__wp_global_wp$27.__experimentalGetShadowClassesAndStyles)(attributes).style,
 			...borderProps.style
 		};
-		const [temporaryURL, setTemporaryURL] = (0, import__wp_global_wp$25.useState)(attributes.blob);
+		const [temporaryURL, setTemporaryURL] = useTemporaryURL(attributes.blob);
 		const dropdownMenuProps = useToolsPanelDropdownMenuProps();
 		const hasNonContentControls = (0, import__wp_global_wp$27.useBlockEditingMode)() === "default";
 		const prefersReducedMotion = (0, import__wp_global_wp$29.useReducedMotion)();
