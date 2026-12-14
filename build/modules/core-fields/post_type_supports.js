@@ -16988,7 +16988,6 @@ var style_module_default$2 = {
 // packages/core-fields/build-module/post_type_supports/slug/edit.mjs
 const PERMALINK_POSTNAME_REGEX = /%(?:postname|pagename)%/;
 const SlugEdit = ({ field, onChange, data }) => {
-	const { id } = field;
 	const value = field.getValue({ item: data }) ?? "";
 	const [forceEmptyField, setForceEmptyField] = (0, import__wp_global_wp$14.useState)(false);
 	const slugOnFocusRef = (0, import__wp_global_wp$14.useRef)(void 0);
@@ -16999,9 +16998,16 @@ const SlugEdit = ({ field, onChange, data }) => {
 	const permalink = isEditable && slug ? `${permalinkPrefix}${slug}${permalinkSuffix}` : (0, import__wp_global_wp$2.safeDecodeURIComponent)(data.link || "");
 	const permalinkHref = data.link || permalink;
 	const onChangeControl = (0, import__wp_global_wp$14.useCallback)((newValue) => {
-		onChange({ [id]: newValue });
+		onChange(field.setValue({
+			item: data,
+			value: newValue
+		}));
 		setForceEmptyField(!newValue);
-	}, [id, onChange]);
+	}, [
+		field,
+		data,
+		onChange
+	]);
 	const { createNotice } = (0, import__wp_global_wp$9.useDispatch)(import__wp_global_wp.store);
 	const copyButtonRef = (0, import__wp_global_wp$11.useCopyToClipboard)(permalink, () => {
 		createNotice("info", (0, import__wp_global_wp$12.__)("Copied Permalink to clipboard."), {
@@ -17051,7 +17057,10 @@ const SlugEdit = ({ field, onChange, data }) => {
 						slugOnFocusRef.current = event.target.value;
 					},
 					onBlur: (event) => {
-						if (event.target.value !== slugOnFocusRef.current) onChange({ [id]: (0, import__wp_global_wp$2.cleanForSlug)(event.target.value) });
+						if (event.target.value !== slugOnFocusRef.current) onChange(field.setValue({
+							item: data,
+							value: (0, import__wp_global_wp$2.cleanForSlug)(event.target.value)
+						}));
 						setForceEmptyField(false);
 					},
 					"aria-describedby": postUrlSlugDescriptionId
