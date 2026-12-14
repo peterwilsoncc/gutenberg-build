@@ -16342,11 +16342,17 @@ function PageAttributesParent({ data, onChangeControl }) {
 	});
 }
 const ParentEdit = ({ data, field, onChange }) => {
-	const { id } = field;
 	const homeUrl = (0, import__wp_global_wp$9.useSelect)((select) => {
 		return select(import__wp_global_wp$10.store).getEntityRecord("root", "__unstableBase")?.home;
 	}, []);
-	const onChangeControl = (0, import__wp_global_wp$14.useCallback)((newValue) => onChange({ [id]: newValue }), [id, onChange]);
+	const onChangeControl = (0, import__wp_global_wp$14.useCallback)((newValue) => onChange(field.setValue({
+		item: data,
+		value: newValue
+	})), [
+		field,
+		data,
+		onChange
+	]);
 	return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("fieldset", {
 		className: style_module_default$5.parent,
 		children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)("div", { children: [
