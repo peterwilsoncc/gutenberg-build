@@ -16496,7 +16496,10 @@ function PasswordEdit({ data, onChange, field }) {
 	const [showPassword, setShowPassword] = (0, import__wp_global_wp$14.useState)(!!field.getValue({ item: data }));
 	const handleTogglePassword = (value) => {
 		setShowPassword(value);
-		if (!value) onChange({ password: "" });
+		if (!value) onChange(field.setValue({
+			item: data,
+			value: ""
+		}));
 	};
 	return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(Stack, {
 		render: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("fieldset", {}),
@@ -16510,7 +16513,10 @@ function PasswordEdit({ data, onChange, field }) {
 			onCheckedChange: handleTogglePassword
 		}), showPassword && /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(InputControl, {
 			label: (0, import__wp_global_wp$12.__)("Password"),
-			onValueChange: (value) => onChange({ password: value }),
+			onValueChange: (value) => onChange(field.setValue({
+				item: data,
+				value
+			})),
 			value: field.getValue({ item: data }) || "",
 			placeholder: (0, import__wp_global_wp$12.__)("Use a secure password"),
 			type: "text",
