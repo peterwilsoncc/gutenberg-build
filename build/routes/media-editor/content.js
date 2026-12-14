@@ -38635,6 +38635,29 @@ function getMinZoom(state) {
 	return Math.max(ABSOLUTE_MIN_ZOOM, getMinZoomForCover(safeState.rotation, aspectRatio, safeState.cropRect));
 }
 /**
+* The largest zoom before the crop captures fewer source pixels than
+* `minCropSize` on either axis: the crop captures `cropRect.width * view
+* width / zoom` pixels across, with the view at its quarter turn. A minimum
+* larger than the view is read as the view, and the result never drops
+* below `getMinZoom`. `MAX_ZOOM` without a minimum or an image.
+*
+* @param state       The current editor state.
+* @param minCropSize The minimum crop size in source pixels, per axis.
+* @return The maximum zoom factor.
+*/
+function getMaxZoom(state, minCropSize) {
+	if (!minCropSize || !state.image) return 10;
+	const imageSize = {
+		width: state.image.naturalWidth,
+		height: state.image.naturalHeight
+	};
+	if (!isValidSize(imageSize)) return 10;
+	const safeState = sanitizeImageEditorState(state);
+	const view = getRotatedBBox(imageSize.width, imageSize.height, Math.round(safeState.rotation / 90) * 90);
+	const capFor = (cropExtent, viewExtent, min) => min > 0 ? cropExtent * viewExtent / Math.min(min, viewExtent) : 10;
+	return Math.max(getMinZoom(state), Math.min(10, capFor(safeState.cropRect.width, view.width, minCropSize.width), capFor(safeState.cropRect.height, view.height, minCropSize.height)));
+}
+/**
 * Compute the crop handle bounds in normalized visual space — the
 * axis-aligned bounding box (AABB) of the actual image footprint at the
 * current pan/zoom/rotation.
@@ -39629,7 +39652,8 @@ var InteractionController = class {
 		const currentState = this.options.getState();
 		const containerSize = this.options.getContainerSize();
 		const imgSize = this.options.getImageSize();
-		const targetZoom = currentState.zoom > (this.minZoom + this.doubleTapZoom) / 2 ? this.minZoom : this.doubleTapZoom;
+		const zoomedIn = Math.min(this.doubleTapZoom, this.maxZoom);
+		const targetZoom = currentState.zoom > (this.minZoom + zoomedIn) / 2 ? this.minZoom : zoomedIn;
 		const visSize = imgSize ?? containerSize;
 		this.setStatus({ isZooming: true });
 		clearTimeout(this.zoomTimer);
@@ -39736,19 +39760,19 @@ var InteractionController = class {
 			}
 			case "r":
 			case "R":
-				if (e.metaKey || e.ctrlKey || e.altKey) break;
+				if (this.options.allowRotation === false || e.metaKey || e.ctrlKey || e.altKey) break;
 				e.preventDefault();
 				this.options.actions.snapRotate90(e.shiftKey ? -1 : 1);
 				break;
 			case "h":
 			case "H":
-				if (e.metaKey || e.ctrlKey || e.altKey || e.shiftKey) break;
+				if (this.options.allowFlip === false || e.metaKey || e.ctrlKey || e.altKey || e.shiftKey) break;
 				e.preventDefault();
 				this.options.actions.toggleFlip?.("horizontal");
 				break;
 			case "v":
 			case "V":
-				if (e.metaKey || e.ctrlKey || e.altKey || e.shiftKey) break;
+				if (this.options.allowFlip === false || e.metaKey || e.ctrlKey || e.altKey || e.shiftKey) break;
 				e.preventDefault();
 				this.options.actions.toggleFlip?.("vertical");
 		}
@@ -39879,6 +39903,12 @@ function useInteraction(state, actions, containerSize, imageSize, options) {
 			},
 			get doubleTapZoom() {
 				return optionsRef.current?.doubleTapZoom;
+			},
+			get allowRotation() {
+				return optionsRef.current?.allowRotation;
+			},
+			get allowFlip() {
+				return optionsRef.current?.allowFlip;
 			},
 			onGestureStart: () => {
 				startPlacementGesture();
@@ -41132,33 +41162,49 @@ function ImageEditorCanvasInner({ src, controller: publicController, showGrid = 
 		state.rotation,
 		state.zoom
 	]);
+	const consumerMinWidth = controller.minCropSize?.width ?? 0;
+	const consumerMinHeight = controller.minCropSize?.height ?? 0;
 	const minCropSize = (0, import__wp_global_wp$17.useMemo)(() => {
 		if (naturalWidth <= 0 || naturalHeight <= 0) return;
 		const snapRotation = Math.round(state.rotation / 90) * 90;
 		const bbox = getRotatedBBox(naturalWidth, naturalHeight, snapRotation);
 		const minPixels = getMinCropPixels(displayScale);
+		const largest = aspectRatio && aspectRatio > 0 ? {
+			width: Math.min(bbox.width, bbox.height * aspectRatio),
+			height: Math.min(bbox.height, bbox.width / aspectRatio)
+		} : bbox;
+		const builtInMinWidth = Math.min(minPixels, bbox.width / state.zoom);
+		const builtInMinHeight = Math.min(minPixels, bbox.height / state.zoom);
+		const minWidth = Math.min(Math.max(builtInMinWidth, consumerMinWidth), largest.width);
+		const minHeight = Math.min(Math.max(builtInMinHeight, consumerMinHeight), largest.height);
 		return {
-			width: Math.min(1, minPixels * state.zoom / bbox.width),
-			height: Math.min(1, minPixels * state.zoom / bbox.height)
+			width: minWidth * state.zoom / bbox.width,
+			height: minHeight * state.zoom / bbox.height
 		};
 	}, [
 		naturalWidth,
 		naturalHeight,
 		state.rotation,
 		state.zoom,
-		displayScale
+		displayScale,
+		aspectRatio,
+		consumerMinWidth,
+		consumerMinHeight
 	]);
 	const snapCropRect = (0, import__wp_global_wp$17.useCallback)((rect, handle) => {
 		if (displayScale < 1 || naturalWidth <= 0 || naturalHeight <= 0) return rect;
-		return snapCropRectToSourcePixels(state, {
+		const snapped = snapCropRectToSourcePixels(state, {
 			width: naturalWidth,
 			height: naturalHeight
 		}, rect, handle);
+		if (minCropSize && (snapped.width < minCropSize.width || snapped.height < minCropSize.height)) return rect;
+		return snapped;
 	}, [
 		displayScale,
 		naturalWidth,
 		naturalHeight,
-		state
+		state,
+		minCropSize
 	]);
 	const wasPixelSnapEnabledRef = (0, import__wp_global_wp$17.useRef)(false);
 	(0, import__wp_global_wp$17.useEffect)(() => {
@@ -41185,6 +41231,8 @@ function ImageEditorCanvasInner({ src, controller: publicController, showGrid = 
 	const { handlers, onWheelNative, isDragging, isZooming, isPlacementActive: isInteractionPlacementActive } = useInteraction(state, controller, canvasSize, scaledVisualSize, {
 		minZoom: controller.minZoom,
 		maxZoom: controller.maxZoom,
+		allowRotation: controller.allowRotation,
+		allowFlip: controller.allowFlip,
 		onGestureStart,
 		onGestureEnd,
 		disabled
@@ -41633,9 +41681,32 @@ function areImageEditorStatesEqual(a, b) {
 	const bImage = b.image;
 	return aImage?.src === bImage?.src && aImage?.naturalWidth === bImage?.naturalWidth && aImage?.naturalHeight === bImage?.naturalHeight && nearlyEqual(a.pan.x, b.pan.x) && nearlyEqual(a.pan.y, b.pan.y) && nearlyEqual(a.zoom, b.zoom) && nearlyEqual(a.rotation, b.rotation) && a.flip.horizontal === b.flip.horizontal && a.flip.vertical === b.flip.vertical && nearlyEqual(a.cropRect.x, b.cropRect.x) && nearlyEqual(a.cropRect.y, b.cropRect.y) && nearlyEqual(a.cropRect.width, b.cropRect.width) && nearlyEqual(a.cropRect.height, b.cropRect.height) && a.aspectRatio === b.aspectRatio;
 }
-function clampRequestedZoom(state, zoom) {
-	if (state.image) return Math.min(10, Math.max(ABSOLUTE_MIN_ZOOM, zoom));
-	return Math.min(10, Math.max(1, zoom));
+/**
+* Clear a rotation or flip the options do not allow from a state the
+* consumer supplied. The crop keeps its place in the view and containment
+* refits the image under it. Returns the same object when nothing changes.
+*
+* @param state   The supplied state.
+* @param options The limits in force.
+* @return The state without the disallowed parts.
+*/
+function clearDisallowedEdits(state, options) {
+	const clearRotation = options?.allowRotation === false && state.rotation !== 0;
+	const clearFlip = options?.allowFlip === false && (state.flip.horizontal || state.flip.vertical);
+	if (!clearRotation && !clearFlip) return state;
+	return commitBase(enforceContainment(fitCropToLockedRatio({
+		...state,
+		rotation: clearRotation ? 0 : state.rotation,
+		flip: clearFlip ? {
+			horizontal: false,
+			vertical: false
+		} : state.flip
+	})));
+}
+function clampRequestedZoom(state, zoom, options) {
+	const maxZoom = getMaxZoom(state, options?.minCropSize);
+	if (state.image) return Math.min(maxZoom, Math.max(ABSOLUTE_MIN_ZOOM, zoom));
+	return Math.min(maxZoom, Math.max(1, zoom));
 }
 /**
 * Rotate the last committed pan without containment. A quarter turn may
@@ -41729,11 +41800,12 @@ function commitBase(next) {
 * derives from the base without mutating it, preventing accumulated
 * clamp drift during continuous fine rotation.
 *
-* @param state  The current editor state.
-* @param action The action to process.
+* @param state   The current editor state.
+* @param action  The action to process.
+* @param options Limits beyond the state's own, such as a minimum crop size.
 * @return The new editor state.
 */
-function imageEditorReducer(state, action) {
+function imageEditorReducer(state, action, options) {
 	switch (action.type) {
 		case "SET_IMAGE": return commitBase(enforceContainment(fitCropToLockedRatio({
 			...state,
@@ -41747,14 +41819,14 @@ function imageEditorReducer(state, action) {
 			return areImageEditorStatesEqual(state, next) ? state : commitBase(next);
 		}
 		case "SET_ZOOM": {
-			const z = clampRequestedZoom(state, action.payload);
+			const z = clampRequestedZoom(state, action.payload, options);
 			return commitBase(enforceContainment({
 				...state,
 				zoom: z
 			}));
 		}
 		case "SET_ZOOM_AT_POINT": {
-			const z = clampRequestedZoom(state, action.payload.zoom);
+			const z = clampRequestedZoom(state, action.payload.zoom, options);
 			return commitBase(enforceContainment({
 				...state,
 				zoom: z,
@@ -41762,6 +41834,7 @@ function imageEditorReducer(state, action) {
 			}));
 		}
 		case "SET_ROTATION": {
+			if (options?.allowRotation === false) return state;
 			const newRotation = normalizeRotation(action.payload);
 			return enforceContainment(fitCropToLockedRatio({
 				...state,
@@ -41771,6 +41844,7 @@ function imageEditorReducer(state, action) {
 			}));
 		}
 		case "SNAP_ROTATE_90": {
+			if (options?.allowRotation === false) return state;
 			const rawDir = action.payload.direction;
 			const fieldDir = state.flip.horizontal !== state.flip.vertical ? -rawDir : rawDir;
 			const rot90 = normalizeRotation(state.rotation + fieldDir * 90);
@@ -41807,6 +41881,7 @@ function imageEditorReducer(state, action) {
 			};
 		}
 		case "SET_FLIP": {
+			if (options?.allowFlip === false) return state;
 			const oldFlip = state.flip;
 			const newFlip = action.payload;
 			const flippedH = oldFlip.horizontal !== newFlip.horizontal;
@@ -41869,11 +41944,11 @@ function imageEditorReducer(state, action) {
 				}
 			}));
 		}
-		case "RESET": return commitBase(enforceContainment(fitCropToLockedRatio({
+		case "RESET": return commitBase(clearDisallowedEdits(enforceContainment(fitCropToLockedRatio({
 			...DEFAULT_STATE,
 			image: state.image,
 			...action.payload
-		})));
+		})), options));
 	}
 }
 /**
@@ -41903,10 +41978,11 @@ function isStateDirty(current, initial) {
 *
 * @param state         The current editor state.
 * @param requestedZoom The zoom value the caller asked for.
+* @param maxZoom       The largest zoom the reducer will accept.
 * @return A `SET_ZOOM_AT_POINT` action, or `null` if no change is required.
 */
-function buildFocalPointZoomAction(state, requestedZoom) {
-	const clampedZoom = Math.min(10, Math.max(getMinZoom(state), requestedZoom));
+function buildFocalPointZoomAction(state, requestedZoom, maxZoom = 10) {
+	const clampedZoom = Math.min(maxZoom, Math.max(getMinZoom(state), requestedZoom));
 	if (clampedZoom === state.zoom) return null;
 	const { cropRect } = state;
 	const focalNormX = cropRect.x + cropRect.width / 2 - .5;
@@ -41949,16 +42025,18 @@ function buildFocalPointZoomAction(state, requestedZoom) {
 *                       Used by setters that need to read
 *                       the latest state to compute their
 *                       payload (focal-point zoom, flip toggle).
+* @param getMaxZoom     Return the largest zoom the reducer accepts, so
+*                       `setZoom` anchors its pan at the zoom it will get.
 * @return The named editor setters.
 */
-function buildImageEditorSetters(dispatchAction, getState) {
+function buildImageEditorSetters(dispatchAction, getState, getMaxZoom) {
 	return {
 		setPan: (pan) => dispatchAction({
 			type: "SET_PAN",
 			payload: pan
 		}),
 		setZoom: (zoom) => {
-			const action = buildFocalPointZoomAction(getState(), zoom);
+			const action = buildFocalPointZoomAction(getState(), zoom, getMaxZoom?.());
 			if (action) dispatchAction(action);
 		},
 		setZoomAtPoint: (zoom, pan) => dispatchAction({
@@ -42030,17 +42108,37 @@ function createImageEditorState(options = {}) {
 * @return The editor controller: state, setters and helpers.
 */
 function useInternalImageEditor(options = {}) {
-	const { initialState, state: controlledState, onChange } = options;
+	const { initialState, state: controlledState, onChange, allowRotation = true, allowFlip = true } = options;
 	const isControlled = controlledState !== void 0;
-	const [ownState, setOwnState] = (0, import__wp_global_wp$17.useState)(() => enforceContainment({
+	const minWidth = options.minCropSize?.width;
+	const minHeight = options.minCropSize?.height;
+	const minCropSize = (0, import__wp_global_wp$17.useMemo)(() => minWidth !== void 0 && minHeight !== void 0 ? {
+		width: minWidth,
+		height: minHeight
+	} : void 0, [minWidth, minHeight]);
+	const reducerOptions = (0, import__wp_global_wp$17.useMemo)(() => ({
+		minCropSize,
+		allowRotation,
+		allowFlip
+	}), [
+		minCropSize,
+		allowRotation,
+		allowFlip
+	]);
+	const reducerOptionsRef = (0, import__wp_global_wp$17.useRef)(reducerOptions);
+	(0, import__wp_global_wp$17.useLayoutEffect)(() => {
+		reducerOptionsRef.current = reducerOptions;
+	}, [reducerOptions]);
+	const [ownState, setOwnState] = (0, import__wp_global_wp$17.useState)(() => clearDisallowedEdits(enforceContainment({
 		...DEFAULT_STATE,
 		...initialState
-	}));
+	}), reducerOptions));
 	const suppliedState = isControlled ? withBaseValues(controlledState) : ownState;
-	const state = isControlled && fitCropToLockedRatio(suppliedState) !== suppliedState ? imageEditorReducer(suppliedState, {
+	const allowedState = isControlled ? clearDisallowedEdits(suppliedState, reducerOptions) : suppliedState;
+	const state = isControlled && fitCropToLockedRatio(allowedState) !== allowedState ? imageEditorReducer(allowedState, {
 		type: "SET_CROP_RECT",
-		payload: suppliedState.cropRect
-	}) : suppliedState;
+		payload: allowedState.cropRect
+	}) : allowedState;
 	const [baseline, setBaseline] = (0, import__wp_global_wp$17.useState)(() => state);
 	const hasEditedRef = (0, import__wp_global_wp$17.useRef)(false);
 	const latestRef = (0, import__wp_global_wp$17.useRef)(state);
@@ -42061,7 +42159,7 @@ function useInternalImageEditor(options = {}) {
 		suppliedState
 	]);
 	const apply = (0, import__wp_global_wp$17.useCallback)((action, isEdit = true) => {
-		const next = imageEditorReducer(latestRef.current, action);
+		const next = imageEditorReducer(latestRef.current, action, reducerOptionsRef.current);
 		if (next === latestRef.current) return next;
 		latestRef.current = next;
 		if (isEdit) hasEditedRef.current = true;
@@ -42109,7 +42207,7 @@ function useInternalImageEditor(options = {}) {
 	}, [apply, baseline]);
 	const setters = (0, import__wp_global_wp$17.useMemo)(() => buildImageEditorSetters((action) => {
 		apply(action);
-	}, () => latestRef.current), [apply]);
+	}, () => latestRef.current, () => getMaxZoom(latestRef.current, reducerOptionsRef.current.minCropSize)), [apply]);
 	const isDirty = isStateDirty(state, baseline);
 	const adjustCropRectForViewport = (0, import__wp_global_wp$17.useCallback)((rect) => {
 		apply({
@@ -42118,6 +42216,7 @@ function useInternalImageEditor(options = {}) {
 		}, false);
 	}, [apply]);
 	const minZoom = getMinZoom(state);
+	const maxZoom = getMaxZoom(state, minCropSize);
 	return (0, import__wp_global_wp$17.useMemo)(() => ({
 		...setters,
 		state,
@@ -42125,8 +42224,11 @@ function useInternalImageEditor(options = {}) {
 		reset,
 		isDirty,
 		minZoom,
-		maxZoom: 10,
+		maxZoom,
 		maxRotationOffset: 45,
+		minCropSize,
+		allowRotation,
+		allowFlip,
 		adjustCropRectForViewport
 	}), [
 		setters,
@@ -42135,6 +42237,10 @@ function useInternalImageEditor(options = {}) {
 		reset,
 		isDirty,
 		minZoom,
+		maxZoom,
+		minCropSize,
+		allowRotation,
+		allowFlip,
 		adjustCropRectForViewport
 	]);
 }
