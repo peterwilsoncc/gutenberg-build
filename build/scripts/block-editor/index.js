@@ -66204,6 +66204,7 @@ Icon: ButtonIcon });
 		return stringify(tokenized);
 	}
 	function transformStyle({ css, ignoredSelectors = [], baseURL }, wrapperSelector = "", transformOptions) {
+		if (css.startsWith("﻿")) css = css.slice(1);
 		if (!wrapperSelector && !baseURL) return css;
 		try {
 			const excludedSelectors = [
