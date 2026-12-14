@@ -13147,6 +13147,7 @@
 		if (!href) return false;
 		const trimmedHref = href.trim();
 		if (!trimmedHref) return false;
+		if (trimmedHref.startsWith("#")) return (0, import__wp_global_wp$3.isValidFragment)(trimmedHref);
 		if (/^\S+:/.test(trimmedHref)) {
 			const protocol = (0, import__wp_global_wp$3.getProtocol)(trimmedHref);
 			if (!protocol || !(0, import__wp_global_wp$3.isValidProtocol)(protocol)) return false;
@@ -13160,7 +13161,6 @@
 			const fragment = (0, import__wp_global_wp$3.getFragment)(trimmedHref);
 			if (fragment && !(0, import__wp_global_wp$3.isValidFragment)(fragment)) return false;
 		}
-		if (trimmedHref.startsWith("#") && !(0, import__wp_global_wp$3.isValidFragment)(trimmedHref)) return false;
 		return true;
 	}
 	function getRelTokens(rel) {

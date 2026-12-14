@@ -291,13 +291,13 @@
 	* @example
 	* ```js
 	* const fragment1 = getFragment( 'http://localhost:8080/this/is/a/test?query=true#fragment' ); // '#fragment'
-	* const fragment2 = getFragment( 'https://wordpress.org#another-fragment?query=true' ); // '#another-fragment'
+	* const fragment2 = getFragment( 'https://wordpress.org#another-fragment?query=true' ); // '#another-fragment?query=true'
 	* ```
 	*
 	* @return The fragment part of the URL.
 	*/
 	function getFragment(url) {
-		const matches = /^\S+?(#[^\s\?]*)/.exec(url);
+		const matches = /^\S+?(#[^\s]*)/.exec(url);
 		if (matches) return matches[1];
 	}
 
@@ -317,7 +317,7 @@
 	*/
 	function isValidFragment(fragment) {
 		if (!fragment) return false;
-		return /^#[^\s#?\/]*$/.test(fragment);
+		return /^#[^\s#]*$/.test(fragment);
 	}
 
 // packages/url/build-module/safe-decode-uri-component.mjs
@@ -411,7 +411,7 @@
 		if (!args || !Object.keys(args).length) return url;
 		const fragment = getFragment(url) || "";
 		let baseUrl = url.replace(fragment, "");
-		const queryStringIndex = url.indexOf("?");
+		const queryStringIndex = baseUrl.indexOf("?");
 		if (queryStringIndex !== -1) {
 			args = Object.assign(getQueryArgs(url), args);
 			baseUrl = baseUrl.substr(0, queryStringIndex);
