@@ -48812,7 +48812,10 @@ function QuickEditModal({ postType, postId, closeModal, onSave: onSaved, quickEd
 					onChange
 				})
 			}),
-			/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(import__wp_global_wp$4.__experimentalHStack, {
+			/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(Stack, {
+				direction: "row",
+				align: "center",
+				gap: "sm",
 				className: "dataviews-action-modal__quick-edit-footer",
 				children: [/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$4.Button, {
 					__next40pxDefaultSize: true,
