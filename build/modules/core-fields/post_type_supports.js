@@ -17482,7 +17482,14 @@ function BlockThemeTemplateEdit({ data, field, onChange }) {
 	});
 }
 function TemplateEdit({ data, field, onChange }) {
-	const onChangeControl = (0, import__wp_global_wp$14.useCallback)((newValue) => onChange({ [field.id]: newValue }), [field.id, onChange]);
+	const onChangeControl = (0, import__wp_global_wp$14.useCallback)((newValue) => onChange(field.setValue({
+		item: data,
+		value: newValue
+	})), [
+		field,
+		data,
+		onChange
+	]);
 	const mode = useTemplateFieldMode(data);
 	if (!mode) return null;
 	return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(mode === "classic" ? ClassicTemplateEdit : BlockThemeTemplateEdit, {
