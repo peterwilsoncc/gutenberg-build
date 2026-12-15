@@ -1302,6 +1302,10 @@ figure.wp-block-image:not(.wp-block) {
   flex-grow: 1;
 }
 
+.wp-block-navigation__read-only-items {
+  display: contents;
+}
+
 .is-editing > .wp-block-navigation__container {
   visibility: visible;
   opacity: 1;
