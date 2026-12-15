@@ -433,8 +433,14 @@
 						label: (0, import__wp_global_wp$6.__)("Go to: Styles"),
 						category: "view",
 						callback: ({ close }) => {
-							if (isSiteEditor) history.navigate("/styles");
-							else document.location = (0, import__wp_global_wp$1.addQueryArgs)(getSiteEditorPage(), { p: "/styles" });
+							if (isSiteEditor) {
+								if (!isInClassicSiteEditor()) history.navigate("/styles");
+								else if ((0, import__wp_global_wp$1.getQueryArg)(window.location.href, "p") === "/styles") history.navigate((0, import__wp_global_wp$1.addQueryArgs)("/styles", { preview: (0, import__wp_global_wp$1.getQueryArg)(window.location.href, "preview") === "stylebook" ? "stylebook" : void 0 }));
+								else history.navigate("/styles?preview=stylebook");
+							} else document.location = (0, import__wp_global_wp$1.addQueryArgs)(getSiteEditorPage(), window.__experimentalExtensibleSiteEditor ? { p: "/styles" } : {
+								p: "/styles",
+								preview: "stylebook"
+							});
 							close();
 						}
 					});

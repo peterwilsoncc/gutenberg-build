@@ -37119,7 +37119,7 @@ Icon: ButtonIcon });
 					children: (0, import__wp_global_wp$28._x)("Identity", "site identity")
 				}),
 				/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(SidebarNavigationItem, {
-					to: isBlockBasedTheme ? "/styles" : "/stylebook",
+					to: isBlockBasedTheme ? "/styles?preview=stylebook" : "/stylebook",
 					uid: isBlockBasedTheme ? "global-styles-navigation-item" : "stylebook-navigation-item",
 					icon: styles_default,
 					activeOnRouteName: isBlockBasedTheme ? "styles" : void 0,
