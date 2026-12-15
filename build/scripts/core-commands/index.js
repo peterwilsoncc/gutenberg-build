@@ -241,6 +241,22 @@
 		const path = (0, import__wp_global_wp$1.getPath)(window.location.href);
 		return path?.includes("site-editor.php") || path?.includes("page=site-editor-v2");
 	}
+	function isInClassicSiteEditor() {
+		return !!(0, import__wp_global_wp$1.getPath)(window.location.href)?.includes("site-editor.php");
+	}
+	function goToStylesSection(history, section) {
+		if (isInClassicSiteEditor()) {
+			const preview = (0, import__wp_global_wp$1.getQueryArg)(window.location.href, "preview") === "stylebook" ? "stylebook" : void 0;
+			history.navigate((0, import__wp_global_wp$1.addQueryArgs)("/styles", {
+				section,
+				preview
+			}));
+		} else if (window.__experimentalExtensibleSiteEditor) document.location = (0, import__wp_global_wp$1.addQueryArgs)(getSiteEditorPage(), { p: `/styles?section=${section}` });
+		else document.location = (0, import__wp_global_wp$1.addQueryArgs)(getSiteEditorPage(), {
+			p: "/styles",
+			section
+		});
+	}
 	const getNavigationCommandLoaderPerPostType = (postType) => function useNavigationCommandLoader({ search }) {
 		const history = useHistory();
 		const { isBlockBasedTheme, canCreateTemplate } = (0, import__wp_global_wp$9.useSelect)((select) => {
@@ -468,7 +484,6 @@
 	};
 	const getGlobalStylesOpenCssCommands = () => function useGlobalStylesOpenCssCommands() {
 		const history = useHistory();
-		const isSiteEditor = isInSiteEditor();
 		const { canEditCSS, isBlockBasedTheme } = (0, import__wp_global_wp$9.useSelect)((select) => {
 			const { getEntityRecord, __experimentalGetCurrentGlobalStylesId, getCurrentTheme } = select(import__wp_global_wp$8.store);
 			const globalStylesId = __experimentalGetCurrentGlobalStylesId();
@@ -488,25 +503,19 @@
 					category: "view",
 					callback: ({ close }) => {
 						close();
-						if (isSiteEditor) history.navigate("/styles?section=/css");
-						else document.location = (0, import__wp_global_wp$1.addQueryArgs)(getSiteEditorPage(), {
-							p: "/styles",
-							section: "/css"
-						});
+						goToStylesSection(history, "/css");
 					}
 				}];
 			}, [
 				history,
 				canEditCSS,
-				isSiteEditor,
 				isBlockBasedTheme
 			])
 		};
 	};
 	const getGlobalStylesOpenRevisionsCommands = () => function useGlobalStylesOpenRevisionsCommands() {
 		const history = useHistory();
-		const isClassicSiteEditor = !!(0, import__wp_global_wp$1.getPath)(window.location.href)?.includes("site-editor.php");
-		const isClassicSiteEditorEditMode = isClassicSiteEditor && (0, import__wp_global_wp$1.getQueryArg)(window.location.href, "canvas") === "edit";
+		const isClassicSiteEditorEditMode = isInClassicSiteEditor() && (0, import__wp_global_wp$1.getQueryArg)(window.location.href, "canvas") === "edit";
 		const { hasRevisions, isBlockBasedTheme } = (0, import__wp_global_wp$9.useSelect)((select) => {
 			const { getEntityRecord, __experimentalGetCurrentGlobalStylesId, getCurrentTheme } = select(import__wp_global_wp$8.store);
 			const globalStylesId = __experimentalGetCurrentGlobalStylesId();
@@ -525,19 +534,13 @@
 					icon: backup_default,
 					callback: ({ close }) => {
 						close();
-						if (isClassicSiteEditor) history.navigate("/styles?section=/revisions");
-						else if (window.__experimentalExtensibleSiteEditor) document.location = (0, import__wp_global_wp$1.addQueryArgs)(getSiteEditorPage(), { p: "/styles?section=/revisions" });
-						else document.location = (0, import__wp_global_wp$1.addQueryArgs)(getSiteEditorPage(), {
-							p: "/styles",
-							section: "/revisions"
-						});
+						goToStylesSection(history, "/revisions");
 					}
 				}];
 			}, [
 				history,
 				hasRevisions,
 				isBlockBasedTheme,
-				isClassicSiteEditor,
 				isClassicSiteEditorEditMode
 			])
 		};
