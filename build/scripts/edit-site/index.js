@@ -52188,7 +52188,7 @@ If there's a particular need for this, please submit a feature request at https:
 
 // packages/dataviews/build-module/components/dataviews-filters/filter.mjs
 	const ENTER$1 = "Enter";
-	const SPACE = " ";
+	const SPACE$1 = " ";
 	const FilterText = ({ activeElements, filterInView, filter }) => {
 		if (activeElements === void 0 || activeElements.length === 0) return filter.name;
 		const operator = getOperatorByName(filterInView?.operator);
@@ -52340,7 +52340,7 @@ If there's a particular need for this, please submit a feature request at https:
 						if (!isLocked) onToggle();
 					},
 					onKeyDown: (event) => {
-						if (!isLocked && [ENTER$1, SPACE].includes(event.key)) {
+						if (!isLocked && [ENTER$1, SPACE$1].includes(event.key)) {
 							onToggle();
 							event.preventDefault();
 						}
@@ -59467,8 +59467,8 @@ If there's a particular need for this, please submit a feature request at https:
 			properties
 		]);
 		const selectVariation = () => setUserConfig(variation);
-		const selectOnEnter = (event) => {
-			if (event.keyCode === import__wp_global_wp$11.ENTER) {
+		const selectOnKeyDown = (event) => {
+			if (event.keyCode === import__wp_global_wp$11.ENTER || event.keyCode === import__wp_global_wp$11.SPACE) {
 				event.preventDefault();
 				selectVariation();
 			}
@@ -59485,7 +59485,7 @@ If there's a particular need for this, please submit a feature request at https:
 			className: clsx("global-styles-ui-variations_item", { "is-active": isActive }),
 			role: "button",
 			onClick: selectVariation,
-			onKeyDown: selectOnEnter,
+			onKeyDown: selectOnKeyDown,
 			tabIndex: 0,
 			"aria-label": label,
 			"aria-current": isActive,

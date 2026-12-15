@@ -21402,8 +21402,8 @@ function Variation({ variation, children, isPill = false, properties, showToolti
 		properties
 	]);
 	const selectVariation = () => setUserConfig(variation);
-	const selectOnEnter = (event) => {
-		if (event.keyCode === import__wp_global_wp$3.ENTER) {
+	const selectOnKeyDown = (event) => {
+		if (event.keyCode === import__wp_global_wp$3.ENTER || event.keyCode === import__wp_global_wp$3.SPACE) {
 			event.preventDefault();
 			selectVariation();
 		}
@@ -21420,7 +21420,7 @@ function Variation({ variation, children, isPill = false, properties, showToolti
 		className: clsx("global-styles-ui-variations_item", { "is-active": isActive }),
 		role: "button",
 		onClick: selectVariation,
-		onKeyDown: selectOnEnter,
+		onKeyDown: selectOnKeyDown,
 		tabIndex: 0,
 		"aria-label": label,
 		"aria-current": isActive,
