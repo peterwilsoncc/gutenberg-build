@@ -3908,9 +3908,20 @@
 				exifOrientation = getUnappliedExifOrientation(await item.sourceFile.arrayBuffer());
 				needsClientRotation = exifOrientation !== 1;
 			}
+			const { bigImageSizeThreshold } = settings;
+			let needsScaling = false;
+			if (bigImageSizeThreshold && attachment.id) try {
+				const bitmap = await createImageBitmap(item.sourceFile);
+				needsScaling = bitmap.width > bigImageSizeThreshold || bitmap.height > bigImageSizeThreshold;
+				bitmap.close();
+			} catch (err) {
+				console.warn("Could not determine whether the image exceeds the big image size threshold; skipping the scaled version.", err);
+			}
+			const hasMissingSizes = !item.parentId && Boolean(attachment.missing_image_sizes && attachment.missing_image_sizes.length > 0);
+			const willSideloadScaled = needsScaling && hasMissingSizes;
 			let rotatedSource;
 			{
-				const needsRotation = exifOrientation !== 1 && !item.file.name.includes("-scaled");
+				const needsRotation = exifOrientation !== 1 && !willSideloadScaled;
 				if ((needsRotation || needsClientRotation) && attachment.id) try {
 					rotatedSource = await vipsRotateImage(item.id, item.sourceFile, exifOrientation, item.abortController?.signal);
 				} catch {
@@ -3928,7 +3939,7 @@
 					operations: [OperationType.Upload]
 				});
 			}
-			if (!item.parentId && attachment.missing_image_sizes && attachment.missing_image_sizes.length > 0) {
+			if (hasMissingSizes) {
 				const allImageSizes = settings.allImageSizes || {};
 				const sizesToGenerate = attachment.missing_image_sizes;
 				const thumbnailSource = needsClientRotation && rotatedSource ? rotatedSource : item.sourceFile;
@@ -3984,42 +3995,29 @@
 						operations: thumbnailOperations
 					});
 				}
-				{
-					const { bigImageSizeThreshold } = settings;
-					if (bigImageSizeThreshold && attachment.id) {
-						let needsScaling = false;
-						try {
-							const bitmap = await createImageBitmap(thumbnailSource);
-							needsScaling = bitmap.width > bigImageSizeThreshold || bitmap.height > bigImageSizeThreshold;
-							bitmap.close();
-						} catch (err) {
-							console.warn("Could not determine whether the image exceeds the big image size threshold; skipping the scaled version.", err);
-						}
-						if (needsScaling) {
-							const sourceForScaled = attachment.filename ? renameFile(thumbnailSource, attachment.filename) : thumbnailSource;
-							const scaledOperations = [[OperationType.ResizeCrop, {
-								resize: {
-									width: bigImageSizeThreshold,
-									height: bigImageSizeThreshold
-								},
-								isThresholdResize: true,
-								quality: defaultQuality
-							}]];
-							if (!isUltraHdr && thumbnailTranscodeOperation) scaledOperations.push(thumbnailTranscodeOperation);
-							scaledOperations.push(OperationType.Upload);
-							dispatch.addSideloadItem({
-								file: sourceForScaled,
-								batchId,
-								parentId: item.id,
-								additionalData: {
-									post: attachment.id,
-									image_size: "scaled",
-									convert_format: false
-								},
-								operations: scaledOperations
-							});
-						}
-					}
+				if (needsScaling && attachment.id && bigImageSizeThreshold) {
+					const sourceForScaled = attachment.filename ? renameFile(thumbnailSource, attachment.filename) : thumbnailSource;
+					const scaledOperations = [[OperationType.ResizeCrop, {
+						resize: {
+							width: bigImageSizeThreshold,
+							height: bigImageSizeThreshold
+						},
+						isThresholdResize: true,
+						quality: defaultQuality
+					}]];
+					if (!isUltraHdr && thumbnailTranscodeOperation) scaledOperations.push(thumbnailTranscodeOperation);
+					scaledOperations.push(OperationType.Upload);
+					dispatch.addSideloadItem({
+						file: sourceForScaled,
+						batchId,
+						parentId: item.id,
+						additionalData: {
+							post: attachment.id,
+							image_size: "scaled",
+							convert_format: false
+						},
+						operations: scaledOperations
+					});
 				}
 			}
 			dispatch.finishOperation(id, {});
