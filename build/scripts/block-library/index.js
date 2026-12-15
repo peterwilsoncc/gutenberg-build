@@ -63084,6 +63084,7 @@ Icon: ButtonIcon });
 		const itemLabelPlaceholder = (0, import__wp_global_wp$20.__)("Add label…");
 		const ref = (0, import__wp_global_wp$25.useRef)(null);
 		const linkUIref = (0, import__wp_global_wp$25.useRef)(null);
+		const wasLinkOpenOnPressRef = (0, import__wp_global_wp$25.useRef)(false);
 		const isNewLink = (0, import__wp_global_wp$25.useRef)(label === void 0);
 		const shouldFocusAppenderOnClose = (0, import__wp_global_wp$25.useRef)(false);
 		const { isAtMaxNesting, isTopLevelLink, isParentOfSelectedBlock, hasChildren, parentBlockClientId } = (0, import__wp_global_wp$24.useSelect)((select) => {
@@ -63223,8 +63224,11 @@ Icon: ButtonIcon });
 				icon: link_default,
 				title: (0, import__wp_global_wp$20.__)("Link"),
 				shortcut: import__wp_global_wp$11.displayShortcut.primary("k"),
-				onClick: () => {
-					setIsLinkOpen(true);
+				onMouseDown: () => {
+					wasLinkOpenOnPressRef.current = isLinkOpen;
+				},
+				onClick: (event) => {
+					setIsLinkOpen(event.detail === 0 || !wasLinkOpenOnPressRef.current);
 				}
 			}), !isAtMaxNesting && /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$21.ToolbarButton, {
 				name: "submenu",

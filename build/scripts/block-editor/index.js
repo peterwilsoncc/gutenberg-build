@@ -119849,6 +119849,7 @@ If there's a particular need for this, please submit a feature request at https:
 		const dialogTitleId = `link-picker-title-${instanceId}`;
 		const dialogDescriptionId = `link-picker-description-${instanceId}`;
 		const anchorRef = (0, import__wp_global_wp$29.useRef)(null);
+		const wasOpenOnPressRef = (0, import__wp_global_wp$29.useRef)(false);
 		const { baseControlProps, controlProps } = (0, import__wp_global_wp$27.useBaseControlProps)({ help });
 		const handleChange = (newValue) => {
 			setIsOpen(false);
@@ -119866,7 +119867,10 @@ If there's a particular need for this, please submit a feature request at https:
 				/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$27.BaseControl.VisualLabel, { children: label }),
 				/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(import__wp_global_wp$27.Button, {
 					ref: anchorRef,
-					onClick: () => setIsOpen(!isOpen),
+					onMouseDown: () => {
+						wasOpenOnPressRef.current = isOpen;
+					},
+					onClick: (event) => setIsOpen(event.detail === 0 ? !isOpen : !wasOpenOnPressRef.current),
 					"aria-haspopup": "dialog",
 					"aria-expanded": isOpen,
 					"aria-describedby": controlProps["aria-describedby"],
