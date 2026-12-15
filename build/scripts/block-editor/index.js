@@ -95597,7 +95597,8 @@ If there's a particular need for this, please submit a feature request at https:
 			rootClientId
 		});
 		const blockIndexes = useListViewBlockIndexes(clientIdsTree);
-		const { getBlock, getSelectedBlockClientIds } = (0, import__wp_global_wp$21.useSelect)(store);
+		const { getBlock, getSelectedBlockClientId, getSelectedBlockClientIds, isListViewContentPanelOpen } = unlock$1((0, import__wp_global_wp$21.useSelect)(store));
+		const { closeListViewContentPanel } = unlock$1((0, import__wp_global_wp$21.useDispatch)(store));
 		const { updateBlockSelection } = useBlockSelection();
 		const [expansionState, updateExpansion] = (0, import__wp_global_wp$29.useReducer)(expansion, {});
 		const [insertedBlockClientId, setInsertedBlockClientId] = (0, import__wp_global_wp$29.useState)(null);
@@ -95605,15 +95606,18 @@ If there's a particular need for this, please submit a feature request at https:
 			firstSelectedBlockClientId: selectedClientIds[0],
 			updateExpansion
 		});
+		const pressedOpenPanelClientIdRef = (0, import__wp_global_wp$29.useRef)(null);
 		const selectEditorBlock = (0, import__wp_global_wp$29.useCallback)((event, blockClientId, focusPosition) => {
 			updateBlockSelection(event, blockClientId, null, focusPosition);
 			setSelectedTreeId(blockClientId);
 			if (onSelect) onSelect(getBlock(blockClientId));
+			if (event?.detail && blockClientId === pressedOpenPanelClientIdRef.current) closeListViewContentPanel();
 		}, [
 			setSelectedTreeId,
 			updateBlockSelection,
 			onSelect,
-			getBlock
+			getBlock,
+			closeListViewContentPanel
 		]);
 		const { ref: dropZoneRef, target: blockDropTarget } = useListViewDropZone({
 			dropZoneElement,
@@ -95742,6 +95746,9 @@ If there's a particular need for this, please submit a feature request at https:
 					className: clsx("block-editor-list-view-tree", { "is-dragging": draggedClientIds?.length > 0 && blockDropTargetIndex !== void 0 }),
 					"aria-label": (0, import__wp_global_wp$26.__)("Block navigation structure"),
 					ref: treeGridRef,
+					onMouseDownCapture: () => {
+						pressedOpenPanelClientIdRef.current = isListViewContentPanelOpen() ? getSelectedBlockClientId() : null;
+					},
 					onCollapseRow: collapseRow,
 					onExpandRow: expandRow,
 					onFocusRow: focusRow,
