@@ -406,7 +406,7 @@
 		module.exports = window.wp.apiFetch;
 	}));
 
-// node_modules/.store/lib0@0.2.120-vwG2VsDdzgspfNNxTQ33aw/node_modules/lib0/map.js
+// node_modules/.store/lib0@0.2.121-OngVLB59ZNp-piqK2-X-GQ/node_modules/lib0/map.js
 /**
 	* Utility module to work with key-value stores.
 	*
@@ -495,7 +495,7 @@
 		return false;
 	};
 
-// node_modules/.store/lib0@0.2.120-vwG2VsDdzgspfNNxTQ33aw/node_modules/lib0/set.js
+// node_modules/.store/lib0@0.2.121-OngVLB59ZNp-piqK2-X-GQ/node_modules/lib0/set.js
 /**
 	* Utility module to work with sets.
 	*
@@ -503,7 +503,7 @@
 	*/
 	const create$6 = () => /* @__PURE__ */ new Set();
 
-// node_modules/.store/lib0@0.2.120-vwG2VsDdzgspfNNxTQ33aw/node_modules/lib0/array.js
+// node_modules/.store/lib0@0.2.121-OngVLB59ZNp-piqK2-X-GQ/node_modules/lib0/array.js
 /**
 	* Return the last element of an array. The element must exist
 	*
@@ -572,7 +572,7 @@
 	};
 	const isArray = Array.isArray;
 
-// node_modules/.store/lib0@0.2.120-vwG2VsDdzgspfNNxTQ33aw/node_modules/lib0/observable.js
+// node_modules/.store/lib0@0.2.121-OngVLB59ZNp-piqK2-X-GQ/node_modules/lib0/observable.js
 /**
 	* Observable class prototype.
 	*
@@ -713,7 +713,7 @@
 	};
 	/* c8 ignore end */
 
-// node_modules/.store/lib0@0.2.120-vwG2VsDdzgspfNNxTQ33aw/node_modules/lib0/math.js
+// node_modules/.store/lib0@0.2.121-OngVLB59ZNp-piqK2-X-GQ/node_modules/lib0/math.js
 /**
 	* Common Math expressions.
 	*
@@ -744,7 +744,7 @@
 	*/
 	const isNegativeZero = (n) => n !== 0 ? n < 0 : 1 / n < 0;
 
-// node_modules/.store/lib0@0.2.120-vwG2VsDdzgspfNNxTQ33aw/node_modules/lib0/binary.js
+// node_modules/.store/lib0@0.2.121-OngVLB59ZNp-piqK2-X-GQ/node_modules/lib0/binary.js
 /**
 	* Binary data constants.
 	*
@@ -770,7 +770,7 @@
 	*/
 	const BITS31 = 0x7fffffff;
 
-// node_modules/.store/lib0@0.2.120-vwG2VsDdzgspfNNxTQ33aw/node_modules/lib0/number.js
+// node_modules/.store/lib0@0.2.121-OngVLB59ZNp-piqK2-X-GQ/node_modules/lib0/number.js
 /**
 	* Utility helpers for working with numbers.
 	*
@@ -783,7 +783,7 @@
 	const isNaN$1 = Number.isNaN;
 	const parseInt$1 = Number.parseInt;
 
-// node_modules/.store/lib0@0.2.120-vwG2VsDdzgspfNNxTQ33aw/node_modules/lib0/string.js
+// node_modules/.store/lib0@0.2.121-OngVLB59ZNp-piqK2-X-GQ/node_modules/lib0/string.js
 /**
 	* Utility module to work with strings.
 	*
@@ -853,7 +853,7 @@
 	*/
 	const repeat = (source, n) => unfold(n, () => source).join("");
 
-// node_modules/.store/lib0@0.2.120-vwG2VsDdzgspfNNxTQ33aw/node_modules/lib0/encoding.js
+// node_modules/.store/lib0@0.2.121-OngVLB59ZNp-piqK2-X-GQ/node_modules/lib0/encoding.js
 /**
 	* Efficient schema-less binary encoding with support for variable length encoding.
 	*
@@ -1419,7 +1419,7 @@
 		}
 	};
 
-// node_modules/.store/lib0@0.2.120-vwG2VsDdzgspfNNxTQ33aw/node_modules/lib0/error.js
+// node_modules/.store/lib0@0.2.121-OngVLB59ZNp-piqK2-X-GQ/node_modules/lib0/error.js
 /**
 	* Error helpers.
 	*
@@ -1448,7 +1448,7 @@
 		throw create$5("Unexpected case");
 	};
 
-// node_modules/.store/lib0@0.2.120-vwG2VsDdzgspfNNxTQ33aw/node_modules/lib0/decoding.js
+// node_modules/.store/lib0@0.2.121-OngVLB59ZNp-piqK2-X-GQ/node_modules/lib0/decoding.js
 /**
 	* Efficient schema-less binary decoding with support for variable length encoding.
 	*
@@ -1854,11 +1854,11 @@
 		}
 	};
 
-// node_modules/.store/lib0@0.2.120-vwG2VsDdzgspfNNxTQ33aw/node_modules/lib0/webcrypto.js
+// node_modules/.store/lib0@0.2.121-OngVLB59ZNp-piqK2-X-GQ/node_modules/lib0/webcrypto.js
 	const subtle = crypto.subtle;
 	const getRandomValues = crypto.getRandomValues.bind(crypto);
 
-// node_modules/.store/lib0@0.2.120-vwG2VsDdzgspfNNxTQ33aw/node_modules/lib0/random.js
+// node_modules/.store/lib0@0.2.121-OngVLB59ZNp-piqK2-X-GQ/node_modules/lib0/random.js
 	const uint32 = () => getRandomValues(/* @__PURE__ */ new Uint32Array(1))[0];
 	const uuidv4Template = "10000000-1000-4000-8000-100000000000";
 	/**
@@ -1870,7 +1870,7 @@
 		(c) => (c ^ uint32() & 15 >> c / 4).toString(16)
 	);
 
-// node_modules/.store/lib0@0.2.120-vwG2VsDdzgspfNNxTQ33aw/node_modules/lib0/time.js
+// node_modules/.store/lib0@0.2.121-OngVLB59ZNp-piqK2-X-GQ/node_modules/lib0/time.js
 /**
 	* Return current unix time.
 	*
@@ -1878,7 +1878,7 @@
 	*/
 	const getUnixTime = Date.now;
 
-// node_modules/.store/lib0@0.2.120-vwG2VsDdzgspfNNxTQ33aw/node_modules/lib0/promise.js
+// node_modules/.store/lib0@0.2.121-OngVLB59ZNp-piqK2-X-GQ/node_modules/lib0/promise.js
 /**
 	* @template T
 	* @callback PromiseResolve
@@ -1899,7 +1899,7 @@
 	*/
 	const all = Promise.all.bind(Promise);
 
-// node_modules/.store/lib0@0.2.120-vwG2VsDdzgspfNNxTQ33aw/node_modules/lib0/conditions.js
+// node_modules/.store/lib0@0.2.121-OngVLB59ZNp-piqK2-X-GQ/node_modules/lib0/conditions.js
 /**
 	* Often used conditions.
 	*
@@ -1913,7 +1913,7 @@
 	/* c8 ignore next */
 	const undefinedToNull = (v) => v === void 0 ? null : v;
 
-// node_modules/.store/lib0@0.2.120-vwG2VsDdzgspfNNxTQ33aw/node_modules/lib0/storage.js
+// node_modules/.store/lib0@0.2.121-OngVLB59ZNp-piqK2-X-GQ/node_modules/lib0/storage.js
 /**
 	* Isomorphic variable storage.
 	*
@@ -1960,7 +1960,7 @@
 	/* c8 ignore next */
 	const varStorage = _localStorage;
 
-// node_modules/.store/lib0@0.2.120-vwG2VsDdzgspfNNxTQ33aw/node_modules/lib0/trait/equality.js
+// node_modules/.store/lib0@0.2.121-OngVLB59ZNp-piqK2-X-GQ/node_modules/lib0/trait/equality.js
 	const EqualityTraitSymbol = Symbol("Equality");
 	/**
 	* @typedef {{ [EqualityTraitSymbol]:(other:EqualityTrait)=>boolean }} EqualityTrait
@@ -1986,7 +1986,7 @@
 	*/
 	const equals = (a, b) => a === b || !!a?.[EqualityTraitSymbol]?.(b) || false;
 
-// node_modules/.store/lib0@0.2.120-vwG2VsDdzgspfNNxTQ33aw/node_modules/lib0/object.js
+// node_modules/.store/lib0@0.2.121-OngVLB59ZNp-piqK2-X-GQ/node_modules/lib0/object.js
 /**
 	* @param {any} o
 	* @return {o is { [k:string]:any }}
@@ -2065,7 +2065,7 @@
 		return freeze(o);
 	};
 
-// node_modules/.store/lib0@0.2.120-vwG2VsDdzgspfNNxTQ33aw/node_modules/lib0/function.js
+// node_modules/.store/lib0@0.2.121-OngVLB59ZNp-piqK2-X-GQ/node_modules/lib0/function.js
 /**
 	* Calls all functions in `fs` with args. Only throws after all functions were called.
 	*
@@ -2134,7 +2134,7 @@
 	*/
 	const isOneOf = (value, options) => options.includes(value);
 
-// node_modules/.store/lib0@0.2.120-vwG2VsDdzgspfNNxTQ33aw/node_modules/lib0/environment.js
+// node_modules/.store/lib0@0.2.121-OngVLB59ZNp-piqK2-X-GQ/node_modules/lib0/environment.js
 /**
 	* Isomorphic module to work access the environment (query params, env variables).
 	*
@@ -2220,7 +2220,7 @@
 	const supportsColor = forceColor || !hasParam("--no-colors") && !hasConf("no-color") && (!isNode || process.stdout.isTTY) && (!isNode || hasParam("--color") || getVariable("COLORTERM") !== null || (getVariable("TERM") || "").includes("color"));
 	/* c8 ignore stop */
 
-// node_modules/.store/lib0@0.2.120-vwG2VsDdzgspfNNxTQ33aw/node_modules/lib0/buffer.js
+// node_modules/.store/lib0@0.2.121-OngVLB59ZNp-piqK2-X-GQ/node_modules/lib0/buffer.js
 /**
 	* Utility functions to work with buffers (Uint8Array).
 	*
@@ -2282,7 +2282,7 @@
 		return newBuf;
 	};
 
-// node_modules/.store/lib0@0.2.120-vwG2VsDdzgspfNNxTQ33aw/node_modules/lib0/pair.js
+// node_modules/.store/lib0@0.2.121-OngVLB59ZNp-piqK2-X-GQ/node_modules/lib0/pair.js
 /**
 	* Working with value pairs.
 	*
@@ -2309,7 +2309,7 @@
 	*/
 	const create$3 = (left, right) => new Pair(left, right);
 
-// node_modules/.store/lib0@0.2.120-vwG2VsDdzgspfNNxTQ33aw/node_modules/lib0/prng.js
+// node_modules/.store/lib0@0.2.121-OngVLB59ZNp-piqK2-X-GQ/node_modules/lib0/prng.js
 /**
 	* Generates a single random bool.
 	*
@@ -2374,7 +2374,7 @@
 	const oneOf = (gen, array) => array[int31(gen, 0, array.length - 1)];
 	/* c8 ignore stop */
 
-// node_modules/.store/lib0@0.2.120-vwG2VsDdzgspfNNxTQ33aw/node_modules/lib0/schema.js
+// node_modules/.store/lib0@0.2.121-OngVLB59ZNp-piqK2-X-GQ/node_modules/lib0/schema.js
 /**
 	* @experimental WIP
 	*
@@ -3334,7 +3334,7 @@
 	*/
 	const random = (gen, schema) => _random($(schema), gen);
 
-// node_modules/.store/lib0@0.2.120-vwG2VsDdzgspfNNxTQ33aw/node_modules/lib0/dom.js
+// node_modules/.store/lib0@0.2.121-OngVLB59ZNp-piqK2-X-GQ/node_modules/lib0/dom.js
 /* c8 ignore start */
 	/**
 	* @type {Document}
@@ -3371,7 +3371,7 @@
 	const $node = $custom((el) => el.nodeType === DOCUMENT_NODE);
 	/* c8 ignore stop */
 
-// node_modules/.store/lib0@0.2.120-vwG2VsDdzgspfNNxTQ33aw/node_modules/lib0/symbol.js
+// node_modules/.store/lib0@0.2.121-OngVLB59ZNp-piqK2-X-GQ/node_modules/lib0/symbol.js
 /**
 	* Utility module to work with EcmaScript Symbols.
 	*
@@ -3382,7 +3382,7 @@
 	*/
 	const create$2 = Symbol;
 
-// node_modules/.store/lib0@0.2.120-vwG2VsDdzgspfNNxTQ33aw/node_modules/lib0/logging.common.js
+// node_modules/.store/lib0@0.2.121-OngVLB59ZNp-piqK2-X-GQ/node_modules/lib0/logging.common.js
 	const BOLD = create$2();
 	const UNBOLD = create$2();
 	const BLUE = create$2();
@@ -3418,7 +3418,7 @@
 	let lastLoggingTime = getUnixTime();
 	/* c8 ignore stop */
 
-// node_modules/.store/lib0@0.2.120-vwG2VsDdzgspfNNxTQ33aw/node_modules/lib0/logging.js
+// node_modules/.store/lib0@0.2.121-OngVLB59ZNp-piqK2-X-GQ/node_modules/lib0/logging.js
 /**
 	* Isomorphic logging module with support for colors!
 	*
@@ -3501,7 +3501,7 @@
 	};
 	const vconsoles = create$6();
 
-// node_modules/.store/lib0@0.2.120-vwG2VsDdzgspfNNxTQ33aw/node_modules/lib0/iterator.js
+// node_modules/.store/lib0@0.2.121-OngVLB59ZNp-piqK2-X-GQ/node_modules/lib0/iterator.js
 /**
 	* @template T
 	* @param {function():IteratorResult<T>} next
@@ -3541,7 +3541,7 @@
 		};
 	});
 
-// node_modules/.store/yjs@13.6.33-lX-eBAyoxYw018wHt_HwvA/node_modules/yjs/dist/yjs.mjs
+// node_modules/.store/yjs@13.6.33-Z6fFgXrHS8PuGqWXrolAbA/node_modules/yjs/dist/yjs.mjs
 	var yjs_exports = /* @__PURE__ */ __exportAll({
 		AbsolutePosition: () => AbsolutePosition,
 		AbstractConnector: () => AbstractConnector,
@@ -12213,7 +12213,7 @@
 	console.error("Yjs was already imported. This breaks constructor checks and will lead to issues! - https://github.com/yjs/yjs/issues/438");
 	glo[importIdentifier] = true;
 
-// node_modules/.store/y-protocols@1.0.7-XY3DbTg9sd-g3r8bU6rSDg/node_modules/y-protocols/awareness.js
+// node_modules/.store/y-protocols@1.0.7-8JAzU3lTzviORLtQ72K5_w/node_modules/y-protocols/awareness.js
 	const outdatedTimeout = 3e4;
 	/**
 	* @typedef {Object} MetaClientState
@@ -12507,7 +12507,7 @@
 		module.exports = window.wp.hooks;
 	}));
 
-// node_modules/.store/y-protocols@1.0.7-XY3DbTg9sd-g3r8bU6rSDg/node_modules/y-protocols/sync.js
+// node_modules/.store/y-protocols@1.0.7-8JAzU3lTzviORLtQ72K5_w/node_modules/y-protocols/sync.js
 /**
 	* @module sync-protocol
 	*/
