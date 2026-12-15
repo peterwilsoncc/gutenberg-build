@@ -1304,6 +1304,7 @@ figure.wp-block-image:not(.wp-block) {
 
 .wp-block-navigation__read-only-items {
   display: contents;
+  gap: inherit;
 }
 
 .is-editing > .wp-block-navigation__container {
