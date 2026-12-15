@@ -50929,7 +50929,7 @@ createStates() {
 	function MediaEdit(props) {
 		return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(MediaEditControl, { ...props });
 	}
-	function MediaEditControl({ data, field, onChange, hideLabelFromVision, allowedTypes = ["image"], multiple, isExpanded, validity, isPickerFiltered, featuredImageFlow, pickerTitle, getPreviewUrl }) {
+	function MediaEditControl({ data, field, onChange, hideLabelFromVision, allowedTypes = ["image"], multiple, isExpanded, validity, isPickerFiltered, featuredImageFlow, getPreviewUrl }) {
 		const MediaUploadComponent = isPickerFiltered ? FilteredMediaUpload : ConditionalMediaUpload;
 		const value = field.getValue({ item: data });
 		const canUpload = (0, import__wp_global_wp$10.useSelect)((select) => select(import__wp_global_wp$4.store).canUser("create", {
@@ -51101,7 +51101,7 @@ createStates() {
 					className: "media-edit",
 					"data-field-id": field.id,
 					children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(MediaUploadComponent, {
-						title: pickerTitle ?? field.label,
+						title: field.label,
 						featuredImageFlow,
 						unstableFeaturedImageFlow: featuredImageFlow,
 						onSelect: (selectedMedia) => {

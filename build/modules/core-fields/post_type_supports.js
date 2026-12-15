@@ -15375,7 +15375,6 @@ const FilteredMediaEdit = (0, import__wp_global_wp$7.withFilters)("editor.PostFe
 		isExpanded: true,
 		isPickerFiltered: true,
 		featuredImageFlow: true,
-		pickerTitle: props.postType?.labels?.featured_image || props.field.label,
 		getPreviewUrl: (attachment) => getPreviewUrl(attachment, props.data.id)
 	});
 });
@@ -15428,24 +15427,13 @@ function FilteredFeaturedImageEdit(props) {
 */
 function FeaturedImageEdit(props) {
 	const { data } = props;
-	const labels = (0, import__wp_global_wp$9.useSelect)((select) => select(import__wp_global_wp$10.store).getPostType(data.type)?.labels, [data.type]);
-	const setFeaturedImageLabel = labels?.set_featured_image;
-	const field = (0, import__wp_global_wp$14.useMemo)(() => setFeaturedImageLabel ? {
-		...props.field,
-		placeholder: setFeaturedImageLabel
-	} : props.field, [props.field, setFeaturedImageLabel]);
 	const contextId = (0, import__wp_global_wp$10.useEntityId)("postType", data.type);
 	if (contextId === void 0 || String(contextId) !== String(data.id)) return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(MediaEditControl, {
 		...props,
-		field,
 		isExpanded: true,
-		featuredImageFlow: true,
-		pickerTitle: labels?.featured_image || field.label
+		featuredImageFlow: true
 	});
-	return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(FilteredFeaturedImageEdit, {
-		...props,
-		field
-	});
+	return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(FilteredFeaturedImageEdit, { ...props });
 }
 
 // packages/core-fields/build-module/post_type_supports/featured_media/style.module.css.mjs
