@@ -59033,6 +59033,22 @@ Icon: ButtonIcon });
 		});
 	}
 
+// packages/block-library/build-module/navigation/edit/get-permission-notice.mjs
+/**
+	* Returns the message that tells the user what they aren't allowed to do
+	* with the Navigation block's menu, if anything.
+	*
+	* @param args                              Arguments.
+	* @param args.ref                          The ID of the selected Navigation Menu.
+	* @param args.isNavigationMenuReadOnly     Whether the user can view the selected menu but not edit it.
+	* @param args.canUserCreateNavigationMenus Whether the user can create Navigation Menus.
+	* @return The message, or `undefined` when there is nothing to tell the user.
+	*/
+	function getPermissionNotice({ ref, isNavigationMenuReadOnly, canUserCreateNavigationMenus }) {
+		if (isNavigationMenuReadOnly) return (0, import__wp_global_wp$20.__)("You can view this Menu, but you do not have permission to edit it.");
+		if (!ref && canUserCreateNavigationMenus === false) return (0, import__wp_global_wp$20.__)("You do not have permission to create Navigation Menus.");
+	}
+
 // packages/block-library/build-module/navigation/edit/are-blocks-dirty.mjs
 	function areBlocksDirty(originalBlocks, blocks) {
 		return !isDeepEqual(originalBlocks, blocks, (prop, x) => {
@@ -61559,13 +61575,14 @@ Icon: ButtonIcon });
 			isNotice: true
 		});
 		if (isLoading) return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$21.Spinner, {});
-		if (isNavigationMenuReadOnly) return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Root$4, {
-			intent: "info",
-			children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Description$1, { children: (0, import__wp_global_wp$20.__)("You can view this Menu, but you do not have permission to edit it.") })
+		const permissionNotice = getPermissionNotice({
+			ref: currentMenuId,
+			isNavigationMenuReadOnly,
+			canUserCreateNavigationMenus
 		});
-		if (!currentMenuId && canUserCreateNavigationMenus === false) return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Root$4, {
+		if (permissionNotice) return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Root$4, {
 			intent: "info",
-			children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Description$1, { children: (0, import__wp_global_wp$20.__)("You do not have permission to create Navigation Menus.") })
+			children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Description$1, { children: permissionNotice })
 		});
 		const description = navigationMenu ? (0, import__wp_global_wp$20.sprintf)(
 			/** translators: %s: The name of a menu. */
@@ -62054,19 +62071,21 @@ Icon: ButtonIcon });
 			createNavigationMenuPost?.id,
 			handleUpdateMenu
 		]);
+		const permissionNotice = getPermissionNotice({
+			ref,
+			isNavigationMenuReadOnly,
+			canUserCreateNavigationMenus
+		});
 		(0, import__wp_global_wp$25.useEffect)(() => {
 			if (!isSelected && !isInnerBlockSelected) {
 				hideNavigationMenuPermissionsNotice();
 				return;
 			}
-			if (isNavigationMenuReadOnly) showNavigationMenuPermissionsNotice((0, import__wp_global_wp$20.__)("You can view this Menu, but you do not have permission to edit it."));
-			else if (!ref && canUserCreateNavigationMenus === false) showNavigationMenuPermissionsNotice((0, import__wp_global_wp$20.__)("You do not have permission to create Navigation Menus."));
+			if (permissionNotice) showNavigationMenuPermissionsNotice(permissionNotice);
 		}, [
 			isSelected,
 			isInnerBlockSelected,
-			isNavigationMenuReadOnly,
-			ref,
-			canUserCreateNavigationMenus,
+			permissionNotice,
 			hideNavigationMenuPermissionsNotice,
 			showNavigationMenuPermissionsNotice
 		]);
