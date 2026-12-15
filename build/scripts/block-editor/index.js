@@ -13169,7 +13169,7 @@
 		const clientIdB = secondBlockClientId;
 		const blockA = select.getBlock(clientIdA);
 		const blockAType = (0, import__wp_global_wp$24.getBlockType)(blockA.name);
-		if (!blockAType || select.getBlockEditingMode(clientIdA) === "disabled" || select.getBlockEditingMode(clientIdB) === "disabled") return;
+		if (!blockAType || select.getBlockEditingMode(clientIdA) === "disabled" || select.getBlockEditingMode(clientIdB) === "disabled" || !select.canRemoveBlock(clientIdB)) return;
 		const blockB = select.getBlock(clientIdB);
 		if (!blockAType.merge && (0, import__wp_global_wp$24.getBlockSupport)(blockA.name, "__experimentalOnMerge")) {
 			const blocksWithTheSameType = (0, import__wp_global_wp$24.switchToBlockType)(blockB, blockAType.name);
