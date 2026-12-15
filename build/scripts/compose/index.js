@@ -976,11 +976,13 @@
 		}, [onFocusOutside]);
 		const preventBlurCheckRef = (0, import__wp_global_wp$5.useRef)(false);
 		const blurCheckTimeoutIdRef = (0, import__wp_global_wp$5.useRef)(void 0);
+		const clickListenerAbortRef = (0, import__wp_global_wp$5.useRef)(void 0);
 		/**
-		* Cancel a blur check timeout.
+		* Cancel a blur check timeout and listener.
 		*/
 		const cancelBlurCheck = (0, import__wp_global_wp$5.useCallback)(() => {
 			clearTimeout(blurCheckTimeoutIdRef.current);
+			clickListenerAbortRef.current?.abort();
 		}, []);
 		(0, import__wp_global_wp$5.useEffect)(() => {
 			if (!onFocusOutside) cancelBlurCheck();
@@ -997,8 +999,10 @@
 		*/
 		const normalizeButtonFocus = (0, import__wp_global_wp$5.useCallback)((event) => {
 			const { type, target } = event;
-			if (["mouseup", "touchend"].includes(type)) preventBlurCheckRef.current = false;
-			else if (isFocusNormalizedButton(target)) preventBlurCheckRef.current = true;
+			if (["mouseup", "touchend"].includes(type)) {
+				preventBlurCheckRef.current = false;
+				clickListenerAbortRef.current?.abort();
+			} else if (isFocusNormalizedButton(target)) preventBlurCheckRef.current = true;
 		}, []);
 		return {
 			onFocus: cancelBlurCheck,
@@ -1011,14 +1015,23 @@
 				if (preventBlurCheckRef.current) return;
 				const ignoreForRelatedTarget = event.target.getAttribute("data-unstable-ignore-focus-outside-for-relatedtarget");
 				if (ignoreForRelatedTarget && event.relatedTarget?.closest(ignoreForRelatedTarget)) return;
-				clearTimeout(blurCheckTimeoutIdRef.current);
-				blurCheckTimeoutIdRef.current = setTimeout(() => {
+				const runBlurCheck = () => {
+					clearTimeout(blurCheckTimeoutIdRef.current);
+					clickListenerAbortRef.current?.abort();
 					if (!document.hasFocus()) {
 						event.preventDefault();
 						return;
 					}
 					if ("function" === typeof currentOnFocusOutsideRef.current) currentOnFocusOutsideRef.current(event);
-				}, 0);
+				};
+				clearTimeout(blurCheckTimeoutIdRef.current);
+				clickListenerAbortRef.current?.abort();
+				blurCheckTimeoutIdRef.current = setTimeout(runBlurCheck, 0);
+				clickListenerAbortRef.current = new AbortController();
+				event.target.ownerDocument.addEventListener("click", runBlurCheck, {
+					capture: true,
+					signal: clickListenerAbortRef.current.signal
+				});
 			}, [])
 		};
 	}
