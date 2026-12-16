@@ -116060,7 +116060,10 @@ If there's a particular need for this, please submit a feature request at https:
 				onChange: (newDuotone) => {
 					const newStyle = {
 						...style,
-						color: { ...newDuotone?.filter }
+						color: {
+							...style?.color,
+							duotone: newDuotone?.filter?.duotone
+						}
 					};
 					setAttributes({ style: cleanEmptyObject(newStyle) });
 				},
