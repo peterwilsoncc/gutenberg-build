@@ -5176,9 +5176,9 @@
 
 // packages/block-library/build-module/accordion-heading/edit.mjs
 	function Edit$16({ attributes, setAttributes, context }) {
-		const { title } = attributes;
+		const { title, level } = attributes;
 		const { "core/accordion-icon-position": iconPosition, "core/accordion-show-icon": showIcon, "core/accordion-heading-level": headingLevel } = context;
-		const TagName = "h" + headingLevel;
+		const TagName = "h" + (level || 3);
 		const { __unstableMarkNextChangeAsNotPersistent } = (0, import__wp_global_wp$24.useDispatch)(import__wp_global_wp$27.store);
 		(0, import__wp_global_wp$25.useEffect)(() => {
 			if (iconPosition !== void 0 && showIcon !== void 0) {
@@ -5191,6 +5191,17 @@
 		}, [
 			iconPosition,
 			showIcon,
+			setAttributes,
+			__unstableMarkNextChangeAsNotPersistent
+		]);
+		(0, import__wp_global_wp$25.useEffect)(() => {
+			if (headingLevel !== void 0 && headingLevel !== level) {
+				__unstableMarkNextChangeAsNotPersistent();
+				setAttributes({ level: headingLevel });
+			}
+		}, [
+			headingLevel,
+			level,
 			setAttributes,
 			__unstableMarkNextChangeAsNotPersistent
 		]);
@@ -5360,7 +5371,10 @@
 				"selector": ".wp-block-accordion-heading__toggle-title",
 				"role": "content"
 			},
-			"level": { "type": "number" },
+			"level": {
+				"type": "number",
+				"default": 3
+			},
 			"iconPosition": {
 				"type": "string",
 				"enum": ["left", "right"],

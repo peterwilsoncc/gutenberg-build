@@ -191,7 +191,8 @@ return array(
 				'role' => 'content'
 			),
 			'level' => array(
-				'type' => 'number'
+				'type' => 'number',
+				'default' => 3
 			),
 			'iconPosition' => array(
 				'type' => 'string',
