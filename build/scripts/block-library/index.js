@@ -63796,7 +63796,7 @@ Icon: ButtonIcon });
 					attributes,
 					setAttributes,
 					clientId,
-					isLinkEditable: !openSubmenusOnClick
+					isLinkEditable: submenuVisibility !== "click"
 				})
 			}),
 			/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)("div", {
