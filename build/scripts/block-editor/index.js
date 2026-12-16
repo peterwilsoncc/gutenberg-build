@@ -114956,7 +114956,7 @@ If there's a particular need for this, please submit a feature request at https:
 		if (!isActive && !forceShow) return null;
 		return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(cover_default, {
 			clientId,
-			__unstablePopoverSlot: "block-toolbar",
+			__unstablePopoverSlot: "__unstable-block-tools-after",
 			children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("div", {
 				className: "block-editor__spacing-visualizer",
 				style
