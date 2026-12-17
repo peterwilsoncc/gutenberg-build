@@ -116069,20 +116069,21 @@ If there's a particular need for this, please submit a feature request at https:
 		if (duotonePalette?.length === 0 && disableCustomDuotone) return null;
 		if (blockEditingMode !== "default") return null;
 		const duotonePresetOrColors = duotoneStyle === "unset" || Array.isArray(duotoneStyle) ? duotoneStyle : getColorsFromDuotonePreset(duotoneStyle, duotonePalette);
+		const setDuotoneStyle = (newDuotone) => {
+			const newStyle = {
+				...style,
+				color: {
+					...style?.color,
+					duotone: newDuotone
+				}
+			};
+			setAttributes({ style: cleanEmptyObject(newStyle) });
+		};
 		return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(import__wp_global_ReactJSXRuntime.Fragment, { children: [/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(InspectorControls, {
 			group: "filter",
 			children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(FiltersPanel, {
 				value: { filter: { duotone: duotoneStyle } },
-				onChange: (newDuotone) => {
-					const newStyle = {
-						...style,
-						color: {
-							...style?.color,
-							duotone: newDuotone?.filter?.duotone
-						}
-					};
-					setAttributes({ style: cleanEmptyObject(newStyle) });
-				},
+				onChange: (newDuotone) => setDuotoneStyle(newDuotone?.filter?.duotone),
 				settings,
 				inheritedValue
 			})
@@ -116098,14 +116099,7 @@ If there's a particular need for this, please submit a feature request at https:
 				selectedSlug: getDuotoneSlugFromPreset(duotoneStyle),
 				onChange: (newDuotone, index, slug) => {
 					const maybePreset = slug ? `var:preset|duotone|${slug}` : getDuotonePresetFromColors(newDuotone, duotonePalette);
-					const newStyle = {
-						...style,
-						color: {
-							...style?.color,
-							duotone: maybePreset ?? newDuotone
-						}
-					};
-					setAttributes({ style: cleanEmptyObject(newStyle) });
+					setDuotoneStyle(maybePreset ?? newDuotone);
 				}
 			})
 		})] });
