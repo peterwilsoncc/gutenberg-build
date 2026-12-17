@@ -2796,8 +2796,9 @@ function Editor({ postType, postId, settings, backButton, onActionPerformed, ini
 	const resolvedPostId = postId || homePage?.postId;
 	const templateId = (0, import__wp_global_wp$9.useSelect)((select) => {
 		if (!resolvedPostType || !resolvedPostId) return;
-		if (resolvedPostType === "wp_template") return resolvedPostId;
-		return unlock(select(import__wp_global_wp$8.store)).getTemplateId(resolvedPostType, resolvedPostId);
+		const { getPostType, getTemplateId } = unlock(select(import__wp_global_wp$8.store));
+		if (!getPostType(resolvedPostType)?.viewable) return;
+		return getTemplateId(resolvedPostType, resolvedPostId);
 	}, [resolvedPostType, resolvedPostId]);
 	const stylesId = useStylesId({ templateId });
 	const { isReady: settingsReady, editorSettings } = useEditorSettings({ stylesId });
