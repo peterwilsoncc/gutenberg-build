@@ -90310,6 +90310,7 @@ If there's a particular need for this, please submit a feature request at https:
 	const CUSTOM_CLASS_NAME_SUPPORT_KEY = "customClassName";
 	const FONT_FAMILY_SUPPORT_KEY$1 = "typography.__experimentalFontFamily";
 	const FONT_SIZE_SUPPORT_KEY$1 = "typography.fontSize";
+	const FIT_TEXT_SUPPORT_KEY$1 = "typography.fitText";
 	const LINE_HEIGHT_SUPPORT_KEY$1 = "typography.lineHeight";
 	/**
 	* Key within block settings' support array indicating support for font style.
@@ -90454,6 +90455,13 @@ If there's a particular need for this, please submit a feature request at https:
 	*/
 	const hasFontSizeSupport = (nameOrType) => (0, import__wp_global_wp$24.hasBlockSupport)(nameOrType, FONT_SIZE_SUPPORT_KEY$1);
 	/**
+	* Returns true if the block defines support for fit text.
+	*
+	* @param nameOrType Block name or type object.
+	* @return Whether the block supports the feature.
+	*/
+	const hasFitTextSupport$1 = (nameOrType) => (0, import__wp_global_wp$24.hasBlockSupport)(nameOrType, FIT_TEXT_SUPPORT_KEY$1);
+	/**
 	* Returns true if the block defines support for layout.
 	*
 	* @param nameOrType Block name or type object.
@@ -90504,6 +90512,7 @@ If there's a particular need for this, please submit a feature request at https:
 		className: hasCustomClassNameSupport,
 		fontFamily: hasFontFamilySupport,
 		fontSize: hasFontSizeSupport,
+		fitText: hasFitTextSupport$1,
 		layout: hasLayoutSupport,
 		style: hasStyleSupport$1
 	};
