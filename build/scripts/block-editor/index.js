@@ -3830,7 +3830,7 @@
 				}
 				case "UPDATE_BLOCK": {
 					if (!state.has(action.clientId)) return state;
-					const { attributes, ...changes } = action.updates;
+					const { attributes, innerBlocks, ...changes } = action.updates;
 					if (Object.values(changes).length === 0) return state;
 					const newState = new Map(state);
 					newState.set(action.clientId, {
@@ -12302,8 +12302,14 @@
 		module.exports = window.wp.notices;
 	}));
 
+// \0wp-global:wp.warning
+	var require__wp_global_wp$13 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+		module.exports = window.wp.warning;
+	}));
+
 // packages/block-editor/build-module/utils/selection.mjs
-	var import__wp_global_wp$14 = require__wp_global_wp$14();
+	var import__wp_global_wp$13 = require__wp_global_wp$14();
+	var import__wp_global_wp$14 = /* @__PURE__ */ __toESM(require__wp_global_wp$13(), 1);
 	/**
 	* Retrieve the block attribute that contains the selection position.
 	*
@@ -12500,13 +12506,15 @@
 	}
 	/**
 	* Action that updates the block with the specified client ID.
+	* Ignores `innerBlocks`; use `replaceInnerBlocks` instead.
 	*
 	* @param {string} clientId Block client ID.
-	* @param {Object} updates  Block attributes to be merged.
+	* @param {Object} updates  Block properties to be merged.
 	*
 	* @return {Object} Action object.
 	*/
 	function updateBlock(clientId, updates) {
+		if (updates && "innerBlocks" in updates) (0, import__wp_global_wp$14.default)("Passing `innerBlocks` to `updateBlock` is not supported and will be ignored. Use `replaceInnerBlocks` instead.");
 		return {
 			type: "UPDATE_BLOCK",
 			clientId,
@@ -13023,7 +13031,7 @@
 		const blockAttributes = select.getBlockAttributes(selectionA.clientId);
 		if ((blockAttributes?.metadata?.bindings)?.[attributeKeyA]) {
 			if (blocks.length) {
-				const { createWarningNotice } = registry.dispatch(import__wp_global_wp$14.store);
+				const { createWarningNotice } = registry.dispatch(import__wp_global_wp$13.store);
 				createWarningNotice((0, import__wp_global_wp$26.__)("Blocks can't be inserted into other blocks with bindings"), { type: "snackbar" });
 				return;
 			}
@@ -14956,11 +14964,6 @@
 		useOnMount(timeout.disposeEffect);
 		return timeout;
 	}
-
-// \0wp-global:wp.warning
-	var require__wp_global_wp$13 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
-		module.exports = window.wp.warning;
-	}));
 
 // packages/ui/build-module/utils/css/resets.module.css.mjs
 	const STYLE_HASH_ATTRIBUTE$33 = "data-wp-hash";
@@ -34183,7 +34186,6 @@ Icon: ButtonIcon });
 	LinkItem.displayName = "Breadcrumb.LinkItem";
 
 // packages/react-inert-value/build-module/index.mjs
-	var import__wp_global_wp$13 = /* @__PURE__ */ __toESM(require__wp_global_wp$13(), 1);
 	const majorVersion = parseInt(import__wp_global_React.version, 10);
 	/**
 	* Returns a value for the `inert` prop that the running version of React
@@ -48755,7 +48757,7 @@ Icon: ButtonIcon });
 
 // packages/ui/build-module/form/select-control/dev-warnings.mjs
 	function warnSelectControlProps(items, itemToStringValue) {
-		if (!itemToStringValue && items?.some((item) => item.value === "")) (0, import__wp_global_wp$13.default)("SelectControl: empty string item values are treated as empty selections by default. Use a non-empty item value or return a non-empty string from `itemToStringValue`. Use `null` for an option that clears the selection.");
+		if (!itemToStringValue && items?.some((item) => item.value === "")) (0, import__wp_global_wp$14.default)("SelectControl: empty string item values are treated as empty selections by default. Use a non-empty item value or return a non-empty string from `itemToStringValue`. Use `null` for an option that clears the selection.");
 	}
 
 // packages/ui/build-module/form/select-control/item.mjs
@@ -57148,7 +57150,7 @@ Icon: ButtonIcon });
 			"--wp-admin-theme-color": "var(--wp-block-synced-color)",
 			"--wp-admin-theme-color--rgb": "var(--wp-block-synced-color--rgb)"
 		} : {};
-		if (blockApiVersion < 2 && clientId === blockEditContext.clientId) (0, import__wp_global_wp$13.default)(`Block type "${name}" must support API version 2 or higher to work correctly with "useBlockProps" method.`);
+		if (blockApiVersion < 2 && clientId === blockEditContext.clientId) (0, import__wp_global_wp$14.default)(`Block type "${name}" must support API version 2 or higher to work correctly with "useBlockProps" method.`);
 		const style = wrapperProps?.style;
 		const hasNegativeMargin = isNegativeMargin(style?.marginTop) || isNegativeMargin(style?.marginBottom) || isNegativeMargin(style?.marginLeft) || isNegativeMargin(style?.marginRight);
 		return {
@@ -58563,12 +58565,12 @@ Icon: ButtonIcon });
 				const serialized = JSON.stringify(config);
 				const previous = registered.get(shortcut.name);
 				if (previous !== void 0) {
-					if (previous !== serialized) (0, import__wp_global_wp$13.default)(`Block keyboard shortcut "${shortcut.name}" is declared more than once with different settings.`);
+					if (previous !== serialized) (0, import__wp_global_wp$14.default)(`Block keyboard shortcut "${shortcut.name}" is declared more than once with different settings.`);
 					continue;
 				}
 				const { modifier, character } = shortcut.keyCombination;
 				const combination = `${modifier ?? ""}+${character}`;
-				if (combinations.has(combination)) (0, import__wp_global_wp$13.default)(`Block keyboard shortcut "${shortcut.name}" uses the same key combination as "${combinations.get(combination)}".`);
+				if (combinations.has(combination)) (0, import__wp_global_wp$14.default)(`Block keyboard shortcut "${shortcut.name}" uses the same key combination as "${combinations.get(combination)}".`);
 				combinations.set(combination, shortcut.name);
 				registerShortcut(config);
 				registered.set(shortcut.name, serialized);
@@ -60145,7 +60147,7 @@ Icon: ButtonIcon });
 	function useNotifyCopy() {
 		const { getBlockName } = (0, import__wp_global_wp$21.useSelect)(store);
 		const { getBlockType } = (0, import__wp_global_wp$21.useSelect)(import__wp_global_wp$24.store);
-		const { createSuccessNotice } = (0, import__wp_global_wp$21.useDispatch)(import__wp_global_wp$14.store);
+		const { createSuccessNotice } = (0, import__wp_global_wp$21.useDispatch)(import__wp_global_wp$13.store);
 		return (0, import__wp_global_wp$29.useCallback)((eventType, selectedBlockClientIds) => {
 			let notice = "";
 			if (eventType === "copyStyles") notice = (0, import__wp_global_wp$26.__)("Styles copied to clipboard.");
@@ -60623,7 +60625,7 @@ Icon: ButtonIcon });
 		const slotFill = groups$1[group];
 		const fills = (0, import__wp_global_wp$27.__experimentalUseSlotFills)(slotFill.name);
 		if (!slotFill) {
-			(0, import__wp_global_wp$13.default)(`Unknown BlockControls group "${group}" provided.`);
+			(0, import__wp_global_wp$14.default)(`Unknown BlockControls group "${group}" provided.`);
 			return null;
 		}
 		if (!fills?.length) return null;
@@ -67300,7 +67302,7 @@ Icon: ButtonIcon });
 			isAppender
 		]);
 		const { replaceBlocks, insertBlocks, showInsertionPoint, hideInsertionPoint, setLastFocus } = unlock$1((0, import__wp_global_wp$21.useDispatch)(store));
-		const { createErrorNotice } = (0, import__wp_global_wp$21.useDispatch)(import__wp_global_wp$14.store);
+		const { createErrorNotice } = (0, import__wp_global_wp$21.useDispatch)(import__wp_global_wp$13.store);
 		return [
 			destinationRootClientId,
 			(0, import__wp_global_wp$29.useCallback)((blocks, meta, shouldForceFocusBlock = false, _rootClientId) => {
@@ -67429,7 +67431,7 @@ Icon: ButtonIcon });
 			});
 			return categories;
 		}, [patternCategories, userPatternCategories]);
-		const { createSuccessNotice } = (0, import__wp_global_wp$21.useDispatch)(import__wp_global_wp$14.store);
+		const { createSuccessNotice } = (0, import__wp_global_wp$21.useDispatch)(import__wp_global_wp$13.store);
 		return [
 			filteredPatterns,
 			allCategories,
@@ -79340,7 +79342,7 @@ If there's a particular need for this, please submit a feature request at https:
 							...defaultLayouts[value]
 						});
 				}
-				(0, import__wp_global_wp$13.default)("Invalid dataview");
+				(0, import__wp_global_wp$14.default)("Invalid dataview");
 			},
 			children: availableLayouts.map((layout) => {
 				const config = VIEW_LAYOUTS.find((v) => v.type === layout);
@@ -79404,7 +79406,7 @@ If there's a particular need for this, please submit a feature request at https:
 					});
 					return;
 				}
-				(0, import__wp_global_wp$13.default)("Invalid direction");
+				(0, import__wp_global_wp$14.default)("Invalid direction");
 			},
 			children: SORTING_DIRECTIONS.map((direction) => {
 				return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$27.__experimentalToggleGroupControlOptionIcon, {
@@ -84612,7 +84614,7 @@ If there's a particular need for this, please submit a feature request at https:
 	function useMediaInsert(onInsert) {
 		const [insertingId, setInsertingId] = (0, import__wp_global_wp$29.useState)();
 		const [pendingExternalBlock, setPendingExternalBlock] = (0, import__wp_global_wp$29.useState)();
-		const { createErrorNotice, createSuccessNotice } = (0, import__wp_global_wp$21.useDispatch)(import__wp_global_wp$14.store);
+		const { createErrorNotice, createSuccessNotice } = (0, import__wp_global_wp$21.useDispatch)(import__wp_global_wp$13.store);
 		const { getSettings, getBlock } = (0, import__wp_global_wp$21.useSelect)(store);
 		const { updateBlockAttributes } = (0, import__wp_global_wp$21.useDispatch)(store);
 		return {
@@ -84744,7 +84746,7 @@ If there's a particular need for this, please submit a feature request at https:
 		const detach = supportsAttachments ? category.detach : void 0;
 		const subscribe = supportsAttachments ? category.subscribe : void 0;
 		const [refreshKey, setRefreshKey] = (0, import__wp_global_wp$29.useState)(0);
-		const { createErrorNotice, createSuccessNotice, createWarningNotice } = (0, import__wp_global_wp$21.useDispatch)(import__wp_global_wp$14.store);
+		const { createErrorNotice, createSuccessNotice, createWarningNotice } = (0, import__wp_global_wp$21.useDispatch)(import__wp_global_wp$13.store);
 		const refresh = (0, import__wp_global_wp$29.useCallback)(() => {
 			if (supportsAttachments) category.invalidate?.(query);
 			setRefreshKey((key) => key + 1);
@@ -88302,7 +88304,7 @@ If there's a particular need for this, please submit a feature request at https:
 		const isInListViewTree = context[isInListViewBlockSupportTreeKey];
 		const Fill = groups[group]?.Fill;
 		if (!Fill) {
-			(0, import__wp_global_wp$13.default)(`Unknown InspectorControls group "${group}" provided.`);
+			(0, import__wp_global_wp$14.default)(`Unknown InspectorControls group "${group}" provided.`);
 			return null;
 		}
 		if (isPatternEditing) {
@@ -88501,7 +88503,7 @@ If there's a particular need for this, please submit a feature request at https:
 		const slotFill = groups[group];
 		const fills = (0, import__wp_global_wp$27.__experimentalUseSlotFills)(slotFill?.name);
 		if (!slotFill) {
-			(0, import__wp_global_wp$13.default)(`Unknown InspectorControls group "${group}" provided.`);
+			(0, import__wp_global_wp$14.default)(`Unknown InspectorControls group "${group}" provided.`);
 			return null;
 		}
 		if (!fills?.length) return null;
@@ -90557,7 +90559,7 @@ If there's a particular need for this, please submit a feature request at https:
 	function usePasteStyles() {
 		const registry = (0, import__wp_global_wp$21.useRegistry)();
 		const { updateBlockAttributes } = (0, import__wp_global_wp$21.useDispatch)(store);
-		const { createSuccessNotice, createWarningNotice, createErrorNotice } = (0, import__wp_global_wp$21.useDispatch)(import__wp_global_wp$14.store);
+		const { createSuccessNotice, createWarningNotice, createErrorNotice } = (0, import__wp_global_wp$21.useDispatch)(import__wp_global_wp$13.store);
 		return (0, import__wp_global_wp$29.useCallback)(async (targetBlocks) => {
 			let html = "";
 			try {
@@ -91272,7 +91274,7 @@ If there's a particular need for this, please submit a feature request at https:
 	*/
 	function BlockVisibilityModal({ clientIds, onClose }) {
 		const registry = (0, import__wp_global_wp$21.useRegistry)();
-		const { createSuccessNotice } = (0, import__wp_global_wp$21.useDispatch)(import__wp_global_wp$14.store);
+		const { createSuccessNotice } = (0, import__wp_global_wp$21.useDispatch)(import__wp_global_wp$13.store);
 		const { updateBlockAttributes } = (0, import__wp_global_wp$21.useDispatch)(store);
 		const { selectedBlocks, canEditVisibility } = (0, import__wp_global_wp$21.useSelect)((select) => {
 			const blockEditor = unlock$1(select(store));
@@ -100330,7 +100332,7 @@ If there's a particular need for this, please submit a feature request at https:
 		cropAndRotate: (0, import__wp_global_wp$26.__)("Image cropped and rotated.")
 	};
 	function useSaveImage({ crop, rotation, url, id, onSaveImage, onFinishEditing }) {
-		const { createErrorNotice, createSuccessNotice } = (0, import__wp_global_wp$21.useDispatch)(import__wp_global_wp$14.store);
+		const { createErrorNotice, createSuccessNotice } = (0, import__wp_global_wp$21.useDispatch)(import__wp_global_wp$13.store);
 		const [isInProgress, setIsInProgress] = (0, import__wp_global_wp$29.useState)(false);
 		const { editMediaEntity } = (0, import__wp_global_wp$21.useSelect)((select) => {
 			return { editMediaEntity: select(store).getSettings()?.[mediaEditKey] };
@@ -101477,7 +101479,7 @@ If there's a particular need for this, please submit a feature request at https:
 			size: 32
 		});
 		else icon = /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(icon_default, { icon: globe_default });
-		const { createNotice } = (0, import__wp_global_wp$21.useDispatch)(import__wp_global_wp$14.store);
+		const { createNotice } = (0, import__wp_global_wp$21.useDispatch)(import__wp_global_wp$13.store);
 		const ref = (0, import__wp_global_wp$20.useCopyToClipboard)(value.url, () => {
 			createNotice("info", (0, import__wp_global_wp$26.__)("Link copied to clipboard."), {
 				isDismissible: true,
@@ -102428,7 +102430,7 @@ If there's a particular need for this, please submit a feature request at https:
 	* @see https://github.com/WordPress/gutenberg/blob/HEAD/packages/block-editor/src/components/media-replace-flow/README.md
 	*/
 	var media_replace_flow_default = (0, import__wp_global_wp$20.compose)([(0, import__wp_global_wp$21.withDispatch)((dispatch) => {
-		const { createNotice, removeNotice } = dispatch(import__wp_global_wp$14.store);
+		const { createNotice, removeNotice } = dispatch(import__wp_global_wp$13.store);
 		return {
 			createNotice,
 			removeNotice
@@ -106980,7 +106982,7 @@ If there's a particular need for this, please submit a feature request at https:
 		const [isUploading, setIsUploading] = (0, import__wp_global_wp$29.useState)(false);
 		const { getSettings } = (0, import__wp_global_wp$21.useSelect)(store);
 		const { id, title, url } = style?.background?.backgroundImage || { ...inheritedValue?.background?.backgroundImage };
-		const { createErrorNotice } = (0, import__wp_global_wp$21.useDispatch)(import__wp_global_wp$14.store);
+		const { createErrorNotice } = (0, import__wp_global_wp$21.useDispatch)(import__wp_global_wp$13.store);
 		const onUploadError = (message) => {
 			createErrorNotice(message, { type: "snackbar" });
 			setIsUploading(false);
@@ -116391,7 +116393,7 @@ If there's a particular need for this, please submit a feature request at https:
 			viewportSettings
 		]);
 		const canEditCSS = (0, import__wp_global_wp$21.useSelect)((select) => select(store).getSettings().canEditCSS, []);
-		const { createWarningNotice } = (0, import__wp_global_wp$21.useDispatch)(import__wp_global_wp$14.store);
+		const { createWarningNotice } = (0, import__wp_global_wp$21.useDispatch)(import__wp_global_wp$13.store);
 		const hasCustomCSS = customCSSStateEntries.length > 0;
 		(0, import__wp_global_wp$29.useEffect)(() => {
 			if (!canEditCSS && hasCustomCSS) createWarningNotice((0, import__wp_global_wp$26.__)("This post contains blocks with custom CSS. You do not have permission to edit CSS. If you save this post, the custom CSS will be removed."), {
