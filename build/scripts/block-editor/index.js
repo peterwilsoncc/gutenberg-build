@@ -57517,27 +57517,23 @@ Icon: ButtonIcon });
 					else switchToDefaultOrRemove();
 				}
 				if (forward) {
-					if (rootClientId) {
-						const nextRootClientId = getNextBlockClientId(rootClientId);
-						if (nextRootClientId) {
-							if (getBlockName(rootClientId) === getBlockName(nextRootClientId)) {
-								const rootAttributes = getBlockAttributes(rootClientId);
-								const previousRootAttributes = getBlockAttributes(nextRootClientId);
-								if (Object.keys(rootAttributes).every((key) => rootAttributes[key] === previousRootAttributes[key])) {
-									registry.batch(() => {
+					const nextBlockClientId = getNextBlockClientId(clientId);
+					if (!nextBlockClientId) {
+						if (rootClientId) {
+							const nextRootClientId = getNextBlockClientId(rootClientId);
+							if (nextRootClientId) {
+								if (getBlockName(rootClientId) === getBlockName(nextRootClientId)) {
+									const rootAttributes = getBlockAttributes(rootClientId);
+									const previousRootAttributes = getBlockAttributes(nextRootClientId);
+									if (Object.keys(rootAttributes).every((key) => rootAttributes[key] === previousRootAttributes[key])) registry.batch(() => {
 										moveBlocksToPosition(getBlockOrder(nextRootClientId), nextRootClientId, rootClientId);
 										removeBlock(nextRootClientId, false);
 									});
-									return;
-								}
-							} else {
-								mergeBlocks(rootClientId, nextRootClientId);
-								return;
+								} else mergeBlocks(rootClientId, nextRootClientId);
 							}
 						}
+						return;
 					}
-					const nextBlockClientId = getNextBlockClientId(clientId);
-					if (!nextBlockClientId) return;
 					if ((0, import__wp_global_wp$24.isUnmodifiedDefaultBlock)(getBlock(clientId))) {
 						let firstLeafClientId = nextBlockClientId;
 						while (getBlockOrder(firstLeafClientId).length) firstLeafClientId = getBlockOrder(firstLeafClientId)[0];
