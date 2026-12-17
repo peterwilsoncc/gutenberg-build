@@ -12405,6 +12405,12 @@
 	*/
 	const CRDT_STATE_MAP_SAVED_BY_KEY = "savedBy";
 	/**
+	* WordPress Heartbeat action that fires on the first tick after the user logs
+	* in again. It also fires when a long-open tab's nonces expire, so callbacks
+	* must be safe to run at any time.
+	*/
+	const HEARTBEAT_LOGIN_ACTION = "heartbeat.nonces-expired";
+	/**
 	* Origin string for CRDT document changes originating from the local editor.
 	*/
 	const LOCAL_EDITOR_ORIGIN = "gutenberg";
@@ -12796,14 +12802,19 @@
 
 // packages/sync/build-module/providers/http-polling/polling-manager.mjs
 	const POLLING_MANAGER_ORIGIN = "polling-manager";
+	const HOOK_NAMESPACE = "core/sync/polling-manager";
 	/**
 	* Check if an error is a forbidden (403) response from the WordPress REST
 	* API. These errors have a `data.status` property set by WP_Error.
 	*
+	* A 403 with a body that is not JSON, such as a firewall's HTML error page,
+	* arrives from apiFetch as `invalid_json`. It does not come from the REST
+	* API's permission checks, so it uses the normal retry path.
+	*
 	* @param error The caught error to inspect.
 	*/
 	function isForbiddenError(error) {
-		return error?.data?.status === 403;
+		return error?.data?.status === 403 && error?.code !== "invalid_json";
 	}
 	/**
 	* Check if an error is the sync server's deterministic request-body-size
@@ -12831,10 +12842,11 @@
 	* remaining rooms so they retry on the next poll cycle.
 	*
 	* If the error does not include room details, it is treated as a generic auth
-	* failure and all rooms are unregistered.
+	* failure, such as an ended session, and every room keeps its updates.
 	*
 	* @param error          The forbidden error, narrowed via isForbiddenError.
 	* @param requestedRooms The rooms that were in the failing request.
+	* @return Whether the error was a generic auth failure.
 	*/
 	function handleForbiddenError(error, requestedRooms) {
 		const requestedRoomNames = new Set(requestedRooms.map((room) => room.room));
@@ -12853,16 +12865,10 @@
 				const remainingState = roomStates.get(room.room);
 				if (room.updates.length > 0) remainingState.updateQueue.restore(room.updates);
 			}
-		} else {
-			const rooms = [...roomStates.keys()];
-			for (const room of rooms) {
-				const state = roomStates.get(room);
-				if (state) {
-					state.log("Permission denied, unregistering room", { error }, "error", true);
-					unregisterRoom(room, { sendDisconnectSignal: false });
-				}
-			}
+			return false;
 		}
+		restoreExactUpdates({ rooms: requestedRooms });
+		return true;
 	}
 	const roomStates = /* @__PURE__ */ new Map();
 	/**
@@ -12989,6 +12995,7 @@
 	let isActiveBrowser = "visible" === document.visibilityState;
 	let isPolling = false;
 	let isUnloadPending = false;
+	let loginSignalCount = 0;
 	let pollInterval = POLLING_INTERVAL_IN_MS;
 	let pollingTimeoutId = null;
 	let syncRequestBodySizeLimit = MAX_SYNC_REQUEST_BODY_SIZE_IN_BYTES;
@@ -13039,6 +13046,13 @@
 				poll();
 			}
 		}
+	}
+	/**
+	* Resume polling after a login if a 403 paused it.
+	*/
+	function handleLogin() {
+		loginSignalCount++;
+		if (!isPolling) poll();
 	}
 	/**
 	* Select which rooms to include in the next sync request.
@@ -13132,6 +13146,7 @@
 			roomsInRequest.forEach((state) => {
 				state.onStatusChange({ status: "connecting" });
 			});
+			const loginSignalCountAtRequest = loginSignalCount;
 			try {
 				const { rooms } = await postSyncUpdate(payload);
 				consecutiveFailures = 0;
@@ -13186,8 +13201,9 @@
 				else pollInterval = POLLING_INTERVAL_BACKGROUND_TAB_IN_MS;
 			} catch (error) {
 				if (isForbiddenError(error)) {
-					handleForbiddenError(error, payload.rooms);
-					if (roomStates.size === 0) {
+					const shouldPause = handleForbiddenError(error, payload.rooms) && loginSignalCount === loginSignalCountAtRequest;
+					if (shouldPause) for (const state of roomStates.values()) state.log("Permission denied, pausing sync until the user logs in again", { error }, "error", true);
+					if (shouldPause || roomStates.size === 0) {
 						isPolling = false;
 						return;
 					}
@@ -13337,6 +13353,7 @@
 			window.addEventListener("beforeunload", handleBeforeUnload);
 			window.addEventListener("pagehide", handlePageHide);
 			document.addEventListener("visibilitychange", handleVisibilityChange);
+			(0, import__wp_global_wp$17.addAction)(HEARTBEAT_LOGIN_ACTION, HOOK_NAMESPACE, handleLogin);
 			areListenersRegistered = true;
 		}
 		if (!isPolling) poll();
@@ -13361,6 +13378,7 @@
 			window.removeEventListener("beforeunload", handleBeforeUnload);
 			window.removeEventListener("pagehide", handlePageHide);
 			document.removeEventListener("visibilitychange", handleVisibilityChange);
+			(0, import__wp_global_wp$17.removeAction)(HEARTBEAT_LOGIN_ACTION, HOOK_NAMESPACE);
 			areListenersRegistered = false;
 			hasCheckedConnectionLimit = false;
 			consecutiveFailures = 0;
