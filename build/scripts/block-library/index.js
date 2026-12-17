@@ -39964,11 +39964,13 @@ Icon: ButtonIcon });
 		const [featuredImage] = (0, import__wp_global_wp$28.useEntityProp)("postType", postType, "featured_media", postId);
 		const { getSettings } = (0, import__wp_global_wp$24.useSelect)(import__wp_global_wp$27.store);
 		const openMediaEditorModal = (0, import__wp_global_wp$24.useSelect)((select) => select(import__wp_global_wp$27.store).getSettings()[openMediaEditorModalKey$2], []);
+		const isPreviewMode = (0, import__wp_global_wp$24.useSelect)((select) => select(import__wp_global_wp$27.store).getSettings().isPreviewMode, []);
 		const { __unstableMarkNextChangeAsNotPersistent, replaceInnerBlocks } = (0, import__wp_global_wp$24.useDispatch)(import__wp_global_wp$27.store);
 		const registry = (0, import__wp_global_wp$24.useRegistry)();
 		const getLatestProps = (0, import__wp_global_wp$29.useEvent)(() => ({
 			attributes,
-			overlayColor
+			overlayColor,
+			setOverlayColor
 		}));
 		const { media } = (0, import__wp_global_wp$24.useSelect)((select) => {
 			return { media: featuredImage && useFeaturedImage ? select(import__wp_global_wp$28.store).getEntityRecord("postType", "attachment", featuredImage, { context: "view" }) : void 0 };
@@ -39976,14 +39978,14 @@ Icon: ButtonIcon });
 		const mediaUrl = media?.media_details?.sizes?.[sizeSlug]?.source_url ?? media?.source_url;
 		(0, import__wp_global_wp$25.useEffect)(() => {
 			(async () => {
-				if (!useFeaturedImage) return;
+				if (!useFeaturedImage || isPreviewMode) return;
 				const averageBackgroundColor = await getMediaColor(mediaUrl);
-				const { attributes: currentAttrs, overlayColor: currentOverlay } = getLatestProps();
+				const { attributes: currentAttrs, overlayColor: currentOverlay, setOverlayColor: currentSetOverlayColor } = getLatestProps();
 				let newOverlayColor = currentOverlay.color;
 				if (!currentAttrs.isUserOverlayColor) {
 					newOverlayColor = averageBackgroundColor;
 					__unstableMarkNextChangeAsNotPersistent();
-					setOverlayColor(newOverlayColor);
+					currentSetOverlayColor(newOverlayColor);
 				}
 				const newIsDark = compositeIsDark(currentAttrs.dimRatio, newOverlayColor, averageBackgroundColor);
 				__unstableMarkNextChangeAsNotPersistent();
@@ -39996,9 +39998,9 @@ Icon: ButtonIcon });
 			mediaUrl,
 			__unstableMarkNextChangeAsNotPersistent,
 			setAttributes,
-			setOverlayColor,
 			useFeaturedImage,
-			getLatestProps
+			getLatestProps,
+			isPreviewMode
 		]);
 		const url = useFeaturedImage ? mediaUrl : originalUrl?.replaceAll("&amp;", "&");
 		const backgroundType = useFeaturedImage ? IMAGE_BACKGROUND_TYPE : originalBackgroundType;
