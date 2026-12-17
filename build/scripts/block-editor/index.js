@@ -66320,8 +66320,12 @@ Icon: ButtonIcon });
 	function ScaledBlockPreview({ viewportWidth, containerWidth, minHeight, additionalStyles = EMPTY_ADDITIONAL_STYLES$1 }) {
 		if (!viewportWidth) viewportWidth = containerWidth;
 		const [contentResizeListener, { height: contentHeight }] = (0, import__wp_global_wp$20.useResizeObserver)();
-		const { styles } = (0, import__wp_global_wp$21.useSelect)((select) => {
-			return { styles: select(store).getSettings().styles };
+		const { styles, hasMultipleRootBlocks } = (0, import__wp_global_wp$21.useSelect)((select) => {
+			const { getSettings, getBlockCount } = select(store);
+			return {
+				styles: getSettings().styles,
+				hasMultipleRootBlocks: getBlockCount() > 1
+			};
 		}, []);
 		const editorStyles = (0, import__wp_global_wp$29.useMemo)(() => {
 			if (styles) return [
@@ -66367,7 +66371,10 @@ Icon: ButtonIcon });
 				children: [
 					/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(editor_styles_default, { styles: editorStyles }),
 					contentResizeListener,
-					/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(MemoizedBlockList, { renderAppender: false })
+					/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(MemoizedBlockList, {
+						renderAppender: false,
+						className: hasMultipleRootBlocks ? "wp-site-blocks" : void 0
+					})
 				]
 			})
 		});
