@@ -1293,6 +1293,10 @@ figure.wp-block-image:not(.wp-block) {
   visibility: visible;
 }
 
+:is(.is-position-sticky, .is-position-fixed):has(.wp-block-navigation .has-child:is(.is-selected, .has-child-selected)) {
+  z-index: 11;
+}
+
 .is-dragging-components-draggable .has-child.is-dragging-within > .wp-block-navigation__submenu-container {
   opacity: 1;
   visibility: visible;
