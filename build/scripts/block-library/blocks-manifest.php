@@ -7,7 +7,7 @@ return array(
 		'name' => 'core/accordion',
 		'title' => 'Accordion',
 		'category' => 'design',
-		'description' => 'Displays a foldable layout that groups content in collapsible sections.',
+		'description' => 'Display a foldable layout that groups content in collapsible sections.',
 		'example' => array(
 			
 		),
@@ -111,7 +111,7 @@ return array(
 		'name' => 'core/accordion-heading',
 		'title' => 'Accordion Heading',
 		'category' => 'design',
-		'description' => 'Displays a heading that toggles the accordion panel.',
+		'description' => 'Display a heading that toggles the accordion panel.',
 		'parent' => array(
 			'core/accordion-item'
 		),
@@ -215,7 +215,7 @@ return array(
 		'name' => 'core/accordion-item',
 		'title' => 'Accordion Item',
 		'category' => 'design',
-		'description' => 'Wraps the heading and panel in one unit.',
+		'description' => 'Wrap the heading and panel in one unit.',
 		'parent' => array(
 			'core/accordion'
 		),
@@ -293,7 +293,7 @@ return array(
 		'name' => 'core/accordion-panel',
 		'title' => 'Accordion Panel',
 		'category' => 'design',
-		'description' => 'Contains the hidden or revealed content beneath the heading.',
+		'description' => 'Contain the hidden or revealed content beneath the heading.',
 		'parent' => array(
 			'core/accordion-item'
 		),
@@ -1552,7 +1552,7 @@ return array(
 		'ancestor' => array(
 			'core/comment-template'
 		),
-		'description' => 'Displays the name of the author of the comment.',
+		'description' => 'Display the name of the author of the comment.',
 		'textdomain' => 'default',
 		'attributes' => array(
 			'isLink' => array(
@@ -1627,7 +1627,7 @@ return array(
 		'ancestor' => array(
 			'core/comment-template'
 		),
-		'description' => 'Displays the contents of a comment.',
+		'description' => 'Display the contents of a comment.',
 		'textdomain' => 'default',
 		'usesContext' => array(
 			'commentId'
@@ -1695,7 +1695,7 @@ return array(
 		'ancestor' => array(
 			'core/comment-template'
 		),
-		'description' => 'Displays the date on which the comment was posted.',
+		'description' => 'Display the date on which the comment was posted.',
 		'textdomain' => 'default',
 		'attributes' => array(
 			'format' => array(
@@ -1769,7 +1769,7 @@ return array(
 		'ancestor' => array(
 			'core/comment-template'
 		),
-		'description' => 'Displays a link to edit the comment in the WordPress Dashboard. This link is only visible to users with the edit comment capability.',
+		'description' => 'Display a link to edit the comment in the WordPress Dashboard. This link is only visible to users with the edit comment capability.',
 		'textdomain' => 'default',
 		'usesContext' => array(
 			'commentId'
@@ -1838,7 +1838,7 @@ return array(
 		'ancestor' => array(
 			'core/comment-template'
 		),
-		'description' => 'Displays a link to reply to a comment.',
+		'description' => 'Display a link to reply to a comment.',
 		'textdomain' => 'default',
 		'usesContext' => array(
 			'commentId'
@@ -1898,7 +1898,7 @@ return array(
 		'parent' => array(
 			'core/comments'
 		),
-		'description' => 'Contains the block elements used to display a comment, like the title, date, author, avatar and more.',
+		'description' => 'Contain the block elements used to display a comment, like the title, date, author, avatar and more.',
 		'textdomain' => 'default',
 		'usesContext' => array(
 			'postId'
@@ -2038,7 +2038,7 @@ return array(
 			'core/comments-pagination-numbers',
 			'core/comments-pagination-next'
 		),
-		'description' => 'Displays a paginated navigation to next/previous set of comments, when applicable.',
+		'description' => 'Display a paginated navigation to next/previous set of comments, when applicable.',
 		'textdomain' => 'default',
 		'attributes' => array(
 			'paginationArrow' => array(
@@ -2118,7 +2118,7 @@ return array(
 		'parent' => array(
 			'core/comments-pagination'
 		),
-		'description' => 'Displays the next comment\'s page link.',
+		'description' => 'Display the next comment\'s page link.',
 		'textdomain' => 'default',
 		'attributes' => array(
 			'label' => array(
@@ -2184,7 +2184,7 @@ return array(
 		'parent' => array(
 			'core/comments-pagination'
 		),
-		'description' => 'Displays a list of page numbers for comments pagination.',
+		'description' => 'Display a list of page numbers for comments pagination.',
 		'textdomain' => 'default',
 		'usesContext' => array(
 			'postId'
@@ -2243,7 +2243,7 @@ return array(
 		'parent' => array(
 			'core/comments-pagination'
 		),
-		'description' => 'Displays the previous comment\'s page link.',
+		'description' => 'Display the previous comment\'s page link.',
 		'textdomain' => 'default',
 		'attributes' => array(
 			'label' => array(
@@ -2312,7 +2312,7 @@ return array(
 		'ancestor' => array(
 			'core/comments'
 		),
-		'description' => 'Displays a title with the number of comments.',
+		'description' => 'Display a title with the number of comments.',
 		'textdomain' => 'default',
 		'usesContext' => array(
 			'postId',
@@ -5287,7 +5287,7 @@ return array(
 		'parent' => array(
 			'core/page-list'
 		),
-		'description' => 'Displays a page inside a list of all pages.',
+		'description' => 'Display a page inside a list of all pages.',
 		'keywords' => array(
 			'page',
 			'menu',
@@ -6097,7 +6097,7 @@ return array(
 		'name' => 'core/post-comments-link',
 		'title' => 'Comments Link',
 		'category' => 'theme',
-		'description' => 'Displays the link to the current post comments.',
+		'description' => 'Display the link to the current post comments.',
 		'textdomain' => 'default',
 		'usesContext' => array(
 			'postType',
@@ -6159,7 +6159,7 @@ return array(
 		'name' => 'core/post-content',
 		'title' => 'Content',
 		'category' => 'theme',
-		'description' => 'Displays the contents of a post or page.',
+		'description' => 'Display the contents of a post or page.',
 		'textdomain' => 'default',
 		'usesContext' => array(
 			'postId',
@@ -6545,7 +6545,7 @@ return array(
 		'name' => 'core/post-navigation-link',
 		'title' => 'Post Navigation Link',
 		'category' => 'theme',
-		'description' => 'Displays the next or previous post link that is adjacent to the current post.',
+		'description' => 'Display the next or previous post link that is adjacent to the current post.',
 		'textdomain' => 'default',
 		'attributes' => array(
 			'type' => array(
@@ -6656,7 +6656,7 @@ return array(
 		'ancestor' => array(
 			'core/query'
 		),
-		'description' => 'Contains the block elements used to render a post, like the title, date, featured image, content or excerpt, and more.',
+		'description' => 'Contain the block elements used to render a post, like the title, date, featured image, content or excerpt, and more.',
 		'textdomain' => 'default',
 		'usesContext' => array(
 			'queryId',
@@ -6916,7 +6916,7 @@ return array(
 		'name' => 'core/post-title',
 		'title' => 'Title',
 		'category' => 'theme',
-		'description' => 'Displays the title of a post, page, or any other content-type.',
+		'description' => 'Display the title of a post, page, or any other content-type.',
 		'textdomain' => 'default',
 		'usesContext' => array(
 			'postId',
@@ -7280,7 +7280,7 @@ return array(
 		'name' => 'core/query-no-results',
 		'title' => 'No Results',
 		'category' => 'theme',
-		'description' => 'Contains the block elements used to render content when no query results are found.',
+		'description' => 'Contain the block elements used to render content when no query results are found.',
 		'ancestor' => array(
 			'core/query'
 		),
@@ -7357,7 +7357,7 @@ return array(
 			'core/query-pagination-numbers',
 			'core/query-pagination-next'
 		),
-		'description' => 'Displays a paginated navigation to next/previous set of posts, when applicable.',
+		'description' => 'Display a paginated navigation to next/previous set of posts, when applicable.',
 		'textdomain' => 'default',
 		'attributes' => array(
 			'paginationArrow' => array(
@@ -7447,7 +7447,7 @@ return array(
 		'parent' => array(
 			'core/query-pagination'
 		),
-		'description' => 'Displays the next posts page link.',
+		'description' => 'Display the next posts page link.',
 		'textdomain' => 'default',
 		'attributes' => array(
 			'label' => array(
@@ -7522,7 +7522,7 @@ return array(
 		'parent' => array(
 			'core/query-pagination'
 		),
-		'description' => 'Displays a list of page numbers for pagination.',
+		'description' => 'Display a list of page numbers for pagination.',
 		'textdomain' => 'default',
 		'attributes' => array(
 			'midSize' => array(
@@ -7596,7 +7596,7 @@ return array(
 		'parent' => array(
 			'core/query-pagination'
 		),
-		'description' => 'Displays the previous posts page link.',
+		'description' => 'Display the previous posts page link.',
 		'textdomain' => 'default',
 		'attributes' => array(
 			'label' => array(
@@ -7959,7 +7959,7 @@ return array(
 		'name' => 'core/read-more',
 		'title' => 'Read More',
 		'category' => 'theme',
-		'description' => 'Displays the link of a post, page, or any other content-type.',
+		'description' => 'Display the link of a post, page, or any other content-type.',
 		'textdomain' => 'default',
 		'attributes' => array(
 			'content' => array(
@@ -8543,7 +8543,7 @@ return array(
 		'name' => 'core/site-title',
 		'title' => 'Site Title',
 		'category' => 'theme',
-		'description' => 'Displays the name of this site. Update the block, and the changes apply everywhere it’s used. This will also appear in the browser title bar and in search results.',
+		'description' => 'Display the name of this site. Update the block, and the changes apply everywhere it’s used. This will also appear in the browser title bar and in search results.',
 		'textdomain' => 'default',
 		'attributes' => array(
 			'level' => array(
@@ -9655,7 +9655,7 @@ return array(
 		'name' => 'core/term-count',
 		'title' => 'Term Post Count',
 		'category' => 'theme',
-		'description' => 'Displays the post count of a taxonomy term.',
+		'description' => 'Display the post count of a taxonomy term.',
 		'textdomain' => 'default',
 		'usesContext' => array(
 			'termId',
@@ -9810,7 +9810,7 @@ return array(
 		'name' => 'core/term-name',
 		'title' => 'Term Name',
 		'category' => 'theme',
-		'description' => 'Displays the name of a taxonomy term.',
+		'description' => 'Display the name of a taxonomy term.',
 		'keywords' => array(
 			'term title'
 		),
@@ -9906,7 +9906,7 @@ return array(
 		'ancestor' => array(
 			'core/terms-query'
 		),
-		'description' => 'Contains the block elements used to render a taxonomy term, like the name, description, and more.',
+		'description' => 'Contain the block elements used to render a taxonomy term, like the name, description, and more.',
 		'textdomain' => 'default',
 		'usesContext' => array(
 			'termQuery'

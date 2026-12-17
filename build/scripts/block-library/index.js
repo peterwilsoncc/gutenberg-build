@@ -4904,7 +4904,7 @@
 		name: "core/accordion",
 		title: "Accordion",
 		category: "design",
-		description: "Displays a foldable layout that groups content in collapsible sections.",
+		description: "Display a foldable layout that groups content in collapsible sections.",
 		example: {},
 		supports: {
 			"anchor": true,
@@ -5097,7 +5097,7 @@
 		name: "core/accordion-item",
 		title: "Accordion Item",
 		category: "design",
-		description: "Wraps the heading and panel in one unit.",
+		description: "Wrap the heading and panel in one unit.",
 		parent: ["core/accordion"],
 		allowedBlocks: ["core/accordion-heading", "core/accordion-panel"],
 		supports: {
@@ -5301,7 +5301,7 @@
 		name: "core/accordion-heading",
 		title: "Accordion Heading",
 		category: "design",
-		description: "Displays a heading that toggles the accordion panel.",
+		description: "Display a heading that toggles the accordion panel.",
 		parent: ["core/accordion-item"],
 		usesContext: [
 			"core/accordion-icon-position",
@@ -5755,7 +5755,7 @@
 		name: "core/accordion-panel",
 		title: "Accordion Panel",
 		category: "design",
-		description: "Contains the hidden or revealed content beneath the heading.",
+		description: "Contain the hidden or revealed content beneath the heading.",
 		parent: ["core/accordion-item"],
 		usesContext: ["core/accordion-open-by-default"],
 		supports: {
@@ -34524,7 +34524,7 @@ Icon: ButtonIcon });
 		title: "Comment Author Name",
 		category: "theme",
 		ancestor: ["core/comment-template"],
-		description: "Displays the name of the author of the comment.",
+		description: "Display the name of the author of the comment.",
 		textdomain: "default",
 		attributes: {
 			"isLink": {
@@ -34768,7 +34768,7 @@ Icon: ButtonIcon });
 		title: "Comment Content",
 		category: "theme",
 		ancestor: ["core/comment-template"],
-		description: "Displays the contents of a comment.",
+		description: "Display the contents of a comment.",
 		textdomain: "default",
 		usesContext: ["commentId"],
 		supports: {
@@ -34900,7 +34900,7 @@ Icon: ButtonIcon });
 		title: "Comment Date",
 		category: "theme",
 		ancestor: ["core/comment-template"],
-		description: "Displays the date on which the comment was posted.",
+		description: "Display the date on which the comment was posted.",
 		textdomain: "default",
 		attributes: {
 			"format": { "type": "string" },
@@ -35088,7 +35088,7 @@ Icon: ButtonIcon });
 		title: "Comment Edit Link",
 		category: "theme",
 		ancestor: ["core/comment-template"],
-		description: "Displays a link to edit the comment in the WordPress Dashboard. This link is only visible to users with the edit comment capability.",
+		description: "Display a link to edit the comment in the WordPress Dashboard. This link is only visible to users with the edit comment capability.",
 		textdomain: "default",
 		usesContext: ["commentId"],
 		attributes: { "linkTarget": {
@@ -35252,7 +35252,7 @@ Icon: ButtonIcon });
 		title: "Comment Reply Link",
 		category: "theme",
 		ancestor: ["core/comment-template"],
-		description: "Displays a link to reply to a comment.",
+		description: "Display a link to reply to a comment.",
 		textdomain: "default",
 		usesContext: ["commentId"],
 		supports: {
@@ -35387,7 +35387,7 @@ Icon: ButtonIcon });
 		title: "Comment Template",
 		category: "design",
 		parent: ["core/comments"],
-		description: "Contains the block elements used to display a comment, like the title, date, author, avatar and more.",
+		description: "Contain the block elements used to display a comment, like the title, date, author, avatar and more.",
 		textdomain: "default",
 		usesContext: ["postId"],
 		supports: {
@@ -35718,7 +35718,7 @@ Icon: ButtonIcon });
 		title: "Comments Previous Page",
 		category: "theme",
 		parent: ["core/comments-pagination"],
-		description: "Displays the previous comment's page link.",
+		description: "Display the previous comment's page link.",
 		textdomain: "default",
 		attributes: { "label": {
 			"type": "string",
@@ -35823,7 +35823,7 @@ Icon: ButtonIcon });
 			"core/comments-pagination-numbers",
 			"core/comments-pagination-next"
 		],
-		description: "Displays a paginated navigation to next/previous set of comments, when applicable.",
+		description: "Display a paginated navigation to next/previous set of comments, when applicable.",
 		textdomain: "default",
 		attributes: { "paginationArrow": {
 			"type": "string",
@@ -35982,7 +35982,7 @@ Icon: ButtonIcon });
 		title: "Comments Next Page",
 		category: "theme",
 		parent: ["core/comments-pagination"],
-		description: "Displays the next comment's page link.",
+		description: "Display the next comment's page link.",
 		textdomain: "default",
 		attributes: { "label": {
 			"type": "string",
@@ -36079,7 +36079,7 @@ Icon: ButtonIcon });
 		title: "Comments Page Numbers",
 		category: "theme",
 		parent: ["core/comments-pagination"],
-		description: "Displays a list of page numbers for comments pagination.",
+		description: "Display a list of page numbers for comments pagination.",
 		textdomain: "default",
 		usesContext: ["postId"],
 		supports: {
@@ -36179,7 +36179,7 @@ Icon: ButtonIcon });
 		title: "Comments Title",
 		category: "theme",
 		ancestor: ["core/comments"],
-		description: "Displays a title with the number of comments.",
+		description: "Display a title with the number of comments.",
 		textdomain: "default",
 		usesContext: ["postId", "postType"],
 		attributes: {
@@ -64806,7 +64806,7 @@ Icon: ButtonIcon });
 		title: "Page List Item",
 		category: "widgets",
 		parent: ["core/page-list"],
-		description: "Displays a page inside a list of all pages.",
+		description: "Display a page inside a list of all pages.",
 		keywords: [
 			"page",
 			"menu",
@@ -69830,7 +69830,7 @@ Icon: ButtonIcon });
 		name: "core/post-comments-link",
 		title: "Comments Link",
 		category: "theme",
-		description: "Displays the link to the current post comments.",
+		description: "Display the link to the current post comments.",
 		textdomain: "default",
 		usesContext: ["postType", "postId"],
 		example: { "viewportWidth": 350 },
@@ -69997,7 +69997,7 @@ Icon: ButtonIcon });
 		name: "core/post-content",
 		title: "Content",
 		category: "theme",
-		description: "Displays the contents of a post or page.",
+		description: "Display the contents of a post or page.",
 		textdomain: "default",
 		usesContext: [
 			"postId",
@@ -71760,7 +71760,7 @@ Icon: ButtonIcon });
 		name: "core/post-navigation-link",
 		title: "Post Navigation Link",
 		category: "theme",
-		description: "Displays the next or previous post link that is adjacent to the current post.",
+		description: "Display the next or previous post link that is adjacent to the current post.",
 		textdomain: "default",
 		attributes: {
 			"type": {
@@ -72136,7 +72136,7 @@ Icon: ButtonIcon });
 		title: "Post Template",
 		category: "theme",
 		ancestor: ["core/query"],
-		description: "Contains the block elements used to render a post, like the title, date, featured image, content or excerpt, and more.",
+		description: "Contain the block elements used to render a post, like the title, date, featured image, content or excerpt, and more.",
 		textdomain: "default",
 		usesContext: [
 			"queryId",
@@ -72976,7 +72976,7 @@ Icon: ButtonIcon });
 		name: "core/post-title",
 		title: "Title",
 		category: "theme",
-		description: "Displays the title of a post, page, or any other content-type.",
+		description: "Display the title of a post, page, or any other content-type.",
 		textdomain: "default",
 		usesContext: [
 			"postId",
@@ -76462,7 +76462,7 @@ Icon: ButtonIcon });
 		name: "core/query-no-results",
 		title: "No Results",
 		category: "theme",
-		description: "Contains the block elements used to render content when no query results are found.",
+		description: "Contain the block elements used to render content when no query results are found.",
 		ancestor: ["core/query"],
 		textdomain: "default",
 		usesContext: ["queryId", "query"],
@@ -76568,7 +76568,7 @@ Icon: ButtonIcon });
 			"core/query-pagination-numbers",
 			"core/query-pagination-next"
 		],
-		description: "Displays a paginated navigation to next/previous set of posts, when applicable.",
+		description: "Display a paginated navigation to next/previous set of posts, when applicable.",
 		textdomain: "default",
 		attributes: {
 			"paginationArrow": {
@@ -76803,7 +76803,7 @@ Icon: ButtonIcon });
 		title: "Next Page",
 		category: "theme",
 		parent: ["core/query-pagination"],
-		description: "Displays the next posts page link.",
+		description: "Display the next posts page link.",
 		textdomain: "default",
 		attributes: { "label": {
 			"type": "string",
@@ -76912,7 +76912,7 @@ Icon: ButtonIcon });
 		title: "Page Numbers",
 		category: "theme",
 		parent: ["core/query-pagination"],
-		description: "Displays a list of page numbers for pagination.",
+		description: "Display a list of page numbers for pagination.",
 		textdomain: "default",
 		attributes: { "midSize": {
 			"type": "number",
@@ -77039,7 +77039,7 @@ Icon: ButtonIcon });
 		title: "Previous Page",
 		category: "theme",
 		parent: ["core/query-pagination"],
-		description: "Displays the previous posts page link.",
+		description: "Display the previous posts page link.",
 		textdomain: "default",
 		attributes: { "label": {
 			"type": "string",
@@ -78663,7 +78663,7 @@ Icon: ButtonIcon });
 		name: "core/read-more",
 		title: "Read More",
 		category: "theme",
-		description: "Displays the link of a post, page, or any other content-type.",
+		description: "Display the link of a post, page, or any other content-type.",
 		textdomain: "default",
 		attributes: {
 			"content": {
@@ -80781,7 +80781,7 @@ Icon: ButtonIcon });
 		name: "core/site-title",
 		title: "Site Title",
 		category: "theme",
-		description: "Displays the name of this site. Update the block, and the changes apply everywhere it’s used. This will also appear in the browser title bar and in search results.",
+		description: "Display the name of this site. Update the block, and the changes apply everywhere it’s used. This will also appear in the browser title bar and in search results.",
 		textdomain: "default",
 		attributes: {
 			"level": {
@@ -87676,7 +87676,7 @@ Icon: ButtonIcon });
 		name: "core/term-count",
 		title: "Term Post Count",
 		category: "theme",
-		description: "Displays the post count of a taxonomy term.",
+		description: "Display the post count of a taxonomy term.",
 		textdomain: "default",
 		usesContext: [
 			"termId",
@@ -88116,7 +88116,7 @@ Icon: ButtonIcon });
 		name: "core/term-name",
 		title: "Term Name",
 		category: "theme",
-		description: "Displays the name of a taxonomy term.",
+		description: "Display the name of a taxonomy term.",
 		keywords: ["term title"],
 		textdomain: "default",
 		usesContext: ["termId", "taxonomy"],
@@ -88953,7 +88953,7 @@ Icon: ButtonIcon });
 		title: "Term Template",
 		category: "theme",
 		ancestor: ["core/terms-query"],
-		description: "Contains the block elements used to render a taxonomy term, like the name, description, and more.",
+		description: "Contain the block elements used to render a taxonomy term, like the name, description, and more.",
 		textdomain: "default",
 		usesContext: ["termQuery"],
 		supports: {
