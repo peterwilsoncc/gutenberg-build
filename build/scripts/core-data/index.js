@@ -18540,7 +18540,7 @@
 				return Boolean(getSyncManager() && getSyncConfig(kind, name));
 			},
 			isLoaded(kind, name, recordId) {
-				if (!hasSyncManager()) return false;
+				if (void 0 === recordId || !hasSyncManager()) return false;
 				return Boolean(getSyncManager()?.isLoaded(`${kind}/${name}`, toObjectId(recordId)));
 			},
 			load(kind, name, recordId, record, handlers) {
@@ -18556,11 +18556,11 @@
 				return manager.loadCollection(syncConfig, `${kind}/${name}`, createCollectionHandlers(data, kind, name, handlers));
 			},
 			update(kind, name, recordId, edits, options) {
-				if (!getSyncConfig(kind, name)) return;
+				if (void 0 === recordId || !getSyncConfig(kind, name)) return;
 				getSyncManager()?.update(`${kind}/${name}`, toObjectId(recordId), edits, getEditOrigin(options), { isNewUndoLevel: isNewUndoLevel(options) });
 			},
 			beforeSave(kind, name, recordId, edits, context) {
-				if (!getSyncConfig(kind, name)) return;
+				if (void 0 === recordId || !getSyncConfig(kind, name)) return;
 				return beforeSave(kind, name, recordId, edits, context);
 			},
 			afterSave(kind, name, recordId, context) {
