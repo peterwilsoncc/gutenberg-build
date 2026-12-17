@@ -68362,6 +68362,7 @@ Icon: ButtonIcon });
 		const blockProps = (0, import__wp_global_wp$27.useBlockProps)();
 		const { currentTrackClientId, setCurrentTrackClientId, removeTrack } = (0, import__wp_global_wp$25.useContext)(PlaylistContext);
 		const { createErrorNotice } = (0, import__wp_global_wp$24.useDispatch)(import__wp_global_wp$14.store);
+		const dropdownMenuProps = useToolsPanelDropdownMenuProps();
 		/**
 		* Handle audio upload errors.
 		*
@@ -68432,6 +68433,16 @@ Icon: ButtonIcon });
 				imageAlt: void 0
 			});
 		}
+		function onResetTrackDetails() {
+			setTemporaryImageURL(void 0);
+			setAttributes({
+				...isSelected && { title: void 0 },
+				artist: void 0,
+				album: void 0,
+				image: void 0,
+				imageAlt: void 0
+			});
+		}
 		function onTrackImageUploadError(message) {
 			createErrorNotice((0, import__wp_global_wp$30.__unstableStripHTML)(message), {
 				type: "snackbar",
@@ -68467,54 +68478,89 @@ Icon: ButtonIcon });
 					onError: onUploadError
 				})
 			}),
-			/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$27.InspectorControls, { children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(import__wp_global_wp$21.PanelBody, {
-				title: (0, import__wp_global_wp$20.__)("Settings"),
-				children: [
-					isSelected && /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$21.TextControl, {
-						label: (0, import__wp_global_wp$20.__)("Title"),
-						value: title ? (0, import__wp_global_wp$30.__unstableStripHTML)(title) : "",
-						onChange: (titleValue) => {
-							setAttributes({ title: titleValue });
-						}
-					}),
-					/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$21.TextControl, {
-						label: (0, import__wp_global_wp$20.__)("Artist"),
-						value: artist ? (0, import__wp_global_wp$30.__unstableStripHTML)(artist) : "",
-						onChange: (artistValue) => {
-							setAttributes({ artist: artistValue });
-						}
-					}),
-					/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$21.TextControl, {
-						label: (0, import__wp_global_wp$20.__)("Album"),
-						value: album ? (0, import__wp_global_wp$30.__unstableStripHTML)(album) : "",
-						onChange: (albumValue) => {
-							setAttributes({ album: albumValue });
-						}
-					}),
-					/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$27.MediaUploadCheck, { children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(import__wp_global_wp$21.BaseControl, { children: [/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$21.BaseControl.VisualLabel, { children: (0, import__wp_global_wp$20.__)("Track image") }), /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(MediaControl, {
-						mediaUrl: image,
-						filename: image ? (0, import__wp_global_wp$15.getFilename)(image) : void 0,
-						allowedTypes: TRACK_IMAGE_ALLOWED_MEDIA_TYPES,
-						onSelect: onSelectTrackImage,
-						onError: onTrackImageUploadError,
-						onReset: onRemoveTrackImage,
-						isUploading: !!temporaryImageURL,
-						emptyLabel: (0, import__wp_global_wp$20.__)("Add image")
-					})] }) }),
-					!!image && /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$21.TextareaControl, {
-						label: (0, import__wp_global_wp$20.__)("Alternative text"),
-						value: imageAlt || "",
-						onChange: (value) => setAttributes({ imageAlt: value }),
-						help: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Link, {
-							openInNewTab: true,
-							href: 
-							/** translators: Localized tutorial, if one exists. W3C Web Accessibility Initiative link has list of existing translations. */
-							(0, import__wp_global_wp$20.__)("https://www.w3.org/WAI/tutorials/images/decision-tree/"),
-							children: (0, import__wp_global_wp$20.__)("Describe the purpose of the image.")
+			/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$27.InspectorControls, {
+				group: "content",
+				children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(import__wp_global_wp$21.__experimentalToolsPanel, {
+					label: (0, import__wp_global_wp$20.__)("Settings"),
+					resetAll: onResetTrackDetails,
+					dropdownMenuProps,
+					children: [
+						isSelected && /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$21.__experimentalToolsPanelItem, {
+							label: (0, import__wp_global_wp$20.__)("Title"),
+							hasValue: () => !!title,
+							onDeselect: () => setAttributes({ title: void 0 }),
+							isShownByDefault: true,
+							children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$21.TextControl, {
+								label: (0, import__wp_global_wp$20.__)("Title"),
+								value: title ? (0, import__wp_global_wp$30.__unstableStripHTML)(title) : "",
+								onChange: (titleValue) => {
+									setAttributes({ title: titleValue });
+								}
+							})
+						}),
+						/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$21.__experimentalToolsPanelItem, {
+							label: (0, import__wp_global_wp$20.__)("Artist"),
+							hasValue: () => !!artist,
+							onDeselect: () => setAttributes({ artist: void 0 }),
+							isShownByDefault: true,
+							children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$21.TextControl, {
+								label: (0, import__wp_global_wp$20.__)("Artist"),
+								value: artist ? (0, import__wp_global_wp$30.__unstableStripHTML)(artist) : "",
+								onChange: (artistValue) => {
+									setAttributes({ artist: artistValue });
+								}
+							})
+						}),
+						/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$21.__experimentalToolsPanelItem, {
+							label: (0, import__wp_global_wp$20.__)("Album"),
+							hasValue: () => !!album,
+							onDeselect: () => setAttributes({ album: void 0 }),
+							isShownByDefault: true,
+							children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$21.TextControl, {
+								label: (0, import__wp_global_wp$20.__)("Album"),
+								value: album ? (0, import__wp_global_wp$30.__unstableStripHTML)(album) : "",
+								onChange: (albumValue) => {
+									setAttributes({ album: albumValue });
+								}
+							})
+						}),
+						/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$27.MediaUploadCheck, { children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$21.__experimentalToolsPanelItem, {
+							label: (0, import__wp_global_wp$20.__)("Track image"),
+							hasValue: () => !!image,
+							onDeselect: onRemoveTrackImage,
+							isShownByDefault: true,
+							children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(import__wp_global_wp$21.BaseControl, { children: [/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$21.BaseControl.VisualLabel, { children: (0, import__wp_global_wp$20.__)("Track image") }), /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(MediaControl, {
+								mediaUrl: image,
+								filename: image ? (0, import__wp_global_wp$15.getFilename)(image) : void 0,
+								allowedTypes: TRACK_IMAGE_ALLOWED_MEDIA_TYPES,
+								onSelect: onSelectTrackImage,
+								onError: onTrackImageUploadError,
+								onReset: onRemoveTrackImage,
+								isUploading: !!temporaryImageURL,
+								emptyLabel: (0, import__wp_global_wp$20.__)("Add image")
+							})] })
+						}) }),
+						!!image && /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$21.__experimentalToolsPanelItem, {
+							label: (0, import__wp_global_wp$20.__)("Alternative text"),
+							hasValue: () => !!imageAlt,
+							onDeselect: () => setAttributes({ imageAlt: void 0 }),
+							isShownByDefault: true,
+							children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$21.TextareaControl, {
+								label: (0, import__wp_global_wp$20.__)("Alternative text"),
+								value: imageAlt || "",
+								onChange: (value) => setAttributes({ imageAlt: value }),
+								help: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Link, {
+									openInNewTab: true,
+									href: 
+									/** translators: Localized tutorial, if one exists. W3C Web Accessibility Initiative link has list of existing translations. */
+									(0, import__wp_global_wp$20.__)("https://www.w3.org/WAI/tutorials/images/decision-tree/"),
+									children: (0, import__wp_global_wp$20.__)("Describe the purpose of the image.")
+								})
+							})
 						})
-					})
-				]
-			}) }),
+					]
+				})
+			}),
 			/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("li", {
 				...blockProps,
 				children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)("button", {
