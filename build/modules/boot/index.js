@@ -11047,17 +11047,29 @@ function Canvas({ canvas }) {
 	});
 	const hasEntity = !!(canvas.postType && canvas.postId);
 	const isBlockTheme = (0, import__wp_global_wp$12.useSelect)((select) => select(import__wp_global_wp$8.store).getCurrentTheme()?.is_block_theme, []);
+	const resolvesHomePage = !canvas.postType && !canvas.postId && !!isBlockTheme;
 	const { editLink, isTrashed } = (0, import__wp_global_wp$12.useSelect)((select) => {
-		if (!canvas.postType || !canvas.postId) return {
+		let postType = canvas.postType;
+		let postId = canvas.postId;
+		if (resolvesHomePage) {
+			const homePage = unlock(select(import__wp_global_wp$8.store)).getHomePage();
+			postType = homePage?.postType;
+			postId = homePage?.postId;
+		}
+		if (!postType || !postId) return {
 			editLink: void 0,
 			isTrashed: false
 		};
-		const record = select(import__wp_global_wp$8.store).getEntityRecord("postType", canvas.postType, canvas.postId);
+		const record = select(import__wp_global_wp$8.store).getEntityRecord("postType", postType, postId);
 		return {
-			editLink: select(store).getEntityLink(canvas.postType, canvas.postId),
+			editLink: select(store).getEntityLink(postType, postId),
 			isTrashed: record?.status === "trash"
 		};
-	}, [canvas.postType, canvas.postId]);
+	}, [
+		canvas.postType,
+		canvas.postId,
+		resolvesHomePage
+	]);
 	const settings = (0, import__wp_global_wp$15.useMemo)(() => ({
 		isPreviewMode: canvas.isPreview,
 		styles: canvas.isPreview ? [{ css: "body{min-height:100vh;}" }] : [],
