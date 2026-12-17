@@ -109972,10 +109972,13 @@ If there's a particular need for this, please submit a feature request at https:
 			note,
 			labels: {
 				submit: (0, import__wp_global_wp$30._x)("Update", "verb"),
-				input: (0, import__wp_global_wp$30.sprintf)(
-					/** translators: %1$s: note identifier, %2$s: author name. */
-					(0, import__wp_global_wp$30.__)("Edit note %1$s by %2$s"),
-					note.id,
+				input: note.parent === 0 ? (0, import__wp_global_wp$30.sprintf)(
+					/** translators: %s: author name. */
+					(0, import__wp_global_wp$30.__)("Edit note by %s"),
+					note.author_name
+				) : (0, import__wp_global_wp$30.sprintf)(
+					/** translators: %s: author name. */
+					(0, import__wp_global_wp$30.__)("Edit reply by %s"),
 					note.author_name
 				)
 			}
@@ -110072,12 +110075,7 @@ If there's a particular need for this, please submit a feature request at https:
 				onChange: setDraft,
 				labels: {
 					submit: "approved" === note.status ? (0, import__wp_global_wp$30.__)("Reopen & Reply") : (0, import__wp_global_wp$30.__)("Reply"),
-					input: (0, import__wp_global_wp$30.sprintf)(
-						/** translators: %1$s: note identifier, %2$s: author name */
-						(0, import__wp_global_wp$30.__)("Reply to note %1$s by %2$s"),
-						note.id,
-						note.author_name
-					),
+					input: (0, import__wp_global_wp$30.__)("Reply or @ mention"),
 					placeholder: (0, import__wp_global_wp$30.__)("Reply or @ mention")
 				}
 			})
