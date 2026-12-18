@@ -68415,6 +68415,20 @@ Icon: ButtonIcon });
 			});
 			setTemporaryURL(void 0);
 		}
+		function onResetTrack() {
+			setAttributes({
+				blob: void 0,
+				id: void 0,
+				src: void 0,
+				album: void 0,
+				artist: void 0,
+				image: void 0,
+				imageAlt: void 0,
+				length: void 0,
+				title: void 0
+			});
+			setTemporaryURL(void 0);
+		}
 		function onSelectTrackImage(trackImage) {
 			if (!trackImage) {
 				setTemporaryImageURL(void 0);
@@ -68452,34 +68466,67 @@ Icon: ButtonIcon });
 			});
 			setTemporaryImageURL(void 0);
 		}
-		if (!hasTrackSource) return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("div", {
-			...blockProps,
-			children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$27.MediaPlaceholder, {
-				icon: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$27.BlockIcon, { icon: audio_default }),
-				labels: {
-					title: (0, import__wp_global_wp$20.__)("Track"),
-					instructions: (0, import__wp_global_wp$20.__)("Upload an audio file or pick one from your media library.")
-				},
+		const mediaToolbar = isSelected && /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$27.BlockControls, {
+			group: "other",
+			children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$27.MediaReplaceFlow, {
+				name: src ? (0, import__wp_global_wp$20.__)("Replace") : (0, import__wp_global_wp$20.__)("Add audio"),
 				onSelect: onSelectTrack,
 				accept: "audio/*",
+				mediaId: id,
+				mediaURL: src,
 				allowedTypes: ALLOWED_MEDIA_TYPES$3,
-				value: attributes,
-				onError: onUploadError
+				onError: onUploadError,
+				onReset: onResetTrack
 			})
 		});
-		return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(import__wp_global_ReactJSXRuntime.Fragment, { children: [
-			isSelected && /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$27.BlockControls, {
-				group: "other",
-				children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$27.MediaReplaceFlow, {
-					name: (0, import__wp_global_wp$20.__)("Replace"),
+		const mediaInspectorPanel = isSelected && /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$27.InspectorControls, {
+			group: "content",
+			children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$21.__experimentalToolsPanel, {
+				label: (0, import__wp_global_wp$20.__)("Media"),
+				resetAll: onResetTrack,
+				dropdownMenuProps,
+				children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$21.__experimentalToolsPanelItem, {
+					label: (0, import__wp_global_wp$20.__)("Audio"),
+					hasValue: () => !!src,
+					onDeselect: onResetTrack,
+					isShownByDefault: true,
+					children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(MediaControl, {
+						mediaId: id,
+						mediaUrl: src,
+						mediaType: "audio",
+						filename: src ? (0, import__wp_global_wp$15.getFilename)(src) : void 0,
+						allowedTypes: ALLOWED_MEDIA_TYPES$3,
+						onSelect: onSelectTrack,
+						onError: onUploadError,
+						onReset: onResetTrack,
+						isUploading: !!temporaryURL,
+						emptyLabel: (0, import__wp_global_wp$20.__)("Add audio")
+					})
+				})
+			})
+		});
+		if (!hasTrackSource) return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(import__wp_global_ReactJSXRuntime.Fragment, { children: [
+			mediaToolbar,
+			mediaInspectorPanel,
+			/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("div", {
+				...blockProps,
+				children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$27.MediaPlaceholder, {
+					icon: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$27.BlockIcon, { icon: audio_default }),
+					labels: {
+						title: (0, import__wp_global_wp$20.__)("Track"),
+						instructions: (0, import__wp_global_wp$20.__)("Upload an audio file or pick one from your media library.")
+					},
 					onSelect: onSelectTrack,
 					accept: "audio/*",
-					mediaId: id,
-					mediaURL: src,
 					allowedTypes: ALLOWED_MEDIA_TYPES$3,
+					value: attributes,
 					onError: onUploadError
 				})
-			}),
+			})
+		] });
+		return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(import__wp_global_ReactJSXRuntime.Fragment, { children: [
+			mediaToolbar,
+			mediaInspectorPanel,
 			/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$27.InspectorControls, {
 				group: "content",
 				children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(import__wp_global_wp$21.__experimentalToolsPanel, {
