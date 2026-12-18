@@ -476,6 +476,26 @@
 		for (const middleware of middlewares) middleware[CLEAR]?.();
 	}
 	/**
+	* Rejects with an error for a request that failed without a response.
+	*
+	* @param err The error `window.fetch` rejected with.
+	*/
+	function throwFetchError(err) {
+		if (err && err.name === "AbortError") throw err;
+		if (err && err.name === "TimeoutError") throw {
+			code: "timeout_error",
+			message: (0, import__wp_global_wp.__)("The request timed out.")
+		};
+		if (!globalThis.navigator.onLine) throw {
+			code: "offline_error",
+			message: (0, import__wp_global_wp.__)("Unable to connect. Please check your Internet connection.")
+		};
+		throw {
+			code: "fetch_error",
+			message: (0, import__wp_global_wp.__)("Could not get a valid response from the server.")
+		};
+	}
+	/**
 	* The default fetch handler, using `window.fetch`. Exposed so it can be
 	* restored after `setFetchHandler` overrides it.
 	*
@@ -500,17 +520,7 @@
 		}).then((response) => {
 			if (!response.ok) return parseAndThrowError(response, parse);
 			return parseResponseAndNormalizeError(response, parse);
-		}, (err) => {
-			if (err && err.name === "AbortError") throw err;
-			if (!globalThis.navigator.onLine) throw {
-				code: "offline_error",
-				message: (0, import__wp_global_wp.__)("Unable to connect. Please check your Internet connection.")
-			};
-			throw {
-				code: "fetch_error",
-				message: (0, import__wp_global_wp.__)("Could not get a valid response from the server.")
-			};
-		});
+		}, throwFetchError);
 	};
 	let fetchHandler = defaultFetchHandler;
 	/**
@@ -533,7 +543,7 @@
 			return (workingOptions) => middleware(workingOptions, next);
 		}, fetchHandler)(options).catch((error) => {
 			if (error.code !== "rest_cookie_invalid_nonce") return Promise.reject(error);
-			return globalThis.fetch(apiFetch.nonceEndpoint).then((response) => {
+			return globalThis.fetch(apiFetch.nonceEndpoint, { signal: options.signal }).catch(throwFetchError).then((response) => {
 				if (!response.ok) return Promise.reject(error);
 				return response.text();
 			}).then((text) => {

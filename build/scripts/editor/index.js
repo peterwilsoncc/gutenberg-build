@@ -6801,7 +6801,7 @@
 				publish: (0, import__wp_global_wp$30.__)("Publishing failed because you were offline. Please verify your connection and try again."),
 				private: (0, import__wp_global_wp$30.__)("Publishing failed because you were offline. Please verify your connection and try again."),
 				future: (0, import__wp_global_wp$30.__)("Scheduling failed because you were offline. Please verify your connection and try again."),
-				default: (0, import__wp_global_wp$30.__)("Updating failed because you were offline. Please verify your connection and try again.")
+				default: isPublished ? (0, import__wp_global_wp$30.__)("Updating failed because you were offline. Please verify your connection and try again.") : (0, import__wp_global_wp$30.__)("Saving failed because you were offline. Please verify your connection and try again.")
 			};
 			let noticeMessage = !isPublished && edits.status in messages ? messages[edits.status] : messages.default;
 			if (options?.isAutosave) noticeMessage = AUTO_SAVE_OFFLINE_FAILURE_NOTICE;
@@ -6811,10 +6811,10 @@
 			publish: (0, import__wp_global_wp$30.__)("Publishing failed. Keep this page open and try publishing again."),
 			private: (0, import__wp_global_wp$30.__)("Publishing failed. Keep this page open and try publishing again."),
 			future: (0, import__wp_global_wp$30.__)("Scheduling failed. Keep this page open and try scheduling again."),
-			default: (0, import__wp_global_wp$30.__)("Updating failed. Keep this page open and try updating again.")
+			default: isPublished ? (0, import__wp_global_wp$30.__)("Updating failed. Keep this page open and try updating again.") : (0, import__wp_global_wp$30.__)("Saving failed. Keep this page open and try saving again.")
 		};
 		let noticeMessage = !isPublished && edits.status in messages ? messages[edits.status] : messages.default;
-		if (options?.isAutosave) noticeMessage = error.code === "fetch_error" ? AUTO_SAVE_NO_RESPONSE_FAILURE_NOTICE : AUTO_SAVE_FAILURE_NOTICE;
+		if (options?.isAutosave) noticeMessage = error.code === "fetch_error" || error.code === "timeout_error" ? AUTO_SAVE_NO_RESPONSE_FAILURE_NOTICE : AUTO_SAVE_FAILURE_NOTICE;
 		return [noticeMessage, { id }];
 	}
 	/**
@@ -8193,6 +8193,7 @@
 		"fetch_error",
 		"invalid_json"
 	];
+	const SAVE_REQUEST_TIMEOUT = 6e4;
 	const LINE_BREAK_ELEMENTS = "p, div, li, h1, h2, h3, h4, h5, h6, tr";
 	/**
 	* Converts a server message to plain text for a notice's details. Markup is
@@ -8371,7 +8372,13 @@
 			error = err;
 		}
 		if (!error) try {
-			await registry.dispatch(import__wp_global_wp$26.store).saveEntityRecord("postType", previousRecord.type, edits, options);
+			await registry.dispatch(import__wp_global_wp$26.store).saveEntityRecord("postType", previousRecord.type, edits, {
+				...options,
+				__unstableFetch: (request) => (0, import__wp_global_wp$20.default)({
+					...request,
+					signal: AbortSignal.timeout(SAVE_REQUEST_TIMEOUT)
+				})
+			});
 		} catch (err) {
 			const errObj = err;
 			error = errObj.message && errObj.code !== "unknown_error" ? errObj.message : (0, import__wp_global_wp$30.__)("An error occurred while updating.");
