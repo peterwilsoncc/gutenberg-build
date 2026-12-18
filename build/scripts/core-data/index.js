@@ -17091,6 +17091,30 @@
 		return true === reparsedBlock?.isValid;
 	}
 	/**
+	* Remove the attributes that are set to undefined.
+	*
+	* @param attributes The block attributes.
+	* @return The attributes that have a value.
+	*/
+	function omitUndefinedAttributes(attributes) {
+		return Object.fromEntries(Object.entries(attributes ?? {}).filter(([, value]) => void 0 !== value));
+	}
+	/**
+	* Check whether a block from the editor has the same data as a stored block.
+	*
+	* Two differences are ignored. Both appear when a saved post is loaded again:
+	*
+	* - The `originalContent` of a valid block. The parser sets it to the saved
+	*   HTML. It does not change while a user types, and a block added in the
+	*   editor has none, so the stored value is often out of date. An invalid
+	*   block is saved from its `originalContent`, so there it does count.
+	* - An attribute set to undefined, such as a text color that was cleared. The
+	*   parser leaves the attribute out.
+	*
+	* If these counted as changes, adding or removing a block would rewrite every
+	* block between it and the next block with such a difference. The caller
+	* stores the new `originalContent` with `updateOriginalContent()`.
+	*
 	* @param {any}   gblock
 	* @param {Y.Map} yblock
 	*/
@@ -17100,10 +17124,36 @@
 			innerBlocks: null,
 			clientId: null
 		};
-		const res = (0, import_es6.default)(Object.assign({}, gblock, overwrites), Object.assign({}, yblockAsJson, overwrites));
+		if (gblock.isValid && yblockAsJson.isValid) overwrites.originalContent = null;
+		const res = (0, import_es6.default)({
+			...gblock,
+			...overwrites,
+			attributes: omitUndefinedAttributes(gblock.attributes)
+		}, {
+			...yblockAsJson,
+			...overwrites,
+			attributes: omitUndefinedAttributes(yblockAsJson.attributes)
+		});
 		const inners = gblock.innerBlocks || [];
 		const yinners = yblock.get("innerBlocks");
 		return res && inners.length === yinners?.length && inners.every((block, i) => areBlocksEqual(block, yinners.get(i)));
+	}
+	/**
+	* Store the `originalContent` of a block that `areBlocksEqual()` found equal,
+	* and of its inner blocks.
+	*
+	* @param gblock The block from the editor.
+	* @param yblock The stored block.
+	*/
+	function updateOriginalContent(gblock, yblock) {
+		if (gblock.originalContent !== yblock.get("originalContent")) {
+			if (void 0 === gblock.originalContent) yblock.delete("originalContent");
+			else yblock.set("originalContent", gblock.originalContent);
+		}
+		const yinners = yblock.get("innerBlocks");
+		gblock.innerBlocks?.forEach((innerBlock, index) => {
+			if (yinners) updateOriginalContent(innerBlock, yinners.get(index));
+		});
 	}
 	function createNewYAttributeMap(blockName, attributes) {
 		return new YMap(Object.entries(attributes).map(([attributeName, attributeValue]) => {
@@ -17184,8 +17234,8 @@
 		const numOfCommonEntries = Math.min(incomingBlocksToSync.length ?? 0, yblocks.length);
 		let left = 0;
 		let right = 0;
-		for (; left < numOfCommonEntries && areBlocksEqual(incomingBlocksToSync[left], yblocks.get(left)); left++);
-		for (; right < numOfCommonEntries - left && areBlocksEqual(incomingBlocksToSync[incomingBlocksToSync.length - right - 1], yblocks.get(yblocks.length - right - 1)); right++);
+		for (; left < numOfCommonEntries && areBlocksEqual(incomingBlocksToSync[left], yblocks.get(left)); left++) updateOriginalContent(incomingBlocksToSync[left], yblocks.get(left));
+		for (; right < numOfCommonEntries - left && areBlocksEqual(incomingBlocksToSync[incomingBlocksToSync.length - right - 1], yblocks.get(yblocks.length - right - 1)); right++) updateOriginalContent(incomingBlocksToSync[incomingBlocksToSync.length - right - 1], yblocks.get(yblocks.length - right - 1));
 		const numOfUpdatesNeeded = numOfCommonEntries - left - right;
 		const numOfInsertionsNeeded = Math.max(0, incomingBlocksToSync.length - yblocks.length);
 		const numOfDeletionsNeeded = Math.max(0, yblocks.length - incomingBlocksToSync.length);
