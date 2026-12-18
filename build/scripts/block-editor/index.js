@@ -109923,11 +109923,24 @@ If there's a particular need for this, please submit a feature request at https:
 			name,
 			clientId
 		});
-		if (isSelected && fontSize && fontSize < MIN_FONT_SIZE_FOR_WARNING) return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(InspectorControls, {
+		if (useBlockEditingMode() === "default" && isSelected && fontSize && fontSize < MIN_FONT_SIZE_FOR_WARNING) return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(InspectorControls, {
 			group: "typography",
 			children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(FitTextSizeWarning, {})
 		});
 		return null;
+	}
+	/**
+	* Fills the typography panel with the fit text control.
+	*
+	* @param props Component props, passed through to `FitTextControl`.
+	* @return The inspector controls fill, or null.
+	*/
+	function FitTextInspectorControl(props) {
+		if (useBlockEditingMode() !== "default") return null;
+		return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(InspectorControls, {
+			group: "typography",
+			children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(FitTextControl, { ...props })
+		});
 	}
 	const addFitTextControl = (0, import__wp_global_wp$20.createHigherOrderComponent)((BlockEdit) => {
 		return function AddFitTextControl(props) {
@@ -109936,16 +109949,13 @@ If there's a particular need for this, please submit a feature request at https:
 			if (!(0, import__wp_global_wp$24.hasBlockSupport)(name, "typography.fitText")) return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(BlockEdit, { ...props });
 			return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(import__wp_global_ReactJSXRuntime.Fragment, { children: [
 				/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(BlockEdit, { ...props }),
-				/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(InspectorControls, {
-					group: "typography",
-					children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(FitTextControl, {
-						clientId,
-						fitText,
-						setAttributes,
-						name,
-						fontSize: attributes.fontSize,
-						style: attributes.style
-					})
+				/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(FitTextInspectorControl, {
+					clientId,
+					fitText,
+					setAttributes,
+					name,
+					fontSize: attributes.fontSize,
+					style: attributes.style
 				}),
 				fitText && /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(FitTextFontSize, {
 					fitText,
