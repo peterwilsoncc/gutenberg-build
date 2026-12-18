@@ -9531,12 +9531,12 @@
 	*
 	* @see https://github.com/WordPress/gutenberg/blob/HEAD/packages/data/README.md#createReduxStore
 	*/
-	const store$180 = (0, import__wp_global_wp$34.createReduxStore)(STORE_NAME$1, {
+	const store$181 = (0, import__wp_global_wp$34.createReduxStore)(STORE_NAME$1, {
 		reducer: reducer_default,
 		actions: actions_exports$1,
 		selectors: selectors_exports$1
 	});
-	(0, import__wp_global_wp$34.register)(store$180);
+	(0, import__wp_global_wp$34.register)(store$181);
 
 // node_modules/.store/clsx@2.1.1-XOLP1vUL9vEGfpiXm37fAw/node_modules/clsx/dist/clsx.mjs
 	function r$1(e) {
@@ -9594,8 +9594,8 @@
 		const context = (0, import__wp_global_wp$15.usePluginContext)();
 		const icon = iconProp || context.icon;
 		const identifier = identifierProp || `${context.name}/${name}`;
-		const isSelected = (0, import__wp_global_wp$34.useSelect)((select) => select(store$180).getActiveComplementaryArea(scope) === identifier, [identifier, scope]);
-		const { enableComplementaryArea, disableComplementaryArea } = (0, import__wp_global_wp$34.useDispatch)(store$180);
+		const isSelected = (0, import__wp_global_wp$34.useSelect)((select) => select(store$181).getActiveComplementaryArea(scope) === identifier, [identifier, scope]);
+		const { enableComplementaryArea, disableComplementaryArea } = (0, import__wp_global_wp$34.useDispatch)(store$181);
 		return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(ComponentToUse, {
 			icon: selectedIcon && isSelected ? selectedIcon : icon,
 			"aria-controls": identifier.replace("/", ":"),
@@ -9781,7 +9781,7 @@
 	function useAdjustComplementaryListener(scope, identifier, activeArea, isActive, isSmall) {
 		const previousIsSmallRef = (0, import__wp_global_wp$29.useRef)(false);
 		const shouldOpenWhenNotSmallRef = (0, import__wp_global_wp$29.useRef)(false);
-		const { enableComplementaryArea, disableComplementaryArea } = (0, import__wp_global_wp$34.useDispatch)(store$180);
+		const { enableComplementaryArea, disableComplementaryArea } = (0, import__wp_global_wp$34.useDispatch)(store$181);
 		(0, import__wp_global_wp$29.useEffect)(() => {
 			if (isActive && isSmall && !previousIsSmallRef.current) {
 				disableComplementaryArea(scope);
@@ -9807,7 +9807,7 @@
 		const identifier = identifierProp || `${context.name}/${name}`;
 		const [isReady, setIsReady] = (0, import__wp_global_wp$29.useState)(false);
 		const { isLoading, isActive, isPinned, activeArea, isSmall, isLarge, showIconLabels } = (0, import__wp_global_wp$34.useSelect)((select) => {
-			const { getActiveComplementaryArea, isComplementaryAreaLoading, isItemPinned } = select(store$180);
+			const { getActiveComplementaryArea, isComplementaryAreaLoading, isItemPinned } = select(store$181);
 			const { get } = select(import__wp_global_wp$27.store);
 			const _activeArea = getActiveComplementaryArea(scope);
 			return {
@@ -9823,7 +9823,7 @@
 		const hasMenuItem = useHasComplementaryAreaMenuItem(scope, name);
 		const isMobileViewport = (0, import__wp_global_wp$16.useViewportMatch)("medium", "<");
 		useAdjustComplementaryListener(scope, identifier, activeArea, isActive, isSmall);
-		const { enableComplementaryArea, disableComplementaryArea, pinItem, unpinItem } = (0, import__wp_global_wp$34.useDispatch)(store$180);
+		const { enableComplementaryArea, disableComplementaryArea, pinItem, unpinItem } = (0, import__wp_global_wp$34.useDispatch)(store$181);
 		(0, import__wp_global_wp$29.useEffect)(() => {
 			if (isActiveByDefault && activeArea === void 0 && !isSmall) enableComplementaryArea(scope, identifier);
 			else if (activeArea === void 0 && isSmall) disableComplementaryArea(scope);
@@ -47282,7 +47282,7 @@ Icon: ButtonIcon });
 		FullscreenMode: () => FullscreenMode,
 		InterfaceSkeleton: () => interface_skeleton_default,
 		PinnedItems: () => PinnedItems,
-		store: () => store$180
+		store: () => store$181
 	}, 1);
 
 // packages/editor/build-module/components/global-keyboard-shortcuts/index.mjs
@@ -47300,8 +47300,8 @@ Icon: ButtonIcon });
 			return !richEditingEnabled || !codeEditingEnabled;
 		}, []);
 		const { getBlockSelectionStart } = (0, import__wp_global_wp$34.useSelect)(import__wp_global_wp$35.store);
-		const { getActiveComplementaryArea } = (0, import__wp_global_wp$34.useSelect)(store$180);
-		const { enableComplementaryArea, disableComplementaryArea } = (0, import__wp_global_wp$34.useDispatch)(store$180);
+		const { getActiveComplementaryArea } = (0, import__wp_global_wp$34.useSelect)(store$181);
+		const { enableComplementaryArea, disableComplementaryArea } = (0, import__wp_global_wp$34.useDispatch)(store$181);
 		const { redo, undo, savePost, setIsListViewOpened, switchEditorMode, toggleDistractionFree } = (0, import__wp_global_wp$34.useDispatch)(store);
 		const { isEditedPostDirty, isPostSavingLocked, isListViewOpened, getEditorMode, isSavingNonPostEntityChanges } = (0, import__wp_global_wp$34.useSelect)(store);
 		(0, import__wp_global_wp$12.useShortcut)("core/editor/toggle-mode", () => {
@@ -87977,6 +87977,67 @@ If there's a particular need for this, please submit a feature request at https:
 		});
 	}
 
+// packages/editor/build-module/utils/post-view-target.mjs
+/**
+	* Keep in sync with `packages/core-fields/src/shared/post-view-target.ts`.
+	*
+	* @see https://github.com/WordPress/gutenberg/issues/28479
+	*/
+	/**
+	* Returns the site's own path, so two sites on a subdirectory multisite do not
+	* share a window name. It is empty on a single site.
+	*
+	* @param siteUrl The home URL of the site the post belongs to.
+	*
+	* @return The site's path, or an empty string.
+	*/
+	function getSiteKey(siteUrl) {
+		if (!siteUrl) return "";
+		try {
+			const { pathname } = new URL(siteUrl);
+			return pathname === "/" ? "" : pathname.replace(/\/$/, "");
+		} catch {
+			return "";
+		}
+	}
+	/**
+	* Returns the window a front-end link to a post should target, so each post
+	* reuses one tab the way a preview does. Only a same-origin link is named,
+	* since a named window keeps its opener and a plugin can filter a permalink to
+	* any host.
+	*
+	* @param postId  The ID of the post being viewed.
+	* @param url     The front-end URL the link points to.
+	* @param siteUrl The home URL of the site the post belongs to.
+	*
+	* @return The window name to reuse, or `_blank`.
+	*/
+	function getPostViewTarget(postId, url, siteUrl) {
+		if (postId === void 0 || postId === null || !url) return "_blank";
+		try {
+			const { origin } = new URL(url, document.baseURI);
+			if (origin !== window.location.origin) return "_blank";
+		} catch {
+			return "_blank";
+		}
+		return `wp-post${getSiteKey(siteUrl)}-${postId}`;
+	}
+
+// packages/editor/build-module/utils/use-post-view-target.mjs
+/**
+	* Returns the target for a front-end link to a post. See `getPostViewTarget`.
+	* The home URL comes from the REST index, which every role can read.
+	*
+	* @param postId The ID of the post being viewed.
+	* @param url    The front-end URL the link points to.
+	*
+	* @return The window name to reuse, or `_blank`.
+	*/
+	function usePostViewTarget(postId, url) {
+		const siteUrl = (0, import__wp_global_wp$34.useSelect)((select) => select(import__wp_global_wp$26.store).getEntityRecord("root", "__unstableBase")?.home, []);
+		return getPostViewTarget(postId, url, siteUrl);
+	}
+
 // packages/editor/build-module/components/post-publish-panel/postpublish.mjs
 	const POSTNAME = "%postname%";
 	const PAGENAME = "%pagename%";
@@ -88030,6 +88091,7 @@ If there's a particular need for this, please submit a feature request at https:
 		const addNewPostLabel = postType?.labels?.add_new_item;
 		const link = post.status === "future" ? getFuturePostUrl(post) : post.link;
 		const addLink = (0, import__wp_global_wp$24.addQueryArgs)("post-new.php", { post_type: post.type });
+		const linkTarget = usePostViewTarget(post.id, link);
 		const postLinkRef = (0, import__wp_global_wp$29.useCallback)((node) => {
 			if (focusOnMount && node) node.focus();
 		}, [focusOnMount]);
@@ -88045,9 +88107,11 @@ If there's a particular need for this, please submit a feature request at https:
 				/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(import__wp_global_wp$14.PanelBody, {
 					className: "post-publish-panel__postpublish-header",
 					children: [
-						/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$14.ExternalLink, {
+						/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Link, {
 							ref: postLinkRef,
 							href: link,
+							target: linkTarget,
+							openInNewTab: true,
 							children: (0, import__wp_global_wp$21.decodeEntities)(post.title ?? "") || (0, import__wp_global_wp$30.__)("(no title)")
 						}),
 						" ",
@@ -88085,7 +88149,7 @@ If there's a particular need for this, please submit a feature request at https:
 							__next40pxDefaultSize: true,
 							icon: external_default,
 							iconPosition: "right",
-							target: "_blank",
+							target: linkTarget,
 							children: [viewPostLabel, /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(VisuallyHidden, {
 								render: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("span", {}),
 								children: (0, import__wp_global_wp$30.__)(
@@ -89649,7 +89713,7 @@ If there's a particular need for this, please submit a feature request at https:
 	* @return The rendered PostURL component.
 	*/
 	function PostURL({ onClose }) {
-		const { isEditable, postSlug, postLink, permalinkPrefix, permalinkSuffix, permalink } = (0, import__wp_global_wp$34.useSelect)((select) => {
+		const { isEditable, postId, postSlug, postLink, permalinkPrefix, permalinkSuffix, permalink } = (0, import__wp_global_wp$34.useSelect)((select) => {
 			const post = select(store).getCurrentPost();
 			const postTypeSlug = select(store).getCurrentPostType();
 			const postType = select(import__wp_global_wp$26.store).getPostType(postTypeSlug);
@@ -89659,6 +89723,7 @@ If there's a particular need for this, please submit a feature request at https:
 				isEditable: select(store).isPermalinkEditable() && hasPublishAction,
 				postSlug: (0, import__wp_global_wp$24.safeDecodeURIComponent)(select(store).getEditedPostSlug()),
 				viewPostLabel: postType?.labels?.view_item,
+				postId: post.id,
 				postLink: post.link,
 				permalinkPrefix: permalinkParts?.prefix,
 				permalinkSuffix: permalinkParts?.suffix,
@@ -89675,6 +89740,7 @@ If there's a particular need for this, please submit a feature request at https:
 				type: "snackbar"
 			});
 		});
+		const linkTarget = usePostViewTarget(postId, postLink);
 		const postUrlSlugDescriptionId = "editor-post-url__slug-description-" + (0, import__wp_global_wp$16.useInstanceId)(PostURL);
 		return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)("div", {
 			className: "editor-post-url",
@@ -89687,7 +89753,10 @@ If there's a particular need for this, please submit a feature request at https:
 					className: "editor-post-url__intro",
 					children: (0, import__wp_global_wp$29.createInterpolateElement)((0, import__wp_global_wp$30.__)("<span>Customize the last part of the Permalink.</span> <a>Learn more.</a>"), {
 						span: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("span", { id: postUrlSlugDescriptionId }),
-						a: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$14.ExternalLink, { href: (0, import__wp_global_wp$30.__)("https://wordpress.org/documentation/article/page-post-settings-sidebar/#permalink") })
+						a: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Link, {
+							href: (0, import__wp_global_wp$30.__)("https://wordpress.org/documentation/article/page-post-settings-sidebar/#permalink"),
+							openInNewTab: true
+						})
 					})
 				}), /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)("div", { children: [isEditable && /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(import__wp_global_ReactJSXRuntime.Fragment, { children: [/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$14.__experimentalInputControl, {
 					prefix: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$14.__experimentalInputControlPrefixWrapper, { children: "/" }),
@@ -89728,10 +89797,11 @@ If there's a particular need for this, please submit a feature request at https:
 					children: [/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("span", {
 						className: "editor-post-url__permalink-visual-label",
 						children: (0, import__wp_global_wp$30.__)("Permalink:")
-					}), /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$14.ExternalLink, {
+					}), /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Link, {
 						className: "editor-post-url__link",
 						href: postLink,
-						target: "_blank",
+						target: linkTarget,
+						openInNewTab: true,
 						children: postSlug ? /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(import__wp_global_ReactJSXRuntime.Fragment, { children: [
 							/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("span", {
 								className: "editor-post-url__link-prefix",
@@ -89747,10 +89817,11 @@ If there's a particular need for this, please submit a feature request at https:
 							})
 						] }) : permalink
 					})]
-				})] }), !isEditable && /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$14.ExternalLink, {
+				})] }), !isEditable && /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Link, {
 					className: "editor-post-url__link",
 					href: postLink,
-					target: "_blank",
+					target: linkTarget,
+					openInNewTab: true,
 					children: postLink
 				})] })]
 			})]
@@ -89856,13 +89927,18 @@ If there's a particular need for this, please submit a feature request at https:
 		});
 	}
 	function FrontPageLink() {
-		const { postLink } = (0, import__wp_global_wp$34.useSelect)((select) => {
-			const { getCurrentPost } = select(store);
-			return { postLink: getCurrentPost()?.link };
+		const { postId, postLink } = (0, import__wp_global_wp$34.useSelect)((select) => {
+			const post = select(store).getCurrentPost();
+			return {
+				postId: post?.id,
+				postLink: post?.link
+			};
 		}, []);
+		const viewTarget = usePostViewTarget(postId, postLink);
 		return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Link, {
 			className: "editor-post-url__front-page-link",
 			href: postLink,
+			target: viewTarget,
 			openInNewTab: true,
 			children: postLink
 		});
@@ -98313,7 +98389,7 @@ If there's a particular need for this, please submit a feature request at https:
 	const { RenamePatternModal } = unlock$4(import__wp_global_wp$3.privateApis);
 	const modalName$1 = "editor/pattern-rename";
 	function PatternRenameModal() {
-		const isActive = (0, import__wp_global_wp$34.useSelect)((select) => select(store$180).isModalActive(modalName$1));
+		const isActive = (0, import__wp_global_wp$34.useSelect)((select) => select(store$181).isModalActive(modalName$1));
 		const { record, postType } = (0, import__wp_global_wp$34.useSelect)((select) => {
 			if (!isActive) return {};
 			const { getCurrentPostType, getCurrentPostId } = select(store);
@@ -98324,7 +98400,7 @@ If there's a particular need for this, please submit a feature request at https:
 				postType: _postType
 			};
 		}, [isActive]);
-		const { closeModal } = (0, import__wp_global_wp$34.useDispatch)(store$180);
+		const { closeModal } = (0, import__wp_global_wp$34.useDispatch)(store$181);
 		if (!isActive || postType !== "wp_block") return null;
 		return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(RenamePatternModal, {
 			onClose: closeModal,
@@ -98336,7 +98412,7 @@ If there's a particular need for this, please submit a feature request at https:
 	const { DuplicatePatternModal } = unlock$4(import__wp_global_wp$3.privateApis);
 	const modalName = "editor/pattern-duplicate";
 	function PatternDuplicateModal() {
-		const isActive = (0, import__wp_global_wp$34.useSelect)((select) => select(store$180).isModalActive(modalName));
+		const isActive = (0, import__wp_global_wp$34.useSelect)((select) => select(store$181).isModalActive(modalName));
 		const { record, postType } = (0, import__wp_global_wp$34.useSelect)((select) => {
 			if (!isActive) return {};
 			const { getCurrentPostType, getCurrentPostId } = select(store);
@@ -98347,7 +98423,7 @@ If there's a particular need for this, please submit a feature request at https:
 				postType: _postType
 			};
 		}, [isActive]);
-		const { closeModal } = (0, import__wp_global_wp$34.useDispatch)(store$180);
+		const { closeModal } = (0, import__wp_global_wp$34.useDispatch)(store$181);
 		if (!isActive || postType !== "wp_block") return null;
 		return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(DuplicatePatternModal, {
 			onClose: closeModal,
@@ -98389,9 +98465,9 @@ If there's a particular need for this, please submit a feature request at https:
 		return !!attributes?.metadata?.patternName || blockName === "core/template-part";
 	}
 	const getEditorCommandLoader = () => function useEditorCommandLoader() {
-		const { editorMode, isListViewOpen, showBlockBreadcrumbs, isDistractionFree, isFocusMode, isPreviewMode, isViewable, isPublished, viewLink, viewItemLabel, isCodeEditingEnabled, isRichEditingEnabled, isPublishSidebarEnabled, disableContentOnlyForUnsyncedPatterns, disableContentOnlyForTemplateParts } = (0, import__wp_global_wp$34.useSelect)((select) => {
+		const { editorMode, isListViewOpen, showBlockBreadcrumbs, isDistractionFree, isFocusMode, isPreviewMode, isViewable, isPublished, viewLink, currentPostId, viewItemLabel, isCodeEditingEnabled, isRichEditingEnabled, isPublishSidebarEnabled, disableContentOnlyForUnsyncedPatterns, disableContentOnlyForTemplateParts } = (0, import__wp_global_wp$34.useSelect)((select) => {
 			const { get } = select(import__wp_global_wp$27.store);
-			const { isListViewOpened, getCurrentPostType, getEditorSettings, getEditedPostAttribute, isCurrentPostPublished } = select(store);
+			const { isListViewOpened, getCurrentPostId, getCurrentPostType, getEditorSettings, getEditedPostAttribute, isCurrentPostPublished } = select(store);
 			const { getSettings } = select(import__wp_global_wp$35.store);
 			const { getPostType } = select(import__wp_global_wp$26.store);
 			const postType = getPostType(getCurrentPostType());
@@ -98405,6 +98481,7 @@ If there's a particular need for this, please submit a feature request at https:
 				isViewable: postType?.viewable ?? false,
 				isPublished: isCurrentPostPublished(),
 				viewLink: getEditedPostAttribute("link"),
+				currentPostId: getCurrentPostId(),
 				viewItemLabel: postType?.labels?.view_item,
 				isCodeEditingEnabled: getEditorSettings().codeEditingEnabled,
 				isRichEditingEnabled: getEditorSettings().richEditingEnabled,
@@ -98413,12 +98490,13 @@ If there's a particular need for this, please submit a feature request at https:
 				disableContentOnlyForTemplateParts: !!getEditorSettings().disableContentOnlyForTemplateParts
 			};
 		}, []);
-		const { getActiveComplementaryArea } = (0, import__wp_global_wp$34.useSelect)(store$180);
+		const viewTarget = usePostViewTarget(currentPostId, viewLink);
+		const { getActiveComplementaryArea } = (0, import__wp_global_wp$34.useSelect)(store$181);
 		const { toggle } = (0, import__wp_global_wp$34.useDispatch)(import__wp_global_wp$27.store);
 		const { createInfoNotice } = (0, import__wp_global_wp$34.useDispatch)(import__wp_global_wp$19.store);
 		const { __unstableSaveForPreview, setIsListViewOpened, switchEditorMode, toggleDistractionFree, toggleSpotlightMode, toggleTopToolbar, updateEditorSettings } = (0, import__wp_global_wp$34.useDispatch)(store);
 		const { stopEditingContentOnlySection } = unlock$4((0, import__wp_global_wp$34.useDispatch)(import__wp_global_wp$35.store));
-		const { openModal, enableComplementaryArea, disableComplementaryArea } = (0, import__wp_global_wp$34.useDispatch)(store$180);
+		const { openModal, enableComplementaryArea, disableComplementaryArea } = (0, import__wp_global_wp$34.useDispatch)(store$181);
 		const { getCurrentPostId } = (0, import__wp_global_wp$34.useSelect)(store);
 		const allowSwitchEditorMode = isCodeEditingEnabled && isRichEditingEnabled;
 		if (isPreviewMode) return {
@@ -98572,7 +98650,7 @@ If there's a particular need for this, please submit a feature request at https:
 				category: "view",
 				callback: ({ close }) => {
 					close();
-					window.open(viewLink, "_blank");
+					window.open(viewLink, viewTarget, viewTarget === "_blank" ? "noopener" : void 0);
 				}
 			});
 		}
@@ -98615,7 +98693,7 @@ If there's a particular need for this, please submit a feature request at https:
 			const { getCurrentPostType } = select(store);
 			return { postType: getCurrentPostType() };
 		}, []);
-		const { openModal } = (0, import__wp_global_wp$34.useDispatch)(store$180);
+		const { openModal } = (0, import__wp_global_wp$34.useDispatch)(store$181);
 		const commands = [];
 		if (postType === "wp_block") {
 			commands.push({
@@ -99014,7 +99092,7 @@ If there's a particular need for this, please submit a feature request at https:
 		const [isOpen, setIsOpen] = (0, import__wp_global_wp$29.useState)(false);
 		const { isEditedPostEmpty } = (0, import__wp_global_wp$34.useSelect)(store);
 		const { getEntityRecordNonTransientEdits } = (0, import__wp_global_wp$34.useSelect)(import__wp_global_wp$26.store);
-		const { isModalActive } = (0, import__wp_global_wp$34.useSelect)(store$180);
+		const { isModalActive } = (0, import__wp_global_wp$34.useSelect)(store$181);
 		const { enabled, postType, postId } = (0, import__wp_global_wp$34.useSelect)((select) => {
 			const { getCurrentPostId, getCurrentPostType } = select(store);
 			const choosePatternModalEnabled = select(import__wp_global_wp$27.store).get("core", "enableChoosePatternModal");
@@ -99221,8 +99299,8 @@ If there's a particular need for this, please submit a feature request at https:
 		});
 	};
 	function KeyboardShortcutHelpModal() {
-		const isModalActive = (0, import__wp_global_wp$34.useSelect)((select) => select(store$180).isModalActive(KEYBOARD_SHORTCUT_HELP_MODAL_NAME), []);
-		const { openModal, closeModal } = (0, import__wp_global_wp$34.useDispatch)(store$180);
+		const isModalActive = (0, import__wp_global_wp$34.useSelect)((select) => select(store$181).isModalActive(KEYBOARD_SHORTCUT_HELP_MODAL_NAME), []);
+		const { openModal, closeModal } = (0, import__wp_global_wp$34.useDispatch)(store$181);
 		const toggleModal = () => {
 			if (isModalActive) closeModal();
 			else openModal(KEYBOARD_SHORTCUT_HELP_MODAL_NAME);
@@ -100594,7 +100672,7 @@ If there's a particular need for this, please submit a feature request at https:
 		const registry = (0, import__wp_global_wp$34.useRegistry)();
 		const { selectBlock, flashBlock } = (0, import__wp_global_wp$34.useDispatch)(import__wp_global_wp$35.store);
 		const { requestInspectorTab } = unlock$4((0, import__wp_global_wp$34.useDispatch)(import__wp_global_wp$35.store));
-		const { enableComplementaryArea } = (0, import__wp_global_wp$34.useDispatch)(store$180);
+		const { enableComplementaryArea } = (0, import__wp_global_wp$34.useDispatch)(store$181);
 		const { hasNavigationBlocks, firstNavigationBlockId, isNavigationEditable } = (0, import__wp_global_wp$34.useSelect)((select) => {
 			const { getClientIdsOfDescendants, getBlockName, getBlockEditingMode } = select(import__wp_global_wp$35.store);
 			const navigationBlocksInTemplatePart = getClientIdsOfDescendants(clientId).filter((blockId) => getBlockName(blockId) === NAVIGATION_BLOCK_NAME);
@@ -102357,7 +102435,7 @@ If there's a particular need for this, please submit a feature request at https:
 
 // packages/editor/build-module/components/more-menu/index.mjs
 	function MoreMenu({ isRevisionMode = false }) {
-		const { openModal } = (0, import__wp_global_wp$34.useDispatch)(store$180);
+		const { openModal } = (0, import__wp_global_wp$34.useDispatch)(store$181);
 		const { set: setPreference } = (0, import__wp_global_wp$34.useDispatch)(import__wp_global_wp$27.store);
 		const { toggleDistractionFree } = (0, import__wp_global_wp$34.useDispatch)(store);
 		const showIconLabels = (0, import__wp_global_wp$34.useSelect)((select) => select(import__wp_global_wp$27.store).get("core", "showIconLabels"), []);
@@ -102523,24 +102601,26 @@ If there's a particular need for this, please submit a feature request at https:
 
 // packages/editor/build-module/components/post-view-link/index.mjs
 	function PostViewLink() {
-		const { hasLoaded, permalink, isPublished, label, showIconLabels } = (0, import__wp_global_wp$34.useSelect)((select) => {
+		const { hasLoaded, permalink, isPublished, label, postId, showIconLabels } = (0, import__wp_global_wp$34.useSelect)((select) => {
 			const postTypeSlug = select(store).getCurrentPostType();
 			const postType = select(import__wp_global_wp$26.store).getPostType(postTypeSlug);
 			const { get } = select(import__wp_global_wp$27.store);
 			return {
 				permalink: select(store).getPermalink(),
+				postId: select(store).getCurrentPostId(),
 				isPublished: select(store).isCurrentPostPublished(),
 				label: postType?.labels?.view_item,
 				hasLoaded: !!postType,
 				showIconLabels: get("core", "showIconLabels")
 			};
 		}, []);
+		const viewTarget = usePostViewTarget(postId, permalink);
 		if (!isPublished || !permalink || !hasLoaded) return null;
 		return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$14.Button, {
 			icon: external_default,
 			label: label || (0, import__wp_global_wp$30.__)("View post"),
 			href: permalink,
-			target: "_blank",
+			target: viewTarget,
 			showTooltip: !showIconLabels,
 			size: "compact"
 		});
@@ -102580,12 +102660,12 @@ If there's a particular need for this, please submit a feature request at https:
 				isResponsiveEditing: _isResponsiveEditing(),
 				isResponsiveEditingEnabled: getEditorSettings().responsiveEditingEnabled,
 				hasBlockSelection: !!getBlockSelectionStart(),
-				activeComplementaryArea: select(store$180).getActiveComplementaryArea("core")
+				activeComplementaryArea: select(store$181).getActiveComplementaryArea("core")
 			};
 		}, []);
 		const { setDeviceType, setRenderingMode, setDefaultRenderingMode } = unlock$4((0, import__wp_global_wp$34.useDispatch)(store));
 		const { resetZoomLevel, setStyleStateViewport, setResponsiveEditing } = unlock$4((0, import__wp_global_wp$34.useDispatch)(import__wp_global_wp$35.store));
-		const { enableComplementaryArea } = (0, import__wp_global_wp$34.useDispatch)(store$180);
+		const { enableComplementaryArea } = (0, import__wp_global_wp$34.useDispatch)(store$181);
 		const handleDevicePreviewChange = (newDeviceType) => {
 			setDeviceType(newDeviceType);
 			resetZoomLevel();
@@ -104387,7 +104467,7 @@ If there's a particular need for this, please submit a feature request at https:
 			const { getInserterSidebarToggleRef, getInserter, isPublishSidebarOpened } = unlock$4(select(store));
 			const { getBlockRootClientId, isZoomOut, getSectionRootClientId } = unlock$4(select(import__wp_global_wp$35.store));
 			const { get } = select(import__wp_global_wp$27.store);
-			const { getActiveComplementaryArea } = select(store$180);
+			const { getActiveComplementaryArea } = select(store$181);
 			const getBlockSectionRootClientId = () => {
 				if (isZoomOut()) {
 					const sectionRootClientId = getSectionRootClientId();
@@ -104404,7 +104484,7 @@ If there's a particular need for this, please submit a feature request at https:
 			};
 		}, []);
 		const { setIsInserterOpened } = (0, import__wp_global_wp$34.useDispatch)(store);
-		const { disableComplementaryArea } = (0, import__wp_global_wp$34.useDispatch)(store$180);
+		const { disableComplementaryArea } = (0, import__wp_global_wp$34.useDispatch)(store$181);
 		const isMobileViewport = (0, import__wp_global_wp$16.useViewportMatch)("medium", "<");
 		const libraryRef = (0, import__wp_global_wp$29.useRef)(void 0);
 		const closeInserterSidebar = (0, import__wp_global_wp$29.useCallback)(() => {
@@ -104670,11 +104750,11 @@ If there's a particular need for this, please submit a feature request at https:
 				currentRevisionId: editor.getCurrentRevisionId(),
 				isViewingBrowserBackup: editor.isViewingBrowserBackup(),
 				browserBackupDate: editor.getBrowserBackup()?.date,
-				sidebarIsOpened: !!select(store$180).getActiveComplementaryArea("core")
+				sidebarIsOpened: !!select(store$181).getActiveComplementaryArea("core")
 			};
 		}, []);
 		const { setCurrentRevisionId, restoreRevision, restoreBrowserBackup } = unlock$4((0, import__wp_global_wp$34.useDispatch)(store));
-		const { enableComplementaryArea, disableComplementaryArea } = (0, import__wp_global_wp$34.useDispatch)(store$180);
+		const { enableComplementaryArea, disableComplementaryArea } = (0, import__wp_global_wp$34.useDispatch)(store$181);
 		const canRestore = !!currentRevisionId || isViewingBrowserBackup;
 		const handleRestore = () => {
 			if (isViewingBrowserBackup) restoreBrowserBackup();
@@ -107511,7 +107591,7 @@ If there's a particular need for this, please submit a feature request at https:
 			const { getPostBlocksByName } = unlock$4(select(store));
 			return getPostBlocksByName("wp_template" === postType ? TEMPLATE_PART_BLOCK : postContentBlockTypes);
 		}, [postType, postContentBlockTypes]);
-		const { enableComplementaryArea } = (0, import__wp_global_wp$34.useDispatch)(store$180);
+		const { enableComplementaryArea } = (0, import__wp_global_wp$34.useDispatch)(store$181);
 		if (clientIds.length === 0) return null;
 		return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$14.PanelBody, {
 			title: (0, import__wp_global_wp$30.__)("Content"),
@@ -107593,8 +107673,8 @@ If there's a particular need for this, please submit a feature request at https:
 		const { hasBlockSelection } = (0, import__wp_global_wp$34.useSelect)((select) => {
 			return { hasBlockSelection: !!select(import__wp_global_wp$35.store).getBlockSelectionStart() };
 		}, []);
-		const { getActiveComplementaryArea } = (0, import__wp_global_wp$34.useSelect)(store$180);
-		const { enableComplementaryArea } = (0, import__wp_global_wp$34.useDispatch)(store$180);
+		const { getActiveComplementaryArea } = (0, import__wp_global_wp$34.useSelect)(store$181);
+		const { enableComplementaryArea } = (0, import__wp_global_wp$34.useDispatch)(store$181);
 		const { get: getPreference } = (0, import__wp_global_wp$34.useSelect)(import__wp_global_wp$27.store);
 		(0, import__wp_global_wp$29.useEffect)(() => {
 			const activeGeneralSidebar = getActiveComplementaryArea("core");
@@ -107617,7 +107697,7 @@ If there's a particular need for this, please submit a feature request at https:
 		useAutoSwitchEditorSidebars();
 		const { tabName, keyboardShortcut, isRevisionsMode } = (0, import__wp_global_wp$34.useSelect)((select) => {
 			const shortcut = select(import__wp_global_wp$12.store).getShortcutRepresentation("core/editor/toggle-sidebar");
-			const sidebar = select(store$180).getActiveComplementaryArea("core");
+			const sidebar = select(store$181).getActiveComplementaryArea("core");
 			const _isEditorSidebarOpened = [sidebars.block, sidebars.document].includes(sidebar);
 			let _tabName = sidebar;
 			if (!_isEditorSidebarOpened) _tabName = select(import__wp_global_wp$35.store).getBlockSelectionStart() ? sidebars.block : sidebars.document;
@@ -107627,7 +107707,7 @@ If there's a particular need for this, please submit a feature request at https:
 				isRevisionsMode: unlock$4(select(store)).isRevisionsMode()
 			};
 		}, []);
-		const { enableComplementaryArea } = (0, import__wp_global_wp$34.useDispatch)(store$180);
+		const { enableComplementaryArea } = (0, import__wp_global_wp$34.useDispatch)(store$181);
 		function onTabSelect(newSelectedTabId) {
 			enableComplementaryArea("core", newSelectedTabId);
 		}
@@ -110611,11 +110691,11 @@ If there's a particular need for this, please submit a feature request at https:
 			const mode = select(import__wp_global_wp$27.store).get("core", "notesDisplayMode");
 			return {
 				displayMode: DISPLAY_MODES.includes(mode) ? mode : "full",
-				isAllNotesOpen: select(store$180).getActiveComplementaryArea("core") === ALL_NOTES_SIDEBAR
+				isAllNotesOpen: select(store$181).getActiveComplementaryArea("core") === ALL_NOTES_SIDEBAR
 			};
 		}, []);
 		const { set: setPreference } = (0, import__wp_global_wp$34.useDispatch)(import__wp_global_wp$27.store);
-		const { enableComplementaryArea, disableComplementaryArea } = (0, import__wp_global_wp$34.useDispatch)(store$180);
+		const { enableComplementaryArea, disableComplementaryArea } = (0, import__wp_global_wp$34.useDispatch)(store$181);
 		if (!isLargeViewport && !hasAllNotes) return null;
 		function setDisplayMode(mode) {
 			setPreference("core", "notesDisplayMode", mode);
@@ -110827,10 +110907,10 @@ If there's a particular need for this, please submit a feature request at https:
 			return {
 				notesDisplayMode: get("core", "notesDisplayMode"),
 				selectedNoteId: unlock$4(select(store)).getSelectedNote(),
-				isAllNotesSidebarOpen: select(store$180).getActiveComplementaryArea("core") === ALL_NOTES_SIDEBAR
+				isAllNotesSidebarOpen: select(store$181).getActiveComplementaryArea("core") === ALL_NOTES_SIDEBAR
 			};
 		}, []);
-		const { getActiveComplementaryArea } = (0, import__wp_global_wp$34.useSelect)(store$180);
+		const { getActiveComplementaryArea } = (0, import__wp_global_wp$34.useSelect)(store$181);
 		const { notes, unresolvedNotes } = useNoteThreads(postId);
 		const { onStart, onDiscard } = useNoteActions();
 		useNoteSelection({
@@ -110838,7 +110918,7 @@ If there's a particular need for this, please submit a feature request at https:
 			drafts,
 			onDiscard
 		});
-		const { enableComplementaryArea } = (0, import__wp_global_wp$34.useDispatch)(store$180);
+		const { enableComplementaryArea } = (0, import__wp_global_wp$34.useDispatch)(store$181);
 		const { set: setPreference } = (0, import__wp_global_wp$34.useDispatch)(import__wp_global_wp$27.store);
 		const pickNote = usePickNote({
 			drafts,
@@ -111021,7 +111101,7 @@ If there's a particular need for this, please submit a feature request at https:
 	function WelcomeGuideStyles() {
 		const { set: setPreference } = (0, import__wp_global_wp$34.useDispatch)(import__wp_global_wp$27.store);
 		const { isActive, isStylesOpen } = (0, import__wp_global_wp$34.useSelect)((select) => {
-			const sidebar = select(store$180).getActiveComplementaryArea("core");
+			const sidebar = select(store$181).getActiveComplementaryArea("core");
 			return {
 				isActive: !!select(import__wp_global_wp$27.store).get("core/edit-site", "welcomeGuideStyles"),
 				isStylesOpen: sidebar === "edit-site/global-styles"
@@ -111102,7 +111182,7 @@ If there's a particular need for this, please submit a feature request at https:
 	function GlobalStylesSidebar() {
 		const { shouldResetNavigation, stylesPath, showStylebook, showListViewByDefault, hasRevisions, activeComplementaryArea, editorSettings, styleStateViewport, isDistractionFree } = (0, import__wp_global_wp$34.useSelect)((select) => {
 			const { get } = select(import__wp_global_wp$27.store);
-			const { getActiveComplementaryArea } = select(store$180);
+			const { getActiveComplementaryArea } = select(store$181);
 			const { getStylesPath, getShowStylebook, getEditorMode, getEditorSettings } = unlock$4(select(store));
 			const _isVisualEditorMode = "visual" === getEditorMode();
 			const _showListViewByDefault = get("core", "showListViewByDefault");
@@ -111341,9 +111421,9 @@ If there's a particular need for this, please submit a feature request at https:
 	const { PreferencesModal, PreferencesModalTabs, PreferencesModalSection, PreferenceToggleControl } = unlock$4(import__wp_global_wp$27.privateApis);
 	function EditorPreferencesModal({ extraSections = {} }) {
 		const isActive = (0, import__wp_global_wp$34.useSelect)((select) => {
-			return select(store$180).isModalActive("editor/preferences");
+			return select(store$181).isModalActive("editor/preferences");
 		}, []);
-		const { closeModal } = (0, import__wp_global_wp$34.useDispatch)(store$180);
+		const { closeModal } = (0, import__wp_global_wp$34.useDispatch)(store$181);
 		if (!isActive) return null;
 		return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(PreferencesModal, {
 			closeModal,

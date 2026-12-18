@@ -16874,8 +16874,54 @@ var require__wp_global_wp = /* @__PURE__ */ __commonJSMin(((exports, module) => 
 	module.exports = window.wp.notices;
 }));
 
-// packages/core-fields/build-module/post_type_supports/slug/style.module.css.mjs
+// packages/core-fields/build-module/shared/post-view-target.mjs
 var import__wp_global_wp = require__wp_global_wp();
+/**
+* Keep in sync with `packages/editor/src/utils/post-view-target.ts`.
+*
+* @see https://github.com/WordPress/gutenberg/issues/28479
+*/
+/**
+* Returns the site's own path, so two sites on a subdirectory multisite do not
+* share a window name. It is empty on a single site.
+*
+* @param siteUrl The home URL of the site the post belongs to.
+*
+* @return The site's path, or an empty string.
+*/
+function getSiteKey(siteUrl) {
+	if (!siteUrl) return "";
+	try {
+		const { pathname } = new URL(siteUrl);
+		return pathname === "/" ? "" : pathname.replace(/\/$/, "");
+	} catch {
+		return "";
+	}
+}
+/**
+* Returns the window a front-end link to a post should target, so each post
+* reuses one tab the way a preview does. Only a same-origin link is named,
+* since a named window keeps its opener and a plugin can filter a permalink to
+* any host.
+*
+* @param postId  The ID of the post being viewed.
+* @param url     The front-end URL the link points to.
+* @param siteUrl The home URL of the site the post belongs to.
+*
+* @return The window name to reuse, or `_blank`.
+*/
+function getPostViewTarget(postId, url, siteUrl) {
+	if (postId === void 0 || postId === null || !url) return "_blank";
+	try {
+		const { origin } = new URL(url, document.baseURI);
+		if (origin !== window.location.origin) return "_blank";
+	} catch {
+		return "_blank";
+	}
+	return `wp-post${getSiteKey(siteUrl)}-${postId}`;
+}
+
+// packages/core-fields/build-module/post_type_supports/slug/style.module.css.mjs
 const STYLE_HASH_ATTRIBUTE$2 = "data-wp-hash";
 /**
 * Returns the shared style runtime registry.
@@ -16997,6 +17043,11 @@ const SlugEdit = ({ field, onChange, data }) => {
 	const isEditable = PERMALINK_POSTNAME_REGEX.test(permalinkTemplate) && hasActionLink(data, "wp:action-publish");
 	const permalink = isEditable && slug ? `${permalinkPrefix}${slug}${permalinkSuffix}` : (0, import__wp_global_wp$2.safeDecodeURIComponent)(data.link || "");
 	const permalinkHref = data.link || permalink;
+	const siteUrl = (0, import__wp_global_wp$9.useSelect)((select) => {
+		const { getEntityRecord } = select(import__wp_global_wp$10.store);
+		return getEntityRecord("root", "__unstableBase")?.home;
+	}, []);
+	const permalinkTarget = getPostViewTarget(data.id, permalinkHref, siteUrl);
 	const onChangeControl = (0, import__wp_global_wp$14.useCallback)((newValue) => {
 		onChange(field.setValue({
 			item: data,
@@ -17070,6 +17121,7 @@ const SlugEdit = ({ field, onChange, data }) => {
 					children: [/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("span", { children: (0, import__wp_global_wp$12.__)("Permalink:") }), /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Link, {
 						className: style_module_default$2["help-link"],
 						href: permalinkHref,
+						target: permalinkTarget,
 						openInNewTab: true,
 						children: slug ? /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(import__wp_global_ReactJSXRuntime.Fragment, { children: [
 							/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("span", { children: permalinkPrefix }),
@@ -17085,6 +17137,7 @@ const SlugEdit = ({ field, onChange, data }) => {
 		}), !isEditable && /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Link, {
 			className: style_module_default$2["help-link"],
 			href: permalink,
+			target: permalinkTarget,
 			openInNewTab: true,
 			children: permalink
 		})]
