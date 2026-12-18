@@ -107216,7 +107216,10 @@ If there's a particular need for this, please submit a feature request at https:
 			_links,
 			inheritedValue
 		]);
-		const resetBackground = () => onChange(setImmutably(value, ["background"], { gradient: value?.background?.gradient }));
+		const resetBackground = () => onChange(setImmutably(value, ["background"], {
+			gradient: value?.background?.gradient,
+			backgroundClip: value?.background?.backgroundClip
+		}));
 		const { title, url } = value?.background?.backgroundImage || { ...resolvedInheritedValue?.background?.backgroundImage };
 		const localHasImageValue = hasBackgroundImageValue(value);
 		const hasImageValue = localHasImageValue || hasBackgroundImageValue(resolvedInheritedValue);
@@ -107442,7 +107445,10 @@ If there's a particular need for this, please submit a feature request at https:
 			showBackgroundClipControl
 		]);
 		if (!showBackgroundImageControl && !showBackgroundColorControl && !showBackgroundGradientControl && !showLegacyColorGradientControl && !showBackgroundClipControl) return null;
-		const resetBackground = () => onChange(setImmutably(value, ["background", "backgroundImage"], void 0));
+		const resetBackground = () => onChange(setImmutably(value, ["background"], {
+			gradient: value?.background?.gradient,
+			backgroundClip: value?.background?.backgroundClip
+		}));
 		const resetGradient = () => {
 			let newValue = setImmutably(value, ["background", "gradient"], void 0);
 			newValue = setImmutably(newValue, ["color", "gradient"], void 0);
