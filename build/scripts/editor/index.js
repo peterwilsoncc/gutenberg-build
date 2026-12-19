@@ -61172,14 +61172,14 @@ Icon: ButtonIcon });
 		const theme = usePresets("shadow.presets", "theme");
 		const custom = usePresets("shadow.presets", "custom");
 		const addCustomShadow = () => {
-			const index = getNewIndexFromPresets(custom.presets, "shadow-");
+			const index = getNewIndexFromPresets([...theme.presets, ...custom.presets], "custom-");
 			custom.setPresets([...custom.presets, {
 				name: (0, import__wp_global_wp$30.sprintf)((0, import__wp_global_wp$30.__)(
 					/** translators: %d: is an index for a preset */
 					"Shadow %d"
 				), index),
 				shadow: defaultShadow,
-				slug: `shadow-${index}`
+				slug: `custom-${index}`
 			}]);
 		};
 		return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(import__wp_global_ReactJSXRuntime.Fragment, { children: [/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(ScreenHeader, {
@@ -61643,14 +61643,14 @@ Icon: ButtonIcon });
 		const theme = usePresets("typography.textShadowPresets", "theme");
 		const custom = usePresets("typography.textShadowPresets", "custom");
 		const addCustomTextShadow = () => {
-			const index = getNewIndexFromPresets(custom.presets, "text-shadow-");
+			const index = getNewIndexFromPresets([...theme.presets, ...custom.presets], "custom-");
 			custom.setPresets([...custom.presets, {
 				name: (0, import__wp_global_wp$30.sprintf)((0, import__wp_global_wp$30.__)(
 					/** translators: %d: is an index for a preset */
 					"Text Shadow %d"
 				), index),
 				textShadow: DEFAULT_TEXT_SHADOW,
-				slug: `text-shadow-${index}`
+				slug: `custom-${index}`
 			}]);
 		};
 		return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(import__wp_global_ReactJSXRuntime.Fragment, { children: [/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(ScreenHeader, {
@@ -79244,7 +79244,7 @@ If there's a particular need for this, please submit a feature request at https:
 		const def = usePresets("typography.fontSizes", "default");
 		const custom = usePresets("typography.fontSizes", "custom");
 		const addFontSize = () => {
-			const index = getNewIndexFromPresets(custom.presets, "custom-");
+			const index = getNewIndexFromPresets([...theme.presets, ...custom.presets], "custom-");
 			custom.setPresets([...custom.presets, {
 				name: (0, import__wp_global_wp$30.sprintf)((0, import__wp_global_wp$30.__)(
 					/** translators: %d: font size index */
