@@ -922,15 +922,61 @@ body.admin-color-fresh {
   outline-offset: var(--wpds-border-width-focus, var(--wp-admin-border-width-focus, 2px));
 }
 
+.dataviews-config__popover-content-wrapper {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  max-height: inherit;
+}
+
 .dataviews-view-config {
   width: 320px;
+  min-height: 0;
   container-type: inline-size;
   font-size: var(--wpds-typography-font-size-md, 13px);
   line-height: var(--wpds-typography-line-height-sm, 20px);
 }
 
+.dataviews-view-config__tabs {
+  display: grid;
+  grid-template-areas: "list" "panel";
+  grid-template-rows: auto minmax(0, 1fr);
+  row-gap: var(--wpds-dimension-gap-lg, 16px);
+  min-height: 0;
+}
+
+.dataviews-view-config__tablist {
+  -ms-grid-row: 1;
+  -ms-grid-column: 1;
+  grid-area: list;
+  width: 100%;
+}
+
+.dataviews-view-config__tab {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.dataviews-view-config__panel {
+  -ms-grid-row: 3;
+  -ms-grid-column: 1;
+  grid-area: panel;
+  min-width: 0;
+  overflow-y: auto;
+  margin-block: calc(-1 * var(--wpds-dimension-padding-xs, 4px));
+  margin-inline: calc(-1 * var(--wpds-dimension-padding-md, 12px));
+  padding-block: var(--wpds-dimension-padding-xs, 4px);
+  padding-inline: var(--wpds-dimension-padding-md, 12px);
+  scroll-padding-block: var(--wpds-dimension-padding-xs, 4px);
+}
+
+.dataviews-view-config__panel[hidden] {
+  display: block;
+  visibility: hidden;
+}
+
 .dataviews-config__popover.is-expanded .dataviews-config__popover-content-wrapper {
-  overflow-y: scroll;
+  overflow-y: auto;
   height: 100%;
 }
 
@@ -985,6 +1031,17 @@ body.admin-color-fresh {
 
 .dataviews-view-config__label {
   text-wrap: nowrap;
+}
+
+.dataviews-view-config__footer {
+  margin-inline: calc(-1 * var(--wpds-dimension-padding-lg, 16px));
+  margin-block-end: calc(-1 * var(--wpds-dimension-padding-lg, 16px));
+  padding: var(--wpds-dimension-padding-lg, 16px);
+  border-block-start: var(--wpds-border-width-xs, 1px) solid var(--wpds-color-stroke-surface-neutral-weak, #f0f0f0);
+}
+
+.dataviews-view-config__reset-button {
+  width: 100%;
 }
 
 .dataviews-view-config__toggle-wrapper {

@@ -73964,22 +73964,85 @@ If there's a particular need for this, please submit a feature request at https:
 	function ResetViewButton() {
 		const { onReset } = (0, import__wp_global_wp$29.useContext)(DataViewsContext);
 		if (onReset === void 0) return null;
-		return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$14.Button, {
-			variant: "tertiary",
-			size: "compact",
-			disabled: onReset === false,
-			accessibleWhenDisabled: true,
-			className: "dataviews-view-config__reset-button",
-			onClick: () => {
-				if (typeof onReset === "function") onReset();
-			},
-			children: (0, import__wp_global_wp$30.__)("Reset view")
+		return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("div", {
+			className: "dataviews-view-config__footer",
+			children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Button$86, {
+				variant: "outline",
+				disabled: onReset === false,
+				focusableWhenDisabled: true,
+				className: "dataviews-view-config__reset-button",
+				onClick: () => {
+					if (typeof onReset === "function") onReset();
+				},
+				children: (0, import__wp_global_wp$30.__)("Reset view")
+			})
+		});
+	}
+	function AppearanceSection() {
+		const { view } = (0, import__wp_global_wp$29.useContext)(DataViewsContext);
+		const activeLayout = VIEW_LAYOUTS.find((layout) => layout.type === view.type);
+		return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(Stack, {
+			direction: "column",
+			gap: "lg",
+			children: [
+				/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(Stack, {
+					direction: "row",
+					gap: "sm",
+					className: "dataviews-view-config__sort-controls",
+					children: [/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(SortFieldControl, {}), /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(SortDirectionControl, {})]
+				}),
+				!!activeLayout?.viewConfigOptions && /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(activeLayout.viewConfigOptions, {}),
+				/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(ItemsPerPageControl, {})
+			]
+		});
+	}
+	function ViewConfigContent() {
+		const { view, fields } = (0, import__wp_global_wp$29.useContext)(DataViewsContext);
+		const hasProperties = getHideableFields(view, fields).length > 0;
+		return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(Stack, {
+			direction: "column",
+			className: "dataviews-view-config",
+			gap: "xl",
+			children: [hasProperties ? /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(Root$5, {
+				defaultValue: "appearance",
+				className: "dataviews-view-config__tabs",
+				children: [
+					/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(List$1, {
+						variant: "minimal",
+						className: "dataviews-view-config__tablist",
+						children: [/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Tab, {
+							value: "appearance",
+							className: "dataviews-view-config__tab",
+							children: (0, import__wp_global_wp$30.__)("Appearance")
+						}), /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Tab, {
+							value: "properties",
+							className: "dataviews-view-config__tab",
+							children: (0, import__wp_global_wp$30.__)("Properties")
+						})]
+					}),
+					/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Panel, {
+						value: "appearance",
+						className: "dataviews-view-config__panel",
+						keepMounted: true,
+						children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(AppearanceSection, {})
+					}),
+					/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Panel, {
+						value: "properties",
+						className: "dataviews-view-config__panel",
+						keepMounted: true,
+						children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(PropertiesSection, { showLabel: false })
+					})
+				]
+			}) : /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(import__wp_global_ReactJSXRuntime.Fragment, { children: [/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$14.__experimentalHeading, {
+				level: 2,
+				className: "dataviews-settings-section__title",
+				children: (0, import__wp_global_wp$30.__)("Appearance")
+			}), /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(AppearanceSection, {})] }), /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(ResetViewButton, {})]
 		});
 	}
 	function DataviewsViewConfigDropdown() {
-		const { view, onReset } = (0, import__wp_global_wp$29.useContext)(DataViewsContext);
+		const { onReset } = (0, import__wp_global_wp$29.useContext)(DataViewsContext);
 		const popoverId = (0, import__wp_global_wp$16.useInstanceId)(_DataViewsViewConfig, "dataviews-view-config-dropdown");
-		const activeLayout = VIEW_LAYOUTS.find((layout) => layout.type === view.type);
 		const isModified = typeof onReset === "function";
 		return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$14.Dropdown, {
 			expandOnMobile: true,
@@ -74003,36 +74066,7 @@ If there's a particular need for this, please submit a feature request at https:
 			renderContent: () => /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$14.__experimentalDropdownContentWrapper, {
 				paddingSize: "medium",
 				className: "dataviews-config__popover-content-wrapper",
-				children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(Stack, {
-					direction: "column",
-					className: "dataviews-view-config",
-					gap: "xl",
-					children: [/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(Stack, {
-						direction: "row",
-						justify: "space-between",
-						align: "center",
-						className: "dataviews-view-config__header",
-						children: [/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$14.__experimentalHeading, {
-							level: 2,
-							className: "dataviews-settings-section__title",
-							children: (0, import__wp_global_wp$30.__)("Appearance")
-						}), /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(ResetViewButton, {})]
-					}), /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(Stack, {
-						direction: "column",
-						gap: "lg",
-						children: [
-							/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(Stack, {
-								direction: "row",
-								gap: "sm",
-								className: "dataviews-view-config__sort-controls",
-								children: [/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(SortFieldControl, {}), /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(SortDirectionControl, {})]
-							}),
-							!!activeLayout?.viewConfigOptions && /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(activeLayout.viewConfigOptions, {}),
-							/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(ItemsPerPageControl, {}),
-							/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(PropertiesSection, {})
-						]
-					})]
-				})
+				children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(ViewConfigContent, {})
 			})
 		});
 	}
