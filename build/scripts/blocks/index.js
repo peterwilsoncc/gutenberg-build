@@ -3084,7 +3084,7 @@
 	*
 	* @return List of fields for the specific source.
 	*/
-	const getBlockBindingsSourceFieldsList = (0, import__wp_global_wp$11.createRegistrySelector)((select) => (0, import__wp_global_wp$11.createSelector)((state, source, blockContext) => {
+	const getBlockBindingsSourceFieldsList = (0, import__wp_global_wp$11.createRegistrySelector)((select) => (state, source, blockContext) => {
 		if (!source.getFieldsList) return [];
 		const context = {};
 		if (source?.usesContext?.length) for (const key of source.usesContext) context[key] = blockContext[key];
@@ -3092,11 +3092,7 @@
 			select,
 			context
 		});
-	}, (state, source, blockContext) => [
-		source.getFieldsList,
-		source.usesContext,
-		blockContext
-	]));
+	});
 	/**
 	* Returns every keyboard shortcut declared by a registered block type, through
 	* either a block variation or a block transform.
