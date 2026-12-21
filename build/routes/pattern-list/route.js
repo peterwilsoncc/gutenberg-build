@@ -24,6 +24,10 @@ var import__wp_global_wp$2 = require__wp_global_wp();
 * Route configuration for pattern list.
 */
 const route = {
+	async beforeLoad() {
+		const { loadEditorAssets } = await import("@wordpress/lazy-editor");
+		await loadEditorAssets();
+	},
 	title: () => (0, import__wp_global_wp$2.__)("Patterns"),
 	loader: async () => {
 		await (0, import__wp_global_wp.resolveSelect)(import__wp_global_wp$1.store).getViewConfig("postType", "wp_block");

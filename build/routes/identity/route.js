@@ -30,6 +30,10 @@ const VIEW_CONFIG_FIELDS = "form";
 * Route configuration for the site identity.
 */
 const route = {
+	async beforeLoad() {
+		const { loadEditorAssets } = await import("@wordpress/lazy-editor");
+		await loadEditorAssets();
+	},
 	title: () => (0, import__wp_global_wp$2._x)("Identity", "site identity"),
 	async canvas() {
 		return {

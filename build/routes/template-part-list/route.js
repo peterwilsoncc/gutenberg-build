@@ -251,6 +251,8 @@ function viewToQuery(view) {
 */
 const route = {
 	async beforeLoad() {
+		const { loadEditorAssets } = await import("@wordpress/lazy-editor");
+		await loadEditorAssets();
 		const supports = (await (0, import__wp_global_wp$4.resolveSelect)(import__wp_global_wp$1.store).getCurrentTheme())?.theme_supports;
 		if (!supports?.["block-templates"] && !supports?.["block-template-parts"]) throw notFound();
 	},

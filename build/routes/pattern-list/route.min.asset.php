@@ -1,1 +1,1 @@
-<?php return array('dependencies' => array('wp-core-data', 'wp-data', 'wp-i18n'), 'version' => '9b8c2a220b299e43c3bc');
+<?php return array('dependencies' => array('wp-core-data', 'wp-data', 'wp-i18n'), 'module_dependencies' => array(array('id' => '@wordpress/lazy-editor', 'import' => 'dynamic')), 'version' => 'e11f31cdffd0322c5a44');
