@@ -45294,7 +45294,7 @@ get: (_target, key) => {
 	const Text = contextConnect(UnconnectedText, "Text");
 
 // packages/components/build-module/input-control/label.mjs
-	function Label$1({ children, hideLabelFromVision, htmlFor, className, labelPosition: _labelPosition, size: _size, ...props }) {
+	function Label$1({ children, hideLabelFromVision, htmlFor, className, ...props }) {
 		if (!children) return null;
 		if (hideLabelFromVision) return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(VisuallyHidden, {
 			as: "label",
@@ -45363,7 +45363,6 @@ get: (_target, key) => {
 			children: [/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Label$1, {
 				className: "components-input-control__label",
 				hideLabelFromVision,
-				labelPosition,
 				htmlFor: id,
 				children: label
 			}), /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)("div", {
@@ -46749,7 +46748,7 @@ get: (_target, key) => {
 	* @param stateReducer    An external state reducer.
 	* @param initialState    The initial state for the reducer.
 	* @param onChangeHandler A handler for the onChange event.
-	* @return State, dispatch, and a collection of actions.
+	* @return State and a collection of actions.
 	*/
 	function useInputControlStateReducer(stateReducer = initialStateReducer, initialState = initialInputControlState, onChangeHandler) {
 		const [state, dispatch] = (0, import__wp_global_wp$15.useReducer)(inputControlStateReducer(stateReducer), mergeInitialState(initialState));
@@ -46817,7 +46816,6 @@ get: (_target, key) => {
 		return {
 			change,
 			commit,
-			dispatch,
 			drag,
 			dragEnd,
 			dragStart,
@@ -46839,7 +46837,6 @@ get: (_target, key) => {
 			isPressEnterToChange
 		}, onChange);
 		const { value, isDragging, isDirty } = state;
-		const wasDirtyOnBlur = (0, import__wp_global_wp$15.useRef)(false);
 		const dragCursor = useDragCursor(isDragging, dragDirection);
 		const handleOnBlur = (event) => {
 			onBlur(event);
@@ -46847,10 +46844,7 @@ get: (_target, key) => {
 			* If isPressEnterToChange is set, this commits the value to
 			* the onChange callback.
 			*/
-			if (isDirty || !event.target.validity.valid) {
-				wasDirtyOnBlur.current = true;
-				handleOnCommit(event);
-			}
+			if (isDirty || !event.target.validity.valid) handleOnCommit(event);
 		};
 		const handleOnChange = (event) => {
 			const nextValue = event.target.value;
@@ -51871,7 +51865,7 @@ VisualLabel });
 
 // packages/components/build-module/range-control/tooltip.mjs
 	function SimpleTooltip(props) {
-		const { className, inputRef, tooltipPlacement, show = false, style = {}, value = 0, renderTooltipContent = (v) => v, zIndex = 100, ...restProps } = props;
+		const { className, inputRef, tooltipPlacement, show = false, style = {}, value = 0, renderTooltipContent = (v) => v, ...restProps } = props;
 		const placement = useTooltipPlacement({
 			inputRef,
 			tooltipPlacement
@@ -51883,7 +51877,7 @@ VisualLabel });
 		});
 		const styles = {
 			...style,
-			zIndex
+			zIndex: 100
 		};
 		return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(PolymorphicElement, {
 			as: "span",
@@ -60424,10 +60418,6 @@ VisualLabel });
 		});
 	}
 	function PaletteEditListView({ elements, onChange, canOnlyChangeValues, variant, colorPalette, popoverProps, addColorRef }) {
-		const elementsReferenceRef = (0, import__wp_global_wp$15.useRef)(void 0);
-		(0, import__wp_global_wp$15.useEffect)(() => {
-			elementsReferenceRef.current = elements;
-		}, [elements]);
 		const debounceOnChange = (0, import__wp_global_wp$11.useDebounce)((updatedElements) => onChange(deduplicateElementSlugs(updatedElements)), 100);
 		return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(VStack, {
 			spacing: 3,
@@ -64784,10 +64774,9 @@ VisualLabel });
 	}
 
 // packages/components/build-module/focal-point-picker/media.mjs
-	function Media({ alt, autoPlay, src, onLoad, mediaRef, muted = true, ...props }) {
+	function Media({ alt, autoPlay, src, onLoad, muted = true, ...props }) {
 		if (!src) return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("div", {
 			className: clsx(style_module_default$12["media-placeholder"], "components-focal-point-picker__media components-focal-point-picker__media--placeholder"),
-			ref: mediaRef,
 			...props
 		});
 		return isVideoType(src) ? /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("video", {
@@ -64797,14 +64786,12 @@ VisualLabel });
 			loop: true,
 			muted,
 			onLoadedData: onLoad,
-			ref: mediaRef,
 			src
 		}) : /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("img", {
 			...props,
 			alt,
 			className: "components-focal-point-picker__media components-focal-point-picker__media--image",
 			onLoad,
-			ref: mediaRef,
 			src
 		});
 	}
