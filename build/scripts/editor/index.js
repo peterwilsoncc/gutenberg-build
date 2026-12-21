@@ -97280,9 +97280,21 @@ If there's a particular need for this, please submit a feature request at https:
 		);
 		return _caption.replace(/\s{2}/g, " ");
 	};
+	/**
+	* Whether to ask the REST API to order results by relevance. Empty and '0'
+	* searches are ignored by WP_Query, so they fall back to the default order.
+	*
+	* @param search Search input string.
+	* @return Whether relevance ordering applies.
+	*/
+	const shouldOrderByRelevance = (search) => {
+		if (typeof search !== "string") return false;
+		const trimmed = search.trim();
+		return trimmed !== "" && trimmed !== "0";
+	};
 	const getCoreMediaQuery = (query = {}) => ({
 		...query,
-		orderBy: !!query?.search ? "relevance" : "date"
+		orderby: shouldOrderByRelevance(query?.search) ? "relevance" : "date"
 	});
 	const coreMediaFetch = async (query = {}) => {
 		const finalQuery = getCoreMediaQuery(query);
