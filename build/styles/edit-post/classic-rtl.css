@@ -93,7 +93,7 @@
  * Creates a checkerboard pattern background to indicate transparency.
  * @param {String} $size - The size of the squares in the checkerboard pattern. Default is 12px.
  */
-.editor-styles-wrapper :where(:not(.is-layout-flex, .is-layout-grid)) > .wp-block:where(:not(.wp-block-list .wp-block-list)) {
+.editor-styles-wrapper :where(:not(.is-layout-flex, .is-layout-grid)) > .wp-block:where(:not(.wp-block-list .wp-block-list, .wp-block-description-list > *)) {
   margin-right: auto;
   margin-left: auto;
 }
@@ -135,6 +135,11 @@ html :where(.wp-block)[data-align=right] > * {
 }
 html :where(.wp-block)[data-align=full], html :where(.wp-block)[data-align=wide] {
   clear: both;
+}
+
+html :where(.wp-block-description-list > .wp-block) {
+  margin-top: 0;
+  margin-bottom: 0;
 }
 
 .wp-block-group > [data-align=full] {

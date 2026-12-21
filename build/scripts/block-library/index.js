@@ -2644,7 +2644,7 @@
 	*
 	* @return Icon component
 	*/
-	var icon_default$2 = (0, import__wp_global_wp$25.forwardRef)(({ icon, size = 24, style, ...props }, ref) => {
+	var icon_default$3 = (0, import__wp_global_wp$25.forwardRef)(({ icon, size = 24, style, ...props }, ref) => {
 		const intrinsicStyle = icon.props.style;
 		const mergedStyle = intrinsicStyle || style ? {
 			...intrinsicStyle,
@@ -4778,7 +4778,7 @@
 	const ACCORDION_BLOCK_NAME = "core/accordion-item";
 	const ACCORDION_HEADING_BLOCK_NAME = "core/accordion-heading";
 	const ACCORDION_BLOCK = { name: ACCORDION_BLOCK_NAME };
-	function Edit$18({ attributes: { autoclose, iconPosition, showIcon, headingLevel, levelOptions }, clientId, setAttributes, isSelected: isSingleSelected }) {
+	function Edit$21({ attributes: { autoclose, iconPosition, showIcon, headingLevel, levelOptions }, clientId, setAttributes, isSelected: isSingleSelected }) {
 		const registry = (0, import__wp_global_wp$24.useRegistry)();
 		const { getBlockOrder, getBlockName } = (0, import__wp_global_wp$24.useSelect)(import__wp_global_wp$27.store);
 		const blockProps = (0, import__wp_global_wp$27.useBlockProps)({ role: "group" });
@@ -4892,13 +4892,13 @@
 	}
 
 // packages/block-library/build-module/accordion/save.mjs
-	function save$51() {
+	function save$54() {
 		const blockProps = import__wp_global_wp$27.useBlockProps.save({ role: "group" });
 		return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("div", { ...import__wp_global_wp$27.useInnerBlocksProps.save(blockProps) });
 	}
 
 // packages/block-library/build-module/accordion/block.json
-	var block_default$115 = {
+	var block_default$118 = {
 		$schema: "https://schemas.wp.org/trunk/block.json",
 		apiVersion: 3,
 		name: "core/accordion",
@@ -5007,14 +5007,14 @@
 
 // packages/block-library/build-module/accordion/index.mjs
 	var accordion_exports = /* @__PURE__ */ __exportAll({
-		init: () => init$115,
+		init: () => init$118,
 		metadata: () => metadata$115,
-		name: () => name$231,
-		settings: () => settings$115
+		name: () => name$237,
+		settings: () => settings$118
 	}, 1);
-	const metadata$115 = block_default$115;
-	const { name: name$231 } = block_default$115;
-	const settings$115 = {
+	const metadata$115 = block_default$118;
+	const { name: name$237 } = block_default$118;
+	const settings$118 = {
 		icon: accordion_default,
 		example: { innerBlocks: [{
 			name: "core/accordion-item",
@@ -5031,17 +5031,17 @@
 		}] },
 		template: [["core/accordion-item"]],
 		templateInsertUpdatesSelection: true,
-		edit: Edit$18,
-		save: save$51
+		edit: Edit$21,
+		save: save$54
 	};
-	const init$115 = () => initBlock({
-		name: name$231,
+	const init$118 = () => initBlock({
+		name: name$237,
 		metadata: metadata$115,
-		settings: settings$115
+		settings: settings$118
 	});
 
 // packages/block-library/build-module/accordion-item/edit.mjs
-	function Edit$17({ attributes, clientId, setAttributes, isSelected: isSingleSelected }) {
+	function Edit$20({ attributes, clientId, setAttributes, isSelected: isSingleSelected }) {
 		const { openByDefault } = attributes;
 		const dropdownMenuProps = useToolsPanelDropdownMenuProps();
 		const { isSelected } = (0, import__wp_global_wp$24.useSelect)((select) => {
@@ -5083,7 +5083,7 @@
 	}
 
 // packages/block-library/build-module/accordion-item/save.mjs
-	function save$50({ attributes }) {
+	function save$53({ attributes }) {
 		const { openByDefault } = attributes;
 		const blockProps = import__wp_global_wp$27.useBlockProps.save({ className: clsx({ "is-open": openByDefault }) });
 		const innerBlocksProps = import__wp_global_wp$27.useInnerBlocksProps.save(blockProps);
@@ -5091,7 +5091,7 @@
 	}
 
 // packages/block-library/build-module/accordion-item/block.json
-	var block_default$114 = {
+	var block_default$117 = {
 		$schema: "https://schemas.wp.org/trunk/block.json",
 		apiVersion: 3,
 		name: "core/accordion-item",
@@ -5154,28 +5154,28 @@
 
 // packages/block-library/build-module/accordion-item/index.mjs
 	var accordion_item_exports = /* @__PURE__ */ __exportAll({
-		init: () => init$114,
+		init: () => init$117,
 		metadata: () => metadata$114,
-		name: () => name$229,
-		settings: () => settings$114
+		name: () => name$235,
+		settings: () => settings$117
 	}, 1);
-	const metadata$114 = block_default$114;
-	const { name: name$229 } = block_default$114;
-	const settings$114 = {
+	const metadata$114 = block_default$117;
+	const { name: name$235 } = block_default$117;
+	const settings$117 = {
 		icon: accordion_item_default,
 		template: [["core/accordion-heading"], ["core/accordion-panel"]],
 		templateInsertUpdatesSelection: true,
-		edit: Edit$17,
-		save: save$50
+		edit: Edit$20,
+		save: save$53
 	};
-	const init$114 = () => initBlock({
-		name: name$229,
+	const init$117 = () => initBlock({
+		name: name$235,
 		metadata: metadata$114,
-		settings: settings$114
+		settings: settings$117
 	});
 
 // packages/block-library/build-module/accordion-heading/edit.mjs
-	function Edit$16({ attributes, setAttributes, context }) {
+	function Edit$19({ attributes, setAttributes, context }) {
 		const { title, level } = attributes;
 		const { "core/accordion-icon-position": iconPosition, "core/accordion-show-icon": showIcon, "core/accordion-heading-level": headingLevel } = context;
 		const TagName = "h" + (level || 3);
@@ -5253,7 +5253,7 @@
 	}
 
 // packages/block-library/build-module/accordion-heading/save.mjs
-	function save$49({ attributes }) {
+	function save$52({ attributes }) {
 		const { level, title, iconPosition, showIcon } = attributes;
 		const TagName = "h" + (level || 3);
 		const typographyProps = (0, import__wp_global_wp$27.getTypographyClassesAndStyles)(attributes);
@@ -5295,7 +5295,7 @@
 	}
 
 // packages/block-library/build-module/accordion-heading/block.json
-	var block_default$113 = {
+	var block_default$116 = {
 		$schema: "https://schemas.wp.org/trunk/block.json",
 		apiVersion: 3,
 		name: "core/accordion-heading",
@@ -5697,27 +5697,27 @@
 
 // packages/block-library/build-module/accordion-heading/index.mjs
 	var accordion_heading_exports = /* @__PURE__ */ __exportAll({
-		init: () => init$113,
+		init: () => init$116,
 		metadata: () => metadata$113,
-		name: () => name$227,
-		settings: () => settings$113
+		name: () => name$233,
+		settings: () => settings$116
 	}, 1);
-	const metadata$113 = block_default$113;
-	const { name: name$227 } = block_default$113;
-	const settings$113 = {
+	const metadata$113 = block_default$116;
+	const { name: name$233 } = block_default$116;
+	const settings$116 = {
 		icon: accordion_heading_default,
-		edit: Edit$16,
-		save: save$49,
+		edit: Edit$19,
+		save: save$52,
 		deprecated: deprecated_default$37
 	};
-	const init$113 = () => initBlock({
-		name: name$227,
+	const init$116 = () => initBlock({
+		name: name$233,
 		metadata: metadata$113,
-		settings: settings$113
+		settings: settings$116
 	});
 
 // packages/block-library/build-module/accordion-panel/edit.mjs
-	function Edit$15({ attributes, context, clientId, isSelected }) {
+	function Edit$18({ attributes, context, clientId, isSelected }) {
 		const { allowedBlocks, templateLock } = attributes;
 		const openByDefault = context["core/accordion-open-by-default"];
 		const { hasSelection } = (0, import__wp_global_wp$24.useSelect)((select) => {
@@ -5742,14 +5742,14 @@
 	}
 
 // packages/block-library/build-module/accordion-panel/save.mjs
-	function save$48() {
+	function save$51() {
 		const blockProps = import__wp_global_wp$27.useBlockProps.save({ role: "region" });
 		const innerBlocksProps = import__wp_global_wp$27.useInnerBlocksProps.save(blockProps);
 		return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("div", { ...innerBlocksProps });
 	}
 
 // packages/block-library/build-module/accordion-panel/block.json
-	var block_default$112 = {
+	var block_default$115 = {
 		$schema: "https://schemas.wp.org/trunk/block.json",
 		apiVersion: 3,
 		name: "core/accordion-panel",
@@ -5828,27 +5828,27 @@
 
 // packages/block-library/build-module/accordion-panel/index.mjs
 	var accordion_panel_exports = /* @__PURE__ */ __exportAll({
-		init: () => init$112,
+		init: () => init$115,
 		metadata: () => metadata$112,
-		name: () => name$225,
-		settings: () => settings$112
+		name: () => name$231,
+		settings: () => settings$115
 	}, 1);
-	const metadata$112 = block_default$112;
-	const { name: name$225 } = block_default$112;
-	const settings$112 = {
+	const metadata$112 = block_default$115;
+	const { name: name$231 } = block_default$115;
+	const settings$115 = {
 		icon: contents_default,
 		template: [["core/paragraph", {}]],
-		edit: Edit$15,
-		save: save$48
+		edit: Edit$18,
+		save: save$51
 	};
-	const init$112 = () => initBlock({
-		name: name$225,
+	const init$115 = () => initBlock({
+		name: name$231,
 		metadata: metadata$112,
-		settings: settings$112
+		settings: settings$115
 	});
 
 // packages/block-library/build-module/archives/block.json
-	var block_default$111 = {
+	var block_default$114 = {
 		$schema: "https://schemas.wp.org/trunk/block.json",
 		apiVersion: 3,
 		name: "core/archives",
@@ -27532,26 +27532,26 @@ Icon: ButtonIcon });
 
 // packages/block-library/build-module/archives/index.mjs
 	var archives_exports = /* @__PURE__ */ __exportAll({
-		init: () => init$111,
+		init: () => init$114,
 		metadata: () => metadata$111,
-		name: () => name$223,
-		settings: () => settings$111
+		name: () => name$229,
+		settings: () => settings$114
 	}, 1);
-	const metadata$111 = block_default$111;
-	const { name: name$223 } = block_default$111;
-	const settings$111 = {
+	const metadata$111 = block_default$114;
+	const { name: name$229 } = block_default$114;
+	const settings$114 = {
 		icon: archive_default,
 		example: {},
 		edit: ArchivesEdit
 	};
-	const init$111 = () => initBlock({
-		name: name$223,
+	const init$114 = () => initBlock({
+		name: name$229,
 		metadata: metadata$111,
-		settings: settings$111
+		settings: settings$114
 	});
 
 // packages/block-library/build-module/avatar/block.json
-	var block_default$110 = {
+	var block_default$113 = {
 		$schema: "https://schemas.wp.org/trunk/block.json",
 		apiVersion: 3,
 		name: "core/avatar",
@@ -27973,29 +27973,29 @@ Icon: ButtonIcon });
 	*
 	* @return React element.
 	*/
-	function Edit$14(props) {
+	function Edit$17(props) {
 		if (props?.context?.commentId || props?.context?.commentId === null) return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(CommentEdit, { ...props });
 		return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(UserEdit, { ...props });
 	}
 
 // packages/block-library/build-module/avatar/index.mjs
 	var avatar_exports = /* @__PURE__ */ __exportAll({
-		init: () => init$110,
+		init: () => init$113,
 		metadata: () => metadata$110,
-		name: () => name$221,
-		settings: () => settings$110
+		name: () => name$227,
+		settings: () => settings$113
 	}, 1);
-	const metadata$110 = block_default$110;
-	const { name: name$221 } = block_default$110;
-	const settings$110 = {
+	const metadata$110 = block_default$113;
+	const { name: name$227 } = block_default$113;
+	const settings$113 = {
 		icon: comment_author_avatar_default,
-		edit: Edit$14,
+		edit: Edit$17,
 		example: {}
 	};
-	const init$110 = () => initBlock({
-		name: name$221,
+	const init$113 = () => initBlock({
+		name: name$227,
 		metadata: metadata$110,
-		settings: settings$110
+		settings: settings$113
 	});
 
 // packages/block-library/build-module/audio/deprecated.mjs
@@ -28247,7 +28247,7 @@ Icon: ButtonIcon });
 	}
 
 // packages/block-library/build-module/embed/block.json
-	var block_default$109 = {
+	var block_default$112 = {
 		$schema: "https://schemas.wp.org/trunk/block.json",
 		apiVersion: 3,
 		name: "core/embed",
@@ -28340,7 +28340,7 @@ Icon: ButtonIcon });
 	const WP_EMBED_TYPE = "wp-embed";
 
 // packages/block-library/build-module/embed/util.mjs
-	const { name: DEFAULT_EMBED_BLOCK$1 } = block_default$109;
+	const { name: DEFAULT_EMBED_BLOCK$1 } = block_default$112;
 	/**
 	* Returns the embed block's information by matching the provided service provider
 	*
@@ -28621,7 +28621,7 @@ Icon: ButtonIcon });
 		const typeIcon = MEDIA_TYPE_ICONS[mediaType] ?? file_default;
 		return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("span", {
 			className: "block-library-utils__media-control__inspector-icon-indicator",
-			children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(icon_default$2, { icon: url ? typeIcon : plus_default })
+			children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(icon_default$3, { icon: url ? typeIcon : plus_default })
 		});
 	}
 	/**
@@ -28964,7 +28964,7 @@ Icon: ButtonIcon });
 	}
 
 // packages/block-library/build-module/audio/block.json
-	var block_default$108 = {
+	var block_default$111 = {
 		$schema: "https://schemas.wp.org/trunk/block.json",
 		apiVersion: 3,
 		name: "core/audio",
@@ -29043,7 +29043,7 @@ Icon: ButtonIcon });
 	};
 
 // packages/block-library/build-module/audio/save.mjs
-	function save$47({ attributes }) {
+	function save$50({ attributes }) {
 		const { autoplay, caption, loop, preload, src } = attributes;
 		return src && /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)("figure", {
 			...import__wp_global_wp$27.useBlockProps.save(),
@@ -29062,7 +29062,7 @@ Icon: ButtonIcon });
 	}
 
 // packages/block-library/build-module/audio/transforms.mjs
-	const transforms$39 = { from: [{
+	const transforms$42 = { from: [{
 		type: "files",
 		isMatch(files) {
 			return files.length === 1 && files[0].type.indexOf("audio/") === 0;
@@ -29104,32 +29104,32 @@ Icon: ButtonIcon });
 
 // packages/block-library/build-module/audio/index.mjs
 	var audio_exports = /* @__PURE__ */ __exportAll({
-		init: () => init$109,
+		init: () => init$112,
 		metadata: () => metadata$109,
-		name: () => name$218,
-		settings: () => settings$109
+		name: () => name$224,
+		settings: () => settings$112
 	}, 1);
-	const metadata$109 = block_default$108;
-	const { name: name$218 } = block_default$108;
-	const settings$109 = {
+	const metadata$109 = block_default$111;
+	const { name: name$224 } = block_default$111;
+	const settings$112 = {
 		icon: audio_default,
 		example: {
 			attributes: { src: "https://upload.wikimedia.org/wikipedia/commons/d/dd/Armstrong_Small_Step.ogg" },
 			viewportWidth: 350
 		},
-		transforms: transforms$39,
+		transforms: transforms$42,
 		deprecated: deprecated$23,
 		edit: AudioEdit,
-		save: save$47
+		save: save$50
 	};
-	const init$109 = () => initBlock({
-		name: name$218,
+	const init$112 = () => initBlock({
+		name: name$224,
 		metadata: metadata$109,
-		settings: settings$109
+		settings: settings$112
 	});
 
 // packages/block-library/build-module/breadcrumbs/block.json
-	var block_default$107 = {
+	var block_default$110 = {
 		$schema: "https://schemas.wp.org/trunk/block.json",
 		apiVersion: 3,
 		name: "core/breadcrumbs",
@@ -29409,22 +29409,22 @@ Icon: ButtonIcon });
 
 // packages/block-library/build-module/breadcrumbs/index.mjs
 	var breadcrumbs_exports = /* @__PURE__ */ __exportAll({
-		init: () => init$108,
+		init: () => init$111,
 		metadata: () => metadata$108,
-		name: () => name$216,
-		settings: () => settings$108
+		name: () => name$222,
+		settings: () => settings$111
 	}, 1);
-	const metadata$108 = block_default$107;
-	const { name: name$216 } = block_default$107;
-	const settings$108 = {
+	const metadata$108 = block_default$110;
+	const { name: name$222 } = block_default$110;
+	const settings$111 = {
 		icon: breadcrumbs_default,
 		example: {},
 		edit: BreadcrumbEdit
 	};
-	const init$108 = () => initBlock({
-		name: name$216,
+	const init$111 = () => initBlock({
+		name: name$222,
 		metadata: metadata$108,
-		settings: settings$108
+		settings: settings$111
 	});
 
 // \0wp-global:wp.privateApis
@@ -31476,7 +31476,7 @@ Icon: ButtonIcon });
 	}
 
 // packages/block-library/build-module/button/block.json
-	var block_default$106 = {
+	var block_default$109 = {
 		$schema: "https://schemas.wp.org/trunk/block.json",
 		apiVersion: 3,
 		name: "core/button",
@@ -31626,7 +31626,7 @@ Icon: ButtonIcon });
 	};
 
 // packages/block-library/build-module/button/save.mjs
-	function save$46({ attributes }) {
+	function save$49({ attributes }) {
 		const { tagName, type, fontSize, linkTarget, rel, style, text, title, url } = attributes;
 		const TagName = tagName || "a";
 		const isButtonTag = "button" === TagName;
@@ -31666,21 +31666,21 @@ Icon: ButtonIcon });
 
 // packages/block-library/build-module/button/index.mjs
 	var button_exports = /* @__PURE__ */ __exportAll({
-		init: () => init$107,
+		init: () => init$110,
 		metadata: () => metadata$107,
-		name: () => name$214,
-		settings: () => settings$107
+		name: () => name$220,
+		settings: () => settings$110
 	}, 1);
-	const metadata$107 = block_default$106;
-	const { name: name$214 } = block_default$106;
-	const settings$107 = {
+	const metadata$107 = block_default$109;
+	const { name: name$220 } = block_default$109;
+	const settings$110 = {
 		icon: button_default,
 		example: { attributes: {
 			className: "is-style-fill",
 			text: (0, import__wp_global_wp$20.__)("Call to action")
 		} },
 		edit: ButtonEdit,
-		save: save$46,
+		save: save$49,
 		deprecated: deprecated$22,
 		merge: (a, { text = "" }) => ({
 			...a,
@@ -31694,10 +31694,10 @@ Icon: ButtonIcon });
 			if (context === "breadcrumb" && customName) return customName;
 		}
 	};
-	const init$107 = () => initBlock({
-		name: name$214,
+	const init$110 = () => initBlock({
+		name: name$220,
 		metadata: metadata$107,
-		settings: settings$107
+		settings: settings$110
 	});
 
 // packages/block-library/build-module/buttons/deprecated.mjs
@@ -31811,7 +31811,7 @@ Icon: ButtonIcon });
 	}
 
 // packages/block-library/build-module/buttons/transforms.mjs
-	const transforms$38 = { from: [{
+	const transforms$41 = { from: [{
 		type: "block",
 		isMultiBlock: true,
 		blocks: ["core/button"],
@@ -31844,19 +31844,19 @@ Icon: ButtonIcon });
 	}] };
 
 // packages/block-library/build-module/buttons/edit.mjs
-	const DEFAULT_BLOCK$5 = { name: "core/button" };
+	const DEFAULT_BLOCK$6 = { name: "core/button" };
 	function ButtonsEdit({ attributes, className }) {
 		const { fontSize, layout, style } = attributes;
 		const blockProps = (0, import__wp_global_wp$27.useBlockProps)({ className: clsx(className, { "has-custom-font-size": fontSize || style?.typography?.fontSize }) });
 		const innerBlocksProps = (0, import__wp_global_wp$27.useInnerBlocksProps)(blockProps, {
-			defaultBlock: DEFAULT_BLOCK$5,
+			defaultBlock: DEFAULT_BLOCK$6,
 			orientation: layout?.orientation ?? "horizontal"
 		});
 		return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("div", { ...innerBlocksProps });
 	}
 
 // packages/block-library/build-module/buttons/block.json
-	var block_default$105 = {
+	var block_default$108 = {
 		$schema: "https://schemas.wp.org/trunk/block.json",
 		apiVersion: 3,
 		name: "core/buttons",
@@ -31933,7 +31933,7 @@ Icon: ButtonIcon });
 	};
 
 // packages/block-library/build-module/buttons/save.mjs
-	function save$45({ attributes, className }) {
+	function save$48({ attributes, className }) {
 		const { fontSize, style } = attributes;
 		const blockProps = import__wp_global_wp$27.useBlockProps.save({ className: clsx(className, { "has-custom-font-size": fontSize || style?.typography?.fontSize }) });
 		const innerBlocksProps = import__wp_global_wp$27.useInnerBlocksProps.save(blockProps);
@@ -31942,14 +31942,14 @@ Icon: ButtonIcon });
 
 // packages/block-library/build-module/buttons/index.mjs
 	var buttons_exports = /* @__PURE__ */ __exportAll({
-		init: () => init$106,
+		init: () => init$109,
 		metadata: () => metadata$106,
-		name: () => name$212,
-		settings: () => settings$106
+		name: () => name$218,
+		settings: () => settings$109
 	}, 1);
-	const metadata$106 = block_default$105;
-	const { name: name$212 } = block_default$105;
-	const settings$106 = {
+	const metadata$106 = block_default$108;
+	const { name: name$218 } = block_default$108;
+	const settings$109 = {
 		icon: buttons_default,
 		example: {
 			attributes: { layout: {
@@ -31965,20 +31965,20 @@ Icon: ButtonIcon });
 			}]
 		},
 		deprecated: deprecated$20,
-		transforms: transforms$38,
+		transforms: transforms$41,
 		template: [["core/button"]],
 		templateInsertUpdatesSelection: true,
 		edit: ButtonsEdit,
-		save: save$45
+		save: save$48
 	};
-	const init$106 = () => initBlock({
-		name: name$212,
+	const init$109 = () => initBlock({
+		name: name$218,
 		metadata: metadata$106,
-		settings: settings$106
+		settings: settings$109
 	});
 
 // packages/block-library/build-module/calendar/block.json
-	var block_default$104 = {
+	var block_default$107 = {
 		$schema: "https://schemas.wp.org/trunk/block.json",
 		apiVersion: 3,
 		name: "core/calendar",
@@ -32098,7 +32098,7 @@ Icon: ButtonIcon });
 	}
 
 // packages/block-library/build-module/calendar/transforms.mjs
-	const transforms$37 = {
+	const transforms$40 = {
 		from: [{
 			type: "block",
 			blocks: ["core/archives"],
@@ -32113,27 +32113,27 @@ Icon: ButtonIcon });
 
 // packages/block-library/build-module/calendar/index.mjs
 	var calendar_exports = /* @__PURE__ */ __exportAll({
-		init: () => init$105,
+		init: () => init$108,
 		metadata: () => metadata$105,
-		name: () => name$210,
-		settings: () => settings$105
+		name: () => name$216,
+		settings: () => settings$108
 	}, 1);
-	const metadata$105 = block_default$104;
-	const { name: name$210 } = block_default$104;
-	const settings$105 = {
+	const metadata$105 = block_default$107;
+	const { name: name$216 } = block_default$107;
+	const settings$108 = {
 		icon: calendar_default,
 		example: {},
 		edit: CalendarEdit,
-		transforms: transforms$37
+		transforms: transforms$40
 	};
-	const init$105 = () => initBlock({
-		name: name$210,
+	const init$108 = () => initBlock({
+		name: name$216,
 		metadata: metadata$105,
-		settings: settings$105
+		settings: settings$108
 	});
 
 // packages/block-library/build-module/categories/block.json
-	var block_default$103 = {
+	var block_default$106 = {
 		$schema: "https://schemas.wp.org/trunk/block.json",
 		apiVersion: 3,
 		name: "core/categories",
@@ -32491,23 +32491,23 @@ Icon: ButtonIcon });
 
 // packages/block-library/build-module/categories/index.mjs
 	var categories_exports = /* @__PURE__ */ __exportAll({
-		init: () => init$104,
+		init: () => init$107,
 		metadata: () => metadata$104,
-		name: () => name$208,
-		settings: () => settings$104
+		name: () => name$214,
+		settings: () => settings$107
 	}, 1);
-	const metadata$104 = block_default$103;
-	const { name: name$208 } = block_default$103;
-	const settings$104 = {
+	const metadata$104 = block_default$106;
+	const { name: name$214 } = block_default$106;
+	const settings$107 = {
 		icon: category_default,
 		example: {},
 		edit: CategoriesEdit,
 		variations: variations$17
 	};
-	const init$104 = () => initBlock({
-		name: name$208,
+	const init$107 = () => initBlock({
+		name: name$214,
 		metadata: metadata$104,
-		settings: settings$104
+		settings: settings$107
 	});
 
 // packages/block-library/build-module/freeform/convert-to-blocks-button.mjs
@@ -32642,7 +32642,7 @@ Icon: ButtonIcon });
 	}
 
 // packages/block-library/build-module/freeform/block.json
-	var block_default$102 = {
+	var block_default$105 = {
 		$schema: "https://schemas.wp.org/trunk/block.json",
 		apiVersion: 3,
 		name: "core/freeform",
@@ -32667,29 +32667,29 @@ Icon: ButtonIcon });
 	};
 
 // packages/block-library/build-module/freeform/save.mjs
-	function save$44({ attributes }) {
+	function save$47({ attributes }) {
 		const { content } = attributes;
 		return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$25.RawHTML, { children: content });
 	}
 
 // packages/block-library/build-module/freeform/index.mjs
 	var freeform_exports = /* @__PURE__ */ __exportAll({
-		init: () => init$103,
+		init: () => init$106,
 		metadata: () => metadata$103,
-		name: () => name$206,
-		settings: () => settings$103
+		name: () => name$212,
+		settings: () => settings$106
 	}, 1);
-	const metadata$103 = block_default$102;
-	const { name: name$206 } = block_default$102;
-	const settings$103 = {
+	const metadata$103 = block_default$105;
+	const { name: name$212 } = block_default$105;
+	const settings$106 = {
 		icon: classic_default,
 		edit: FreeformEdit,
-		save: save$44
+		save: save$47
 	};
-	const init$103 = () => initBlock({
-		name: name$206,
+	const init$106 = () => initBlock({
+		name: name$212,
 		metadata: metadata$103,
-		settings: settings$103
+		settings: settings$106
 	});
 
 // packages/block-library/build-module/code/edit.mjs
@@ -32715,7 +32715,7 @@ Icon: ButtonIcon });
 	}
 
 // packages/block-library/build-module/code/block.json
-	var block_default$101 = {
+	var block_default$104 = {
 		$schema: "https://schemas.wp.org/trunk/block.json",
 		apiVersion: 3,
 		name: "core/code",
@@ -32835,7 +32835,7 @@ Icon: ButtonIcon });
 	}
 
 // packages/block-library/build-module/code/save.mjs
-	function save$43({ attributes }) {
+	function save$46({ attributes }) {
 		return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("pre", {
 			...import__wp_global_wp$27.useBlockProps.save(),
 			children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$27.RichText.Content, {
@@ -32846,7 +32846,7 @@ Icon: ButtonIcon });
 	}
 
 // packages/block-library/build-module/code/transforms.mjs
-	const transforms$36 = {
+	const transforms$39 = {
 		from: [
 			{
 				type: "input",
@@ -32898,14 +32898,14 @@ Icon: ButtonIcon });
 
 // packages/block-library/build-module/code/index.mjs
 	var code_exports = /* @__PURE__ */ __exportAll({
-		init: () => init$102,
+		init: () => init$105,
 		metadata: () => metadata$102,
-		name: () => name$204,
-		settings: () => settings$102
+		name: () => name$210,
+		settings: () => settings$105
 	}, 1);
-	const metadata$102 = block_default$101;
-	const { name: name$204 } = block_default$101;
-	const settings$102 = {
+	const metadata$102 = block_default$104;
+	const { name: name$210 } = block_default$104;
+	const settings$105 = {
 		icon: code_default,
 		example: { attributes: { content: (0, import__wp_global_wp$20.__)(
 			/** translators: Preserve \n markers for line breaks */
@@ -32914,14 +32914,14 @@ Icon: ButtonIcon });
 		merge(attributes, attributesToMerge) {
 			return { content: attributes.content + "\n\n" + attributesToMerge.content };
 		},
-		transforms: transforms$36,
+		transforms: transforms$39,
 		edit: CodeEdit,
-		save: save$43
+		save: save$46
 	};
-	const init$102 = () => initBlock({
-		name: name$204,
+	const init$105 = () => initBlock({
+		name: name$210,
 		metadata: metadata$102,
-		settings: settings$102
+		settings: settings$105
 	});
 
 // packages/block-library/build-module/column/deprecated.mjs
@@ -33059,7 +33059,7 @@ Icon: ButtonIcon });
 	}
 
 // packages/block-library/build-module/column/block.json
-	var block_default$100 = {
+	var block_default$103 = {
 		$schema: "https://schemas.wp.org/trunk/block.json",
 		apiVersion: 3,
 		name: "core/column",
@@ -33144,7 +33144,7 @@ Icon: ButtonIcon });
 	};
 
 // packages/block-library/build-module/column/save.mjs
-	function save$42({ attributes }) {
+	function save$45({ attributes }) {
 		const { verticalAlignment, width } = attributes;
 		const wrapperClasses = clsx({ [`is-vertically-aligned-${verticalAlignment}`]: verticalAlignment });
 		let style;
@@ -33166,23 +33166,23 @@ Icon: ButtonIcon });
 
 // packages/block-library/build-module/column/index.mjs
 	var column_exports = /* @__PURE__ */ __exportAll({
-		init: () => init$101,
+		init: () => init$104,
 		metadata: () => metadata$101,
-		name: () => name$202,
-		settings: () => settings$101
+		name: () => name$208,
+		settings: () => settings$104
 	}, 1);
-	const metadata$101 = block_default$100;
-	const { name: name$202 } = block_default$100;
-	const settings$101 = {
+	const metadata$101 = block_default$103;
+	const { name: name$208 } = block_default$103;
+	const settings$104 = {
 		icon: column_default,
 		edit: ColumnEdit,
-		save: save$42,
+		save: save$45,
 		deprecated: deprecated$19
 	};
-	const init$101 = () => initBlock({
-		name: name$202,
+	const init$104 = () => initBlock({
+		name: name$208,
 		metadata: metadata$101,
-		settings: settings$101
+		settings: settings$104
 	});
 
 // packages/block-library/build-module/columns/deprecated.mjs
@@ -33305,7 +33305,7 @@ Icon: ButtonIcon });
 	];
 
 // packages/block-library/build-module/columns/edit.mjs
-	const DEFAULT_BLOCK$4 = { name: "core/column" };
+	const DEFAULT_BLOCK$5 = { name: "core/column" };
 	function ColumnInspectorControls({ setAttributes, isStackedOnMobile }) {
 		const dropdownMenuProps = useToolsPanelDropdownMenuProps();
 		return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$21.__experimentalToolsPanel, {
@@ -33338,7 +33338,7 @@ Icon: ButtonIcon });
 		});
 		const blockProps = (0, import__wp_global_wp$27.useBlockProps)({ className: classes });
 		const innerBlocksProps = (0, import__wp_global_wp$27.useInnerBlocksProps)(blockProps, {
-			defaultBlock: DEFAULT_BLOCK$4,
+			defaultBlock: DEFAULT_BLOCK$5,
 			directInsert: true,
 			orientation: "horizontal",
 			renderAppender: false,
@@ -33412,7 +33412,7 @@ Icon: ButtonIcon });
 	};
 
 // packages/block-library/build-module/columns/block.json
-	var block_default$99 = {
+	var block_default$102 = {
 		$schema: "https://schemas.wp.org/trunk/block.json",
 		apiVersion: 3,
 		name: "core/columns",
@@ -33516,7 +33516,7 @@ Icon: ButtonIcon });
 	};
 
 // packages/block-library/build-module/columns/save.mjs
-	function save$41({ attributes }) {
+	function save$44({ attributes }) {
 		const { isStackedOnMobile, verticalAlignment } = attributes;
 		const className = clsx({
 			[`are-vertically-aligned-${verticalAlignment}`]: verticalAlignment,
@@ -33727,7 +33727,7 @@ Icon: ButtonIcon });
 			}, columnInnerBlocks);
 		});
 	};
-	const transforms$35 = {
+	const transforms$38 = {
 		from: [
 			{
 				type: "block",
@@ -33866,14 +33866,14 @@ Icon: ButtonIcon });
 
 // packages/block-library/build-module/columns/index.mjs
 	var columns_exports = /* @__PURE__ */ __exportAll({
-		init: () => init$100,
+		init: () => init$103,
 		metadata: () => metadata$100,
-		name: () => name$200,
-		settings: () => settings$100
+		name: () => name$206,
+		settings: () => settings$103
 	}, 1);
-	const metadata$100 = block_default$99;
-	const { name: name$200 } = block_default$99;
-	const settings$100 = {
+	const metadata$100 = block_default$102;
+	const { name: name$206 } = block_default$102;
+	const settings$103 = {
 		icon: columns_default,
 		variations: variations$16,
 		example: {
@@ -33919,17 +33919,17 @@ Icon: ButtonIcon });
 		},
 		deprecated: deprecated$18,
 		edit: ColumnsEdit,
-		save: save$41,
-		transforms: transforms$35
+		save: save$44,
+		transforms: transforms$38
 	};
-	const init$100 = () => initBlock({
-		name: name$200,
+	const init$103 = () => initBlock({
+		name: name$206,
 		metadata: metadata$100,
-		settings: settings$100
+		settings: settings$103
 	});
 
 // packages/block-library/build-module/comments/block.json
-	var block_default$98 = {
+	var block_default$101 = {
 		$schema: "https://schemas.wp.org/trunk/block.json",
 		apiVersion: 3,
 		name: "core/comments",
@@ -34319,7 +34319,7 @@ Icon: ButtonIcon });
 	}
 
 // packages/block-library/build-module/comments/save.mjs
-	function save$40({ attributes: { tagName: Tag, legacy } }) {
+	function save$43({ attributes: { tagName: Tag, legacy } }) {
 		const blockProps = import__wp_global_wp$27.useBlockProps.save();
 		const innerBlocksProps = import__wp_global_wp$27.useInnerBlocksProps.save(blockProps);
 		return legacy ? null : /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Tag, { ...innerBlocksProps });
@@ -34369,29 +34369,29 @@ Icon: ButtonIcon });
 
 // packages/block-library/build-module/comments/index.mjs
 	var comments_exports = /* @__PURE__ */ __exportAll({
-		init: () => init$99,
+		init: () => init$102,
 		metadata: () => metadata$99,
-		name: () => name$198,
-		settings: () => settings$99
+		name: () => name$204,
+		settings: () => settings$102
 	}, 1);
-	const metadata$99 = block_default$98;
-	const { name: name$198 } = block_default$98;
-	const settings$99 = {
+	const metadata$99 = block_default$101;
+	const { name: name$204 } = block_default$101;
+	const settings$102 = {
 		icon: post_comments_default,
 		example: {},
 		template: TEMPLATE$4,
 		edit: CommentsEdit,
-		save: save$40,
+		save: save$43,
 		deprecated: deprecated_default$36
 	};
-	const init$99 = () => initBlock({
-		name: name$198,
+	const init$102 = () => initBlock({
+		name: name$204,
 		metadata: metadata$99,
-		settings: settings$99
+		settings: settings$102
 	});
 
 // packages/block-library/build-module/comment-author-avatar/block.json
-	var block_default$97 = {
+	var block_default$100 = {
 		$schema: "https://schemas.wp.org/trunk/block.json",
 		apiVersion: 3,
 		__experimental: "pluginOnly",
@@ -34436,7 +34436,7 @@ Icon: ButtonIcon });
 	};
 
 // packages/block-library/build-module/comment-author-avatar/edit.mjs
-	function Edit$13({ attributes, context: { commentId }, setAttributes, isSelected }) {
+	function Edit$16({ attributes, context: { commentId }, setAttributes, isSelected }) {
 		const { height, width } = attributes;
 		const [avatars] = (0, import__wp_global_wp$28.useEntityProp)("root", "comment", "author_avatar_urls", commentId);
 		const [authorName] = (0, import__wp_global_wp$28.useEntityProp)("root", "comment", "author_name", commentId);
@@ -34504,25 +34504,25 @@ Icon: ButtonIcon });
 
 // packages/block-library/build-module/comment-author-avatar/index.mjs
 	var comment_author_avatar_exports = /* @__PURE__ */ __exportAll({
-		init: () => init$98,
+		init: () => init$101,
 		metadata: () => metadata$98,
-		name: () => name$196,
-		settings: () => settings$98
+		name: () => name$202,
+		settings: () => settings$101
 	}, 1);
-	const metadata$98 = block_default$97;
-	const { name: name$196 } = block_default$97;
-	const settings$98 = {
+	const metadata$98 = block_default$100;
+	const { name: name$202 } = block_default$100;
+	const settings$101 = {
 		icon: comment_author_avatar_default,
-		edit: Edit$13
+		edit: Edit$16
 	};
-	const init$98 = () => initBlock({
-		name: name$196,
+	const init$101 = () => initBlock({
+		name: name$202,
 		metadata: metadata$98,
-		settings: settings$98
+		settings: settings$101
 	});
 
 // packages/block-library/build-module/comment-author-name/block.json
-	var block_default$96 = {
+	var block_default$99 = {
 		$schema: "https://schemas.wp.org/trunk/block.json",
 		apiVersion: 3,
 		name: "core/comment-author-name",
@@ -34596,7 +34596,7 @@ Icon: ButtonIcon });
 	*
 	* @return React element.
 	*/
-	function Edit$12(props) {
+	function Edit$15(props) {
 		const { attributes: { isLink, linkTarget }, context: { commentId }, setAttributes } = props;
 		useDeprecatedTextAlign(props);
 		const dropdownMenuProps = useToolsPanelDropdownMenuProps();
@@ -34746,27 +34746,27 @@ Icon: ButtonIcon });
 
 // packages/block-library/build-module/comment-author-name/index.mjs
 	var comment_author_name_exports = /* @__PURE__ */ __exportAll({
-		init: () => init$97,
+		init: () => init$100,
 		metadata: () => metadata$97,
-		name: () => name$194,
-		settings: () => settings$97
+		name: () => name$200,
+		settings: () => settings$100
 	}, 1);
-	const metadata$97 = block_default$96;
-	const { name: name$194 } = block_default$96;
-	const settings$97 = {
+	const metadata$97 = block_default$99;
+	const { name: name$200 } = block_default$99;
+	const settings$100 = {
 		icon: comment_author_name_default,
-		edit: Edit$12,
+		edit: Edit$15,
 		deprecated: deprecated_default$35,
 		example: {}
 	};
-	const init$97 = () => initBlock({
-		name: name$194,
+	const init$100 = () => initBlock({
+		name: name$200,
 		metadata: metadata$97,
-		settings: settings$97
+		settings: settings$100
 	});
 
 // packages/block-library/build-module/comment-content/block.json
-	var block_default$95 = {
+	var block_default$98 = {
 		$schema: "https://schemas.wp.org/trunk/block.json",
 		apiVersion: 3,
 		name: "core/comment-content",
@@ -34823,7 +34823,7 @@ Icon: ButtonIcon });
 	};
 
 // packages/block-library/build-module/comment-content/edit.mjs
-	function Edit$11(props) {
+	function Edit$14(props) {
 		const { context: { commentId } } = props;
 		useDeprecatedTextAlign(props);
 		const blockProps = (0, import__wp_global_wp$27.useBlockProps)();
@@ -34878,27 +34878,27 @@ Icon: ButtonIcon });
 
 // packages/block-library/build-module/comment-content/index.mjs
 	var comment_content_exports = /* @__PURE__ */ __exportAll({
-		init: () => init$96,
+		init: () => init$99,
 		metadata: () => metadata$96,
-		name: () => name$192,
-		settings: () => settings$96
+		name: () => name$198,
+		settings: () => settings$99
 	}, 1);
-	const metadata$96 = block_default$95;
-	const { name: name$192 } = block_default$95;
-	const settings$96 = {
+	const metadata$96 = block_default$98;
+	const { name: name$198 } = block_default$98;
+	const settings$99 = {
 		icon: comment_content_default,
-		edit: Edit$11,
+		edit: Edit$14,
 		deprecated: deprecated_default$34,
 		example: {}
 	};
-	const init$96 = () => initBlock({
-		name: name$192,
+	const init$99 = () => initBlock({
+		name: name$198,
 		metadata: metadata$96,
-		settings: settings$96
+		settings: settings$99
 	});
 
 // packages/block-library/build-module/comment-date/block.json
-	var block_default$94 = {
+	var block_default$97 = {
 		$schema: "https://schemas.wp.org/trunk/block.json",
 		apiVersion: 3,
 		name: "core/comment-date",
@@ -34971,7 +34971,7 @@ Icon: ButtonIcon });
 	/**
 	* Renders the `core/comment-date` block on the editor.
 	*/
-	function Edit$10({ attributes: { format, isLink }, context: { commentId }, setAttributes }) {
+	function Edit$13({ attributes: { format, isLink }, context: { commentId }, setAttributes }) {
 		const blockProps = (0, import__wp_global_wp$27.useBlockProps)();
 		const dropdownMenuProps = useToolsPanelDropdownMenuProps();
 		const [date] = (0, import__wp_global_wp$28.useEntityProp)("root", "comment", "date", commentId);
@@ -35066,27 +35066,27 @@ Icon: ButtonIcon });
 
 // packages/block-library/build-module/comment-date/index.mjs
 	var comment_date_exports = /* @__PURE__ */ __exportAll({
-		init: () => init$95,
+		init: () => init$98,
 		metadata: () => metadata$95,
-		name: () => name$190,
-		settings: () => settings$95
+		name: () => name$196,
+		settings: () => settings$98
 	}, 1);
-	const metadata$95 = block_default$94;
-	const { name: name$190 } = block_default$94;
-	const settings$95 = {
+	const metadata$95 = block_default$97;
+	const { name: name$196 } = block_default$97;
+	const settings$98 = {
 		icon: post_date_default,
-		edit: Edit$10,
+		edit: Edit$13,
 		deprecated: deprecated_default$33,
 		example: {}
 	};
-	const init$95 = () => initBlock({
-		name: name$190,
+	const init$98 = () => initBlock({
+		name: name$196,
 		metadata: metadata$95,
-		settings: settings$95
+		settings: settings$98
 	});
 
 // packages/block-library/build-module/comment-edit-link/block.json
-	var block_default$93 = {
+	var block_default$96 = {
 		$schema: "https://schemas.wp.org/trunk/block.json",
 		apiVersion: 3,
 		name: "core/comment-edit-link",
@@ -35145,7 +35145,7 @@ Icon: ButtonIcon });
 	};
 
 // packages/block-library/build-module/comment-edit-link/edit.mjs
-	function Edit$9(props) {
+	function Edit$12(props) {
 		const { attributes, setAttributes } = props;
 		const { linkTarget } = attributes;
 		useDeprecatedTextAlign(props);
@@ -35230,27 +35230,27 @@ Icon: ButtonIcon });
 
 // packages/block-library/build-module/comment-edit-link/index.mjs
 	var comment_edit_link_exports = /* @__PURE__ */ __exportAll({
-		init: () => init$94,
+		init: () => init$97,
 		metadata: () => metadata$94,
-		name: () => name$188,
-		settings: () => settings$94
+		name: () => name$194,
+		settings: () => settings$97
 	}, 1);
-	const metadata$94 = block_default$93;
-	const { name: name$188 } = block_default$93;
-	const settings$94 = {
+	const metadata$94 = block_default$96;
+	const { name: name$194 } = block_default$96;
+	const settings$97 = {
 		icon: comment_edit_link_default,
-		edit: Edit$9,
+		edit: Edit$12,
 		deprecated: deprecated_default$32,
 		example: {}
 	};
-	const init$94 = () => initBlock({
-		name: name$188,
+	const init$97 = () => initBlock({
+		name: name$194,
 		metadata: metadata$94,
-		settings: settings$94
+		settings: settings$97
 	});
 
 // packages/block-library/build-module/comment-reply-link/block.json
-	var block_default$92 = {
+	var block_default$95 = {
 		$schema: "https://schemas.wp.org/trunk/block.json",
 		apiVersion: 3,
 		name: "core/comment-reply-link",
@@ -35304,7 +35304,7 @@ Icon: ButtonIcon });
 	};
 
 // packages/block-library/build-module/comment-reply-link/edit.mjs
-	function Edit$8(props) {
+	function Edit$11(props) {
 		useDeprecatedTextAlign(props);
 		const blockProps = (0, import__wp_global_wp$27.useBlockProps)();
 		return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_ReactJSXRuntime.Fragment, { children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("div", {
@@ -35365,27 +35365,27 @@ Icon: ButtonIcon });
 
 // packages/block-library/build-module/comment-reply-link/index.mjs
 	var comment_reply_link_exports = /* @__PURE__ */ __exportAll({
-		init: () => init$93,
+		init: () => init$96,
 		metadata: () => metadata$93,
-		name: () => name$186,
-		settings: () => settings$93
+		name: () => name$192,
+		settings: () => settings$96
 	}, 1);
-	const metadata$93 = block_default$92;
-	const { name: name$186 } = block_default$92;
-	const settings$93 = {
-		edit: Edit$8,
+	const metadata$93 = block_default$95;
+	const { name: name$192 } = block_default$95;
+	const settings$96 = {
+		edit: Edit$11,
 		icon: comment_reply_link_default,
 		deprecated: deprecated_default$31,
 		example: {}
 	};
-	const init$93 = () => initBlock({
-		name: name$186,
+	const init$96 = () => initBlock({
+		name: name$192,
 		metadata: metadata$93,
-		settings: settings$93
+		settings: settings$96
 	});
 
 // packages/block-library/build-module/comment-template/block.json
-	var block_default$91 = {
+	var block_default$94 = {
 		$schema: "https://schemas.wp.org/trunk/block.json",
 		apiVersion: 3,
 		name: "core/comment-template",
@@ -35689,14 +35689,14 @@ Icon: ButtonIcon });
 
 // packages/block-library/build-module/comment-template/index.mjs
 	var comment_template_exports = /* @__PURE__ */ __exportAll({
-		init: () => init$92,
+		init: () => init$95,
 		metadata: () => metadata$92,
-		name: () => name$184,
-		settings: () => settings$92
+		name: () => name$190,
+		settings: () => settings$95
 	}, 1);
-	const metadata$92 = block_default$91;
-	const { name: name$184 } = block_default$91;
-	const settings$92 = {
+	const metadata$92 = block_default$94;
+	const { name: name$190 } = block_default$94;
+	const settings$95 = {
 		icon: layout_default,
 		template: [
 			["core/avatar"],
@@ -35709,14 +35709,14 @@ Icon: ButtonIcon });
 		edit: CommentTemplateEdit,
 		save: CommentTemplateSave
 	};
-	const init$92 = () => initBlock({
-		name: name$184,
+	const init$95 = () => initBlock({
+		name: name$190,
 		metadata: metadata$92,
-		settings: settings$92
+		settings: settings$95
 	});
 
 // packages/block-library/build-module/comments-pagination-previous/block.json
-	var block_default$90 = {
+	var block_default$93 = {
 		$schema: "https://schemas.wp.org/trunk/block.json",
 		apiVersion: 3,
 		name: "core/comments-pagination-previous",
@@ -35797,26 +35797,26 @@ Icon: ButtonIcon });
 
 // packages/block-library/build-module/comments-pagination-previous/index.mjs
 	var comments_pagination_previous_exports = /* @__PURE__ */ __exportAll({
-		init: () => init$91,
+		init: () => init$94,
 		metadata: () => metadata$91,
-		name: () => name$182,
-		settings: () => settings$91
+		name: () => name$188,
+		settings: () => settings$94
 	}, 1);
-	const metadata$91 = block_default$90;
-	const { name: name$182 } = block_default$90;
-	const settings$91 = {
+	const metadata$91 = block_default$93;
+	const { name: name$188 } = block_default$93;
+	const settings$94 = {
 		icon: query_pagination_previous_default,
 		edit: CommentsPaginationPreviousEdit,
 		example: { attributes: { label: (0, import__wp_global_wp$20.__)("Older Comments") } }
 	};
-	const init$91 = () => initBlock({
-		name: name$182,
+	const init$94 = () => initBlock({
+		name: name$188,
 		metadata: metadata$91,
-		settings: settings$91
+		settings: settings$94
 	});
 
 // packages/block-library/build-module/comments-pagination/block.json
-	var block_default$89 = {
+	var block_default$92 = {
 		$schema: "https://schemas.wp.org/trunk/block.json",
 		apiVersion: 3,
 		name: "core/comments-pagination",
@@ -35950,20 +35950,20 @@ Icon: ButtonIcon });
 	}
 
 // packages/block-library/build-module/comments-pagination/save.mjs
-	function save$39() {
+	function save$42() {
 		return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$27.InnerBlocks.Content, {});
 	}
 
 // packages/block-library/build-module/comments-pagination/index.mjs
 	var comments_pagination_exports = /* @__PURE__ */ __exportAll({
-		init: () => init$90,
+		init: () => init$93,
 		metadata: () => metadata$90,
-		name: () => name$180,
-		settings: () => settings$90
+		name: () => name$186,
+		settings: () => settings$93
 	}, 1);
-	const metadata$90 = block_default$89;
-	const { name: name$180 } = block_default$89;
-	const settings$90 = {
+	const metadata$90 = block_default$92;
+	const { name: name$186 } = block_default$92;
+	const settings$93 = {
 		icon: query_pagination_default,
 		template: [
 			["core/comments-pagination-previous"],
@@ -35971,16 +35971,16 @@ Icon: ButtonIcon });
 			["core/comments-pagination-next"]
 		],
 		edit: QueryPaginationEdit$1,
-		save: save$39
+		save: save$42
 	};
-	const init$90 = () => initBlock({
-		name: name$180,
+	const init$93 = () => initBlock({
+		name: name$186,
 		metadata: metadata$90,
-		settings: settings$90
+		settings: settings$93
 	});
 
 // packages/block-library/build-module/comments-pagination-next/block.json
-	var block_default$88 = {
+	var block_default$91 = {
 		$schema: "https://schemas.wp.org/trunk/block.json",
 		apiVersion: 3,
 		name: "core/comments-pagination-next",
@@ -36058,26 +36058,26 @@ Icon: ButtonIcon });
 
 // packages/block-library/build-module/comments-pagination-next/index.mjs
 	var comments_pagination_next_exports = /* @__PURE__ */ __exportAll({
-		init: () => init$89,
+		init: () => init$92,
 		metadata: () => metadata$89,
-		name: () => name$178,
-		settings: () => settings$89
+		name: () => name$184,
+		settings: () => settings$92
 	}, 1);
-	const metadata$89 = block_default$88;
-	const { name: name$178 } = block_default$88;
-	const settings$89 = {
+	const metadata$89 = block_default$91;
+	const { name: name$184 } = block_default$91;
+	const settings$92 = {
 		icon: query_pagination_next_default,
 		edit: CommentsPaginationNextEdit,
 		example: { attributes: { label: (0, import__wp_global_wp$20.__)("Newer Comments") } }
 	};
-	const init$89 = () => initBlock({
-		name: name$178,
+	const init$92 = () => initBlock({
+		name: name$184,
 		metadata: metadata$89,
-		settings: settings$89
+		settings: settings$92
 	});
 
 // packages/block-library/build-module/comments-pagination-numbers/block.json
-	var block_default$87 = {
+	var block_default$90 = {
 		$schema: "https://schemas.wp.org/trunk/block.json",
 		apiVersion: 3,
 		name: "core/comments-pagination-numbers",
@@ -36158,26 +36158,26 @@ Icon: ButtonIcon });
 
 // packages/block-library/build-module/comments-pagination-numbers/index.mjs
 	var comments_pagination_numbers_exports = /* @__PURE__ */ __exportAll({
-		init: () => init$88,
+		init: () => init$91,
 		metadata: () => metadata$88,
-		name: () => name$176,
-		settings: () => settings$88
+		name: () => name$182,
+		settings: () => settings$91
 	}, 1);
-	const metadata$88 = block_default$87;
-	const { name: name$176 } = block_default$87;
-	const settings$88 = {
+	const metadata$88 = block_default$90;
+	const { name: name$182 } = block_default$90;
+	const settings$91 = {
 		icon: query_pagination_numbers_default,
 		edit: CommentsPaginationNumbersEdit,
 		example: {}
 	};
-	const init$88 = () => initBlock({
-		name: name$176,
+	const init$91 = () => initBlock({
+		name: name$182,
 		metadata: metadata$88,
-		settings: settings$88
+		settings: settings$91
 	});
 
 // packages/block-library/build-module/comments-title/block.json
-	var block_default$86 = {
+	var block_default$89 = {
 		$schema: "https://schemas.wp.org/trunk/block.json",
 		apiVersion: 3,
 		name: "core/comments-title",
@@ -36246,7 +36246,7 @@ Icon: ButtonIcon });
 	};
 
 // packages/block-library/build-module/comments-title/edit.mjs
-	function Edit$7(props) {
+	function Edit$10(props) {
 		useDeprecatedTextAlign(props);
 		const { attributes, setAttributes, context } = props;
 		const { showPostTitle, showCommentsCount, level = 2, levelOptions } = attributes;
@@ -36479,23 +36479,23 @@ Icon: ButtonIcon });
 
 // packages/block-library/build-module/comments-title/index.mjs
 	var comments_title_exports = /* @__PURE__ */ __exportAll({
-		init: () => init$87,
+		init: () => init$90,
 		metadata: () => metadata$87,
-		name: () => name$174,
-		settings: () => settings$87
+		name: () => name$180,
+		settings: () => settings$90
 	}, 1);
-	const metadata$87 = block_default$86;
-	const { name: name$174 } = block_default$86;
-	const settings$87 = {
+	const metadata$87 = block_default$89;
+	const { name: name$180 } = block_default$89;
+	const settings$90 = {
 		icon: title_default,
-		edit: Edit$7,
+		edit: Edit$10,
 		deprecated: deprecated_default$30,
 		example: {}
 	};
-	const init$87 = () => initBlock({
-		name: name$174,
+	const init$90 = () => initBlock({
+		name: name$180,
 		metadata: metadata$87,
-		settings: settings$87
+		settings: settings$90
 	});
 
 // packages/block-library/build-module/cover/shared.mjs
@@ -40475,7 +40475,7 @@ Icon: ButtonIcon });
 	var edit_default$2 = (0, import__wp_global_wp$29.compose)([(0, import__wp_global_wp$27.withColors)({ overlayColor: "background-color" })])(CoverEdit);
 
 // packages/block-library/build-module/cover/block.json
-	var block_default$85 = {
+	var block_default$88 = {
 		$schema: "https://schemas.wp.org/trunk/block.json",
 		apiVersion: 3,
 		name: "core/cover",
@@ -40624,7 +40624,7 @@ Icon: ButtonIcon });
 	};
 
 // packages/block-library/build-module/cover/save.mjs
-	function save$38({ attributes }) {
+	function save$41({ attributes }) {
 		const { backgroundType, gradient, contentPosition, customGradient, customOverlayColor, dimRatio, focalPoint, useFeaturedImage, hasParallax, isDark, isRepeated, overlayColor, url, alt, id, tagName: Tag, sizeSlug, poster } = attributes;
 		const overlayColorClass = (0, import__wp_global_wp$27.getColorClassName)("background-color", overlayColor);
 		const gradientClass = (0, import__wp_global_wp$27.__experimentalGetGradientClass)(gradient);
@@ -40702,7 +40702,7 @@ Icon: ButtonIcon });
 
 // packages/block-library/build-module/cover/transforms.mjs
 	const { cleanEmptyObject: cleanEmptyObject$3 } = unlock$1(import__wp_global_wp$27.privateApis);
-	const transforms$34 = {
+	const transforms$37 = {
 		from: [
 			{
 				type: "block",
@@ -40860,14 +40860,14 @@ Icon: ButtonIcon });
 
 // packages/block-library/build-module/cover/index.mjs
 	var cover_exports = /* @__PURE__ */ __exportAll({
-		init: () => init$86,
+		init: () => init$89,
 		metadata: () => metadata$86,
-		name: () => name$172,
-		settings: () => settings$86
+		name: () => name$178,
+		settings: () => settings$89
 	}, 1);
-	const metadata$86 = block_default$85;
-	const { name: name$172 } = block_default$85;
-	const settings$86 = {
+	const metadata$86 = block_default$88;
+	const { name: name$178 } = block_default$88;
+	const settings$89 = {
 		icon: cover_default,
 		example: {
 			attributes: {
@@ -40887,15 +40887,630 @@ Icon: ButtonIcon });
 				}
 			}]
 		},
-		transforms: transforms$34,
-		save: save$38,
+		transforms: transforms$37,
+		save: save$41,
 		edit: edit_default$2,
 		deprecated: deprecated_default$29,
 		variations: variations$15
 	};
+	const init$89 = () => initBlock({
+		name: name$178,
+		metadata: metadata$86,
+		settings: settings$89
+	});
+
+// packages/block-library/build-module/description-list/icon.mjs
+/**
+	* Block-internal icon for the Description List block. It follows the
+	* stroke-based conventions of `@wordpress/icons` but is not part of the
+	* public icon library.
+	*/
+	var icon_default$2 = /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(import__wp_global_wp$23.SVG, {
+		xmlns: "http://www.w3.org/2000/svg",
+		viewBox: "0 0 24 24",
+		style: { fill: "none" },
+		stroke: "currentColor",
+		strokeWidth: "1.5",
+		children: [/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$23.Path, {
+			d: "M12 16H20M4 8H20",
+			strokeLinejoin: "round"
+		}), /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$23.Path, {
+			d: "M6 17.25C6.69036 17.25 7.25 16.6904 7.25 16C7.25 15.3096 6.69036 14.75 6 14.75C5.30964 14.75 4.75 15.3096 4.75 16C4.75 16.6904 5.30964 17.25 6 17.25Z",
+			fill: "currentColor"
+		})]
+	});
+
+// packages/block-library/build-module/description-list/structure-warning.mjs
+	const DESCRIPTION_LIST = "core/description-list";
+	const DESCRIPTION_TERM$2 = "core/description-term";
+	const DESCRIPTION_DETAIL$2 = "core/description-detail";
+	function getStructureIssue(blockNames) {
+		if (blockNames.length === 0) return null;
+		if (blockNames.some((blockName) => blockName !== DESCRIPTION_TERM$2 && blockName !== DESCRIPTION_DETAIL$2)) return "unexpected-child";
+		const hasInvalidStart = blockNames[0] !== DESCRIPTION_TERM$2;
+		const hasInvalidEnd = blockNames[blockNames.length - 1] !== DESCRIPTION_DETAIL$2;
+		if (hasInvalidStart && hasInvalidEnd) return "invalid-boundaries";
+		if (hasInvalidStart) return "invalid-start";
+		if (hasInvalidEnd) return "invalid-end";
+		return null;
+	}
+	function getWarningMessage(issue) {
+		switch (issue) {
+			case "unexpected-child": return (0, import__wp_global_wp$20.__)("Description Lists can only contain terms and descriptions. Remove other blocks or change their types.");
+			case "invalid-start": return (0, import__wp_global_wp$20.__)("Start this list with a term. Reorder blocks or change their types.");
+			case "invalid-end": return (0, import__wp_global_wp$20.__)("End this list with a description. Reorder blocks or change their types.");
+			case "invalid-boundaries": return (0, import__wp_global_wp$20.__)("Start this list with a term and end it with a description. Reorder blocks or change their types to complete the list.");
+		}
+	}
+	function DescriptionListStructureWarning({ clientId }) {
+		const issue = (0, import__wp_global_wp$24.useSelect)((select) => {
+			const { getBlockName, getBlockOrder, getBlockRootClientId } = select(import__wp_global_wp$27.store);
+			const descriptionListClientId = getBlockName(clientId) === DESCRIPTION_LIST ? clientId : getBlockRootClientId(clientId);
+			if (!descriptionListClientId || getBlockName(descriptionListClientId) !== DESCRIPTION_LIST) return null;
+			return getStructureIssue(getBlockOrder(descriptionListClientId).map(getBlockName));
+		}, [clientId]);
+		if (!issue) return null;
+		return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$27.InspectorControls, {
+			group: "settings",
+			children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$21.PanelBody, {
+				title: (0, import__wp_global_wp$20.__)("Description List structure"),
+				children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Root$4, {
+					intent: "warning",
+					children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Description$1, { children: getWarningMessage(issue) })
+				})
+			})
+		});
+	}
+
+// packages/block-library/build-module/description-list/edit.mjs
+	const DEFAULT_BLOCK$4 = { name: "core/description-term" };
+	function Edit$9({ clientId, isSelected }) {
+		const blockProps = (0, import__wp_global_wp$27.useBlockProps)();
+		const innerBlocksProps = (0, import__wp_global_wp$27.useInnerBlocksProps)(blockProps, {
+			defaultBlock: DEFAULT_BLOCK$4,
+			directInsert: true
+		});
+		return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(import__wp_global_ReactJSXRuntime.Fragment, { children: [isSelected && /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(DescriptionListStructureWarning, { clientId }), /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("dl", { ...innerBlocksProps })] });
+	}
+
+// packages/block-library/build-module/description-list/block.json
+	var block_default$87 = {
+		$schema: "https://schemas.wp.org/trunk/block.json",
+		apiVersion: 3,
+		__experimental: true,
+		name: "core/description-list",
+		title: "Description List",
+		category: "text",
+		allowedBlocks: ["core/description-term", "core/description-detail"],
+		description: "Create a list of terms and descriptions.",
+		keywords: [
+			"glossary",
+			"definition",
+			"description"
+		],
+		textdomain: "default",
+		supports: {
+			"anchor": true,
+			"html": false,
+			"__experimentalBorder": {
+				"color": true,
+				"radius": true,
+				"style": true,
+				"width": true
+			},
+			"typography": {
+				"fontSize": true,
+				"lineHeight": true,
+				"__experimentalFontFamily": true,
+				"__experimentalFontWeight": true,
+				"__experimentalFontStyle": true,
+				"__experimentalTextTransform": true,
+				"__experimentalTextDecoration": true,
+				"__experimentalLetterSpacing": true,
+				"__experimentalDefaultControls": { "fontSize": true }
+			},
+			"color": {
+				"gradients": true,
+				"link": true,
+				"__experimentalDefaultControls": {
+					"background": true,
+					"text": true
+				}
+			},
+			"spacing": {
+				"margin": true,
+				"padding": true,
+				"__experimentalDefaultControls": {
+					"margin": false,
+					"padding": false
+				}
+			},
+			"__experimentalOnMerge": true,
+			"interactivity": { "clientNavigation": true },
+			"listView": true,
+			"contentRole": true
+		},
+		style: "wp-block-description-list"
+	};
+
+// packages/block-library/build-module/description-list/save.mjs
+	function save$40() {
+		return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("dl", { ...import__wp_global_wp$27.useInnerBlocksProps.save(import__wp_global_wp$27.useBlockProps.save()) });
+	}
+
+// packages/block-library/build-module/description-list/transforms.mjs
+/**
+	* Returns the terms and descriptions of a `dl` element, including those
+	* grouped in `div` wrappers, which the HTML spec allows.
+	*
+	* @param node The `dl` element.
+	*
+	* @return The `dt` and `dd` elements in document order.
+	*/
+	function getDescriptionListItems(node) {
+		return Array.from(node.children).flatMap((child) => child.tagName === "DIV" ? Array.from(child.children) : [child]).filter((child) => child.tagName === "DT" || child.tagName === "DD");
+	}
+	const transforms$36 = { from: [{
+		type: "raw",
+		selector: "dl",
+		schema: ({ phrasingContentSchema }) => ({ dl: { children: {
+			dt: { children: phrasingContentSchema },
+			dd: { children: phrasingContentSchema }
+		} } }),
+		transform: (node) => (0, import__wp_global_wp$22.createBlock)("core/description-list", {}, getDescriptionListItems(node).map((item) => {
+			const blockName = item.tagName === "DT" ? "core/description-term" : "core/description-detail";
+			return (0, import__wp_global_wp$22.createBlock)(blockName, (0, import__wp_global_wp$22.getBlockAttributes)(blockName, item.outerHTML));
+		}))
+	}] };
+
+// packages/block-library/build-module/description-list/index.mjs
+	var description_list_exports = /* @__PURE__ */ __exportAll({
+		init: () => init$88,
+		metadata: () => block_default$87,
+		name: () => name$176,
+		settings: () => settings$88
+	}, 1);
+	const { name: name$176 } = block_default$87;
+	const settings$88 = {
+		icon: icon_default$2,
+		example: { innerBlocks: [{
+			name: "core/description-term",
+			attributes: { content: (0, import__wp_global_wp$20.__)("Term") }
+		}, {
+			name: "core/description-detail",
+			attributes: { content: (0, import__wp_global_wp$20.__)("Description") }
+		}] },
+		template: [["core/description-term"], ["core/description-detail"]],
+		templateInsertUpdatesSelection: true,
+		transforms: transforms$36,
+		edit: Edit$9,
+		save: save$40
+	};
+	const init$88 = () => initBlock({
+		name: name$176,
+		metadata: block_default$87,
+		settings: settings$88
+	});
+
+// packages/block-library/build-module/description-list/is-empty-rich-text-content.mjs
+/**
+	* Returns whether a term or description has no content. Inline objects such
+	* as images count as content.
+	*
+	* @param content The block's `content` attribute. It can be an HTML string
+	*                after a merge.
+	*
+	* @return Whether the content is empty.
+	*/
+	function isEmptyRichTextContent(content) {
+		const value = content instanceof import__wp_global_wp$10.RichTextData ? content : import__wp_global_wp$10.RichTextData.fromHTMLString(typeof content === "string" ? content : "");
+		return (0, import__wp_global_wp$10.isEmpty)(value);
+	}
+
+// packages/block-library/build-module/description-list/use-guided-enter-at-end.mjs
+	const DESCRIPTION_TERM$1 = "core/description-term";
+	const DESCRIPTION_DETAIL$1 = "core/description-detail";
+	const PARAGRAPH = "core/paragraph";
+	function useGuidedEnterAtEnd() {
+		const { name: blockName, clientId } = (0, import__wp_global_wp$27.useBlockEditContext)();
+		const registry = (0, import__wp_global_wp$24.useRegistry)();
+		return (0, import__wp_global_wp$25.useCallback)(() => {
+			if (!clientId) return;
+			const { canRemoveBlocks, canInsertBlockType, getBlockAttributes, getBlockIndex, getBlockName, getBlockOrder, getBlockRootClientId } = registry.select(import__wp_global_wp$27.store);
+			const { insertBlocks, removeBlocks, selectionChange } = registry.dispatch(import__wp_global_wp$27.store);
+			const rootClientId = getBlockRootClientId(clientId);
+			if (!rootClientId) return;
+			const blockIndex = getBlockIndex(clientId);
+			const blockOrder = getBlockOrder(rootClientId);
+			const nextClientId = blockOrder[blockIndex + 1];
+			if (nextClientId) {
+				const focusNext = () => selectionChange(nextClientId, "content", 0, 0);
+				if (blockName !== DESCRIPTION_DETAIL$1 || getBlockName(nextClientId) !== DESCRIPTION_TERM$1) {
+					focusNext();
+					return;
+				}
+				if (isEmptyRichTextContent(getBlockAttributes(clientId)?.content)) {
+					const previousClientId = blockOrder[blockIndex - 1];
+					if (!!previousClientId && getBlockName(previousClientId) === DESCRIPTION_TERM$1 && isEmptyRichTextContent(getBlockAttributes(previousClientId)?.content) && canRemoveBlocks([previousClientId, clientId])) {
+						registry.batch(() => {
+							removeBlocks([previousClientId, clientId], false);
+							focusNext();
+						});
+						return;
+					}
+					focusNext();
+					return;
+				}
+				if (!canInsertBlockType(DESCRIPTION_TERM$1, rootClientId) || !canInsertBlockType(DESCRIPTION_DETAIL$1, rootClientId)) {
+					focusNext();
+					return;
+				}
+				const descriptionTerm = (0, import__wp_global_wp$22.createBlock)(DESCRIPTION_TERM$1);
+				registry.batch(() => {
+					insertBlocks([descriptionTerm, (0, import__wp_global_wp$22.createBlock)(DESCRIPTION_DETAIL$1)], blockIndex + 1, rootClientId, false);
+					selectionChange(descriptionTerm.clientId, "content", 0, 0);
+				});
+				return;
+			}
+			if (blockName === DESCRIPTION_DETAIL$1 && isEmptyRichTextContent(getBlockAttributes(clientId)?.content)) {
+				const parentRootClientId = getBlockRootClientId(rootClientId);
+				if (parentRootClientId === null || !canInsertBlockType(PARAGRAPH, parentRootClientId)) return;
+				const paragraph = (0, import__wp_global_wp$22.createBlock)(PARAGRAPH);
+				const parentBlockIndex = getBlockIndex(rootClientId);
+				const previousClientId = blockOrder[blockIndex - 1];
+				const removableClientIds = [previousClientId, clientId].filter((id) => !!id);
+				const shouldRemoveEmptyPair = blockOrder.length > 2 && !!previousClientId && getBlockName(previousClientId) === DESCRIPTION_TERM$1 && isEmptyRichTextContent(getBlockAttributes(previousClientId)?.content) && canRemoveBlocks(removableClientIds);
+				registry.batch(() => {
+					if (shouldRemoveEmptyPair) removeBlocks(removableClientIds, false);
+					insertBlocks([paragraph], parentBlockIndex + 1, parentRootClientId, false);
+					selectionChange(paragraph.clientId, "content", 0, 0);
+				});
+				return;
+			}
+			const canInsertDetail = canInsertBlockType(DESCRIPTION_DETAIL$1, rootClientId);
+			let blocksToInsert;
+			let clientIdToFocus;
+			if (blockName === DESCRIPTION_TERM$1) {
+				if (!canInsertDetail) return;
+				const descriptionDetail = (0, import__wp_global_wp$22.createBlock)(DESCRIPTION_DETAIL$1);
+				blocksToInsert = [descriptionDetail];
+				clientIdToFocus = descriptionDetail.clientId;
+			} else {
+				if (!canInsertBlockType(DESCRIPTION_TERM$1, rootClientId) || !canInsertDetail) return;
+				const descriptionTerm = (0, import__wp_global_wp$22.createBlock)(DESCRIPTION_TERM$1);
+				blocksToInsert = [descriptionTerm, (0, import__wp_global_wp$22.createBlock)(DESCRIPTION_DETAIL$1)];
+				clientIdToFocus = descriptionTerm.clientId;
+			}
+			registry.batch(() => {
+				insertBlocks(blocksToInsert, blockIndex + 1, rootClientId, false);
+				selectionChange(clientIdToFocus, "content", 0, 0);
+			});
+		}, [
+			blockName,
+			clientId,
+			registry
+		]);
+	}
+
+// packages/block-library/build-module/description-list/use-structure-preserving-merge.mjs
+	const DESCRIPTION_TERM = "core/description-term";
+	const DESCRIPTION_DETAIL = "core/description-detail";
+	function useStructurePreservingMerge(mergeBlocks) {
+		const { clientId } = (0, import__wp_global_wp$27.useBlockEditContext)();
+		const registry = (0, import__wp_global_wp$24.useRegistry)();
+		return (0, import__wp_global_wp$25.useCallback)((forward) => {
+			if (!mergeBlocks) return;
+			if (!clientId) {
+				mergeBlocks(forward);
+				return;
+			}
+			const { canInsertBlockType, canRemoveBlocks, getBlockAttributes, getBlockIndex, getBlockName, getBlockOrder, getBlockRootClientId } = registry.select(import__wp_global_wp$27.store);
+			const rootClientId = getBlockRootClientId(clientId);
+			if (!rootClientId) {
+				mergeBlocks(forward);
+				return;
+			}
+			const blockOrder = getBlockOrder(rootClientId);
+			const blockIndex = getBlockIndex(clientId);
+			const firstClientId = blockOrder[0];
+			const lastClientId = blockOrder[blockOrder.length - 1];
+			const otherClientId = forward ? blockOrder[blockIndex + 1] : blockOrder[blockIndex - 1];
+			if (!otherClientId || getBlockName(firstClientId) !== DESCRIPTION_TERM || getBlockName(lastClientId) !== DESCRIPTION_DETAIL) {
+				mergeBlocks(forward);
+				return;
+			}
+			const firstMergedClientId = forward ? clientId : otherClientId;
+			const secondMergedClientId = forward ? otherClientId : clientId;
+			const removedClientId = getBlockName(firstMergedClientId) !== getBlockName(secondMergedClientId) && isEmptyRichTextContent(getBlockAttributes(firstMergedClientId)?.content) ? firstMergedClientId : secondMergedClientId;
+			const remainingOrder = blockOrder.filter((id) => id !== removedClientId);
+			let repairBlockName;
+			let repairIndex;
+			if (getBlockName(remainingOrder[0]) === DESCRIPTION_DETAIL) {
+				repairBlockName = DESCRIPTION_TERM;
+				repairIndex = 0;
+			} else if (getBlockName(remainingOrder[remainingOrder.length - 1]) === DESCRIPTION_TERM) {
+				repairBlockName = DESCRIPTION_DETAIL;
+				repairIndex = remainingOrder.length;
+			}
+			if (!repairBlockName || repairIndex === void 0) {
+				mergeBlocks(forward);
+				return;
+			}
+			if (!canRemoveBlocks([removedClientId]) || !canInsertBlockType(repairBlockName, rootClientId)) return;
+			const repairBlock = (0, import__wp_global_wp$22.createBlock)(repairBlockName);
+			const { insertBlocks } = registry.dispatch(import__wp_global_wp$27.store);
+			registry.batch(() => {
+				mergeBlocks(forward);
+				insertBlocks([repairBlock], repairIndex, rootClientId, false);
+			});
+		}, [
+			clientId,
+			mergeBlocks,
+			registry
+		]);
+	}
+
+// packages/block-library/build-module/description-term/edit.mjs
+	function Edit$8({ attributes, setAttributes, mergeBlocks, onReplace, onRemove, clientId, isSelected }) {
+		const { content, placeholder } = attributes;
+		const blockProps = (0, import__wp_global_wp$27.useBlockProps)();
+		const onSplitAtEnd = useGuidedEnterAtEnd();
+		const onMerge = useStructurePreservingMerge(mergeBlocks);
+		return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(import__wp_global_ReactJSXRuntime.Fragment, { children: [isSelected && /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(DescriptionListStructureWarning, { clientId }), /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$27.RichText, {
+			identifier: "content",
+			tagName: "dt",
+			...blockProps,
+			value: content,
+			onChange: (newContent) => setAttributes({ content: newContent }),
+			onMerge: mergeBlocks ? onMerge : void 0,
+			onReplace,
+			onRemove,
+			placeholder: placeholder || (0, import__wp_global_wp$20.__)("Term"),
+			__unstableOnSplitAtEnd: onSplitAtEnd
+		})] });
+	}
+
+// packages/block-library/build-module/description-term/block.json
+	var block_default$86 = {
+		$schema: "https://schemas.wp.org/trunk/block.json",
+		apiVersion: 3,
+		__experimental: true,
+		name: "core/description-term",
+		title: "Description Term",
+		category: "text",
+		parent: ["core/description-list"],
+		description: "Add a term to a description list.",
+		textdomain: "default",
+		attributes: {
+			"placeholder": { "type": "string" },
+			"content": {
+				"type": "rich-text",
+				"source": "rich-text",
+				"selector": "dt",
+				"role": "content"
+			}
+		},
+		supports: {
+			"anchor": true,
+			"html": true,
+			"splitting": true,
+			"__experimentalBorder": {
+				"color": true,
+				"radius": true,
+				"style": true,
+				"width": true
+			},
+			"color": {
+				"gradients": true,
+				"link": true,
+				"background": true,
+				"__experimentalDefaultControls": { "text": true }
+			},
+			"spacing": {
+				"margin": true,
+				"padding": true,
+				"__experimentalDefaultControls": {
+					"margin": false,
+					"padding": false
+				}
+			},
+			"typography": {
+				"fontSize": true,
+				"lineHeight": true,
+				"__experimentalFontFamily": true,
+				"__experimentalFontWeight": true,
+				"__experimentalFontStyle": true,
+				"__experimentalTextTransform": true,
+				"__experimentalTextDecoration": true,
+				"__experimentalLetterSpacing": true,
+				"__experimentalDefaultControls": { "fontSize": true }
+			},
+			"interactivity": { "clientNavigation": true },
+			"visibility": false
+		}
+	};
+
+// packages/block-library/build-module/description-term/save.mjs
+	function save$39({ attributes }) {
+		return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("dt", {
+			...import__wp_global_wp$27.useBlockProps.save(),
+			children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$27.RichText.Content, { value: attributes.content })
+		});
+	}
+
+// packages/block-library/build-module/description-term/transforms.mjs
+	const transforms$35 = { to: [{
+		type: "block",
+		blocks: ["core/description-detail"],
+		transform: (attributes) => (0, import__wp_global_wp$22.createBlock)("core/description-detail", attributes)
+	}] };
+
+// packages/block-library/build-module/description-term/index.mjs
+	var description_term_exports = /* @__PURE__ */ __exportAll({
+		init: () => init$87,
+		metadata: () => block_default$86,
+		name: () => name$174,
+		settings: () => settings$87
+	}, 1);
+	const { editableRootKey: editableRootKey$4 } = unlock$1(import__wp_global_wp$22.privateApis);
+	const { requiresWrapperOnCopy: requiresWrapperOnCopy$1 } = unlock$1(import__wp_global_wp$27.privateApis);
+	const { name: name$174 } = block_default$86;
+	const settings$87 = {
+		icon: list_item_default,
+		[editableRootKey$4]: true,
+		edit: Edit$8,
+		save: save$39,
+		merge(attributes, attributesToMerge) {
+			return {
+				...attributes,
+				content: `${attributes.content || ""}${attributesToMerge.content || ""}`
+			};
+		},
+		transforms: transforms$35,
+		[requiresWrapperOnCopy$1]: true,
+		label(attributes, { context }) {
+			const { content } = attributes;
+			const customName = attributes?.metadata?.name;
+			const hasContent = !!content?.toString().trim();
+			if (context === "list-view" && (customName || hasContent)) return customName || content?.toString();
+			if (context === "breadcrumb" && customName) return customName;
+		}
+	};
+	const init$87 = () => initBlock({
+		name: name$174,
+		metadata: block_default$86,
+		settings: settings$87
+	});
+
+// packages/block-library/build-module/description-detail/edit.mjs
+	function Edit$7({ attributes, setAttributes, mergeBlocks, onReplace, onRemove, clientId, isSelected }) {
+		const { content, placeholder } = attributes;
+		const blockProps = (0, import__wp_global_wp$27.useBlockProps)();
+		const onSplitAtEnd = useGuidedEnterAtEnd();
+		const onMerge = useStructurePreservingMerge(mergeBlocks);
+		return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(import__wp_global_ReactJSXRuntime.Fragment, { children: [isSelected && /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(DescriptionListStructureWarning, { clientId }), /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$27.RichText, {
+			identifier: "content",
+			tagName: "dd",
+			...blockProps,
+			value: content,
+			onChange: (newContent) => setAttributes({ content: newContent }),
+			onMerge: mergeBlocks ? onMerge : void 0,
+			onReplace,
+			onRemove,
+			placeholder: placeholder || (0, import__wp_global_wp$20.__)("Description"),
+			__unstableOnSplitAtEnd: onSplitAtEnd
+		})] });
+	}
+
+// packages/block-library/build-module/description-detail/block.json
+	var block_default$85 = {
+		$schema: "https://schemas.wp.org/trunk/block.json",
+		apiVersion: 3,
+		__experimental: true,
+		name: "core/description-detail",
+		title: "Description Detail",
+		category: "text",
+		parent: ["core/description-list"],
+		description: "Add a description to a term.",
+		textdomain: "default",
+		attributes: {
+			"placeholder": { "type": "string" },
+			"content": {
+				"type": "rich-text",
+				"source": "rich-text",
+				"selector": "dd",
+				"role": "content"
+			}
+		},
+		supports: {
+			"anchor": true,
+			"html": true,
+			"splitting": true,
+			"__experimentalBorder": {
+				"color": true,
+				"radius": true,
+				"style": true,
+				"width": true
+			},
+			"color": {
+				"gradients": true,
+				"link": true,
+				"background": true,
+				"__experimentalDefaultControls": { "text": true }
+			},
+			"spacing": {
+				"margin": true,
+				"padding": true,
+				"__experimentalDefaultControls": {
+					"margin": false,
+					"padding": false
+				}
+			},
+			"typography": {
+				"fontSize": true,
+				"lineHeight": true,
+				"__experimentalFontFamily": true,
+				"__experimentalFontWeight": true,
+				"__experimentalFontStyle": true,
+				"__experimentalTextTransform": true,
+				"__experimentalTextDecoration": true,
+				"__experimentalLetterSpacing": true,
+				"__experimentalDefaultControls": { "fontSize": true }
+			},
+			"interactivity": { "clientNavigation": true },
+			"visibility": false
+		}
+	};
+
+// packages/block-library/build-module/description-detail/save.mjs
+	function save$38({ attributes }) {
+		return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("dd", {
+			...import__wp_global_wp$27.useBlockProps.save(),
+			children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$27.RichText.Content, { value: attributes.content })
+		});
+	}
+
+// packages/block-library/build-module/description-detail/transforms.mjs
+	const transforms$34 = { to: [{
+		type: "block",
+		blocks: ["core/description-term"],
+		transform: (attributes) => (0, import__wp_global_wp$22.createBlock)("core/description-term", attributes)
+	}] };
+
+// packages/block-library/build-module/description-detail/index.mjs
+	var description_detail_exports = /* @__PURE__ */ __exportAll({
+		init: () => init$86,
+		metadata: () => block_default$85,
+		name: () => name$172,
+		settings: () => settings$86
+	}, 1);
+	const { editableRootKey: editableRootKey$3 } = unlock$1(import__wp_global_wp$22.privateApis);
+	const { requiresWrapperOnCopy } = unlock$1(import__wp_global_wp$27.privateApis);
+	const { name: name$172 } = block_default$85;
+	const settings$86 = {
+		icon: contents_default,
+		[editableRootKey$3]: true,
+		edit: Edit$7,
+		save: save$38,
+		merge(attributes, attributesToMerge) {
+			return {
+				...attributes,
+				content: `${attributes.content || ""}${attributesToMerge.content || ""}`
+			};
+		},
+		transforms: transforms$34,
+		[requiresWrapperOnCopy]: true,
+		label(attributes, { context }) {
+			const { content } = attributes;
+			const customName = attributes?.metadata?.name;
+			const hasContent = !!content?.toString().trim();
+			if (context === "list-view" && (customName || hasContent)) return customName || content?.toString();
+			if (context === "breadcrumb" && customName) return customName;
+		}
+	};
 	const init$86 = () => initBlock({
 		name: name$172,
-		metadata: metadata$86,
+		metadata: block_default$85,
 		settings: settings$86
 	});
 
@@ -41692,7 +42307,7 @@ Icon: ButtonIcon });
 	}
 
 // packages/block-library/build-module/embed/transforms.mjs
-	const { name: EMBED_BLOCK } = block_default$109;
+	const { name: EMBED_BLOCK } = block_default$112;
 	/**
 	* Default transforms for generic embeds.
 	*/
@@ -42129,7 +42744,7 @@ Icon: ButtonIcon });
 	});
 
 // packages/block-library/build-module/embed/deprecated.mjs
-	const { attributes: blockAttributes$4 } = block_default$109;
+	const { attributes: blockAttributes$4 } = block_default$112;
 	const deprecated$17 = [{
 		attributes: blockAttributes$4,
 		save({ attributes }) {
@@ -42176,8 +42791,8 @@ Icon: ButtonIcon });
 		name: () => name$169,
 		settings: () => settings$84
 	}, 1);
-	const metadata$84 = block_default$109;
-	const { name: name$169 } = block_default$109;
+	const metadata$84 = block_default$112;
+	const { name: name$169 } = block_default$112;
 	const settings$84 = {
 		icon: embedContentIcon,
 		edit: EmbedEdit,
@@ -50648,7 +51263,7 @@ Icon: ButtonIcon });
 				hasNoRenderedSize && /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("div", {
 					className: "block-library-html__no-output-marker",
 					"aria-hidden": "true",
-					children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(icon_default$2, {
+					children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(icon_default$3, {
 						icon: html_default,
 						size: 20
 					})
@@ -58714,7 +59329,7 @@ Icon: ButtonIcon });
 			className: "wp-block-navigation-placeholder__preview",
 			children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)("div", {
 				className: "wp-block-navigation-placeholder__actions__indicator",
-				children: [/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(icon_default$2, { icon: navigation_default }), (0, import__wp_global_wp$20.__)("Navigation")]
+				children: [/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(icon_default$3, { icon: navigation_default }), (0, import__wp_global_wp$20.__)("Navigation")]
 			})
 		});
 	};
@@ -58853,7 +59468,7 @@ Icon: ButtonIcon });
 						/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)("div", {
 							className: "wp-block-navigation-placeholder__actions__indicator",
 							children: [
-								/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(icon_default$2, { icon: navigation_default }),
+								/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(icon_default$3, { icon: navigation_default }),
 								" ",
 								(0, import__wp_global_wp$20.__)("Navigation")
 							]
@@ -58882,7 +59497,7 @@ Icon: ButtonIcon });
 
 // packages/block-library/build-module/navigation/edit/overlay-menu-icon.mjs
 	function OverlayMenuIcon({ icon }) {
-		if (icon === "menu") return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(icon_default$2, { icon: menu_default });
+		if (icon === "menu") return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(icon_default$3, { icon: menu_default });
 		return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(import__wp_global_wp$23.SVG, {
 			xmlns: "http://www.w3.org/2000/svg",
 			viewBox: "0 0 24 24",
@@ -58975,7 +59590,7 @@ Icon: ButtonIcon });
 						className: "wp-block-navigation__responsive-container-close",
 						"aria-label": hasIcon && (0, import__wp_global_wp$20.__)("Close menu"),
 						onClick: () => onToggle(false),
-						children: [hasIcon && /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(icon_default$2, { icon: close_default }), !hasIcon && (0, import__wp_global_wp$20.__)("Close")]
+						children: [hasIcon && /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(icon_default$3, { icon: close_default }), !hasIcon && (0, import__wp_global_wp$20.__)("Close")]
 					}), /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("div", {
 						className: "wp-block-navigation__responsive-container-content",
 						id: `${modalId}-content`,
@@ -59695,7 +60310,7 @@ Icon: ButtonIcon });
 			"aria-label": (0, import__wp_global_wp$20.__)("Overlay menu controls"),
 			"aria-controls": overlayMenuPreviewId,
 			"aria-expanded": overlayMenuPreview,
-			children: [hasIcon && /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(import__wp_global_ReactJSXRuntime.Fragment, { children: [/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(OverlayMenuIcon, { icon }), /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(icon_default$2, { icon: close_default })] }), !hasIcon && /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(import__wp_global_ReactJSXRuntime.Fragment, { children: [/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("span", { children: (0, import__wp_global_wp$20.__)("Menu") }), /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("span", { children: (0, import__wp_global_wp$20.__)("Close") })] })]
+			children: [hasIcon && /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(import__wp_global_ReactJSXRuntime.Fragment, { children: [/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(OverlayMenuIcon, { icon }), /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(icon_default$3, { icon: close_default })] }), !hasIcon && /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(import__wp_global_ReactJSXRuntime.Fragment, { children: [/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("span", { children: (0, import__wp_global_wp$20.__)("Menu") }), /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("span", { children: (0, import__wp_global_wp$20.__)("Close") })] })]
 		}), overlayMenuPreview && /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$21.__experimentalVStack, {
 			id: overlayMenuPreviewId,
 			spacing: 4,
@@ -64070,7 +64685,7 @@ Icon: ButtonIcon });
 			...blockProps,
 			type: "button",
 			"aria-label": !showText ? (0, import__wp_global_wp$20.__)("Close") : void 0,
-			children: [showIcon && /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(icon_default$2, { icon: close_default }), showText && /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$27.RichText, {
+			children: [showIcon && /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(icon_default$3, { icon: close_default }), showText && /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$27.RichText, {
 				identifier: "text",
 				value: displayText,
 				onChange: (value) => setAttributes({ text: value }),
@@ -79451,7 +80066,7 @@ Icon: ButtonIcon });
 				style: buttonStyles,
 				"aria-label": buttonText ? (0, import__wp_global_wp$30.__unstableStripHTML)(buttonText) : (0, import__wp_global_wp$20.__)("Search"),
 				ref: buttonRef,
-				children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(icon_default$2, { icon: searchBlockIcon })
+				children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(icon_default$3, { icon: searchBlockIcon })
 			}), !buttonUseIcon && /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$27.RichText, {
 				identifier: "buttonText",
 				className: buttonClasses,
@@ -90908,6 +91523,9 @@ Icon: ButtonIcon });
 			columns_exports,
 			comment_author_avatar_exports,
 			cover_exports,
+			description_list_exports,
+			description_term_exports,
+			description_detail_exports,
 			details_exports,
 			embed_exports,
 			file_exports,
@@ -91071,7 +91689,7 @@ Icon: ButtonIcon });
 			});
 		});
 		(0, import__wp_global_wp$22.setDefaultBlockName)(name$116);
-		if (window.wp && window.wp.oldEditor && blocks.some(({ name }) => name === name$206)) (0, import__wp_global_wp$22.setFreeformContentHandlerName)(name$206);
+		if (window.wp && window.wp.oldEditor && blocks.some(({ name }) => name === name$212)) (0, import__wp_global_wp$22.setFreeformContentHandlerName)(name$212);
 		(0, import__wp_global_wp$22.setUnregisteredTypeHandlerName)(name$137);
 		(0, import__wp_global_wp$22.setGroupingBlockName)(name$163);
 	};

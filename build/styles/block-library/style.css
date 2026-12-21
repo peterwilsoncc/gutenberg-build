@@ -1226,6 +1226,10 @@ body:not(.editor-styles-wrapper) .wp-block-cover:not(.wp-block-cover:has(.wp-blo
   z-index: auto;
 }
 
+:root :where(.wp-block-description-list dd) {
+  margin-inline-start: 2em;
+}
+
 .wp-block-details {
   box-sizing: border-box;
 }

@@ -2569,6 +2569,207 @@ return array(
 		'editorStyle' => 'wp-block-cover-editor',
 		'style' => 'wp-block-cover'
 	),
+	'description-detail' => array(
+		'$schema' => 'https://schemas.wp.org/trunk/block.json',
+		'apiVersion' => 3,
+		'__experimental' => true,
+		'name' => 'core/description-detail',
+		'title' => 'Description Detail',
+		'category' => 'text',
+		'parent' => array(
+			'core/description-list'
+		),
+		'description' => 'Add a description to a term.',
+		'textdomain' => 'default',
+		'attributes' => array(
+			'placeholder' => array(
+				'type' => 'string'
+			),
+			'content' => array(
+				'type' => 'rich-text',
+				'source' => 'rich-text',
+				'selector' => 'dd',
+				'role' => 'content'
+			)
+		),
+		'supports' => array(
+			'anchor' => true,
+			'html' => true,
+			'splitting' => true,
+			'__experimentalBorder' => array(
+				'color' => true,
+				'radius' => true,
+				'style' => true,
+				'width' => true
+			),
+			'color' => array(
+				'gradients' => true,
+				'link' => true,
+				'background' => true,
+				'__experimentalDefaultControls' => array(
+					'text' => true
+				)
+			),
+			'spacing' => array(
+				'margin' => true,
+				'padding' => true,
+				'__experimentalDefaultControls' => array(
+					'margin' => false,
+					'padding' => false
+				)
+			),
+			'typography' => array(
+				'fontSize' => true,
+				'lineHeight' => true,
+				'__experimentalFontFamily' => true,
+				'__experimentalFontWeight' => true,
+				'__experimentalFontStyle' => true,
+				'__experimentalTextTransform' => true,
+				'__experimentalTextDecoration' => true,
+				'__experimentalLetterSpacing' => true,
+				'__experimentalDefaultControls' => array(
+					'fontSize' => true
+				)
+			),
+			'interactivity' => array(
+				'clientNavigation' => true
+			),
+			'visibility' => false
+		)
+	),
+	'description-list' => array(
+		'$schema' => 'https://schemas.wp.org/trunk/block.json',
+		'apiVersion' => 3,
+		'__experimental' => true,
+		'name' => 'core/description-list',
+		'title' => 'Description List',
+		'category' => 'text',
+		'allowedBlocks' => array(
+			'core/description-term',
+			'core/description-detail'
+		),
+		'description' => 'Create a list of terms and descriptions.',
+		'keywords' => array(
+			'glossary',
+			'definition',
+			'description'
+		),
+		'textdomain' => 'default',
+		'supports' => array(
+			'anchor' => true,
+			'html' => false,
+			'__experimentalBorder' => array(
+				'color' => true,
+				'radius' => true,
+				'style' => true,
+				'width' => true
+			),
+			'typography' => array(
+				'fontSize' => true,
+				'lineHeight' => true,
+				'__experimentalFontFamily' => true,
+				'__experimentalFontWeight' => true,
+				'__experimentalFontStyle' => true,
+				'__experimentalTextTransform' => true,
+				'__experimentalTextDecoration' => true,
+				'__experimentalLetterSpacing' => true,
+				'__experimentalDefaultControls' => array(
+					'fontSize' => true
+				)
+			),
+			'color' => array(
+				'gradients' => true,
+				'link' => true,
+				'__experimentalDefaultControls' => array(
+					'background' => true,
+					'text' => true
+				)
+			),
+			'spacing' => array(
+				'margin' => true,
+				'padding' => true,
+				'__experimentalDefaultControls' => array(
+					'margin' => false,
+					'padding' => false
+				)
+			),
+			'__experimentalOnMerge' => true,
+			'interactivity' => array(
+				'clientNavigation' => true
+			),
+			'listView' => true,
+			'contentRole' => true
+		),
+		'style' => 'wp-block-description-list'
+	),
+	'description-term' => array(
+		'$schema' => 'https://schemas.wp.org/trunk/block.json',
+		'apiVersion' => 3,
+		'__experimental' => true,
+		'name' => 'core/description-term',
+		'title' => 'Description Term',
+		'category' => 'text',
+		'parent' => array(
+			'core/description-list'
+		),
+		'description' => 'Add a term to a description list.',
+		'textdomain' => 'default',
+		'attributes' => array(
+			'placeholder' => array(
+				'type' => 'string'
+			),
+			'content' => array(
+				'type' => 'rich-text',
+				'source' => 'rich-text',
+				'selector' => 'dt',
+				'role' => 'content'
+			)
+		),
+		'supports' => array(
+			'anchor' => true,
+			'html' => true,
+			'splitting' => true,
+			'__experimentalBorder' => array(
+				'color' => true,
+				'radius' => true,
+				'style' => true,
+				'width' => true
+			),
+			'color' => array(
+				'gradients' => true,
+				'link' => true,
+				'background' => true,
+				'__experimentalDefaultControls' => array(
+					'text' => true
+				)
+			),
+			'spacing' => array(
+				'margin' => true,
+				'padding' => true,
+				'__experimentalDefaultControls' => array(
+					'margin' => false,
+					'padding' => false
+				)
+			),
+			'typography' => array(
+				'fontSize' => true,
+				'lineHeight' => true,
+				'__experimentalFontFamily' => true,
+				'__experimentalFontWeight' => true,
+				'__experimentalFontStyle' => true,
+				'__experimentalTextTransform' => true,
+				'__experimentalTextDecoration' => true,
+				'__experimentalLetterSpacing' => true,
+				'__experimentalDefaultControls' => array(
+					'fontSize' => true
+				)
+			),
+			'interactivity' => array(
+				'clientNavigation' => true
+			),
+			'visibility' => false
+		)
+	),
 	'details' => array(
 		'$schema' => 'https://schemas.wp.org/trunk/block.json',
 		'apiVersion' => 3,
