@@ -289,7 +289,7 @@
 	}
 
 // packages/core-data/build-module/utils/get-nested-value.mjs
-	var import__wp_global_wp$14 = require__wp_global_wp$17();
+	var import__wp_global_wp$15 = require__wp_global_wp$17();
 	var import__wp_global_wp$7 = require__wp_global_wp$16();
 	var import__wp_global_wp$6 = require__wp_global_wp$15();
 	/**
@@ -401,9 +401,126 @@
 		return entries.length > 0 ? Object.fromEntries(entries) : void 0;
 	}
 
+// packages/core-data/build-module/utils/get-pagination-meta.mjs
+/**
+	* Returns the pagination metadata reported by a collection response. Endpoints
+	* that don't paginate send no headers, in which case the totals are unknown.
+	*
+	* @param headers Response headers.
+	*/
+	function getPaginationMeta(headers) {
+		const totalItems = parseInt(headers.get("X-WP-Total") ?? "");
+		const totalPages = parseInt(headers.get("X-WP-TotalPages") ?? "");
+		return {
+			totalItems: Number.isFinite(totalItems) ? totalItems : null,
+			totalPages: Number.isFinite(totalPages) ? totalPages : null
+		};
+	}
+
+// node_modules/.store/tslib@2.8.1-LT-dxu1EkVy7OUDyVf5glQ/node_modules/tslib/tslib.es6.mjs
+	var __assign = function() {
+		__assign = Object.assign || function __assign(t) {
+			for (var s, i = 1, n = arguments.length; i < n; i++) {
+				s = arguments[i];
+				for (var p in s) if (Object.prototype.hasOwnProperty.call(s, p)) t[p] = s[p];
+			}
+			return t;
+		};
+		return __assign.apply(this, arguments);
+	};
+
+// node_modules/.store/lower-case@2.0.2-5YZP5nczP5_f_8Vt5KBPjA/node_modules/lower-case/dist.es2015/index.js
+/**
+	* Lower case as a function.
+	*/
+	function lowerCase(str) {
+		return str.toLowerCase();
+	}
+
+// node_modules/.store/no-case@3.0.4-R4Hzt6qn-erEsTak7ojDpg/node_modules/no-case/dist.es2015/index.js
+	var DEFAULT_SPLIT_REGEXP = [/([a-z0-9])([A-Z])/g, /([A-Z])([A-Z][a-z])/g];
+	var DEFAULT_STRIP_REGEXP = /[^A-Z0-9]+/gi;
+	/**
+	* Normalize the string into something other libraries can manipulate easier.
+	*/
+	function noCase(input, options) {
+		if (options === void 0) options = {};
+		var _a = options.splitRegexp, splitRegexp = _a === void 0 ? DEFAULT_SPLIT_REGEXP : _a, _b = options.stripRegexp, stripRegexp = _b === void 0 ? DEFAULT_STRIP_REGEXP : _b, _c = options.transform, transform = _c === void 0 ? lowerCase : _c, _d = options.delimiter, delimiter = _d === void 0 ? " " : _d;
+		var result = replace(replace(input, splitRegexp, "$1\0$2"), stripRegexp, "\0");
+		var start = 0;
+		var end = result.length;
+		while (result.charAt(start) === "\0") start++;
+		while (result.charAt(end - 1) === "\0") end--;
+		return result.slice(start, end).split("\0").map(transform).join(delimiter);
+	}
+	/**
+	* Replace `re` in the input string with the replacement value.
+	*/
+	function replace(input, re, value) {
+		if (re instanceof RegExp) return input.replace(re, value);
+		return re.reduce(function(input, re) {
+			return input.replace(re, value);
+		}, input);
+	}
+
+// node_modules/.store/pascal-case@3.1.2-khtSA9hpCTEVLYfMgyRdoA/node_modules/pascal-case/dist.es2015/index.js
+	function pascalCaseTransform(input, index) {
+		var firstChar = input.charAt(0);
+		var lowerChars = input.substr(1).toLowerCase();
+		if (index > 0 && firstChar >= "0" && firstChar <= "9") return "_" + firstChar + lowerChars;
+		return "" + firstChar.toUpperCase() + lowerChars;
+	}
+	function pascalCase(input, options) {
+		if (options === void 0) options = {};
+		return noCase(input, __assign({
+			delimiter: "",
+			transform: pascalCaseTransform
+		}, options));
+	}
+
+// node_modules/.store/camel-case@4.1.2-5Gz5buNb7xjdcDcS4uJ7xw/node_modules/camel-case/dist.es2015/index.js
+	function camelCaseTransform(input, index) {
+		if (index === 0) return input.toLowerCase();
+		return pascalCaseTransform(input, index);
+	}
+	function camelCase(input, options) {
+		if (options === void 0) options = {};
+		return pascalCase(input, __assign({ transform: camelCaseTransform }, options));
+	}
+
+// node_modules/.store/upper-case-first@2.0.2-gj8G2jcL821LJ7crhULHjQ/node_modules/upper-case-first/dist.es2015/index.js
+/**
+	* Upper case the first character of an input string.
+	*/
+	function upperCaseFirst(input) {
+		return input.charAt(0).toUpperCase() + input.substr(1);
+	}
+
+// node_modules/.store/capital-case@1.0.4-EVMMP2kRcoYmFbV1LUR_-w/node_modules/capital-case/dist.es2015/index.js
+	function capitalCaseTransform(input) {
+		return upperCaseFirst(input.toLowerCase());
+	}
+	function capitalCase(input, options) {
+		if (options === void 0) options = {};
+		return noCase(input, __assign({
+			delimiter: " ",
+			transform: capitalCaseTransform
+		}, options));
+	}
+
 // \0wp-global:wp.apiFetch
 	var require__wp_global_wp$14 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 		module.exports = window.wp.apiFetch;
+	}));
+
+// \0wp-global:wp.blocks
+	var require__wp_global_wp$13 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+		module.exports = window.wp.blocks;
+	}));
+
+// \0wp-global:wp.i18n
+	var require__wp_global_wp$12 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+		module.exports = window.wp.i18n;
 	}));
 
 // node_modules/.store/lib0@0.2.121-OngVLB59ZNp-piqK2-X-GQ/node_modules/lib0/map.js
@@ -12509,7 +12626,7 @@
 	}
 
 // \0wp-global:wp.hooks
-	var require__wp_global_wp$13 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+	var require__wp_global_wp$11 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 		module.exports = window.wp.hooks;
 	}));
 
@@ -12625,7 +12742,7 @@
 	};
 
 // packages/sync/build-module/providers/http-polling/config.mjs
-	var import__wp_global_wp$17 = require__wp_global_wp$13();
+	var import__wp_global_wp$17 = require__wp_global_wp$11();
 	const ERROR_RETRY_DELAYS_SOLO_MS = [
 		2e3,
 		4e3,
@@ -15395,152 +15512,15 @@
 		}
 	};
 
-// \0wp-global:wp.warning
-	var require__wp_global_wp$12 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
-		module.exports = window.wp.warning;
-	}));
-
-// packages/core-data/build-module/entity-sync.mjs
-	var import__wp_global_wp$15 = /* @__PURE__ */ __toESM(require__wp_global_wp$12(), 1);
-	let registeredManager;
-	/**
-	* Registers the entity sync manager. Only one can be active. The first
-	* registration wins: a later call with a different manager is ignored and
-	* warns in development. To swap managers, unregister the current one first.
-	*
-	* @param manager The manager to register.
-	* @return A function that unregisters this manager. When the registration
-	*         was ignored because another manager is active, it does nothing.
-	*/
-	function registerEntitySyncManager(manager) {
-		if (registeredManager && registeredManager !== manager) {
-			(0, import__wp_global_wp$15.default)("registerEntitySyncManager: an entity sync manager is already registered. The new manager was ignored.");
-			return () => {};
-		}
-		registeredManager = manager;
-		return () => {
-			if (registeredManager === manager) registeredManager = void 0;
-		};
-	}
-	/**
-	* Returns the registered entity sync manager, if any.
-	*
-	* @return The manager, or undefined when none is registered.
-	*/
-	function getEntitySyncManager() {
-		return registeredManager;
-	}
-
-// node_modules/.store/tslib@2.8.1-LT-dxu1EkVy7OUDyVf5glQ/node_modules/tslib/tslib.es6.mjs
-	var __assign = function() {
-		__assign = Object.assign || function __assign(t) {
-			for (var s, i = 1, n = arguments.length; i < n; i++) {
-				s = arguments[i];
-				for (var p in s) if (Object.prototype.hasOwnProperty.call(s, p)) t[p] = s[p];
-			}
-			return t;
-		};
-		return __assign.apply(this, arguments);
-	};
-
-// node_modules/.store/lower-case@2.0.2-5YZP5nczP5_f_8Vt5KBPjA/node_modules/lower-case/dist.es2015/index.js
-/**
-	* Lower case as a function.
-	*/
-	function lowerCase(str) {
-		return str.toLowerCase();
-	}
-
-// node_modules/.store/no-case@3.0.4-R4Hzt6qn-erEsTak7ojDpg/node_modules/no-case/dist.es2015/index.js
-	var DEFAULT_SPLIT_REGEXP = [/([a-z0-9])([A-Z])/g, /([A-Z])([A-Z][a-z])/g];
-	var DEFAULT_STRIP_REGEXP = /[^A-Z0-9]+/gi;
-	/**
-	* Normalize the string into something other libraries can manipulate easier.
-	*/
-	function noCase(input, options) {
-		if (options === void 0) options = {};
-		var _a = options.splitRegexp, splitRegexp = _a === void 0 ? DEFAULT_SPLIT_REGEXP : _a, _b = options.stripRegexp, stripRegexp = _b === void 0 ? DEFAULT_STRIP_REGEXP : _b, _c = options.transform, transform = _c === void 0 ? lowerCase : _c, _d = options.delimiter, delimiter = _d === void 0 ? " " : _d;
-		var result = replace(replace(input, splitRegexp, "$1\0$2"), stripRegexp, "\0");
-		var start = 0;
-		var end = result.length;
-		while (result.charAt(start) === "\0") start++;
-		while (result.charAt(end - 1) === "\0") end--;
-		return result.slice(start, end).split("\0").map(transform).join(delimiter);
-	}
-	/**
-	* Replace `re` in the input string with the replacement value.
-	*/
-	function replace(input, re, value) {
-		if (re instanceof RegExp) return input.replace(re, value);
-		return re.reduce(function(input, re) {
-			return input.replace(re, value);
-		}, input);
-	}
-
-// node_modules/.store/pascal-case@3.1.2-khtSA9hpCTEVLYfMgyRdoA/node_modules/pascal-case/dist.es2015/index.js
-	function pascalCaseTransform(input, index) {
-		var firstChar = input.charAt(0);
-		var lowerChars = input.substr(1).toLowerCase();
-		if (index > 0 && firstChar >= "0" && firstChar <= "9") return "_" + firstChar + lowerChars;
-		return "" + firstChar.toUpperCase() + lowerChars;
-	}
-	function pascalCase(input, options) {
-		if (options === void 0) options = {};
-		return noCase(input, __assign({
-			delimiter: "",
-			transform: pascalCaseTransform
-		}, options));
-	}
-
-// node_modules/.store/camel-case@4.1.2-5Gz5buNb7xjdcDcS4uJ7xw/node_modules/camel-case/dist.es2015/index.js
-	function camelCaseTransform(input, index) {
-		if (index === 0) return input.toLowerCase();
-		return pascalCaseTransform(input, index);
-	}
-	function camelCase(input, options) {
-		if (options === void 0) options = {};
-		return pascalCase(input, __assign({ transform: camelCaseTransform }, options));
-	}
-
-// node_modules/.store/upper-case-first@2.0.2-gj8G2jcL821LJ7crhULHjQ/node_modules/upper-case-first/dist.es2015/index.js
-/**
-	* Upper case the first character of an input string.
-	*/
-	function upperCaseFirst(input) {
-		return input.charAt(0).toUpperCase() + input.substr(1);
-	}
-
-// node_modules/.store/capital-case@1.0.4-EVMMP2kRcoYmFbV1LUR_-w/node_modules/capital-case/dist.es2015/index.js
-	function capitalCaseTransform(input) {
-		return upperCaseFirst(input.toLowerCase());
-	}
-	function capitalCase(input, options) {
-		if (options === void 0) options = {};
-		return noCase(input, __assign({
-			delimiter: " ",
-			transform: capitalCaseTransform
-		}, options));
-	}
-
-// \0wp-global:wp.blocks
-	var require__wp_global_wp$11 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
-		module.exports = window.wp.blocks;
-	}));
-
-// \0wp-global:wp.i18n
-	var require__wp_global_wp$10 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
-		module.exports = window.wp.i18n;
-	}));
-
 // \0wp-global:wp.blockEditor
-	var require__wp_global_wp$9 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+	var require__wp_global_wp$10 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 		module.exports = window.wp.blockEditor;
 	}));
 
 // packages/core-data/build-module/awareness/config.mjs
-	var import__wp_global_wp$10 = require__wp_global_wp$11();
-	var import__wp_global_wp$9 = require__wp_global_wp$10();
-	var import__wp_global_wp$12 = require__wp_global_wp$9();
+	var import__wp_global_wp$10 = require__wp_global_wp$13();
+	var import__wp_global_wp$9 = require__wp_global_wp$12();
+	var import__wp_global_wp$13 = require__wp_global_wp$10();
 	/**
 	* Delay in milliseconds before removing a collaborator from presence indicators.
 	*/
@@ -15881,7 +15861,7 @@
 		async setCurrentCollaboratorInfo() {
 			let currentUser;
 			try {
-				currentUser = await (0, import__wp_global_wp$14.resolveSelect)(STORE_NAME).getCurrentUser();
+				currentUser = await (0, import__wp_global_wp$15.resolveSelect)(STORE_NAME).getCurrentUser();
 			} catch {}
 			this.setLocalStateField("collaboratorInfo", generateCollaboratorInfo(currentUser, this.clientID));
 		}
@@ -15892,13 +15872,13 @@
 	};
 
 // \0wp-global:wp.privateApis
-	var require__wp_global_wp$8 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+	var require__wp_global_wp$9 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 		module.exports = window.wp.privateApis;
 	}));
 
 // packages/core-data/build-module/lock-unlock.mjs
-	var import__wp_global_wp$13 = require__wp_global_wp$8();
-	const { lock, unlock } = (0, import__wp_global_wp$13.__dangerousOptInToUnstableAPIsOnlyForCoreModules)("I acknowledge private features are not for use in themes or plugins and doing so will break in the next version of WordPress.", "@wordpress/core-data");
+	var import__wp_global_wp$14 = require__wp_global_wp$9();
+	const { lock, unlock } = (0, import__wp_global_wp$14.__dangerousOptInToUnstableAPIsOnlyForCoreModules)("I acknowledge private features are not for use in themes or plugins and doing so will break in the next version of WordPress.", "@wordpress/core-data");
 
 // packages/core-data/build-module/awareness/block-lookup.mjs
 /**
@@ -15982,648 +15962,53 @@
 	* @return The blocks that correspond to the Yjs document root.
 	*/
 	function usePostContentBlocks() {
-		return (0, import__wp_global_wp$14.useSelect)((select) => {
-			const { getBlocksByName, getClientIdsTree } = unlock(select(import__wp_global_wp$12.store));
+		return (0, import__wp_global_wp$15.useSelect)((select) => {
+			const { getBlocksByName, getClientIdsTree } = unlock(select(import__wp_global_wp$13.store));
 			const [postContentClientId] = getBlocksByName("core/post-content");
 			return getClientIdsTree(postContentClientId ?? "");
 		}, []);
 	}
 
 // \0wp-global:wp.richText
-	var require__wp_global_wp$7 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+	var require__wp_global_wp$8 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 		module.exports = window.wp.richText;
 	}));
 
-// packages/core-data/build-module/utils/crdt-utils.mjs
-	var import__wp_global_wp$11 = require__wp_global_wp$7();
-	/**
-	* Get or create a root-level Map for the given Y.Doc. Use this instead of
-	* doc.getMap() for additional type safety.
-	*
-	* @param doc Y.Doc
-	* @param key Map key
-	*/
-	function getRootMap(doc, key) {
-		return doc.getMap(key);
-	}
-	/**
-	* Create a new Y.Map (provided with YMapWrap type), optionally initialized with
-	* data. Use this instead of `new Y.Map()` for additional type safety.
-	*
-	* @param partial Partial data to initialize the map with.
-	*/
-	function createYMap(partial = {}) {
-		return new YMap(Object.entries(partial));
-	}
-	/**
-	* Type guard to check if a value is a Y.Map without losing type information.
-	*
-	* @param value Value to check.
-	*/
-	function isYMap(value) {
-		return value instanceof YMap;
-	}
-	/**
-	* Type guard that narrows `unknown` to `Record< string, unknown >`.
-	*
-	* @param value Value to check.
-	* @return True if `value` is a non-null, non-array object.
-	*/
-	function isRecord(value) {
-		return !!value && typeof value === "object" && !Array.isArray(value);
-	}
-	/**
-	* Brand a number as an offset into a RichText’s text content.
-	*
-	* @param offset The rich-text offset to brand.
-	* @return The branded rich-text offset.
-	*/
-	function asRichTextOffset(offset) {
-		return offset;
-	}
-	/**
-	* Brand a number as a string index into serialized HTML.
-	*
-	* @param index The HTML string index to brand.
-	* @return The branded HTML string index.
-	*/
-	function asHtmlStringIndex(index) {
-		return index;
-	}
-	/**
-	* Resolve a selection attribute key to a Y.Text value.
-	*
-	* RichText identifiers are normally top-level block attribute keys, but nested
-	* rich-text fields can provide a dot path such as `body.0.cells.0.content`.
-	*
-	* @param attributes   The block attributes map.
-	* @param attributeKey The top-level attribute key or nested attribute path.
-	* @return The matching Y.Text, or null if the path is not a rich-text field.
-	*/
-	function getYTextByAttributeKey(attributes, attributeKey) {
-		const directValue = attributes.get(attributeKey);
-		if (directValue instanceof YText) return directValue;
-		let value = attributes;
-		for (const pathPart of attributeKey.split(".")) if (value instanceof YMap) value = value.get(pathPart);
-		else if (value instanceof YArray) {
-			const index = Number.parseInt(pathPart, 10);
-			if (!Number.isSafeInteger(index) || index < 0 || index.toString() !== pathPart) return null;
-			value = value.get(index);
-		} else return null;
-		return value instanceof YText ? value : null;
-	}
-	/**
-	* Given a block ID and a Y.Doc, find the block in the document.
-	*
-	* @param blockId The block ID to find
-	* @param ydoc    The Y.Doc to find the block in
-	* @return The block, or null if the block is not found
-	*/
-	function findBlockByClientIdInDoc(blockId, ydoc) {
-		const blocks = getRootMap(ydoc, CRDT_RECORD_MAP_KEY).get("blocks");
-		if (!(blocks instanceof YArray)) return null;
-		return findBlockByClientIdInBlocks(blockId, blocks);
-	}
-	const MARKER_START = 57344;
-	/**
-	* Pick a marker character that does not appear in `text`. Returns the marker
-	* or `null` if all candidates are present (extremely unlikely in practice).
-	*
-	* @param text The string to check for existing marker characters.
-	*/
-	function pickMarker(text) {
-		for (let code = MARKER_START; code < 57360; code++) {
-			const candidate = String.fromCharCode(code);
-			if (!text.includes(candidate)) return candidate;
-		}
-		return null;
-	}
-	/**
-	* Convert an HTML character index (counting tag characters) to a rich-text
-	* offset (counting only text characters). Used on read paths where Y.Text
-	* resolves to an HTML index but the block editor expects a text offset.
-	*
-	* @param html      The full HTML string from Y.Text.
-	* @param htmlIndex The HTML character index.
-	* @return The corresponding rich-text offset.
-	*/
-	function htmlIndexToRichTextOffset(html, htmlIndex) {
-		if (!html.includes("<") && !html.includes("&")) return asRichTextOffset(htmlIndex);
-		const marker = pickMarker(html);
-		if (!marker) return asRichTextOffset(htmlIndex);
-		const withMarker = html.slice(0, htmlIndex) + marker + html.slice(htmlIndex);
-		const markerPos = (0, import__wp_global_wp$11.create)({ html: withMarker }).text.indexOf(marker);
-		return asRichTextOffset(markerPos === -1 ? htmlIndex : markerPos);
-	}
-	/**
-	* Convert a rich-text offset (counting only text characters) to an HTML
-	* character index (counting tag characters). Used on write paths where the
-	* block editor provides a text offset but Y.Text expects an HTML index.
-	*
-	* @param html           The full HTML string from Y.Text.
-	* @param richTextOffset The rich-text text offset.
-	* @return The corresponding HTML character index.
-	*/
-	function richTextOffsetToHtmlIndex(html, richTextOffset) {
-		if (!html.includes("<") && !html.includes("&")) return asHtmlStringIndex(richTextOffset);
-		const marker = pickMarker(html);
-		if (!marker) return asHtmlStringIndex(richTextOffset);
-		const value = (0, import__wp_global_wp$11.create)({ html });
-		const markerValue = (0, import__wp_global_wp$11.create)({ text: marker });
-		if (value.formats[richTextOffset]) markerValue.formats[0] = value.formats[richTextOffset];
-		const withMarker = (0, import__wp_global_wp$11.insert)(value, markerValue, richTextOffset, richTextOffset);
-		const markerIndex = (0, import__wp_global_wp$11.toHTMLString)({ value: withMarker }).indexOf(marker);
-		return asHtmlStringIndex(markerIndex === -1 ? richTextOffset : markerIndex);
-	}
-	function findBlockByClientIdInBlocks(blockId, blocks) {
-		for (const block of blocks) {
-			if (block.get("clientId") === blockId) return block;
-			const innerBlocks = block.get("innerBlocks");
-			if (innerBlocks && innerBlocks.length > 0) {
-				const innerBlock = findBlockByClientIdInBlocks(blockId, innerBlocks);
-				if (innerBlock) return innerBlock;
-			}
-		}
-		return null;
-	}
-	/**
-	* Split an HTML string so that tags, comments, and character entities are
-	* each one token. All other text is split into single code points.
-	*
-	* @param html The HTML string to split.
-	* @return The list of tokens.
-	*/
-	function tokenizeHtml(html) {
-		return html.match(/<!--[\s\S]*?-->|<\/?[a-zA-Z][a-zA-Z0-9:-]*(?:"[^"]*"|'[^']*'|[^'">])*>|&[a-zA-Z0-9#]+;|[\s\S]/gu) ?? [];
-	}
-	/**
-	* Split an opening HTML tag into its name, each attribute, and the closing
-	* bracket. Anything that is not an opening tag is returned whole.
-	*
-	* `<a href="x" target="_blank">` becomes `<a`, ` href="x"`, ` target="_blank"`, `>`.
-	*
-	* @param token One token from `tokenizeHtml`.
-	* @return The parts of the token.
-	*/
-	function splitHtmlTag(token) {
-		if (!/^<[a-zA-Z]/.test(token)) return [token];
-		return token.match(/^<[a-zA-Z][a-zA-Z0-9:-]*|\s+[^\s"'>=/]+(?:\s*=\s*(?:"[^"]*"|'[^']*'|[^\s"'>]+))?|[\s\S]/gu) ?? [token];
-	}
+// \0wp-global:wp.warning
+	var require__wp_global_wp$7 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+		module.exports = window.wp.warning;
+	}));
 
-// packages/core-data/build-module/utils/crdt-user-selections.mjs
-/**
-	* The type of selection.
-	*/
-	let SelectionType = /* @__PURE__ */ function(SelectionType) {
-		SelectionType["None"] = "none";
-		SelectionType["Cursor"] = "cursor";
-		SelectionType["SelectionInOneBlock"] = "selection-in-one-block";
-		SelectionType["SelectionInMultipleBlocks"] = "selection-in-multiple-blocks";
-		SelectionType["WholeBlock"] = "whole-block";
-		return SelectionType;
-	}({});
+// packages/core-data/build-module/entity-sync.mjs
+	var import__wp_global_wp$11 = require__wp_global_wp$8();
+	var import__wp_global_wp$12 = /* @__PURE__ */ __toESM(require__wp_global_wp$7(), 1);
+	let registeredManager;
 	/**
-	* The direction of a text selection, indicating where the caret sits.
-	*/
-	let SelectionDirection = /* @__PURE__ */ function(SelectionDirection) {
-		/** The caret is at the end of the selection (default / left-to-right). */
-		SelectionDirection["Forward"] = "f";
-		/** The caret is at the start of the selection (right-to-left). */
-		SelectionDirection["Backward"] = "b";
-		return SelectionDirection;
-	}({});
-	/**
-	* Converts WordPress block editor selection to a SelectionState.
+	* Registers the entity sync manager. Only one can be active. The first
+	* registration wins: a later call with a different manager is ignored and
+	* warns in development. To swap managers, unregister the current one first.
 	*
-	* Uses getBlockPathForLocalClientId to locate blocks in the Yjs document by
-	* their tree position (index path) rather than clientId, since clientIds may
-	* differ between the block-editor store and the Yjs document (e.g. in "Show
-	* Template" mode).
-	*
-	* @param selectionStart             - The start position of the selection
-	* @param selectionEnd               - The end position of the selection
-	* @param yDoc                       - The Yjs document
-	* @param options                    - Optional parameters
-	* @param options.selectionDirection - The direction of the selection (forward or backward)
-	* @return The SelectionState
+	* @param manager The manager to register.
+	* @return A function that unregisters this manager. When the registration
+	*         was ignored because another manager is active, it does nothing.
 	*/
-	function getSelectionState(selectionStart, selectionEnd, yDoc, options) {
-		const { selectionDirection } = options ?? {};
-		const yBlocks = getRootMap(yDoc, CRDT_RECORD_MAP_KEY).get("blocks");
-		const isSelectionEmpty = Object.keys(selectionStart).length === 0;
-		const noSelection = { type: "none" };
-		if (isSelectionEmpty || !yBlocks) return noSelection;
-		const isSelectionInOneBlock = selectionStart.clientId === selectionEnd.clientId;
-		const isCursorOnly = isSelectionInOneBlock && selectionStart.offset === selectionEnd.offset;
-		if (isSelectionInOneBlock && selectionStart.offset === void 0 && selectionEnd.offset === void 0) {
-			const path = getBlockPathForLocalClientId(selectionStart.clientId);
-			const blockPosition = path ? createRelativePositionForBlockPath(path, yBlocks) : null;
-			if (!blockPosition) return noSelection;
-			return {
-				type: "whole-block",
-				blockPosition
-			};
-		} else if (isCursorOnly) {
-			const cursorPosition = getCursorPosition(selectionStart, yBlocks);
-			if (!cursorPosition) return noSelection;
-			return {
-				type: "cursor",
-				cursorPosition
-			};
-		} else if (isSelectionInOneBlock) {
-			const cursorStartPosition = getCursorPosition(selectionStart, yBlocks);
-			const cursorEndPosition = getCursorPosition(selectionEnd, yBlocks);
-			if (!cursorStartPosition || !cursorEndPosition) return noSelection;
-			return {
-				type: "selection-in-one-block",
-				cursorStartPosition,
-				cursorEndPosition,
-				selectionDirection
-			};
+	function registerEntitySyncManager(manager) {
+		if (registeredManager && registeredManager !== manager) {
+			(0, import__wp_global_wp$12.default)("registerEntitySyncManager: an entity sync manager is already registered. The new manager was ignored.");
+			return () => {};
 		}
-		const startEndpoint = getSelectionEndpoint(selectionStart, yBlocks);
-		const endEndpoint = getSelectionEndpoint(selectionEnd, yBlocks);
-		if (!startEndpoint || !endEndpoint) return noSelection;
-		return {
-			type: "selection-in-multiple-blocks",
-			startEndpoint,
-			endEndpoint,
-			selectionDirection
+		registeredManager = manager;
+		return () => {
+			if (registeredManager === manager) registeredManager = void 0;
 		};
 	}
 	/**
-	* Get the cursor position from a selection.
+	* Returns the registered entity sync manager, if any.
 	*
-	* @param selection - The selection.
-	* @param blocks    - The blocks to search through.
-	* @return The cursor position, or null if not found.
+	* @return The manager, or undefined when none is registered.
 	*/
-	function getCursorPosition(selection, blocks) {
-		const path = getBlockPathForLocalClientId(selection.clientId);
-		const block = path ? findBlockByPath(path, blocks) : null;
-		if (!block || !selection.attributeKey || void 0 === selection.offset) return null;
-		const attributes = block.get("attributes");
-		const currentYText = attributes ? getYTextByAttributeKey(attributes, selection.attributeKey) : null;
-		if (!(currentYText instanceof YText)) return null;
-		return {
-			relativePosition: createRelativePositionFromTypeIndex(currentYText, richTextOffsetToHtmlIndex(currentYText.toString(), asRichTextOffset(selection.offset))),
-			absoluteOffset: selection.offset,
-			attributeKey: selection.attributeKey
-		};
-	}
-	/**
-	* Build a SelectionEndpoint for one side of a multi-block selection.
-	*
-	* WHY two shapes: Yjs relative positions must be anchored to the right node
-	* type. If the block has a RichText field with a known character offset, we
-	* anchor to a Y.Text position (CursorEndpoint) so the cursor survives
-	* concurrent text edits. If there is no text offset (whole-block selection,
-	* or a block type with no RichText), we anchor to the block's index slot in
-	* its parent Y.Array (WholeBlockEndpoint) so it survives block insertions and
-	* deletions above or below it.
-	*
-	* @param selection - The WPBlockSelection for this side.
-	* @param blocks    - The root-level Yjs blocks array.
-	* @return A SelectionEndpoint, or null if the block cannot be located in Yjs.
-	*/
-	function getSelectionEndpoint(selection, blocks) {
-		const cursorPosition = getCursorPosition(selection, blocks);
-		if (cursorPosition) return {
-			type: "cursor",
-			cursorPosition
-		};
-		const path = getBlockPathForLocalClientId(selection.clientId);
-		const blockPosition = path ? createRelativePositionForBlockPath(path, blocks) : null;
-		if (blockPosition) return {
-			type: "whole-block",
-			blockPosition
-		};
-		return null;
-	}
-	/**
-	* Resolves a local block-editor clientId to its index path relative to the
-	* post content blocks. This allows finding the corresponding block in the Yjs
-	* document even when clientIds differ (e.g. in "Show Template" mode where
-	* blocks are cloned).
-	*
-	* In template mode, the block tree includes template parts and wrapper blocks
-	* around a core/post-content block. The Yjs document only contains the post
-	* content blocks, so we stop the upward walk when the parent is
-	* core/post-content (its inner blocks correspond to the Yjs root blocks).
-	*
-	* @param clientId - The local block-editor clientId to resolve.
-	* @return The index path from root, or null if not resolvable.
-	*/
-	function getBlockPathForLocalClientId(clientId) {
-		const { getBlockIndex, getBlockRootClientId, getBlockName } = (0, import__wp_global_wp$14.select)(import__wp_global_wp$12.store);
-		const path = [];
-		let current = clientId;
-		while (current) {
-			const index = getBlockIndex(current);
-			if (index === -1) return null;
-			path.unshift(index);
-			const parent = getBlockRootClientId(current);
-			if (!parent) break;
-			if (getBlockName(parent) === "core/post-content") break;
-			current = parent;
-		}
-		return path.length > 0 ? path : null;
-	}
-	/**
-	* Find a block by navigating a tree index path in the Yjs block hierarchy.
-	*
-	* @param path   - The index path, e.g. [0, 1] for blocks[0].innerBlocks[1].
-	* @param blocks - The root-level Yjs blocks array.
-	* @return The block Y.Map if found, null otherwise.
-	*/
-	function findBlockByPath(path, blocks) {
-		let currentBlocks = blocks;
-		for (let i = 0; i < path.length; i++) {
-			if (path[i] >= currentBlocks.length) return null;
-			const block = currentBlocks.get(path[i]);
-			if (!block) return null;
-			if (i === path.length - 1) return block;
-			currentBlocks = block.get("innerBlocks") ?? new YArray();
-		}
-		return null;
-	}
-	/**
-	* Create a Y.RelativePosition for a block by navigating a tree index path.
-	*
-	* @param path   - The index path, e.g. [0, 1] for blocks[0].innerBlocks[1].
-	* @param blocks - The root-level Yjs blocks array.
-	* @return A Y.RelativePosition for the block, or null if the path is invalid.
-	*/
-	function createRelativePositionForBlockPath(path, blocks) {
-		let currentBlocks = blocks;
-		for (let i = 0; i < path.length; i++) {
-			if (path[i] >= currentBlocks.length) return null;
-			if (i === path.length - 1) return createRelativePositionFromTypeIndex(currentBlocks, path[i]);
-			currentBlocks = currentBlocks.get(path[i])?.get("innerBlocks") ?? new YArray();
-		}
-		return null;
-	}
-	/**
-	* Check if two selection states are equal.
-	*
-	* @param selection1 - The first selection state.
-	* @param selection2 - The second selection state.
-	* @return True if the selection states are equal, false otherwise.
-	*/
-	function areSelectionsStatesEqual(selection1, selection2) {
-		if (selection1.type !== selection2.type) return false;
-		switch (selection1.type) {
-			case "none": return true;
-			case "cursor": return areCursorPositionsEqual(selection1.cursorPosition, selection2.cursorPosition);
-			case "selection-in-one-block": return areCursorPositionsEqual(selection1.cursorStartPosition, selection2.cursorStartPosition) && areCursorPositionsEqual(selection1.cursorEndPosition, selection2.cursorEndPosition) && selection1.selectionDirection === selection2.selectionDirection;
-			case "selection-in-multiple-blocks": return areEndpointsEqual(selection1.startEndpoint, selection2.startEndpoint) && areEndpointsEqual(selection1.endEndpoint, selection2.endEndpoint) && selection1.selectionDirection === selection2.selectionDirection;
-			case "whole-block": return compareRelativePositions(selection1.blockPosition, selection2.blockPosition);
-			default: return false;
-		}
-	}
-	/**
-	* Check if two SelectionEndpoints are equal.
-	*
-	* Endpoints of different kinds (cursor vs whole-block) are never equal.
-	*
-	* @param ep1 - First endpoint.
-	* @param ep2 - Second endpoint.
-	* @return True if the endpoints represent the same position.
-	*/
-	function areEndpointsEqual(ep1, ep2) {
-		if (ep1.type !== ep2.type) return false;
-		if (ep1.type === "cursor" && ep2.type === "cursor") return areCursorPositionsEqual(ep1.cursorPosition, ep2.cursorPosition);
-		return compareRelativePositions(ep1.blockPosition, ep2.blockPosition);
-	}
-	/**
-	* Check if two cursor positions are equal.
-	*
-	* @param cursorPosition1 - The first cursor position.
-	* @param cursorPosition2 - The second cursor position.
-	* @return True if the cursor positions are equal, false otherwise.
-	*/
-	function areCursorPositionsEqual(cursorPosition1, cursorPosition2) {
-		const isRelativePositionEqual = compareRelativePositions(cursorPosition1.relativePosition, cursorPosition2.relativePosition);
-		const isAbsoluteOffsetEqual = cursorPosition1.absoluteOffset === cursorPosition2.absoluteOffset;
-		return isRelativePositionEqual && isAbsoluteOffsetEqual;
-	}
-
-// packages/core-data/build-module/awareness/post-editor-awareness.mjs
-	var PostEditorAwareness = class extends BaseAwarenessState {
-		kind;
-		name;
-		postId;
-		equalityFieldChecks = {
-			...baseEqualityFieldChecks,
-			editorState: this.areEditorStatesEqual
-		};
-		constructor(doc, kind, name, postId) {
-			super(doc);
-			this.kind = kind;
-			this.name = name;
-			this.postId = postId;
-		}
-		onSetUp() {
-			super.onSetUp();
-			this.subscribeToCollaboratorSelectionChanges();
-		}
-		/**
-		* Subscribe to collaborator selection changes and update the selection state.
-		*/
-		subscribeToCollaboratorSelectionChanges() {
-			const { getSelectionStart, getSelectionEnd, getSelectedBlocksInitialCaretPosition } = (0, import__wp_global_wp$14.select)(import__wp_global_wp$12.store);
-			let selectionStart = getSelectionStart();
-			let selectionEnd = getSelectionEnd();
-			let localCursorTimeout = null;
-			let selectionBeforeDebounce = null;
-			(0, import__wp_global_wp$14.subscribe)(() => {
-				const newSelectionStart = getSelectionStart();
-				const newSelectionEnd = getSelectionEnd();
-				if (newSelectionStart === selectionStart && newSelectionEnd === selectionEnd) return;
-				if (!selectionBeforeDebounce) selectionBeforeDebounce = {
-					start: selectionStart,
-					end: selectionEnd
-				};
-				selectionStart = newSelectionStart;
-				selectionEnd = newSelectionEnd;
-				const initialPosition = getSelectedBlocksInitialCaretPosition();
-				this.updateSelectionInEntityRecord(selectionStart, selectionEnd, initialPosition);
-				if (localCursorTimeout) clearTimeout(localCursorTimeout);
-				localCursorTimeout = setTimeout(() => {
-					const selectionStateOptions = {};
-					if (selectionBeforeDebounce) {
-						selectionStateOptions.selectionDirection = detectSelectionDirection(selectionBeforeDebounce.start, selectionBeforeDebounce.end, selectionStart, selectionEnd);
-						selectionBeforeDebounce = null;
-					}
-					const selectionState = getSelectionState(selectionStart, selectionEnd, this.doc, selectionStateOptions);
-					this.setThrottledLocalStateField("editorState", { selection: selectionState }, 100);
-				}, 5);
-			});
-		}
-		/**
-		* Update the entity record with the current collaborator's selection.
-		*
-		* @param selectionStart  - The start position of the selection.
-		* @param selectionEnd    - The end position of the selection.
-		* @param initialPosition - The initial position of the selection.
-		*/
-		async updateSelectionInEntityRecord(selectionStart, selectionEnd, initialPosition) {
-			const edits = { selection: {
-				selectionStart,
-				selectionEnd,
-				initialPosition
-			} };
-			(0, import__wp_global_wp$14.dispatch)(STORE_NAME).editEntityRecord(this.kind, this.name, this.postId, edits, { undoIgnore: true });
-		}
-		/**
-		* Check if two editor states are equal.
-		*
-		* @param state1 - The first editor state.
-		* @param state2 - The second editor state.
-		* @return True if the editor states are equal, false otherwise.
-		*/
-		areEditorStatesEqual(state1, state2) {
-			if (!state1 || !state2) return state1 === state2;
-			if (!state1.selection || !state2.selection) return state1.selection === state2.selection;
-			return areSelectionsStatesEqual(state1.selection, state2.selection);
-		}
-		/**
-		* Resolve a selection state to a text index and block client ID.
-		*
-		* For text-based selections, navigates up from the resolved Y.Text via
-		* AbstractType.parent to find the containing block, then resolves the
-		* local clientId via the block's tree path.
-		* For WholeBlock selections, resolves the block's relative position and
-		* then finds the local clientId via tree path.
-		*
-		* Tree-path resolution is used instead of reading the clientId directly
-		* from the Yjs block because the local block-editor store may use different
-		* clientIds (e.g. in "Show Template" mode where blocks are cloned).
-		*
-		* @param selection - The selection state.
-		* @param blocks    - The tree of block-editor store post content blocks.
-		* @return The rich-text offset and block client ID, or nulls if not resolvable.
-		*/
-		convertSelectionStateToAbsolute(selection, blocks) {
-			if (selection.type === SelectionType.None) return {
-				richTextOffset: null,
-				localClientId: null,
-				attributeKey: null
-			};
-			if (selection.type === SelectionType.WholeBlock) {
-				const absolutePos = createAbsolutePositionFromRelativePosition(selection.blockPosition, this.doc);
-				let localClientId = null;
-				if (absolutePos && absolutePos.type instanceof YArray) {
-					const block = absolutePos.type.get(absolutePos.index);
-					if (block instanceof YMap) {
-						const path = getBlockPathInYdoc(block);
-						localClientId = path ? resolveBlockClientIdByPath(path, blocks) : null;
-					}
-				}
-				return {
-					richTextOffset: null,
-					localClientId,
-					attributeKey: null
-				};
-			}
-			if (selection.type === SelectionType.SelectionInMultipleBlocks) return {
-				richTextOffset: null,
-				localClientId: null,
-				attributeKey: null
-			};
-			const cursorPos = "cursorPosition" in selection ? selection.cursorPosition : selection.cursorStartPosition;
-			const absolutePosition = createAbsolutePositionFromRelativePosition(cursorPos.relativePosition, this.doc);
-			if (!absolutePosition) return {
-				richTextOffset: null,
-				localClientId: null,
-				attributeKey: null
-			};
-			const yType = getContainingBlockYMap(absolutePosition.type);
-			const path = yType ? getBlockPathInYdoc(yType) : null;
-			const localClientId = path ? resolveBlockClientIdByPath(path, blocks) : null;
-			return {
-				richTextOffset: htmlIndexToRichTextOffset(absolutePosition.type.toString(), asHtmlStringIndex(absolutePosition.index)),
-				localClientId,
-				attributeKey: cursorPos.attributeKey ?? null
-			};
-		}
-		/**
-		* Type guard to check if a struct is a Y.Item (not Y.GC)
-		* @param struct - The struct to check.
-		* @return True if the struct is a Y.Item, false otherwise.
-		*/
-		isYItem(struct) {
-			return "content" in struct;
-		}
-		/**
-		* Get data for debugging, using the awareness state.
-		*
-		* @return {YDocDebugData} The debug data.
-		*/
-		getDebugData() {
-			const ydoc = this.doc;
-			const docData = Object.fromEntries(Array.from(ydoc.share, ([key, value]) => [key, value.toJSON()]));
-			const collaboratorMapData = new Map(Array.from(this.getSeenStates().entries()).filter(([, collaboratorState]) => isCollaboratorInfo(collaboratorState.collaboratorInfo)).map(([clientId, collaboratorState]) => [String(clientId), {
-				name: collaboratorState.collaboratorInfo.name,
-				wpUserId: collaboratorState.collaboratorInfo.id
-			}]));
-			const serializableClientItems = {};
-			ydoc.store.clients.forEach((structs, clientId) => {
-				const items = structs.filter(this.isYItem);
-				serializableClientItems[clientId] = items.map((item) => {
-					const { left, right, ...rest } = item;
-					return {
-						...rest,
-						left: left ? {
-							id: left.id,
-							length: left.length,
-							origin: left.origin,
-							content: left.content
-						} : null,
-						right: right ? {
-							id: right.id,
-							length: right.length,
-							origin: right.origin,
-							content: right.content
-						} : null
-					};
-				});
-			});
-			return {
-				doc: docData,
-				clients: serializableClientItems,
-				collaboratorMap: Object.fromEntries(collaboratorMapData)
-			};
-		}
-	};
-	/**
-	* Detect the direction of a selection change by comparing old and new edges.
-	*
-	* When the user extends a selection backward (e.g. Shift+Left), the
-	* selectionStart edge moves while selectionEnd stays fixed, so the caret
-	* is at the start.  The reverse is true for forward extension.
-	*
-	* @param prevStart - The previous selectionStart.
-	* @param prevEnd   - The previous selectionEnd.
-	* @param newStart  - The new selectionStart.
-	* @param newEnd    - The new selectionEnd.
-	* @return The detected direction, defaulting to Forward when indeterminate.
-	*/
-	function detectSelectionDirection(prevStart, prevEnd, newStart, newEnd) {
-		const startMoved = !areBlockSelectionsEqual(prevStart, newStart);
-		const endMoved = !areBlockSelectionsEqual(prevEnd, newEnd);
-		if (startMoved && !endMoved) return SelectionDirection.Backward;
-		return SelectionDirection.Forward;
-	}
-	/**
-	* Compare two WPBlockSelection objects by value.
-	*
-	* @param a - First selection.
-	* @param b - Second selection.
-	* @return True if all fields are equal.
-	*/
-	function areBlockSelectionsEqual(a, b) {
-		return a.clientId === b.clientId && a.attributeKey === b.attributeKey && a.offset === b.offset;
+	function getEntitySyncManager() {
+		return registeredManager;
 	}
 
 // node_modules/.store/uuid@14.0.3-Dzs7i5vKPXCL1wEiZo96Dg/node_modules/uuid/dist/stringify.js
@@ -17764,8 +17149,8 @@
 	function restoreSelection(selectionHistory, ydoc) {
 		const selectionToRestore = findSelectionFromHistory(ydoc, selectionHistory);
 		if (selectionToRestore === null) return;
-		const { getBlock } = (0, import__wp_global_wp$14.select)(import__wp_global_wp$12.store);
-		const { resetSelection } = (0, import__wp_global_wp$14.dispatch)(import__wp_global_wp$12.store);
+		const { getBlock } = (0, import__wp_global_wp$15.select)(import__wp_global_wp$13.store);
+		const { resetSelection } = (0, import__wp_global_wp$15.dispatch)(import__wp_global_wp$13.store);
 		const { selectionStart, selectionEnd } = selectionToRestore;
 		if (selectionStart.clientId === selectionEnd.clientId) {
 			const block = getBlock(selectionStart.clientId);
@@ -18042,6 +17427,894 @@
 			return;
 		}
 		if (haveValuesChanged(currentValue, newValue)) map.set(key, newValue);
+	}
+
+// packages/core-data/build-module/utils/save-crdt-doc.mjs
+	const SYNC_SAVE_API_PATH = "/wp-sync/v1/save";
+	const saveCRDTDocQueues = /* @__PURE__ */ new Map();
+	async function serializeAndSaveCRDTDoc(objectType, objectId, room) {
+		const serializedDoc = await getSyncManager()?.createPersistedCRDTDoc(objectType, objectId);
+		if (!serializedDoc) return;
+		await (0, import__wp_global_wp$16.default)({
+			path: SYNC_SAVE_API_PATH,
+			method: "POST",
+			data: {
+				room,
+				doc: serializedDoc
+			}
+		});
+	}
+	/**
+	* Persist the current CRDT document through the sync /save endpoint.
+	*
+	* @param objectType Object type.
+	* @param objectId   Object ID.
+	*/
+	async function saveCRDTDoc(objectType, objectId) {
+		const room = `${objectType}:${objectId}`;
+		const currentSave = (saveCRDTDocQueues.get(room) || Promise.resolve()).catch(() => {}).then(() => serializeAndSaveCRDTDoc(objectType, objectId, room));
+		saveCRDTDocQueues.set(room, currentSave);
+		try {
+			await currentSave;
+		} finally {
+			if (saveCRDTDocQueues.get(room) === currentSave) saveCRDTDocQueues.delete(room);
+		}
+	}
+
+// packages/core-data/build-module/sync.mjs
+/**
+	* Key under which an autosave records the CRDT snapshot describing its
+	* content. Used both as the REST autosave request parameter and as the key in
+	* the local (sessionStorage) autosave backup.
+	*
+	* This string must match CRDT_SNAPSHOT_PARAM in
+	* Gutenberg_REST_Autosaves_Controller on the PHP side.
+	*/
+	const CRDT_AUTOSAVE_SNAPSHOT_KEY = "crdt_snapshot";
+	let syncManager;
+	function getSyncManager() {
+		if (syncManager) return syncManager;
+		if (!globalThis.window?.__experimentalEnableRealTimeCollaboration) return;
+		syncManager = createSyncManager();
+		return syncManager;
+	}
+	/**
+	* Return whether a sync manager has already been created. Use this when you
+	* only want to interact with an existing sync manager (e.g. to tear it down),
+	* without `getSyncManager()` bootstrapping one if none exists.
+	*/
+	function hasSyncManager() {
+		return Boolean(syncManager);
+	}
+	/**
+	* Encode a synced entity's current CRDT state as a snapshot. Returns undefined
+	* when the entity is not being synced.
+	*
+	* @param {string}        kind     Entity kind.
+	* @param {string}        name     Entity name.
+	* @param {string|number} recordId Record ID.
+	* @return {string|undefined} Base64-encoded snapshot.
+	*/
+	function getEntitySnapshot(kind, name, recordId) {
+		if (!hasSyncManager()) return;
+		return getSyncManager()?.getEntitySnapshot(`${kind}/${name}`, `${recordId}`);
+	}
+	/**
+	* Determine whether a synced entity's CRDT document contains everything the
+	* given snapshot describes. Returns false when the entity is not being synced
+	* or the snapshot cannot be decoded, so callers fail open.
+	*
+	* @param {string}        kind            Entity kind.
+	* @param {string}        name            Entity name.
+	* @param {string|number} recordId        Record ID.
+	* @param {string}        encodedSnapshot Base64-encoded snapshot.
+	* @return {boolean} Whether the document contains the snapshotted state.
+	*/
+	function entityContainsSnapshot(kind, name, recordId, encodedSnapshot) {
+		if (!hasSyncManager()) return false;
+		return getSyncManager()?.entityContainsSnapshot(`${kind}/${name}`, `${recordId}`, encodedSnapshot) ?? false;
+	}
+	function getServerMutatedMetaFields(updatedMeta, persistedMeta, syncedMeta) {
+		const baseline = {
+			...persistedMeta,
+			...syncedMeta
+		};
+		return Object.fromEntries(Object.entries(updatedMeta ?? {}).filter(([key, value]) => {
+			if (key === "_crdt_document") return false;
+			return !(0, import_es6.default)(value, baseline[key]);
+		}));
+	}
+	/**
+	* The fields of a save response that differ from what the client sent (or
+	* held before the save): the changes the server made on its own, which the
+	* shared document must learn about.
+	*
+	* @param updatedRecord   The save response.
+	* @param persistedRecord The record before the save.
+	* @param syncedChanges   The edits that were sent.
+	* @return The server-mutated fields.
+	*/
+	function getServerMutatedFields(updatedRecord, persistedRecord, syncedChanges) {
+		return Object.fromEntries(Object.entries(updatedRecord).flatMap(([key, value]) => {
+			if (key === "meta") {
+				const serverMutatedMeta = getServerMutatedMetaFields(value, persistedRecord.meta, syncedChanges.meta);
+				return Object.keys(serverMutatedMeta).length ? [[key, serverMutatedMeta]] : [];
+			}
+			const baseline = key in syncedChanges ? syncedChanges[key] : persistedRecord[key];
+			return !(0, import_es6.default)(getRawValue(value) ?? value, getRawValue(baseline) ?? baseline) ? [[key, value]] : [];
+		}));
+	}
+	const defaultDataAccess = {
+		select: import__wp_global_wp$15.select,
+		dispatch: import__wp_global_wp$15.dispatch,
+		resolveSelect: import__wp_global_wp$15.resolveSelect
+	};
+	function toObjectId(recordId) {
+		return recordId;
+	}
+	/**
+	* The entity sync manager that adapts core-data's entity sync interface
+	* (`entity-sync.ts`) to the `@wordpress/sync` manager, so the real-time
+	* collaboration experiment keeps working exactly as before through the
+	* interface. Registered at load time when the experiment is on.
+	*
+	* @param data How to reach the core-data store; defaults to the default
+	*             registry.
+	* @return The manager to register.
+	*/
+	function createDefaultEntitySyncManager(data = defaultDataAccess) {
+		const getSyncConfig = (kind, name) => data.select(STORE_NAME).getEntityConfig(kind, name)?.syncConfig;
+		return {
+			shouldSync(kind, name) {
+				return Boolean(getSyncManager() && getSyncConfig(kind, name));
+			},
+			isLoaded(kind, name, recordId) {
+				if (void 0 === recordId || !hasSyncManager()) return false;
+				return Boolean(getSyncManager()?.isLoaded(`${kind}/${name}`, toObjectId(recordId)));
+			},
+			load(kind, name, recordId, record, handlers) {
+				const syncConfig = getSyncConfig(kind, name);
+				const manager = getSyncManager();
+				if (!syncConfig || !manager) return;
+				return manager.load(syncConfig, `${kind}/${name}`, toObjectId(recordId), record, createRecordHandlers(data, kind, name, recordId, syncConfig, handlers));
+			},
+			loadCollection(kind, name, handlers) {
+				const syncConfig = getSyncConfig(kind, name);
+				const manager = getSyncManager();
+				if (!syncConfig || !manager) return;
+				return manager.loadCollection(syncConfig, `${kind}/${name}`, createCollectionHandlers(data, kind, name, handlers));
+			},
+			update(kind, name, recordId, edits, options) {
+				if (void 0 === recordId || !getSyncConfig(kind, name)) return;
+				getSyncManager()?.update(`${kind}/${name}`, toObjectId(recordId), edits, getEditOrigin(options), { isNewUndoLevel: isNewUndoLevel(options) });
+			},
+			beforeSave(kind, name, recordId, edits, context) {
+				if (void 0 === recordId || !getSyncConfig(kind, name)) return;
+				return beforeSave(kind, name, recordId, edits, context);
+			},
+			afterSave(kind, name, recordId, context) {
+				if (!getSyncConfig(kind, name)) return;
+				const { savedRecord, persistedRecord, edits } = context;
+				const syncChanges = persistedRecord ? getServerMutatedFields(savedRecord, persistedRecord, edits) : savedRecord;
+				getSyncManager()?.update(`${kind}/${name}`, void 0 === recordId ? null : toObjectId(recordId), syncChanges, LOCAL_UNDO_IGNORED_ORIGIN, { isSave: true });
+			},
+			unload(kind, name, recordId) {
+				if (!getSyncConfig(kind, name)) return;
+				getSyncManager()?.unload(`${kind}/${name}`, toObjectId(recordId));
+			},
+			unloadAll() {
+				if (hasSyncManager()) getSyncManager()?.unloadAll();
+			},
+			get undoHistory() {
+				if (!hasSyncManager()) return;
+				const undoManager = getSyncManager()?.undoManager;
+				if (!undoManager) return;
+				return {
+					undo: (kind, name, recordId) => undoManager.undo(`${kind}/${name}`, toObjectId(recordId)),
+					redo: (kind, name, recordId) => undoManager.redo(`${kind}/${name}`, toObjectId(recordId)),
+					stopCapturing: () => undoManager.stopCapturing(),
+					clearRedo: () => undoManager.clearRedo()
+				};
+			}
+		};
+	}
+	function getEditOrigin(options) {
+		return options.undoIgnore ? LOCAL_UNDO_IGNORED_ORIGIN : LOCAL_EDITOR_ORIGIN;
+	}
+	function isNewUndoLevel(options) {
+		return options.undoIgnore ? false : !options.isCached;
+	}
+	async function beforeSave(kind, name, recordId, edits, { persistedRecord, isAutosave }) {
+		const manager = getSyncManager();
+		if (!manager) return;
+		const objectType = `${kind}/${name}`;
+		const objectId = toObjectId(recordId);
+		if (persistedRecord) manager.update(objectType, objectId, edits, LOCAL_UNDO_IGNORED_ORIGIN);
+		const syncEdits = {};
+		if (isAutosave) {
+			const snapshot = manager.getEntitySnapshot(objectType, objectId);
+			if (snapshot) syncEdits[CRDT_AUTOSAVE_SNAPSHOT_KEY] = snapshot;
+		}
+		const writesParentPost = !isAutosave || "auto-draft" === persistedRecord?.status;
+		if ("postType" === kind && persistedRecord && writesParentPost) {
+			const serializedDoc = await manager.createPersistedCRDTDoc(objectType, objectId);
+			if (serializedDoc) syncEdits.meta = {
+				...edits.meta,
+				[POST_META_KEY_FOR_CRDT_DOC_PERSISTENCE]: serializedDoc
+			};
+		}
+		if (0 === Object.keys(syncEdits).length) return;
+		return syncEdits;
+	}
+	function createRecordHandlers(data, kind, name, recordId, syncConfig, handlers) {
+		return {
+			editRecord: handlers.editRecord,
+			getEditedRecord: handlers.getEditedRecord,
+			refetchRecord: handlers.refetchRecord,
+			onUndoLevelOpened: handlers.onUndoLevelOpened,
+			onStatusChange: (status) => {
+				unlock(data.dispatch(STORE_NAME)).setSyncConnectionStatus(kind, name, recordId, status);
+			},
+			persistCRDTDoc: () => {
+				if (!syncConfig.supportsPersistence) return;
+				return data.resolveSelect(STORE_NAME).getEditedEntityRecord(kind, name, recordId).then(async (editedRecord) => {
+					const { meta, status } = editedRecord;
+					if ("auto-draft" === status || !meta) return;
+					const entityId = editedRecord[data.select("core").getEntityConfig(kind, name)?.key || "id"];
+					await saveCRDTDoc(`${kind}/${name}`, toObjectId(entityId));
+				});
+			},
+			addUndoMeta: (ydoc, meta) => {
+				const selectionHistory = getSelectionHistory(ydoc);
+				if (selectionHistory) meta.set("selectionHistory", selectionHistory);
+			},
+			restoreUndoMeta: (ydoc, meta) => {
+				const selectionHistory = meta.get("selectionHistory");
+				if (selectionHistory) setTimeout(() => {
+					restoreSelection(selectionHistory, ydoc);
+				}, 0);
+			}
+		};
+	}
+	function createCollectionHandlers(data, kind, name, handlers) {
+		return {
+			refetchRecords: handlers.refetchRecords,
+			onStatusChange: (status) => {
+				unlock(data.dispatch(STORE_NAME)).setSyncConnectionStatus(kind, name, null, status);
+			}
+		};
+	}
+	if (globalThis.window?.__experimentalEnableRealTimeCollaboration) registerEntitySyncManager(createDefaultEntitySyncManager());
+
+// packages/core-data/build-module/utils/crdt-utils.mjs
+/**
+	* Get or create a root-level Map for the given Y.Doc. Use this instead of
+	* doc.getMap() for additional type safety.
+	*
+	* @param doc Y.Doc
+	* @param key Map key
+	*/
+	function getRootMap(doc, key) {
+		return doc.getMap(key);
+	}
+	/**
+	* Create a new Y.Map (provided with YMapWrap type), optionally initialized with
+	* data. Use this instead of `new Y.Map()` for additional type safety.
+	*
+	* @param partial Partial data to initialize the map with.
+	*/
+	function createYMap(partial = {}) {
+		return new YMap(Object.entries(partial));
+	}
+	/**
+	* Type guard to check if a value is a Y.Map without losing type information.
+	*
+	* @param value Value to check.
+	*/
+	function isYMap(value) {
+		return value instanceof YMap;
+	}
+	/**
+	* Type guard that narrows `unknown` to `Record< string, unknown >`.
+	*
+	* @param value Value to check.
+	* @return True if `value` is a non-null, non-array object.
+	*/
+	function isRecord(value) {
+		return !!value && typeof value === "object" && !Array.isArray(value);
+	}
+	/**
+	* Brand a number as an offset into a RichText’s text content.
+	*
+	* @param offset The rich-text offset to brand.
+	* @return The branded rich-text offset.
+	*/
+	function asRichTextOffset(offset) {
+		return offset;
+	}
+	/**
+	* Brand a number as a string index into serialized HTML.
+	*
+	* @param index The HTML string index to brand.
+	* @return The branded HTML string index.
+	*/
+	function asHtmlStringIndex(index) {
+		return index;
+	}
+	/**
+	* Resolve a selection attribute key to a Y.Text value.
+	*
+	* RichText identifiers are normally top-level block attribute keys, but nested
+	* rich-text fields can provide a dot path such as `body.0.cells.0.content`.
+	*
+	* @param attributes   The block attributes map.
+	* @param attributeKey The top-level attribute key or nested attribute path.
+	* @return The matching Y.Text, or null if the path is not a rich-text field.
+	*/
+	function getYTextByAttributeKey(attributes, attributeKey) {
+		const directValue = attributes.get(attributeKey);
+		if (directValue instanceof YText) return directValue;
+		let value = attributes;
+		for (const pathPart of attributeKey.split(".")) if (value instanceof YMap) value = value.get(pathPart);
+		else if (value instanceof YArray) {
+			const index = Number.parseInt(pathPart, 10);
+			if (!Number.isSafeInteger(index) || index < 0 || index.toString() !== pathPart) return null;
+			value = value.get(index);
+		} else return null;
+		return value instanceof YText ? value : null;
+	}
+	/**
+	* Given a block ID and a Y.Doc, find the block in the document.
+	*
+	* @param blockId The block ID to find
+	* @param ydoc    The Y.Doc to find the block in
+	* @return The block, or null if the block is not found
+	*/
+	function findBlockByClientIdInDoc(blockId, ydoc) {
+		const blocks = getRootMap(ydoc, CRDT_RECORD_MAP_KEY).get("blocks");
+		if (!(blocks instanceof YArray)) return null;
+		return findBlockByClientIdInBlocks(blockId, blocks);
+	}
+	const MARKER_START = 57344;
+	/**
+	* Pick a marker character that does not appear in `text`. Returns the marker
+	* or `null` if all candidates are present (extremely unlikely in practice).
+	*
+	* @param text The string to check for existing marker characters.
+	*/
+	function pickMarker(text) {
+		for (let code = MARKER_START; code < 57360; code++) {
+			const candidate = String.fromCharCode(code);
+			if (!text.includes(candidate)) return candidate;
+		}
+		return null;
+	}
+	/**
+	* Convert an HTML character index (counting tag characters) to a rich-text
+	* offset (counting only text characters). Used on read paths where Y.Text
+	* resolves to an HTML index but the block editor expects a text offset.
+	*
+	* @param html      The full HTML string from Y.Text.
+	* @param htmlIndex The HTML character index.
+	* @return The corresponding rich-text offset.
+	*/
+	function htmlIndexToRichTextOffset(html, htmlIndex) {
+		if (!html.includes("<") && !html.includes("&")) return asRichTextOffset(htmlIndex);
+		const marker = pickMarker(html);
+		if (!marker) return asRichTextOffset(htmlIndex);
+		const withMarker = html.slice(0, htmlIndex) + marker + html.slice(htmlIndex);
+		const markerPos = (0, import__wp_global_wp$11.create)({ html: withMarker }).text.indexOf(marker);
+		return asRichTextOffset(markerPos === -1 ? htmlIndex : markerPos);
+	}
+	/**
+	* Convert a rich-text offset (counting only text characters) to an HTML
+	* character index (counting tag characters). Used on write paths where the
+	* block editor provides a text offset but Y.Text expects an HTML index.
+	*
+	* @param html           The full HTML string from Y.Text.
+	* @param richTextOffset The rich-text text offset.
+	* @return The corresponding HTML character index.
+	*/
+	function richTextOffsetToHtmlIndex(html, richTextOffset) {
+		if (!html.includes("<") && !html.includes("&")) return asHtmlStringIndex(richTextOffset);
+		const marker = pickMarker(html);
+		if (!marker) return asHtmlStringIndex(richTextOffset);
+		const value = (0, import__wp_global_wp$11.create)({ html });
+		const markerValue = (0, import__wp_global_wp$11.create)({ text: marker });
+		if (value.formats[richTextOffset]) markerValue.formats[0] = value.formats[richTextOffset];
+		const withMarker = (0, import__wp_global_wp$11.insert)(value, markerValue, richTextOffset, richTextOffset);
+		const markerIndex = (0, import__wp_global_wp$11.toHTMLString)({ value: withMarker }).indexOf(marker);
+		return asHtmlStringIndex(markerIndex === -1 ? richTextOffset : markerIndex);
+	}
+	function findBlockByClientIdInBlocks(blockId, blocks) {
+		for (const block of blocks) {
+			if (block.get("clientId") === blockId) return block;
+			const innerBlocks = block.get("innerBlocks");
+			if (innerBlocks && innerBlocks.length > 0) {
+				const innerBlock = findBlockByClientIdInBlocks(blockId, innerBlocks);
+				if (innerBlock) return innerBlock;
+			}
+		}
+		return null;
+	}
+	/**
+	* Split an HTML string so that tags, comments, and character entities are
+	* each one token. All other text is split into single code points.
+	*
+	* @param html The HTML string to split.
+	* @return The list of tokens.
+	*/
+	function tokenizeHtml(html) {
+		return html.match(/<!--[\s\S]*?-->|<\/?[a-zA-Z][a-zA-Z0-9:-]*(?:"[^"]*"|'[^']*'|[^'">])*>|&[a-zA-Z0-9#]+;|[\s\S]/gu) ?? [];
+	}
+	/**
+	* Split an opening HTML tag into its name, each attribute, and the closing
+	* bracket. Anything that is not an opening tag is returned whole.
+	*
+	* `<a href="x" target="_blank">` becomes `<a`, ` href="x"`, ` target="_blank"`, `>`.
+	*
+	* @param token One token from `tokenizeHtml`.
+	* @return The parts of the token.
+	*/
+	function splitHtmlTag(token) {
+		if (!/^<[a-zA-Z]/.test(token)) return [token];
+		return token.match(/^<[a-zA-Z][a-zA-Z0-9:-]*|\s+[^\s"'>=/]+(?:\s*=\s*(?:"[^"]*"|'[^']*'|[^\s"'>]+))?|[\s\S]/gu) ?? [token];
+	}
+
+// packages/core-data/build-module/utils/crdt-user-selections.mjs
+/**
+	* The type of selection.
+	*/
+	let SelectionType = /* @__PURE__ */ function(SelectionType) {
+		SelectionType["None"] = "none";
+		SelectionType["Cursor"] = "cursor";
+		SelectionType["SelectionInOneBlock"] = "selection-in-one-block";
+		SelectionType["SelectionInMultipleBlocks"] = "selection-in-multiple-blocks";
+		SelectionType["WholeBlock"] = "whole-block";
+		return SelectionType;
+	}({});
+	/**
+	* The direction of a text selection, indicating where the caret sits.
+	*/
+	let SelectionDirection = /* @__PURE__ */ function(SelectionDirection) {
+		/** The caret is at the end of the selection (default / left-to-right). */
+		SelectionDirection["Forward"] = "f";
+		/** The caret is at the start of the selection (right-to-left). */
+		SelectionDirection["Backward"] = "b";
+		return SelectionDirection;
+	}({});
+	/**
+	* Converts WordPress block editor selection to a SelectionState.
+	*
+	* Uses getBlockPathForLocalClientId to locate blocks in the Yjs document by
+	* their tree position (index path) rather than clientId, since clientIds may
+	* differ between the block-editor store and the Yjs document (e.g. in "Show
+	* Template" mode).
+	*
+	* @param selectionStart             - The start position of the selection
+	* @param selectionEnd               - The end position of the selection
+	* @param yDoc                       - The Yjs document
+	* @param options                    - Optional parameters
+	* @param options.selectionDirection - The direction of the selection (forward or backward)
+	* @return The SelectionState
+	*/
+	function getSelectionState(selectionStart, selectionEnd, yDoc, options) {
+		const { selectionDirection } = options ?? {};
+		const yBlocks = getRootMap(yDoc, CRDT_RECORD_MAP_KEY).get("blocks");
+		const isSelectionEmpty = Object.keys(selectionStart).length === 0;
+		const noSelection = { type: "none" };
+		if (isSelectionEmpty || !yBlocks) return noSelection;
+		const isSelectionInOneBlock = selectionStart.clientId === selectionEnd.clientId;
+		const isCursorOnly = isSelectionInOneBlock && selectionStart.offset === selectionEnd.offset;
+		if (isSelectionInOneBlock && selectionStart.offset === void 0 && selectionEnd.offset === void 0) {
+			const path = getBlockPathForLocalClientId(selectionStart.clientId);
+			const blockPosition = path ? createRelativePositionForBlockPath(path, yBlocks) : null;
+			if (!blockPosition) return noSelection;
+			return {
+				type: "whole-block",
+				blockPosition
+			};
+		} else if (isCursorOnly) {
+			const cursorPosition = getCursorPosition(selectionStart, yBlocks);
+			if (!cursorPosition) return noSelection;
+			return {
+				type: "cursor",
+				cursorPosition
+			};
+		} else if (isSelectionInOneBlock) {
+			const cursorStartPosition = getCursorPosition(selectionStart, yBlocks);
+			const cursorEndPosition = getCursorPosition(selectionEnd, yBlocks);
+			if (!cursorStartPosition || !cursorEndPosition) return noSelection;
+			return {
+				type: "selection-in-one-block",
+				cursorStartPosition,
+				cursorEndPosition,
+				selectionDirection
+			};
+		}
+		const startEndpoint = getSelectionEndpoint(selectionStart, yBlocks);
+		const endEndpoint = getSelectionEndpoint(selectionEnd, yBlocks);
+		if (!startEndpoint || !endEndpoint) return noSelection;
+		return {
+			type: "selection-in-multiple-blocks",
+			startEndpoint,
+			endEndpoint,
+			selectionDirection
+		};
+	}
+	/**
+	* Get the cursor position from a selection.
+	*
+	* @param selection - The selection.
+	* @param blocks    - The blocks to search through.
+	* @return The cursor position, or null if not found.
+	*/
+	function getCursorPosition(selection, blocks) {
+		const path = getBlockPathForLocalClientId(selection.clientId);
+		const block = path ? findBlockByPath(path, blocks) : null;
+		if (!block || !selection.attributeKey || void 0 === selection.offset) return null;
+		const attributes = block.get("attributes");
+		const currentYText = attributes ? getYTextByAttributeKey(attributes, selection.attributeKey) : null;
+		if (!(currentYText instanceof YText)) return null;
+		return {
+			relativePosition: createRelativePositionFromTypeIndex(currentYText, richTextOffsetToHtmlIndex(currentYText.toString(), asRichTextOffset(selection.offset))),
+			absoluteOffset: selection.offset,
+			attributeKey: selection.attributeKey
+		};
+	}
+	/**
+	* Build a SelectionEndpoint for one side of a multi-block selection.
+	*
+	* WHY two shapes: Yjs relative positions must be anchored to the right node
+	* type. If the block has a RichText field with a known character offset, we
+	* anchor to a Y.Text position (CursorEndpoint) so the cursor survives
+	* concurrent text edits. If there is no text offset (whole-block selection,
+	* or a block type with no RichText), we anchor to the block's index slot in
+	* its parent Y.Array (WholeBlockEndpoint) so it survives block insertions and
+	* deletions above or below it.
+	*
+	* @param selection - The WPBlockSelection for this side.
+	* @param blocks    - The root-level Yjs blocks array.
+	* @return A SelectionEndpoint, or null if the block cannot be located in Yjs.
+	*/
+	function getSelectionEndpoint(selection, blocks) {
+		const cursorPosition = getCursorPosition(selection, blocks);
+		if (cursorPosition) return {
+			type: "cursor",
+			cursorPosition
+		};
+		const path = getBlockPathForLocalClientId(selection.clientId);
+		const blockPosition = path ? createRelativePositionForBlockPath(path, blocks) : null;
+		if (blockPosition) return {
+			type: "whole-block",
+			blockPosition
+		};
+		return null;
+	}
+	/**
+	* Resolves a local block-editor clientId to its index path relative to the
+	* post content blocks. This allows finding the corresponding block in the Yjs
+	* document even when clientIds differ (e.g. in "Show Template" mode where
+	* blocks are cloned).
+	*
+	* In template mode, the block tree includes template parts and wrapper blocks
+	* around a core/post-content block. The Yjs document only contains the post
+	* content blocks, so we stop the upward walk when the parent is
+	* core/post-content (its inner blocks correspond to the Yjs root blocks).
+	*
+	* @param clientId - The local block-editor clientId to resolve.
+	* @return The index path from root, or null if not resolvable.
+	*/
+	function getBlockPathForLocalClientId(clientId) {
+		const { getBlockIndex, getBlockRootClientId, getBlockName } = (0, import__wp_global_wp$15.select)(import__wp_global_wp$13.store);
+		const path = [];
+		let current = clientId;
+		while (current) {
+			const index = getBlockIndex(current);
+			if (index === -1) return null;
+			path.unshift(index);
+			const parent = getBlockRootClientId(current);
+			if (!parent) break;
+			if (getBlockName(parent) === "core/post-content") break;
+			current = parent;
+		}
+		return path.length > 0 ? path : null;
+	}
+	/**
+	* Find a block by navigating a tree index path in the Yjs block hierarchy.
+	*
+	* @param path   - The index path, e.g. [0, 1] for blocks[0].innerBlocks[1].
+	* @param blocks - The root-level Yjs blocks array.
+	* @return The block Y.Map if found, null otherwise.
+	*/
+	function findBlockByPath(path, blocks) {
+		let currentBlocks = blocks;
+		for (let i = 0; i < path.length; i++) {
+			if (path[i] >= currentBlocks.length) return null;
+			const block = currentBlocks.get(path[i]);
+			if (!block) return null;
+			if (i === path.length - 1) return block;
+			currentBlocks = block.get("innerBlocks") ?? new YArray();
+		}
+		return null;
+	}
+	/**
+	* Create a Y.RelativePosition for a block by navigating a tree index path.
+	*
+	* @param path   - The index path, e.g. [0, 1] for blocks[0].innerBlocks[1].
+	* @param blocks - The root-level Yjs blocks array.
+	* @return A Y.RelativePosition for the block, or null if the path is invalid.
+	*/
+	function createRelativePositionForBlockPath(path, blocks) {
+		let currentBlocks = blocks;
+		for (let i = 0; i < path.length; i++) {
+			if (path[i] >= currentBlocks.length) return null;
+			if (i === path.length - 1) return createRelativePositionFromTypeIndex(currentBlocks, path[i]);
+			currentBlocks = currentBlocks.get(path[i])?.get("innerBlocks") ?? new YArray();
+		}
+		return null;
+	}
+	/**
+	* Check if two selection states are equal.
+	*
+	* @param selection1 - The first selection state.
+	* @param selection2 - The second selection state.
+	* @return True if the selection states are equal, false otherwise.
+	*/
+	function areSelectionsStatesEqual(selection1, selection2) {
+		if (selection1.type !== selection2.type) return false;
+		switch (selection1.type) {
+			case "none": return true;
+			case "cursor": return areCursorPositionsEqual(selection1.cursorPosition, selection2.cursorPosition);
+			case "selection-in-one-block": return areCursorPositionsEqual(selection1.cursorStartPosition, selection2.cursorStartPosition) && areCursorPositionsEqual(selection1.cursorEndPosition, selection2.cursorEndPosition) && selection1.selectionDirection === selection2.selectionDirection;
+			case "selection-in-multiple-blocks": return areEndpointsEqual(selection1.startEndpoint, selection2.startEndpoint) && areEndpointsEqual(selection1.endEndpoint, selection2.endEndpoint) && selection1.selectionDirection === selection2.selectionDirection;
+			case "whole-block": return compareRelativePositions(selection1.blockPosition, selection2.blockPosition);
+			default: return false;
+		}
+	}
+	/**
+	* Check if two SelectionEndpoints are equal.
+	*
+	* Endpoints of different kinds (cursor vs whole-block) are never equal.
+	*
+	* @param ep1 - First endpoint.
+	* @param ep2 - Second endpoint.
+	* @return True if the endpoints represent the same position.
+	*/
+	function areEndpointsEqual(ep1, ep2) {
+		if (ep1.type !== ep2.type) return false;
+		if (ep1.type === "cursor" && ep2.type === "cursor") return areCursorPositionsEqual(ep1.cursorPosition, ep2.cursorPosition);
+		return compareRelativePositions(ep1.blockPosition, ep2.blockPosition);
+	}
+	/**
+	* Check if two cursor positions are equal.
+	*
+	* @param cursorPosition1 - The first cursor position.
+	* @param cursorPosition2 - The second cursor position.
+	* @return True if the cursor positions are equal, false otherwise.
+	*/
+	function areCursorPositionsEqual(cursorPosition1, cursorPosition2) {
+		const isRelativePositionEqual = compareRelativePositions(cursorPosition1.relativePosition, cursorPosition2.relativePosition);
+		const isAbsoluteOffsetEqual = cursorPosition1.absoluteOffset === cursorPosition2.absoluteOffset;
+		return isRelativePositionEqual && isAbsoluteOffsetEqual;
+	}
+
+// packages/core-data/build-module/awareness/post-editor-awareness.mjs
+	var PostEditorAwareness = class extends BaseAwarenessState {
+		kind;
+		name;
+		postId;
+		equalityFieldChecks = {
+			...baseEqualityFieldChecks,
+			editorState: this.areEditorStatesEqual
+		};
+		constructor(doc, kind, name, postId) {
+			super(doc);
+			this.kind = kind;
+			this.name = name;
+			this.postId = postId;
+		}
+		onSetUp() {
+			super.onSetUp();
+			this.subscribeToCollaboratorSelectionChanges();
+		}
+		/**
+		* Subscribe to collaborator selection changes and update the selection state.
+		*/
+		subscribeToCollaboratorSelectionChanges() {
+			const { getSelectionStart, getSelectionEnd, getSelectedBlocksInitialCaretPosition } = (0, import__wp_global_wp$15.select)(import__wp_global_wp$13.store);
+			let selectionStart = getSelectionStart();
+			let selectionEnd = getSelectionEnd();
+			let localCursorTimeout = null;
+			let selectionBeforeDebounce = null;
+			(0, import__wp_global_wp$15.subscribe)(() => {
+				const newSelectionStart = getSelectionStart();
+				const newSelectionEnd = getSelectionEnd();
+				if (newSelectionStart === selectionStart && newSelectionEnd === selectionEnd) return;
+				if (!selectionBeforeDebounce) selectionBeforeDebounce = {
+					start: selectionStart,
+					end: selectionEnd
+				};
+				selectionStart = newSelectionStart;
+				selectionEnd = newSelectionEnd;
+				const initialPosition = getSelectedBlocksInitialCaretPosition();
+				this.updateSelectionInEntityRecord(selectionStart, selectionEnd, initialPosition);
+				if (localCursorTimeout) clearTimeout(localCursorTimeout);
+				localCursorTimeout = setTimeout(() => {
+					const selectionStateOptions = {};
+					if (selectionBeforeDebounce) {
+						selectionStateOptions.selectionDirection = detectSelectionDirection(selectionBeforeDebounce.start, selectionBeforeDebounce.end, selectionStart, selectionEnd);
+						selectionBeforeDebounce = null;
+					}
+					const selectionState = getSelectionState(selectionStart, selectionEnd, this.doc, selectionStateOptions);
+					this.setThrottledLocalStateField("editorState", { selection: selectionState }, 100);
+				}, 5);
+			});
+		}
+		/**
+		* Update the entity record with the current collaborator's selection.
+		*
+		* @param selectionStart  - The start position of the selection.
+		* @param selectionEnd    - The end position of the selection.
+		* @param initialPosition - The initial position of the selection.
+		*/
+		async updateSelectionInEntityRecord(selectionStart, selectionEnd, initialPosition) {
+			const edits = { selection: {
+				selectionStart,
+				selectionEnd,
+				initialPosition
+			} };
+			(0, import__wp_global_wp$15.dispatch)(STORE_NAME).editEntityRecord(this.kind, this.name, this.postId, edits, { undoIgnore: true });
+		}
+		/**
+		* Check if two editor states are equal.
+		*
+		* @param state1 - The first editor state.
+		* @param state2 - The second editor state.
+		* @return True if the editor states are equal, false otherwise.
+		*/
+		areEditorStatesEqual(state1, state2) {
+			if (!state1 || !state2) return state1 === state2;
+			if (!state1.selection || !state2.selection) return state1.selection === state2.selection;
+			return areSelectionsStatesEqual(state1.selection, state2.selection);
+		}
+		/**
+		* Resolve a selection state to a text index and block client ID.
+		*
+		* For text-based selections, navigates up from the resolved Y.Text via
+		* AbstractType.parent to find the containing block, then resolves the
+		* local clientId via the block's tree path.
+		* For WholeBlock selections, resolves the block's relative position and
+		* then finds the local clientId via tree path.
+		*
+		* Tree-path resolution is used instead of reading the clientId directly
+		* from the Yjs block because the local block-editor store may use different
+		* clientIds (e.g. in "Show Template" mode where blocks are cloned).
+		*
+		* @param selection - The selection state.
+		* @param blocks    - The tree of block-editor store post content blocks.
+		* @return The rich-text offset and block client ID, or nulls if not resolvable.
+		*/
+		convertSelectionStateToAbsolute(selection, blocks) {
+			if (selection.type === SelectionType.None) return {
+				richTextOffset: null,
+				localClientId: null,
+				attributeKey: null
+			};
+			if (selection.type === SelectionType.WholeBlock) {
+				const absolutePos = createAbsolutePositionFromRelativePosition(selection.blockPosition, this.doc);
+				let localClientId = null;
+				if (absolutePos && absolutePos.type instanceof YArray) {
+					const block = absolutePos.type.get(absolutePos.index);
+					if (block instanceof YMap) {
+						const path = getBlockPathInYdoc(block);
+						localClientId = path ? resolveBlockClientIdByPath(path, blocks) : null;
+					}
+				}
+				return {
+					richTextOffset: null,
+					localClientId,
+					attributeKey: null
+				};
+			}
+			if (selection.type === SelectionType.SelectionInMultipleBlocks) return {
+				richTextOffset: null,
+				localClientId: null,
+				attributeKey: null
+			};
+			const cursorPos = "cursorPosition" in selection ? selection.cursorPosition : selection.cursorStartPosition;
+			const absolutePosition = createAbsolutePositionFromRelativePosition(cursorPos.relativePosition, this.doc);
+			if (!absolutePosition) return {
+				richTextOffset: null,
+				localClientId: null,
+				attributeKey: null
+			};
+			const yType = getContainingBlockYMap(absolutePosition.type);
+			const path = yType ? getBlockPathInYdoc(yType) : null;
+			const localClientId = path ? resolveBlockClientIdByPath(path, blocks) : null;
+			return {
+				richTextOffset: htmlIndexToRichTextOffset(absolutePosition.type.toString(), asHtmlStringIndex(absolutePosition.index)),
+				localClientId,
+				attributeKey: cursorPos.attributeKey ?? null
+			};
+		}
+		/**
+		* Type guard to check if a struct is a Y.Item (not Y.GC)
+		* @param struct - The struct to check.
+		* @return True if the struct is a Y.Item, false otherwise.
+		*/
+		isYItem(struct) {
+			return "content" in struct;
+		}
+		/**
+		* Get data for debugging, using the awareness state.
+		*
+		* @return {YDocDebugData} The debug data.
+		*/
+		getDebugData() {
+			const ydoc = this.doc;
+			const docData = Object.fromEntries(Array.from(ydoc.share, ([key, value]) => [key, value.toJSON()]));
+			const collaboratorMapData = new Map(Array.from(this.getSeenStates().entries()).filter(([, collaboratorState]) => isCollaboratorInfo(collaboratorState.collaboratorInfo)).map(([clientId, collaboratorState]) => [String(clientId), {
+				name: collaboratorState.collaboratorInfo.name,
+				wpUserId: collaboratorState.collaboratorInfo.id
+			}]));
+			const serializableClientItems = {};
+			ydoc.store.clients.forEach((structs, clientId) => {
+				const items = structs.filter(this.isYItem);
+				serializableClientItems[clientId] = items.map((item) => {
+					const { left, right, ...rest } = item;
+					return {
+						...rest,
+						left: left ? {
+							id: left.id,
+							length: left.length,
+							origin: left.origin,
+							content: left.content
+						} : null,
+						right: right ? {
+							id: right.id,
+							length: right.length,
+							origin: right.origin,
+							content: right.content
+						} : null
+					};
+				});
+			});
+			return {
+				doc: docData,
+				clients: serializableClientItems,
+				collaboratorMap: Object.fromEntries(collaboratorMapData)
+			};
+		}
+	};
+	/**
+	* Detect the direction of a selection change by comparing old and new edges.
+	*
+	* When the user extends a selection backward (e.g. Shift+Left), the
+	* selectionStart edge moves while selectionEnd stays fixed, so the caret
+	* is at the start.  The reverse is true for forward extension.
+	*
+	* @param prevStart - The previous selectionStart.
+	* @param prevEnd   - The previous selectionEnd.
+	* @param newStart  - The new selectionStart.
+	* @param newEnd    - The new selectionEnd.
+	* @return The detected direction, defaulting to Forward when indeterminate.
+	*/
+	function detectSelectionDirection(prevStart, prevEnd, newStart, newEnd) {
+		const startMoved = !areBlockSelectionsEqual(prevStart, newStart);
+		const endMoved = !areBlockSelectionsEqual(prevEnd, newEnd);
+		if (startMoved && !endMoved) return SelectionDirection.Backward;
+		return SelectionDirection.Forward;
+	}
+	/**
+	* Compare two WPBlockSelection objects by value.
+	*
+	* @param a - First selection.
+	* @param b - Second selection.
+	* @return True if all fields are equal.
+	*/
+	function areBlockSelectionsEqual(a, b) {
+		return a.clientId === b.clientId && a.attributeKey === b.attributeKey && a.offset === b.offset;
 	}
 
 // packages/core-data/build-module/entities.mjs
@@ -18482,279 +18755,6 @@
 		return `${prefix}${kind === "root" ? "" : pascalCase(kind)}${pascalCase(name)}`;
 	};
 
-// packages/core-data/build-module/sync.mjs
-/**
-	* Key under which an autosave records the CRDT snapshot describing its
-	* content. Used both as the REST autosave request parameter and as the key in
-	* the local (sessionStorage) autosave backup.
-	*
-	* This string must match CRDT_SNAPSHOT_PARAM in
-	* Gutenberg_REST_Autosaves_Controller on the PHP side.
-	*/
-	const CRDT_AUTOSAVE_SNAPSHOT_KEY = "crdt_snapshot";
-	let syncManager;
-	function getSyncManager() {
-		if (syncManager) return syncManager;
-		if (!globalThis.window?.__experimentalEnableRealTimeCollaboration) return;
-		syncManager = createSyncManager();
-		return syncManager;
-	}
-	/**
-	* Return whether a sync manager has already been created. Use this when you
-	* only want to interact with an existing sync manager (e.g. to tear it down),
-	* without `getSyncManager()` bootstrapping one if none exists.
-	*/
-	function hasSyncManager() {
-		return Boolean(syncManager);
-	}
-	/**
-	* Encode a synced entity's current CRDT state as a snapshot. Returns undefined
-	* when the entity is not being synced.
-	*
-	* @param {string}        kind     Entity kind.
-	* @param {string}        name     Entity name.
-	* @param {string|number} recordId Record ID.
-	* @return {string|undefined} Base64-encoded snapshot.
-	*/
-	function getEntitySnapshot(kind, name, recordId) {
-		if (!hasSyncManager()) return;
-		return getSyncManager()?.getEntitySnapshot(`${kind}/${name}`, `${recordId}`);
-	}
-	/**
-	* Determine whether a synced entity's CRDT document contains everything the
-	* given snapshot describes. Returns false when the entity is not being synced
-	* or the snapshot cannot be decoded, so callers fail open.
-	*
-	* @param {string}        kind            Entity kind.
-	* @param {string}        name            Entity name.
-	* @param {string|number} recordId        Record ID.
-	* @param {string}        encodedSnapshot Base64-encoded snapshot.
-	* @return {boolean} Whether the document contains the snapshotted state.
-	*/
-	function entityContainsSnapshot(kind, name, recordId, encodedSnapshot) {
-		if (!hasSyncManager()) return false;
-		return getSyncManager()?.entityContainsSnapshot(`${kind}/${name}`, `${recordId}`, encodedSnapshot) ?? false;
-	}
-	function getServerMutatedMetaFields(updatedMeta, persistedMeta, syncedMeta) {
-		const baseline = {
-			...persistedMeta,
-			...syncedMeta
-		};
-		return Object.fromEntries(Object.entries(updatedMeta ?? {}).filter(([key, value]) => {
-			if (key === "_crdt_document") return false;
-			return !(0, import_es6.default)(value, baseline[key]);
-		}));
-	}
-	/**
-	* The fields of a save response that differ from what the client sent (or
-	* held before the save): the changes the server made on its own, which the
-	* shared document must learn about.
-	*
-	* @param updatedRecord   The save response.
-	* @param persistedRecord The record before the save.
-	* @param syncedChanges   The edits that were sent.
-	* @return The server-mutated fields.
-	*/
-	function getServerMutatedFields(updatedRecord, persistedRecord, syncedChanges) {
-		return Object.fromEntries(Object.entries(updatedRecord).flatMap(([key, value]) => {
-			if (key === "meta") {
-				const serverMutatedMeta = getServerMutatedMetaFields(value, persistedRecord.meta, syncedChanges.meta);
-				return Object.keys(serverMutatedMeta).length ? [[key, serverMutatedMeta]] : [];
-			}
-			const baseline = key in syncedChanges ? syncedChanges[key] : persistedRecord[key];
-			return !(0, import_es6.default)(getRawValue(value) ?? value, getRawValue(baseline) ?? baseline) ? [[key, value]] : [];
-		}));
-	}
-	const defaultDataAccess = {
-		select: import__wp_global_wp$14.select,
-		dispatch: import__wp_global_wp$14.dispatch,
-		resolveSelect: import__wp_global_wp$14.resolveSelect
-	};
-	function toObjectId(recordId) {
-		return recordId;
-	}
-	/**
-	* The entity sync manager that adapts core-data's entity sync interface
-	* (`entity-sync.ts`) to the `@wordpress/sync` manager, so the real-time
-	* collaboration experiment keeps working exactly as before through the
-	* interface. Registered at load time when the experiment is on.
-	*
-	* @param data How to reach the core-data store; defaults to the default
-	*             registry.
-	* @return The manager to register.
-	*/
-	function createDefaultEntitySyncManager(data = defaultDataAccess) {
-		const getSyncConfig = (kind, name) => data.select(STORE_NAME).getEntityConfig(kind, name)?.syncConfig;
-		return {
-			shouldSync(kind, name) {
-				return Boolean(getSyncManager() && getSyncConfig(kind, name));
-			},
-			isLoaded(kind, name, recordId) {
-				if (void 0 === recordId || !hasSyncManager()) return false;
-				return Boolean(getSyncManager()?.isLoaded(`${kind}/${name}`, toObjectId(recordId)));
-			},
-			load(kind, name, recordId, record, handlers) {
-				const syncConfig = getSyncConfig(kind, name);
-				const manager = getSyncManager();
-				if (!syncConfig || !manager) return;
-				return manager.load(syncConfig, `${kind}/${name}`, toObjectId(recordId), record, createRecordHandlers(data, kind, name, recordId, syncConfig, handlers));
-			},
-			loadCollection(kind, name, handlers) {
-				const syncConfig = getSyncConfig(kind, name);
-				const manager = getSyncManager();
-				if (!syncConfig || !manager) return;
-				return manager.loadCollection(syncConfig, `${kind}/${name}`, createCollectionHandlers(data, kind, name, handlers));
-			},
-			update(kind, name, recordId, edits, options) {
-				if (void 0 === recordId || !getSyncConfig(kind, name)) return;
-				getSyncManager()?.update(`${kind}/${name}`, toObjectId(recordId), edits, getEditOrigin(options), { isNewUndoLevel: isNewUndoLevel(options) });
-			},
-			beforeSave(kind, name, recordId, edits, context) {
-				if (void 0 === recordId || !getSyncConfig(kind, name)) return;
-				return beforeSave(kind, name, recordId, edits, context);
-			},
-			afterSave(kind, name, recordId, context) {
-				if (!getSyncConfig(kind, name)) return;
-				const { savedRecord, persistedRecord, edits } = context;
-				const syncChanges = persistedRecord ? getServerMutatedFields(savedRecord, persistedRecord, edits) : savedRecord;
-				getSyncManager()?.update(`${kind}/${name}`, void 0 === recordId ? null : toObjectId(recordId), syncChanges, LOCAL_UNDO_IGNORED_ORIGIN, { isSave: true });
-			},
-			unload(kind, name, recordId) {
-				if (!getSyncConfig(kind, name)) return;
-				getSyncManager()?.unload(`${kind}/${name}`, toObjectId(recordId));
-			},
-			unloadAll() {
-				if (hasSyncManager()) getSyncManager()?.unloadAll();
-			},
-			get undoHistory() {
-				if (!hasSyncManager()) return;
-				const undoManager = getSyncManager()?.undoManager;
-				if (!undoManager) return;
-				return {
-					undo: (kind, name, recordId) => undoManager.undo(`${kind}/${name}`, toObjectId(recordId)),
-					redo: (kind, name, recordId) => undoManager.redo(`${kind}/${name}`, toObjectId(recordId)),
-					stopCapturing: () => undoManager.stopCapturing(),
-					clearRedo: () => undoManager.clearRedo()
-				};
-			}
-		};
-	}
-	function getEditOrigin(options) {
-		return options.undoIgnore ? LOCAL_UNDO_IGNORED_ORIGIN : LOCAL_EDITOR_ORIGIN;
-	}
-	function isNewUndoLevel(options) {
-		return options.undoIgnore ? false : !options.isCached;
-	}
-	async function beforeSave(kind, name, recordId, edits, { persistedRecord, isAutosave }) {
-		const manager = getSyncManager();
-		if (!manager) return;
-		const objectType = `${kind}/${name}`;
-		const objectId = toObjectId(recordId);
-		if (persistedRecord) manager.update(objectType, objectId, edits, LOCAL_UNDO_IGNORED_ORIGIN);
-		const syncEdits = {};
-		if (isAutosave) {
-			const snapshot = manager.getEntitySnapshot(objectType, objectId);
-			if (snapshot) syncEdits[CRDT_AUTOSAVE_SNAPSHOT_KEY] = snapshot;
-		}
-		const writesParentPost = !isAutosave || "auto-draft" === persistedRecord?.status;
-		if ("postType" === kind && persistedRecord && writesParentPost) {
-			const serializedDoc = await manager.createPersistedCRDTDoc(objectType, objectId);
-			if (serializedDoc) syncEdits.meta = {
-				...edits.meta,
-				[POST_META_KEY_FOR_CRDT_DOC_PERSISTENCE]: serializedDoc
-			};
-		}
-		if (0 === Object.keys(syncEdits).length) return;
-		return syncEdits;
-	}
-	function createRecordHandlers(data, kind, name, recordId, syncConfig, handlers) {
-		return {
-			editRecord: handlers.editRecord,
-			getEditedRecord: handlers.getEditedRecord,
-			refetchRecord: handlers.refetchRecord,
-			onUndoLevelOpened: handlers.onUndoLevelOpened,
-			onStatusChange: (status) => {
-				unlock(data.dispatch(STORE_NAME)).setSyncConnectionStatus(kind, name, recordId, status);
-			},
-			persistCRDTDoc: () => {
-				if (!syncConfig.supportsPersistence) return;
-				return data.resolveSelect(STORE_NAME).getEditedEntityRecord(kind, name, recordId).then(async (editedRecord) => {
-					const { meta, status } = editedRecord;
-					if ("auto-draft" === status || !meta) return;
-					const entityId = editedRecord[data.select("core").getEntityConfig(kind, name)?.key || "id"];
-					await saveCRDTDoc(`${kind}/${name}`, toObjectId(entityId));
-				});
-			},
-			addUndoMeta: (ydoc, meta) => {
-				const selectionHistory = getSelectionHistory(ydoc);
-				if (selectionHistory) meta.set("selectionHistory", selectionHistory);
-			},
-			restoreUndoMeta: (ydoc, meta) => {
-				const selectionHistory = meta.get("selectionHistory");
-				if (selectionHistory) setTimeout(() => {
-					restoreSelection(selectionHistory, ydoc);
-				}, 0);
-			}
-		};
-	}
-	function createCollectionHandlers(data, kind, name, handlers) {
-		return {
-			refetchRecords: handlers.refetchRecords,
-			onStatusChange: (status) => {
-				unlock(data.dispatch(STORE_NAME)).setSyncConnectionStatus(kind, name, null, status);
-			}
-		};
-	}
-	if (globalThis.window?.__experimentalEnableRealTimeCollaboration) registerEntitySyncManager(createDefaultEntitySyncManager());
-
-// packages/core-data/build-module/utils/save-crdt-doc.mjs
-	const SYNC_SAVE_API_PATH = "/wp-sync/v1/save";
-	const saveCRDTDocQueues = /* @__PURE__ */ new Map();
-	async function serializeAndSaveCRDTDoc(objectType, objectId, room) {
-		const serializedDoc = await getSyncManager()?.createPersistedCRDTDoc(objectType, objectId);
-		if (!serializedDoc) return;
-		await (0, import__wp_global_wp$16.default)({
-			path: SYNC_SAVE_API_PATH,
-			method: "POST",
-			data: {
-				room,
-				doc: serializedDoc
-			}
-		});
-	}
-	/**
-	* Persist the current CRDT document through the sync /save endpoint.
-	*
-	* @param objectType Object type.
-	* @param objectId   Object ID.
-	*/
-	async function saveCRDTDoc(objectType, objectId) {
-		const room = `${objectType}:${objectId}`;
-		const currentSave = (saveCRDTDocQueues.get(room) || Promise.resolve()).catch(() => {}).then(() => serializeAndSaveCRDTDoc(objectType, objectId, room));
-		saveCRDTDocQueues.set(room, currentSave);
-		try {
-			await currentSave;
-		} finally {
-			if (saveCRDTDocQueues.get(room) === currentSave) saveCRDTDocQueues.delete(room);
-		}
-	}
-
-// packages/core-data/build-module/utils/get-pagination-meta.mjs
-/**
-	* Returns the pagination metadata reported by a collection response. Endpoints
-	* that don't paginate send no headers, in which case the totals are unknown.
-	*
-	* @param headers Response headers.
-	*/
-	function getPaginationMeta(headers) {
-		const totalItems = parseInt(headers.get("X-WP-Total") ?? "");
-		const totalPages = parseInt(headers.get("X-WP-TotalPages") ?? "");
-		return {
-			totalItems: Number.isFinite(totalItems) ? totalItems : null,
-			totalPages: Number.isFinite(totalPages) ? totalPages : null
-		};
-	}
-
 // \0wp-global:wp.url
 	var require__wp_global_wp$6 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 		module.exports = window.wp.url;
@@ -18942,8 +18942,8 @@
 			};
 			return action;
 		}),
-		(0, import__wp_global_wp$14.keyedReducer)("context"),
-		(0, import__wp_global_wp$14.keyedReducer)("stableKey")
+		(0, import__wp_global_wp$15.keyedReducer)("context"),
+		(0, import__wp_global_wp$15.keyedReducer)("stableKey")
 	])((state = {}, action) => {
 		if (action.type !== "RECEIVE_ITEMS") return state;
 		const key = action.key ?? "id";
@@ -19009,7 +19009,7 @@
 			default: return state;
 		}
 	};
-	var reducer_default$1 = (0, import__wp_global_wp$14.combineReducers)({
+	var reducer_default$1 = (0, import__wp_global_wp$15.combineReducers)({
 		items,
 		itemIsComplete,
 		queries
@@ -19483,7 +19483,7 @@
 					...action
 				};
 			})
-		])((0, import__wp_global_wp$14.combineReducers)({
+		])((0, import__wp_global_wp$15.combineReducers)({
 			queriedData: reducer_default$1,
 			edits: (state = {}, action) => {
 				switch (action.type) {
@@ -19598,8 +19598,8 @@
 				acc[kind].push(record);
 				return acc;
 			}, {});
-			entitiesDataReducer = (0, import__wp_global_wp$14.combineReducers)(Object.fromEntries(Object.entries(entitiesByKind).map(([kind, subEntities]) => {
-				return [kind, (0, import__wp_global_wp$14.combineReducers)(Object.fromEntries(subEntities.map((entityConfig) => [entityConfig.name, entity(entityConfig)])))];
+			entitiesDataReducer = (0, import__wp_global_wp$15.combineReducers)(Object.fromEntries(Object.entries(entitiesByKind).map(([kind, subEntities]) => {
+				return [kind, (0, import__wp_global_wp$15.combineReducers)(Object.fromEntries(subEntities.map((entityConfig) => [entityConfig.name, entity(entityConfig)])))];
 			})));
 		}
 		const newData = entitiesDataReducer(state.records, action);
@@ -19900,7 +19900,7 @@
 		}
 		return state;
 	}
-	var reducer_default = (0, import__wp_global_wp$14.combineReducers)({
+	var reducer_default = (0, import__wp_global_wp$15.combineReducers)({
 		users,
 		currentTheme,
 		currentGlobalStylesId,
@@ -20006,11 +20006,11 @@
 	function getNavigationFallbackId$1(state) {
 		return state.navigationFallbackId;
 	}
-	const getBlockPatternsForPostType = (0, import__wp_global_wp$14.createRegistrySelector)((select) => (0, import__wp_global_wp$14.createSelector)((state, postType) => select(STORE_NAME).getBlockPatterns().filter(({ postTypes }) => !postTypes || Array.isArray(postTypes) && postTypes.includes(postType)), () => [select(STORE_NAME).getBlockPatterns()]));
+	const getBlockPatternsForPostType = (0, import__wp_global_wp$15.createRegistrySelector)((select) => (0, import__wp_global_wp$15.createSelector)((state, postType) => select(STORE_NAME).getBlockPatterns().filter(({ postTypes }) => !postTypes || Array.isArray(postTypes) && postTypes.includes(postType)), () => [select(STORE_NAME).getBlockPatterns()]));
 	/**
 	* Returns the entity records permissions for the given entity record ids.
 	*/
-	const getEntityRecordsPermissions = (0, import__wp_global_wp$14.createRegistrySelector)((select) => (0, import__wp_global_wp$14.createSelector)((state, kind, name, ids) => {
+	const getEntityRecordsPermissions = (0, import__wp_global_wp$15.createRegistrySelector)((select) => (0, import__wp_global_wp$15.createSelector)((state, kind, name, ids) => {
 		return (Array.isArray(ids) ? ids : [ids]).map((id) => ({
 			delete: select(STORE_NAME).canUser("delete", {
 				kind,
@@ -20054,7 +20054,7 @@
 		if (Number(value) === 0) return null;
 		return value.toString();
 	}
-	const getHomePage = (0, import__wp_global_wp$14.createRegistrySelector)((select) => (0, import__wp_global_wp$14.createSelector)(() => {
+	const getHomePage = (0, import__wp_global_wp$15.createRegistrySelector)((select) => (0, import__wp_global_wp$15.createSelector)(() => {
 		const siteData = select(STORE_NAME).getEntityRecord("root", "__unstableBase");
 		if (!siteData) return null;
 		const homepageId = siteData?.show_on_front === "page" ? normalizePageId(siteData.page_on_front) : null;
@@ -20074,11 +20074,11 @@
 		getEntityRecord$1(state, "root", "__unstableBase"),
 		getDefaultTemplateId$1(state, { slug: "front-page" })
 	]));
-	const getPostsPageId = (0, import__wp_global_wp$14.createRegistrySelector)((select) => () => {
+	const getPostsPageId = (0, import__wp_global_wp$15.createRegistrySelector)((select) => () => {
 		const siteData = select(STORE_NAME).getEntityRecord("root", "__unstableBase");
 		return siteData?.show_on_front === "page" ? normalizePageId(siteData.page_for_posts) : null;
 	});
-	const getTemplateId = (0, import__wp_global_wp$14.createRegistrySelector)((select) => (state, postType, postId) => {
+	const getTemplateId = (0, import__wp_global_wp$15.createRegistrySelector)((select) => (state, postType, postId) => {
 		const homepage = unlock(select(STORE_NAME)).getHomePage();
 		if (!homepage) return;
 		if (postType === "page" && postType === homepage?.postType && postId.toString() === homepage?.postId) {
@@ -20262,7 +20262,7 @@
 	*
 	* @return Whether a request is in progress for an embed preview.
 	*/
-	const isRequestingEmbedPreview = (0, import__wp_global_wp$14.createRegistrySelector)((select) => (state, url) => {
+	const isRequestingEmbedPreview = (0, import__wp_global_wp$15.createRegistrySelector)((select) => (state, url) => {
 		return select(STORE_NAME).isResolving("getEmbedPreview", [url]);
 	});
 	/**
@@ -20301,7 +20301,7 @@
 	*
 	* @return Users list.
 	*/
-	const getUserQueryResults = (0, import__wp_global_wp$14.createSelector)((state, queryID) => {
+	const getUserQueryResults = (0, import__wp_global_wp$15.createSelector)((state, queryID) => {
 		return (state.users.queries[queryID] ?? []).map((id) => state.users.byId[id]);
 	}, (state, queryID) => [state.users.queries[queryID], state.users.byId]);
 	/**
@@ -20328,7 +20328,7 @@
 	*
 	* @return Array of entities with config matching kind.
 	*/
-	const getEntitiesConfig$1 = (0, import__wp_global_wp$14.createSelector)((state, kind) => state.entities.config.filter((entity) => entity.kind === kind), (state, kind) => state.entities.config);
+	const getEntitiesConfig$1 = (0, import__wp_global_wp$15.createSelector)((state, kind) => state.entities.config.filter((entity) => entity.kind === kind), (state, kind) => state.entities.config);
 	/**
 	* Returns the entity config given its kind and name.
 	*
@@ -20455,7 +20455,7 @@
 	*
 	* @return Object with the entity's raw attributes.
 	*/
-	const getRawEntityRecord$1 = (0, import__wp_global_wp$14.createSelector)((state, kind, name, recordId) => {
+	const getRawEntityRecord$1 = (0, import__wp_global_wp$15.createSelector)((state, kind, name, recordId) => {
 		logEntityDeprecation(kind, name, "getRawEntityRecord");
 		const record = getEntityRecord$1(state, kind, name, recordId);
 		const config = getEntityConfig$1(state, kind, name);
@@ -20552,7 +20552,7 @@
 	*
 	* @return The list of updated records
 	*/
-	const __experimentalGetDirtyEntityRecords = (0, import__wp_global_wp$14.createSelector)((state) => {
+	const __experimentalGetDirtyEntityRecords = (0, import__wp_global_wp$15.createSelector)((state) => {
 		const { entities: { records } } = state;
 		const dirtyRecords = [];
 		Object.keys(records).forEach((kind) => {
@@ -20581,7 +20581,7 @@
 	*
 	* @return The list of records being saved.
 	*/
-	const __experimentalGetEntitiesBeingSaved = (0, import__wp_global_wp$14.createSelector)((state) => {
+	const __experimentalGetEntitiesBeingSaved = (0, import__wp_global_wp$15.createSelector)((state) => {
 		const { entities: { records } } = state;
 		const recordsBeingSaved = [];
 		Object.keys(records).forEach((kind) => {
@@ -20631,7 +20631,7 @@
 	*
 	* @return The entity record's non transient edits.
 	*/
-	const getEntityRecordNonTransientEdits = (0, import__wp_global_wp$14.createSelector)((state, kind, name, recordId) => {
+	const getEntityRecordNonTransientEdits = (0, import__wp_global_wp$15.createSelector)((state, kind, name, recordId) => {
 		logEntityDeprecation(kind, name, "getEntityRecordNonTransientEdits");
 		const { transientEdits } = getEntityConfig$1(state, kind, name) || {};
 		const edits = getEntityRecordEdits(state, kind, name, recordId) || {};
@@ -20666,7 +20666,7 @@
 	*
 	* @return The entity record, merged with its edits.
 	*/
-	const getEditedEntityRecord$1 = (0, import__wp_global_wp$14.createSelector)((state, kind, name, recordId) => {
+	const getEditedEntityRecord$1 = (0, import__wp_global_wp$15.createSelector)((state, kind, name, recordId) => {
 		logEntityDeprecation(kind, name, "getEditedEntityRecord");
 		const raw = getRawEntityRecord$1(state, kind, name, recordId);
 		const edited = getEntityRecordEdits(state, kind, name, recordId);
@@ -20952,7 +20952,7 @@
 	*
 	* @return True if the REST request was completed. False otherwise.
 	*/
-	const hasFetchedAutosaves = (0, import__wp_global_wp$14.createRegistrySelector)((select) => (state, postType, postId) => {
+	const hasFetchedAutosaves = (0, import__wp_global_wp$15.createRegistrySelector)((select) => (state, postType, postId) => {
 		return select(STORE_NAME).hasFinishedResolution("getAutosaves", [postType, postId]);
 	});
 	/**
@@ -22498,7 +22498,7 @@
 			}
 		});
 		if (siteItemsToSave.length) pendingSavedRecords.push(registry.dispatch(STORE_NAME).__experimentalSaveSpecifiedEntityEdits("root", "site", void 0, siteItemsToSave, { throwOnError: true }).catch(ensureError));
-		registry.dispatch(import__wp_global_wp$12.store).__unstableMarkLastChangeAsPersistent();
+		registry.dispatch(import__wp_global_wp$13.store).__unstableMarkLastChangeAsPersistent();
 		return Promise.all(pendingSavedRecords).then(async (values) => {
 			if (onSave) await onSave();
 			return values;
@@ -22910,7 +22910,7 @@
 	* @return Registered block types.
 	*/
 	function getBlockTypes$1() {
-		return (0, import__wp_global_wp$14.select)(import__wp_global_wp$10.store).getBlockTypes();
+		return (0, import__wp_global_wp$15.select)(import__wp_global_wp$10.store).getBlockTypes();
 	}
 	/**
 	* Returns the blocks cached for an entity, if they were parsed from the
@@ -24081,7 +24081,7 @@
 	* @template RecordType
 	*/
 	function useEntityRecord(kind, name, recordId, options = { enabled: true }) {
-		const { editEntityRecord, saveEditedEntityRecord } = (0, import__wp_global_wp$14.useDispatch)(store);
+		const { editEntityRecord, saveEditedEntityRecord } = (0, import__wp_global_wp$15.useDispatch)(store);
 		const mutations = (0, import__wp_global_wp$2.useMemo)(() => ({
 			edit: (record, editOptions = {}) => editEntityRecord(kind, name, recordId, record, editOptions),
 			save: (saveOptions = {}) => saveEditedEntityRecord(kind, name, recordId, {
@@ -24095,7 +24095,7 @@
 			recordId,
 			saveEditedEntityRecord
 		]);
-		const { record, editedRecord, hasEdits, edits, ...resolution } = (0, import__wp_global_wp$14.useSelect)((select) => {
+		const { record, editedRecord, hasEdits, edits, ...resolution } = (0, import__wp_global_wp$15.useSelect)((select) => {
 			if (!options.enabled) return {
 				record: null,
 				editedRecord: EMPTY_OBJECT$1,
@@ -24183,7 +24183,7 @@
 	*/
 	function useEntityRecords(kind, name, queryArgs = {}, options = { enabled: true }) {
 		const queryAsString = (0, import__wp_global_wp$8.addQueryArgs)("", queryArgs);
-		const { records, totalItems, totalPages, ...rest } = (0, import__wp_global_wp$14.useSelect)((select) => {
+		const { records, totalItems, totalPages, ...rest } = (0, import__wp_global_wp$15.useSelect)((select) => {
 			if (!options.enabled) return {
 				records: EMPTY_ARRAY$2,
 				totalItems: null,
@@ -24223,13 +24223,13 @@
 		return useEntityRecords(kind, name, queryArgs, options);
 	}
 	function useEntityRecordsWithPermissions(kind, name, queryArgs = {}, options = { enabled: true }) {
-		const entityConfig = (0, import__wp_global_wp$14.useSelect)((select) => select(store).getEntityConfig(kind, name), [kind, name]);
+		const entityConfig = (0, import__wp_global_wp$15.useSelect)((select) => select(store).getEntityConfig(kind, name), [kind, name]);
 		const { records: data, ...ret } = useEntityRecords(kind, name, {
 			...queryArgs,
 			...queryArgs._fields ? { _fields: [.../* @__PURE__ */ new Set([...getNormalizedCommaSeparable(queryArgs._fields) || [], "_links"])].join() } : {}
 		}, options);
 		const ids = (0, import__wp_global_wp$2.useMemo)(() => data?.map((record) => record[entityConfig?.key ?? "id"]) ?? [], [data, entityConfig?.key]);
-		const permissions = (0, import__wp_global_wp$14.useSelect)((select) => {
+		const permissions = (0, import__wp_global_wp$15.useSelect)((select) => {
 			const { getEntityRecordsPermissions } = unlock(select(store));
 			return getEntityRecordsPermissions(kind, name, ids);
 		}, [
@@ -24314,8 +24314,8 @@
 	function useResourcePermissions(resource, id) {
 		const isEntity = typeof resource === "object";
 		const resourceAsString = isEntity ? JSON.stringify(resource) : resource;
-		if (isEntity && typeof id !== "undefined") (0, import__wp_global_wp$15.default)(`When 'resource' is an entity object, passing 'id' as a separate argument isn't supported.`);
-		return (0, import__wp_global_wp$14.useSelect)((select) => {
+		if (isEntity && typeof id !== "undefined") (0, import__wp_global_wp$12.default)(`When 'resource' is an entity object, passing 'id' as a separate argument isn't supported.`);
+		return (0, import__wp_global_wp$15.useSelect)((select) => {
 			const hasId = isEntity ? !!resource.id : !!id;
 			const { canUser, getResolutionState } = select(store);
 			const check = (...args) => ({
@@ -24386,7 +24386,7 @@
 	let unlockedApis;
 	const cache$1 = /* @__PURE__ */ new WeakMap();
 	function getRichTextValuesCached(block) {
-		if (!unlockedApis) unlockedApis = unlock(import__wp_global_wp$12.privateApis);
+		if (!unlockedApis) unlockedApis = unlock(import__wp_global_wp$13.privateApis);
 		if (!cache$1.has(block)) {
 			const values = unlockedApis.getRichTextValues([block]);
 			cache$1.set(block, values);
@@ -24438,8 +24438,8 @@
 		let footnotes = [];
 		if (Array.isArray(parsed)) {
 			footnotes = parsed.filter(isFootnote);
-			if (footnotes.length !== parsed.length) (0, import__wp_global_wp$15.default)("Footnotes post meta has items that are not footnotes; ignoring them.");
-		} else (0, import__wp_global_wp$15.default)("Footnotes post meta is not a JSON array; ignoring it.");
+			if (footnotes.length !== parsed.length) (0, import__wp_global_wp$12.default)("Footnotes post meta has items that are not footnotes; ignoring them.");
+		} else (0, import__wp_global_wp$12.default)("Footnotes post meta is not a JSON array; ignoring it.");
 		if (footnotes.map((fn) => fn.id).join("") === newOrder.join("")) return output;
 		const newFootnotes = newOrder.map((fnId) => footnotes.find((fn) => fn.id === fnId) || oldFootnotes[fnId] || {
 			id: fnId,
@@ -24522,7 +24522,7 @@
 	function useEntityBlockEditor(kind, name, { id: _id } = {}) {
 		const providerId = useEntityId(kind, name);
 		const id = _id ?? providerId;
-		const { content, editedBlocks, meta } = (0, import__wp_global_wp$14.useSelect)((select) => {
+		const { content, editedBlocks, meta } = (0, import__wp_global_wp$15.useSelect)((select) => {
 			if (!id) return {};
 			const { getEditedEntityRecord } = select(store);
 			const editedRecord = getEditedEntityRecord(kind, name, id);
@@ -24536,7 +24536,7 @@
 			name,
 			id
 		]);
-		const { __unstableCreateUndoLevel, editEntityRecord } = (0, import__wp_global_wp$14.useDispatch)(store);
+		const { __unstableCreateUndoLevel, editEntityRecord } = (0, import__wp_global_wp$15.useDispatch)(store);
 		const blocks = (0, import__wp_global_wp$2.useMemo)(() => {
 			if (!id) return;
 			if (editedBlocks) return editedBlocks;
@@ -24628,7 +24628,7 @@
 		const revisionRecord = typeof providedRevision === "object" ? providedRevision : void 0;
 		const revisionId = revisionRecord ? void 0 : providedRevision;
 		const isRevision = !!(revisionRecord || revisionId);
-		const { value, fullValue } = (0, import__wp_global_wp$14.useSelect)((select) => {
+		const { value, fullValue } = (0, import__wp_global_wp$15.useSelect)((select) => {
 			if (revisionRecord ? prop in revisionRecord : revisionId) {
 				const propValue = (revisionRecord ?? select(store).getRevision(kind, name, id, revisionId, REVISION_QUERY))?.[prop];
 				if (propValue === void 0) return {};
@@ -24652,7 +24652,7 @@
 			revisionId,
 			revisionRecord
 		]);
-		const { editEntityRecord } = (0, import__wp_global_wp$14.useDispatch)(store);
+		const { editEntityRecord } = (0, import__wp_global_wp$15.useDispatch)(store);
 		return [
 			value,
 			(0, import__wp_global_wp$2.useCallback)((newValue) => {
@@ -25286,7 +25286,7 @@
 	var import__wp_global_wp = require__wp_global_wp();
 	function EntityRecordItem({ record, checked, onChange }) {
 		const { name, kind, title, key } = record;
-		const { entityRecordTitle } = (0, import__wp_global_wp$14.useSelect)((select) => {
+		const { entityRecordTitle } = (0, import__wp_global_wp$15.useSelect)((select) => {
 			if ("postType" !== kind || "wp_template" !== name) return { entityRecordTitle: title };
 			const template = select(store).getEditedEntityRecord(kind, name, key);
 			const { default_template_types: templateTypes = [] } = select(store).getCurrentTheme() ?? {};
@@ -25318,7 +25318,7 @@
 		}
 	}
 	function GlobalStylesDescription({ record }) {
-		const { editedRecord, savedRecord } = (0, import__wp_global_wp$14.useSelect)((select) => {
+		const { editedRecord, savedRecord } = (0, import__wp_global_wp$15.useSelect)((select) => {
 			const { getEditedEntityRecord, getEntityRecord } = select(store);
 			return {
 				editedRecord: getEditedEntityRecord(record.kind, record.name, record.key),
@@ -25343,7 +25343,7 @@
 	function EntityTypeList({ list, unselectedEntities, setUnselectedEntities }) {
 		const count = list.length;
 		const firstRecord = list[0];
-		let entityLabel = (0, import__wp_global_wp$14.useSelect)((select) => select(store).getEntityConfig(firstRecord.kind, firstRecord.name), [firstRecord.kind, firstRecord.name]).label;
+		let entityLabel = (0, import__wp_global_wp$15.useSelect)((select) => select(store).getEntityConfig(firstRecord.kind, firstRecord.name), [firstRecord.kind, firstRecord.name]).label;
 		if (firstRecord?.name === "wp_template_part") entityLabel = 1 === count ? (0, import__wp_global_wp$9.__)("Template Part") : (0, import__wp_global_wp$9.__)("Template Parts");
 		return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(import__wp_global_wp.PanelBody, {
 			title: entityLabel,
@@ -25377,7 +25377,7 @@
 	*   - unselectedEntities: An array of unselected entities.
 	*/
 	const useIsDirty = () => {
-		const { editedEntities, siteEdits, siteEntityConfig } = (0, import__wp_global_wp$14.useSelect)((select) => {
+		const { editedEntities, siteEdits, siteEntityConfig } = (0, import__wp_global_wp$15.useSelect)((select) => {
 			const { __experimentalGetDirtyEntityRecords, getEntityRecordEdits, getEntityConfig } = select(store);
 			return {
 				editedEntities: __experimentalGetDirtyEntityRecords(),
@@ -25465,8 +25465,7 @@
 	* @return The rendered component.
 	*/
 	function EntitiesSavedStatesExtensible({ additionalPrompt = void 0, close, onSave = void 0, saveEnabled: saveEnabledProp = void 0, saveLabel = (0, import__wp_global_wp$9.__)("Save"), renderDialog, dirtyEntityRecords, isDirty, setUnselectedEntities, unselectedEntities, variant = "default", successNoticeContent }) {
-		const saveButtonRef = (0, import__wp_global_wp$2.useRef)(void 0);
-		const { saveDirtyEntities } = unlock((0, import__wp_global_wp$14.useDispatch)(store));
+		const { saveDirtyEntities } = unlock((0, import__wp_global_wp$15.useDispatch)(store));
 		const { site: siteSavables, wp_template: templateSavables, wp_template_part: templatePartSavables, ...contentSavables } = dirtyEntityRecords.reduce((acc, record) => {
 			const { name } = record;
 			if (!acc[name]) acc[name] = [];
@@ -25496,7 +25495,6 @@
 		}), /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp.FlexItem, {
 			isBlock: isInline ? false : true,
 			as: import__wp_global_wp.Button,
-			ref: saveButtonRef,
 			variant: "primary",
 			size: isInline ? void 0 : "compact",
 			disabled: !saveEnabled,
@@ -25570,7 +25568,7 @@
 	* @return The component.
 	*/
 	function UnsavedChangesWarning() {
-		const { __experimentalGetDirtyEntityRecords } = (0, import__wp_global_wp$14.useSelect)(store);
+		const { __experimentalGetDirtyEntityRecords } = (0, import__wp_global_wp$15.useSelect)(store);
 		(0, import__wp_global_wp$2.useEffect)(() => {
 			/**
 			* Warns the user if there are unsaved changes before leaving the editor.
@@ -25709,10 +25707,10 @@
 	*
 	* @see https://github.com/WordPress/gutenberg/blob/HEAD/packages/data/README.md#createReduxStore
 	*/
-	const store = (0, import__wp_global_wp$14.createReduxStore)(STORE_NAME, storeConfig());
+	const store = (0, import__wp_global_wp$15.createReduxStore)(STORE_NAME, storeConfig());
 	unlock(store).registerPrivateSelectors(private_selectors_exports);
 	unlock(store).registerPrivateActions(private_actions_exports);
-	(0, import__wp_global_wp$14.register)(store);
+	(0, import__wp_global_wp$15.register)(store);
 
 exports.EntityProvider = EntityProvider;
 exports.__experimentalFetchLinkSuggestions = fetchLinkSuggestions;

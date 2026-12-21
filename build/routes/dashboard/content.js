@@ -61583,7 +61583,6 @@ function useWidgetSettingsToggle(widget) {
 	]);
 	return {
 		isOpen,
-		open,
 		toggle: (0, import__wp_global_wp$16.useCallback)(() => {
 			if (isOpen) {
 				cancel();

@@ -682,26 +682,16 @@
 
 // packages/block-directory/build-module/store/index.mjs
 /**
-	* Module Constants
-	*/
-	const STORE_NAME = "core/block-directory";
-	/**
-	* Block editor data store configuration.
-	*
-	* @see https://github.com/WordPress/gutenberg/blob/HEAD/packages/data/README.md#registerStore
-	*/
-	const storeConfig = {
-		reducer: reducer_default,
-		selectors: selectors_exports,
-		actions: actions_exports,
-		resolvers: resolvers_exports
-	};
-	/**
 	* Store definition for the block directory namespace.
 	*
 	* @see https://github.com/WordPress/gutenberg/blob/HEAD/packages/data/README.md#createReduxStore
 	*/
-	const store = (0, import__wp_global_wp$16.createReduxStore)(STORE_NAME, storeConfig);
+	const store = (0, import__wp_global_wp$16.createReduxStore)("core/block-directory", {
+		reducer: reducer_default,
+		selectors: selectors_exports,
+		actions: actions_exports,
+		resolvers: resolvers_exports
+	});
 	(0, import__wp_global_wp$16.register)(store);
 
 // packages/block-directory/build-module/components/auto-block-uninstaller/index.mjs
