@@ -67972,7 +67972,6 @@ Icon: ButtonIcon });
 			}),
 			showPatternsExplorer && /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(PatternsExplorerModal, {
 				initialCategory: selectedCategory || categories[0],
-				patternCategories: categories,
 				onModalClose: () => setShowPatternsExplorer(false),
 				rootClientId
 			})
@@ -91546,65 +91545,6 @@ If there's a particular need for this, please submit a feature request at https:
 		});
 	}
 
-// packages/block-editor/build-module/components/block-visibility/viewport-visibility-info.mjs
-	const DEFAULT_VISIBILITY_STATE = {
-		currentBlockVisibility: void 0,
-		hasParentHiddenEverywhere: false,
-		selectedDeviceType: BLOCK_VISIBILITY_VIEWPORTS.desktop.key
-	};
-	function ViewportVisibilityInfo({ clientId }) {
-		const { currentBlockVisibility, selectedDeviceType, viewportSettings, hasParentHiddenEverywhere } = (0, import__wp_global_wp$21.useSelect)((select) => {
-			if (!clientId) return DEFAULT_VISIBILITY_STATE;
-			const { getBlockAttributes, isBlockParentHiddenEverywhere, getSettings } = unlock$1(select(store));
-			const settings = getSettings();
-			return {
-				currentBlockVisibility: getBlockAttributes(clientId)?.metadata?.blockVisibility,
-				selectedDeviceType: settings?.[deviceTypeKey]?.toLowerCase() || BLOCK_VISIBILITY_VIEWPORTS.desktop.key,
-				viewportSettings: settings?.__experimentalFeatures?.viewport,
-				hasParentHiddenEverywhere: isBlockParentHiddenEverywhere(clientId)
-			};
-		}, [clientId]);
-		const rawCanvasView = useBlockElement(clientId)?.ownerDocument?.defaultView;
-		const { isBlockCurrentlyHidden, currentViewport } = useBlockVisibility({
-			blockVisibility: currentBlockVisibility,
-			deviceType: selectedDeviceType,
-			viewportSettings,
-			view: rawCanvasView === null ? void 0 : rawCanvasView
-		});
-		const isBlockParentHiddenAtViewport = (0, import__wp_global_wp$21.useSelect)((select) => {
-			if (!clientId || !currentViewport) return false;
-			return unlock$1(select(store)).isBlockParentHiddenAtViewport(clientId, currentViewport);
-		}, [clientId, currentViewport]);
-		if (!(isBlockCurrentlyHidden || hasParentHiddenEverywhere || isBlockParentHiddenAtViewport)) return null;
-		let label;
-		if (isBlockCurrentlyHidden) {
-			if (currentBlockVisibility === false) label = (0, import__wp_global_wp$26.__)("Hidden");
-			else {
-				const viewportLabel = BLOCK_VISIBILITY_VIEWPORTS[currentViewport]?.label || currentViewport;
-				label = (0, import__wp_global_wp$26.sprintf)(
-					/** translators: %s: viewport name (Desktop, Tablet, Mobile) */
-					(0, import__wp_global_wp$26.__)("Hidden on %s"),
-					viewportLabel
-				);
-			}
-		}
-		if (hasParentHiddenEverywhere) label = (0, import__wp_global_wp$26.__)("Parent hidden");
-		else if (isBlockParentHiddenAtViewport) {
-			const viewportLabel = BLOCK_VISIBILITY_VIEWPORTS[currentViewport]?.label || currentViewport;
-			label = (0, import__wp_global_wp$26.sprintf)(
-				/** translators: %s: viewport name (Desktop, Tablet, Mobile) */
-				(0, import__wp_global_wp$26.__)("Parent hidden on %s"),
-				viewportLabel
-			);
-		}
-		return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Root$7, {
-			className: "block-editor-block-visibility-info",
-			icon: unseen_default,
-			intent: "info",
-			children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Description$2, { children: label })
-		});
-	}
-
 // packages/block-editor/build-module/components/block-settings-menu-controls/index.mjs
 	const { Fill: Fill$2, Slot: Slot$1 } = (0, import__wp_global_wp$27.createSlotFill)("BlockSettingsMenuControls");
 	const BlockSettingsMenuControlsSlot = ({ fillProps, clientIds = null }) => {
@@ -93001,7 +92941,6 @@ If there's a particular need for this, please submit a feature request at https:
 				canEdit: _canEditBlock
 			};
 		}, []);
-		const toolbarWrapperRef = (0, import__wp_global_wp$29.useRef)(null);
 		const nodeRef = (0, import__wp_global_wp$29.useRef)(null);
 		const showHoveredOrFocusedGestures = useShowHoveredOrFocusedGestures({ ref: nodeRef });
 		const isLargeViewport = !(0, import__wp_global_wp$20.useViewportMatch)("medium", "<");
@@ -93031,7 +92970,6 @@ If there's a particular need for this, please submit a feature request at https:
 			__experimentalInitialIndex,
 			__experimentalOnIndexChange,
 			children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)("div", {
-				ref: toolbarWrapperRef,
 				className: innerClasses,
 				children: [
 					showParentSelector && !isMultiToolbar && isLargeViewport && /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(BlockParentSelector, {}),
@@ -101395,8 +101333,7 @@ If there's a particular need for this, please submit a feature request at https:
 						searchTerm: currentInputValue,
 						buttonText: createSuggestionButtonText,
 						onClick: () => handleSuggestionClick(suggestion),
-						itemProps: buildSuggestionItemProps(suggestion, index),
-						isSelected: index === selectedSuggestion
+						itemProps: buildSuggestionItemProps(suggestion, index)
 					}, suggestion.type);
 					if ("__CREATE__" === suggestion.type) return null;
 					return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(LinkControlSearchItem, {
@@ -102007,7 +101944,6 @@ If there's a particular need for this, please submit a feature request at https:
 		const isMountingRef = (0, import__wp_global_wp$29.useRef)(true);
 		const wrapperNode = (0, import__wp_global_wp$29.useRef)(null);
 		const wrapperRef = (0, import__wp_global_wp$20.useMergeRefs)([wrapperNode, useNativeUndo()]);
-		const textInputRef = (0, import__wp_global_wp$29.useRef)(null);
 		const searchInputRef = (0, import__wp_global_wp$29.useRef)(null);
 		const entityUrlFallbackRef = (0, import__wp_global_wp$29.useRef)(void 0);
 		const settingsKeys = settings.map(({ id }) => id);
@@ -102213,7 +102149,6 @@ If there's a particular need for this, please submit a feature request at https:
 					}),
 					children: [
 						showTextControl && /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$27.TextControl, {
-							ref: textInputRef,
 							className: "block-editor-link-control__field block-editor-link-control__text-content",
 							label: (0, import__wp_global_wp$26.__)("Text"),
 							value: internalControlValue?.title,
@@ -105148,9 +105083,6 @@ If there's a particular need for this, please submit a feature request at https:
 			})]
 		});
 	}
-
-// packages/block-editor/build-module/components/block-inspector/inspector-pre-tabs-slot-fill.mjs
-	const { Fill: BlockInspectorPreTabsFill, Slot: BlockInspectorPreTabsSlot } = (0, import__wp_global_wp$27.createSlotFill)(Symbol("BlockInspectorPreTabs"));
 
 // packages/block-editor/build-module/components/inspector-controls-tabs/utils.mjs
 	const TAB_SETTINGS = {
@@ -109277,9 +109209,6 @@ If there's a particular need for this, please submit a feature request at https:
 		});
 	}
 
-// packages/block-editor/build-module/hooks/line-height.mjs
-	const LINE_HEIGHT_SUPPORT_KEY = "typography.lineHeight";
-
 // packages/block-editor/build-module/hooks/font-family.mjs
 	const FONT_FAMILY_SUPPORT_KEY = "typography.__experimentalFontFamily";
 	/**
@@ -110184,6 +110113,7 @@ If there's a particular need for this, please submit a feature request at https:
 	function omit(object, keys) {
 		return Object.fromEntries(Object.entries(object).filter(([key]) => !keys.includes(key)));
 	}
+	const LINE_HEIGHT_SUPPORT_KEY = "typography.lineHeight";
 	const LETTER_SPACING_SUPPORT_KEY = "typography.__experimentalLetterSpacing";
 	const TEXT_TRANSFORM_SUPPORT_KEY = "typography.__experimentalTextTransform";
 	const TEXT_DECORATION_SUPPORT_KEY = "typography.__experimentalTextDecoration";
@@ -110997,6 +110927,65 @@ If there's a particular need for this, please submit a feature request at https:
 		});
 	}
 
+// packages/block-editor/build-module/components/block-visibility/viewport-visibility-info.mjs
+	const DEFAULT_VISIBILITY_STATE = {
+		currentBlockVisibility: void 0,
+		hasParentHiddenEverywhere: false,
+		selectedDeviceType: BLOCK_VISIBILITY_VIEWPORTS.desktop.key
+	};
+	function ViewportVisibilityInfo({ clientId }) {
+		const { currentBlockVisibility, selectedDeviceType, viewportSettings, hasParentHiddenEverywhere } = (0, import__wp_global_wp$21.useSelect)((select) => {
+			if (!clientId) return DEFAULT_VISIBILITY_STATE;
+			const { getBlockAttributes, isBlockParentHiddenEverywhere, getSettings } = unlock$1(select(store));
+			const settings = getSettings();
+			return {
+				currentBlockVisibility: getBlockAttributes(clientId)?.metadata?.blockVisibility,
+				selectedDeviceType: settings?.[deviceTypeKey]?.toLowerCase() || BLOCK_VISIBILITY_VIEWPORTS.desktop.key,
+				viewportSettings: settings?.__experimentalFeatures?.viewport,
+				hasParentHiddenEverywhere: isBlockParentHiddenEverywhere(clientId)
+			};
+		}, [clientId]);
+		const rawCanvasView = useBlockElement(clientId)?.ownerDocument?.defaultView;
+		const { isBlockCurrentlyHidden, currentViewport } = useBlockVisibility({
+			blockVisibility: currentBlockVisibility,
+			deviceType: selectedDeviceType,
+			viewportSettings,
+			view: rawCanvasView === null ? void 0 : rawCanvasView
+		});
+		const isBlockParentHiddenAtViewport = (0, import__wp_global_wp$21.useSelect)((select) => {
+			if (!clientId || !currentViewport) return false;
+			return unlock$1(select(store)).isBlockParentHiddenAtViewport(clientId, currentViewport);
+		}, [clientId, currentViewport]);
+		if (!(isBlockCurrentlyHidden || hasParentHiddenEverywhere || isBlockParentHiddenAtViewport)) return null;
+		let label;
+		if (isBlockCurrentlyHidden) {
+			if (currentBlockVisibility === false) label = (0, import__wp_global_wp$26.__)("Hidden");
+			else {
+				const viewportLabel = BLOCK_VISIBILITY_VIEWPORTS[currentViewport]?.label || currentViewport;
+				label = (0, import__wp_global_wp$26.sprintf)(
+					/** translators: %s: viewport name (Desktop, Tablet, Mobile) */
+					(0, import__wp_global_wp$26.__)("Hidden on %s"),
+					viewportLabel
+				);
+			}
+		}
+		if (hasParentHiddenEverywhere) label = (0, import__wp_global_wp$26.__)("Parent hidden");
+		else if (isBlockParentHiddenAtViewport) {
+			const viewportLabel = BLOCK_VISIBILITY_VIEWPORTS[currentViewport]?.label || currentViewport;
+			label = (0, import__wp_global_wp$26.sprintf)(
+				/** translators: %s: viewport name (Desktop, Tablet, Mobile) */
+				(0, import__wp_global_wp$26.__)("Parent hidden on %s"),
+				viewportLabel
+			);
+		}
+		return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Root$7, {
+			className: "block-editor-block-visibility-info",
+			icon: unseen_default,
+			intent: "info",
+			children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Description$2, { children: label })
+		});
+	}
+
 // packages/block-editor/build-module/components/block-inspector/index.mjs
 	function StyleInspectorSlots({ showAdvancedControls = true, showPositionControls = true, showBindingsControls = true }) {
 		return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(import__wp_global_ReactJSXRuntime.Fragment, { children: [
@@ -111263,7 +111252,6 @@ If there's a particular need for this, please submit a feature request at https:
 				/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(EditContents, { clientId: renderedBlockClientId }),
 				/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(PrivateBlockInspectorEditOriginal.Slot, { fillProps: { clientId: renderedBlockClientId } }),
 				!isEditingStyleState && /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(BlockVariationTransforms, { blockClientId: renderedBlockClientId }),
-				/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(BlockInspectorPreTabsSlot, {}),
 				isEditingStyleState && /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(StyleStateInspectorSlots, {
 					blockName,
 					clientId: renderedBlockClientId,
