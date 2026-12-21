@@ -93224,6 +93224,152 @@ If there's a particular need for this, please submit a feature request at https:
 		}, []);
 	}
 
+// packages/block-editor/build-module/components/block-tools/canvas-context-menu.mjs
+/**
+	* Gives the cursor position in the coordinate space of the document the menu
+	* renders in. A click in the iframed canvas reports coordinates relative to
+	* the iframe, so the frame's own position is added, as `bubbleEvent` does for
+	* the events it forwards out of the iframe.
+	*
+	* @param event  The right-click.
+	* @param target The element that was right-clicked.
+	*/
+	function getCursorAnchor(event, target) {
+		const frame = target.ownerDocument.defaultView?.frameElement;
+		const { left, top } = frame ? frame.getBoundingClientRect() : {
+			left: 0,
+			top: 0
+		};
+		const x = event.clientX + left;
+		const y = event.clientY + top;
+		return { getBoundingClientRect: () => new window.DOMRect(x, y, 0, 0) };
+	}
+	/**
+	* Whether the browser's own menu is the useful one for a right-clicked media
+	* element, which it gives saving, copying and opening the file.
+	*
+	* The constructors come from the element's own window, as the canvas is
+	* usually an iframe with its own globals.
+	*
+	* @param target The element that was right-clicked.
+	*/
+	function isMedia(target) {
+		const view = target.ownerDocument.defaultView;
+		return !!view && (target instanceof view.HTMLImageElement || target instanceof view.HTMLMediaElement);
+	}
+	/**
+	* Finds the innermost block around an element that is selected as a block.
+	*
+	* @param target            The element that was right-clicked.
+	* @param selectedClientIds The blocks selected as blocks.
+	*/
+	function getSelectedAncestor(target, selectedClientIds) {
+		if (!selectedClientIds.length) return;
+		const selected = new Set(selectedClientIds);
+		let block = target.closest("[data-block]");
+		while (block) {
+			if (selected.has(block.dataset.block)) return block.dataset.block;
+			block = block.parentElement?.closest("[data-block]") ?? null;
+		}
+	}
+	/**
+	* Opens the block Options menu where a block in the canvas is right-clicked,
+	* as right-clicking a List View row does.
+	*/
+	function useCanvasContextMenu() {
+		const [menu, setMenu] = (0, import__wp_global_wp$29.useState)(null);
+		const { canEditBlock, getBlockEditingMode, getSelectedBlockClientIds, getSelectionStart, getSelectionEnd, getSettings, isZoomOut } = unlock$1((0, import__wp_global_wp$21.useSelect)(store));
+		const { selectBlock } = (0, import__wp_global_wp$21.useDispatch)(store);
+		const selectionRef = (0, import__wp_global_wp$29.useRef)(null);
+		const getSelection = () => {
+			const ends = [getSelectionStart(), getSelectionEnd()].filter((end) => end.attributeKey !== void 0).map((end) => end.clientId);
+			const clientIds = getSelectedBlockClientIds();
+			return {
+				editedClientIds: ends.length ? [.../* @__PURE__ */ new Set([...ends, ...clientIds])] : [],
+				selectedClientIds: ends.length ? [] : clientIds
+			};
+		};
+		const resolve = (event) => {
+			if (!getSettings().allowRightClickOverrides || isZoomOut()) return;
+			const target = event.target;
+			if ((0, import__wp_global_wp$10.isFormElement)(target)) return;
+			const { editedClientIds, selectedClientIds } = selectionRef.current ?? getSelection();
+			const selectedAncestor = getSelectedAncestor(target, selectedClientIds);
+			const clientId = selectedAncestor ?? target.closest("[data-block]")?.dataset.block;
+			if (!clientId || !canEditBlock(clientId) || getBlockEditingMode(clientId) !== "default") return;
+			const editedAncestor = getSelectedAncestor(target, editedClientIds);
+			const isEdited = editedAncestor !== void 0 && (editedAncestor === clientId || editedClientIds.length > 1);
+			if (isMedia(target)) return selectedAncestor || isEdited ? void 0 : {
+				clientIds: [clientId],
+				isWithinSelection: false
+			};
+			if (selectedAncestor) return {
+				clientIds: selectedClientIds,
+				isWithinSelection: true
+			};
+			if (isEdited || target.closest("a[href]")) return;
+			return {
+				clientIds: [clientId],
+				isWithinSelection: false
+			};
+		};
+		const onMouseDown = (event) => {
+			selectionRef.current = event.button === 2 ? getSelection() : null;
+			if (event.button === 2 && resolve(event)?.isWithinSelection) event.preventDefault();
+		};
+		const onContextMenu = (event) => {
+			if (event.defaultPrevented) return;
+			const target = event.target;
+			const resolved = resolve(event);
+			selectionRef.current = null;
+			if (!resolved) return;
+			const { clientIds, isWithinSelection } = resolved;
+			if (!isWithinSelection) selectBlock(clientIds[0], null);
+			event.preventDefault();
+			setMenu({
+				id: event.timeStamp,
+				clientIds,
+				anchor: getCursorAnchor(event, target)
+			});
+		};
+		const closeMenu = (closing) => setMenu((current) => current === closing ? null : current);
+		return {
+			onContextMenu,
+			onMouseDown,
+			menu,
+			closeMenu
+		};
+	}
+	/**
+	* A `DropdownMenu` opens from a toggle button, while this menu opens from the
+	* right-click and is anchored to the cursor, so the toggle renders nothing.
+	*/
+	function NoToggle() {
+		return null;
+	}
+	/**
+	* Renders the block Options menu at the cursor.
+	*
+	* @param props
+	* @param props.menu    The right-click the menu is open for.
+	* @param props.onClose Closes the menu.
+	*/
+	function CanvasContextMenu({ menu, onClose }) {
+		return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(BlockSettingsDropdown, {
+			clientIds: menu.clientIds,
+			open: true,
+			onToggle: (isOpen) => {
+				if (!isOpen) onClose(menu);
+			},
+			popoverProps: {
+				anchor: menu.anchor,
+				className: "block-editor-block-settings-menu__popover",
+				placement: "bottom-start"
+			},
+			toggleProps: { as: NoToggle }
+		});
+	}
+
 // packages/block-editor/build-module/components/block-tools/index.mjs
 	function selector(select) {
 		const { getSelectedBlockClientId, getFirstMultiSelectedBlockClientId, getSettings, isTyping, isDragging, isZoomOut, getViewportModalClientIds } = unlock$1(select(store));
@@ -93252,6 +93398,7 @@ If there's a particular need for this, please submit a feature request at https:
 		const { getBlocksByClientId, getSelectedBlockClientIds, getBlockIndex, getBlockRootClientId, getBlockEditingMode, getBlockName, isGroupable, getEditedContentOnlySection, canEditBlock, canEditBlocksVisibility } = unlock$1((0, import__wp_global_wp$21.useSelect)(store));
 		const { getGroupingBlockName } = (0, import__wp_global_wp$21.useSelect)(import__wp_global_wp$24.store);
 		const { showEmptyBlockSideInserter, showBlockToolbarPopover } = useShowBlockTools();
+		const { onContextMenu, onMouseDown: onContextMenuMouseDown, menu: contextMenu, closeMenu: closeContextMenu } = useCanvasContextMenu();
 		const pasteStyles = usePasteStyles();
 		const [renamingBlockClientId, setRenamingBlockClientId] = (0, import__wp_global_wp$29.useState)(null);
 		const { canRename } = useBlockRename(getBlockName(getSelectedBlockClientIds()[0]));
@@ -93355,6 +93502,8 @@ If there's a particular need for this, please submit a feature request at https:
 		return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)("div", {
 			...props,
 			onKeyDown: (0, import__wp_global_wp$11.withIgnoreIMEEvents)(onKeyDown),
+			onContextMenu,
+			onMouseDown: onContextMenuMouseDown,
 			className: clsx(props.className, { "block-editor-block-tools--is-dragging": isDragging }),
 			children: [
 				/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(InsertionPointOpenRef.Provider, {
@@ -93392,6 +93541,10 @@ If there's a particular need for this, please submit a feature request at https:
 						isZoomOutMode && !isDragging && /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(ZoomOutModeInserters, {})
 					]
 				}),
+				contextMenu && /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(CanvasContextMenu, {
+					menu: contextMenu,
+					onClose: closeContextMenu
+				}, contextMenu.id),
 				renamingBlockClientId && /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(BlockRenameModal, {
 					clientId: renamingBlockClientId,
 					onClose: () => setRenamingBlockClientId(null)

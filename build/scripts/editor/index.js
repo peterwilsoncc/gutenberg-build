@@ -111521,7 +111521,7 @@ If there's a particular need for this, please submit a feature request at https:
 							/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(PreferenceToggleControl, {
 								scope: "core",
 								featureName: "allowRightClickOverrides",
-								help: (0, import__wp_global_wp$30.__)("Allows contextual List View menus via right-click, overriding browser defaults."),
+								help: (0, import__wp_global_wp$30.__)("Allows contextual menus via right-click in the editor canvas and the List View, overriding browser defaults."),
 								label: (0, import__wp_global_wp$30.__)("Allow right-click contextual menus")
 							}),
 							/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(PreferenceToggleControl, {
