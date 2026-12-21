@@ -587,7 +587,7 @@
 	}
 
 // packages/edit-site/build-module/utils/get-filtered-template-parts.mjs
-	const EMPTY_ARRAY$12 = [];
+	const EMPTY_ARRAY$11 = [];
 	/**
 	* Get a flattened and filtered list of template parts and the matching block for that template part.
 	*
@@ -598,7 +598,7 @@
 	* @param templateParts Available template parts.
 	* @return An array of template parts and their blocks.
 	*/
-	function getFilteredTemplatePartBlocks(blocks = EMPTY_ARRAY$12, templateParts) {
+	function getFilteredTemplatePartBlocks(blocks = EMPTY_ARRAY$11, templateParts) {
 		const templatePartsById = templateParts ? templateParts.reduce((newTemplateParts, part) => ({
 			...newTemplateParts,
 			[part.id]: part
@@ -1120,7 +1120,7 @@
 
 // node_modules/.store/@base-ui/utils@0.5.0-gGk-knFQOMLc7RquzpC70w/node_modules/@base-ui/utils/empty.mjs
 	function NOOP() {}
-	const EMPTY_ARRAY$11 = Object.freeze([]);
+	const EMPTY_ARRAY$10 = Object.freeze([]);
 	const EMPTY_OBJECT$1 = Object.freeze({});
 
 // node_modules/.store/@base-ui/react@1.9.0-_uE95PoFH9cb9dS8BL7S4g/node_modules/@base-ui/react/internals/getStateAttributesProps.mjs
@@ -1465,7 +1465,7 @@
 	* A React.useEffect equivalent that runs once, when the component is mounted.
 	*/
 	function useOnMount(fn) {
-		import__wp_global_React.useEffect(fn, EMPTY_ARRAY$11);
+		import__wp_global_React.useEffect(fn, EMPTY_ARRAY$10);
 	}
 
 // node_modules/.store/@base-ui/utils@0.5.0-gGk-knFQOMLc7RquzpC70w/node_modules/@base-ui/utils/useAnimationFrame.mjs
@@ -8019,7 +8019,7 @@
 			function isItemAvailable(index) {
 				const element = getElement(index);
 				if (element && !isElementVisible(element) || element?.matches(":disabled")) return false;
-				return disabledIndices == null || !isListIndexDisabled(EMPTY_ARRAY$11, index, disabledIndices);
+				return disabledIndices == null || !isListIndexDisabled(EMPTY_ARRAY$10, index, disabledIndices);
 			}
 			function getMatchingIndex(list, string, startIndex = 0) {
 				if (list.length === 0) return -1;
@@ -12944,7 +12944,7 @@
 			orientation,
 			triggerOrientation: virtualFocus ? "vertical" : orientation,
 			rtl: direction === "rtl",
-			disabledIndices: EMPTY_ARRAY$11,
+			disabledIndices: EMPTY_ARRAY$10,
 			onNavigate(nextActiveIndex, event) {
 				store.setActiveIndex(nextActiveIndex, getHighlightReason(event), event?.nativeEvent);
 			},
@@ -13162,7 +13162,7 @@
 
 // node_modules/.store/@base-ui/react@1.9.0-_uE95PoFH9cb9dS8BL7S4g/node_modules/@base-ui/react/internals/composite/item/CompositeItem.mjs
 	function CompositeItem$1(componentProps) {
-		const { render, className, style, state = EMPTY_OBJECT$1, props = EMPTY_ARRAY$11, refs = EMPTY_ARRAY$11, metadata, stateAttributesMapping, tag = "div", ...elementProps } = componentProps;
+		const { render, className, style, state = EMPTY_OBJECT$1, props = EMPTY_ARRAY$10, refs = EMPTY_ARRAY$10, metadata, stateAttributesMapping, tag = "div", ...elementProps } = componentProps;
 		const { compositeProps, compositeRef } = useCompositeItem$1({ metadata });
 		return useRenderElement(tag, componentProps, {
 			state,
@@ -14260,7 +14260,7 @@
 
 // node_modules/.store/@base-ui/react@1.9.0-_uE95PoFH9cb9dS8BL7S4g/node_modules/@base-ui/react/internals/composite/root/useCompositeRoot.mjs
 	function useCompositeRoot(params) {
-		const { loopFocus = true, orientation = "both", grid, onLoop, direction, highlightedIndex: externalHighlightedIndex, onHighlightedIndexChange: externalSetHighlightedIndex, rootRef: externalRef, enableHomeAndEndKeys = false, stopEventPropagation, disabledIndices, modifierKeys = EMPTY_ARRAY$11 } = params;
+		const { loopFocus = true, orientation = "both", grid, onLoop, direction, highlightedIndex: externalHighlightedIndex, onHighlightedIndexChange: externalSetHighlightedIndex, rootRef: externalRef, enableHomeAndEndKeys = false, stopEventPropagation, disabledIndices, modifierKeys = EMPTY_ARRAY$10 } = params;
 		const [internalHighlightedIndex, internalSetHighlightedIndex] = import__wp_global_React.useState(0);
 		const isGrid = grid != null;
 		const rootRef = import__wp_global_React.useRef(null);
@@ -14418,7 +14418,7 @@
 
 // node_modules/.store/@base-ui/react@1.9.0-_uE95PoFH9cb9dS8BL7S4g/node_modules/@base-ui/react/internals/composite/root/CompositeRoot.mjs
 	function CompositeRoot(componentProps) {
-		const { render, className, style, refs = EMPTY_ARRAY$11, props = EMPTY_ARRAY$11, state = EMPTY_OBJECT$1, stateAttributesMapping, highlightedIndex: highlightedIndexProp, onHighlightedIndexChange: onHighlightedIndexChangeProp, orientation, grid, loopFocus, onLoop, enableHomeAndEndKeys, onMapChange: onMapChangeProp, stopEventPropagation = true, rootRef, disabledIndices, modifierKeys, highlightItemOnHover = false, tag = "div", ...elementProps } = componentProps;
+		const { render, className, style, refs = EMPTY_ARRAY$10, props = EMPTY_ARRAY$10, state = EMPTY_OBJECT$1, stateAttributesMapping, highlightedIndex: highlightedIndexProp, onHighlightedIndexChange: onHighlightedIndexChangeProp, orientation, grid, loopFocus, onLoop, enableHomeAndEndKeys, onMapChange: onMapChangeProp, stopEventPropagation = true, rootRef, disabledIndices, modifierKeys, highlightItemOnHover = false, tag = "div", ...elementProps } = componentProps;
 		const direction = useDirection();
 		const { props: defaultProps, highlightedIndex, onHighlightedIndexChange, elementsRef, onMapChange: onMapChangeUnwrapped, relayKeyboardEvent } = useCompositeRoot({
 			grid,
@@ -14771,7 +14771,7 @@
 		const name = fieldName ?? nameProp;
 		const [value, setValueUnwrapped] = useControlled({
 			controlled: valueProp,
-			default: multiple ? defaultValue ?? EMPTY_ARRAY$11 : defaultValue,
+			default: multiple ? defaultValue ?? EMPTY_ARRAY$10 : defaultValue,
 			name: "Select",
 			state: "value"
 		});
@@ -14971,7 +14971,7 @@
 			listRef,
 			activeIndex,
 			selectedIndex,
-			disabledIndices: EMPTY_ARRAY$11,
+			disabledIndices: EMPTY_ARRAY$10,
 			onNavigate(nextActiveIndex) {
 				if (nextActiveIndex === null && !open) return;
 				store.set("activeIndex", nextActiveIndex);
@@ -16874,7 +16874,7 @@
 				orientation,
 				onHighlightedIndexChange: setHighlightedTabIndex,
 				onMapChange: setTabMap,
-				disabledIndices: EMPTY_ARRAY$11
+				disabledIndices: EMPTY_ARRAY$10
 			})
 		});
 	});
@@ -43024,7 +43024,7 @@ Icon: ButtonIcon });
 			children: label
 		});
 	}
-	const EMPTY_ARRAY$10 = [];
+	const EMPTY_ARRAY$9 = [];
 	function ActionButton({ action, selectedItems, actionInProgress, onAction, isMenuItem }) {
 		const selectedEligibleItems = (0, import__wp_global_wp$21.useMemo)(() => selectedItems.filter((item) => !action.isEligible || action.isEligible(item)), [action, selectedItems]);
 		const onClick = () => {
@@ -43056,7 +43056,7 @@ Icon: ButtonIcon });
 			focusableWhenDisabled: false,
 			onClick: () => {
 				onClearSelection?.();
-				onChangeSelection(EMPTY_ARRAY$10);
+				onChangeSelection(EMPTY_ARRAY$9);
 			}
 		});
 		const renderActions = (isMenuItem = false) => actionsToShow.map((action) => /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(ActionButton, {
@@ -43165,7 +43165,7 @@ Icon: ButtonIcon });
 		})] });
 	}
 	function BulkActionToolbar({ selectionCheckboxRef, onActionInProgressChange, onClearSelection } = {}) {
-		const { data, selection, actions = EMPTY_ARRAY$10, onChangeSelection, getItemId, view } = (0, import__wp_global_wp$21.useContext)(DataViewsContext);
+		const { data, selection, actions = EMPTY_ARRAY$9, onChangeSelection, getItemId, view } = (0, import__wp_global_wp$21.useContext)(DataViewsContext);
 		return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(BulkActionsContent, {
 			selectionCheckboxRef,
 			onActionInProgressChange,
@@ -52892,18 +52892,18 @@ If there's a particular need for this, please submit a feature request at https:
 	}));
 
 // packages/dataviews/build-module/components/dataviews-filters/utils.mjs
-	const EMPTY_ARRAY$9 = [];
+	const EMPTY_ARRAY$8 = [];
 	const getCurrentValue = (filterDefinition, currentFilter) => {
 		if (filterDefinition.singleSelection) return currentFilter?.value;
 		if (Array.isArray(currentFilter?.value)) return currentFilter.value;
 		if (!Array.isArray(currentFilter?.value) && !!currentFilter?.value) return [currentFilter.value];
-		return EMPTY_ARRAY$9;
+		return EMPTY_ARRAY$8;
 	};
 
 // packages/dataviews/build-module/hooks/use-elements.mjs
-	const EMPTY_ARRAY$8 = [];
+	const EMPTY_ARRAY$7 = [];
 	function useElements({ elements, getElements }) {
-		const staticElements = Array.isArray(elements) && elements.length > 0 ? elements : EMPTY_ARRAY$8;
+		const staticElements = Array.isArray(elements) && elements.length > 0 ? elements : EMPTY_ARRAY$7;
 		const [records, setRecords] = (0, import__wp_global_wp$21.useState)(staticElements);
 		const [isLoading, setIsLoading] = (0, import__wp_global_wp$21.useState)(false);
 		(0, import__wp_global_wp$21.useEffect)(() => {
@@ -54101,9 +54101,9 @@ If there's a particular need for this, please submit a feature request at https:
 	}
 
 // packages/dataviews/build-module/components/dataviews-footer/index.mjs
-	const EMPTY_ARRAY$7 = [];
+	const EMPTY_ARRAY$6 = [];
 	function DataViewsFooter() {
-		const { view, paginationInfo: { totalItems = 0, totalPages }, data, actions = EMPTY_ARRAY$7, isLoading, hasInitiallyLoaded } = (0, import__wp_global_wp$21.useContext)(DataViewsContext);
+		const { view, paginationInfo: { totalItems = 0, totalPages }, data, actions = EMPTY_ARRAY$6, isLoading, hasInitiallyLoaded } = (0, import__wp_global_wp$21.useContext)(DataViewsContext);
 		const isRefreshing = !!isLoading && hasInitiallyLoaded && !!data?.length;
 		const isDelayedRefreshing = useDelayedLoading(!!isRefreshing);
 		const hasBulkActions = useSomeItemHasAPossibleBulkAction(actions, data) && ["table", "grid"].includes(view.type);
@@ -57624,7 +57624,7 @@ If there's a particular need for this, please submit a feature request at https:
 // packages/dataviews/build-module/dataviews/index.mjs
 	const defaultGetItemId = (item) => item.id;
 	const defaultIsItemClickable = () => true;
-	const EMPTY_ARRAY$6 = [];
+	const EMPTY_ARRAY$5 = [];
 	const DEFAULT_LAYOUTS = {
 		table: {},
 		grid: {},
@@ -57659,7 +57659,7 @@ If there's a particular need for this, please submit a feature request at https:
 			/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(DataViewsFooter, {})
 		] });
 	}
-	function DataViews({ view, onChangeView, fields, search = true, searchLabel = void 0, actions = EMPTY_ARRAY$6, data, getItemId = defaultGetItemId, getItemLevel, isLoading = false, paginationInfo, defaultLayouts: defaultLayoutsProperty = DEFAULT_LAYOUTS, selection: selectionProperty, onChangeSelection, onClickItem, renderItemLink, isItemClickable = defaultIsItemClickable, header, children, config = { perPageSizes: [
+	function DataViews({ view, onChangeView, fields, search = true, searchLabel = void 0, actions = EMPTY_ARRAY$5, data, getItemId = defaultGetItemId, getItemLevel, isLoading = false, paginationInfo, defaultLayouts: defaultLayoutsProperty = DEFAULT_LAYOUTS, selection: selectionProperty, onChangeSelection, onClickItem, renderItemLink, isItemClickable = defaultIsItemClickable, header, children, config = { perPageSizes: [
 		10,
 		20,
 		50,
@@ -59271,7 +59271,7 @@ If there's a particular need for this, please submit a feature request at https:
 	function normalizeSearchInput(input = "") {
 		return (0, import_remove_accents.default)(input.trim().toLowerCase());
 	}
-	const EMPTY_ARRAY$5 = [];
+	const EMPTY_ARRAY$4 = [];
 	/**
 	* Applies the filtering, sorting and pagination to the raw data based on the view configuration.
 	*
@@ -59283,7 +59283,7 @@ If there's a particular need for this, please submit a feature request at https:
 	*/
 	function filterSortAndPaginate(data, view, fields) {
 		if (!data) return {
-			data: EMPTY_ARRAY$5,
+			data: EMPTY_ARRAY$4,
 			paginationInfo: {
 				totalItems: 0,
 				totalPages: 0
@@ -60201,7 +60201,7 @@ If there's a particular need for this, please submit a feature request at https:
 			blockName
 		])];
 	}
-	const EMPTY_ARRAY$4 = [];
+	const EMPTY_ARRAY$3 = [];
 	/**
 	* Checks whether a style variation is empty.
 	* @param root0
@@ -60219,7 +60219,7 @@ If there's a particular need for this, please submit a feature request at https:
 	*/
 	function useCurrentMergeThemeStyleVariationsWithUserConfig(properties = []) {
 		const { variationsFromTheme } = (0, import__wp_global_wp$31.useSelect)((select) => {
-			return { variationsFromTheme: select(import__wp_global_wp$24.store).__experimentalGetCurrentThemeGlobalStylesVariations?.() || EMPTY_ARRAY$4 };
+			return { variationsFromTheme: select(import__wp_global_wp$24.store).__experimentalGetCurrentThemeGlobalStylesVariations?.() || EMPTY_ARRAY$3 };
 		}, []);
 		const { user: userVariation } = (0, import__wp_global_wp$21.useContext)(GlobalStylesContext);
 		return (0, import__wp_global_wp$21.useMemo)(() => {
@@ -70134,7 +70134,7 @@ If there's a particular need for this, please submit a feature request at https:
 		per_page: 100,
 		page: 1
 	};
-	const EMPTY_ARRAY$3 = [];
+	const EMPTY_ARRAY$2 = [];
 	function useGlobalStylesRevisions({ query } = {}) {
 		const { user: userConfig } = (0, import__wp_global_wp$21.useContext)(GlobalStylesContext);
 		const _query = (0, import__wp_global_wp$21.useMemo)(() => ({
@@ -70148,9 +70148,9 @@ If there's a particular need for this, please submit a feature request at https:
 			const _isDirty = dirtyEntityRecords.length > 0;
 			const globalStylesId = __experimentalGetCurrentGlobalStylesId();
 			const _revisionsCount = (globalStylesId ? getEntityRecord("root", "globalStyles", globalStylesId) : void 0)?._links?.["version-history"]?.[0]?.count ?? 0;
-			const globalStylesRevisions = globalStylesId ? getRevisions("root", "globalStyles", globalStylesId, _query) || EMPTY_ARRAY$3 : EMPTY_ARRAY$3;
+			const globalStylesRevisions = globalStylesId ? getRevisions("root", "globalStyles", globalStylesId, _query) || EMPTY_ARRAY$2 : EMPTY_ARRAY$2;
 			return {
-				authors: getUsers(SITE_EDITOR_AUTHORS_QUERY) || EMPTY_ARRAY$3,
+				authors: getUsers(SITE_EDITOR_AUTHORS_QUERY) || EMPTY_ARRAY$2,
 				currentUser: _currentUser,
 				isDirty: _isDirty,
 				revisions: globalStylesRevisions,
@@ -70165,7 +70165,7 @@ If there's a particular need for this, please submit a feature request at https:
 		}, [_query]);
 		return (0, import__wp_global_wp$21.useMemo)(() => {
 			if (!authors.length || isLoadingGlobalStylesRevisions) return {
-				revisions: EMPTY_ARRAY$3,
+				revisions: EMPTY_ARRAY$2,
 				hasUnsavedChanges: isDirty,
 				isLoading: true,
 				revisionsCount
@@ -71199,8 +71199,6 @@ If there's a particular need for this, please submit a feature request at https:
 		const query = { per_page: -1 };
 		const patternPosts = getEntityRecords("postType", PATTERN_TYPES.user, query);
 		const userPatternCategories = getUserPatternCategories();
-		const categories = /* @__PURE__ */ new Map();
-		userPatternCategories.forEach((userCategory) => categories.set(userCategory.id, userCategory));
 		let patterns = patternPosts ?? EMPTY_PATTERN_LIST;
 		const isResolving = isResolvingSelector("getEntityRecords", [
 			"postType",
@@ -71263,7 +71261,7 @@ If there's a particular need for this, please submit a feature request at https:
 		});
 		const themePatterns = useThemePatterns();
 		const { patterns: userPatterns, categories: userPatternCategories } = usePatterns(PATTERN_TYPES.user);
-		const patternCategories = (0, import__wp_global_wp$21.useMemo)(() => {
+		return { patternCategories: (0, import__wp_global_wp$21.useMemo)(() => {
 			const categoryMap = {};
 			const categoriesWithCounts = [];
 			defaultCategories.forEach((category) => {
@@ -71312,11 +71310,7 @@ If there's a particular need for this, please submit a feature request at https:
 			themePatterns,
 			userPatternCategories,
 			userPatterns
-		]);
-		return {
-			patternCategories,
-			hasPatterns: !!patternCategories.length
-		};
+		]) };
 	}
 
 // packages/edit-site/build-module/components/sidebar-navigation-screen-patterns/use-template-part-areas.mjs
@@ -71783,7 +71777,6 @@ If there's a particular need for this, please submit a feature request at https:
 	const { ExperimentalBlockEditorProvider } = unlock$3(import__wp_global_wp$25.privateApis);
 	const { usePostActions: usePostActions$2, usePostFields: usePostFields$3 } = unlock$3(import__wp_global_wp$26.privateApis);
 	const { useLocation: useLocation$3, useHistory: useHistory$3 } = unlock$3(import__wp_global_wp$14.privateApis);
-	const EMPTY_ARRAY$2 = [];
 	const VIEW_CONFIG_FIELDS$2 = ["default_view", "default_layouts"];
 	function usePagePatternsHeader(type, categoryId) {
 		const { patternCategories } = usePatternCategories();
@@ -71887,7 +71880,7 @@ If there's a particular need for this, please submit a feature request at https:
 					paginationInfo,
 					fields,
 					actions,
-					data: dataWithPermissions || EMPTY_ARRAY$2,
+					data: dataWithPermissions,
 					getItemId: (item) => item.name ?? item.id,
 					isLoading: isResolving,
 					isItemClickable: (item) => item.type !== PATTERN_TYPES.theme,

@@ -47622,8 +47622,7 @@ const selectUserPatterns = (0, import__wp_global_wp$15.createSelector)((select, 
 	});
 	return {
 		patterns,
-		isResolving,
-		categories: userPatternCategories
+		isResolving
 	};
 }, (select) => [
 	select(import__wp_global_wp$12.store).getEntityRecords("postType", PATTERN_TYPES$1.user, { per_page: -1 }),
