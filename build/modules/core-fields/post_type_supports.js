@@ -16724,7 +16724,7 @@ const fieldExtensions$7 = { render: PostContentInfoView };
 */
 function getFullPublishDateLabel(dateAttribute) {
 	const date = (0, import__wp_global_wp$8.getDate)(dateAttribute);
-	const timezoneAbbreviation = getTimezoneAbbreviation();
+	const timezoneAbbreviation = getTimezoneAbbreviation(date);
 	const formattedDate = (0, import__wp_global_wp$8.dateI18n)(
 		/** translators: Use a non-breaking space between 'g:i' and 'a' if appropriate. */
 		(0, import__wp_global_wp$12._x)("F j, Y g:i\xA0a", "post schedule full date format"),
@@ -16751,8 +16751,8 @@ function getFullPublishDateLabel(dateAttribute) {
 */
 function getPublishDateLabel(dateAttribute, { isFloating = false, now = /* @__PURE__ */ new Date() } = {}) {
 	if (!dateAttribute || isFloating) return (0, import__wp_global_wp$12.__)("Immediately");
-	if (!isTimezoneSameAsSiteTimezone(now)) return getFullPublishDateLabel(dateAttribute);
 	const date = (0, import__wp_global_wp$8.getDate)(dateAttribute);
+	if (!isTimezoneSameAsSiteTimezone(now) || !isTimezoneSameAsSiteTimezone(date)) return getFullPublishDateLabel(dateAttribute);
 	if (isSameDay(date, now)) return (0, import__wp_global_wp$12.sprintf)(
 		/** translators: %s: Time of day the post is scheduled for. */
 		(0, import__wp_global_wp$12.__)("Today at %s"),
@@ -16784,14 +16784,28 @@ function getPublishDateLabel(dateAttribute, { isFloating = false, now = /* @__PU
 		date
 	);
 }
-function getTimezoneAbbreviation() {
+function getTimezoneAbbreviation(date) {
 	const { timezone } = (0, import__wp_global_wp$8.getSettings)();
+	if (getSiteOffset(date) !== Number(timezone.offset) * 60) {
+		const abbreviation = (0, import__wp_global_wp$8.dateI18n)("T", date);
+		return /^[+-]/.test(abbreviation) ? `UTC${abbreviation}` : abbreviation;
+	}
 	if (timezone.abbr && isNaN(Number(timezone.abbr))) return timezone.abbr;
 	return `UTC${Number(timezone.offset) < 0 ? "" : "+"}${timezone.offsetFormatted}`;
 }
 function isTimezoneSameAsSiteTimezone(date) {
+	return getSiteOffset(date) === -date.getTimezoneOffset();
+}
+/**
+* The site's UTC offset on a date.
+*
+* @param date The date.
+* @return The offset in minutes, or NaN if it can't be read.
+*/
+function getSiteOffset(date$1) {
 	const { timezone } = (0, import__wp_global_wp$8.getSettings)();
-	return Number(timezone.offset) === -1 * (date.getTimezoneOffset() / 60);
+	if (!timezone.string) return Number(timezone.offset) * 60;
+	return Number((0, import__wp_global_wp$8.date)("Z", date$1)) / 60;
 }
 function isSameDay(left, right) {
 	return left.getDate() === right.getDate() && left.getMonth() === right.getMonth() && left.getFullYear() === right.getFullYear();
