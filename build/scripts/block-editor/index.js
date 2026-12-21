@@ -15462,7 +15462,7 @@
 	* @param {string | undefined} prefix prefixes the generated id when provided
 	* @returns {string | undefined}
 	*/
-	function useId$11(idOverride, prefix) {
+	function useId$12(idOverride, prefix) {
 		if (maybeReactUseId !== void 0) {
 			const reactId = maybeReactUseId();
 			return idOverride ?? (prefix ? `${prefix}-${reactId}` : reactId);
@@ -15477,7 +15477,7 @@
 	* @returns {string | undefined}
 	*/
 	function useBaseUiId(idOverride) {
-		return useId$11(idOverride, "base-ui");
+		return useId$12(idOverride, "base-ui");
 	}
 
 // node_modules/.store/@base-ui/react@1.9.0-_uE95PoFH9cb9dS8BL7S4g/node_modules/@base-ui/react/internals/createBaseUIEventDetails.mjs
@@ -17466,7 +17466,7 @@
 	const attr = createAttribute("portal");
 	function useFloatingPortalNode(props = {}) {
 		const { ref, container: containerProp, componentProps = EMPTY_OBJECT$4, elementProps } = props;
-		const uniqueId = useId$11();
+		const uniqueId = useId$12();
 		const parentPortalNode = usePortalContext()?.portalNode;
 		const [containerElement, setContainerElement] = import__wp_global_React.useState(null);
 		const [portalNode, setPortalNode] = import__wp_global_React.useState(null);
@@ -17657,7 +17657,7 @@
 	* @see https://floating-ui.com/docs/FloatingTree
 	*/
 	function useFloatingNodeId(externalTree) {
-		const id = useId$11();
+		const id = useId$12();
 		const tree = useFloatingTree(externalTree);
 		const parentId = useFloatingParentNodeId();
 		useIsoLayoutEffect(() => {
@@ -18875,7 +18875,7 @@
 	* floating element instead of the default positioner.
 	*/
 	function usePopupRootStore(createStore, treatPopupAsFloatingElement = false) {
-		const floatingId = useId$11();
+		const floatingId = useId$12();
 		const nested = useFloatingParentNodeId() != null;
 		const store = useRefWithInit(() => createStore(floatingId, nested)).current;
 		useSyncedFloatingRootContext({
@@ -20094,7 +20094,7 @@
 // node_modules/.store/@base-ui/react@1.9.0-_uE95PoFH9cb9dS8BL7S4g/node_modules/@base-ui/react/floating-ui-react/hooks/useFloatingRootContext.mjs
 	function useFloatingRootContext(options) {
 		const { open = false, onOpenChange, elements = {} } = options;
-		const floatingId = useId$11();
+		const floatingId = useId$12();
 		const nested = useFloatingParentNodeId() != null;
 		{
 			const optionDomReference = elements.reference;
@@ -32578,13 +32578,75 @@ Icon: ButtonIcon });
 		});
 	});
 
+// packages/ui/build-module/utils/new-tab.mjs
+/**
+	* Whether a link opens in a new tab. An explicit `target` wins over
+	* `openInNewTab`: `"_blank"` always opens a new tab, and an empty target and
+	* the keywords for an existing browsing context never do. A named target
+	* opens a new tab only when no browsing context has that name yet, so
+	* `openInNewTab` decides.
+	*
+	* It does not check for a `<base target>`. In the HTML specification it does
+	* not affect an empty target, but Chromium applies it there.
+	*/
+	function getOpensInNewTab(target, openInNewTab) {
+		if (/^_blank$/i.test(target ?? "")) return true;
+		if (target === "" || /^_(self|parent|top)$/i.test(target ?? "")) return false;
+		return openInNewTab;
+	}
+	/**
+	* Whether the link's own content does not name it, so the new-tab notice
+	* in that content is lost. A blank naming prop names nothing.
+	*/
+	function hasExplicitName({ "aria-label": ariaLabel, "aria-labelledby": ariaLabelledBy }) {
+		return !!(ariaLabel?.trim() || ariaLabelledBy?.trim());
+	}
+	/**
+	* The description of a link whose explicit name replaces the new-tab
+	* notice. While `isDescribed` is true, render the returned `notice` inside
+	* the link and hide its visual indicator from assistive technology, so a name
+	* that includes the link's content does not repeat the notice.
+	*
+	* It works from the props of the component. It does not see the props of a
+	* `render` element, or check that the ids in `aria-describedby` exist.
+	*/
+	function useNewTabDescription({ isDescribed, "aria-describedby": ariaDescribedBy, "aria-description": ariaDescription, title }) {
+		const id = (0, import__wp_global_wp$29.useId)();
+		if (!isDescribed) return {
+			"aria-describedby": ariaDescribedBy,
+			notice: null
+		};
+		const fallbackDescription = ariaDescribedBy?.trim() ? void 0 : (ariaDescription ?? title)?.trim();
+		return {
+			"aria-describedby": [ariaDescribedBy, id].filter(Boolean).join(" "),
+			notice: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)("span", {
+				id,
+				hidden: true,
+				children: [fallbackDescription && `${fallbackDescription} `, (0, import__wp_global_wp$26.__)(
+					/** translators: accessibility text */
+					"(opens in a new tab)"
+				)]
+			})
+		};
+	}
+
 // packages/ui/build-module/menu/link-item.mjs
 /**
 	* Renders a menu item that navigates to a link target.
+	*
+	* Pass `target`, `title`, and the `aria-*` props to `Menu.LinkItem`, not to
+	* the `render` element, so that the item can combine them with the new-tab
+	* notice.
 	*/
 	const LinkItem$1 = (0, import__wp_global_wp$29.forwardRef)(function MenuLinkItem$1({ children, className, openInNewTab = false, target, prefix, shortcut, suffix, "aria-describedby": ariaDescribedBy, "aria-keyshortcuts": ariaKeyShortcuts, "aria-label": ariaLabel, "aria-labelledby": ariaLabelledBy, rel, ...props }, ref) {
-		const externalLinkIndicator = openInNewTab || /^_blank$/i.test(target ?? "") ? /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("span", {
+		const shouldShowNewTabIndicator = getOpensInNewTab(target, openInNewTab);
+		const isNewTabDescribed = shouldShowNewTabIndicator && hasExplicitName({
+			"aria-label": ariaLabel,
+			"aria-labelledby": ariaLabelledBy
+		});
+		const externalLinkIndicator = shouldShowNewTabIndicator ? /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("span", {
 			className: style_module_default$24["external-link-indicator"],
+			"aria-hidden": isNewTabDescribed || void 0,
 			role: "img",
 			"aria-label": 
 			/** translators: accessibility text */
@@ -32598,14 +32660,21 @@ Icon: ButtonIcon });
 			labelTrailing: externalLinkIndicator,
 			shortcut
 		});
-		return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(MenuLinkItem, {
+		const newTabDescription = useNewTabDescription({
+			isDescribed: isNewTabDescribed,
+			"aria-describedby": itemAriaProps["aria-describedby"],
+			"aria-description": props["aria-description"],
+			title: props.title
+		});
+		return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(MenuLinkItem, {
 			ref,
 			...props,
 			...itemAriaProps,
+			"aria-describedby": newTabDescription["aria-describedby"],
 			rel,
 			target: target ?? (openInNewTab ? "_blank" : void 0),
 			className: clsx(global_css_defense_module_default.a, resets_module_default["box-sizing"], style_module_default$24.item, className),
-			children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(MenuItemContentContext.Provider, {
+			children: [/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(MenuItemContentContext.Provider, {
 				value: contentContextValue,
 				children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(ItemContent, {
 					prefix,
@@ -32614,7 +32683,7 @@ Icon: ButtonIcon });
 					suffix,
 					children: contentChildren
 				})
-			})
+			}), newTabDescription.notice]
 		});
 	});
 
@@ -34066,9 +34135,21 @@ Icon: ButtonIcon });
 	*
 	* See the [Usage Guidelines](https://wordpress.github.io/gutenberg/?path=/docs/design-system-components-button-usage-guidelines--docs)
 	* for when to use `Button`, `IconButton`, `Link`, or `ButtonLink`.
+	*
+	* Pass `target`, `title`, and the `aria-*` props to `Link`, not to the `render`
+	* element, so that the link can combine them with the new-tab notice. A
+	* `render` function must forward the `aria-describedby` and `children` it
+	* receives.
 	*/
-	const Link = (0, import__wp_global_wp$29.forwardRef)(function UnforwardedLink({ children, variant = "default", tone = "brand", openInNewTab = false, target, render, className, ...props }, ref) {
-		const shouldShowNewTabIndicator = openInNewTab || /^_blank$/i.test(target ?? "");
+	const Link = (0, import__wp_global_wp$29.forwardRef)(function UnforwardedLink({ children, variant = "default", tone = "brand", openInNewTab = false, target, render, className, "aria-describedby": ariaDescribedBy, ...props }, ref) {
+		const shouldShowNewTabIndicator = getOpensInNewTab(target, openInNewTab);
+		const isNewTabDescribed = shouldShowNewTabIndicator && hasExplicitName(props);
+		const newTabDescription = useNewTabDescription({
+			isDescribed: isNewTabDescribed,
+			"aria-describedby": ariaDescribedBy,
+			"aria-description": props["aria-description"],
+			title: props.title
+		});
 		return useRender({
 			render,
 			defaultTagName: "a",
@@ -34076,16 +34157,22 @@ Icon: ButtonIcon });
 			props: mergeProps$1(props, {
 				className: clsx(global_css_defense_module_default.a, resets_module_default["box-sizing"], focus_module_default["outset-ring--focus-except-active"], variant !== "unstyled" && style_module_default$19.link, variant !== "unstyled" && shouldShowNewTabIndicator && style_module_default$19["link-with-icon"], variant !== "unstyled" && style_module_default$19[`is-${tone}`], variant === "unstyled" && style_module_default$19["is-unstyled"], className),
 				target: target ?? (openInNewTab ? "_blank" : void 0),
-				children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(import__wp_global_ReactJSXRuntime.Fragment, { children: [shouldShowNewTabIndicator && variant !== "unstyled" ? /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("span", {
-					className: style_module_default$19["link-contents"],
-					children
-				}) : children, shouldShowNewTabIndicator && /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("span", {
-					className: style_module_default$19["link-icon"],
-					role: "img",
-					"aria-label": 
-					/** translators: accessibility text */
-					(0, import__wp_global_wp$26.__)("(opens in a new tab)")
-				})] })
+				"aria-describedby": newTabDescription["aria-describedby"],
+				children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(import__wp_global_ReactJSXRuntime.Fragment, { children: [
+					shouldShowNewTabIndicator && variant !== "unstyled" ? /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("span", {
+						className: style_module_default$19["link-contents"],
+						children
+					}) : children,
+					shouldShowNewTabIndicator && /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("span", {
+						className: clsx(global_css_defense_module_default.span, style_module_default$19["link-icon"]),
+						"aria-hidden": isNewTabDescribed || void 0,
+						role: "img",
+						"aria-label": 
+						/** translators: accessibility text */
+						(0, import__wp_global_wp$26.__)("(opens in a new tab)")
+					}),
+					newTabDescription.notice
+				] })
 			})
 		});
 	});

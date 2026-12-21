@@ -1025,6 +1025,59 @@ const Text = (0, import__wp_global_wp$8.forwardRef)(function UnforwardedText({ v
 	});
 });
 
+// packages/ui/build-module/utils/new-tab.mjs
+var import__wp_global_wp$7 = require__wp_global_wp$9();
+/**
+* Whether a link opens in a new tab. An explicit `target` wins over
+* `openInNewTab`: `"_blank"` always opens a new tab, and an empty target and
+* the keywords for an existing browsing context never do. A named target
+* opens a new tab only when no browsing context has that name yet, so
+* `openInNewTab` decides.
+*
+* It does not check for a `<base target>`. In the HTML specification it does
+* not affect an empty target, but Chromium applies it there.
+*/
+function getOpensInNewTab(target, openInNewTab) {
+	if (/^_blank$/i.test(target ?? "")) return true;
+	if (target === "" || /^_(self|parent|top)$/i.test(target ?? "")) return false;
+	return openInNewTab;
+}
+/**
+* Whether the link's own content does not name it, so the new-tab notice
+* in that content is lost. A blank naming prop names nothing.
+*/
+function hasExplicitName({ "aria-label": ariaLabel, "aria-labelledby": ariaLabelledBy }) {
+	return !!(ariaLabel?.trim() || ariaLabelledBy?.trim());
+}
+/**
+* The description of a link whose explicit name replaces the new-tab
+* notice. While `isDescribed` is true, render the returned `notice` inside
+* the link and hide its visual indicator from assistive technology, so a name
+* that includes the link's content does not repeat the notice.
+*
+* It works from the props of the component. It does not see the props of a
+* `render` element, or check that the ids in `aria-describedby` exist.
+*/
+function useNewTabDescription({ isDescribed, "aria-describedby": ariaDescribedBy, "aria-description": ariaDescription, title }) {
+	const id = (0, import__wp_global_wp$8.useId)();
+	if (!isDescribed) return {
+		"aria-describedby": ariaDescribedBy,
+		notice: null
+	};
+	const fallbackDescription = ariaDescribedBy?.trim() ? void 0 : (ariaDescription ?? title)?.trim();
+	return {
+		"aria-describedby": [ariaDescribedBy, id].filter(Boolean).join(" "),
+		notice: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)("span", {
+			id,
+			hidden: true,
+			children: [fallbackDescription && `${fallbackDescription} `, (0, import__wp_global_wp$7.__)(
+				/** translators: accessibility text */
+				"(opens in a new tab)"
+			)]
+		})
+	};
+}
+
 // packages/ui/build-module/link/style.module.css.mjs
 const STYLE_HASH_ATTRIBUTE$5 = "data-wp-hash";
 /**
@@ -1139,16 +1192,27 @@ var style_module_default$5 = {
 };
 
 // packages/ui/build-module/link/link.mjs
-var import__wp_global_wp$7 = require__wp_global_wp$9();
 /**
 * A styled anchor element with support for semantic color tones and an
 * unstyled escape hatch.
 *
 * See the [Usage Guidelines](https://wordpress.github.io/gutenberg/?path=/docs/design-system-components-button-usage-guidelines--docs)
 * for when to use `Button`, `IconButton`, `Link`, or `ButtonLink`.
+*
+* Pass `target`, `title`, and the `aria-*` props to `Link`, not to the `render`
+* element, so that the link can combine them with the new-tab notice. A
+* `render` function must forward the `aria-describedby` and `children` it
+* receives.
 */
-const Link = (0, import__wp_global_wp$8.forwardRef)(function UnforwardedLink({ children, variant = "default", tone = "brand", openInNewTab = false, target, render, className, ...props }, ref) {
-	const shouldShowNewTabIndicator = openInNewTab || /^_blank$/i.test(target ?? "");
+const Link = (0, import__wp_global_wp$8.forwardRef)(function UnforwardedLink({ children, variant = "default", tone = "brand", openInNewTab = false, target, render, className, "aria-describedby": ariaDescribedBy, ...props }, ref) {
+	const shouldShowNewTabIndicator = getOpensInNewTab(target, openInNewTab);
+	const isNewTabDescribed = shouldShowNewTabIndicator && hasExplicitName(props);
+	const newTabDescription = useNewTabDescription({
+		isDescribed: isNewTabDescribed,
+		"aria-describedby": ariaDescribedBy,
+		"aria-description": props["aria-description"],
+		title: props.title
+	});
 	return useRender({
 		render,
 		defaultTagName: "a",
@@ -1156,16 +1220,22 @@ const Link = (0, import__wp_global_wp$8.forwardRef)(function UnforwardedLink({ c
 		props: mergeProps(props, {
 			className: clsx(global_css_defense_module_default.a, resets_module_default["box-sizing"], focus_module_default["outset-ring--focus-except-active"], variant !== "unstyled" && style_module_default$5.link, variant !== "unstyled" && shouldShowNewTabIndicator && style_module_default$5["link-with-icon"], variant !== "unstyled" && style_module_default$5[`is-${tone}`], variant === "unstyled" && style_module_default$5["is-unstyled"], className),
 			target: target ?? (openInNewTab ? "_blank" : void 0),
-			children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(import__wp_global_ReactJSXRuntime.Fragment, { children: [shouldShowNewTabIndicator && variant !== "unstyled" ? /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("span", {
-				className: style_module_default$5["link-contents"],
-				children
-			}) : children, shouldShowNewTabIndicator && /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("span", {
-				className: style_module_default$5["link-icon"],
-				role: "img",
-				"aria-label": 
-				/** translators: accessibility text */
-				(0, import__wp_global_wp$7.__)("(opens in a new tab)")
-			})] })
+			"aria-describedby": newTabDescription["aria-describedby"],
+			children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(import__wp_global_ReactJSXRuntime.Fragment, { children: [
+				shouldShowNewTabIndicator && variant !== "unstyled" ? /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("span", {
+					className: style_module_default$5["link-contents"],
+					children
+				}) : children,
+				shouldShowNewTabIndicator && /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("span", {
+					className: clsx(global_css_defense_module_default.span, style_module_default$5["link-icon"]),
+					"aria-hidden": isNewTabDescribed || void 0,
+					role: "img",
+					"aria-label": 
+					/** translators: accessibility text */
+					(0, import__wp_global_wp$7.__)("(opens in a new tab)")
+				}),
+				newTabDescription.notice
+			] })
 		})
 	});
 });
