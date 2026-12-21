@@ -51519,6 +51519,7 @@ Icon: ButtonIcon });
 		const { updateBlockBindings } = useBlockBindingsUtils();
 		const isMobile = (0, import__wp_global_wp$20.useViewportMatch)("medium", "<");
 		const blockContext = (0, import__wp_global_wp$29.useContext)(Context);
+		const previousCompatibleFieldsRef = (0, import__wp_global_wp$29.useRef)({});
 		const compatibleFields = (0, import__wp_global_wp$21.useSelect)((select) => {
 			const { getAllBlockBindingsSources, getBlockBindingsSourceFieldsList, getBlockType } = unlock$1(select(import__wp_global_wp$24.store));
 			const _attribute = getBlockType(blockName).attributes?.[attribute];
@@ -51528,9 +51529,16 @@ Icon: ButtonIcon });
 			Object.entries(getAllBlockBindingsSources()).forEach(([sourceName, source]) => {
 				const fieldsList = getBlockBindingsSourceFieldsList(source, blockContext);
 				if (!fieldsList?.length) return;
-				const compatibleFieldsList = fieldsList.filter((field) => field.type === attributeType);
+				const compatibleFieldsList = fieldsList.filter((field) => field.type === attributeType).map(({ label, type, key, args }) => ({
+					label,
+					type,
+					key,
+					args
+				}));
 				if (compatibleFieldsList.length) sourceFields[sourceName] = compatibleFieldsList;
 			});
+			if ((0, import_es6.default)(sourceFields, previousCompatibleFieldsRef.current)) return previousCompatibleFieldsRef.current;
+			previousCompatibleFieldsRef.current = sourceFields;
 			return sourceFields;
 		}, [
 			attribute,
