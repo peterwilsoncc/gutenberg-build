@@ -6442,14 +6442,6 @@ mark.wp-note {
   overflow-wrap: break-word;
 }
 
-.editor-global-styles-header__description {
-  padding: 0 16px;
-}
-
-.editor-global-styles-header {
-  margin-bottom: 0 !important;
-}
-
 .editor-global-styles-sidebar {
   display: flex;
   flex-direction: column;

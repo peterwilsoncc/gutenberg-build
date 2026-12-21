@@ -84000,12 +84000,11 @@ If there's a particular need for this, please submit a feature request at https:
 	const DEFAULT_TITLE = (0, import__wp_global_wp$30.__)("Custom Template");
 	function CreateNewTemplateModal({ onClose }) {
 		const { defaultBlockTemplate, onNavigateToEntityRecord } = (0, import__wp_global_wp$34.useSelect)((select) => {
-			const { getEditorSettings, getCurrentTemplateId } = select(store);
+			const { getEditorSettings } = select(store);
 			const settings = getEditorSettings();
 			return {
 				defaultBlockTemplate: settings.defaultBlockTemplate,
-				onNavigateToEntityRecord: settings.onNavigateToEntityRecord,
-				getTemplateId: getCurrentTemplateId
+				onNavigateToEntityRecord: settings.onNavigateToEntityRecord
 			};
 		});
 		const { createTemplate } = unlock$4((0, import__wp_global_wp$34.useDispatch)(store));
@@ -84349,15 +84348,15 @@ If there's a particular need for this, please submit a feature request at https:
 	}
 
 // packages/editor/build-module/components/preferences-modal/enable-plugin-document-setting-panel.mjs
-	const { Fill: Fill$8, Slot: Slot$10 } = (0, import__wp_global_wp$14.createSlotFill)("EnablePluginDocumentSettingPanelOption");
-	const EnablePluginDocumentSettingPanelOption = ({ label, panelName }) => /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Fill$8, { children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(EnablePanelOption, {
+	const { Fill: Fill$7, Slot: Slot$10 } = (0, import__wp_global_wp$14.createSlotFill)("EnablePluginDocumentSettingPanelOption");
+	const EnablePluginDocumentSettingPanelOption = ({ label, panelName }) => /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Fill$7, { children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(EnablePanelOption, {
 		label,
 		panelName
 	}) });
 	EnablePluginDocumentSettingPanelOption.Slot = Slot$10;
 
 // packages/editor/build-module/components/plugin-document-setting-panel/index.mjs
-	const { Fill: Fill$7, Slot: Slot$9 } = (0, import__wp_global_wp$14.createSlotFill)("PluginDocumentSettingPanel");
+	const { Fill: Fill$6, Slot: Slot$9 } = (0, import__wp_global_wp$14.createSlotFill)("PluginDocumentSettingPanel");
 	/**
 	* Renders items below the Status & Availability panel in the Document Sidebar.
 	*
@@ -84425,7 +84424,7 @@ If there's a particular need for this, please submit a feature request at https:
 		return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(import__wp_global_ReactJSXRuntime.Fragment, { children: [/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(EnablePluginDocumentSettingPanelOption, {
 			label: title,
 			panelName
-		}), /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Fill$7, { children: isEnabled && /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$14.PanelBody, {
+		}), /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Fill$6, { children: isEnabled && /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$14.PanelBody, {
 			className,
 			title,
 			icon,
@@ -84589,7 +84588,7 @@ If there's a particular need for this, please submit a feature request at https:
 	}
 
 // packages/editor/build-module/components/plugin-post-publish-panel/index.mjs
-	const { Fill: Fill$6, Slot: Slot$8 } = (0, import__wp_global_wp$14.createSlotFill)("PluginPostPublishPanel");
+	const { Fill: Fill$5, Slot: Slot$8 } = (0, import__wp_global_wp$14.createSlotFill)("PluginPostPublishPanel");
 	/**
 	* Renders provided content to the post-publish panel in the publish flow
 	* (side panel that opens after a user publishes the post).
@@ -84622,7 +84621,7 @@ If there's a particular need for this, please submit a feature request at https:
 	*/
 	const PluginPostPublishPanel = ({ children, className, title, initialOpen = false, icon }) => {
 		const { icon: pluginIcon } = (0, import__wp_global_wp$15.usePluginContext)();
-		return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Fill$6, { children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$14.PanelBody, {
+		return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Fill$5, { children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$14.PanelBody, {
 			className,
 			initialOpen: initialOpen || !title,
 			title,
@@ -84633,7 +84632,7 @@ If there's a particular need for this, please submit a feature request at https:
 	PluginPostPublishPanel.Slot = Slot$8;
 
 // packages/editor/build-module/components/plugin-post-status-info/index.mjs
-	const { Fill: Fill$5, Slot: Slot$7 } = (0, import__wp_global_wp$14.createSlotFill)("PluginPostStatusInfo");
+	const { Fill: Fill$4, Slot: Slot$7 } = (0, import__wp_global_wp$14.createSlotFill)("PluginPostStatusInfo");
 	/**
 	* Renders a row in the Summary panel of the Document sidebar.
 	* It should be noted that this is named and implemented around the function it serves
@@ -84677,14 +84676,14 @@ If there's a particular need for this, please submit a feature request at https:
 	*
 	* @return The rendered component.
 	*/
-	const PluginPostStatusInfo = ({ children, className }) => /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Fill$5, { children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$14.PanelRow, {
+	const PluginPostStatusInfo = ({ children, className }) => /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Fill$4, { children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$14.PanelRow, {
 		className,
 		children
 	}) });
 	PluginPostStatusInfo.Slot = Slot$7;
 
 // packages/editor/build-module/components/plugin-pre-publish-panel/index.mjs
-	const { Fill: Fill$4, Slot: Slot$6 } = (0, import__wp_global_wp$14.createSlotFill)("PluginPrePublishPanel");
+	const { Fill: Fill$3, Slot: Slot$6 } = (0, import__wp_global_wp$14.createSlotFill)("PluginPrePublishPanel");
 	/**
 	* Renders provided content to the pre-publish side panel in the publish flow
 	* (side panel that opens when a user first pushes "Publish" from the main editor).
@@ -84720,7 +84719,7 @@ If there's a particular need for this, please submit a feature request at https:
 	*/
 	const PluginPrePublishPanel = ({ children, className, title, initialOpen = false, icon }) => {
 		const { icon: pluginIcon } = (0, import__wp_global_wp$15.usePluginContext)();
-		return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Fill$4, { children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$14.PanelBody, {
+		return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Fill$3, { children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$14.PanelBody, {
 			className,
 			initialOpen: initialOpen || !title,
 			title,
@@ -85519,7 +85518,7 @@ If there's a particular need for this, please submit a feature request at https:
 /**
 	* Defines as extensibility slot for the Excerpt panel.
 	*/
-	const { Fill: Fill$3, Slot: Slot$5 } = (0, import__wp_global_wp$14.createSlotFill)("PluginPostExcerpt");
+	const { Fill: Fill$2, Slot: Slot$5 } = (0, import__wp_global_wp$14.createSlotFill)("PluginPostExcerpt");
 	/**
 	* Renders a post excerpt panel in the post sidebar.
 	*
@@ -85560,7 +85559,7 @@ If there's a particular need for this, please submit a feature request at https:
 	* @return The rendered component.
 	*/
 	const PluginPostExcerpt = ({ children, className }) => {
-		return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Fill$3, { children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$14.PanelRow, {
+		return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Fill$2, { children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$14.PanelRow, {
 			className,
 			children
 		}) });
@@ -86687,7 +86686,6 @@ If there's a particular need for this, please submit a feature request at https:
 			className: "editor-post-publish-panel__toggle",
 			isBusy: isSaving && isPublished,
 			variant: "primary",
-			size: "compact",
 			onClick: createOnClick(onClickToggle),
 			"aria-haspopup": hasNonPostEntityChanges ? "dialog" : void 0
 		};
@@ -89770,14 +89768,11 @@ If there's a particular need for this, please submit a feature request at https:
 	function PostURL({ onClose }) {
 		const { isEditable, postId, postSlug, postLink, permalinkPrefix, permalinkSuffix, permalink } = (0, import__wp_global_wp$34.useSelect)((select) => {
 			const post = select(store).getCurrentPost();
-			const postTypeSlug = select(store).getCurrentPostType();
-			const postType = select(import__wp_global_wp$26.store).getPostType(postTypeSlug);
 			const permalinkParts = select(store).getPermalinkParts();
 			const hasPublishAction = post._links?.["wp:action-publish"] ?? false;
 			return {
 				isEditable: select(store).isPermalinkEditable() && hasPublishAction,
 				postSlug: (0, import__wp_global_wp$24.safeDecodeURIComponent)(select(store).getEditedPostSlug()),
-				viewPostLabel: postType?.labels?.view_item,
 				postId: post.id,
 				postLink: post.link,
 				permalinkPrefix: permalinkParts?.prefix,
@@ -98791,13 +98786,11 @@ If there's a particular need for this, please submit a feature request at https:
 	};
 	const getPageContentFocusCommands = () => function usePageContentFocusCommands() {
 		const { onNavigateToEntityRecord, goBack, templateId, isPreviewMode, canEditTemplate } = (0, import__wp_global_wp$34.useSelect)((select) => {
-			const { getRenderingMode, getEditorSettings: _getEditorSettings, getCurrentTemplateId } = unlock$4(select(store));
+			const { getEditorSettings: _getEditorSettings, getCurrentTemplateId } = unlock$4(select(store));
 			const editorSettings = _getEditorSettings();
 			const _templateId = getCurrentTemplateId();
 			return {
-				isTemplateHidden: getRenderingMode() === "post-only",
 				onNavigateToEntityRecord: editorSettings.onNavigateToEntityRecord,
-				getEditorSettings: _getEditorSettings,
 				goBack: editorSettings.onNavigateToPreviousEntityRecord,
 				templateId: _templateId,
 				isPreviewMode: editorSettings.isPreviewMode,
@@ -102083,8 +102076,8 @@ If there's a particular need for this, please submit a feature request at https:
 		const fills = (0, import__wp_global_wp$14.__experimentalUseSlotFills)(slotName);
 		return Boolean(fills && fills.length);
 	};
-	const { Fill: Fill$1, Slot: Slot$3 } = (0, import__wp_global_wp$14.createSlotFill)(slotName);
-	const BackButton = Fill$1;
+	const { Fill, Slot: Slot$3 } = (0, import__wp_global_wp$14.createSlotFill)(slotName);
+	const BackButton = Fill;
 	const BackButtonSlot = () => {
 		const fills = (0, import__wp_global_wp$14.__experimentalUseSlotFills)(slotName);
 		return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Slot$3, {
@@ -102135,7 +102128,7 @@ If there's a particular need for this, please submit a feature request at https:
 		const { setIsInserterOpened, setIsListViewOpened } = (0, import__wp_global_wp$34.useDispatch)(store);
 		const { isDistractionFree, isInserterOpened, isListViewOpen, listViewShortcut, inserterSidebarToggleRef, listViewToggleRef, showIconLabels } = (0, import__wp_global_wp$34.useSelect)((select) => {
 			const { get } = select(import__wp_global_wp$27.store);
-			const { isListViewOpened, getEditorMode, getInserterSidebarToggleRef, getListViewToggleRef } = unlock$4(select(store));
+			const { isListViewOpened, getInserterSidebarToggleRef, getListViewToggleRef } = unlock$4(select(store));
 			const { getShortcutRepresentation } = select(import__wp_global_wp$12.store);
 			return {
 				isInserterOpened: select(store).isInserterOpened(),
@@ -102144,8 +102137,7 @@ If there's a particular need for this, please submit a feature request at https:
 				inserterSidebarToggleRef: getInserterSidebarToggleRef(),
 				listViewToggleRef: getListViewToggleRef(),
 				showIconLabels: get("core", "showIconLabels"),
-				isDistractionFree: get("core", "distractionFree"),
-				isVisualMode: getEditorMode() === "visual"
+				isDistractionFree: get("core", "distractionFree")
 			};
 		}, []);
 		const preventDefault = (event) => {
@@ -106055,7 +106047,7 @@ If there's a particular need for this, please submit a feature request at https:
 	}
 
 // packages/editor/build-module/components/save-publish-panels/index.mjs
-	const { Fill, Slot } = (0, import__wp_global_wp$14.createSlotFill)("ActionsPanel");
+	const { Slot } = (0, import__wp_global_wp$14.createSlotFill)("ActionsPanel");
 	const { EntitiesSavedStates: EntitiesSavedStates$1 } = unlock$4(import__wp_global_wp$26.privateApis);
 	function SavePublishPanels({ setEntitiesSavedStatesCallback, closeEntitiesSavedStates, isEntitiesSavedStatesOpen, forceIsDirtyPublishPanel }) {
 		const { closePublishSidebar, togglePublishSidebar } = (0, import__wp_global_wp$34.useDispatch)(store);
