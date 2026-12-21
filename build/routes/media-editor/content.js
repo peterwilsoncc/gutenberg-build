@@ -44547,7 +44547,8 @@ function useViewConfig({ kind, name, fields }) {
 	const fieldList = Array.isArray(fields) ? fields : fields?.split(",");
 	const fieldsKey = fieldList ? fieldList.toSorted().join(",") : void 0;
 	return (0, import__wp_global_wp$9.useSelect)((select) => {
-		return unlock(select(import__wp_global_wp$6.store)).getViewConfig(kind, name, fieldsKey ? { fields: fieldsKey } : void 0);
+		const coreSelectors = select(import__wp_global_wp$6.store);
+		return (coreSelectors.getViewConfig ?? unlock(coreSelectors).getViewConfig)(kind, name, fieldsKey ? { fields: fieldsKey } : void 0);
 	}, [
 		kind,
 		name,

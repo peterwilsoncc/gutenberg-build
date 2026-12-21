@@ -72,7 +72,7 @@ const route = {
 		}
 	},
 	loader: async () => {
-		await Promise.all([unlock((0, import__wp_global_wp$1.resolveSelect)(import__wp_global_wp$4.store)).getEntityFields("postType", "attachment").catch(() => {}), unlock((0, import__wp_global_wp$1.resolveSelect)(import__wp_global_wp.store)).getViewConfig("postType", "attachment", { fields: VIEW_CONFIG_FIELDS }).catch(() => {})]);
+		await Promise.all([unlock((0, import__wp_global_wp$1.resolveSelect)(import__wp_global_wp$4.store)).getEntityFields("postType", "attachment").catch(() => {}), (0, import__wp_global_wp$1.resolveSelect)(import__wp_global_wp.store).getViewConfig("postType", "attachment", { fields: VIEW_CONFIG_FIELDS }).catch(() => {})]);
 	},
 	title: async ({ params }) => {
 		const attachmentId = getAttachmentId(params.id);

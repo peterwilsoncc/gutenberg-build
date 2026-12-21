@@ -59743,7 +59743,8 @@ If there's a particular need for this, please submit a feature request at https:
 		const fieldList = Array.isArray(fields) ? fields : fields?.split(",");
 		const fieldsKey = fieldList ? fieldList.toSorted().join(",") : void 0;
 		return (0, import__wp_global_wp$31.useSelect)((select) => {
-			return unlock$1(select(import__wp_global_wp$24.store)).getViewConfig(kind, name, fieldsKey ? { fields: fieldsKey } : void 0);
+			const coreSelectors = select(import__wp_global_wp$24.store);
+			return (coreSelectors.getViewConfig ?? unlock$1(coreSelectors).getViewConfig)(kind, name, fieldsKey ? { fields: fieldsKey } : void 0);
 		}, [
 			kind,
 			name,
@@ -73086,7 +73087,7 @@ If there's a particular need for this, please submit a feature request at https:
 // packages/edit-site/build-module/components/site-editor-routes/templates.mjs
 	async function isTemplateListView(query) {
 		const { activeView = "active" } = query;
-		const config = await unlock$3((0, import__wp_global_wp$31.resolveSelect)(import__wp_global_wp$24.store)).getViewConfig("postType", "wp_template");
+		const config = await (0, import__wp_global_wp$31.resolveSelect)(import__wp_global_wp$24.store).getViewConfig("postType", "wp_template");
 		const defaultView = config?.default_view;
 		const activeViewOverrides = config?.view_list?.find((v) => v.slug === activeView)?.view ?? {};
 		return (await loadView({
@@ -73568,7 +73569,7 @@ If there's a particular need for this, please submit a feature request at https:
 // packages/edit-site/build-module/components/site-editor-routes/pages.mjs
 	async function isListView(query) {
 		const { activeView = "all" } = query;
-		const config = await unlock$3((0, import__wp_global_wp$31.resolveSelect)(import__wp_global_wp$24.store)).getViewConfig("postType", "page");
+		const config = await (0, import__wp_global_wp$31.resolveSelect)(import__wp_global_wp$24.store).getViewConfig("postType", "page");
 		const defaultView = config?.default_view;
 		const defaultLayouts = config?.default_layouts;
 		const viewEntry = config?.view_list?.find((v) => v.slug === activeView);

@@ -10582,7 +10582,7 @@
 					kind: "postType",
 					name: "wp_template"
 				}),
-				...postType ? [unlock(core).getViewConfig("postType", postType, { fields: "form" }), unlock(core).getFieldsConfig("postType", postType).catch(() => {})] : [],
+				...postType ? [core.getViewConfig("postType", postType, { fields: "form" }), unlock(core).getFieldsConfig("postType", postType).catch(() => {})] : [],
 				...postType ? [unlock(core).getEntityActionsConfig("postType", postType).catch(() => {})] : [],
 				...postType && postId ? [
 					core.getPostType(postType),

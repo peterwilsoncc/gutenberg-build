@@ -200,10 +200,7 @@ var require__wp_global_wp = /* @__PURE__ */ __commonJSMin(((exports, module) => 
 
 // packages/views/build-module/lock-unlock.mjs
 var import__wp_global_wp$1 = require__wp_global_wp();
-const { lock: lock$1, unlock: unlock$1 } = (0, import__wp_global_wp$1.__dangerousOptInToUnstableAPIsOnlyForCoreModules)("I acknowledge private features are not for use in themes or plugins and doing so will break in the next version of WordPress.", "@wordpress/views");
-
-// routes/lock-unlock/index.ts
-const { lock, unlock } = (0, import__wp_global_wp$1.__dangerousOptInToUnstableAPIsOnlyForCoreModules)("I acknowledge private features are not for use in themes or plugins and doing so will break in the next version of WordPress.", "@wordpress/routes");
+const { lock, unlock } = (0, import__wp_global_wp$1.__dangerousOptInToUnstableAPIsOnlyForCoreModules)("I acknowledge private features are not for use in themes or plugins and doing so will break in the next version of WordPress.", "@wordpress/views");
 
 // routes/post-list/taxonomy-query.ts
 /**
@@ -264,7 +261,7 @@ function getTaxonomyQueryArgs(filters = [], taxonomies = []) {
 * @return The entity view configuration.
 */
 async function loadPostTypeViewConfig(postType) {
-	const config = await unlock((0, import__wp_global_wp$3.resolveSelect)(import__wp_global_wp.store)).getViewConfig("postType", postType);
+	const config = await (0, import__wp_global_wp$3.resolveSelect)(import__wp_global_wp.store).getViewConfig("postType", postType);
 	return {
 		default_view: config?.default_view,
 		default_layouts: config?.default_layouts,

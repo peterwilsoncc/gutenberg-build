@@ -99717,7 +99717,8 @@ If there's a particular need for this, please submit a feature request at https:
 		const fieldList = Array.isArray(fields) ? fields : fields?.split(",");
 		const fieldsKey = fieldList ? fieldList.toSorted().join(",") : void 0;
 		return (0, import__wp_global_wp$34.useSelect)((select) => {
-			return unlock(select(import__wp_global_wp$26.store)).getViewConfig(kind, name, fieldsKey ? { fields: fieldsKey } : void 0);
+			const coreSelectors = select(import__wp_global_wp$26.store);
+			return (coreSelectors.getViewConfig ?? unlock(coreSelectors).getViewConfig)(kind, name, fieldsKey ? { fields: fieldsKey } : void 0);
 		}, [
 			kind,
 			name,

@@ -42,10 +42,7 @@ var require__wp_global_wp = /* @__PURE__ */ __commonJSMin(((exports, module) => 
 
 // packages/views/build-module/lock-unlock.mjs
 var import__wp_global_wp$2 = require__wp_global_wp();
-const { lock: lock$1, unlock: unlock$1 } = (0, import__wp_global_wp$2.__dangerousOptInToUnstableAPIsOnlyForCoreModules)("I acknowledge private features are not for use in themes or plugins and doing so will break in the next version of WordPress.", "@wordpress/views");
-
-// routes/lock-unlock/index.ts
-const { lock, unlock } = (0, import__wp_global_wp$2.__dangerousOptInToUnstableAPIsOnlyForCoreModules)("I acknowledge private features are not for use in themes or plugins and doing so will break in the next version of WordPress.", "@wordpress/routes");
+const { lock, unlock } = (0, import__wp_global_wp$2.__dangerousOptInToUnstableAPIsOnlyForCoreModules)("I acknowledge private features are not for use in themes or plugins and doing so will break in the next version of WordPress.", "@wordpress/views");
 
 // routes/navigation-list/view-utils.ts
 const NAVIGATION_POST_TYPE$1 = "wp_navigation";
@@ -57,7 +54,7 @@ const NAVIGATION_POST_TYPE$1 = "wp_navigation";
 * @return The entity view configuration.
 */
 async function loadNavigationViewConfig() {
-	const config = await unlock((0, import__wp_global_wp$4.resolveSelect)(import__wp_global_wp$1.store)).getViewConfig("postType", NAVIGATION_POST_TYPE$1);
+	const config = await (0, import__wp_global_wp$4.resolveSelect)(import__wp_global_wp$1.store).getViewConfig("postType", NAVIGATION_POST_TYPE$1);
 	return {
 		default_view: config?.default_view,
 		default_layouts: config?.default_layouts,

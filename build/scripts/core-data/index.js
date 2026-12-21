@@ -19984,7 +19984,6 @@
 		getSyncConnectionStatus: () => getSyncConnectionStatus,
 		getTemplateId: () => getTemplateId,
 		getUndoManager: () => getUndoManager,
-		getViewConfig: () => getViewConfig$1,
 		isCollaborationSupported: () => isCollaborationSupported
 	}, 1);
 	const EMPTY_OBJECT$3 = {};
@@ -20130,29 +20129,6 @@
 		return state.collaborationSupported;
 	}
 	/**
-	* Returns the view configuration for the given entity type.
-	*
-	* An optional fourth argument (e.g. `{ fields }`) may be passed when selecting;
-	* it is consumed by the `getViewConfig` resolver to request a subset of the
-	* config via the REST API `_fields` parameter and does not affect what is read
-	* here. Partial responses are merged in the reducer, so the returned object may
-	* accumulate properties across requests for the same entity.
-	*
-	* @param state Data state.
-	* @param kind  Entity kind.
-	* @param name  Entity name.
-	*
-	* @return The view configuration or undefined if not loaded.
-	*/
-	function getViewConfig$1(state, kind, name) {
-		return state.viewConfigs?.[`${kind}/${name}`] ?? {
-			default_view: void 0,
-			default_layouts: void 0,
-			view_list: void 0,
-			form: void 0
-		};
-	}
-	/**
 	* Returns the fields registered on the server for the given entity, as the
 	* `/wp/v2/entity-fields` REST API route returns them.
 	*
@@ -20255,6 +20231,7 @@
 		getUndoEdit: () => getUndoEdit,
 		getUserPatternCategories: () => getUserPatternCategories$1,
 		getUserQueryResults: () => getUserQueryResults,
+		getViewConfig: () => getViewConfig$1,
 		hasEditsForEntityRecord: () => hasEditsForEntityRecord,
 		hasEntityRecord: () => hasEntityRecord,
 		hasEntityRecords: () => hasEntityRecords,
@@ -21161,6 +21138,34 @@
 		if (!item) return item;
 		return getFilteredItem(item, query._fields);
 	};
+	/**
+	* Shared reference returned while a view configuration is not loaded, so that
+	* the selector doesn't return a new object on every call.
+	*/
+	const EMPTY_VIEW_CONFIG = {
+		default_view: void 0,
+		default_layouts: void 0,
+		view_list: void 0,
+		form: void 0
+	};
+	/**
+	* Returns the view configuration for the given entity type.
+	*
+	* The `options` are only read by the resolver, to request a subset of the
+	* config via the REST API `_fields` parameter. They do not affect what is
+	* returned here: partial responses are merged in the reducer, so the returned
+	* object may accumulate properties across requests for the same entity.
+	*
+	* @param state   Data state.
+	* @param kind    Entity kind.
+	* @param name    Entity name.
+	* @param options Optional. The subset of the config to request.
+	*
+	* @return The view configuration. Its properties are undefined until loaded.
+	*/
+	function getViewConfig$1(state, kind, name, options) {
+		return state.viewConfigs?.[`${kind}/${name}`] ?? EMPTY_VIEW_CONFIG;
+	}
 
 // packages/core-data/build-module/batch/default-processor.mjs
 /**

@@ -30050,7 +30050,7 @@ const TEMPLATE_POST_TYPE = "wp_template";
 * @return The entity view configuration.
 */
 async function loadTemplateViewConfig() {
-	const config = await unlock((0, import__wp_global_wp$3.resolveSelect)(import__wp_global_wp$1.store)).getViewConfig("postType", TEMPLATE_POST_TYPE);
+	const config = await (0, import__wp_global_wp$3.resolveSelect)(import__wp_global_wp$1.store).getViewConfig("postType", TEMPLATE_POST_TYPE);
 	return {
 		default_view: config?.default_view,
 		default_layouts: config?.default_layouts,
