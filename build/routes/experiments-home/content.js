@@ -30996,11 +30996,44 @@ function getFilter(fieldType) {
 }
 
 // packages/dataviews/build-module/field-types/utils/get-format.mjs
+const toIntegerInRange = (min, max) => (value) => {
+	const number = typeof value === "string" && value.trim() !== "" ? Number(value) : value;
+	return Number.isInteger(number) && min <= number && number <= max ? number : void 0;
+};
+const PARSE_FORMAT_VALUE = {
+	weekStartsOn: toIntegerInRange(0, 6),
+	decimals: toIntegerInRange(0, 100),
+	time: (value) => typeof value === "string" ? value : void 0,
+	separatorThousand: (value) => {
+		if (value === false || value === null) return "";
+		return typeof value === "string" ? value : void 0;
+	}
+};
+/**
+* Returns the format of a field: the defaults of its type, overridden by the
+* values the field sets. Fields can come from untyped code or serialized
+* data, so the values aren't trusted. An invalid value is replaced by the
+* type's default, or dropped when the type has no default for it. The keys
+* that the controls read have their own checks. Any other key that the type
+* defines must have the same type as the default.
+*
+* @param field     The field to get the format for.
+* @param fieldType The type of the field.
+* @return The format, with a valid value for each key of the type's format.
+*/
 function getFormat(field, fieldType) {
-	return {
-		...fieldType.format,
+	const defaults = fieldType.format;
+	const format = {
+		...defaults,
 		...field.format
 	};
+	for (const [key, value] of Object.entries(format)) {
+		const parsedValue = (PARSE_FORMAT_VALUE[key] ?? (() => !(key in defaults) || typeof value === typeof defaults[key] ? value : void 0))(value);
+		if (parsedValue !== void 0) format[key] = parsedValue;
+		else if (key in defaults) format[key] = defaults[key];
+		else delete format[key];
+	}
+	return format;
 }
 
 // packages/dataviews/build-module/field-types/index.mjs
