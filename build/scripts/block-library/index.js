@@ -28479,14 +28479,19 @@ Icon: ButtonIcon });
 		previewDocument.body.innerHTML = html;
 		const iframe = previewDocument.body.querySelector("iframe");
 		if (iframe && iframe.height && iframe.width) {
-			const aspectRatio = Number((Number(iframe.width) / Number(iframe.height)).toFixed(2));
-			for (let ratioIndex = 0; ratioIndex < ASPECT_RATIOS.length; ratioIndex++) {
-				const potentialRatio = ASPECT_RATIOS[ratioIndex];
-				if (aspectRatio >= potentialRatio.ratio) {
-					if (aspectRatio - potentialRatio.ratio > .1) return removeAspectRatioClasses(existingClassNames);
-					return clsx(removeAspectRatioClasses(existingClassNames), potentialRatio.className, "wp-has-aspect-ratio");
+			const aspectRatio = Number(iframe.width) / Number(iframe.height);
+			if (!Number.isFinite(aspectRatio) || aspectRatio <= 0) return existingClassNames;
+			let closestClassName;
+			let closestDifference = .1;
+			for (const { ratio, className } of ASPECT_RATIOS) {
+				const difference = Math.abs(aspectRatio - ratio);
+				if (difference <= closestDifference) {
+					closestClassName = className;
+					closestDifference = difference;
 				}
 			}
+			const classNames = removeAspectRatioClasses(existingClassNames);
+			return closestClassName ? clsx(classNames, closestClassName, "wp-has-aspect-ratio") : classNames;
 		}
 		return existingClassNames;
 	}
@@ -41547,9 +41552,10 @@ Icon: ButtonIcon });
 		/**
 		* Returns the attributes derived from the preview, merged with the current attributes.
 		*
+		* @param currentAttributes The block or upgraded variation attributes.
 		* @return Merged attributes.
 		*/
-		const getMergedAttributes = () => getMergedAttributesWithPreview(attributes, preview, title, responsive);
+		const getMergedAttributes = (currentAttributes = attributes) => getMergedAttributesWithPreview(currentAttributes, preview, title, currentAttributes.responsive);
 		function toggleResponsive(newAllowResponsive) {
 			const { className } = attributes;
 			const { html } = preview;
@@ -41579,8 +41585,13 @@ Icon: ButtonIcon });
 			if (onReplace) {
 				const upgradedBlock = createUpgradedEmbedBlock(props, mergedAttributes);
 				if (upgradedBlock) {
+					const { className, type } = getMergedAttributes(upgradedBlock.attributes);
 					__unstableMarkNextChangeAsNotPersistent();
-					setAttributes(upgradedBlock.attributes);
+					setAttributes({
+						...upgradedBlock.attributes,
+						className,
+						type
+					});
 					return;
 				}
 			}
@@ -41845,7 +41856,7 @@ Icon: ButtonIcon });
 			icon: embedVimeoIcon,
 			keywords: [(0, import__wp_global_wp$20.__)("video")],
 			description: (0, import__wp_global_wp$20.__)("Embed a Vimeo video."),
-			patterns: [/^https?:\/\/(www\.)?vimeo\.com\/.+/i],
+			patterns: [/^https?:\/\/((www|player)\.)?vimeo\.com\/.+/i],
 			attributes: {
 				providerNameSlug: "vimeo",
 				responsive: true
