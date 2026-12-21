@@ -44147,6 +44147,7 @@ Icon: ButtonIcon });
 						}, getItemId(item));
 					})] }, `group-${groupName}`)) : /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("tbody", { children: hasData && data.map((item, index) => {
 						const id = getItemId(item) || index.toString();
+						const { position: posinset } = item;
 						return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(TableRow$1, {
 							item,
 							level: view.showLevels && typeof getItemLevel === "function" ? getItemLevel(item) : void 0,
@@ -44166,7 +44167,7 @@ Icon: ButtonIcon });
 							onClickItem,
 							renderItemLink,
 							isItemClickable,
-							posinset: isInfiniteScroll ? index + 1 : void 0
+							posinset: isInfiniteScroll ? posinset : void 0
 						}, getItemId(item));
 					}) })
 				]
@@ -44183,33 +44184,7 @@ Icon: ButtonIcon });
 	}
 
 // packages/dataviews/build-module/components/dataviews-layouts/grid/preview-size-picker.mjs
-	const imageSizes$1 = [
-		{
-			value: 120,
-			breakpoint: 1
-		},
-		{
-			value: 170,
-			breakpoint: 1
-		},
-		{
-			value: 230,
-			breakpoint: 1
-		},
-		{
-			value: 290,
-			breakpoint: 1112
-		},
-		{
-			value: 350,
-			breakpoint: 1636
-		},
-		{
-			value: 430,
-			breakpoint: 588
-		}
-	];
-	const DEFAULT_PREVIEW_SIZE = imageSizes$1[2].value;
+	const DEFAULT_PREVIEW_SIZE = 230;
 	/**
 	* Calculate the number of grid columns based on container width and preview size.
 	* This matches how CSS grid auto-fill works: repeat(auto-fill, minmax(previewSize, 1fr)).
@@ -44941,7 +44916,7 @@ Icon: ButtonIcon });
 			className: clsx("dataviews-no-results", { "is-refreshing": isDelayedLoading }),
 			children: empty
 		});
-		if (hasData && groupField && dataByGroup) return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$16.Composite, {
+		if (groupField && dataByGroup) return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$16.Composite, {
 			...compositeProps,
 			className: "dataviews-view-list__group",
 			role: "grid",
@@ -44982,7 +44957,7 @@ Icon: ButtonIcon });
 			...compositeProps,
 			className: listClassName,
 			role: view.infiniteScrollEnabled ? "feed" : "grid",
-			children: data.map((item, index) => {
+			children: data.map((item) => {
 				const id = generateCompositeItemIdPrefix(item);
 				return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(ListItem, {
 					view,
@@ -44996,7 +44971,7 @@ Icon: ButtonIcon });
 					descriptionField,
 					otherFields,
 					onDropdownTriggerKeyDown,
-					posinset: view.infiniteScrollEnabled ? index + 1 : void 0
+					posinset: view.infiniteScrollEnabled ? item.position : void 0
 				}, id);
 			})
 		}), (hasMoreItems || isInfiniteScroll && isLoading) && /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("p", {
@@ -45032,7 +45007,6 @@ Icon: ButtonIcon });
 	function ActivityItem(props) {
 		const { view, actions, item, titleField, mediaField, descriptionField, otherFields, posinset, onClickItem, renderItemLink, isItemClickable } = props;
 		const { showTitle = true, showMedia = true, showDescription = true, infiniteScrollEnabled } = view;
-		const itemRef = (0, import__wp_global_wp$21.useRef)(null);
 		const registry = (0, import__wp_global_wp$31.useRegistry)();
 		const { paginationInfo } = (0, import__wp_global_wp$21.useContext)(DataViewsContext);
 		const { primaryActions, eligibleActions } = (0, import__wp_global_wp$21.useMemo)(() => {
@@ -45067,7 +45041,6 @@ Icon: ButtonIcon });
 			}
 		}, [density]);
 		return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("div", {
-			ref: itemRef,
 			role: infiniteScrollEnabled ? "article" : void 0,
 			"aria-posinset": posinset,
 			"aria-setsize": infiniteScrollEnabled ? paginationInfo.totalItems : void 0,
@@ -45154,7 +45127,7 @@ Icon: ButtonIcon });
 		const mediaField = fields.find((field) => field.id === view.mediaField);
 		const descriptionField = fields.find((field) => field.id === view.descriptionField);
 		const otherFields = (view?.fields ?? []).map((fieldId) => fields.find((f) => fieldId === f.id)).filter(isDefined$1);
-		return data.map((item, index) => {
+		return data.map((item) => {
 			return /* @__PURE__ */ (0, import__wp_global_React.createElement)(ActivityItem, {
 				...props,
 				key: getItemId(item),
@@ -45163,7 +45136,7 @@ Icon: ButtonIcon });
 				titleField,
 				descriptionField,
 				otherFields,
-				posinset: view.infiniteScrollEnabled ? index + 1 : void 0
+				posinset: view.infiniteScrollEnabled ? item.position : void 0
 			});
 		});
 	}
@@ -45183,7 +45156,7 @@ Icon: ButtonIcon });
 		const isInert = !isInfiniteScroll && !!isLoading;
 		const wrapperClassName = clsx("dataviews-view-activity", className, { "is-refreshing": !isInfiniteScroll && isDelayedLoading });
 		const groupedEntries = dataByGroup ? Array.from(dataByGroup.entries()) : [];
-		if (hasData && groupField && dataByGroup) return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Stack, {
+		if (groupField && dataByGroup) return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Stack, {
 			direction: "column",
 			gap: "sm",
 			className: wrapperClassName,
@@ -57324,7 +57297,6 @@ If there's a particular need for this, please submit a feature request at https:
 			paginationInfo
 		]);
 		const [visibleEntries, setVisibleEntries] = (0, import__wp_global_wp$21.useState)([]);
-		const positionMapRef = (0, import__wp_global_wp$21.useRef)(/* @__PURE__ */ new Map());
 		const allLoadedRecordsRef = (0, import__wp_global_wp$21.useRef)([]);
 		const prevViewParamsRef = (0, import__wp_global_wp$21.useRef)({
 			search: void 0,
@@ -57350,12 +57322,10 @@ If there's a particular need for this, please submit a feature request at https:
 				perPage: view.perPage
 			};
 			if (shouldReset) {
-				positionMapRef.current.clear();
 				scrollDirectionRef.current = void 0;
 				const startPosition = view.search ? 1 : view.startPosition ?? 1;
 				const records = shownData.map((record, index) => {
 					const position = startPosition + index;
-					positionMapRef.current.set(getItemId(record), position);
 					return {
 						...record,
 						position
@@ -57368,15 +57338,10 @@ If there's a particular need for this, please submit a feature request at https:
 			const shownDataIds = new Set(shownData.map(getItemId));
 			const scrollDirection = scrollDirectionRef.current;
 			const basePosition = view.search ? 1 : view.startPosition ?? 1;
-			const newRecords = shownData.map((record, index) => {
-				const itemId = getItemId(record);
-				const position = view.infiniteScrollEnabled ? basePosition + index : void 0;
-				if (position !== void 0) positionMapRef.current.set(itemId, position);
-				return {
-					...record,
-					position
-				};
-			});
+			const newRecords = shownData.map((record, index) => ({
+				...record,
+				position: basePosition + index
+			}));
 			if (newRecords.length === 0) return prev;
 			const prevWithoutDuplicates = prev.filter((record) => !shownDataIds.has(getItemId(record)));
 			const allRecords = scrollDirection === "up" ? [...newRecords, ...prevWithoutDuplicates] : [...prevWithoutDuplicates, ...newRecords];
@@ -57436,14 +57401,12 @@ If there's a particular need for this, please submit a feature request at https:
 	*
 	* @param container        The scrollable container element.
 	* @param anchorElementRef Ref to store the anchor element data.
-	* @param direction        The scroll direction ('up' or 'down').
-	* @return Whether an anchor element was successfully captured.
 	*/
-	function captureAnchorElement(container, anchorElementRef, direction) {
+	function captureAnchorElement(container, anchorElementRef) {
 		const containerRect = container.getBoundingClientRect();
 		const centerY = containerRect.top + containerRect.height / 2;
 		const items = Array.from(container.querySelectorAll("[aria-posinset]"));
-		if (items.length === 0) return false;
+		if (items.length === 0) return;
 		const bestAnchor = items.reduce((best, item) => {
 			const itemRect = item.getBoundingClientRect();
 			const itemCenterY = itemRect.top + itemRect.height / 2;
@@ -57455,10 +57418,8 @@ If there's a particular need for this, please submit a feature request at https:
 		anchorElementRef.current = {
 			posinset: Number(bestAnchor.getAttribute("aria-posinset")),
 			viewportOffset: bestAnchor.getBoundingClientRect().top - containerRect.top,
-			scrollTop: container.scrollTop,
-			direction
+			scrollTop: container.scrollTop
 		};
-		return true;
 	}
 	function useInfiniteScroll({ view, onChangeView, isLoading, paginationInfo, containerRef, setVisibleEntries }) {
 		const anchorElementRef = (0, import__wp_global_wp$21.useRef)(null);
@@ -57516,7 +57477,7 @@ If there's a particular need for this, please submit a feature request at https:
 		]);
 		const intersectionObserverRef = (0, import__wp_global_wp$21.useRef)(null);
 		(0, import__wp_global_wp$21.useEffect)(() => {
-			if (!view.infiniteScrollEnabled || !intersectionObserverCallback) {
+			if (!view.infiniteScrollEnabled) {
 				if (intersectionObserverRef.current) {
 					intersectionObserverRef.current.disconnect();
 					intersectionObserverRef.current = null;
@@ -57556,7 +57517,7 @@ If there's a particular need for this, please submit a feature request at https:
 				if (scrollDirection === "down" && scrollTop + clientHeight >= scrollHeight - BOTTOM_THRESHOLD) {
 					if (currentEndPosition < totalItems) {
 						const newStartPosition = currentEndPosition;
-						captureAnchorElement(target, anchorElementRef, "down");
+						captureAnchorElement(target, anchorElementRef);
 						onChangeViewRef.current({
 							...currentView,
 							startPosition: newStartPosition
@@ -57567,7 +57528,7 @@ If there's a particular need for this, please submit a feature request at https:
 					if (currentStartPosition > 1) {
 						const calculatedStartPosition = currentStartPosition - batchSize;
 						const newStartPosition = calculatedStartPosition < 6 ? 1 : calculatedStartPosition;
-						captureAnchorElement(target, anchorElementRef, "up");
+						captureAnchorElement(target, anchorElementRef);
 						onChangeViewRef.current({
 							...currentView,
 							startPosition: newStartPosition
