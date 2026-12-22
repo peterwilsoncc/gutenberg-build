@@ -70959,7 +70959,7 @@ If there's a particular need for this, please submit a feature request at https:
 		const { saveEntityRecord } = (0, import__wp_global_wp$31.useDispatch)(import__wp_global_wp$24.store);
 		const { createSuccessNotice, createErrorNotice } = (0, import__wp_global_wp$31.useDispatch)(import__wp_global_wp$9.store);
 		const handleDuplicate = async (navigationMenu) => {
-			const menuTitle = navigationMenu?.title?.rendered || navigationMenu?.slug;
+			const menuTitle = navigationMenu?.title?.raw || navigationMenu?.slug;
 			try {
 				const savedRecord = await saveEntityRecord("postType", postType, {
 					title: (0, import__wp_global_wp$28.sprintf)(
