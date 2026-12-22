@@ -43164,7 +43164,6 @@ function ItemsPerPageControl() {
 		isBlock: true,
 		label: (0, import__wp_global_wp$9.__)("Items per page"),
 		value: view.perPage || 10,
-		disabled: !view?.sort?.field,
 		onChange: (newItemsPerPage) => {
 			const newItemsPerPageNumber = typeof newItemsPerPage === "number" || newItemsPerPage === void 0 ? newItemsPerPage : parseInt(newItemsPerPage, 10);
 			onChangeView({
