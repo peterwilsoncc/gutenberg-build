@@ -38730,6 +38730,7 @@ Icon: ButtonIcon });
 	}
 
 // packages/edit-site/build-module/components/welcome-guide/editor.mjs
+	const { useRegisterWelcomeGuide: useRegisterWelcomeGuide$2 } = unlock$3(import__wp_global_wp$26.privateApis);
 	function WelcomeGuideEditor() {
 		const { set: setPreference } = (0, import__wp_global_wp$31.useDispatch)(import__wp_global_wp$27.store);
 		const { isActive, isBlockBasedTheme } = (0, import__wp_global_wp$31.useSelect)((select) => {
@@ -38738,6 +38739,7 @@ Icon: ButtonIcon });
 				isBlockBasedTheme: select(import__wp_global_wp$24.store).getCurrentTheme()?.is_block_theme
 			};
 		}, []);
+		useRegisterWelcomeGuide$2(isActive && !!isBlockBasedTheme);
 		if (!isActive || !isBlockBasedTheme) return null;
 		return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$16.Guide, {
 			className: "edit-site-welcome-guide guide-editor",
@@ -38771,13 +38773,16 @@ Icon: ButtonIcon });
 	}
 
 // packages/edit-site/build-module/components/welcome-guide/page.mjs
+	const { useRegisterWelcomeGuide: useRegisterWelcomeGuide$1 } = unlock$3(import__wp_global_wp$26.privateApis);
 	function WelcomeGuidePage() {
 		const { set: setPreference } = (0, import__wp_global_wp$31.useDispatch)(import__wp_global_wp$27.store);
-		if (!(0, import__wp_global_wp$31.useSelect)((select) => {
+		const isVisible = (0, import__wp_global_wp$31.useSelect)((select) => {
 			const isPageActive = !!select(import__wp_global_wp$27.store).get("core/edit-site", "welcomeGuidePage");
 			const isEditorActive = !!select(import__wp_global_wp$27.store).get("core/edit-site", "welcomeGuide");
 			return isPageActive && !isEditorActive;
-		}, [])) return null;
+		}, []);
+		useRegisterWelcomeGuide$1(isVisible);
+		if (!isVisible) return null;
 		const heading = (0, import__wp_global_wp$28.__)("Editing a page");
 		return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$16.Guide, {
 			className: "edit-site-welcome-guide guide-page",
@@ -38809,6 +38814,7 @@ Icon: ButtonIcon });
 	}
 
 // packages/edit-site/build-module/components/welcome-guide/template.mjs
+	const { useRegisterWelcomeGuide } = unlock$3(import__wp_global_wp$26.privateApis);
 	function WelcomeGuideTemplate() {
 		const { set: setPreference } = (0, import__wp_global_wp$31.useDispatch)(import__wp_global_wp$27.store);
 		const { isActive, hasPreviousEntity } = (0, import__wp_global_wp$31.useSelect)((select) => {
@@ -38819,7 +38825,9 @@ Icon: ButtonIcon });
 				hasPreviousEntity: !!getEditorSettings().onNavigateToPreviousEntityRecord
 			};
 		}, []);
-		if (!(isActive && hasPreviousEntity)) return null;
+		const isVisible = isActive && hasPreviousEntity;
+		useRegisterWelcomeGuide(!!isVisible);
+		if (!isVisible) return null;
 		const heading = (0, import__wp_global_wp$28.__)("Editing a template");
 		return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$16.Guide, {
 			className: "edit-site-welcome-guide guide-template",

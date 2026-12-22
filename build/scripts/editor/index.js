@@ -99098,6 +99098,38 @@ If there's a particular need for this, please submit a feature request at https:
 		return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(BlockRemovalWarningModal, { rules: removalRulesForPostType });
 	}
 
+// packages/editor/build-module/components/start-page-options/use-register-welcome-guide.mjs
+/**
+	* Name the welcome guides register themselves under in the interface store.
+	* Registration happens in each editor, so this only ever reflects a guide that
+	* is actually rendered — unlike the underlying preferences, which are shared
+	* between editors and would leak across them.
+	*/
+	const WELCOME_GUIDE_MODAL_NAME = "editor/welcome-guide";
+	/**
+	* Registers a visible welcome guide with the interface store so that other
+	* editor UI, such as the "Choose a pattern" modal, can wait for the guide to be
+	* dismissed before showing itself.
+	*
+	* @param isVisible Whether the guide is currently on screen.
+	*/
+	function useRegisterWelcomeGuide(isVisible) {
+		const { openModal, closeModal } = (0, import__wp_global_wp$34.useDispatch)(store$181);
+		const { isModalActive } = (0, import__wp_global_wp$34.useSelect)(store$181);
+		(0, import__wp_global_wp$29.useEffect)(() => {
+			if (!isVisible) return;
+			openModal(WELCOME_GUIDE_MODAL_NAME);
+			return () => {
+				if (isModalActive("editor/welcome-guide")) closeModal();
+			};
+		}, [
+			isVisible,
+			openModal,
+			closeModal,
+			isModalActive
+		]);
+	}
+
 // packages/editor/build-module/components/start-page-options/index.mjs
 	const { getPopulatedCategories, searchItems } = unlock$4(import__wp_global_wp$35.privateApis);
 	const ALL_PATTERNS_CATEGORY = {
@@ -99252,13 +99284,14 @@ If there's a particular need for this, please submit a feature request at https:
 		const { isEditedPostEmpty } = (0, import__wp_global_wp$34.useSelect)(store);
 		const { getEntityRecordNonTransientEdits } = (0, import__wp_global_wp$34.useSelect)(import__wp_global_wp$26.store);
 		const { isModalActive } = (0, import__wp_global_wp$34.useSelect)(store$181);
-		const { enabled, postType, postId } = (0, import__wp_global_wp$34.useSelect)((select) => {
+		const { enabled, postType, postId, isWelcomeGuideActive } = (0, import__wp_global_wp$34.useSelect)((select) => {
 			const { getCurrentPostId, getCurrentPostType } = select(store);
 			const choosePatternModalEnabled = select(import__wp_global_wp$27.store).get("core", "enableChoosePatternModal");
 			const currentPostType = getCurrentPostType();
 			return {
 				postType: currentPostType,
 				postId: getCurrentPostId(),
+				isWelcomeGuideActive: select(store$181).isModalActive(WELCOME_GUIDE_MODAL_NAME),
 				enabled: choosePatternModalEnabled && "attachment" !== currentPostType && "wp_template" !== currentPostType && "wp_template_part" !== currentPostType
 			};
 		}, []);
@@ -99275,7 +99308,7 @@ If there's a particular need for this, please submit a feature request at https:
 			isEditedPostEmpty,
 			isModalActive
 		]);
-		if (!isOpen) return null;
+		if (!isOpen || isWelcomeGuideActive) return null;
 		return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(StartPageOptionsModal, { onClose: () => setIsOpen(false) });
 	}
 
@@ -112066,6 +112099,7 @@ If there's a particular need for this, please submit a feature request at https:
 		ViewMoreMenuGroup: view_more_menu_group_default,
 		ResizableEditor,
 		UploadProgressSnackbar,
+		useRegisterWelcomeGuide,
 		GlobalStylesUIWrapper,
 		GlobalStylesActionMenu,
 		StyleBookPreview,

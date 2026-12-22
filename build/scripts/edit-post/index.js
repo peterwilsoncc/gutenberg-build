@@ -9858,6 +9858,7 @@
 	}
 
 // packages/edit-post/build-module/components/welcome-guide/index.mjs
+	const { useRegisterWelcomeGuide } = unlock(import__wp_global_wp$18.privateApis);
 	function WelcomeGuide({ postType }) {
 		const { isActive, isEditingTemplate } = (0, import__wp_global_wp$21.useSelect)((select) => {
 			const { isFeatureActive } = select(store);
@@ -9867,6 +9868,7 @@
 				isEditingTemplate: _isEditingTemplate
 			};
 		}, [postType]);
+		useRegisterWelcomeGuide(isActive);
 		if (!isActive) return null;
 		return isEditingTemplate ? /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(WelcomeGuideTemplate, {}) : /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(WelcomeGuideDefault, {});
 	}
