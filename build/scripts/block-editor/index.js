@@ -50661,18 +50661,20 @@ Icon: ButtonIcon });
 	function MultipleUsageWarning({ originalBlockClientId, name, onReplace }) {
 		const { selectBlock } = (0, import__wp_global_wp$21.useDispatch)(store);
 		const blockType = (0, import__wp_global_wp$24.getBlockType)(name);
+		const actions = [/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$27.Button, {
+			__next40pxDefaultSize: true,
+			variant: "secondary",
+			onClick: () => selectBlock(originalBlockClientId),
+			children: (0, import__wp_global_wp$26.__)("Find original")
+		}, "find-original")];
+		if (onReplace) actions.push(/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$27.Button, {
+			__next40pxDefaultSize: true,
+			variant: "secondary",
+			onClick: () => onReplace([]),
+			children: (0, import__wp_global_wp$26.__)("Remove")
+		}, "remove"));
 		return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(Warning, {
-			actions: [/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$27.Button, {
-				__next40pxDefaultSize: true,
-				variant: "secondary",
-				onClick: () => selectBlock(originalBlockClientId),
-				children: (0, import__wp_global_wp$26.__)("Find original")
-			}, "find-original"), /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$27.Button, {
-				__next40pxDefaultSize: true,
-				variant: "secondary",
-				onClick: () => onReplace([]),
-				children: (0, import__wp_global_wp$26.__)("Remove")
-			}, "remove")],
+			actions,
 			children: [/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)("strong", { children: [blockType?.title, ": "] }), (0, import__wp_global_wp$26.__)("This block can only be used once.")]
 		});
 	}
