@@ -31607,6 +31607,7 @@ Icon: ButtonIcon });
 		},
 		supports: {
 			"anchor": true,
+			"ariaLabel": { "__experimentalSkipSerialization": true },
 			"splitting": true,
 			"align": false,
 			"alignWide": false,
@@ -31697,7 +31698,7 @@ Icon: ButtonIcon });
 
 // packages/block-library/build-module/button/save.mjs
 	function save$49({ attributes }) {
-		const { tagName, type, fontSize, linkTarget, rel, style, text, title, url } = attributes;
+		const { ariaLabel, tagName, type, fontSize, linkTarget, rel, style, text, title, url } = attributes;
 		const TagName = tagName || "a";
 		const isButtonTag = "button" === TagName;
 		const buttonType = type || "button";
@@ -31729,7 +31730,8 @@ Icon: ButtonIcon });
 				style: buttonStyle,
 				value: text,
 				target: isButtonTag ? null : linkTarget,
-				rel: isButtonTag ? null : rel
+				rel: isButtonTag ? null : rel,
+				"aria-label": ariaLabel && (isButtonTag || url) ? ariaLabel : void 0
 			})
 		});
 	}

@@ -818,6 +818,9 @@ return array(
 		),
 		'supports' => array(
 			'anchor' => true,
+			'ariaLabel' => array(
+				'__experimentalSkipSerialization' => true
+			),
 			'splitting' => true,
 			'align' => false,
 			'alignWide' => false,
