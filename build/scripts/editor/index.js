@@ -3965,8 +3965,8 @@
 	const { lock: lock$3, unlock: unlock$3 } = (0, import__wp_global_wp$33.__dangerousOptInToUnstableAPIsOnlyForCoreModules)("I acknowledge private features are not for use in themes or plugins and doing so will break in the next version of WordPress.", "@wordpress/global-styles-engine");
 
 // packages/global-styles-engine/build-module/private-apis.mjs
-	const privateApis$78 = {};
-	lock$3(privateApis$78, {
+	const privateApis$79 = {};
+	lock$3(privateApis$79, {
 		getResponsiveMediaQueries,
 		getViewportBreakpoints: getViewportBreakpoints$4,
 		getViewportBreakpointValueInPixels: getViewportBreakpointValueInPixels$2,
@@ -5224,7 +5224,7 @@
 	});
 
 // packages/editor/build-module/utils/device-type.mjs
-	const { getViewportBreakpoints: getViewportBreakpoints$3, getViewportBreakpointValueInPixels: getViewportBreakpointValueInPixels$1 } = unlock$4(privateApis$78);
+	const { getViewportBreakpoints: getViewportBreakpoints$3, getViewportBreakpointValueInPixels: getViewportBreakpointValueInPixels$1 } = unlock$4(privateApis$79);
 	const VIEWPORT_KEY_BY_DEVICE_TYPE = {
 		Tablet: "tablet",
 		Mobile: "mobile"
@@ -5418,7 +5418,7 @@
 		isTyping: () => isTyping,
 		isValidTemplate: () => isValidTemplate
 	}, 1);
-	const { getTemplateInfo: getTemplateInfo$2, getTemplatePartIcon: getTemplatePartIcon$1 } = unlock$4(import__wp_global_wp$26.privateApis);
+	const { getTemplateInfo: getTemplateInfo$2, getTemplatePartIcon: getTemplatePartIcon$2 } = unlock$4(import__wp_global_wp$26.privateApis);
 	/**
 	* Shared reference to an empty object for cases where it is important to avoid
 	* returning a new object reference on every invocation, as in a connected or
@@ -6585,7 +6585,7 @@
 		return (select(import__wp_global_wp$26.store).getCurrentTheme()?.default_template_part_areas || []).map((item) => {
 			return {
 				...item,
-				icon: getTemplatePartIcon$1(item.icon)
+				icon: getTemplatePartIcon$2(item.icon)
 			};
 		});
 	}));
@@ -7047,7 +7047,7 @@
 		insertionIndex: void 0,
 		filterValue: void 0
 	};
-	const { getTemplatePartIcon } = unlock$4(import__wp_global_wp$26.privateApis);
+	const { getTemplatePartIcon: getTemplatePartIcon$1 } = unlock$4(import__wp_global_wp$26.privateApis);
 	/**
 	* These are rendering modes that the editor supports.
 	*/
@@ -7103,7 +7103,7 @@
 	const getPostIcon = (0, import__wp_global_wp$34.createRegistrySelector)((select) => (_state, postType, options) => {
 		if (postType === "wp_template_part" || postType === "wp_template") {
 			const areaData = (select(import__wp_global_wp$26.store).getCurrentTheme()?.default_template_part_areas || []).find((item) => options.area === item.area);
-			if (areaData?.icon) return getTemplatePartIcon(areaData.icon);
+			if (areaData?.icon) return getTemplatePartIcon$1(areaData.icon);
 			return layout_default;
 		}
 		if (CARD_ICONS[postType]) return CARD_ICONS[postType];
@@ -47707,7 +47707,7 @@ Icon: ButtonIcon });
 	const { lock: lock$2, unlock: unlock$2 } = (0, import__wp_global_wp$33.__dangerousOptInToUnstableAPIsOnlyForCoreModules)("I acknowledge private features are not for use in themes or plugins and doing so will break in the next version of WordPress.", "@wordpress/global-styles-ui");
 
 // packages/global-styles-ui/build-module/utils.mjs
-	const { getViewportBreakpoints: getViewportBreakpoints$2, resolveStyle: resolveStyle$1 } = unlock$2(privateApis$78);
+	const { getViewportBreakpoints: getViewportBreakpoints$2, resolveStyle: resolveStyle$1 } = unlock$2(privateApis$79);
 	/**
 	* Valid states for elements with their labels.
 	* This mirrors the PHP constant in lib/class-wp-theme-json-gutenberg.php
@@ -48891,7 +48891,7 @@ Icon: ButtonIcon });
 	}
 
 // packages/global-styles-ui/build-module/block-preview-panel.mjs
-	const { getViewportBreakpoints: getViewportBreakpoints$1, getViewportBreakpointValueInPixels } = unlock$2(privateApis$78);
+	const { getViewportBreakpoints: getViewportBreakpoints$1, getViewportBreakpointValueInPixels } = unlock$2(privateApis$79);
 	const DEFAULT_PREVIEW_WIDTH_BY_VIEWPORT = {
 		default: 783,
 		"@tablet": 600,
@@ -97273,8 +97273,8 @@ If there's a particular need for this, please submit a feature request at https:
 	}
 
 // packages/media-editor/build-module/private-apis.mjs
-	const privateApis$47 = {};
-	lock$1(privateApis$47, {
+	const privateApis$48 = {};
+	lock$1(privateApis$48, {
 		store: store$101,
 		MediaEditor,
 		MediaEditorModal: MediaEditorModal$1
@@ -97842,6 +97842,24 @@ If there's a particular need for this, please submit a feature request at https:
 		return (0, import__wp_global_wp$24.cleanForSlug)(string);
 	}
 
+// packages/editor/build-module/utils/get-template-part-icon.mjs
+/**
+	* Helper function to retrieve the corresponding icon by area name.
+	*
+	* @deprecated since 7.2. Use the icons from `@wordpress/icons` directly.
+	*
+	* @param      areaOrIconName The area name (e.g., 'header', 'navigation-overlay').
+	*
+	* @return The corresponding icon.
+	*/
+	function getTemplatePartIcon(areaOrIconName) {
+		(0, import__wp_global_wp$25.default)("wp.editor.getTemplatePartIcon", {
+			since: "7.2",
+			alternative: "icons from `@wordpress/icons`"
+		});
+		return unlock$4(import__wp_global_wp$26.privateApis).getTemplatePartIcon(areaOrIconName);
+	}
+
 // packages/editor/build-module/utils/media-upload/finalized-attachments.mjs
 /**
 	* The queries the editor resolves an attachment record with.
@@ -97990,7 +98008,7 @@ If there's a particular need for this, please submit a feature request at https:
 	}
 
 // packages/editor/build-module/components/provider/use-block-editor-settings.mjs
-	const { store: mediaEditorStore$1 } = unlock$4(privateApis$47);
+	const { store: mediaEditorStore$1 } = unlock$4(privateApis$48);
 	const EMPTY_OBJECT = {};
 	/**
 	* The synced patterns the inserter offers: every pattern the user can read.
@@ -99887,7 +99905,7 @@ If there's a particular need for this, please submit a feature request at https:
 	}
 
 // packages/editor/build-module/components/media/media-editor-modal.mjs
-	const { MediaEditorModal, store: mediaEditorStore } = unlock$4(privateApis$47);
+	const { MediaEditorModal, store: mediaEditorStore } = unlock$4(privateApis$48);
 	const VIEW_CONFIG = {
 		kind: "postType",
 		name: "attachment",
@@ -101113,7 +101131,7 @@ If there's a particular need for this, please submit a feature request at https:
 	}
 
 // packages/editor/build-module/hooks/push-changes-to-global-styles/use-review-rows.mjs
-	const { resolveStyle } = unlock$4(privateApis$78);
+	const { resolveStyle } = unlock$4(privateApis$79);
 	/**
 	* Turns a raw style value into readable text, using the row's `format` hint so
 	* borders and spacing show as a single CSS value instead of a raw object.
@@ -102774,7 +102792,7 @@ If there's a particular need for this, please submit a feature request at https:
 	};
 
 // packages/editor/build-module/components/preview-dropdown/index.mjs
-	const { getViewportBreakpoints } = unlock$4(privateApis$78);
+	const { getViewportBreakpoints } = unlock$4(privateApis$79);
 	function PreviewMenu({ forceIsAutosaveable, disabled }) {
 		const menuActionsRef = (0, import__wp_global_wp$29.useRef)(null);
 		(0, import__wp_global_wp$29.useEffect)(() => {
@@ -112280,6 +112298,7 @@ exports.getColorObjectByAttributeValues = getColorObjectByAttributeValues;
 exports.getColorObjectByColorValue = getColorObjectByColorValue;
 exports.getFontSize = getFontSize;
 exports.getFontSizeClass = getFontSizeClass;
+exports.getTemplatePartIcon = getTemplatePartIcon;
 exports.linkAutocompleter = link_default;
 exports.mediaUpload = mediaUpload;
 exports.privateApis = privateApis;
