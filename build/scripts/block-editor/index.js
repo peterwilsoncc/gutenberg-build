@@ -61679,7 +61679,7 @@ Icon: ButtonIcon });
 	* @param interfaceName Name of the event interface, such as `PointerEvent`.
 	*/
 	function getEventConstructor(interfaceName) {
-		return window[interfaceName];
+		return Reflect.get(window, interfaceName);
 	}
 	/**
 	* Whether an event carries modifier state. Only the keyboard and mouse interfaces have it.

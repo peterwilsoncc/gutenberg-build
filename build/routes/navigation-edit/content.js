@@ -1991,7 +1991,8 @@ const POPOVER_PROPS = {
 	placement: "bottom-start"
 };
 function LeafMoreMenu({ clientId, updateExpansion, setInsertedBlockClientId, ...props }) {
-	const { AddSubmenuItem } = unlock(window.wp.blockLibrary.privateApis);
+	const { wp } = window;
+	const { AddSubmenuItem } = unlock(wp.blockLibrary.privateApis);
 	const { moveBlocksDown, moveBlocksUp, removeBlocks, duplicateBlocks, insertBeforeBlock, insertAfterBlock } = (0, import__wp_global_wp$2.useDispatch)(import__wp_global_wp$3.store);
 	const removeLabel = (0, import__wp_global_wp$7.sprintf)(
 		/** translators: %s: block name */
@@ -2098,7 +2099,8 @@ const PAGES_QUERY = [
 	}
 ];
 function NavigationMenuContent({ rootClientId }) {
-	const { NavigationLinkUI } = unlock(window.wp.blockLibrary.privateApis);
+	const { wp } = window;
+	const { NavigationLinkUI } = unlock(wp.blockLibrary.privateApis);
 	const { listViewRootClientId, isLoading, hasChildren } = (0, import__wp_global_wp$2.useSelect)((select) => {
 		const { areInnerBlocksControlled, getBlockName, getBlockCount, getBlockOrder } = select(import__wp_global_wp$3.store);
 		const { isResolving } = select(import__wp_global_wp$1.store);
