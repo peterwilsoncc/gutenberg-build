@@ -158,6 +158,7 @@ body.admin-color-fresh {
 }
 
 .block-directory-compact-list__item-title {
+  color: var(--wpds-color-foreground-content-neutral-strong, var(--wpds-color-foreground-content-neutral, #1e1e1e));
   font-weight: var(--wpds-typography-font-weight-emphasis, 600);
 }
 

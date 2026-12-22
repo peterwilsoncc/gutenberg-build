@@ -164,6 +164,7 @@ function ConnectorItem({ className, logo, name, description, actionArea, childre
 						children: [/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp.__experimentalText, {
 							weight: "var(--wpds-typography-font-weight-emphasis, 600)",
 							size: 15,
+							color: "var(--wpds-color-foreground-content-neutral-strong, var(--wpds-color-foreground-content-neutral, #1e1e1e))",
 							id: headingId,
 							as: "h2",
 							children: name

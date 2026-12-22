@@ -578,6 +578,7 @@
 								label: (0, import__wp_global_wp$4.__)("Back")
 							}), /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$2.__experimentalText, {
 								size: "16",
+								color: "var(--wpds-color-foreground-content-neutral-strong, var(--wpds-color-foreground-content-neutral, #1e1e1e))",
 								children: section.tabLabel
 							})]
 						}), /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$2.CardBody, { children: section.content })]

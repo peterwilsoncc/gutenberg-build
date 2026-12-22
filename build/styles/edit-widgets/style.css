@@ -182,6 +182,10 @@ body.admin-color-fresh {
   margin: 0 auto 0 0;
 }
 
+.interface-complementary-area-header.components-panel__header h2 {
+  color: var(--wpds-color-foreground-content-neutral-strong, var(--wpds-color-foreground-content-neutral, #1e1e1e));
+}
+
 /**
  * Typography
  */
@@ -268,7 +272,7 @@ body.admin-color-fresh {
 .interface-complementary-area h2 {
   font-size: var(--wpds-typography-font-size-md, 13px);
   font-weight: var(--wpds-typography-font-weight-emphasis, 600);
-  color: var(--wpds-color-foreground-content-neutral, #1e1e1e);
+  color: var(--wpds-color-foreground-content-neutral-strong, var(--wpds-color-foreground-content-neutral, #1e1e1e));
   margin-bottom: 1.5em;
 }
 
@@ -276,8 +280,12 @@ body.admin-color-fresh {
   font-size: 11px;
   text-transform: uppercase;
   font-weight: var(--wpds-typography-font-weight-emphasis, 600);
-  color: var(--wpds-color-foreground-content-neutral, #1e1e1e);
+  color: var(--wpds-color-foreground-content-neutral-strong, var(--wpds-color-foreground-content-neutral, #1e1e1e));
   margin-bottom: 1.5em;
+}
+
+.interface-complementary-area .block-editor-multi-selection-inspector__card-title {
+  color: var(--wpds-color-foreground-content-neutral-strong, var(--wpds-color-foreground-content-neutral, #1e1e1e));
 }
 
 .interface-complementary-area hr {
@@ -603,6 +611,10 @@ body.is-dragging-components-draggable .wp-block[data-type="core/widget-area"] .c
   max-height: 420px;
   overflow: auto;
   overflow-anchor: none;
+}
+
+.edit-widgets-error-boundary__report-title {
+  color: var(--wpds-color-foreground-content-neutral-strong, var(--wpds-color-foreground-content-neutral, #1e1e1e));
 }
 
 .edit-widgets-error-boundary__report-section {
@@ -963,6 +975,9 @@ body.is-dragging-components-draggable .wp-block[data-type="core/widget-area"] .c
   height: 48px;
   padding-left: 16px;
   padding-right: 8px;
+}
+.edit-widgets-editor__list-view-panel-header > strong {
+  color: var(--wpds-color-foreground-content-neutral-strong, var(--wpds-color-foreground-content-neutral, #1e1e1e));
 }
 
 body.js.appearance_page_gutenberg-widgets,

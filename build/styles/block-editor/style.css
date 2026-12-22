@@ -324,7 +324,7 @@ iframe[name=editor-canvas] {
 .block-editor-block-inspector h2,
 .block-editor-block-inspector h3 {
   font-size: var(--wpds-typography-font-size-md, 13px);
-  color: var(--wpds-color-foreground-content-neutral, #1e1e1e);
+  color: var(--wpds-color-foreground-content-neutral-strong, var(--wpds-color-foreground-content-neutral, #1e1e1e));
   margin-bottom: 1.5em;
 }
 .block-editor-block-inspector .components-base-control:where(:not(:last-child)),
@@ -773,6 +773,10 @@ iframe[name=editor-canvas] {
   margin: 0;
 }
 
+h2.block-editor-block-card__title {
+  color: var(--wpds-color-foreground-content-neutral-strong, var(--wpds-color-foreground-content-neutral, #1e1e1e));
+}
+
 .block-editor-block-card__name {
   padding: 3px 0;
 }
@@ -961,6 +965,7 @@ iframe[name=editor-canvas] {
 }
 
 .block-editor-block-manager__category-title-label {
+  color: var(--wpds-color-foreground-content-neutral-strong, var(--wpds-color-foreground-content-neutral, #1e1e1e));
   font-weight: var(--wpds-typography-font-weight-emphasis, 600);
 }
 

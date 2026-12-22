@@ -57,6 +57,7 @@
   padding-bottom: 4px;
 }
 .entities-saved-states__text-prompt .entities-saved-states__text-prompt--header {
+  color: var(--wpds-color-foreground-content-neutral-strong, var(--wpds-color-foreground-content-neutral, #1e1e1e));
   display: block;
   margin-bottom: 12px;
 }

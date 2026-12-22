@@ -312,7 +312,7 @@ body.admin-color-fresh {
 .dataviews-title-field {
   font-size: var(--wpds-typography-font-size-md, 13px);
   font-weight: var(--wpds-typography-font-weight-emphasis, 600);
-  color: var(--wpds-color-foreground-content-neutral, #1e1e1e);
+  color: var(--wpds-color-foreground-content-neutral-strong, var(--wpds-color-foreground-content-neutral, #1e1e1e));
   text-overflow: ellipsis;
   white-space: nowrap;
   width: 100%;
@@ -1401,7 +1401,7 @@ body.admin-color-fresh {
 .dataviews-view-grid__group-header {
   font-size: var(--wpds-typography-font-size-lg, 15px);
   font-weight: var(--wpds-typography-font-weight-emphasis, 600);
-  color: var(--wpds-color-foreground-content-neutral, #1e1e1e);
+  color: var(--wpds-color-foreground-content-neutral-strong, var(--wpds-color-foreground-content-neutral, #1e1e1e));
   margin: 0 0 var(--wpds-dimension-gap-sm, 8px);
   padding: 0 var(--wpds-dimension-padding-2xl, 24px);
   container-type: inline-size;
@@ -1714,7 +1714,7 @@ div.dataviews-view-list {
 .dataviews-view-list__group-header {
   font-size: var(--wpds-typography-font-size-lg, 15px);
   font-weight: var(--wpds-typography-font-weight-emphasis, 600);
-  color: var(--wpds-color-foreground-content-neutral, #1e1e1e);
+  color: var(--wpds-color-foreground-content-neutral-strong, var(--wpds-color-foreground-content-neutral, #1e1e1e));
   margin: 0 0 var(--wpds-dimension-gap-lg, 16px);
   padding: 0 var(--wpds-dimension-padding-2xl, 24px);
 }
@@ -2084,7 +2084,7 @@ div.dataviews-view-list {
 .dataviews-view-table__group-header-row .dataviews-view-table__group-header-cell {
   font-weight: var(--wpds-typography-font-weight-emphasis, 600);
   padding: var(--wpds-dimension-padding-md, 12px) var(--wpds-dimension-padding-2xl, 24px);
-  color: var(--wpds-color-foreground-content-neutral, #1e1e1e);
+  color: var(--wpds-color-foreground-content-neutral-strong, var(--wpds-color-foreground-content-neutral, #1e1e1e));
 }
 
 /* Column width intents via colgroup: make non-primary columns shrink-to-fit */
@@ -2345,7 +2345,7 @@ div.dataviews-view-list {
 .dataviews-view-picker-grid-group__header {
   font-size: var(--wpds-typography-font-size-lg, 15px);
   font-weight: var(--wpds-typography-font-weight-emphasis, 600);
-  color: var(--wpds-color-foreground-content-neutral, #1e1e1e);
+  color: var(--wpds-color-foreground-content-neutral-strong, var(--wpds-color-foreground-content-neutral, #1e1e1e));
   margin: 0 0 var(--wpds-dimension-gap-sm, 8px);
   padding: 0 48px;
 }
@@ -3903,6 +3903,7 @@ button.font-library__upload-area {
 }
 
 .global-styles-ui-screen-revisions__date {
+  color: var(--wpds-color-foreground-content-neutral-strong, var(--wpds-color-foreground-content-neutral, #1e1e1e));
   text-transform: uppercase;
   font-weight: var(--wpds-typography-font-weight-emphasis, 600);
   font-size: 12px;
@@ -5149,6 +5150,7 @@ html.canvas-mode-edit-transition::view-transition-group(toggle) {
   color: var(--wpds-color-foreground-content-neutral, #1e1e1e);
 }
 .edit-site-sidebar-navigation-screen__content .components-heading {
+  color: var(--wpds-color-foreground-content-neutral-strong, var(--wpds-color-foreground-content-neutral, #1e1e1e));
   margin-bottom: var(--wpds-dimension-gap-sm, 8px);
 }
 .edit-site-sidebar-navigation-screen__content .edit-site-sidebar-navigation-screen__preview-badge {

@@ -4898,6 +4898,7 @@
 		"bg-fgSurface4": [
 			"background-indicator-neutral",
 			"foreground-content-neutral",
+			"foreground-content-neutral-strong",
 			"foreground-interactive-neutral",
 			"foreground-interactive-neutral-active",
 			"foreground-interactive-neutral-weak-active"
@@ -5660,13 +5661,18 @@
 		"background.surface.neutral-strong": "surface3",
 		"background.surface.neutral-weak": "surface1"
 	};
-	const brandSurfaces = [...Object.keys(NEUTRAL_CONTRAST_SURFACES), "background.surface.brand"];
+	const neutralSurfaces = Object.keys(NEUTRAL_CONTRAST_SURFACES);
+	const brandSurfaces = [...neutralSurfaces, "background.surface.brand"];
 	const brandFocusTokens = [
 		"stroke.focus",
 		"background.interactive.brand-strong",
 		"background.interactive.brand-strong-active"
 	];
 	const SEMANTIC_COLOR_CONTRAST_PAIRS = [
+		...neutralSurfaces.map((background) => ({
+			background,
+			foreground: "foreground.content.neutral-strong"
+		})),
 		...brandSurfaces.flatMap((background) => ["foreground.interactive.brand", "foreground.interactive.brand-active"].map((foreground) => ({
 			background,
 			foreground

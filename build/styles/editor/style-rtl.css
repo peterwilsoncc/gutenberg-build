@@ -183,6 +183,10 @@ body.admin-color-fresh {
   margin: 0 0 0 auto;
 }
 
+.interface-complementary-area-header.components-panel__header h2 {
+  color: var(--wpds-color-foreground-content-neutral-strong, var(--wpds-color-foreground-content-neutral, #1e1e1e));
+}
+
 /**
  * Typography
  */
@@ -269,7 +273,7 @@ body.admin-color-fresh {
 .interface-complementary-area h2 {
   font-size: var(--wpds-typography-font-size-md, 13px);
   font-weight: var(--wpds-typography-font-weight-emphasis, 600);
-  color: var(--wpds-color-foreground-content-neutral, #1e1e1e);
+  color: var(--wpds-color-foreground-content-neutral-strong, var(--wpds-color-foreground-content-neutral, #1e1e1e));
   margin-bottom: 1.5em;
 }
 
@@ -277,8 +281,12 @@ body.admin-color-fresh {
   font-size: 11px;
   text-transform: uppercase;
   font-weight: var(--wpds-typography-font-weight-emphasis, 600);
-  color: var(--wpds-color-foreground-content-neutral, #1e1e1e);
+  color: var(--wpds-color-foreground-content-neutral-strong, var(--wpds-color-foreground-content-neutral, #1e1e1e));
   margin-bottom: 1.5em;
+}
+
+.interface-complementary-area .block-editor-multi-selection-inspector__card-title {
+  color: var(--wpds-color-foreground-content-neutral-strong, var(--wpds-color-foreground-content-neutral, #1e1e1e));
 }
 
 .interface-complementary-area hr {
@@ -898,6 +906,7 @@ button.font-library__upload-area {
 }
 
 .global-styles-ui-screen-revisions__date {
+  color: var(--wpds-color-foreground-content-neutral-strong, var(--wpds-color-foreground-content-neutral, #1e1e1e));
   text-transform: uppercase;
   font-weight: var(--wpds-typography-font-weight-emphasis, 600);
   font-size: 12px;
@@ -1516,7 +1525,7 @@ button.font-library__upload-area {
 .dataviews-title-field {
   font-size: var(--wpds-typography-font-size-md, 13px);
   font-weight: var(--wpds-typography-font-weight-emphasis, 600);
-  color: var(--wpds-color-foreground-content-neutral, #1e1e1e);
+  color: var(--wpds-color-foreground-content-neutral-strong, var(--wpds-color-foreground-content-neutral, #1e1e1e));
   text-overflow: ellipsis;
   white-space: nowrap;
   width: 100%;
@@ -2605,7 +2614,7 @@ button.font-library__upload-area {
 .dataviews-view-grid__group-header {
   font-size: var(--wpds-typography-font-size-lg, 15px);
   font-weight: var(--wpds-typography-font-weight-emphasis, 600);
-  color: var(--wpds-color-foreground-content-neutral, #1e1e1e);
+  color: var(--wpds-color-foreground-content-neutral-strong, var(--wpds-color-foreground-content-neutral, #1e1e1e));
   margin: 0 0 var(--wpds-dimension-gap-sm, 8px);
   padding: 0 var(--wpds-dimension-padding-2xl, 24px);
   container-type: inline-size;
@@ -2918,7 +2927,7 @@ div.dataviews-view-list {
 .dataviews-view-list__group-header {
   font-size: var(--wpds-typography-font-size-lg, 15px);
   font-weight: var(--wpds-typography-font-weight-emphasis, 600);
-  color: var(--wpds-color-foreground-content-neutral, #1e1e1e);
+  color: var(--wpds-color-foreground-content-neutral-strong, var(--wpds-color-foreground-content-neutral, #1e1e1e));
   margin: 0 0 var(--wpds-dimension-gap-lg, 16px);
   padding: 0 var(--wpds-dimension-padding-2xl, 24px);
 }
@@ -3288,7 +3297,7 @@ div.dataviews-view-list {
 .dataviews-view-table__group-header-row .dataviews-view-table__group-header-cell {
   font-weight: var(--wpds-typography-font-weight-emphasis, 600);
   padding: var(--wpds-dimension-padding-md, 12px) var(--wpds-dimension-padding-2xl, 24px);
-  color: var(--wpds-color-foreground-content-neutral, #1e1e1e);
+  color: var(--wpds-color-foreground-content-neutral-strong, var(--wpds-color-foreground-content-neutral, #1e1e1e));
 }
 
 /* Column width intents via colgroup: make non-primary columns shrink-to-fit */
@@ -3549,7 +3558,7 @@ div.dataviews-view-list {
 .dataviews-view-picker-grid-group__header {
   font-size: var(--wpds-typography-font-size-lg, 15px);
   font-weight: var(--wpds-typography-font-weight-emphasis, 600);
-  color: var(--wpds-color-foreground-content-neutral, #1e1e1e);
+  color: var(--wpds-color-foreground-content-neutral-strong, var(--wpds-color-foreground-content-neutral, #1e1e1e));
   margin: 0 0 var(--wpds-dimension-gap-sm, 8px);
   padding: 0 48px;
 }
@@ -5519,6 +5528,10 @@ div.dataviews-view-list {
   background-color: #ddd;
 }
 
+.editor-collab-sidebar-panel__status-separator {
+  color: var(--wpds-color-foreground-content-neutral-strong, var(--wpds-color-foreground-content-neutral, #1e1e1e));
+}
+
 .editor-collab-sidebar-panel__more-reply-button {
   font-weight: var(--wpds-typography-font-weight-emphasis, 600);
 }
@@ -5940,6 +5953,7 @@ mark.wp-note {
   padding: 8px 16px;
 }
 .editor-collaborators-presence__list.components-popover .editor-collaborators-presence__list-header-title {
+  color: var(--wpds-color-foreground-content-neutral-strong, var(--wpds-color-foreground-content-neutral, #1e1e1e));
   font-size: var(--wpds-typography-font-size-md, 13px);
   font-weight: var(--wpds-typography-font-weight-emphasis, 600);
   line-height: var(--wpds-typography-line-height-sm, 20px);
@@ -6434,6 +6448,10 @@ mark.wp-note {
   max-height: 420px;
   overflow: auto;
   overflow-anchor: none;
+}
+
+.editor-error-boundary__report-title {
+  color: var(--wpds-color-foreground-content-neutral-strong, var(--wpds-color-foreground-content-neutral, #1e1e1e));
 }
 
 .editor-error-boundary__report-section {
@@ -7364,6 +7382,11 @@ mark.wp-note {
 .editor-post-publish-panel__prepublish strong {
   color: var(--wpds-color-foreground-content-neutral, #1e1e1e);
 }
+.editor-post-publish-panel__prepublish > div:first-child > strong,
+.editor-post-publish-panel__prepublish .components-heading strong,
+.editor-post-publish-panel__prepublish .components-site-name {
+  color: var(--wpds-color-foreground-content-neutral-strong, var(--wpds-color-foreground-content-neutral, #1e1e1e));
+}
 .editor-post-publish-panel__prepublish .components-panel__body {
   background: var(--wpds-color-background-surface-neutral-strong, #fff);
   margin-right: -16px;
@@ -7421,10 +7444,12 @@ mark.wp-note {
 }
 
 .post-publish-panel__postpublish-header {
+  color: var(--wpds-color-foreground-content-neutral-strong, var(--wpds-color-foreground-content-neutral, #1e1e1e));
   font-weight: var(--wpds-typography-font-weight-emphasis, 600);
 }
 
 .post-publish-panel__postpublish-subheader {
+  color: var(--wpds-color-foreground-content-neutral-strong, var(--wpds-color-foreground-content-neutral, #1e1e1e));
   margin: 0 0 8px;
 }
 
@@ -7699,6 +7724,10 @@ mark.wp-note {
   min-height: 0;
 }
 
+.editor-post-revisions-timeline__date {
+  color: var(--wpds-color-foreground-content-neutral-strong, var(--wpds-color-foreground-content-neutral, #1e1e1e));
+}
+
 .editor-post-revisions-timeline__author-avatar {
   flex-shrink: 0;
   overflow: hidden;
@@ -7840,6 +7869,7 @@ mark.wp-note {
 }
 
 .editor-post-taxonomies__flat-term-most-used .editor-post-taxonomies__flat-term-most-used-label {
+  color: var(--wpds-color-foreground-content-neutral-strong, var(--wpds-color-foreground-content-neutral, #1e1e1e));
   margin-bottom: 4px;
 }
 

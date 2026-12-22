@@ -156,6 +156,10 @@ body.admin-color-fresh {
   overflow-anchor: none;
 }
 
+.customize-widgets-error-boundary__report-title {
+  color: var(--wpds-color-foreground-content-neutral-strong, var(--wpds-color-foreground-content-neutral, #1e1e1e));
+}
+
 .customize-widgets-error-boundary__report-section {
   margin: 0;
   white-space: pre-wrap;
@@ -259,7 +263,7 @@ body.admin-color-fresh {
 }
 .customize-widgets-layout__inserter-panel-header .customize-widgets-layout__inserter-panel-header-title {
   margin: 0;
-  color: inherit;
+  color: var(--wpds-color-foreground-content-neutral-strong, var(--wpds-color-foreground-content-neutral, #1e1e1e));
 }
 
 .block-editor-inserter__quick-inserter .block-editor-inserter__panel-content {

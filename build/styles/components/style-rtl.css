@@ -2275,7 +2275,7 @@ body.modal-open {
 .components-modal__frame h1,
 .components-modal__frame h2,
 .components-modal__frame h3 {
-  color: var(--wpds-color-foreground-content-neutral, #1e1e1e);
+  color: var(--wpds-color-foreground-content-neutral-strong, var(--wpds-color-foreground-content-neutral, #1e1e1e));
 }
 @media not (prefers-reduced-motion) {
   .components-modal__frame {
@@ -2567,6 +2567,10 @@ body.modal-open {
   margin: 0;
   font-size: inherit;
   color: inherit;
+}
+
+:where(.components-panel) .components-panel__header h2 {
+  color: var(--wpds-color-foreground-content-neutral-strong, var(--wpds-color-foreground-content-neutral, #1e1e1e));
 }
 
 .components-panel__body + .components-panel__body,
