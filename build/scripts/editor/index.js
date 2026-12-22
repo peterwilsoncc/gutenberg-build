@@ -61259,7 +61259,7 @@ Icon: ButtonIcon });
 		const theme = usePresets("shadow.presets", "theme");
 		const custom = usePresets("shadow.presets", "custom");
 		const addCustomShadow = () => {
-			const index = getNewIndexFromPresets([...theme.presets, ...custom.presets], "custom-");
+			const index = Math.max(getNewIndexFromPresets([...theme.presets, ...custom.presets], "custom-"), getNewIndexFromPresets(custom.presets, "shadow-"));
 			custom.setPresets([...custom.presets, {
 				name: (0, import__wp_global_wp$30.sprintf)((0, import__wp_global_wp$30.__)(
 					/** translators: %d: is an index for a preset */
@@ -61730,7 +61730,7 @@ Icon: ButtonIcon });
 		const theme = usePresets("typography.textShadowPresets", "theme");
 		const custom = usePresets("typography.textShadowPresets", "custom");
 		const addCustomTextShadow = () => {
-			const index = getNewIndexFromPresets([...theme.presets, ...custom.presets], "custom-");
+			const index = Math.max(getNewIndexFromPresets([...theme.presets, ...custom.presets], "custom-"), getNewIndexFromPresets(custom.presets, "text-shadow-"));
 			custom.setPresets([...custom.presets, {
 				name: (0, import__wp_global_wp$30.sprintf)((0, import__wp_global_wp$30.__)(
 					/** translators: %d: is an index for a preset */
