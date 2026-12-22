@@ -110382,11 +110382,12 @@ If there's a particular need for this, please submit a feature request at https:
 	const addFitTextControl = (0, import__wp_global_wp$20.createHigherOrderComponent)((BlockEdit) => {
 		return function AddFitTextControl(props) {
 			const { name, attributes, clientId, isSelected, setAttributes } = props;
+			const context = useBlockEditContext();
 			const { fitText } = attributes;
 			if (!(0, import__wp_global_wp$24.hasBlockSupport)(name, "typography.fitText")) return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(BlockEdit, { ...props });
 			return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(import__wp_global_ReactJSXRuntime.Fragment, { children: [
 				/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(BlockEdit, { ...props }),
-				/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(FitTextInspectorControl, {
+				context[mayDisplayControlsKey] && /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(FitTextInspectorControl, {
 					clientId,
 					fitText,
 					setAttributes,
