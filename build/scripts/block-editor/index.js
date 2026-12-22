@@ -3248,6 +3248,8 @@
 	const mediaUploadOnSuccessKey = Symbol("mediaUploadOnSuccess");
 	const mediaSideloadFromUrlKey = Symbol("mediaSideloadFromUrl");
 	const openMediaEditorModalKey = Symbol("openMediaEditorModal");
+	/** Extends the range of a per-block selection while keeping selected blocks outside it. */
+	const extendSelectionKey = Symbol("extendSelection");
 
 // \0wp-global:wp.privateApis
 	var require__wp_global_wp$19 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
@@ -4214,6 +4216,16 @@
 	*/
 	function selection(state = {}, action) {
 		switch (action.type) {
+			case "MULTI_SELECT_CLIENT_IDS": {
+				const lastSelectedClientId = action.clientIds[action.clientIds.length - 1];
+				if (!state.selectionRangeClientIds && state.selectionStart?.clientId === lastSelectedClientId && state.selectionEnd?.clientId === lastSelectedClientId && (0, import_es6.default)(state.perBlockSelectionClientIds, action.clientIds)) return state;
+				const selectedBlock = { clientId: lastSelectedClientId };
+				return {
+					selectionStart: selectedBlock,
+					selectionEnd: selectedBlock,
+					perBlockSelectionClientIds: action.clientIds
+				};
+			}
 			case "SELECTION_CHANGE":
 				if (action.clientId) return {
 					selectionStart: {
@@ -4237,14 +4249,27 @@
 					selectionStart,
 					selectionEnd
 				};
-			case "MULTI_SELECT":
+			case "MULTI_SELECT": {
+				const { rangeClientIds } = action;
+				if (rangeClientIds && state.perBlockSelectionClientIds) {
+					const rangeIds = /* @__PURE__ */ new Set([...state.selectionRangeClientIds ?? [], ...rangeClientIds]);
+					const perBlockSelectionClientIds = state.perBlockSelectionClientIds.filter((id) => !rangeIds.has(id));
+					return {
+						selectionStart: { clientId: action.start },
+						selectionEnd: { clientId: action.end },
+						perBlockSelectionClientIds: [...perBlockSelectionClientIds, ...rangeClientIds],
+						selectionRangeClientIds: rangeClientIds
+					};
+				}
 				const nextSelection = {
 					selectionStart: { clientId: action.start },
 					selectionEnd: { clientId: action.end }
 				};
 				if ((0, import_es6.default)(state, nextSelection)) return state;
 				return nextSelection;
+			}
 			case "RESET_BLOCKS":
+				if (state.perBlockSelectionClientIds) return state;
 				const startClientId = state?.selectionStart?.clientId;
 				const endClientId = state?.selectionEnd?.clientId;
 				if (!startClientId && !endClientId) return state;
@@ -4257,6 +4282,42 @@
 					...state,
 					selectionEnd: state.selectionStart
 				};
+				break;
+			case "REMOVE_BLOCKS":
+				if (state.perBlockSelectionClientIds) return state;
+				break;
+			case "REPLACE_BLOCKS": {
+				const selectedClientIds = state.perBlockSelectionClientIds;
+				if (!selectedClientIds) break;
+				const replacementIndex = selectedClientIds.findLastIndex((id) => action.clientIds.includes(id));
+				if (replacementIndex === -1) return state;
+				const replacementIds = action.blocks.map((block) => block.clientId);
+				const rangeIds = state.selectionRangeClientIds;
+				if (!rangeIds && replacementIndex === selectedClientIds.length - 1) {
+					const index = action.indexToSelect ?? -1;
+					const requestedId = replacementIds[index];
+					if (requestedId) {
+						replacementIds.splice(index, 1);
+						replacementIds.push(requestedId);
+					}
+				}
+				return {
+					...state,
+					...rangeIds?.some((id) => action.clientIds.includes(id)) && {
+						selectionStart: selectionHelper(state.selectionStart, action),
+						selectionEnd: selectionHelper(state.selectionEnd, action),
+						selectionRangeClientIds: [...rangeIds.filter((id) => !action.clientIds.includes(id)), ...replacementIds]
+					},
+					perBlockSelectionClientIds: selectedClientIds.flatMap((id, index) => {
+						if (index === replacementIndex) return replacementIds;
+						return action.clientIds.includes(id) ? [] : [id];
+					})
+				};
+			}
+			case "SELECT_BLOCK": if (state.perBlockSelectionClientIds) return {
+				selectionStart: selectionHelper(state.selectionStart, action),
+				selectionEnd: selectionHelper(state.selectionEnd, action)
+			};
 		}
 		const selectionStart = selectionHelper(state.selectionStart, action);
 		const selectionEnd = selectionHelper(state.selectionEnd, action);
@@ -4371,6 +4432,7 @@
 		if (action.type === "REPLACE_BLOCKS" && action.initialPosition !== void 0) return action.initialPosition;
 		else if ([
 			"MULTI_SELECT",
+			"MULTI_SELECT_CLIENT_IDS",
 			"SELECT_BLOCK",
 			"RESET_SELECTION",
 			"INSERT_BLOCKS",
@@ -4861,7 +4923,8 @@
 				if (state?.clientId && state.clientId !== action.selectionStart?.clientId) return;
 				break;
 			case "CLEAR_SELECTED_BLOCK":
-			case "MULTI_SELECT": return;
+			case "MULTI_SELECT":
+			case "MULTI_SELECT_CLIENT_IDS": return;
 			case "REMOVE_BLOCKS":
 			case "REPLACE_BLOCKS":
 				if (state?.clientId && action.clientIds?.includes(state.clientId)) return;
@@ -5330,7 +5393,84 @@
 			};
 		};
 	}
-	var reducer_default = (0, import__wp_global_wp$20.pipe)(withDerivedBlockEditingModes, withAutomaticChangeReset)(combinedReducers);
+	/**
+	* Reconciles per-block selections after block or selection changes. Removes
+	* missing blocks and descendants of selected blocks and derives the selected
+	* IDs in document order.
+	*
+	* @param reducer Original state reducer.
+	* @return Reducer that also updates the selected client IDs and selection start/end.
+	*/
+	function withOrderedBlockSelection(reducer) {
+		return (state, action) => {
+			const nextState = reducer(state, action);
+			const current = nextState.selection;
+			const perBlockClientIds = current.perBlockSelectionClientIds;
+			if (!perBlockClientIds || state?.blocks.order === nextState.blocks.order && state.selection === current) return nextState;
+			const uniqueIds = new Set(perBlockClientIds);
+			const orderedIds = [];
+			const collectSelectedClientIds = (rootClientId) => {
+				for (const id of nextState.blocks.order.get(rootClientId) ?? []) if (uniqueIds.has(id)) orderedIds.push(id);
+				else collectSelectedClientIds(id);
+			};
+			collectSelectedClientIds("");
+			const orderedIdSet = new Set(orderedIds);
+			const selectedIds = [...uniqueIds].filter((id) => orderedIdSet.has(id));
+			const clientId = selectedIds[selectedIds.length - 1];
+			const selectedBlock = clientId ? { clientId } : {};
+			const { selectionRangeClientIds: rangeIds, selectionStart, selectionEnd } = current;
+			let startId = selectionStart.clientId;
+			let endId = selectionEnd.clientId;
+			let selectedRange;
+			let isRangeOnly = false;
+			if (rangeIds && state) {
+				const startRemains = !!startId && orderedIdSet.has(startId);
+				const endRemains = !!endId && orderedIdSet.has(endId);
+				if (!startRemains || !endRemains) {
+					const previousStart = state.selection.selectionStart.clientId ?? "";
+					const previousEnd = state.selection.selectionEnd.clientId ?? "";
+					const previousRoot = state.blocks.parents.get(previousStart);
+					const previousSiblings = previousRoot !== void 0 ? state.blocks.order.get(previousRoot) ?? [] : [];
+					const isBackward = previousSiblings.indexOf(previousStart) > previousSiblings.indexOf(previousEnd);
+					const remainingId = startRemains && startId || endRemains && endId;
+					const root = remainingId ? nextState.blocks.parents.get(remainingId) : previousRoot;
+					const rangeIdSet = new Set(rangeIds);
+					const remainingRange = root !== void 0 ? nextState.blocks.order.get(root)?.filter((id) => rangeIdSet.has(id) && orderedIdSet.has(id)) ?? [] : [];
+					if (isBackward) remainingRange.reverse();
+					startId = startRemains ? startId : remainingRange[0];
+					endId = endRemains ? endId : remainingRange[remainingRange.length - 1];
+				}
+			}
+			if (rangeIds && startId && endId && orderedIdSet.has(startId) && orderedIdSet.has(endId)) {
+				const rootClientId = nextState.blocks.parents.get(startId);
+				const siblings = rootClientId !== void 0 && nextState.blocks.order.get(rootClientId) || [];
+				const startIndex = siblings.indexOf(startId);
+				const endIndex = siblings.indexOf(endId);
+				if (startIndex !== -1 && endIndex !== -1) {
+					selectedRange = rangeIds.filter((id) => orderedIdSet.has(id));
+					const from = Math.min(startIndex, endIndex);
+					const to = Math.max(startIndex, endIndex);
+					isRangeOnly = orderedIds.length === selectedRange.length && orderedIds.length === to - from + 1 && siblings.slice(from, to + 1).every((id) => orderedIdSet.has(id));
+				}
+			}
+			const hasPerBlockSelection = orderedIds.length > 1 && !isRangeOnly;
+			const nextSelection = {
+				selectionStart: selectedRange ? { clientId: startId } : selectedBlock,
+				selectionEnd: selectedRange ? { clientId: endId } : selectedBlock,
+				...hasPerBlockSelection && {
+					perBlockSelectionClientIds: selectedIds,
+					orderedSelectionClientIds: orderedIds,
+					...selectedRange && { selectionRangeClientIds: selectedRange }
+				}
+			};
+			const reconciledSelection = state && (0, import_es6.default)(state.selection, nextSelection) ? state.selection : nextSelection;
+			return reconciledSelection === current ? nextState : {
+				...nextState,
+				selection: reconciledSelection
+			};
+		};
+	}
+	var reducer_default = (0, import__wp_global_wp$20.pipe)(withDerivedBlockEditingModes, withOrderedBlockSelection, withAutomaticChangeReset)(combinedReducers);
 
 // \0wp-global:wp.richText
 	var require__wp_global_wp$18 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
@@ -8289,6 +8429,7 @@
 		getStyleStateViewport: () => getStyleStateViewport,
 		getViewportModalClientIds: () => getViewportModalClientIds,
 		getZoomLevel: () => getZoomLevel,
+		hasPerBlockMultiSelection: () => hasPerBlockMultiSelection,
 		isBlockHiddenAnywhere: () => isBlockHiddenAnywhere,
 		isBlockHiddenAtViewport: () => isBlockHiddenAtViewport,
 		isBlockHiddenEverywhere: () => isBlockHiddenEverywhere,
@@ -8315,6 +8456,17 @@
 	}, 1);
 	const { isContentBlock: isContentBlock$2, editableRootKey: editableRootKey$1 } = unlock$1(import__wp_global_wp$24.privateApis);
 	const { getViewportBreakpoints: getViewportBreakpoints$4 } = unlock$1(privateApis$32);
+	/**
+	* Checks whether the current multi-selection is stored as a list of block client IDs
+	* instead of being derived from the selection start and end.
+	* The blocks can be adjacent or non-contiguous.
+	*
+	* @param state Editor state.
+	* @return Whether the current selection is a per-block multi-selection.
+	*/
+	function hasPerBlockMultiSelection(state) {
+		return !!state.selection.perBlockSelectionClientIds;
+	}
 	/**
 	* Checks that every block permits visibility edits.
 	*
@@ -9236,6 +9388,19 @@
 
 // packages/block-editor/build-module/store/utils.mjs
 	const isFiltered = Symbol("isFiltered");
+	/**
+	* Removes a block's client ID when an ancestor's ID is also supplied.
+	* For [parent, child, sibling], returns [parent, sibling] in the same order.
+	*
+	* @param clientIds       Block client IDs to filter.
+	* @param getBlockParents Function returning a block's ancestor client IDs.
+	* @return The remaining client IDs, in their original order.
+	*/
+	function filterOutChildClientIds(clientIds, getBlockParents) {
+		if (clientIds.length < 2) return clientIds;
+		const uniqueIds = new Set(clientIds);
+		return clientIds.filter((id) => !getBlockParents(id).some((parent) => uniqueIds.has(parent)));
+	}
 	const parsedPatternCache = /* @__PURE__ */ new WeakMap();
 	const grammarMapCache = /* @__PURE__ */ new WeakMap();
 	/**
@@ -9841,9 +10006,9 @@
 		return state.selection.selectionEnd;
 	}
 	/**
-	* Returns the current block selection start. This value may be null, and it
-	* may represent either a singular block selection or multi-selection start.
-	* A selection is singular if its start and end match.
+	* Returns the client ID of the block where the selection starts. If the selection includes a range, the start and end identify where the range begins and ends. Otherwise, they both refer to the block a new range starts from: the most recently selected block that is still selected.
+	*
+	* Use `hasMultiSelection()` to check for a multi-selection and `getSelectedBlockClientIds()` to find which blocks are selected.
 	*
 	* @param {Object} state Global application state.
 	*
@@ -9853,9 +10018,9 @@
 		return state.selection.selectionStart.clientId;
 	}
 	/**
-	* Returns the current block selection end. This value may be null, and it
-	* may represent either a singular block selection or multi-selection end.
-	* A selection is singular if its start and end match.
+	* Returns the client ID of the block where the selection ends. If the selection includes a range, the start and end identify where the range begins and ends. Otherwise, they both refer to the block a new range starts from: the most recently selected block that is still selected.
+	*
+	* Use `hasMultiSelection()` to check for a multi-selection and `getSelectedBlockClientIds()` to find which blocks are selected.
 	*
 	* @param {Object} state Global application state.
 	*
@@ -9884,6 +10049,7 @@
 	* @return {boolean} Whether a single block is selected.
 	*/
 	function hasSelectedBlock(state) {
+		if (state.selection.perBlockSelectionClientIds) return false;
 		const { selectionStart, selectionEnd } = state.selection;
 		return !!selectionStart.clientId && selectionStart.clientId === selectionEnd.clientId;
 	}
@@ -9896,10 +10062,7 @@
 	* @return {?string} Selected block client ID.
 	*/
 	function getSelectedBlockClientId(state) {
-		const { selectionStart, selectionEnd } = state.selection;
-		const { clientId } = selectionStart;
-		if (!clientId || clientId !== selectionEnd.clientId) return null;
-		return clientId;
+		return hasSelectedBlock(state) ? state.selection.selectionStart.clientId : null;
 	}
 	/**
 	* Returns the currently selected block, or null if there is no selected block.
@@ -10115,13 +10278,14 @@
 		if (getBlockParents(state, startClientId).includes(endClientId)) return endClientId;
 	}
 	/**
-	* Returns the current selection set of block client IDs (multiselection or single selection).
+	* Returns the selected block client IDs in document order. Includes single-block selections and multi-selections. A per-block multi-selection can include non-contiguous blocks from different parents.
 	*
 	* @param {Object} state Editor state.
 	*
-	* @return {Array} Multi-selected block client IDs.
+	* @return {Array} Selected block client IDs in document order.
 	*/
 	const getSelectedBlockClientIds = (0, import__wp_global_wp$21.createSelector)((state) => {
+		if (state.selection.orderedSelectionClientIds) return state.selection.orderedSelectionClientIds;
 		const { selectionStart, selectionEnd } = state.selection;
 		if (!selectionStart.clientId || !selectionEnd.clientId) return EMPTY_ARRAY$20;
 		if (selectionStart.clientId === selectionEnd.clientId) return [selectionStart.clientId];
@@ -10137,18 +10301,21 @@
 	}, (state) => [
 		state.blocks.order,
 		state.blocks.parents,
+		state.selection.orderedSelectionClientIds,
 		state.selection.selectionStart.clientId,
 		state.selection.selectionEnd.clientId
 	]);
 	/**
 	* Returns the current multi-selection set of block client IDs, or an empty
 	* array if there is no multi-selection.
+	* A per-block multi-selection can include non-contiguous blocks from different parents.
 	*
 	* @param {Object} state Editor state.
 	*
 	* @return {Array} Multi-selected block client IDs.
 	*/
 	function getMultiSelectedBlockClientIds(state) {
+		if (state.selection.orderedSelectionClientIds) return state.selection.orderedSelectionClientIds;
 		const { selectionStart, selectionEnd } = state.selection;
 		if (selectionStart.clientId === selectionEnd.clientId) return EMPTY_ARRAY$20;
 		return getSelectedBlockClientIds(state);
@@ -10239,14 +10406,14 @@
 		return isMultiSelected;
 	}, (state) => [
 		state.blocks.order,
+		state.selection.orderedSelectionClientIds,
 		state.selection.selectionStart.clientId,
 		state.selection.selectionEnd.clientId
 	]);
 	/**
-	* Returns the client ID of the block which begins the multi-selection set, or
-	* null if there is no multi-selection.
+	* Returns the client ID at the start of the multi-selection, or null if there is no multi-selection. For a per-block multi-selection without a range, the start and end refer to the same selected block.
 	*
-	* This is not necessarily the first client ID in the selection.
+	* For the first selected block in document order, use `getFirstMultiSelectedBlockClientId()`.
 	*
 	* @see getFirstMultiSelectedBlockClientId
 	*
@@ -10255,15 +10422,14 @@
 	* @return {?string} Client ID of block beginning multi-selection.
 	*/
 	function getMultiSelectedBlocksStartClientId(state) {
-		const { selectionStart, selectionEnd } = state.selection;
-		if (selectionStart.clientId === selectionEnd.clientId) return null;
+		const { selectionStart } = state.selection;
+		if (!hasMultiSelection(state)) return null;
 		return selectionStart.clientId || null;
 	}
 	/**
-	* Returns the client ID of the block which ends the multi-selection set, or
-	* null if there is no multi-selection.
+	* Returns the client ID at the end of the multi-selection, or null if there is no multi-selection. For a per-block multi-selection without a range, the start and end refer to the same selected block.
 	*
-	* This is not necessarily the last client ID in the selection.
+	* For the last selected block in document order, use `getLastMultiSelectedBlockClientId()`.
 	*
 	* @see getLastMultiSelectedBlockClientId
 	*
@@ -10272,8 +10438,8 @@
 	* @return {?string} Client ID of block ending multi-selection.
 	*/
 	function getMultiSelectedBlocksEndClientId(state) {
-		const { selectionStart, selectionEnd } = state.selection;
-		if (selectionStart.clientId === selectionEnd.clientId) return null;
+		const { selectionEnd } = state.selection;
+		if (!hasMultiSelection(state)) return null;
 		return selectionEnd.clientId || null;
 	}
 	/**
@@ -10297,6 +10463,7 @@
 	* @return {boolean} Whether the selection is collapsed.
 	*/
 	function __unstableIsSelectionCollapsed(state) {
+		if (state.selection.perBlockSelectionClientIds) return false;
 		const selectionAnchor = getSelectionStart(state);
 		const selectionFocus = getSelectionEnd(state);
 		return !!selectionAnchor && !!selectionFocus && selectionAnchor.clientId === selectionFocus.clientId && selectionAnchor.attributeKey === selectionFocus.attributeKey && selectionAnchor.offset === selectionFocus.offset;
@@ -10316,6 +10483,7 @@
 	* @return {boolean} Whether the selection is mergeable.
 	*/
 	function __unstableIsSelectionMergeable(state, isForward) {
+		if (state.selection.perBlockSelectionClientIds) return false;
 		const selectionAnchor = getSelectionStart(state);
 		const selectionFocus = getSelectionEnd(state);
 		if (selectionAnchor.clientId === selectionFocus.clientId) return false;
@@ -10413,12 +10581,10 @@
 	* @param {Object} state    Editor state.
 	* @param {string} clientId Block client ID.
 	*
-	* @return {boolean} Whether block is selected and multi-selection exists.
+	* @return {boolean} Whether block is selected and no multi-selection exists.
 	*/
 	function isBlockSelected(state, clientId) {
-		const { selectionStart, selectionEnd } = state.selection;
-		if (selectionStart.clientId !== selectionEnd.clientId) return false;
-		return !!clientId && selectionStart.clientId === clientId;
+		return !!clientId && getSelectedBlockClientId(state) === clientId;
 	}
 	/**
 	* Returns the ancestors of the current selection, as a set. A block is not its
@@ -10486,13 +10652,14 @@
 		return index > -1 && index < clientIds.length - 1;
 	}
 	/**
-	* Returns true if a multi-selection has been made, or false otherwise.
+	* Returns true if a multi-selection has been made, or false otherwise. For a per-block multi-selection, returns true even if the start and end refer to the same block.
 	*
 	* @param {Object} state Editor state.
 	*
 	* @return {boolean} Whether multi-selection has been made.
 	*/
 	function hasMultiSelection(state) {
+		if (state.selection.perBlockSelectionClientIds) return true;
 		const { selectionStart, selectionEnd } = state.selection;
 		return selectionStart.clientId !== selectionEnd.clientId;
 	}
@@ -11607,6 +11774,7 @@
 	}, (state, validBlockNames) => [
 		state.selection.selectionStart.clientId,
 		state.selection.selectionEnd.clientId,
+		state.selection.orderedSelectionClientIds,
 		validBlockNames
 	]);
 	/**
@@ -11826,6 +11994,7 @@
 		expandBlock: () => expandBlock,
 		hideBlockInterface: () => hideBlockInterface,
 		hideViewportModal: () => hideViewportModal,
+		multiSelectClientIds: () => multiSelectClientIds,
 		openListViewContentPanel: () => openListViewContentPanel,
 		privateRemoveBlocks: () => privateRemoveBlocks,
 		requestInspectorTab: () => requestInspectorTab,
@@ -11848,6 +12017,32 @@
 	var import__wp_global_wp$15 = require__wp_global_wp$15();
 	const { isContentBlock } = unlock$1(import__wp_global_wp$24.privateApis);
 	const castArray$1 = (maybeArray) => Array.isArray(maybeArray) ? maybeArray : [maybeArray];
+	/**
+	* Selects the supplied whole blocks, including blocks with different parents.
+	*
+	* Do not use this action in editor UI yet. Some editor commands still assume
+	* that selected blocks are contiguous siblings.
+	*
+	* The selection start and end both refer to the last selected block in the
+	* supplied list.
+	*
+	* @param clientIds       Block client IDs to select.
+	* @param initialPosition Initial caret position, or null to retain focus outside the canvas.
+	*/
+	const multiSelectClientIds = (clientIds, initialPosition = 0) => ({ select, dispatch }) => {
+		const uniqueIds = [...new Set(clientIds)].filter((id) => select.getBlock(id) && select.getBlockEditingMode(id) !== "disabled");
+		dispatch({
+			type: "MULTI_SELECT_CLIENT_IDS",
+			clientIds: filterOutChildClientIds(uniqueIds, select.getBlockParents),
+			initialPosition
+		});
+		const count = select.getSelectedBlockCount();
+		(0, import__wp_global_wp$15.speak)((0, import__wp_global_wp$26.sprintf)(
+			/** translators: %s: number of selected blocks */
+			(0, import__wp_global_wp$26._n)("%s block selected.", "%s blocks selected.", count),
+			count
+		), "assertive");
+	};
 	/**
 	* A list of private/experimental block editor settings that
 	* should not become a part of the WordPress public API.
@@ -12607,12 +12802,26 @@
 	* @param {number|null} __experimentalInitialPosition Optional initial position. Pass as null to skip focus within editor canvas.
 	*/
 	const multiSelect = (start, end, __experimentalInitialPosition = 0) => ({ select, dispatch }) => {
-		if (select.getBlockRootClientId(start) !== select.getBlockRootClientId(end)) return;
+		const startBlockRootClientId = select.getBlockRootClientId(start);
+		if (startBlockRootClientId !== select.getBlockRootClientId(end)) return;
+		const options = __experimentalInitialPosition !== null && typeof __experimentalInitialPosition === "object" ? __experimentalInitialPosition : { initialPosition: __experimentalInitialPosition };
+		const { initialPosition = 0 } = options;
+		let rangeClientIds;
+		if (options[extendSelectionKey] === true && select.hasPerBlockMultiSelection()) {
+			if (startBlockRootClientId === null) return;
+			const blockOrder = select.getBlockOrder(startBlockRootClientId);
+			const startIndex = blockOrder.indexOf(start);
+			const endIndex = blockOrder.indexOf(end);
+			if (startIndex === -1 || endIndex === -1) return;
+			rangeClientIds = blockOrder.slice(Math.min(startIndex, endIndex), Math.max(startIndex, endIndex) + 1);
+			if (startIndex > endIndex) rangeClientIds.reverse();
+		}
 		dispatch({
 			type: "MULTI_SELECT",
 			start,
 			end,
-			initialPosition: __experimentalInitialPosition
+			initialPosition,
+			...rangeClientIds && { rangeClientIds }
 		});
 		const blockCount = select.getSelectedBlockCount();
 		const nestedBlockCount = select.getClientIdsOfDescendants(select.getMultiSelectedBlockClientIds()).length;
