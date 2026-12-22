@@ -5430,7 +5430,8 @@ div.dataviews-view-list {
 .editor-collab-sidebar-panel__thread.is-selected,
 .editor-collab-sidebar-panel__add-note.is-selected {
   background-color: var(--wpds-color-background-surface-neutral-strong, #fff);
-  box-shadow: var(--wpds-shadow-outer-md, 0px 2px 3px #0000000d, 0px 4px 5px #0000000a, 0px 12px 12px #00000008, 0px 16px 16px #00000005);
+  box-shadow: var(--wpds-shadow-outer-md, 0px 0px 0px 1px #00000014, 0px 1px 1px #0000000f, 0px 2px 3px #0000000d, 0px 4px 5px #0000000a, 0px 12px 12px #00000008, 0px 16px 16px #00000005);
+  border-color: transparent;
   z-index: 1;
 }
 .editor-collab-sidebar-panel__thread:focus,
@@ -5743,7 +5744,7 @@ mark.wp-note {
   align-items: center;
   border-radius: 9999px;
   flex-shrink: 0;
-  box-shadow: 0 0 0 var(--wp-admin-border-width-focus) #fff, var(--wpds-shadow-outer-xs, 0px 1px 1px #00000008, 0px 1px 2px #00000005, 0px 3px 3px #00000005, 0px 4px 4px #00000003);
+  box-shadow: 0 0 0 var(--wp-admin-border-width-focus) #fff, var(--wpds-shadow-outer-xs, 0px 0px 0px 1px #00000014, 0px 1px 1px #0000000f, 0px 1px 1px #00000008, 0px 1px 2px #00000005, 0px 3px 3px #00000005, 0px 4px 4px #00000003);
 }
 
 .editor-avatar__image {
@@ -5936,12 +5937,10 @@ mark.wp-note {
 }
 
 .editor-collaborators-presence__list.components-popover .components-popover__content {
-  border: var(--wpds-border-width-xs, 1px) solid var(--wpds-color-stroke-surface-neutral, #dbdbdb);
-  border-width: var(--wpds-border-width-xs, 1px) var(--wpds-border-width-xs, 1px) 0 0;
   border-radius: var(--wpds-border-radius-lg, 8px);
   background: var(--wpds-color-background-surface-neutral-strong, #fff);
   color: var(--wpds-color-foreground-content-neutral, #1e1e1e);
-  box-shadow: var(--wpds-shadow-outer-sm, 0px 1px 2px #0000000d, 0px 2px 3px #0000000a, 0px 6px 6px #00000008, 0px 8px 8px #00000005);
+  box-shadow: var(--wpds-shadow-outer-sm, 0px 0px 0px 1px #00000014, 0px 1px 1px #0000000f, 0px 1px 2px #0000000d, 0px 2px 3px #0000000a, 0px 6px 6px #00000008, 0px 8px 8px #00000005);
 }
 .editor-collaborators-presence__list.components-popover .editor-collaborators-presence__list-content {
   min-width: 280px;
