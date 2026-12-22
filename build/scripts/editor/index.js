@@ -85335,7 +85335,7 @@ If there's a particular need for this, please submit a feature request at https:
 	*/
 	function PostAuthorCheck({ children }) {
 		const { hasAssignAuthorAction } = (0, import__wp_global_wp$34.useSelect)((select) => {
-			return { hasAssignAuthorAction: select(store).getCurrentPost()._links?.["wp:action-assign-author"] ? true : false };
+			return { hasAssignAuthorAction: !!select(store).getCurrentPost()._links?.["wp:action-assign-author"] };
 		}, []);
 		if (!hasAssignAuthorAction) return null;
 		return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(PostTypeSupportCheck, {

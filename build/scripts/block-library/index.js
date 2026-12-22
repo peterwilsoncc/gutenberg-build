@@ -69605,7 +69605,7 @@ Icon: ButtonIcon });
 			return {
 				authorDetails: authorId ? getUser(authorId, { context: "view" }) : null,
 				supportsAuthor: getPostType(postType)?.supports?.author ?? false,
-				canAssignAuthor: currentPost?._links?.["wp:action-assign-author"] ? true : false
+				canAssignAuthor: !!currentPost?._links?.["wp:action-assign-author"]
 			};
 		}, [postType, postId]);
 		const blockTypes = (0, import__wp_global_wp$24.useSelect)((select) => select(import__wp_global_wp$22.store).getBlockTypes(), []);
