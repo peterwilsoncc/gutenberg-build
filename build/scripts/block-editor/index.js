@@ -91352,6 +91352,26 @@ If there's a particular need for this, please submit a feature request at https:
 		return null;
 	}
 	/**
+	* Gets a block's new visibility from the block visibility modal's checkboxes.
+	*
+	* A checkbox left indeterminate (`null`) keeps the block's own setting, so
+	* selected blocks with different settings keep them.
+	*
+	* @param block                          The block to update.
+	* @param checkboxStates                 The modal's checkbox states.
+	* @param checkboxStates.hideEverywhere  The "Omit from published content" checkbox.
+	* @param checkboxStates.viewportChecked The viewport checkboxes, by viewport.
+	* @return The block's new visibility. `false` hides it everywhere.
+	*/
+	function getUpdatedBlockVisibility(block, { hideEverywhere, viewportChecked }) {
+		if (hideEverywhere ?? block.attributes?.metadata?.blockVisibility === false) return false;
+		const viewport = {};
+		Object.entries(viewportChecked).forEach(([key, checked]) => {
+			if (checked ?? isBlockHiddenForViewport(block, key)) viewport[key] = false;
+		});
+		return { viewport };
+	}
+	/**
 	* Get a human-readable label describing which viewports a block is hidden on.
 	*
 	* @param blockVisibility  The block's visibility metadata.
@@ -91422,7 +91442,7 @@ If there's a particular need for this, please submit a feature request at https:
 			};
 		}, [blocks, viewportEntries]);
 		const [viewportChecked, setViewportChecked] = (0, import__wp_global_wp$29.useState)(initialViewportValues?.viewportChecked ?? {});
-		const [hideEverywhere, setHideEverywhere] = (0, import__wp_global_wp$29.useState)(initialViewportValues?.hideEverywhere ?? false);
+		const [hideEverywhere, setHideEverywhere] = (0, import__wp_global_wp$29.useState)(initialViewportValues.hideEverywhere);
 		const handleViewportCheckboxChange = (0, import__wp_global_wp$29.useCallback)((viewport, isChecked) => {
 			setViewportChecked({
 				...viewportChecked,
@@ -91465,13 +91485,12 @@ If there's a particular need for this, please submit a feature request at https:
 		const handleSubmit = (0, import__wp_global_wp$29.useCallback)((event) => {
 			event.preventDefault();
 			if (!unlock$1(registry.select(store)).canEditBlocksVisibility(clientIds)) return;
-			const newVisibility = hideEverywhere ? false : { viewport: viewportEntries.reduce((acc, [, { key }]) => {
-				if (viewportChecked[key]) acc[key] = false;
-				return acc;
-			}, {}) };
-			const attributesByClientId = Object.fromEntries(blocks.map(({ clientId, attributes }) => [clientId, { metadata: cleanEmptyObject({
-				...attributes?.metadata,
-				blockVisibility: newVisibility
+			const attributesByClientId = Object.fromEntries(blocks.map((block) => [block.clientId, { metadata: cleanEmptyObject({
+				...block.attributes?.metadata,
+				blockVisibility: getUpdatedBlockVisibility(block, {
+					hideEverywhere,
+					viewportChecked
+				})
 			}) }]));
 			updateBlockAttributes(clientIds, attributesByClientId, { uniqueByBlock: true });
 			createSuccessNotice(noticeMessage, {
@@ -91488,7 +91507,6 @@ If there's a particular need for this, please submit a feature request at https:
 			noticeMessage,
 			onClose,
 			updateBlockAttributes,
-			viewportEntries,
 			viewportChecked
 		]);
 		const hasMultipleBlocks = blocks?.length > 1;
