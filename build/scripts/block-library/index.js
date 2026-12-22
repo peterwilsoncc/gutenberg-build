@@ -58071,7 +58071,7 @@ Icon: ButtonIcon });
 			createErrorNotice(message, { type: "snackbar" });
 		};
 		const onFilesPreUpload = (files) => {
-			if (files.length === 1) onSelectMedia({ url: (0, import__wp_global_wp$26.createBlobURL)(files[0]) });
+			if (files.length === 1 && ALLOWED_MEDIA_TYPES$5.some((mediaType) => files[0].type.startsWith(`${mediaType}/`))) onSelectMedia({ url: (0, import__wp_global_wp$26.createBlobURL)(files[0]) });
 		};
 		return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$27.MediaPlaceholder, {
 			icon: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$27.BlockIcon, { icon: media_default }),
