@@ -986,8 +986,8 @@ function registerStyle(hash, css) {
 }
 
 // widgets/hello-world/style.module.css
-registerStyle("b920a25245", ".cb6a631dc6792e47__root{background-color:var(--wpds-color-background-surface-brand,color-mix(in oklch,var(--wp-admin-theme-color,#3858e9) 10%,#fff));color:var(--wpds-color-foreground-interactive-brand,var(--wp-admin-theme-color,#3858e9));height:100%;padding:var(--wpds-dimension-padding-2xl,24px)}");
-var style_module_default = { "root": "cb6a631dc6792e47__root" };
+registerStyle("2a42b74384", "._8a99e59c4be02dab__root{background-color:var(--wpds-color-background-surface-neutral-strong,#fff);color:var(--wpds-color-foreground-content-neutral,#1e1e1e);height:100%;padding:var(--wpds-dimension-padding-2xl,24px)}");
+var style_module_default = { "root": "_8a99e59c4be02dab__root" };
 
 // widgets/hello-world/render.tsx
 var import__wp_global_ReactJSXRuntime = require__wp_global_ReactJSXRuntime();

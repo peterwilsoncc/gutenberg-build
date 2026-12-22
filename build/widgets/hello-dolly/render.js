@@ -1119,10 +1119,10 @@ function registerStyle(hash, css) {
 }
 
 // widgets/hello-dolly/style.module.css
-registerStyle("b3909c323a", "._95ce6be1775cfb41__root{background-color:var(--wpds-color-background-surface-brand,color-mix(in oklch,var(--wp-admin-theme-color,#3858e9) 10%,#fff));color:var(--wpds-color-foreground-interactive-brand,var(--wp-admin-theme-color,#3858e9));height:100%;padding:var(--wpds-dimension-padding-2xl,24px)}.a5be8434c6c1bf82__quote{font-family:Georgia,Times New Roman,Times,serif;font-style:italic;text-align:center}");
+registerStyle("6bacb495e5", "._72a2a888b3635946__root{background-color:var(--wpds-color-background-surface-neutral-strong,#fff);color:var(--wpds-color-foreground-content-neutral,#1e1e1e);height:100%;padding:var(--wpds-dimension-padding-2xl,24px)}.a34a44e75905dc75__quote{font-family:Georgia,Times New Roman,Times,serif;font-style:italic;text-align:center}");
 var style_module_default = {
-	"root": "_95ce6be1775cfb41__root",
-	"quote": "a5be8434c6c1bf82__quote"
+	"root": "_72a2a888b3635946__root",
+	"quote": "a34a44e75905dc75__quote"
 };
 
 // widgets/hello-dolly/render.tsx
