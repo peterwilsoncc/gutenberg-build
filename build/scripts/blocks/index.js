@@ -7442,29 +7442,29 @@
 		const decu = decuDoc.body;
 		const accu = accuDoc.body;
 		decu.innerHTML = HTML;
+		let wrapper = null;
+		const getWrapper = () => {
+			if (!wrapper || accu.lastChild !== wrapper) wrapper = accu.appendChild(accuDoc.createElement("P"));
+			return wrapper;
+		};
 		while (decu.firstChild) {
 			const node = decu.firstChild;
 			if (node.nodeType === node.TEXT_NODE) {
 				if ((0, import__wp_global_wp$8.isEmpty)(node)) decu.removeChild(node);
-				else {
-					if (!accu.lastChild || accu.lastChild.nodeName !== "P") accu.appendChild(accuDoc.createElement("P"));
-					accu.lastChild.appendChild(node);
-				}
+				else getWrapper().appendChild(node);
 			} else if (node.nodeType === node.ELEMENT_NODE) {
 				if (node.nodeName === "BR") {
 					if (node.nextSibling && node.nextSibling.nodeName === "BR") {
-						accu.appendChild(accuDoc.createElement("P"));
+						wrapper = accu.appendChild(accuDoc.createElement("P"));
 						decu.removeChild(node.nextSibling);
 					}
-					if (accu.lastChild && accu.lastChild.nodeName === "P" && accu.lastChild.hasChildNodes()) accu.lastChild.appendChild(node);
+					if (wrapper && accu.lastChild === wrapper && wrapper.hasChildNodes()) wrapper.appendChild(node);
 					else decu.removeChild(node);
 				} else if (node.nodeName === "P") {
 					if ((0, import__wp_global_wp$8.isEmpty)(node) && !options.raw) decu.removeChild(node);
 					else accu.appendChild(node);
-				} else if ((0, import__wp_global_wp$8.isPhrasingContent)(node)) {
-					if (!accu.lastChild || accu.lastChild.nodeName !== "P") accu.appendChild(accuDoc.createElement("P"));
-					accu.lastChild.appendChild(node);
-				} else accu.appendChild(node);
+				} else if ((0, import__wp_global_wp$8.isPhrasingContent)(node)) getWrapper().appendChild(node);
+				else accu.appendChild(node);
 			} else decu.removeChild(node);
 		}
 		return accu.innerHTML;
