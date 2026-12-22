@@ -106794,13 +106794,9 @@ If there's a particular need for this, please submit a feature request at https:
 			clientId,
 			updateBlockAttributes
 		]);
-		const gradientClass = __experimentalGetGradientClass(gradient);
-		let gradientValue;
-		if (gradient) gradientValue = getGradientValueBySlug(allGradients, gradient);
-		else gradientValue = customGradient;
 		return {
-			gradientClass,
-			gradientValue,
+			gradientClass: __experimentalGetGradientClass(gradient),
+			gradientValue: gradient ? getGradientValueBySlug(allGradients, gradient) : customGradient,
 			setGradient
 		};
 	}
