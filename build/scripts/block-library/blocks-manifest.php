@@ -8321,6 +8321,28 @@ return array(
 				'text' => true,
 				'gradients' => true,
 				'link' => true
+			),
+			'typography' => array(
+				'__experimentalSkipSerialization' => array(
+					'textDecoration'
+				),
+				'fontSize' => true,
+				'lineHeight' => true,
+				'textAlign' => true,
+				'__experimentalFontFamily' => true,
+				'__experimentalFontWeight' => true,
+				'__experimentalFontStyle' => true,
+				'__experimentalTextTransform' => true,
+				'__experimentalTextDecoration' => true,
+				'__experimentalLetterSpacing' => true,
+				'__experimentalDefaultControls' => array(
+					'fontSize' => true
+				)
+			)
+		),
+		'selectors' => array(
+			'typography' => array(
+				'textDecoration' => '.wp-block-rss .wp-block-rss__item-title a'
 			)
 		),
 		'editorStyle' => 'wp-block-rss-editor',

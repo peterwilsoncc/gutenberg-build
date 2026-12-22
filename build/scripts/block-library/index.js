@@ -11403,7 +11403,7 @@
 	};
 
 // node_modules/.store/@base-ui/react@1.9.0-_uE95PoFH9cb9dS8BL7S4g/node_modules/@base-ui/react/floating-ui-react/components/FloatingRootStore.mjs
-	const selectors$24 = {
+	const selectors$25 = {
 		open: (state) => state.open,
 		transitionStatus: (state) => state.transitionStatus,
 		domReferenceElement: (state) => state.domReferenceElement,
@@ -11424,7 +11424,7 @@
 				events: createEventEmitter(),
 				nested,
 				triggerElements
-			}, selectors$24);
+			}, selectors$25);
 			this.syncOnly = syncOnly;
 		}
 		/**
@@ -14508,7 +14508,7 @@
 	* Non-reactive values shared with the combobox parts. Nothing here is observable through
 	* `selectors`, so writing to a ref never notifies subscribers.
 	*/
-	const selectors$23 = {
+	const selectors$24 = {
 		id: (state) => state.id,
 		labelId: (state) => state.labelId,
 		items: (state) => state.items,
@@ -15140,7 +15140,7 @@
 				valuesRef,
 				pointerDownItemRef,
 				selectionEventRef
-			}, selectors$23);
+			}, selectors$24);
 		}).current;
 		const fieldRawValue = selectionMode === "none" ? inputValue : selectedValue;
 		const fieldStringValue = import__wp_global_React.useMemo(() => {
@@ -19475,7 +19475,7 @@
 	* Non-reactive values shared with the select parts. Nothing here is observable through
 	* `selectors`, so writing to a ref never notifies subscribers.
 	*/
-	const selectors$22 = {
+	const selectors$23 = {
 		id: (state) => state.id,
 		labelId: (state) => state.labelId,
 		modal: (state) => state.modal,
@@ -19625,7 +19625,7 @@
 			selectedItemTextRef,
 			alignItemWithTriggerActiveRef,
 			initialValueRef
-		}, selectors$22)).current;
+		}, selectors$23)).current;
 		const [preventUnmountOnClose, setPreventUnmountOnClose] = import__wp_global_React.useState(false);
 		const { mounted, transitionStatus, forceUnmount: handleUnmount } = useUnmountAfterClose({
 			open,
@@ -21661,7 +21661,7 @@
 	}
 
 // node_modules/.store/@base-ui/react@1.9.0-_uE95PoFH9cb9dS8BL7S4g/node_modules/@base-ui/react/tooltip/store/TooltipStore.mjs
-	const selectors$21 = {
+	const selectors$22 = {
 		...popupStoreSelectors,
 		disabled: (state) => state.disabled,
 		instantType: (state) => state.instantType,
@@ -21685,7 +21685,7 @@
 	var TooltipStore = class extends ReactStore {
 		constructor(initialState, floatingId, nested) {
 			const triggerElements = new PopupTriggerMap();
-			super(createInitialState(initialState, triggerElements, floatingId, nested), createInitialContext(triggerElements), selectors$21);
+			super(createInitialState(initialState, triggerElements, floatingId, nested), createInitialContext(triggerElements), selectors$22);
 		}
 		setOpen = (nextOpen, eventDetails) => {
 			applyPopupOpenChange(this, nextOpen, eventDetails, { extraState: { openChangeReason: eventDetails.reason } });
@@ -79603,8 +79603,22 @@ Icon: ButtonIcon });
 				"text": true,
 				"gradients": true,
 				"link": true
+			},
+			"typography": {
+				"__experimentalSkipSerialization": ["textDecoration"],
+				"fontSize": true,
+				"lineHeight": true,
+				"textAlign": true,
+				"__experimentalFontFamily": true,
+				"__experimentalFontWeight": true,
+				"__experimentalFontStyle": true,
+				"__experimentalTextTransform": true,
+				"__experimentalTextDecoration": true,
+				"__experimentalLetterSpacing": true,
+				"__experimentalDefaultControls": { "fontSize": true }
 			}
 		},
+		selectors: { "typography": { "textDecoration": ".wp-block-rss .wp-block-rss__item-title a" } },
 		editorStyle: "wp-block-rss-editor",
 		style: "wp-block-rss"
 	};
@@ -79612,7 +79626,7 @@ Icon: ButtonIcon });
 // packages/block-library/build-module/rss/edit.mjs
 	const DEFAULT_MIN_ITEMS = 1;
 	const DEFAULT_MAX_ITEMS = 20;
-	function RSSEdit({ attributes, setAttributes, name }) {
+	function RSSEdit({ attributes, setAttributes, name, clientId }) {
 		const [isEditing, setIsEditing] = (0, import__wp_global_wp$25.useState)(!attributes.feedURL);
 		const { blockLayout, columns, displayAuthor, displayDate, displayExcerpt, excerptLength, feedURL, itemsToShow, openInNewTab, rel } = attributes;
 		const [url, setURL] = (0, import__wp_global_wp$25.useState)(feedURL);
@@ -79640,8 +79654,14 @@ Icon: ButtonIcon });
 			skipBlockSupportAttributes: true,
 			block: name
 		});
+		const textDecoration = attributes.style?.typography?.textDecoration;
+		const titleLinkClassName = textDecoration ? `wp-block-rss-${clientId}` : void 0;
+		(0, import__wp_global_wp$27.useStyleOverride)({ css: titleLinkClassName ? `.${titleLinkClassName} :where(.wp-block-rss__item-title) a { text-decoration: ${textDecoration}; }` : "" });
 		const disabledRef = (0, import__wp_global_wp$29.useDisabled)();
-		const blockProps = (0, import__wp_global_wp$27.useBlockProps)({ ref: isEditing ? null : disabledRef });
+		const blockProps = (0, import__wp_global_wp$27.useBlockProps)({
+			ref: isEditing ? null : disabledRef,
+			className: titleLinkClassName
+		});
 		const label = (0, import__wp_global_wp$20.__)("RSS URL");
 		if (isEditing) return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("div", {
 			...blockProps,
