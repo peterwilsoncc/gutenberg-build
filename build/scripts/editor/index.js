@@ -522,6 +522,22 @@
 		}
 		return state;
 	}
+	/**
+	* Reducer returning the number of registered welcome guides. It is a count
+	* because opening one guide closes another, and the new guide can register
+	* before the old one unregisters.
+	*
+	* @param {number} state  Current state.
+	* @param {Object} action Dispatched action.
+	* @return {number} Updated state.
+	*/
+	function openWelcomeGuides(state = 0, action) {
+		switch (action.type) {
+			case "REGISTER_WELCOME_GUIDE": return state + 1;
+			case "UNREGISTER_WELCOME_GUIDE": return Math.max(0, state - 1);
+		}
+		return state;
+	}
 	var reducer_default$1 = (0, import__wp_global_wp$34.combineReducers)({
 		postId,
 		postType,
@@ -550,6 +566,7 @@
 		revisionPage,
 		showRevisionDiff,
 		selectedNote,
+		openWelcomeGuides,
 		dataviews: reducer_default$2
 	});
 
@@ -7040,7 +7057,8 @@
 		isNoteFocused: () => isNoteFocused,
 		isRevisionsMode: () => isRevisionsMode,
 		isShowingRevisionDiff: () => isShowingRevisionDiff,
-		isViewingBrowserBackup: () => isViewingBrowserBackup
+		isViewingBrowserBackup: () => isViewingBrowserBackup,
+		isWelcomeGuideOpen: () => isWelcomeGuideOpen
 	}, 1);
 	const EMPTY_INSERTION_POINT = {
 		rootClientId: void 0,
@@ -7349,6 +7367,16 @@
 		return !!state.selectedNote?.options?.focus;
 	}
 	/**
+	* Returns whether a welcome guide is on screen.
+	*
+	* @param state Global application state.
+	*
+	* @return Whether a welcome guide is on screen.
+	*/
+	function isWelcomeGuideOpen(state) {
+		return state.openWelcomeGuides > 0;
+	}
+	/**
 	* Returns the previous revision (the one before the current revision).
 	* Used for diffing between revisions.
 	*
@@ -7465,6 +7493,7 @@
 		openRevision: () => openRevision,
 		receiveEntityFields: () => receiveEntityFields,
 		registerPostTypeSchema: () => registerPostTypeSchema,
+		registerWelcomeGuide: () => registerWelcomeGuide,
 		removeTemplates: () => removeTemplates,
 		resetStylesNavigation: () => resetStylesNavigation,
 		restoreBrowserBackup: () => restoreBrowserBackup,
@@ -7483,6 +7512,7 @@
 		setShowStylebook: () => setShowStylebook,
 		setStylesPath: () => setStylesPath,
 		showBlockTypes: () => showBlockTypes,
+		unregisterWelcomeGuide: () => unregisterWelcomeGuide,
 		viewBrowserBackup: () => viewBrowserBackup
 	}, 1);
 	/**
@@ -8113,6 +8143,22 @@
 			noteId,
 			options
 		};
+	}
+	/**
+	* Registers a welcome guide that is on screen.
+	*
+	* @return {Object} Action object.
+	*/
+	function registerWelcomeGuide() {
+		return { type: "REGISTER_WELCOME_GUIDE" };
+	}
+	/**
+	* Unregisters a welcome guide that is no longer on screen.
+	*
+	* @return {Object} Action object.
+	*/
+	function unregisterWelcomeGuide() {
+		return { type: "UNREGISTER_WELCOME_GUIDE" };
 	}
 
 // packages/editor/build-module/store/actions.mjs
@@ -99100,38 +99146,6 @@ If there's a particular need for this, please submit a feature request at https:
 		return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(BlockRemovalWarningModal, { rules: removalRulesForPostType });
 	}
 
-// packages/editor/build-module/components/start-page-options/use-register-welcome-guide.mjs
-/**
-	* Name the welcome guides register themselves under in the interface store.
-	* Registration happens in each editor, so this only ever reflects a guide that
-	* is actually rendered — unlike the underlying preferences, which are shared
-	* between editors and would leak across them.
-	*/
-	const WELCOME_GUIDE_MODAL_NAME = "editor/welcome-guide";
-	/**
-	* Registers a visible welcome guide with the interface store so that other
-	* editor UI, such as the "Choose a pattern" modal, can wait for the guide to be
-	* dismissed before showing itself.
-	*
-	* @param isVisible Whether the guide is currently on screen.
-	*/
-	function useRegisterWelcomeGuide(isVisible) {
-		const { openModal, closeModal } = (0, import__wp_global_wp$34.useDispatch)(store$181);
-		const { isModalActive } = (0, import__wp_global_wp$34.useSelect)(store$181);
-		(0, import__wp_global_wp$29.useEffect)(() => {
-			if (!isVisible) return;
-			openModal(WELCOME_GUIDE_MODAL_NAME);
-			return () => {
-				if (isModalActive("editor/welcome-guide")) closeModal();
-			};
-		}, [
-			isVisible,
-			openModal,
-			closeModal,
-			isModalActive
-		]);
-	}
-
 // packages/editor/build-module/components/start-page-options/index.mjs
 	const { getPopulatedCategories, searchItems } = unlock$4(import__wp_global_wp$35.privateApis);
 	const ALL_PATTERNS_CATEGORY = {
@@ -99293,7 +99307,7 @@ If there's a particular need for this, please submit a feature request at https:
 			return {
 				postType: currentPostType,
 				postId: getCurrentPostId(),
-				isWelcomeGuideActive: select(store$181).isModalActive(WELCOME_GUIDE_MODAL_NAME),
+				isWelcomeGuideActive: unlock$4(select(store)).isWelcomeGuideOpen(),
 				enabled: choosePatternModalEnabled && "attachment" !== currentPostType && "wp_template" !== currentPostType && "wp_template_part" !== currentPostType
 			};
 		}, []);
@@ -112082,6 +112096,32 @@ If there's a particular need for this, please submit a feature request at https:
 			removeNotice
 		]);
 		return null;
+	}
+
+// packages/editor/build-module/components/start-page-options/use-register-welcome-guide.mjs
+/**
+	* Registers a visible welcome guide with the editor store so that other editor
+	* UI, such as the "Choose a pattern" modal, can wait for the guide to be
+	* dismissed before showing itself.
+	*
+	* The preferences that turn the guides on can't be used for this: they are
+	* shared between editors, so they don't say whether a guide is on screen.
+	*
+	* @param isVisible Whether the guide is currently on screen.
+	*/
+	function useRegisterWelcomeGuide(isVisible) {
+		const { registerWelcomeGuide, unregisterWelcomeGuide } = unlock$4((0, import__wp_global_wp$34.useDispatch)(store));
+		(0, import__wp_global_wp$29.useEffect)(() => {
+			if (!isVisible) return;
+			registerWelcomeGuide();
+			return () => {
+				unregisterWelcomeGuide();
+			};
+		}, [
+			isVisible,
+			registerWelcomeGuide,
+			unregisterWelcomeGuide
+		]);
 	}
 
 // packages/editor/build-module/private-apis.mjs
