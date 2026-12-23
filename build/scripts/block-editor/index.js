@@ -13386,9 +13386,11 @@
 		const clientIdB = secondBlockClientId;
 		const blockA = select.getBlock(clientIdA);
 		const blockAType = (0, import__wp_global_wp$24.getBlockType)(blockA.name);
-		if (!blockAType || select.getBlockEditingMode(clientIdA) === "disabled" || select.getBlockEditingMode(clientIdB) === "disabled" || !select.canRemoveBlock(clientIdB)) return;
+		if (!blockAType || select.getBlockEditingMode(clientIdA) === "disabled" || select.getBlockEditingMode(clientIdB) === "disabled") return;
 		const blockB = select.getBlock(clientIdB);
-		if (!blockAType.merge && (0, import__wp_global_wp$24.getBlockSupport)(blockA.name, "__experimentalOnMerge")) {
+		const shouldRemoveBlockA = (0, import__wp_global_wp$24.isUnmodifiedDefaultBlock)(blockA) || !!blockAType.merge && blockA.name !== blockB.name && (0, import__wp_global_wp$24.isUnmodifiedBlock)(blockA, "content");
+		if (!shouldRemoveBlockA && !select.canRemoveBlock(clientIdB)) return;
+		if (!blockAType.merge && (0, import__wp_global_wp$24.getBlockSupport)(blockA.name, "__experimentalOnMerge") && select.canRemoveBlock(clientIdB)) {
 			const blocksWithTheSameType = (0, import__wp_global_wp$24.switchToBlockType)(blockB, blockAType.name);
 			if (blocksWithTheSameType?.length !== 1) {
 				dispatch.selectBlock(blockA.clientId);
@@ -13415,7 +13417,7 @@
 			});
 			return;
 		}
-		if ((0, import__wp_global_wp$24.isUnmodifiedDefaultBlock)(blockA) || !!blockAType.merge && blockA.name !== blockB.name && (0, import__wp_global_wp$24.isUnmodifiedBlock)(blockA, "content")) {
+		if (shouldRemoveBlockA) {
 			if (select.isBlockSelected(clientIdA)) registry.batch(() => {
 				dispatch.removeBlock(clientIdA, false);
 				dispatch.selectBlock(clientIdB, 0);
