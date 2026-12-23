@@ -1999,7 +1999,7 @@ h6.has-text-align-left[style*=writing-mode]:where([style*=vertical-lr]) {
   z-index: 100000;
   overflow: hidden;
   width: 100%;
-  height: 100vh;
+  height: 100dvh;
   box-sizing: border-box;
   visibility: hidden;
   cursor: zoom-out;
@@ -2156,7 +2156,7 @@ h6.has-text-align-left[style*=writing-mode]:where([style*=vertical-lr]) {
   display: none;
 }
 .wp-lightbox-overlay .wp-lightbox-caption-spacer {
-  height: calc(50vh + var(--wp--lightbox-container-height, 0px) / 2);
+  height: calc(50dvh + var(--wp--lightbox-container-height, 0px) / 2);
 }
 .wp-lightbox-overlay .wp-lightbox-caption-panel {
   padding-block: 24px;
@@ -2264,7 +2264,7 @@ h6.has-text-align-left[style*=writing-mode]:where([style*=vertical-lr]) {
 @keyframes lightbox-zoom-in {
   0% {
     clip-path: var(--wp--lightbox-initial-clip);
-    transform: translate(calc(-1*((-100vw + var(--wp--lightbox-scrollbar-width)) / 2 + var(--wp--lightbox-initial-left-position))), calc(-50vh + var(--wp--lightbox-initial-top-position))) scale(var(--wp--lightbox-scale));
+    transform: translate(calc(-1*((-100vw + var(--wp--lightbox-scrollbar-width)) / 2 + var(--wp--lightbox-initial-left-position))), calc(-50dvh + var(--wp--lightbox-initial-top-position))) scale(var(--wp--lightbox-scale));
   }
   100% {
     clip-path: inset(0);
@@ -2283,7 +2283,7 @@ h6.has-text-align-left[style*=writing-mode]:where([style*=vertical-lr]) {
   100% {
     visibility: hidden;
     clip-path: var(--wp--lightbox-initial-clip);
-    transform: translate(calc(-1*((-100vw + var(--wp--lightbox-scrollbar-width)) / 2 + var(--wp--lightbox-initial-left-position))), calc(-50vh + var(--wp--lightbox-initial-top-position))) scale(var(--wp--lightbox-scale));
+    transform: translate(calc(-1*((-100vw + var(--wp--lightbox-scrollbar-width)) / 2 + var(--wp--lightbox-initial-left-position))), calc(-50dvh + var(--wp--lightbox-initial-top-position))) scale(var(--wp--lightbox-scale));
   }
 }
 :where(.wp-block-latest-comments) {

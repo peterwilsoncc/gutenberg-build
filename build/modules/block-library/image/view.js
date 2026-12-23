@@ -511,8 +511,9 @@ const { state, actions, callbacks } = store("core/image", {
 			let horizontalPadding = 0;
 			let verticalPadding = 160;
 			if (480 < window.innerWidth) {
-				horizontalPadding = 80;
-				verticalPadding = 160;
+				const isLandscape = window.innerWidth > window.innerHeight;
+				horizontalPadding = isLandscape ? 160 : 80;
+				verticalPadding = isLandscape ? 80 : 160;
 			}
 			if (960 < window.innerWidth) {
 				horizontalPadding = state.hasNavigation ? 320 : 80;
