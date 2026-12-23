@@ -1654,6 +1654,32 @@ figure.wp-block-gallery.has-nested-images:where(.is-layout-flex) {
   text-align: center;
 }
 
+.wp-block-gallery.has-nested-images:where(.is-layout-grid) {
+  --wp--gallery-grid-image-crop: false;
+}
+.wp-block-gallery.has-nested-images:where(.is-layout-grid).is-cropped {
+  --wp--gallery-grid-image-crop: true;
+}
+
+@container style(--wp--gallery-grid-image-crop: true) {
+  .wp-block-gallery.has-nested-images:where(.is-layout-grid) figure.wp-block-image:not(#individual-image) {
+    display: flex;
+    flex-direction: column;
+    align-self: stretch;
+  }
+  .wp-block-gallery.has-nested-images:where(.is-layout-grid) figure.wp-block-image:not(#individual-image) > div:not(.components-drop-zone),
+  .wp-block-gallery.has-nested-images:where(.is-layout-grid) figure.wp-block-image:not(#individual-image) > a {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+    min-height: 0;
+  }
+  .wp-block-gallery.has-nested-images:where(.is-layout-grid) figure.wp-block-image:not(#individual-image) img:not(figcaption img) {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover;
+  }
+}
 .wp-block-group {
   box-sizing: border-box;
 }

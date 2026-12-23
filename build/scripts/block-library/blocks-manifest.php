@@ -3292,6 +3292,10 @@ return array(
 				'type' => 'boolean',
 				'default' => true
 			),
+			'gridImageCrop' => array(
+				'type' => 'boolean',
+				'default' => false
+			),
 			'randomOrder' => array(
 				'type' => 'boolean',
 				'default' => false

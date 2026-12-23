@@ -47216,7 +47216,7 @@ Icon: ButtonIcon });
 // packages/block-library/build-module/gallery/gallery.mjs
 	function Gallery(props) {
 		const { attributes, isSelected, setAttributes, insertBlocksAfter, blockProps, __unstableLayoutClassNames: layoutClassNames, multiGallerySelection, children } = props;
-		const { align, columns, imageCrop, layout } = attributes;
+		const { align, columns, imageCrop, gridImageCrop, layout } = attributes;
 		const isFlexLayout = isGalleryFlexLayout(layout);
 		return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)("figure", {
 			...blockProps,
@@ -47224,7 +47224,7 @@ Icon: ButtonIcon });
 				[`align${align}`]: align,
 				[`columns-${columns}`]: isFlexLayout && columns !== void 0,
 				"columns-default": isFlexLayout && columns === void 0,
-				"is-cropped": isFlexLayout && imageCrop
+				"is-cropped": isFlexLayout ? imageCrop : layout?.type === "grid" && gridImageCrop
 			}),
 			children: [children, /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Caption, {
 				attributes,
@@ -47416,6 +47416,7 @@ Icon: ButtonIcon });
 			let css = "";
 			if (isValidGalleryColumns(viewportStyle.columns)) css += getColumnsCSS(selector, viewportStyle.columns);
 			if (typeof viewportStyle.imageCrop === "boolean") css += getImageCropCSS(selector, viewportStyle.imageCrop);
+			if (typeof viewportStyle.gridImageCrop === "boolean") css += `${getGallerySelector(selector)}:where(.is-layout-grid){--wp--gallery-grid-image-crop:${viewportStyle.gridImageCrop} !important;}`;
 			if (isValidGalleryAspectRatio(viewportStyle.aspectRatio)) css += getAspectRatioCSS(selector, viewportStyle.aspectRatio);
 			if (isValidImageCaptionPosition(viewportStyle.captionPosition)) css += `${getGallerySelector(selector)}{--wp--gallery-caption-position:${viewportStyle.captionPosition} !important;}`;
 			return css ? `${mediaQuery}{${css}}` : "";
@@ -47845,8 +47846,8 @@ Icon: ButtonIcon });
 			return options;
 		}, []);
 	}
-	function GalleryControls({ attributes, setAttributes, clientId, viewport, innerBlockImages, mediaById, dynamic, updateInnerImages, appliedSort, setAppliedSort, multiGallerySelection, showFlexLayoutControls }) {
-		const { navigationButtonType, columns, captionPosition, imageCrop, randomOrder, linkTarget, linkTo, sizeSlug, aspectRatio } = attributes;
+	function GalleryControls({ attributes, setAttributes, clientId, viewport, innerBlockImages, mediaById, dynamic, updateInnerImages, appliedSort, setAppliedSort, multiGallerySelection, showFlexLayoutControls, showGridLayoutControls }) {
+		const { navigationButtonType, columns, captionPosition, randomOrder, linkTarget, linkTo, sizeSlug, aspectRatio } = attributes;
 		const isDynamic = !!attributes.dynamicContent;
 		const isViewportStyleState = !!viewport;
 		const [lightboxSetting, defaultRatios, themeRatios, showDefaultRatios] = (0, import__wp_global_wp$27.useSettings)("blocks.core/image.lightbox", "dimensions.aspectRatios.default", "dimensions.aspectRatios.theme", "dimensions.defaultAspectRatios");
@@ -47878,14 +47879,18 @@ Icon: ButtonIcon });
 		const aspectRatioItems = addUnavailableItem(aspectRatioOptions, activeAspectRatio);
 		const canSetAspectRatio = !multiGallerySelection && (aspectRatioItems.length > 1 || hasViewportAspectRatio);
 		const baseColumns = isValidGalleryColumns(columns) ? columns : void 0;
-		const baseImageCrop = typeof imageCrop === "boolean" ? imageCrop : true;
+		const showCropControl = showFlexLayoutControls || showGridLayoutControls;
+		const cropAttribute = showGridLayoutControls ? "gridImageCrop" : "imageCrop";
+		const defaultImageCrop = !showGridLayoutControls;
+		const imageCrop = attributes[cropAttribute];
+		const baseImageCrop = typeof imageCrop === "boolean" ? imageCrop : defaultImageCrop;
 		const baseCaptionPosition = getGalleryCaptionPosition(captionPosition);
 		const viewportCaptionPosition = isValidImageCaptionPosition(viewportStyle.captionPosition) ? viewportStyle.captionPosition : void 0;
 		const activeCaptionPosition = viewportCaptionPosition ?? baseCaptionPosition;
 		const hasViewportColumns = isViewportStyleState && Object.hasOwn(viewportStyle, "columns") && isValidGalleryColumns(viewportStyle.columns);
-		const hasViewportImageCrop = isViewportStyleState && Object.hasOwn(viewportStyle, "imageCrop") && typeof viewportStyle.imageCrop === "boolean";
+		const hasViewportImageCrop = isViewportStyleState && Object.hasOwn(viewportStyle, cropAttribute) && typeof viewportStyle[cropAttribute] === "boolean";
 		const activeColumns = hasViewportColumns ? viewportStyle.columns : baseColumns;
-		const activeImageCrop = hasViewportImageCrop ? viewportStyle.imageCrop : baseImageCrop;
+		const activeImageCrop = hasViewportImageCrop ? viewportStyle[cropAttribute] : baseImageCrop;
 		const currentOrder = appliedSort && appliedSort.clientIds.length === innerBlockImages.length && appliedSort.clientIds.every((id, index) => innerBlockImages[index].clientId === id) ? appliedSort.order : null;
 		const displayedImageCount = isDynamic ? dynamic.dynamicMedia.length : innerBlockImages.length;
 		let hasLightboxImages;
@@ -47932,7 +47937,7 @@ Icon: ButtonIcon });
 				viewport,
 				baseSettings: {
 					columns: baseColumns,
-					imageCrop: baseImageCrop,
+					[cropAttribute]: baseImageCrop,
 					aspectRatio: baseAspectRatio,
 					captionPosition: baseCaptionPosition
 				},
@@ -47943,7 +47948,7 @@ Icon: ButtonIcon });
 			setGallerySettings({ columns: value });
 		}
 		function toggleImageCrop() {
-			setGallerySettings({ imageCrop: !activeImageCrop });
+			setGallerySettings({ [cropAttribute]: !activeImageCrop });
 		}
 		function toggleOpenInNewTab(openInNewTab) {
 			const newLinkTarget = openInNewTab ? "_blank" : void 0;
@@ -48006,10 +48011,8 @@ Icon: ButtonIcon });
 		function resetAll() {
 			if (isViewportStyleState) {
 				setGallerySettings({
-					...showFlexLayoutControls && {
-						columns: void 0,
-						imageCrop: void 0
-					},
+					...showFlexLayoutControls && { columns: void 0 },
+					...showCropControl && { [cropAttribute]: void 0 },
 					captionPosition: void 0,
 					...!multiGallerySelection && { aspectRatio: void 0 }
 				});
@@ -48019,10 +48022,8 @@ Icon: ButtonIcon });
 				navigationButtonType: "icon",
 				captionPosition: void 0,
 				...!multiGallerySelection && { randomOrder: false },
-				...showFlexLayoutControls && {
-					columns: void 0,
-					imageCrop: true
-				}
+				...showFlexLayoutControls && { columns: void 0 },
+				...showCropControl && { [cropAttribute]: defaultImageCrop }
 			});
 			if (multiGallerySelection) return;
 			setAspectRatio("auto");
@@ -48124,11 +48125,11 @@ Icon: ButtonIcon });
 						}, `${item.value}-${index}`))
 					})
 				}),
-				showFlexLayoutControls && /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$21.__experimentalToolsPanelItem, {
+				showCropControl && /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$21.__experimentalToolsPanelItem, {
 					isShownByDefault: true,
 					label: (0, import__wp_global_wp$20.__)("Crop images to fit"),
-					hasValue: () => isViewportStyleState ? hasViewportImageCrop : !activeImageCrop,
-					onDeselect: () => setGallerySettings({ imageCrop: isViewportStyleState ? void 0 : true }),
+					hasValue: () => isViewportStyleState ? hasViewportImageCrop : activeImageCrop !== defaultImageCrop,
+					onDeselect: () => setGallerySettings({ [cropAttribute]: isViewportStyleState ? void 0 : defaultImageCrop }),
 					children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$21.ToggleControl, {
 						label: (0, import__wp_global_wp$20.__)("Crop images to fit"),
 						checked: activeImageCrop,
@@ -48586,7 +48587,7 @@ Icon: ButtonIcon });
 		const { getBlocks } = (0, import__wp_global_wp$24.useSelect)(import__wp_global_wp$27.store);
 		const { replaceInnerBlocks, updateBlockAttributes, selectBlock } = (0, import__wp_global_wp$24.useDispatch)(import__wp_global_wp$27.store);
 		const { createSuccessNotice, createErrorNotice } = (0, import__wp_global_wp$24.useDispatch)(import__wp_global_wp$14.store);
-		const { innerBlockImages, multiGallerySelection, showFlexLayoutControls, selectedStyleState } = (0, import__wp_global_wp$24.useSelect)((select) => {
+		const { innerBlockImages, multiGallerySelection, showFlexLayoutControls, showGridLayoutControls, selectedStyleState } = (0, import__wp_global_wp$24.useSelect)((select) => {
 			const { getBlockAttributes, getBlockName, getMultiSelectedBlockClientIds, getBlocks: _getBlocks, getSelectedBlockStyleState } = select(import__wp_global_wp$27.store);
 			const multiSelectedClientIds = getMultiSelectedBlockClientIds();
 			const isMultiGallerySelection = multiSelectedClientIds.length > 0 && multiSelectedClientIds.every((id) => getBlockName(id) === "core/gallery");
@@ -48594,9 +48595,14 @@ Icon: ButtonIcon });
 				innerBlockImages: _getBlocks(clientId),
 				multiGallerySelection: isMultiGallerySelection,
 				showFlexLayoutControls: isFlexLayout && (!isMultiGallerySelection || multiSelectedClientIds.every((id) => isGalleryFlexLayout(getBlockAttributes(id)?.layout))),
+				showGridLayoutControls: layout?.type === "grid" && (!isMultiGallerySelection || multiSelectedClientIds.every((id) => (getBlockAttributes(id)?.layout)?.type === "grid")),
 				selectedStyleState: getSelectedBlockStyleState(clientId)
 			};
-		}, [clientId, isFlexLayout]);
+		}, [
+			clientId,
+			isFlexLayout,
+			layout?.type
+		]);
 		const isViewportStyleState = selectedStyleState?.viewport && selectedStyleState.viewport !== "default";
 		const imageData = useGetMedia(innerBlockImages);
 		const mediaById = (0, import__wp_global_wp$25.useMemo)(() => new Map(imageData.map((media) => [media.id, media])), [imageData]);
@@ -48715,7 +48721,8 @@ Icon: ButtonIcon });
 					appliedSort,
 					setAppliedSort,
 					multiGallerySelection,
-					showFlexLayoutControls
+					showFlexLayoutControls,
+					showGridLayoutControls
 				})]
 			}),
 			!multiGallerySelection && /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$27.BlockControls, {
@@ -48875,6 +48882,10 @@ Icon: ButtonIcon });
 				"type": "boolean",
 				"default": true
 			},
+			"gridImageCrop": {
+				"type": "boolean",
+				"default": false
+			},
 			"randomOrder": {
 				"type": "boolean",
 				"default": false
@@ -48979,7 +48990,7 @@ Icon: ButtonIcon });
 
 // packages/block-library/build-module/gallery/save.mjs
 	function saveWithInnerBlocks$1({ attributes }) {
-		const { caption, columns, imageCrop, dynamicContent, layout } = attributes;
+		const { caption, columns, imageCrop, gridImageCrop, dynamicContent, layout } = attributes;
 		const isFlexLayout = isGalleryFlexLayout(layout);
 		const captionElement = !import__wp_global_wp$27.RichText.isEmpty(caption) && /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$27.RichText.Content, {
 			tagName: "figcaption",
@@ -48990,7 +49001,7 @@ Icon: ButtonIcon });
 		const className = clsx("has-nested-images", {
 			[`columns-${columns}`]: isFlexLayout && columns !== void 0,
 			[`columns-default`]: isFlexLayout && columns === void 0,
-			"is-cropped": isFlexLayout && imageCrop
+			"is-cropped": isFlexLayout ? imageCrop : layout?.type === "grid" && gridImageCrop
 		});
 		const blockProps = import__wp_global_wp$27.useBlockProps.save({ className });
 		const innerBlocksProps = import__wp_global_wp$27.useInnerBlocksProps.save(blockProps);
