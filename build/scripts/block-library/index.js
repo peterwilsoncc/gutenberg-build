@@ -64345,7 +64345,12 @@ Icon: ButtonIcon });
 			"shadow": { "__experimentalSkipSerialization": true },
 			"interactivity": { "clientNavigation": true }
 		},
-		selectors: { "shadow": ".wp-block-navigation-submenu > .wp-block-navigation__submenu-container" },
+		selectors: {
+			"border": ".wp-block-navigation-submenu > .wp-block-navigation__submenu-container",
+			"color": ".wp-block-navigation-submenu > .wp-block-navigation__submenu-container",
+			"shadow": ".wp-block-navigation-submenu > .wp-block-navigation__submenu-container",
+			"spacing": { "padding": ".wp-block-navigation-submenu > .wp-block-navigation__submenu-container" }
+		},
 		editorStyle: "wp-block-navigation-submenu-editor",
 		style: "wp-block-navigation-submenu"
 	};

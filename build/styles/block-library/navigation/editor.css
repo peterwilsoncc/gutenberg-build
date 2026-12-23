@@ -96,11 +96,14 @@
 /**
  * Editor only CSS.
  */
+:where(.editor-styles-wrapper) :is(nav, div):where(.wp-block-navigation) ul {
+  padding-left: 0;
+}
+
 .editor-styles-wrapper .wp-block-navigation ul {
   margin-top: 0;
   margin-bottom: 0;
   margin-left: 0;
-  padding-left: 0;
 }
 .editor-styles-wrapper .wp-block-navigation .wp-block-navigation-item.wp-block {
   margin: revert;

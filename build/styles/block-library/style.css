@@ -2653,6 +2653,10 @@ ul {
     grid-row: 2;
   }
 }
+:is(nav, div):where(.wp-block-navigation) ul {
+  padding-left: 0;
+}
+
 .wp-block-navigation {
   position: relative;
 }
@@ -2660,7 +2664,6 @@ ul {
   margin-top: 0;
   margin-bottom: 0;
   margin-left: 0;
-  padding-left: 0;
 }
 .wp-block-navigation ul,
 .wp-block-navigation ul li {
@@ -2773,8 +2776,6 @@ ul {
 }
 
 .wp-block-navigation .has-child .wp-block-navigation__submenu-container {
-  background-color: inherit;
-  color: inherit;
   position: absolute;
   z-index: 11;
   display: flex;
@@ -3014,16 +3015,16 @@ ul {
   }
 }
 
-.wp-block-navigation:not(.has-background) .wp-block-navigation__submenu-container {
+:where(.wp-block-navigation:not(.has-background) .wp-block-navigation__submenu-container) {
   background-color: #fff;
   border: 1px solid rgba(0, 0, 0, 0.15);
 }
 
-.wp-block-navigation.has-background .wp-block-navigation__submenu-container {
+:where(.wp-block-navigation.has-background .wp-block-navigation__submenu-container) {
   background-color: inherit;
 }
 
-.wp-block-navigation:not(.has-text-color) .wp-block-navigation__submenu-container {
+:where(.wp-block-navigation:not(.has-text-color) .wp-block-navigation__submenu-container) {
   color: #000;
 }
 

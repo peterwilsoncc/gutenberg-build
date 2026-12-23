@@ -5352,7 +5352,12 @@ return array(
 			)
 		),
 		'selectors' => array(
-			'shadow' => '.wp-block-navigation-submenu > .wp-block-navigation__submenu-container'
+			'border' => '.wp-block-navigation-submenu > .wp-block-navigation__submenu-container',
+			'color' => '.wp-block-navigation-submenu > .wp-block-navigation__submenu-container',
+			'shadow' => '.wp-block-navigation-submenu > .wp-block-navigation__submenu-container',
+			'spacing' => array(
+				'padding' => '.wp-block-navigation-submenu > .wp-block-navigation__submenu-container'
+			)
 		),
 		'editorStyle' => 'wp-block-navigation-submenu-editor',
 		'style' => 'wp-block-navigation-submenu'
