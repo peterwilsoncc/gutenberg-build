@@ -4269,21 +4269,6 @@
 				if ((0, import_es6.default)(state, nextSelection)) return state;
 				return nextSelection;
 			}
-			case "RESET_BLOCKS":
-				if (state.perBlockSelectionClientIds) return state;
-				const startClientId = state?.selectionStart?.clientId;
-				const endClientId = state?.selectionEnd?.clientId;
-				if (!startClientId && !endClientId) return state;
-				const resetClientIds = getFlattenedClientIds(action.blocks);
-				if (!startClientId || !resetClientIds[startClientId]) return {
-					selectionStart: {},
-					selectionEnd: {}
-				};
-				if (!endClientId || !resetClientIds[endClientId]) return {
-					...state,
-					selectionEnd: state.selectionStart
-				};
-				break;
 			case "REMOVE_BLOCKS":
 				if (state.perBlockSelectionClientIds) return state;
 				break;
@@ -5395,6 +5380,37 @@
 		};
 	}
 	/**
+	* Higher-order reducer which drops the selection of blocks that a reset
+	* removes. It reads the blocks left in the store because a reset also keeps the
+	* inner blocks of nested controllers, which `action.blocks` doesn't list.
+	*
+	* @param reducer Original state reducer.
+	* @return Enhanced reducer function.
+	*/
+	function withSelectionReset(reducer) {
+		return (state, action) => {
+			const nextState = reducer(state, action);
+			const { selectionStart, selectionEnd, perBlockSelectionClientIds } = nextState.selection;
+			if (action.type !== "RESET_BLOCKS" || perBlockSelectionClientIds || !selectionStart.clientId && !selectionEnd.clientId) return nextState;
+			const { byClientId } = nextState.blocks;
+			if (!byClientId.has(selectionStart.clientId)) return {
+				...nextState,
+				selection: {
+					selectionStart: {},
+					selectionEnd: {}
+				}
+			};
+			if (!byClientId.has(selectionEnd.clientId)) return {
+				...nextState,
+				selection: {
+					selectionStart,
+					selectionEnd: selectionStart
+				}
+			};
+			return nextState;
+		};
+	}
+	/**
 	* Reconciles per-block selections after block or selection changes. Removes
 	* missing blocks and descendants of selected blocks and derives the selected
 	* IDs in document order.
@@ -5471,7 +5487,7 @@
 			};
 		};
 	}
-	var reducer_default = (0, import__wp_global_wp$20.pipe)(withDerivedBlockEditingModes, withOrderedBlockSelection, withAutomaticChangeReset)(combinedReducers);
+	var reducer_default = (0, import__wp_global_wp$20.pipe)(withDerivedBlockEditingModes, withSelectionReset, withOrderedBlockSelection, withAutomaticChangeReset)(combinedReducers);
 
 // \0wp-global:wp.richText
 	var require__wp_global_wp$18 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
