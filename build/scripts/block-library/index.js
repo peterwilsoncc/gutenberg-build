@@ -86167,7 +86167,7 @@ Icon: ButtonIcon });
 			const attributes = Array.from(node.children).reduce((sectionAcc, section) => {
 				if (!section.children.length) return sectionAcc;
 				const sectionName = section.nodeName.toLowerCase().slice(1);
-				sectionAcc[sectionName] = Array.from(section.children).reduce((rowAcc, row) => {
+				const sectionAttributes = Array.from(section.children).reduce((rowAcc, row) => {
 					if (!row.children.length) return rowAcc;
 					const rowAttributes = Array.from(row.children).reduce((colAcc, col) => {
 						const rowspan = normalizeRowColSpan(col.getAttribute("rowspan"));
@@ -86187,6 +86187,7 @@ Icon: ButtonIcon });
 					rowAcc.push({ cells: rowAttributes });
 					return rowAcc;
 				}, []);
+				sectionAcc[sectionName] = [...sectionAcc[sectionName] ?? [], ...sectionAttributes];
 				return sectionAcc;
 			}, {});
 			return (0, import__wp_global_wp$22.createBlock)("core/table", attributes);
