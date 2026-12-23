@@ -210,7 +210,8 @@
 	* @return A function that generates CSS rules.
 	*/
 	function createBorderGenerateFunction(path) {
-		return (style, options) => generateRule(style, options, path, camelCaseJoin(path));
+		const ruleKey = camelCaseJoin(path);
+		return (style, options) => generateRule(style, options, path, ruleKey);
 	}
 	/**
 	* Creates a function for generating border-{top,bottom,left,right}-{color,style,width} CSS rules.
@@ -220,19 +221,16 @@
 	* @return A function that generates CSS rules.
 	*/
 	function createBorderEdgeGenerateFunction(edge) {
-		return (style, options) => {
-			return [
-				"color",
-				"style",
-				"width"
-			].flatMap((key) => {
-				return createBorderGenerateFunction([
-					"border",
-					edge,
-					key
-				])(style, options);
-			});
-		};
+		const generators = [
+			"color",
+			"style",
+			"width"
+		].map((key) => createBorderGenerateFunction([
+			"border",
+			edge,
+			key
+		]));
+		return (style, options) => generators.flatMap((generate) => generate(style, options));
 	}
 	var border_default = [
 		{
