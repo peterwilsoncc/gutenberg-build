@@ -7640,21 +7640,20 @@
 	const castArray = (maybeArray) => Array.isArray(maybeArray) ? maybeArray : [maybeArray];
 	const beforeLineRegexp = /(^|\n|<p>|<br\s*\/?>)\s*$/;
 	const afterLineRegexp = /^\s*($|\n|<\/p>|<br\s*\/?>)/;
-	function segmentHTMLToShortcodeBlock(HTML, lastIndex = 0, excludedBlockNames = []) {
-		const transformsFrom = getBlockTransforms("from").filter((transform) => transform.type === "shortcode");
-		const transformation = findTransform(transformsFrom, (transform) => excludedBlockNames.indexOf(transform.blockName) === -1 && castArray(transform.tag).some((tag) => (0, import__wp_global_wp$1.regexp)(tag).test(HTML)));
+	const getShortcodeTransforms = () => getBlockTransforms("from").filter((transform) => transform.type === "shortcode");
+	const getTagPattern = ({ tag }) => castArray(tag).join("|");
+	function segmentHTMLToShortcodeBlock(HTML, lastIndex = 0, transforms = getShortcodeTransforms()) {
+		const transformation = findTransform(transforms, () => true);
 		if (!transformation) return [HTML];
-		const transformTag = castArray(transformation.tag).find((tag) => (0, import__wp_global_wp$1.regexp)(tag).test(HTML));
-		const previousIndex = lastIndex;
-		const match = (0, import__wp_global_wp$1.next)(transformTag, HTML, lastIndex);
-		if (!match) return [HTML];
+		const match = (0, import__wp_global_wp$1.next)(getTagPattern(transformation), HTML, lastIndex);
+		if (!match) return segmentHTMLToShortcodeBlock(HTML, 0, transforms.filter((transform) => transform !== transformation));
 		lastIndex = match.index + match.content.length;
 		const beforeHTML = HTML.substr(0, match.index);
 		const afterHTML = HTML.substr(lastIndex);
 		const isLineStart = beforeLineRegexp.test(beforeHTML);
 		const isLineEnd = afterLineRegexp.test(afterHTML);
-		if (!isLineStart && !isLineEnd) return segmentHTMLToShortcodeBlock(HTML, lastIndex);
-		if (transformation.isMatch && !transformation.isMatch(match.shortcode.attrs)) return segmentHTMLToShortcodeBlock(HTML, previousIndex, [...excludedBlockNames, transformation.blockName]);
+		if (!isLineStart && !isLineEnd) return segmentHTMLToShortcodeBlock(HTML, lastIndex, transforms);
+		if (transformation.isMatch && !transformation.isMatch(match.shortcode.attrs)) return segmentHTMLToShortcodeBlock(HTML, lastIndex, transforms);
 		let blocks = [];
 		if (typeof transformation.transform === "function") blocks = [].concat(transformation.transform(match.shortcode.attrs, match));
 		else {
@@ -7678,7 +7677,7 @@
 			"left",
 			"center",
 			"right"
-		].includes(block.attributes.align))) return segmentHTMLToShortcodeBlock(HTML, lastIndex);
+		].includes(block.attributes.align))) return segmentHTMLToShortcodeBlock(HTML, lastIndex, transforms);
 		if (isLineStart) {
 			const lineStart = beforeHTML.search(beforeLineRegexp);
 			return [
