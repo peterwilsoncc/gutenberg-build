@@ -36378,7 +36378,7 @@ Icon: ButtonIcon });
 				})
 			})]
 		}) });
-		const postTitle = isSiteEditor ? (0, import__wp_global_wp$20.__)("Post Title") : rawTitle;
+		const postTitle = isSiteEditor ? (0, import__wp_global_wp$20.__)("Title") : rawTitle;
 		let placeholder;
 		if (showCommentsCount && commentsCount !== void 0) {
 			if (showPostTitle) {
