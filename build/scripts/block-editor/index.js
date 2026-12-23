@@ -3719,14 +3719,15 @@
 				const controlledOrder = newState.order.get(clientId);
 				const innerBlocks = controlledOrder.map((id) => state.tree.get(id));
 				const existingEntry = newState.tree.get(clientId);
-				if (existingEntry) {
+				if (existingEntry?.innerBlocks.length) {
 					newState.tree.set(clientId, {
 						...existingEntry,
 						innerBlocks: []
 					});
 					fixedClientIds.push(clientId);
 				}
-				newState.tree.set("controlled||" + clientId, { innerBlocks });
+				const previousEntry = state.tree.get("controlled||" + clientId);
+				newState.tree.set("controlled||" + clientId, previousEntry && (0, import__wp_global_wp$23.isShallowEqual)(previousEntry.innerBlocks, innerBlocks) ? previousEntry : { innerBlocks });
 				const preserveTreeEntry = (blockId) => {
 					const treeEntry = state.tree.get(blockId);
 					if (!treeEntry) return;
