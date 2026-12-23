@@ -60774,9 +60774,9 @@ Icon: ButtonIcon });
 				const isMultiSelection = hasMultiSelection();
 				const isEntireBlockSelected = !isMultiSelection && isBlockEntirelySelected(ownerDocument, clientId);
 				const isFullySelected = __unstableIsFullySelected();
-				const mode = isFullySelected ? "BLOCKS" : "AUTO";
+				const mode = isFullySelected || isMultiSelection ? "BLOCKS" : "AUTO";
 				const clipboardData = "dataTransfer" in event ? event.dataTransfer : event.clipboardData;
-				if (clipboardData.getData("rich-text") === "true") return { type: "native" };
+				if (clipboardData.getData("rich-text") === "true" && !isMultiSelection) return { type: "native" };
 				const { plainText, html, files } = getPasteEventData({ clipboardData });
 				if (files.length && !getSettings().mediaUpload) return { type: "none" };
 				const blocks = files.length ? getBlocksFromFiles(files) : (0, import__wp_global_wp$24.pasteHandler)({
