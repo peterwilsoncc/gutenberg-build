@@ -1,1 +1,1 @@
-<?php return array('dependencies' => array('wp-react-refresh-runtime'), 'version' => '1795120351655');
+<?php return array('dependencies' => array('wp-react-refresh-runtime'), 'version' => '1798008717609');

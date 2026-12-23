@@ -1,1 +1,1 @@
-<?php return array('dependencies' => array('react-jsx-runtime', 'wp-element'), 'version' => '1795120368305');
+<?php return array('dependencies' => array('react-jsx-runtime', 'wp-element'), 'version' => '1798008734560');
