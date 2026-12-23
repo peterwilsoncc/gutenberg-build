@@ -8457,7 +8457,11 @@ return array(
 			'dimensions' => array(
 				'minHeight' => true,
 				'minWidth' => true,
-				'__experimentalSkipSerialization' => true
+				'width' => true,
+				'__experimentalSkipSerialization' => true,
+				'__experimentalDefaultControls' => array(
+					'width' => true
+				)
 			),
 			'spacing' => array(
 				'margin' => true,

@@ -2120,6 +2120,15 @@ body.editor-styles-wrapper .wp-block-navigation__responsive-container.is-menu-op
   margin: auto;
 }
 
+.wp-block-search .wp-block-search__inside-wrapper {
+  position: relative;
+}
+.wp-block-search .wp-block-search__resizer {
+  pointer-events: none;
+}
+.wp-block-search .wp-block-search__resizer .components-resizable-box__handle {
+  pointer-events: auto;
+}
 .wp-block-search :where(.wp-block-search__button) {
   height: auto;
   border-radius: initial;

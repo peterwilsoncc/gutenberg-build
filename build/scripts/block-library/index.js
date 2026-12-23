@@ -5389,7 +5389,7 @@
 	};
 
 // packages/block-library/build-module/accordion-heading/deprecated.mjs
-	var deprecated_default$37 = [
+	var deprecated_default$38 = [
 		{
 			attributes: {
 				openByDefault: {
@@ -5708,7 +5708,7 @@
 		icon: accordion_heading_default,
 		edit: Edit$19,
 		save: save$52,
-		deprecated: deprecated_default$37
+		deprecated: deprecated_default$38
 	};
 	const init$116 = () => initBlock({
 		name: name$233,
@@ -29552,7 +29552,7 @@ Icon: ButtonIcon });
 	}
 
 // packages/block-library/build-module/button/deprecated.mjs
-	const migrateWidth = (attributes) => {
+	const migrateWidth$1 = (attributes) => {
 		const { width, ...otherAttributes } = attributes;
 		if (!width) return otherAttributes;
 		return {
@@ -29786,7 +29786,7 @@ Icon: ButtonIcon });
 			isEligible(attributes) {
 				return typeof attributes.width === "number";
 			},
-			migrate: migrateWidth
+			migrate: migrateWidth$1
 		},
 		{
 			attributes: {
@@ -29942,7 +29942,7 @@ Icon: ButtonIcon });
 			isEligible(attributes) {
 				return !!attributes.textAlign || typeof attributes.width === "number";
 			},
-			migrate: (0, import__wp_global_wp$29.compose)(migrateWidth, migrate_text_align_default)
+			migrate: (0, import__wp_global_wp$29.compose)(migrateWidth$1, migrate_text_align_default)
 		},
 		{
 			attributes: {
@@ -30083,7 +30083,7 @@ Icon: ButtonIcon });
 			isEligible(attributes) {
 				return typeof attributes.width === "number";
 			},
-			migrate: migrateWidth
+			migrate: migrateWidth$1
 		},
 		{
 			attributes: {
@@ -30274,7 +30274,7 @@ Icon: ButtonIcon });
 					})
 				});
 			},
-			migrate: (0, import__wp_global_wp$29.compose)(migrateWidth, migrate_font_family_default),
+			migrate: (0, import__wp_global_wp$29.compose)(migrateWidth$1, migrate_font_family_default),
 			isEligible: ({ style, width }) => !!style?.typography?.fontFamily || typeof width === "number"
 		},
 		{
@@ -30344,7 +30344,7 @@ Icon: ButtonIcon });
 					})
 				});
 			},
-			migrate: (0, import__wp_global_wp$29.compose)(migrateWidth, migrate_font_family_default, migrateBorderRadius)
+			migrate: (0, import__wp_global_wp$29.compose)(migrateWidth$1, migrate_font_family_default, migrateBorderRadius)
 		},
 		{
 			supports: {
@@ -30400,7 +30400,7 @@ Icon: ButtonIcon });
 					})
 				});
 			},
-			migrate: (0, import__wp_global_wp$29.compose)(migrateWidth, migrate_font_family_default, migrateBorderRadius)
+			migrate: (0, import__wp_global_wp$29.compose)(migrateWidth$1, migrate_font_family_default, migrateBorderRadius)
 		},
 		{
 			supports: {
@@ -30456,7 +30456,7 @@ Icon: ButtonIcon });
 					})
 				});
 			},
-			migrate: (0, import__wp_global_wp$29.compose)(migrateWidth, migrate_font_family_default, migrateBorderRadius)
+			migrate: (0, import__wp_global_wp$29.compose)(migrateWidth$1, migrate_font_family_default, migrateBorderRadius)
 		},
 		{
 			supports: {
@@ -30500,7 +30500,7 @@ Icon: ButtonIcon });
 					rel
 				});
 			},
-			migrate: (0, import__wp_global_wp$29.compose)(migrateWidth, migrateBorderRadius)
+			migrate: (0, import__wp_global_wp$29.compose)(migrateWidth$1, migrateBorderRadius)
 		},
 		{
 			supports: {
@@ -30531,7 +30531,7 @@ Icon: ButtonIcon });
 				gradient: { type: "string" }
 			},
 			isEligible: (attributes) => !!attributes.customTextColor || !!attributes.customBackgroundColor || !!attributes.customGradient || !!attributes.align,
-			migrate: (0, import__wp_global_wp$29.compose)(migrateWidth, migrateBorderRadius, migrateCustomColorsAndGradients, migrateAlign),
+			migrate: (0, import__wp_global_wp$29.compose)(migrateWidth$1, migrateBorderRadius, migrateCustomColorsAndGradients, migrateAlign),
 			save({ attributes }) {
 				const { backgroundColor, borderRadius, customBackgroundColor, customTextColor, customGradient, linkTarget, gradient, rel, text, textColor, title, url } = attributes;
 				const textClass = (0, import__wp_global_wp$27.getColorClassName)("color", textColor);
@@ -30636,7 +30636,7 @@ Icon: ButtonIcon });
 				customBackgroundColor: { type: "string" },
 				customTextColor: { type: "string" }
 			},
-			migrate: (0, import__wp_global_wp$29.compose)(migrateWidth, oldColorsMigration),
+			migrate: (0, import__wp_global_wp$29.compose)(migrateWidth$1, oldColorsMigration),
 			save({ attributes }) {
 				const { url, text, title, backgroundColor, textColor, customBackgroundColor, customTextColor } = attributes;
 				const textClass = (0, import__wp_global_wp$27.getColorClassName)("color", textColor);
@@ -30689,7 +30689,7 @@ Icon: ButtonIcon });
 					})
 				});
 			},
-			migrate: (0, import__wp_global_wp$29.compose)(migrateWidth, oldColorsMigration)
+			migrate: (0, import__wp_global_wp$29.compose)(migrateWidth$1, oldColorsMigration)
 		},
 		{
 			attributes: {
@@ -30715,7 +30715,7 @@ Icon: ButtonIcon });
 					})
 				});
 			},
-			migrate: (0, import__wp_global_wp$29.compose)(migrateWidth, oldColorsMigration)
+			migrate: (0, import__wp_global_wp$29.compose)(migrateWidth$1, oldColorsMigration)
 		}
 	];
 
@@ -34076,7 +34076,7 @@ Icon: ButtonIcon });
 	};
 
 // packages/block-library/build-module/comments/deprecated.mjs
-	var deprecated_default$36 = [{
+	var deprecated_default$37 = [{
 		attributes: { tagName: {
 			type: "string",
 			default: "div"
@@ -34454,7 +34454,7 @@ Icon: ButtonIcon });
 		template: TEMPLATE$4,
 		edit: CommentsEdit,
 		save: save$43,
-		deprecated: deprecated_default$36
+		deprecated: deprecated_default$37
 	};
 	const init$102 = () => initBlock({
 		name: name$204,
@@ -34732,7 +34732,7 @@ Icon: ButtonIcon });
 	*
 	* See block-deprecation.md
 	*/
-	var deprecated_default$35 = [{
+	var deprecated_default$36 = [{
 		attributes: {
 			isLink: {
 				type: "boolean",
@@ -34828,7 +34828,7 @@ Icon: ButtonIcon });
 	const settings$100 = {
 		icon: comment_author_name_default,
 		edit: Edit$15,
-		deprecated: deprecated_default$35,
+		deprecated: deprecated_default$36,
 		example: {}
 	};
 	const init$100 = () => initBlock({
@@ -34911,7 +34911,7 @@ Icon: ButtonIcon });
 	}
 
 // packages/block-library/build-module/comment-content/deprecated.mjs
-	var deprecated_default$34 = [{
+	var deprecated_default$35 = [{
 		attributes: { textAlign: { type: "string" } },
 		usesContext: ["commentId"],
 		supports: {
@@ -34960,7 +34960,7 @@ Icon: ButtonIcon });
 	const settings$99 = {
 		icon: comment_content_default,
 		edit: Edit$14,
-		deprecated: deprecated_default$34,
+		deprecated: deprecated_default$35,
 		example: {}
 	};
 	const init$99 = () => initBlock({
@@ -35103,7 +35103,7 @@ Icon: ButtonIcon });
 	*
 	* See block-deprecation.md
 	*/
-	var deprecated_default$33 = [{
+	var deprecated_default$34 = [{
 		attributes: {
 			format: { type: "string" },
 			isLink: {
@@ -35148,7 +35148,7 @@ Icon: ButtonIcon });
 	const settings$98 = {
 		icon: post_date_default,
 		edit: Edit$13,
-		deprecated: deprecated_default$33,
+		deprecated: deprecated_default$34,
 		example: {}
 	};
 	const init$98 = () => initBlock({
@@ -35252,7 +35252,7 @@ Icon: ButtonIcon });
 	}
 
 // packages/block-library/build-module/comment-edit-link/deprecated.mjs
-	var deprecated_default$32 = [{
+	var deprecated_default$33 = [{
 		attributes: {
 			linkTarget: {
 				type: "string",
@@ -35312,7 +35312,7 @@ Icon: ButtonIcon });
 	const settings$97 = {
 		icon: comment_edit_link_default,
 		edit: Edit$12,
-		deprecated: deprecated_default$32,
+		deprecated: deprecated_default$33,
 		example: {}
 	};
 	const init$97 = () => initBlock({
@@ -35394,7 +35394,7 @@ Icon: ButtonIcon });
 	}
 
 // packages/block-library/build-module/comment-reply-link/deprecated.mjs
-	var deprecated_default$31 = [{
+	var deprecated_default$32 = [{
 		attributes: { textAlign: { type: "string" } },
 		usesContext: ["commentId"],
 		supports: {
@@ -35447,7 +35447,7 @@ Icon: ButtonIcon });
 	const settings$96 = {
 		edit: Edit$11,
 		icon: comment_reply_link_default,
-		deprecated: deprecated_default$31,
+		deprecated: deprecated_default$32,
 		example: {}
 	};
 	const init$96 = () => initBlock({
@@ -36419,7 +36419,7 @@ Icon: ButtonIcon });
 	}
 
 // packages/block-library/build-module/comments-title/deprecated.mjs
-	var deprecated_default$30 = [{
+	var deprecated_default$31 = [{
 		attributes: {
 			textAlign: { type: "string" },
 			showPostTitle: {
@@ -36561,7 +36561,7 @@ Icon: ButtonIcon });
 	const settings$90 = {
 		icon: title_default,
 		edit: Edit$10,
-		deprecated: deprecated_default$30,
+		deprecated: deprecated_default$31,
 		example: {}
 	};
 	const init$90 = () => initBlock({
@@ -36853,7 +36853,7 @@ Icon: ButtonIcon });
 		dimensions: { aspectRatio: true },
 		interactivity: { clientNavigation: true }
 	};
-	var deprecated_default$29 = [
+	var deprecated_default$30 = [
 		{
 			attributes: {
 				url: { type: "string" },
@@ -40962,7 +40962,7 @@ Icon: ButtonIcon });
 		transforms: transforms$37,
 		save: save$41,
 		edit: edit_default$2,
-		deprecated: deprecated_default$29,
+		deprecated: deprecated_default$30,
 		variations: variations$15
 	};
 	const init$89 = () => initBlock({
@@ -44137,7 +44137,7 @@ Icon: ButtonIcon });
 			...getHrefAndDestination$1(image, linkTo)
 		});
 	}
-	var deprecated_default$28 = [
+	var deprecated_default$29 = [
 		{
 			attributes: {
 				images: {
@@ -49254,7 +49254,7 @@ Icon: ButtonIcon });
 		variations: variations$12,
 		edit: GalleryEdit,
 		save: saveWithInnerBlocks$1,
-		deprecated: deprecated_default$28
+		deprecated: deprecated_default$29
 	};
 	const init$82 = () => initBlock({
 		name: name$165,
@@ -51931,7 +51931,7 @@ Icon: ButtonIcon });
 	});
 
 // packages/block-library/build-module/image/deprecated.mjs
-	var deprecated_default$27 = [
+	var deprecated_default$28 = [
 		{
 			attributes: {
 				blob: {
@@ -54773,7 +54773,7 @@ Icon: ButtonIcon });
 		transforms: transforms$26,
 		edit: ImageEdit,
 		save: save$30,
-		deprecated: deprecated_default$27
+		deprecated: deprecated_default$28
 	};
 	const init$76 = () => initBlock({
 		name: name$153,
@@ -54986,7 +54986,7 @@ Icon: ButtonIcon });
 	}
 
 // packages/block-library/build-module/latest-comments/deprecated.mjs
-	var deprecated_default$26 = [{
+	var deprecated_default$27 = [{
 		attributes: {
 			commentsToShow: {
 				type: "number",
@@ -55060,7 +55060,7 @@ Icon: ButtonIcon });
 		icon: comment_default,
 		example: {},
 		edit: LatestComments,
-		deprecated: deprecated_default$26
+		deprecated: deprecated_default$27
 	};
 	const init$75 = () => initBlock({
 		name: name$151,
@@ -55831,7 +55831,7 @@ Icon: ButtonIcon });
 	*
 	* See block-deprecation.md
 	*/
-	var deprecated_default$25 = [
+	var deprecated_default$26 = [
 		{
 			attributes: {
 				ordered: {
@@ -56511,7 +56511,7 @@ Icon: ButtonIcon });
 		templateInsertUpdatesSelection: true,
 		edit: Edit$5,
 		save: save$29,
-		deprecated: deprecated_default$25
+		deprecated: deprecated_default$26
 	};
 	const init$73 = () => initBlock({
 		name: name$147,
@@ -56722,7 +56722,7 @@ Icon: ButtonIcon });
 	*
 	* See block-deprecation.md
 	*/
-	var deprecated_default$24 = [{
+	var deprecated_default$25 = [{
 		attributes: legacyAttributes,
 		save({ attributes }) {
 			const { latex, mathML } = attributes;
@@ -56768,7 +56768,7 @@ Icon: ButtonIcon });
 		},
 		edit: MathEdit,
 		save: save$28,
-		deprecated: deprecated_default$24
+		deprecated: deprecated_default$25
 	};
 	const init$72 = () => initBlock({
 		name: name$145,
@@ -57557,7 +57557,7 @@ Icon: ButtonIcon });
 			__experimentalDefaultControls: { fontSize: true }
 		}
 	};
-	var deprecated_default$23 = [
+	var deprecated_default$24 = [
 		{
 			attributes: v7Attributes,
 			supports: {
@@ -58855,7 +58855,7 @@ Icon: ButtonIcon });
 		template: TEMPLATE$2,
 		edit: MediaTextEdit,
 		save: save$26,
-		deprecated: deprecated_default$23
+		deprecated: deprecated_default$24
 	};
 	const init$69 = () => initBlock({
 		name: name$139,
@@ -69940,7 +69940,7 @@ Icon: ButtonIcon });
 	}
 
 // packages/block-library/build-module/post-author-name/deprecated.mjs
-	var deprecated_default$22 = [{
+	var deprecated_default$23 = [{
 		attributes: {
 			isLink: {
 				type: "boolean",
@@ -70024,7 +70024,7 @@ Icon: ButtonIcon });
 		icon: post_author_default,
 		transforms: transforms$16,
 		edit: PostAuthorNameEdit,
-		deprecated: deprecated_default$22
+		deprecated: deprecated_default$23
 	};
 	const init$54 = () => initBlock({
 		name: name$108,
@@ -70107,7 +70107,7 @@ Icon: ButtonIcon });
 	}
 
 // packages/block-library/build-module/post-author-biography/deprecated.mjs
-	var deprecated_default$21 = [{
+	var deprecated_default$22 = [{
 		attributes: { textAlign: { type: "string" } },
 		supports: {
 			anchor: true,
@@ -70167,7 +70167,7 @@ Icon: ButtonIcon });
 	const settings$53 = {
 		icon: post_author_default,
 		edit: PostAuthorBiographyEdit,
-		deprecated: deprecated_default$21
+		deprecated: deprecated_default$22
 	};
 	const init$53 = () => initBlock({
 		name: name$106,
@@ -70343,7 +70343,7 @@ Icon: ButtonIcon });
 	}] };
 
 // packages/block-library/build-module/post-comments-count/deprecated.mjs
-	var deprecated_default$20 = [{
+	var deprecated_default$21 = [{
 		attributes: { textAlign: { type: "string" } },
 		supports: {
 			anchor: true,
@@ -70398,7 +70398,7 @@ Icon: ButtonIcon });
 		icon: post_comments_count_default,
 		edit: PostCommentsCountEdit,
 		transforms: transforms$15,
-		deprecated: deprecated_default$20
+		deprecated: deprecated_default$21
 	};
 	const init$51 = () => initBlock({
 		name: name$102,
@@ -70498,7 +70498,7 @@ Icon: ButtonIcon });
 	}
 
 // packages/block-library/build-module/post-comments-form/deprecated.mjs
-	var deprecated_default$19 = [{
+	var deprecated_default$20 = [{
 		attributes: { textAlign: { type: "string" } },
 		supports: {
 			anchor: true,
@@ -70560,7 +70560,7 @@ Icon: ButtonIcon });
 	const settings$50 = {
 		icon: post_comments_form_default,
 		edit: PostCommentsFormEdit,
-		deprecated: deprecated_default$19
+		deprecated: deprecated_default$20
 	};
 	const init$50 = () => initBlock({
 		name: name$100,
@@ -70665,7 +70665,7 @@ Icon: ButtonIcon });
 	}] };
 
 // packages/block-library/build-module/post-comments-link/deprecated.mjs
-	var deprecated_default$18 = [{
+	var deprecated_default$19 = [{
 		attributes: { textAlign: { type: "string" } },
 		supports: {
 			anchor: true,
@@ -70727,7 +70727,7 @@ Icon: ButtonIcon });
 		edit: PostCommentsLinkEdit,
 		icon: post_comments_count_default,
 		transforms: transforms$14,
-		deprecated: deprecated_default$18
+		deprecated: deprecated_default$19
 	};
 	const init$49 = () => initBlock({
 		name: name$98,
@@ -71188,7 +71188,7 @@ Icon: ButtonIcon });
 	*
 	* See block-deprecation.md
 	*/
-	var deprecated_default$17 = [
+	var deprecated_default$18 = [
 		{
 			attributes: {
 				datetime: {
@@ -71489,7 +71489,7 @@ Icon: ButtonIcon });
 	const settings$47 = {
 		icon: post_date_default,
 		edit: PostDateEdit,
-		deprecated: deprecated_default$17,
+		deprecated: deprecated_default$18,
 		variations: variations$7
 	};
 	const init$47 = () => initBlock({
@@ -71796,7 +71796,7 @@ Icon: ButtonIcon });
 	};
 
 // packages/block-library/build-module/post-excerpt/deprecated.mjs
-	var deprecated_default$16 = [{
+	var deprecated_default$17 = [{
 		attributes: {
 			textAlign: { type: "string" },
 			moreText: {
@@ -71876,7 +71876,7 @@ Icon: ButtonIcon });
 		icon: post_excerpt_default,
 		transforms: transforms$13,
 		edit: PostExcerptEditor,
-		deprecated: deprecated_default$16
+		deprecated: deprecated_default$17
 	};
 	const init$46 = () => initBlock({
 		name: name$92,
@@ -72795,7 +72795,7 @@ Icon: ButtonIcon });
 	});
 
 // packages/block-library/build-module/post-navigation-link/deprecated.mjs
-	var deprecated_default$15 = [{
+	var deprecated_default$16 = [{
 		attributes: {
 			textAlign: { type: "string" },
 			type: {
@@ -72861,7 +72861,7 @@ Icon: ButtonIcon });
 		icon: next_default,
 		edit: PostNavigationLinkEdit,
 		variations: variations$6,
-		deprecated: deprecated_default$15,
+		deprecated: deprecated_default$16,
 		example: { attributes: {
 			label: (0, import__wp_global_wp$20.__)("Next post"),
 			arrow: "arrow"
@@ -73371,7 +73371,7 @@ Icon: ButtonIcon });
 	}
 
 // packages/block-library/build-module/post-terms/deprecated.mjs
-	var deprecated_default$14 = [{
+	var deprecated_default$15 = [{
 		attributes: {
 			textAlign: { type: "string" },
 			term: { type: "string" },
@@ -73450,7 +73450,7 @@ Icon: ButtonIcon });
 	const settings$42 = {
 		icon: post_categories_default,
 		edit: PostTermsEdit,
-		deprecated: deprecated_default$14
+		deprecated: deprecated_default$15
 	};
 	const init$42 = () => {
 		(0, import__wp_global_wp$8.addFilter)("blocks.registerBlockType", "core/template-part", enhanceVariations);
@@ -73640,7 +73640,7 @@ Icon: ButtonIcon });
 	}];
 
 // packages/block-library/build-module/post-time-to-read/deprecated.mjs
-	var deprecated_default$13 = [{
+	var deprecated_default$14 = [{
 		attributes: {
 			textAlign: { type: "string" },
 			displayAsRange: {
@@ -73706,7 +73706,7 @@ Icon: ButtonIcon });
 		edit: PostTimeToReadEdit,
 		variations: variations$5,
 		example: {},
-		deprecated: deprecated_default$13
+		deprecated: deprecated_default$14
 	};
 	const init$41 = () => initBlock({
 		name: name$82,
@@ -73955,7 +73955,7 @@ Icon: ButtonIcon });
 	*
 	* See block-deprecation.md
 	*/
-	var deprecated_default$12 = [{
+	var deprecated_default$13 = [{
 		attributes: {
 			textAlign: { type: "string" },
 			level: {
@@ -74083,7 +74083,7 @@ Icon: ButtonIcon });
 	const settings$40 = {
 		icon: title_default,
 		edit: PostTitleEdit,
-		deprecated: deprecated_default$12
+		deprecated: deprecated_default$13
 	};
 	const init$40 = () => initBlock({
 		name: name$80,
@@ -74297,7 +74297,7 @@ Icon: ButtonIcon });
 	*
 	* See block-deprecation.md
 	*/
-	var deprecated_default$11 = [
+	var deprecated_default$12 = [
 		{
 			attributes: {
 				value: {
@@ -74949,7 +74949,7 @@ Icon: ButtonIcon });
 		transforms: transforms$11,
 		edit: PullQuoteEdit,
 		save: save$16,
-		deprecated: deprecated_default$11
+		deprecated: deprecated_default$12
 	};
 	const init$38 = () => initBlock({
 		name: name$76,
@@ -78202,7 +78202,7 @@ Icon: ButtonIcon });
 	*
 	* See block-deprecation.md
 	*/
-	var deprecated_default$10 = [{
+	var deprecated_default$11 = [{
 		attributes: {
 			type: { type: "string" },
 			textAlign: { type: "string" },
@@ -78299,7 +78299,7 @@ Icon: ButtonIcon });
 		icon: title_default,
 		edit: QueryTitleEdit,
 		variations: variations$3,
-		deprecated: deprecated_default$10
+		deprecated: deprecated_default$11
 	};
 	const init$31 = () => initBlock({
 		name: name$62,
@@ -78506,7 +78506,7 @@ Icon: ButtonIcon });
 	*
 	* See block-deprecation.md
 	*/
-	var deprecated_default$9 = [
+	var deprecated_default$10 = [
 		{
 			attributes: {
 				value: {
@@ -79077,7 +79077,7 @@ Icon: ButtonIcon });
 		templateInsertUpdatesSelection: true,
 		edit: QuoteEdit,
 		save: save$12,
-		deprecated: deprecated_default$9
+		deprecated: deprecated_default$10
 	};
 	const init$29 = () => initBlock({
 		name: name$58,
@@ -79321,7 +79321,7 @@ Icon: ButtonIcon });
 
 // packages/block-library/build-module/block/deprecated.mjs
 	const isObject = (obj) => typeof obj === "object" && !Array.isArray(obj) && obj !== null;
-	var deprecated_default$8 = [{
+	var deprecated_default$9 = [{
 		attributes: {
 			ref: { type: "number" },
 			content: { type: "object" }
@@ -79384,7 +79384,7 @@ Icon: ButtonIcon });
 	const metadata$28 = block_default$28;
 	const { name: name$56 } = block_default$28;
 	const settings$28 = {
-		deprecated: deprecated_default$8,
+		deprecated: deprecated_default$9,
 		edit: ReusableBlockEditRecursionWrapper,
 		icon: symbol_default,
 		label: ({ ref }) => {
@@ -79958,7 +79958,9 @@ Icon: ButtonIcon });
 			"dimensions": {
 				"minHeight": true,
 				"minWidth": true,
-				"__experimentalSkipSerialization": true
+				"width": true,
+				"__experimentalSkipSerialization": true,
+				"__experimentalDefaultControls": { "width": true }
 			},
 			"spacing": {
 				"margin": true,
@@ -79978,17 +79980,123 @@ Icon: ButtonIcon });
 		}
 	};
 
-// packages/block-library/build-module/search/utils.mjs
+// packages/block-library/build-module/search/deprecated.mjs
 /**
-	* Returns a boolean whether passed unit is percentage
+	* The search block stored its width as a number plus a separate unit
+	* (`width: 50`, `widthUnit: '%'`) before adopting the `dimensions.width` block
+	* support. Move both into the single CSS length the support expects, unless a
+	* block support width is already set.
 	*
-	* @param unit Block width unit.
+	* A width with no unit, or a unit with no width, never rendered anything. Both
+	* are dropped rather than guessed at, which leaves the block looking exactly as
+	* it did while clearing the dead attribute.
 	*
-	* @return Whether unit is '%'.
+	* @param attributes Block attributes.
+	*
+	* @return Block attributes with the width moved under `style`.
 	*/
-	function isPercentageUnit(unit) {
-		return unit === "%";
-	}
+	const migrateWidth = (attributes) => {
+		const { width, widthUnit, ...otherAttributes } = attributes;
+		const supportWidth = otherAttributes.style?.dimensions?.width;
+		if (!width || !widthUnit || typeof supportWidth === "string" && supportWidth !== "") return otherAttributes;
+		return {
+			...otherAttributes,
+			style: {
+				...otherAttributes.style,
+				dimensions: {
+					...otherAttributes.style?.dimensions,
+					width: `${width}${widthUnit}`
+				}
+			}
+		};
+	};
+	var deprecated_default$8 = [{
+		attributes: {
+			label: {
+				type: "string",
+				role: "content"
+			},
+			showLabel: {
+				type: "boolean",
+				default: true
+			},
+			placeholder: {
+				type: "string",
+				default: "",
+				role: "content"
+			},
+			width: { type: "number" },
+			widthUnit: { type: "string" },
+			buttonText: {
+				type: "string",
+				role: "content"
+			},
+			buttonPosition: {
+				type: "string",
+				default: "button-outside"
+			},
+			buttonUseIcon: {
+				type: "boolean",
+				default: false
+			},
+			query: {
+				type: "object",
+				default: {}
+			},
+			tagName: {
+				type: "string",
+				default: ""
+			}
+		},
+		supports: {
+			anchor: true,
+			align: [
+				"left",
+				"center",
+				"right"
+			],
+			color: {
+				gradients: true,
+				__experimentalSkipSerialization: true,
+				__experimentalDefaultControls: {
+					background: true,
+					text: true
+				}
+			},
+			interactivity: true,
+			typography: {
+				__experimentalSkipSerialization: true,
+				__experimentalSelector: ".wp-block-search__label, .wp-block-search__input, .wp-block-search__button",
+				fontSize: true,
+				lineHeight: true,
+				__experimentalFontFamily: true,
+				__experimentalFontWeight: true,
+				__experimentalFontStyle: true,
+				__experimentalTextTransform: true,
+				__experimentalTextDecoration: true,
+				__experimentalLetterSpacing: true,
+				__experimentalDefaultControls: { fontSize: true }
+			},
+			__experimentalBorder: {
+				color: true,
+				radius: true,
+				width: true,
+				__experimentalSkipSerialization: true,
+				__experimentalDefaultControls: {
+					color: true,
+					radius: true,
+					width: true
+				}
+			},
+			spacing: { margin: true },
+			html: false
+		},
+		migrate: (attributes) => migrateWidth(attributes),
+		isEligible({ width, widthUnit }) {
+			return width !== void 0 || widthUnit !== void 0;
+		},
+		save: () => null
+	}];
 
 // packages/block-library/build-module/search/edit.mjs
 	const TAG_NAME_MESSAGES = {
@@ -80011,19 +80119,42 @@ Icon: ButtonIcon });
 		}
 	];
 	const DEFAULT_INNER_PADDING = "4px";
-	const PERCENTAGE_WIDTHS = [
-		25,
-		50,
-		75,
-		100
-	];
 	const searchBlockIcon = /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$23.SVG, {
 		xmlns: "http://www.w3.org/2000/svg",
 		viewBox: "0 0 24 24",
 		children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$23.Path, { d: "M13 5c-3.3 0-6 2.7-6 6 0 1.4.5 2.7 1.3 3.7l-3.8 3.8 1.1 1.1 3.8-3.8c1 .8 2.3 1.3 3.7 1.3 3.3 0 6-2.7 6-6S16.3 5 13 5zm0 10.5c-2.5 0-4.5-2-4.5-4.5s2-4.5 4.5-4.5 4.5 2 4.5 4.5-2 4.5-4.5 4.5z" })
 	});
+	const getContentWidth = (element, style) => element.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
+	const toPixels = (length, base) => length.endsWith("%") ? parseFloat(length) / 100 * base : parseFloat(length);
+	function getWidthLimits(wrapper) {
+		const view = wrapper.ownerDocument.defaultView;
+		const block = wrapper.parentElement;
+		const layoutParent = block?.parentElement;
+		if (!block || !layoutParent) return {};
+		const blockStyle = view.getComputedStyle(block);
+		const parentStyle = view.getComputedStyle(layoutParent);
+		const blockWidth = getContentWidth(block, blockStyle);
+		let maxWidth = blockWidth;
+		if (blockStyle.float !== "none" || parentStyle.display.endsWith("flex") && blockStyle.flexGrow === "0" && blockStyle.flexBasis === "auto") {
+			const parentWidth = getContentWidth(layoutParent, parentStyle);
+			const edges = [
+				blockStyle.paddingLeft,
+				blockStyle.paddingRight,
+				blockStyle.borderLeftWidth,
+				blockStyle.borderRightWidth
+			].reduce((sum, length) => sum + parseFloat(length), 0);
+			maxWidth = parentWidth - parseFloat(blockStyle.marginLeft) - parseFloat(blockStyle.marginRight) - edges;
+			const blockMaxWidth = toPixels(blockStyle.maxWidth, parentWidth) - (blockStyle.boxSizing === "border-box" ? edges : 0);
+			if (blockMaxWidth < maxWidth) maxWidth = blockMaxWidth;
+		}
+		const minWidth = toPixels(view.getComputedStyle(wrapper).minWidth, blockWidth);
+		return {
+			minWidth: Number.isNaN(minWidth) ? void 0 : minWidth,
+			maxWidth: Number.isNaN(maxWidth) ? void 0 : maxWidth
+		};
+	}
 	function SearchEdit({ className, attributes, setAttributes, toggleSelection, isSelected, clientId }) {
-		const { label, showLabel, placeholder, width, widthUnit, align, buttonText, buttonPosition, buttonUseIcon, tagName = "", style } = attributes;
+		const { label, showLabel, placeholder, align, buttonText, buttonPosition, buttonUseIcon, tagName = "", style } = attributes;
 		const wasJustInsertedIntoNavigationBlock = (0, import__wp_global_wp$24.useSelect)((select) => {
 			const { getBlockParentsByBlockName, wasBlockJustInserted } = select(import__wp_global_wp$27.store);
 			return !!getBlockParentsByBlockName(clientId, "core/navigation")?.length && wasBlockJustInserted(clientId);
@@ -80057,13 +80188,36 @@ Icon: ButtonIcon });
 		const backgroundProps = (0, import__wp_global_wp$27.useBackgroundProps)(attributes);
 		const shadowProps = (0, import__wp_global_wp$27.__experimentalGetShadowClassesAndStyles)(attributes);
 		const dimensionsProps = (0, import__wp_global_wp$27.getDimensionsClassesAndStyles)(attributes);
-		const [isResizing, setIsResizing] = (0, import__wp_global_wp$25.useState)(false);
+		const rawWidth = style?.dimensions?.width;
+		const widthStyle = typeof rawWidth === "string" && rawWidth && "0" !== rawWidth ? dimensionsProps.style?.width : void 0;
+		const [wrapperBox, setWrapperBox] = (0, import__wp_global_wp$25.useState)(null);
+		const observeWrapper = (0, import__wp_global_wp$29.useResizeObserver)(([entry]) => {
+			const wrapper = entry.target;
+			const { offsetWidth, offsetHeight } = wrapper;
+			const wrapperStyle = wrapper.ownerDocument.defaultView.getComputedStyle(wrapper);
+			setWrapperBox({
+				width: offsetWidth,
+				height: offsetHeight,
+				borderTop: parseFloat(wrapperStyle.borderTopWidth),
+				borderInlineStart: parseFloat(wrapperStyle.borderInlineStartWidth),
+				...getWidthLimits(wrapper)
+			});
+		}, { box: "border-box" });
+		const [temporaryWidth, setTemporaryWidth] = (0, import__wp_global_wp$25.useState)(null);
+		const setWidth = (nextWidth) => {
+			setAttributes({ style: {
+				...style,
+				dimensions: {
+					...style?.dimensions,
+					width: nextWidth
+				}
+			} });
+		};
 		const [fluidTypographySettings, layout] = (0, import__wp_global_wp$27.useSettings)("typography.fluid", "layout");
 		const typographyProps = (0, import__wp_global_wp$27.getTypographyClassesAndStyles)(attributes, {
 			typography: { fluid: fluidTypographySettings },
 			layout: { wideSize: layout?.wideSize }
 		});
-		const unitControlInputId = `wp-block-search__width-${(0, import__wp_global_wp$29.useInstanceId)(import__wp_global_wp$21.__experimentalUnitControl)}`;
 		const isButtonPositionInside = "button-inside" === buttonPosition;
 		const isButtonPositionOutside = "button-outside" === buttonPosition;
 		const hasNoButton = "no-button" === buttonPosition;
@@ -80071,13 +80225,6 @@ Icon: ButtonIcon });
 		const isSearchFieldHidden = hasOnlyButton && !isSelected;
 		const searchFieldRef = (0, import__wp_global_wp$25.useRef)(null);
 		const buttonRef = (0, import__wp_global_wp$25.useRef)(null);
-		const units = (0, import__wp_global_wp$21.__experimentalUseCustomUnits)({
-			availableUnits: ["%", "px"],
-			defaultValues: {
-				"%": 50,
-				px: 350
-			}
-		});
 		const getBlockClassNames = () => {
 			return clsx(className, isButtonPositionInside ? "wp-block-search__button-inside" : void 0, isButtonPositionOutside ? "wp-block-search__button-outside" : void 0, hasNoButton ? "wp-block-search__no-button" : void 0, hasOnlyButton ? "wp-block-search__button-only" : void 0, !buttonUseIcon && !hasNoButton ? "wp-block-search__text-button" : void 0, buttonUseIcon && !hasNoButton ? "wp-block-search__icon-button" : void 0, isSearchFieldHidden ? "wp-block-search__searchfield-hidden" : void 0);
 		};
@@ -80175,8 +80322,6 @@ Icon: ButtonIcon });
 			label: (0, import__wp_global_wp$20.__)("Settings"),
 			resetAll: () => {
 				setAttributes({
-					width: void 0,
-					widthUnit: void 0,
 					showLabel: true,
 					buttonUseIcon: false,
 					buttonPosition: "button-outside"
@@ -80225,57 +80370,6 @@ Icon: ButtonIcon });
 						label: (0, import__wp_global_wp$20.__)("Use button with icon"),
 						onChange: (value) => setAttributes({ buttonUseIcon: value })
 					})
-				}),
-				/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$21.__experimentalToolsPanelItem, {
-					hasValue: () => !!width,
-					label: (0, import__wp_global_wp$20.__)("Width"),
-					onDeselect: () => {
-						setAttributes({
-							width: void 0,
-							widthUnit: void 0
-						});
-					},
-					isShownByDefault: true,
-					children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(import__wp_global_wp$21.__experimentalVStack, { children: [/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$21.__experimentalUnitControl, {
-						label: (0, import__wp_global_wp$20.__)("Width"),
-						id: unitControlInputId,
-						min: isPercentageUnit(widthUnit) ? 0 : 220,
-						max: isPercentageUnit(widthUnit) ? 100 : void 0,
-						step: 1,
-						onChange: (newWidth) => {
-							setAttributes({ width: newWidth === "" ? void 0 : parseInt(String(newWidth), 10) });
-						},
-						onUnitChange: (newUnit) => {
-							setAttributes({
-								width: "%" === newUnit ? 50 : 350,
-								widthUnit: newUnit
-							});
-						},
-						__unstableInputWidth: "80px",
-						value: `${width}${widthUnit}`,
-						units
-					}), /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$21.__experimentalToggleGroupControl, {
-						label: (0, import__wp_global_wp$20.__)("Percentage Width"),
-						value: PERCENTAGE_WIDTHS.includes(width) && widthUnit === "%" ? width : void 0,
-						hideLabelFromVision: true,
-						onChange: (newWidth) => {
-							setAttributes({
-								width: newWidth,
-								widthUnit: "%"
-							});
-						},
-						isBlock: true,
-						children: PERCENTAGE_WIDTHS.map((widthValue) => {
-							return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$21.__experimentalToggleGroupControlOption, {
-								value: widthValue,
-								label: (0, import__wp_global_wp$20.sprintf)(
-									/** translators: %d: Percentage value. */
-									(0, import__wp_global_wp$20.__)("%d%%"),
-									widthValue
-								)
-							}, widthValue);
-						})
-					})] })
 				})
 			]
 		}) }), /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$27.InspectorControls, {
@@ -80341,31 +80435,48 @@ Icon: ButtonIcon });
 				value: label,
 				onChange: (html) => setAttributes({ label: html }),
 				style: typographyProps.style
-			}), /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(import__wp_global_wp$21.ResizableBox, {
-				size: {
-					width: width === void 0 ? "auto" : `${width}${widthUnit}`,
-					height: "auto"
-				},
+			}), /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)("div", {
+				ref: observeWrapper,
 				className: clsx("wp-block-search__inside-wrapper", isButtonPositionInside ? borderProps.className : void 0),
-				style: getWrapperStyles(),
-				minWidth: isResizing ? 220 : dimensionsProps.style?.minWidth,
-				minHeight: isResizing ? void 0 : dimensionsProps.style?.minHeight,
-				enable: getResizableSides(),
-				onResizeStart: (_event, _direction, elt) => {
-					setAttributes({
-						width: parseInt(String(elt.offsetWidth), 10),
-						widthUnit: "px"
-					});
-					setIsResizing(true);
-					toggleSelection(false);
+				style: {
+					...getWrapperStyles(),
+					...dimensionsProps.style,
+					width: temporaryWidth ?? widthStyle
 				},
-				onResizeStop: (_event, _direction, _elt, delta) => {
-					setAttributes({ width: parseInt(String(width + delta.width), 10) });
-					setIsResizing(false);
-					toggleSelection(true);
-				},
-				showHandle: isSelected,
-				children: [(isButtonPositionInside || isButtonPositionOutside || hasOnlyButton) && /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(import__wp_global_ReactJSXRuntime.Fragment, { children: [renderTextField(), renderButton()] }), hasNoButton && renderTextField()]
+				children: [
+					isSelected && wrapperBox && /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$21.ResizableBox, {
+						className: "wp-block-search__resizer",
+						size: {
+							width: wrapperBox.width,
+							height: wrapperBox.height
+						},
+						style: {
+							position: "absolute",
+							top: -wrapperBox.borderTop,
+							insetInlineStart: -wrapperBox.borderInlineStart
+						},
+						minWidth: wrapperBox.minWidth,
+						maxWidth: wrapperBox.maxWidth,
+						enable: getResizableSides(),
+						onResizeStart: (event, direction, elt) => {
+							toggleSelection(false);
+							const limits = getWidthLimits(elt.parentElement);
+							setWrapperBox((box) => box && {
+								...box,
+								...limits
+							});
+						},
+						onResize: (event, direction, elt) => setTemporaryWidth(`${elt.offsetWidth}px`),
+						onResizeStop: (event, direction, elt) => {
+							setWidth(`${elt.offsetWidth}px`);
+							setTemporaryWidth(null);
+							toggleSelection(true);
+						},
+						showHandle: true
+					}),
+					(isButtonPositionInside || isButtonPositionOutside || hasOnlyButton) && /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(import__wp_global_ReactJSXRuntime.Fragment, { children: [renderTextField(), renderButton()] }),
+					hasNoButton && renderTextField()
+				]
 			})]
 		})] });
 	}
@@ -80399,7 +80510,8 @@ Icon: ButtonIcon });
 			viewportWidth: 400
 		},
 		variations: variations$2,
-		edit: SearchEdit
+		edit: SearchEdit,
+		deprecated: deprecated_default$8
 	};
 	const init$25 = () => initBlock({
 		name: name$50,
