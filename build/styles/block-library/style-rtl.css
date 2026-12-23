@@ -2135,6 +2135,15 @@ h6.has-text-align-left[style*=writing-mode]:where([style*=vertical-lr]) {
   background-color: rgb(255, 255, 255);
   opacity: 0.9;
 }
+.wp-lightbox-overlay .wp-lightbox-loading-indicator {
+  position: absolute;
+  inset: 0;
+  z-index: 2000000;
+  margin: auto;
+  overflow: visible;
+  opacity: 0;
+  pointer-events: none;
+}
 .wp-lightbox-overlay .wp-lightbox-caption-scroll {
   position: absolute;
   inset: 0;

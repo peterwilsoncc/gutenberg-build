@@ -59,6 +59,8 @@ const touchDrag = {
 const SLIDE_DURATION_MS = 220;
 const FADE_DURATION_MS = 300;
 const SLIDE_EASING = "cubic-bezier(0.2, 0.7, 0.2, 1)";
+const LOADING_INDICATOR_DELAY_MS = 400;
+const LOADING_INDICATOR_SPIN_MS = 1400;
 const DIRECTION_LATCH_THRESHOLD_PX = 10;
 const HORIZONTAL_DOMINANCE_RATIO = 1.5;
 const COMMIT_DISTANCE_RATIO = .2;
@@ -387,6 +389,7 @@ const { state, actions, callbacks } = store("core/image", {
 				const shouldCommit = isHorizontalDominant && (pastDistanceThreshold || absDeltaX > FLICK_DISTANCE_PX && elapsedMs < FLICK_MAX_DURATION_MS);
 				const showsNextImage = deltaX < 0;
 				const slideEls = touchDrag.slideEls;
+				const indicator = event.currentTarget.querySelector(".wp-lightbox-loading-indicator");
 				const reducedMotion = prefersReducedMotion();
 				const committedOffset = showsNextImage ? -slidePitch : slidePitch;
 				const endOffset = shouldCommit ? committedOffset : 0;
@@ -400,6 +403,14 @@ const { state, actions, callbacks } = store("core/image", {
 					else actions.showPreviousImage(event);
 					if (reducedMotion) return;
 					const hold = slideEls.map((el) => el.animate([{ opacity: 0 }, { opacity: 0 }], { fill: "forwards" }));
+					if (indicator) hold.push(indicator.animate([{ opacity: 0 }, { opacity: 1 }], {
+						delay: LOADING_INDICATOR_DELAY_MS,
+						duration: FADE_DURATION_MS,
+						fill: "forwards"
+					}), indicator.animate([{ transform: "rotate(0deg)" }, { transform: "rotate(360deg)" }], {
+						duration: LOADING_INDICATOR_SPIN_MS,
+						iterations: 1e400
+					}));
 					touchDrag.animations = hold;
 					const enlargedEl = slideEls[slideEls.length - 1];
 					waitForImage(enlargedEl.querySelector("img")).then(() => {
