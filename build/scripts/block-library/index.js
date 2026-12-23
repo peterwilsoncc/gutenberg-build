@@ -48617,7 +48617,7 @@ Icon: ButtonIcon });
 		});
 		useApplyGallerySettings(innerBlockImages, mediaById, (imageAttributes) => getImageAttributes(galleryAttributes, imageAttributes, mediaById.get(imageAttributes.id)));
 		function isValidFileType(file) {
-			const mediaTypeSelector = file.type;
+			const mediaTypeSelector = file.media_type || file.type;
 			return ALLOWED_MEDIA_TYPES$6.some((mediaType) => mediaTypeSelector?.indexOf(mediaType) === 0) || file.blob;
 		}
 		function updateImages(selectedImages) {
