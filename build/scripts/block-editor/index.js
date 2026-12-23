@@ -22387,7 +22387,7 @@
 			}
 		};
 	};
-	function isRTL$25(element) {
+	function isRTL$26(element) {
 		return getComputedStyle$1(element).direction === "rtl";
 	}
 	const platform = {
@@ -22400,7 +22400,7 @@
 		getDimensions,
 		getScale: getScale$1,
 		isElement: isElement$1,
-		isRTL: isRTL$25
+		isRTL: isRTL$26
 	};
 	function rectsAreEqual$1(a, b) {
 		return a.x === b.x && a.y === b.y && a.width === b.width && a.height === b.height;
@@ -73139,7 +73139,7 @@ Icon: ButtonIcon });
 	*   React.useEffect(() => {}, [onClick]);
 	* }
 	*/
-	function useEvent$4(callback) {
+	function useEvent$5(callback) {
 		const ref = (0, import__wp_global_React.useRef)(() => {
 			throw new Error("Cannot call an event handler while rendering.");
 		});
@@ -73286,7 +73286,7 @@ Icon: ButtonIcon });
 	* boolean value, which will be turned into a function.
 	*/
 	function useBooleanEvent(booleanOrCallback) {
-		return useEvent$4(typeof booleanOrCallback === "function" ? booleanOrCallback : () => booleanOrCallback);
+		return useEvent$5(typeof booleanOrCallback === "function" ? booleanOrCallback : () => booleanOrCallback);
 	}
 	/**
 	* Returns props with an additional `wrapElement` prop.
@@ -73329,7 +73329,7 @@ Icon: ButtonIcon });
 			addGlobalEventListener("scroll", resetMouseMoving, true);
 			hasInstalledGlobalEventListeners$1 = true;
 		}, []);
-		return useEvent$4(() => mouseMoving);
+		return useEvent$5(() => mouseMoving);
 	}
 	let mouseMoving = false;
 	let previousScreenX = 0;
@@ -74156,7 +74156,7 @@ If there's a particular need for this, please submit a feature request at https:
 		return [import__wp_global_React.useMemo(() => ({
 			...store,
 			useState
-		}), [store, useState]), useEvent$4(() => {
+		}), [store, useState]), useEvent$5(() => {
 			setStore((store) => createStore({
 				...props,
 				...store.getState()
@@ -74368,7 +74368,7 @@ If there's a particular need for this, please submit a feature request at https:
 		return tabIndexProp ?? 0;
 	}
 	function useDisableEvent(onEvent, disabled) {
-		return useEvent$4((event) => {
+		return useEvent$5((event) => {
 			onEvent?.(event);
 			if (event.defaultPrevented) return;
 			if (disabled) {
@@ -74421,7 +74421,7 @@ If there's a particular need for this, please submit a feature request at https:
 		const [focusVisible, setFocusVisible] = (0, import__wp_global_React.useState)(false);
 		const focusVisibleRef = (0, import__wp_global_React.useRef)(false);
 		const nativeSubmitObserverCleanupRef = (0, import__wp_global_React.useRef)(null);
-		const cleanupFocusVisible = useEvent$4((element) => {
+		const cleanupFocusVisible = useEvent$5((element) => {
 			nativeSubmitObserverCleanupRef.current?.();
 			nativeSubmitObserverCleanupRef.current = null;
 			focusVisibleRef.current = false;
@@ -74485,7 +74485,7 @@ If there's a particular need for this, please submit a feature request at https:
 			setFocusVisible(true);
 		};
 		const onKeyDownCaptureProp = props.onKeyDownCapture;
-		const onKeyDownCapture = useEvent$4((event) => {
+		const onKeyDownCapture = useEvent$5((event) => {
 			onKeyDownCaptureProp?.(event);
 			if (event.defaultPrevented) return;
 			if (!focusable) return;
@@ -74498,7 +74498,7 @@ If there's a particular need for this, please submit a feature request at https:
 			queueBeforeEvent(element, "focusout", applyFocusVisible);
 		});
 		const onFocusCaptureProp = props.onFocusCapture;
-		const onFocusCapture = useEvent$4((event) => {
+		const onFocusCapture = useEvent$5((event) => {
 			onFocusCaptureProp?.(event);
 			if (event.defaultPrevented) return;
 			if (!focusable) return;
@@ -74512,7 +74512,7 @@ If there's a particular need for this, please submit a feature request at https:
 			else setFocusVisible(false);
 		});
 		const onBlurProp = props.onBlur;
-		const onBlur = useEvent$4((event) => {
+		const onBlur = useEvent$5((event) => {
 			onBlurProp?.(event);
 			if (!focusable) return;
 			if (!isFocusEventOutside(event)) return;
@@ -74520,7 +74520,7 @@ If there's a particular need for this, please submit a feature request at https:
 			setFocusVisible(false);
 		});
 		const autoFocusOnShow = (0, import__wp_global_React.useContext)(FocusableContext);
-		const autoFocusRef = useEvent$4((element) => {
+		const autoFocusRef = useEvent$5((element) => {
 			if (!focusable) return;
 			if (!autoFocus) return;
 			if (!element) return;
@@ -74656,7 +74656,7 @@ If there's a particular need for this, please submit a feature request at https:
 			setActive(false);
 		}, [disabled]);
 		const onKeyDownProp = props.onKeyDown;
-		const onKeyDown = useEvent$4((event) => {
+		const onKeyDown = useEvent$5((event) => {
 			onKeyDownProp?.(event);
 			const element = event.currentTarget;
 			if (event.defaultPrevented) return;
@@ -74693,7 +74693,7 @@ If there's a particular need for this, please submit a feature request at https:
 			}
 		});
 		const onKeyUpProp = props.onKeyUp;
-		const onKeyUp = useEvent$4((event) => {
+		const onKeyUp = useEvent$5((event) => {
 			onKeyUpProp?.(event);
 			if (isDuplicate) return;
 			const isSpace = clickOnSpace && event.key === " ";
@@ -74712,7 +74712,7 @@ If there's a particular need for this, please submit a feature request at https:
 			queueMicrotask(() => fireClickEvent(element, eventInit));
 		});
 		const onBlurProp = props.onBlur;
-		const onBlur = useEvent$4((event) => {
+		const onBlur = useEvent$5((event) => {
 			onBlurProp?.(event);
 			if (!activeRef.current) return;
 			activeRef.current = false;
@@ -75738,7 +75738,7 @@ If there's a particular need for this, please submit a feature request at https:
 		const hasFocusedComposite = (0, import__wp_global_React.useRef)(false);
 		const cancelScheduledFocusRedirectRef = (0, import__wp_global_React.useRef)(null);
 		const present = usePresentItem(store);
-		const onFocus = useEvent$4((event) => {
+		const onFocus = useEvent$5((event) => {
 			onFocusProp?.(event);
 			if (event.defaultPrevented) return;
 			if (isPortalEvent(event)) return;
@@ -75800,7 +75800,7 @@ If there's a particular need for this, please submit a feature request at https:
 			});
 		});
 		const onBlurCaptureProp = props.onBlurCapture;
-		const onBlurCapture = useEvent$4((event) => {
+		const onBlurCapture = useEvent$5((event) => {
 			onBlurCaptureProp?.(event);
 			if (event.defaultPrevented) return;
 			if ((store?.getState())?.virtualFocus && hasFocusedComposite.current) {
@@ -75812,7 +75812,7 @@ If there's a particular need for this, please submit a feature request at https:
 		const onKeyDownProp = props.onKeyDown;
 		const preventScrollOnKeyDownProp = useBooleanEvent(preventScrollOnKeyDown);
 		const moveOnKeyPressProp = useBooleanEvent(moveOnKeyPress);
-		const onKeyDown = useEvent$4((event) => {
+		const onKeyDown = useEvent$5((event) => {
 			onKeyDownProp?.(event);
 			if (event.defaultPrevented) return;
 			if (!isSelfTarget(event)) return;
@@ -76000,7 +76000,7 @@ If there's a particular need for this, please submit a feature request at https:
 		return event.key === "Shift" || event.key === "Control" || event.key === "Alt" || event.key === "Meta";
 	}
 	function useKeyboardEventProxy(store, onKeyboardEvent, previousElementRef) {
-		return useEvent$4((event) => {
+		return useEvent$5((event) => {
 			onKeyboardEvent?.(event);
 			if (event.defaultPrevented) return;
 			if (event.isPropagationStopped()) return;
@@ -76183,7 +76183,7 @@ If there's a particular need for this, please submit a feature request at https:
 		const onKeyDownCapture = useKeyboardEventProxy(store, props.onKeyDownCapture, previousElementRef);
 		const onKeyUpCapture = useKeyboardEventProxy(store, props.onKeyUpCapture, previousElementRef);
 		const onFocusCaptureProp = props.onFocusCapture;
-		const onFocusCapture = useEvent$4((event) => {
+		const onFocusCapture = useEvent$5((event) => {
 			scheduleFocusUpdateRef.current?.();
 			onFocusCaptureProp?.(event);
 			if (event.defaultPrevented) return;
@@ -76198,7 +76198,7 @@ If there's a particular need for this, please submit a feature request at https:
 			}
 		});
 		const onFocusProp = props.onFocus;
-		const onFocus = useEvent$4((event) => {
+		const onFocus = useEvent$5((event) => {
 			onFocusProp?.(event);
 			if (event.defaultPrevented) return;
 			if (!composite) return;
@@ -76226,7 +76226,7 @@ If there's a particular need for this, please submit a feature request at https:
 			}
 		});
 		const onBlurCaptureProp = props.onBlurCapture;
-		const onBlurCapture = useEvent$4((event) => {
+		const onBlurCapture = useEvent$5((event) => {
 			scheduleFocusUpdateRef.current?.();
 			onBlurCaptureProp?.(event);
 			if (event.defaultPrevented) return;
@@ -76249,7 +76249,7 @@ If there's a particular need for this, please submit a feature request at https:
 		});
 		const onKeyDownProp = props.onKeyDown;
 		const moveOnKeyPressProp = useBooleanEvent(moveOnKeyPress);
-		const onKeyDown = useEvent$4((event) => {
+		const onKeyDown = useEvent$5((event) => {
 			onKeyDownProp?.(event);
 			if (event.nativeEvent.isComposing) return;
 			if (event.defaultPrevented) return;
@@ -76890,7 +76890,7 @@ If there's a particular need for this, please submit a feature request at https:
 		const isMouseMoving = useIsMouseMoving();
 		const onMouseMoveProp = props.onMouseMove;
 		const focusOnHoverProp = useBooleanEvent(focusOnHover);
-		const onMouseMove = useEvent$4((event) => {
+		const onMouseMove = useEvent$5((event) => {
 			onMouseMoveProp?.(event);
 			if (event.defaultPrevented) return;
 			if (!isMouseMoving()) return;
@@ -76903,7 +76903,7 @@ If there's a particular need for this, please submit a feature request at https:
 		});
 		const onMouseLeaveProp = props.onMouseLeave;
 		const blurOnHoverEndProp = useBooleanEvent(blurOnHoverEnd);
-		const onMouseLeave = useEvent$4((event) => {
+		const onMouseLeave = useEvent$5((event) => {
 			onMouseLeaveProp?.(event);
 			if (event.defaultPrevented) return;
 			if (!isMouseMoving()) return;
@@ -77178,7 +77178,7 @@ If there's a particular need for this, please submit a feature request at https:
 			firstItemAutoSelected,
 			storeInputValue
 		]);
-		const getAutoSelectIdProp = useEvent$4(getAutoSelectId);
+		const getAutoSelectIdProp = useEvent$5(getAutoSelectId);
 		const autoSelectIdRef = (0, import__wp_global_React.useRef)(null);
 		const autoSelectMovedRef = (0, import__wp_global_React.useRef)(void 0);
 		const userScrolledRef = (0, import__wp_global_React.useRef)(false);
@@ -77307,7 +77307,7 @@ If there's a particular need for this, please submit a feature request at https:
 		const onChangeProp = props.onChange;
 		const showOnChangeProp = useBooleanEvent(showOnChange ?? canShow);
 		const setValueOnChangeProp = useBooleanEvent(setValueOnChange ?? !store.tag);
-		const onChange = useEvent$4((event) => {
+		const onChange = useEvent$5((event) => {
 			onChangeProp?.(event);
 			if (event.defaultPrevented) return;
 			if (!store) return;
@@ -77339,14 +77339,14 @@ If there's a particular need for this, please submit a feature request at https:
 		});
 		(0, import__wp_global_React.useEffect)(() => cancelCompositionEndFrame, []);
 		const onCompositionStartProp = props.onCompositionStart;
-		const onCompositionStart = useEvent$4((event) => {
+		const onCompositionStart = useEvent$5((event) => {
 			cancelCompositionEndFrame();
 			canAutoSelectRef.current = false;
 			composingRef.current = true;
 			onCompositionStartProp?.(event);
 		});
 		const onCompositionEndProp = props.onCompositionEnd;
-		const onCompositionEnd = useEvent$4((event) => {
+		const onCompositionEnd = useEvent$5((event) => {
 			canAutoSelectRef.current = true;
 			composingRef.current = false;
 			onCompositionEndProp?.(event);
@@ -77363,7 +77363,7 @@ If there's a particular need for this, please submit a feature request at https:
 		const blurActiveItemOnClickProp = useBooleanEvent(blurActiveItemOnClick ?? (() => store.getState().compositeElementInFocusOrder));
 		const setValueOnClickProp = useBooleanEvent(setValueOnClick);
 		const showOnClickProp = useBooleanEvent(showOnClick ?? canShow);
-		const onMouseDown = useEvent$4((event) => {
+		const onMouseDown = useEvent$5((event) => {
 			onMouseDownProp?.(event);
 			if (event.defaultPrevented) return;
 			if (event.button) return;
@@ -77375,7 +77375,7 @@ If there's a particular need for this, please submit a feature request at https:
 		});
 		const onKeyDownProp = props.onKeyDown;
 		const showOnKeyPressProp = useBooleanEvent(showOnKeyPress ?? canShow);
-		const onKeyDown = useEvent$4((event) => {
+		const onKeyDown = useEvent$5((event) => {
 			onKeyDownProp?.(event);
 			if (!event.repeat) canAutoSelectRef.current = false;
 			if (event.defaultPrevented) return;
@@ -77398,7 +77398,7 @@ If there's a particular need for this, please submit a feature request at https:
 			}
 		});
 		const onBlurProp = props.onBlur;
-		const onBlur = useEvent$4((event) => {
+		const onBlur = useEvent$5((event) => {
 			canAutoSelectRef.current = false;
 			onBlurProp?.(event);
 		});
@@ -77564,7 +77564,7 @@ If there's a particular need for this, please submit a feature request at https:
 		const selectValueOnClickProp = useBooleanEvent(selectValueOnClick);
 		const resetValueOnSelectProp = useBooleanEvent(resetValueOnSelect ?? resetValueOnSelectState);
 		const hideOnClickProp = useBooleanEvent(hideOnClick);
-		const onClick = useEvent$4((event) => {
+		const onClick = useEvent$5((event) => {
 			onClickProp?.(event);
 			if (event.defaultPrevented) return;
 			if (isDownloading(event)) return;
@@ -77583,7 +77583,7 @@ If there's a particular need for this, please submit a feature request at https:
 			if (hideOnClickProp(event)) store?.hide();
 		});
 		const onKeyDownProp = props.onKeyDown;
-		const onKeyDown = useEvent$4((event) => {
+		const onKeyDown = useEvent$5((event) => {
 			onKeyDownProp?.(event);
 			if (event.defaultPrevented) return;
 			const compositeElement = store?.getState().compositeElement;
@@ -77931,7 +77931,7 @@ If there's a particular need for this, please submit a feature request at https:
 		const scopedContextSameStore = !!store && store === scopedContext;
 		invariant(store, "ComboboxList must receive a `store` prop or be wrapped in a ComboboxProvider component.");
 		const onFocusProp = props.onFocus;
-		const onFocus = useEvent$4((event) => {
+		const onFocus = useEvent$5((event) => {
 			onFocusProp?.(event);
 			if (event.defaultPrevented) return;
 			if (!isSelfTarget(event)) return;
@@ -89291,6 +89291,20 @@ If there's a particular need for this, please submit a feature request at https:
 		shift: false
 	};
 	/**
+	* Get the room the parent selector takes before the block toolbar, with the
+	* gap between them.
+	*
+	* @param popoverNode The block toolbar popover.
+	* @param toolbarNode The toolbar box, which follows the parent selector.
+	*
+	* @return The room in pixels.
+	*/
+	function getParentSelectorRoom(popoverNode, toolbarNode) {
+		const popoverRect = popoverNode.getBoundingClientRect();
+		const toolbarRect = toolbarNode.getBoundingClientRect();
+		return (0, import__wp_global_wp$26.isRTL)() ? popoverRect.right - toolbarRect.right : toolbarRect.left - popoverRect.left;
+	}
+	/**
 	* Get the popover props for the block toolbar, determined by the space at the top of the canvas and the toolbar height.
 	*
 	* @param contentElement       The DOM element that represents the editor content or canvas.
@@ -89314,21 +89328,41 @@ If there's a particular need for this, please submit a feature request at https:
 		return RESTRICTED_HEIGHT_PROPS;
 	}
 	/**
+	* Get how far the toolbar moves toward the block's inline start, so the
+	* parent selector sits outside the block. When there isn't enough room before
+	* the block, the toolbar doesn't move and the parent selector starts at the
+	* block's start.
+	*
+	* @param contentElement       The DOM element that represents the editor content or canvas.
+	* @param selectedBlockElement The outer DOM element of the first selected block.
+	* @param parentSelectorRoom   The room the parent selector takes before the toolbar, in pixels.
+	*
+	* @return The distance in pixels.
+	*/
+	function getParentSelectorOffset(contentElement, selectedBlockElement, parentSelectorRoom) {
+		if (!contentElement || !selectedBlockElement || !parentSelectorRoom) return 0;
+		const blockRect = getElementBounds(selectedBlockElement);
+		const contentRect = contentElement.getBoundingClientRect();
+		return ((0, import__wp_global_wp$26.isRTL)() ? contentRect.right - blockRect.right : blockRect.left - contentRect.left) >= parentSelectorRoom ? parentSelectorRoom : 0;
+	}
+	/**
 	* Determines the desired popover positioning behavior, returning a set of appropriate props.
 	*
 	* @param elements
 	* @param elements.contentElement The DOM element that represents the editor content or canvas.
 	* @param elements.clientId       The clientId of the first selected block.
+	* @param elements.toolbarRef     The toolbar box, which follows the parent selector in the popover.
 	*
 	* @return The popover props used to determine the position of the toolbar.
 	*/
-	function useBlockToolbarPopoverProps({ contentElement, clientId }) {
+	function useBlockToolbarPopoverProps({ contentElement, clientId, toolbarRef }) {
 		const selectedBlockElement = useBlockElement(clientId);
 		const [toolbarHeight, setToolbarHeight] = (0, import__wp_global_wp$29.useState)(0);
-		const { blockIndex, isSticky } = (0, import__wp_global_wp$21.useSelect)((select) => {
-			const { getBlockIndex, getBlockAttributes } = select(store);
+		const { blockIndex, isSticky, selectedClientId } = (0, import__wp_global_wp$21.useSelect)((select) => {
+			const { getBlockIndex, getBlockAttributes, getSelectedBlockClientId } = select(store);
 			return {
 				blockIndex: getBlockIndex(clientId),
+				selectedClientId: getSelectedBlockClientId(),
 				isSticky: hasStickyOrFixedPositionValue(getBlockAttributes(clientId))
 			};
 		}, [clientId]);
@@ -89336,18 +89370,34 @@ If there's a particular need for this, please submit a feature request at https:
 			if (!contentElement) return;
 			return (0, import__wp_global_wp$10.getScrollContainer)(contentElement);
 		}, [contentElement]);
+		const popoverNodeRef = (0, import__wp_global_wp$29.useRef)(null);
 		const [props, setProps] = (0, import__wp_global_wp$29.useState)(() => getProps(contentElement, selectedBlockElement, scrollContainer, toolbarHeight, isSticky));
+		const [parentSelectorOffset, setParentSelectorOffset] = (0, import__wp_global_wp$29.useState)(0);
+		const updateProps = (0, import__wp_global_wp$20.useEvent)(() => {
+			setProps(getProps(contentElement, selectedBlockElement, scrollContainer, toolbarHeight, isSticky));
+			if (popoverNodeRef.current && toolbarRef?.current) setParentSelectorOffset(getParentSelectorOffset(contentElement, selectedBlockElement, getParentSelectorRoom(popoverNodeRef.current, toolbarRef.current)));
+		});
 		const popoverRef = (0, import__wp_global_wp$20.useRefEffect)((popoverNode) => {
+			popoverNodeRef.current = popoverNode;
 			setToolbarHeight(popoverNode.offsetHeight);
-		}, []);
-		const updateProps = (0, import__wp_global_wp$29.useCallback)(() => setProps(getProps(contentElement, selectedBlockElement, scrollContainer, toolbarHeight, isSticky)), [
+			updateProps();
+			const view = popoverNode.ownerDocument.defaultView;
+			const resizeObserver = view?.ResizeObserver ? new view.ResizeObserver(updateProps) : void 0;
+			resizeObserver?.observe(popoverNode);
+			return () => {
+				resizeObserver?.disconnect();
+				popoverNodeRef.current = null;
+			};
+		}, [updateProps]);
+		(0, import__wp_global_wp$29.useLayoutEffect)(updateProps, [
+			blockIndex,
+			selectedClientId,
 			contentElement,
 			selectedBlockElement,
-			scrollContainer,
 			toolbarHeight,
-			isSticky
+			isSticky,
+			updateProps
 		]);
-		(0, import__wp_global_wp$29.useLayoutEffect)(updateProps, [blockIndex, updateProps]);
 		(0, import__wp_global_wp$29.useLayoutEffect)(() => {
 			if (!contentElement || !selectedBlockElement) return;
 			const contentView = contentElement?.ownerDocument?.defaultView;
@@ -89367,8 +89417,10 @@ If there's a particular need for this, please submit a feature request at https:
 			contentElement,
 			selectedBlockElement
 		]);
+		const offset = (0, import__wp_global_wp$29.useMemo)(() => ({ crossAxis: -parentSelectorOffset }), [parentSelectorOffset]);
 		return {
 			...props,
+			offset,
 			ref: popoverRef
 		};
 	}
@@ -93211,10 +93263,12 @@ If there's a particular need for this, please submit a feature request at https:
 	* @param props.focusOnMount                Focus the toolbar when mounted.
 	* @param props.__experimentalInitialIndex  The initial index of the toolbar item to focus.
 	* @param props.__experimentalOnIndexChange Callback function to be called when the index of the focused toolbar item changes.
-	* @param props.variant                     Style variant of the toolbar: `toolbar` for the floating surface, `unstyled` for a flat bar.
+	* @param props.variant                     Style variant of the toolbar: `toolbar` for a toolbar with its own surface, `unstyled` for a flat bar.
 	* @param props.showPlaceholder             While no block is selected, show the default block's icon and the mover, disabled.
+	* @param props.isFloating                  For the toolbar that floats next to the block: show the parent selector before the toolbar, on its own surface.
+	* @param props.toolbarRef                  Receives the toolbar box, which follows the parent selector.
 	*/
-	function PrivateBlockToolbar({ hideDragHandle, focusOnMount, __experimentalInitialIndex, __experimentalOnIndexChange, variant = "unstyled", showPlaceholder = false }) {
+	function PrivateBlockToolbar({ hideDragHandle, focusOnMount, __experimentalInitialIndex, __experimentalOnIndexChange, variant = "unstyled", showPlaceholder = false, isFloating = false, toolbarRef }) {
 		const { blockClientId, blockClientIds, isDefaultEditingMode, blockType, toolbarKey, shouldShowVisualToolbar, showParentSelector, isUsingBindings, isSectionContainer, hasContentOnlyLocking, showShuffleButton, showSlots, showGroupButtons, showLockButtons, showBlockVisibilityButton, showSwitchSectionStyleButton, showStyleStateSlot, canEdit } = (0, import__wp_global_wp$21.useSelect)((select) => {
 			const { canEditBlock } = select(store);
 			const { getBlockName, getBlockMode, getSelectedBlockClientIds, isBlockValid, getBlockEditingMode, getBlockAttributes, getTemplateLock, getParentSectionBlock, getEnabledBlockParents, isZoomOut, isSectionBlock, getSelectedBlockStyleState, isResponsiveEditing } = unlock$1(select(store));
@@ -93266,12 +93320,66 @@ If there's a particular need for this, please submit a feature request at https:
 		const isMultiToolbar = blockClientIds.length > 1;
 		const isSynced = (0, import__wp_global_wp$24.isReusableBlock)(blockType) || (0, import__wp_global_wp$24.isTemplatePart)(blockType);
 		const classes = clsx("block-editor-block-contextual-toolbar", {
-			"has-parent": showParentSelector,
-			"is-placeholder": isPlaceholder
+			"is-placeholder": isPlaceholder,
+			"is-floating": isFloating
 		});
 		const innerClasses = clsx("block-editor-block-toolbar", {
 			"is-synced": isSynced,
 			"is-connected": isUsingBindings
+		});
+		const parentSelector = showParentSelector && !isMultiToolbar && isLargeViewport && /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(BlockParentSelector, {});
+		const toolbar = /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)("div", {
+			ref: toolbarRef,
+			className: innerClasses,
+			children: [
+				!isFloating && parentSelector,
+				(shouldShowVisualToolbar || isMultiToolbar || isPlaceholder) && /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("div", {
+					ref: nodeRef,
+					...showHoveredOrFocusedGestures,
+					children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(import__wp_global_wp$27.ToolbarGroup, {
+						className: "block-editor-block-toolbar__block-controls",
+						children: [
+							/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(BlockToolbarIcon, {
+								clientIds: blockClientIds,
+								isSynced
+							}),
+							!isPlaceholder && isDefaultEditingMode && showBlockVisibilityButton && /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(BlockVisibilityViewportToolbar, { clientIds: blockClientIds }),
+							!isPlaceholder && !isMultiToolbar && isDefaultEditingMode && showLockButtons && /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(BlockLockToolbar, { clientId: blockClientId }),
+							/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(BlockMover, {
+								clientIds: blockClientIds,
+								hideDragHandle
+							})
+						]
+					})
+				}),
+				!hasContentOnlyLocking && shouldShowVisualToolbar && isMultiToolbar && showGroupButtons && /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(BlockGroupToolbar, {}),
+				!isPlaceholder && !isMultiToolbar && canEdit && /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(EditSectionButton, { clientId: blockClientIds[0] }),
+				showShuffleButton && /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(ChangeDesign, { clientId: blockClientIds[0] }),
+				showSwitchSectionStyleButton && /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(SwitchSectionStyle, { clientId: blockClientIds[0] }),
+				!isPlaceholder && shouldShowVisualToolbar && /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(import__wp_global_ReactJSXRuntime.Fragment, { children: [!isSectionContainer && /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(import__wp_global_ReactJSXRuntime.Fragment, { children: [showSlots && /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(import__wp_global_ReactJSXRuntime.Fragment, { children: [
+					/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(BlockControls.Slot, {
+						group: "parent",
+						className: "block-editor-block-toolbar__slot"
+					}),
+					/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(BlockControls.Slot, {
+						group: "block",
+						className: "block-editor-block-toolbar__slot"
+					}),
+					/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(BlockControls.Slot, { className: "block-editor-block-toolbar__slot" }),
+					/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(BlockControls.Slot, {
+						group: "inline",
+						className: "block-editor-block-toolbar__slot"
+					})
+				] }), showStyleStateSlot && /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(BlockControls.Slot, {
+					group: "style-state",
+					className: "block-editor-block-toolbar__slot"
+				})] }), showSlots && /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(import__wp_global_ReactJSXRuntime.Fragment, { children: [/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(BlockControls.Slot, {
+					group: "other",
+					className: "block-editor-block-toolbar__slot"
+				}), /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(__unstableBlockToolbarLastItem.Slot, {})] })] }),
+				/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(BlockEditVisuallyButton, { clientIds: blockClientIds }),
+				/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(BlockSettingsMenu, { clientIds: blockClientIds })
+			]
 		});
 		return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(NavigableToolbar, {
 			focusEditorOnEscape: true,
@@ -93285,58 +93393,13 @@ If there's a particular need for this, please submit a feature request at https:
 			focusOnMount,
 			__experimentalInitialIndex,
 			__experimentalOnIndexChange,
-			children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)("div", {
-				className: innerClasses,
-				children: [
-					showParentSelector && !isMultiToolbar && isLargeViewport && /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(BlockParentSelector, {}),
-					(shouldShowVisualToolbar || isMultiToolbar || isPlaceholder) && /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("div", {
-						ref: nodeRef,
-						...showHoveredOrFocusedGestures,
-						children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(import__wp_global_wp$27.ToolbarGroup, {
-							className: "block-editor-block-toolbar__block-controls",
-							children: [
-								/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(BlockToolbarIcon, {
-									clientIds: blockClientIds,
-									isSynced
-								}),
-								!isPlaceholder && isDefaultEditingMode && showBlockVisibilityButton && /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(BlockVisibilityViewportToolbar, { clientIds: blockClientIds }),
-								!isPlaceholder && !isMultiToolbar && isDefaultEditingMode && showLockButtons && /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(BlockLockToolbar, { clientId: blockClientId }),
-								/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(BlockMover, {
-									clientIds: blockClientIds,
-									hideDragHandle
-								})
-							]
-						})
-					}),
-					!hasContentOnlyLocking && shouldShowVisualToolbar && isMultiToolbar && showGroupButtons && /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(BlockGroupToolbar, {}),
-					!isPlaceholder && !isMultiToolbar && canEdit && /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(EditSectionButton, { clientId: blockClientIds[0] }),
-					showShuffleButton && /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(ChangeDesign, { clientId: blockClientIds[0] }),
-					showSwitchSectionStyleButton && /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(SwitchSectionStyle, { clientId: blockClientIds[0] }),
-					!isPlaceholder && shouldShowVisualToolbar && /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(import__wp_global_ReactJSXRuntime.Fragment, { children: [!isSectionContainer && /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(import__wp_global_ReactJSXRuntime.Fragment, { children: [showSlots && /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(import__wp_global_ReactJSXRuntime.Fragment, { children: [
-						/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(BlockControls.Slot, {
-							group: "parent",
-							className: "block-editor-block-toolbar__slot"
-						}),
-						/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(BlockControls.Slot, {
-							group: "block",
-							className: "block-editor-block-toolbar__slot"
-						}),
-						/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(BlockControls.Slot, { className: "block-editor-block-toolbar__slot" }),
-						/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(BlockControls.Slot, {
-							group: "inline",
-							className: "block-editor-block-toolbar__slot"
-						})
-					] }), showStyleStateSlot && /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(BlockControls.Slot, {
-						group: "style-state",
-						className: "block-editor-block-toolbar__slot"
-					})] }), showSlots && /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(import__wp_global_ReactJSXRuntime.Fragment, { children: [/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(BlockControls.Slot, {
-						group: "other",
-						className: "block-editor-block-toolbar__slot"
-					}), /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(__unstableBlockToolbarLastItem.Slot, {})] })] }),
-					/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(BlockEditVisuallyButton, { clientIds: blockClientIds }),
-					/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(BlockSettingsMenu, { clientIds: blockClientIds })
-				]
-			})
+			children: isFloating ? /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(Stack, {
+				direction: "row",
+				gap: "sm",
+				align: "flex-start",
+				className: "block-editor-block-contextual-toolbar__stack",
+				children: [parentSelector, toolbar]
+			}) : toolbar
 		}, toolbarKey);
 	}
 	/**
@@ -93385,9 +93448,11 @@ If there's a particular need for this, please submit a feature request at https:
 		const selectedElement = useBlockElement(clientId);
 		const rotatedAncestorElement = selectedElement ? getOutermostRotatedAncestorBlock(selectedElement) : void 0;
 		const topEdgeClientId = rotatedAncestorElement ? getBlockClientId(rotatedAncestorElement) : void 0;
+		const toolbarRef = (0, import__wp_global_wp$29.useRef)(null);
 		const popoverProps = useBlockToolbarPopoverProps({
 			contentElement: __unstableContentRef?.current,
-			clientId: clientIdToPositionOver
+			clientId: clientIdToPositionOver,
+			toolbarRef
 		});
 		return !isTyping && /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(PrivateBlockPopover, {
 			clientId: clientIdToPositionOver,
@@ -93403,7 +93468,8 @@ If there's a particular need for this, please submit a feature request at https:
 				__experimentalOnIndexChange: (index) => {
 					initialToolbarItemIndexRef.current = index;
 				},
-				variant: "toolbar"
+				isFloating: true,
+				toolbarRef
 			})
 		});
 	}
