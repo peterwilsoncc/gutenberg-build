@@ -54605,6 +54605,7 @@ function InputWidget({ filter, view, onChangeView, fields }) {
 		if ((0, import_es6.default)(nextValue, currentValue)) return;
 		onChangeView({
 			...view,
+			page: 1,
 			filters: (view.filters ?? []).map((_filter) => _filter.field === filter.field ? {
 				..._filter,
 				operator: currentFilter.operator || filter.operators[0],
