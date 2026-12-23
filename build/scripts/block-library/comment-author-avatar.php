@@ -42,7 +42,7 @@ function gutenberg_render_block_core_comment_author_avatar( $attributes, $conten
 		array(
 			'height'     => $height,
 			'width'      => $width,
-			'extra_attr' => sprintf( 'style="%s"', $styles ),
+			'extra_attr' => sprintf( 'style="%s"', esc_attr( $styles ) ),
 			'class'      => $classes,
 		)
 	);
