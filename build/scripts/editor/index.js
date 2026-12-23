@@ -63395,6 +63395,7 @@ Icon: ButtonIcon });
 	function FieldItem({ field, isVisible, onToggleVisibility }) {
 		return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$14.__experimentalItem, {
 			onClick: field.enableHiding ? onToggleVisibility : void 0,
+			"aria-pressed": field.enableHiding ? isVisible : void 0,
 			children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(Stack, {
 				direction: "row",
 				gap: "sm",
