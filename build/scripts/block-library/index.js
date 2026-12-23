@@ -61695,7 +61695,8 @@ Icon: ButtonIcon });
 						type: postType,
 						title: (0, import__wp_global_wp$16.decodeEntities)(savedRecord.title.rendered),
 						url: savedRecord.link,
-						kind: "post-type"
+						kind: "post-type",
+						status: savedRecord.status
 					};
 					createSuccessNotice((0, import__wp_global_wp$20.sprintf)(
 						/** translators: %s: the name of the new page being created. */
@@ -61854,7 +61855,13 @@ Icon: ButtonIcon });
 			badges,
 			entityRecord
 		]);
+		const { getBlockRootClientId, getClientIdsOfDescendants, getBlockName, getBlockAttributes } = (0, import__wp_global_wp$24.useSelect)(import__wp_global_wp$27.store);
 		const handlePageCreated = (pageLink) => {
+			const parentClientId = getBlockRootClientId(clientId);
+			if (pageLink.status === "publish" && !!parentClientId && getBlockName(parentClientId) === "core/navigation" && getClientIdsOfDescendants(parentClientId).some((descendantId) => getBlockName(descendantId) === "core/page-list" && !getBlockAttributes(descendantId)?.parentPageID)) {
+				props.onClose?.();
+				return;
+			}
 			props.onChange(pageLink);
 			setAddingPage(false);
 			setShouldFocusPane(true);
