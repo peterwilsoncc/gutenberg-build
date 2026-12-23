@@ -60718,7 +60718,7 @@ Icon: ButtonIcon });
 	}
 	function useClipboardHandler$1() {
 		const registry = (0, import__wp_global_wp$21.useRegistry)();
-		const { getBlocksByClientId, getSelectedBlockClientIds, hasMultiSelection, getSettings, getBlockName, __unstableIsFullySelected, __unstableIsSelectionCollapsed, __unstableIsSelectionMergeable, __unstableGetSelectedBlocksWithPartialSelection, canInsertBlockType, getBlockRootClientId, getBlockAttributes, getSelectionStart } = (0, import__wp_global_wp$21.useSelect)(store);
+		const { getBlocksByClientId, getSelectedBlockClientIds, hasMultiSelection, getSettings, getBlockName, __unstableIsFullySelected, __unstableIsSelectionCollapsed, __unstableIsSelectionMergeable, __unstableGetSelectedBlocksWithPartialSelection, canInsertBlockType, canRemoveBlocks, getBlockRootClientId, getBlockAttributes, getSelectionStart } = (0, import__wp_global_wp$21.useSelect)(store);
 		const { flashBlock, removeBlocks, replaceBlocks, __unstableDeleteSelection, __unstableExpandSelection, __unstableSplitSelection, selectionChange } = (0, import__wp_global_wp$21.useDispatch)(store);
 		const notifyCopy = useNotifyCopy();
 		return (0, import__wp_global_wp$20.useRefEffect)((node) => {
@@ -60753,6 +60753,7 @@ Icon: ButtonIcon });
 				const shouldHandleWholeBlocks = __unstableIsSelectionCollapsed() || __unstableIsFullySelected() || isWholeSingleBlockCopy;
 				const expandSelectionIsNeeded = !shouldHandleWholeBlocks && !isSelectionMergeable;
 				event.preventDefault();
+				if (event.type === "cut" && !canRemoveBlocks(selectedBlockClientIds)) return;
 				if (selectedBlockClientIds.length === 1) flashBlock(selectedBlockClientIds[0]);
 				if (expandSelectionIsNeeded) __unstableExpandSelection();
 				else {
@@ -96027,12 +96028,12 @@ If there's a particular need for this, please submit a feature request at https:
 				return selectedBlockClientIds.includes(clientId) ? selectedBlockClientIds : [clientId];
 			}
 			function handleCopyCut(event, selectedBlockClientIds) {
+				if (event.type === "cut" && !canRemoveBlocks(selectedBlockClientIds)) return;
 				if (selectedBlockClientIds.length === 1) flashBlock(selectedBlockClientIds[0]);
 				notifyCopy(event.type, selectedBlockClientIds);
 				const blocks = getBlocksByClientId(selectedBlockClientIds);
 				setClipboardBlocks(event, blocks, registry);
 				if (event.type === "cut") {
-					if (!canRemoveBlocks(selectedBlockClientIds)) return;
 					const [firstBlockClientId] = selectedBlockClientIds;
 					const hadSelection = getSelectedBlockClientIds().length > 0;
 					let blockToFocus = getPreviousBlockClientId(firstBlockClientId) ?? getBlockRootClientId(firstBlockClientId);
