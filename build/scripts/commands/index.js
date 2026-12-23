@@ -3510,15 +3510,14 @@
 			if (paletteIsOpen) close();
 			else open();
 		}));
-		const closeAndReset = () => {
-			setSearch("");
-			close();
-		};
+		(0, import__wp_global_wp$8.useEffect)(() => {
+			if (!paletteIsOpen) setSearch("");
+		}, [paletteIsOpen]);
 		if (!paletteIsOpen) return null;
 		return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$1.Modal, {
 			className: "commands-command-menu",
 			overlayClassName: "commands-command-menu__overlay",
-			onRequestClose: closeAndReset,
+			onRequestClose: close,
 			__experimentalHideHeader: true,
 			size: "medium",
 			contentLabel: (0, import__wp_global_wp.__)("Command palette"),
