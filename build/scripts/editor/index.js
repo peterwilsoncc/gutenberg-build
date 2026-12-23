@@ -99597,7 +99597,7 @@ If there's a particular need for this, please submit a feature request at https:
 			return {
 				blockPatterns: settings.__experimentalAdditionalBlockPatterns ?? settings.__experimentalBlockPatterns,
 				restBlockPatterns: select(import__wp_global_wp$26.store).getBlockPatterns(),
-				currentThemeStylesheet: select(import__wp_global_wp$26.store).getCurrentTheme().stylesheet
+				currentThemeStylesheet: select(import__wp_global_wp$26.store).getCurrentTheme()?.stylesheet
 			};
 		}, []);
 		return (0, import__wp_global_wp$29.useMemo)(() => {
@@ -99638,7 +99638,7 @@ If there's a particular need for this, please submit a feature request at https:
 				patterns: getBlockPatterns()
 			};
 		}, []);
-		const currentThemeStylesheet = (0, import__wp_global_wp$34.useSelect)((select) => select(import__wp_global_wp$26.store).getCurrentTheme().stylesheet);
+		const currentThemeStylesheet = (0, import__wp_global_wp$34.useSelect)((select) => select(import__wp_global_wp$26.store).getCurrentTheme()?.stylesheet);
 		return (0, import__wp_global_wp$29.useMemo)(() => {
 			return [{
 				name: "fallback",
