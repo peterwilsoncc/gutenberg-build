@@ -353,7 +353,7 @@
   stroke: currentColor;
 }
 
-button.wp-block-navigation-item__content {
+:where(button).wp-block-navigation-item__content {
   background-color: transparent;
   border: none;
   color: currentColor;
