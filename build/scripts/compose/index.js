@@ -1329,7 +1329,7 @@
 	* ```
 	*/
 	function useDisabled({ isDisabled: isDisabledProp = false } = {}) {
-		return useRefEffect((node) => {
+		const ref = useRefEffect((node) => {
 			if (isDisabledProp) return;
 			const defaultView = node?.ownerDocument?.defaultView;
 			if (!defaultView) return;
@@ -1357,6 +1357,10 @@
 				updates.forEach((update) => update());
 			};
 		}, [isDisabledProp]);
+		(0, import__wp_global_wp$5.useInsertionEffect)(() => () => {
+			ref(null);
+		}, [ref]);
+		return ref;
 	}
 
 // packages/compose/build-module/hooks/use-event/index.mjs
