@@ -49692,6 +49692,7 @@ VisualLabel });
 						maxHeight: `${Math.max(0, sizeProps.availableHeight)}px`,
 						overflow: "auto"
 					});
+					firstElementChild.style.scrollbarGutter = firstElementChild.scrollHeight > firstElementChild.clientHeight ? "stable" : "";
 				}
 			}),
 			shift$1 && shift({
