@@ -76451,6 +76451,7 @@ Icon: ButtonIcon });
 		const instanceId = (0, import__wp_global_wp$29.useInstanceId)(QueryContent);
 		const blockProps = (0, import__wp_global_wp$27.useBlockProps)();
 		const innerBlocksProps = (0, import__wp_global_wp$27.useInnerBlocksProps)(blockProps);
+		const isSectionBlock = (0, import__wp_global_wp$24.useSelect)((select) => unlock$1(select(import__wp_global_wp$27.store)).isSectionBlock(clientId), [clientId]);
 		const { postsPerPage } = (0, import__wp_global_wp$24.useSelect)((select) => {
 			const { getSettings } = select(import__wp_global_wp$27.store);
 			const { getEntityRecord, getEntityRecordEdits, canUser } = select(import__wp_global_wp$28.store);
@@ -76524,15 +76525,18 @@ Icon: ButtonIcon });
 				attributes,
 				hasInnerBlocks: true
 			}),
-			/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$27.InspectorControls, { children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(QueryInspectorControls, {
-				name,
-				attributes,
-				setQuery: updateQuery,
-				setAttributes,
-				clientId,
-				isSingular,
-				shouldExcludeCurrentPost
-			}) }),
+			/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$27.InspectorControls, {
+				group: isSectionBlock ? "content" : "default",
+				children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(QueryInspectorControls, {
+					name,
+					attributes,
+					setQuery: updateQuery,
+					setAttributes,
+					clientId,
+					isSingular,
+					shouldExcludeCurrentPost
+				})
+			}),
 			/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(import__wp_global_wp$27.InspectorControls, {
 				group: "advanced",
 				children: [/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(HTMLElementControl$2, {
