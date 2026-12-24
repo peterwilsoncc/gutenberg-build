@@ -64702,14 +64702,12 @@ VisualLabel });
 				label: (0, import__wp_global_wp$14.__)("Left"),
 				"aria-label": (0, import__wp_global_wp$14.__)("Focal point left position"),
 				value: [valueX, "%"].join(""),
-				onChange: ((next) => handleChange(next, "x")),
-				dragDirection: "e"
+				onChange: ((next) => handleChange(next, "x"))
 			}), /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(FocalPointUnitControl, {
 				label: (0, import__wp_global_wp$14.__)("Top"),
 				"aria-label": (0, import__wp_global_wp$14.__)("Focal point top position"),
 				value: [valueY, "%"].join(""),
-				onChange: ((next) => handleChange(next, "y")),
-				dragDirection: "s"
+				onChange: ((next) => handleChange(next, "y"))
 			})]
 		});
 	}
