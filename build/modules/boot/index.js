@@ -9969,8 +9969,10 @@ function DropdownItem({ className, id, icon, children, isExpanded, onToggle }) {
 	const items = (0, import__wp_global_wp$12.useSelect)((select) => select(STORE_NAME).getMenuItems(), []).filter((item) => item.parent === id);
 	const disableMotion = (0, import__wp_global_wp$10.useReducedMotion)();
 	return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)("div", {
+		role: "listitem",
 		className: style_module_default$6.dropdown,
 		children: [/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$13.__experimentalItem, {
+			role: "none",
 			className: clsx(style_module_default$7.item, className),
 			onClick: (e) => {
 				e.preventDefault();
@@ -9994,6 +9996,7 @@ function DropdownItem({ className, id, icon, children, isExpanded, onToggle }) {
 		}), /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$13.__unstableAnimatePresence, {
 			initial: false,
 			children: isExpanded && /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$13.__unstableMotion.div, {
+				role: "list",
 				initial: { height: 0 },
 				animate: { height: "auto" },
 				exit: { height: 0 },
@@ -10352,32 +10355,29 @@ function Navigation() {
 		animationDirection: animationDirection || void 0,
 		navigationKey,
 		onNavigate: handleNavigate,
-		content: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("div", {
-			role: "list",
-			children: items.map((item) => {
-				if (item.parent_type === "dropdown") return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(DropdownItem, {
-					id: item.id,
-					icon: item.icon,
-					shouldShowPlaceholder: hasRealIcons,
-					isExpanded: parentDropdownId === item.id,
-					onToggle: () => handleDropdownToggle(item.id),
-					children: item.label
-				}, item.id);
-				if (item.parent_type === "drilldown") return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(DrilldownItem, {
-					id: item.id,
-					icon: item.icon,
-					shouldShowPlaceholder: hasRealIcons,
-					onNavigate: handleNavigate,
-					children: item.label
-				}, item.id);
-				return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(NavigationItem, {
-					to: item.to,
-					icon: item.icon,
-					shouldShowPlaceholder: hasRealIcons,
-					children: item.label
-				}, item.id);
-			})
-		})
+		content: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$13.__experimentalItemGroup, { children: items.map((item) => {
+			if (item.parent_type === "dropdown") return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(DropdownItem, {
+				id: item.id,
+				icon: item.icon,
+				shouldShowPlaceholder: hasRealIcons,
+				isExpanded: parentDropdownId === item.id,
+				onToggle: () => handleDropdownToggle(item.id),
+				children: item.label
+			}, item.id);
+			if (item.parent_type === "drilldown") return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(DrilldownItem, {
+				id: item.id,
+				icon: item.icon,
+				shouldShowPlaceholder: hasRealIcons,
+				onNavigate: handleNavigate,
+				children: item.label
+			}, item.id);
+			return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(NavigationItem, {
+				to: item.to,
+				icon: item.icon,
+				shouldShowPlaceholder: hasRealIcons,
+				children: item.label
+			}, item.id);
+		}) })
 	});
 }
 
