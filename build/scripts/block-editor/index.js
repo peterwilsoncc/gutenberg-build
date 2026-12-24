@@ -88989,7 +88989,7 @@ If there's a particular need for this, please submit a feature request at https:
 	const STICKY_OPTION = {
 		value: "sticky",
 		label: (0, import__wp_global_wp$26._x)("Sticky", "Name for the value of the CSS position property"),
-		description: (0, import__wp_global_wp$26.__)("The block will stick to the top of the window instead of scrolling.")
+		description: (0, import__wp_global_wp$26.__)("The block will stick to the edge of the window instead of scrolling.")
 	};
 	const FIXED_OPTION = {
 		value: "fixed",
@@ -89189,6 +89189,14 @@ If there's a particular need for this, please submit a feature request at https:
 	function PositionPanelPure({ style = {}, clientId, name: blockName, setAttributes }) {
 		const allowFixed = hasFixedPositionSupport(blockName);
 		const allowSticky = hasStickyPositionSupport(blockName);
+		const [spacingUnits] = useSettings("spacing.units");
+		const units = (0, import__wp_global_wp$27.__experimentalUseCustomUnits)({ availableUnits: spacingUnits || [
+			"%",
+			"px",
+			"em",
+			"rem",
+			"vw"
+		] });
 		const { firstParentClientId, selectedState } = (0, import__wp_global_wp$21.useSelect)((select) => {
 			const { getBlockParents } = select(store);
 			const { getSelectedBlockStyleState } = unlock$1(select(store));
@@ -89219,13 +89227,18 @@ If there's a particular need for this, please submit a feature request at https:
 		]);
 		const onChangeType = (next) => {
 			const placementValue = "0px";
+			const isPositioned = next === "sticky" || next === "fixed";
 			if (isViewportState) {
+				const needsEdge = isPositioned && style?.position?.top === void 0 && style?.position?.bottom === void 0;
 				const newStateStyle = {
 					...stateStyle,
 					position: {
 						...stateStyle?.position,
 						type: next,
-						top: next === "sticky" || next === "fixed" ? placementValue : void 0
+						top: needsEdge ? placementValue : void 0,
+						right: void 0,
+						bottom: needsEdge ? "auto" : void 0,
+						left: void 0
 					}
 				};
 				setAttributes({ style: setStyleForState(style, selectedState, newStateStyle) });
@@ -89236,24 +89249,77 @@ If there's a particular need for this, please submit a feature request at https:
 				position: {
 					...style?.position,
 					type: next,
-					top: next === "sticky" || next === "fixed" ? placementValue : void 0
+					top: isPositioned ? placementValue : void 0,
+					right: void 0,
+					bottom: void 0,
+					left: void 0
 				}
 			};
 			setAttributes({ style: cleanEmptyObject(newStyle) });
 		};
 		const selectedOption = value ? options.find((option) => option.value === value) || DEFAULT_OPTION : DEFAULT_OPTION;
+		const isSticky = value === STICKY_OPTION.value;
+		const position = isViewportState ? {
+			...style?.position,
+			...stateStyle?.position
+		} : style?.position;
+		const isEdgeSet = (side) => side !== void 0 && side !== "auto";
+		const stickyEdge = !isEdgeSet(position?.top) && isEdgeSet(position?.bottom) ? "bottom" : "top";
+		const offset = isEdgeSet(position?.[stickyEdge]) ? position?.[stickyEdge] : void 0;
+		const resetOffset = String(isViewportState && style?.position?.[stickyEdge] || "0px");
+		const setStickyOffset = (edge, next) => {
+			const other = isViewportState ? "auto" : void 0;
+			const source = isViewportState ? stateStyle : style;
+			const newStyle = {
+				...source,
+				position: {
+					...source?.position,
+					top: other,
+					bottom: other,
+					[edge]: next
+				}
+			};
+			setAttributes({ style: isViewportState ? setStyleForState(style, selectedState, newStyle) : cleanEmptyObject(newStyle) });
+		};
 		return options.length > 1 ? /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(InspectorControls, {
 			group: "position",
-			children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(SelectControl$2, {
-				label: (0, import__wp_global_wp$26.__)("Position"),
-				hideLabelFromVision: true,
-				description: stickyHelpText,
-				popupWidth: "anchor",
-				items: options,
-				value: selectedOption,
-				onValueChange: (selectedItem) => {
-					onChangeType(selectedItem.value === DEFAULT_OPTION.value ? "" : selectedItem.value);
-				}
+			children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(Stack, {
+				direction: "column",
+				gap: "lg",
+				children: [/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(SelectControl$2, {
+					label: (0, import__wp_global_wp$26.__)("Position"),
+					hideLabelFromVision: true,
+					description: stickyHelpText,
+					popupWidth: "anchor",
+					items: options,
+					value: selectedOption,
+					onValueChange: (selectedItem) => {
+						if (!selectedItem) return;
+						onChangeType(selectedItem.value === DEFAULT_OPTION.value ? "" : selectedItem.value);
+					}
+				}), isSticky && /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(import__wp_global_ReactJSXRuntime.Fragment, { children: [/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(import__wp_global_wp$27.__experimentalToggleGroupControl, {
+					isBlock: true,
+					label: (0, import__wp_global_wp$26.__)("Stick to"),
+					value: stickyEdge,
+					onChange: (edge) => setStickyOffset(edge, String(offset ?? "0px")),
+					children: [/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$27.__experimentalToggleGroupControlOption, {
+						value: "top",
+						label: (0, import__wp_global_wp$26._x)("Top", "Block position edge")
+					}), /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$27.__experimentalToggleGroupControlOption, {
+						value: "bottom",
+						label: (0, import__wp_global_wp$26._x)("Bottom", "Block position edge")
+					})]
+				}), /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$27.__experimentalToolsPanelItem, {
+					label: (0, import__wp_global_wp$26.__)("Position offset"),
+					hasValue: () => offset !== void 0 && String(offset) !== resetOffset,
+					onDeselect: () => setStickyOffset(stickyEdge, resetOffset),
+					children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$27.__experimentalUnitControl, {
+						label: (0, import__wp_global_wp$26.__)("Position offset"),
+						value: offset,
+						units,
+						onChange: (next) => setStickyOffset(stickyEdge, Number.isNaN(parseFloat(next ?? "")) ? "0px" : next)
+					})
+				})] })]
 			})
 		}) : null;
 	}
@@ -105613,7 +105679,7 @@ If there's a particular need for this, please submit a feature request at https:
 				label: (0, import__wp_global_wp$26.__)("Position"),
 				hasValue: () => hasPositionAttribute,
 				onDeselect: resetPosition,
-				children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(InspectorControls.Slot, { group: "position" })
+				children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(BlockSupportSlotContainer, { Slot: groups.position.Slot })
 			})
 		});
 	};
