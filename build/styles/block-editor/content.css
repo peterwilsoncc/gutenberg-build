@@ -718,6 +718,7 @@ body.admin-color-fresh {
   text-shadow: none;
   margin-block-start: 0;
   margin-block-end: 0;
+  padding-inline-end: 32px;
 }
 .block-editor-default-block-appender .components-drop-zone__content-icon {
   display: none;
@@ -745,7 +746,7 @@ body.admin-color-fresh {
 .block-editor-default-block-appender .block-editor-inserter {
   position: absolute;
   top: 0;
-  right: 0;
+  inset-inline-end: 0;
   line-height: 0;
 }
 .block-editor-default-block-appender .block-editor-inserter:disabled {
