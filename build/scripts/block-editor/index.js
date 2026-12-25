@@ -22404,7 +22404,7 @@
 			}
 		};
 	};
-	function isRTL$26(element) {
+	function isRTL$28(element) {
 		return getComputedStyle$1(element).direction === "rtl";
 	}
 	const platform = {
@@ -22417,7 +22417,7 @@
 		getDimensions,
 		getScale: getScale$1,
 		isElement: isElement$1,
-		isRTL: isRTL$26
+		isRTL: isRTL$28
 	};
 	function rectsAreEqual$1(a, b) {
 		return a.x === b.x && a.y === b.y && a.width === b.width && a.height === b.height;
@@ -92968,7 +92968,7 @@ If there's a particular need for this, please submit a feature request at https:
 					event.preventDefault();
 					setShowTransforms(!showTransforms);
 				},
-				icon: chevron_right_default,
+				icon: (0, import__wp_global_wp$26.isRTL)() ? chevron_left_default : chevron_right_default,
 				children: (0, import__wp_global_wp$26.__)("Patterns")
 			})]
 		});
@@ -110925,11 +110925,11 @@ If there's a particular need for this, please submit a feature request at https:
 			children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(import__wp_global_wp$27.Flex, { children: [
 				/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$27.FlexItem, { children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(block_icon_default, { icon: blockInformation?.icon }) }),
 				/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$27.FlexBlock, {
-					style: { textAlign: "left" },
+					style: { textAlign: "start" },
 					children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$27.__experimentalTruncate, { children: blockTitle })
 				}),
 				canNavigateToListView && /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$27.FlexItem, { children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(icon_default, {
-					icon: chevron_right_default,
+					icon: (0, import__wp_global_wp$26.isRTL)() ? chevron_left_default : chevron_right_default,
 					size: 24
 				}) })
 			] })
