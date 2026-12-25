@@ -85789,7 +85789,7 @@ If there's a particular need for this, please submit a feature request at https:
 // packages/editor/build-module/components/post-featured-image/index.mjs
 	const ALLOWED_MEDIA_TYPES = ["image"];
 	const DEFAULT_FEATURE_IMAGE_LABEL = (0, import__wp_global_wp$30.__)("Featured image");
-	const DEFAULT_SET_FEATURE_IMAGE_LABEL = (0, import__wp_global_wp$30.__)("Add a featured image");
+	const DEFAULT_SET_FEATURE_IMAGE_LABEL = (0, import__wp_global_wp$30.__)("Set featured image");
 	const instructions = /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("p", { children: (0, import__wp_global_wp$30.__)("To edit the featured image, you need permission to upload media.") });
 	function getMediaDetails(media, postId) {
 		if (!media) return {};
