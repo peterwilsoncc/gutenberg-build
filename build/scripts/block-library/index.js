@@ -32585,13 +32585,19 @@ Icon: ButtonIcon });
 	});
 
 // packages/block-library/build-module/freeform/convert-to-blocks-button.mjs
+	const { getInsertableBlocks } = unlock$1(import__wp_global_wp$22.privateApis);
 	const ConvertToBlocksButton = ({ clientId }) => {
 		const { replaceBlocks } = (0, import__wp_global_wp$24.useDispatch)(import__wp_global_wp$27.store);
 		const block = (0, import__wp_global_wp$24.useSelect)((select) => {
 			return select(import__wp_global_wp$27.store).getBlock(clientId);
 		}, [clientId]);
+		const { canInsertBlockType, getBlockName, getBlockRootClientId } = (0, import__wp_global_wp$24.useSelect)(import__wp_global_wp$27.store);
 		return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$21.ToolbarButton, {
-			onClick: () => replaceBlocks(block.clientId, (0, import__wp_global_wp$22.rawHandler)({ HTML: (0, import__wp_global_wp$22.serialize)(block) })),
+			onClick: () => {
+				const rootClientId = getBlockRootClientId(clientId);
+				const blocks = getInsertableBlocks((0, import__wp_global_wp$22.rawHandler)({ HTML: (0, import__wp_global_wp$22.serialize)(block) }), getBlockName(rootClientId), ({ name }) => canInsertBlockType(name, rootClientId));
+				if (blocks) replaceBlocks(block.clientId, blocks);
+			},
 			children: (0, import__wp_global_wp$20.__)("Convert to blocks")
 		});
 	};

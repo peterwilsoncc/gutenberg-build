@@ -58,7 +58,8 @@
 		"@wordpress/global-styles-ui",
 		"@wordpress/ui",
 		"@wordpress/views",
-		"@wordpress/widget-dashboard"
+		"@wordpress/widget-dashboard",
+		"@wordpress/widgets"
 	];
 	const requiredConsent = "I acknowledge private features are not for use in themes or plugins and doing so will break in the next version of WordPress.";
 	/**

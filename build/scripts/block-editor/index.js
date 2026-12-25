@@ -8213,8 +8213,8 @@
 	const { lock, unlock } = (0, import__wp_global_wp$25.__dangerousOptInToUnstableAPIsOnlyForCoreModules)("I acknowledge private features are not for use in themes or plugins and doing so will break in the next version of WordPress.", "@wordpress/global-styles-engine");
 
 // packages/global-styles-engine/build-module/private-apis.mjs
-	const privateApis$32 = {};
-	lock(privateApis$32, {
+	const privateApis$35 = {};
+	lock(privateApis$35, {
 		getResponsiveMediaQueries: getResponsiveMediaQueries$5,
 		getViewportBreakpoints: getViewportBreakpoints$5,
 		getViewportBreakpointValueInPixels,
@@ -8472,7 +8472,7 @@
 		shouldRenderBlockListView: () => shouldRenderBlockListView
 	}, 1);
 	const { isContentBlock: isContentBlock$2, editableRootKey: editableRootKey$1 } = unlock$1(import__wp_global_wp$24.privateApis);
-	const { getViewportBreakpoints: getViewportBreakpoints$4 } = unlock$1(privateApis$32);
+	const { getViewportBreakpoints: getViewportBreakpoints$4 } = unlock$1(privateApis$35);
 	/**
 	* Checks whether the current multi-selection is stored as a list of block client IDs
 	* instead of being derived from the selection start and end.
@@ -52803,6 +52803,7 @@ Icon: ButtonIcon });
 	}
 
 // packages/block-editor/build-module/components/block-list/block-invalid-warning.mjs
+	const { getInsertableBlocks: getInsertableBlocks$2 } = unlock$1(import__wp_global_wp$24.privateApis);
 	const blockToBlocks = (block) => (0, import__wp_global_wp$24.rawHandler)({ HTML: block.originalContent });
 	function BlockInvalidWarning({ clientId }) {
 		const { block, canInsertHTMLBlock } = (0, import__wp_global_wp$21.useSelect)((select) => {
@@ -52813,6 +52814,7 @@ Icon: ButtonIcon });
 				canInsertHTMLBlock: canInsertBlockType("core/html", rootClientId)
 			};
 		}, [clientId]);
+		const { canInsertBlockType, getBlockName, getBlockRootClientId } = (0, import__wp_global_wp$21.useSelect)(store);
 		const { replaceBlock } = (0, import__wp_global_wp$21.useDispatch)(store);
 		const [compare, setCompare] = (0, import__wp_global_wp$29.useState)(false);
 		const onCompareClose = (0, import__wp_global_wp$29.useCallback)(() => setCompare(false), []);
@@ -52822,14 +52824,21 @@ Icon: ButtonIcon });
 				return replaceBlock(block.clientId, htmlBlock);
 			},
 			toBlocks() {
-				const newBlocks = blockToBlocks(block);
-				return replaceBlock(block.clientId, newBlocks);
+				const rootClientId = getBlockRootClientId(block.clientId);
+				const newBlocks = getInsertableBlocks$2(blockToBlocks(block), getBlockName(rootClientId), ({ name }) => canInsertBlockType(name, rootClientId));
+				if (newBlocks) replaceBlock(block.clientId, newBlocks);
 			},
 			toRecoveredBlock() {
 				const recoveredBlock = (0, import__wp_global_wp$24.createBlock)(block.name, block.attributes, block.innerBlocks);
 				return replaceBlock(block.clientId, recoveredBlock);
 			}
-		}), [block, replaceBlock]);
+		}), [
+			block,
+			replaceBlock,
+			canInsertBlockType,
+			getBlockName,
+			getBlockRootClientId
+		]);
 		const secondaryActions = (0, import__wp_global_wp$29.useMemo)(() => [{
 			title: (0, import__wp_global_wp$26._x)(
 				/** translators: Button to fix block content */
@@ -57615,7 +57624,7 @@ Icon: ButtonIcon });
 	}
 
 // packages/block-editor/build-module/components/block-visibility/use-block-visibility.mjs
-	const { getViewportBreakpoints: getViewportBreakpoints$3 } = unlock$1(privateApis$32);
+	const { getViewportBreakpoints: getViewportBreakpoints$3 } = unlock$1(privateApis$35);
 	/**
 	* Returns the viewport the block visibility rules apply to.
 	*
@@ -59252,36 +59261,6 @@ Icon: ButtonIcon });
 		});
 	}
 	/**
-	* Returns the blocks in a form that can be inserted into the parent, switching
-	* the ones that can't be inserted as they are.
-	*
-	* @param blocks     Blocks to insert.
-	* @param parentName Name of the parent block, or null at the root.
-	* @param canInsert  Whether a block can be inserted into the parent.
-	*
-	* @return The insertable blocks, or null if a block has no insertable form.
-	*/
-	function getInsertableBlocks(blocks, parentName, canInsert) {
-		const defaultBlockName = (0, import__wp_global_wp$24.getDefaultBlockName)();
-		const insertableBlocks = [];
-		for (const block of blocks) {
-			if (canInsert(block)) {
-				insertableBlocks.push(block);
-				continue;
-			}
-			const parents = parentName && (block.name === parentName ? [block] : (0, import__wp_global_wp$24.switchToBlockType)(block, parentName));
-			const innerBlocks = parents ? parents.flatMap((parent) => parent.innerBlocks) : [block];
-			if (innerBlocks.every(canInsert)) {
-				insertableBlocks.push(...innerBlocks);
-				continue;
-			}
-			const defaultBlocks = defaultBlockName && (0, import__wp_global_wp$24.switchToBlockType)(block, defaultBlockName);
-			if (!defaultBlocks || !defaultBlocks.every(canInsert)) return null;
-			insertableBlocks.push(...defaultBlocks);
-		}
-		return insertableBlocks;
-	}
-	/**
 	* Given a string of HTML representing serialized blocks, returns the plain
 	* text extracted after stripping the HTML of any tags and fixing line breaks.
 	*
@@ -60717,7 +60696,8 @@ Icon: ButtonIcon });
 	}
 
 // packages/block-editor/build-module/components/writing-flow/use-clipboard-handler.mjs
-/**
+	const { getInsertableBlocks: getInsertableBlocks$1 } = unlock$1(import__wp_global_wp$24.privateApis);
+	/**
 	* Whether the DOM selection entirely spans the content of the given block,
 	* and the block's editable element is the block element itself, like a
 	* heading or a paragraph, not a field within a larger block, like a caption.
@@ -60804,7 +60784,7 @@ Icon: ButtonIcon });
 				if (typeof blocks === "string") return { type: "native" };
 				const rootClientId = getBlockRootClientId(clientId);
 				const rootBlockName = getBlockName(rootClientId);
-				const newBlocks = getInsertableBlocks(blocks, rootBlockName, ({ name }) => canInsertBlockType(name, rootClientId));
+				const newBlocks = getInsertableBlocks$1(blocks, rootBlockName, ({ name }) => canInsertBlockType(name, rootClientId));
 				if (isFullySelected) return newBlocks ? {
 					type: "replace",
 					blocks: newBlocks
@@ -88980,7 +88960,7 @@ If there's a particular need for this, please submit a feature request at https:
 	}
 
 // packages/block-editor/build-module/hooks/position.mjs
-	const { getResponsiveMediaQueries: getResponsiveMediaQueries$4, getViewportBreakpoints: getViewportBreakpoints$2 } = unlock$1(privateApis$32);
+	const { getResponsiveMediaQueries: getResponsiveMediaQueries$4, getViewportBreakpoints: getViewportBreakpoints$2 } = unlock$1(privateApis$35);
 	const POSITION_SUPPORT_KEY = "position";
 	const DEFAULT_OPTION = {
 		value: "__default",
@@ -91165,12 +91145,18 @@ If there's a particular need for this, please submit a feature request at https:
 	const NoteIconSlotFill = (0, import__wp_global_wp$27.createSlotFill)(Symbol("NoteIconSlotFill"));
 
 // packages/block-editor/build-module/components/block-settings-menu/block-html-convert-button.mjs
+	const { getInsertableBlocks } = unlock$1(import__wp_global_wp$24.privateApis);
 	function BlockHTMLConvertButton({ clientId }) {
 		const block = (0, import__wp_global_wp$21.useSelect)((select) => select(store).getBlock(clientId), [clientId]);
+		const { canInsertBlockType, getBlockName, getBlockRootClientId } = (0, import__wp_global_wp$21.useSelect)(store);
 		const { replaceBlocks } = (0, import__wp_global_wp$21.useDispatch)(store);
 		if (!block || block.name !== "core/html") return null;
 		return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$27.MenuItem, {
-			onClick: () => replaceBlocks(clientId, (0, import__wp_global_wp$24.rawHandler)({ HTML: (0, import__wp_global_wp$24.getBlockContent)(block) })),
+			onClick: () => {
+				const rootClientId = getBlockRootClientId(clientId);
+				const blocks = getInsertableBlocks((0, import__wp_global_wp$24.rawHandler)({ HTML: (0, import__wp_global_wp$24.getBlockContent)(block) }), getBlockName(rootClientId), ({ name }) => canInsertBlockType(name, rootClientId));
+				if (blocks) replaceBlocks(clientId, blocks);
+			},
 			children: (0, import__wp_global_wp$26.__)("Convert to Blocks")
 		});
 	}
@@ -91655,7 +91641,7 @@ If there's a particular need for this, please submit a feature request at https:
 	}
 
 // packages/block-editor/build-module/components/block-visibility/utils.mjs
-	const { getViewportBreakpoints: getViewportBreakpoints$1 } = unlock$1(privateApis$32);
+	const { getViewportBreakpoints: getViewportBreakpoints$1 } = unlock$1(privateApis$35);
 	function getBlockVisibilityViewportEntries(viewportSettings) {
 		const breakpoints = getViewportBreakpoints$1(viewportSettings);
 		return BLOCK_VISIBILITY_VIEWPORT_ENTRIES.filter(([viewport]) => (viewport !== BLOCK_VISIBILITY_VIEWPORTS.tablet.key || breakpoints.tablet !== void 0) && (viewport !== BLOCK_VISIBILITY_VIEWPORTS.mobile.key || breakpoints.mobile !== void 0));
@@ -92497,7 +92483,7 @@ If there's a particular need for this, please submit a feature request at https:
 	}
 
 // packages/block-editor/build-module/components/block-toolbar/switch-section-style.mjs
-	const { getVariationStyle: getVariationStyle$1 } = unlock$1(privateApis$32);
+	const { getVariationStyle: getVariationStyle$1 } = unlock$1(privateApis$35);
 	const styleIcon = /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(import__wp_global_wp$27.SVG, {
 		viewBox: "0 0 24 24",
 		xmlns: "http://www.w3.org/2000/svg",
@@ -106457,7 +106443,7 @@ If there's a particular need for this, please submit a feature request at https:
 	}
 
 // packages/block-editor/build-module/hooks/block-style-variation.mjs
-	const { getVariationStyle, transformToStylesWithTextClipBase } = unlock$1(privateApis$32);
+	const { getVariationStyle, transformToStylesWithTextClipBase } = unlock$1(privateApis$35);
 	const VARIATION_PREFIX$1 = "is-style-";
 	function getVariationMatches(className) {
 		if (!className) return [];
@@ -106612,7 +106598,7 @@ If there's a particular need for this, please submit a feature request at https:
 	};
 
 // packages/block-editor/build-module/components/global-styles/inherited-value-context.mjs
-	const { resolveStyle } = unlock$1(privateApis$32);
+	const { resolveStyle } = unlock$1(privateApis$35);
 	/**
 	* Reads the Global Styles payload and returns it as a `GlobalStylesConfig`
 	* (`{ styles, _links }`), the shape `resolveStyle` expects. `_links` carries
@@ -111305,7 +111291,7 @@ If there's a particular need for this, please submit a feature request at https:
 	}
 
 // packages/block-editor/build-module/hooks/states.mjs
-	const { getViewportBreakpoints } = unlock$1(privateApis$32);
+	const { getViewportBreakpoints } = unlock$1(privateApis$35);
 	const PSEUDO_STATE_LABELS = {
 		":hover": (0, import__wp_global_wp$26._x)("Hover", "Name for the CSS pseudo-class selector"),
 		":focus": (0, import__wp_global_wp$26._x)("Focus", "Name for the CSS pseudo-class selector"),
@@ -115468,7 +115454,7 @@ If there's a particular need for this, please submit a feature request at https:
 	(0, import__wp_global_wp$18.addFilter)("blocks.registerBlockType", "core/border/addAttributes", addAttributes$1);
 
 // packages/block-editor/build-module/hooks/use-transform-props.mjs
-	const { isZeroRotation } = unlock$1(privateApis$32);
+	const { isZeroRotation } = unlock$1(privateApis$35);
 	/**
 	* Provides the class name and inline styles for a block's transform support
 	* attributes.
@@ -115881,7 +115867,7 @@ If there's a particular need for this, please submit a feature request at https:
 	}
 
 // packages/block-editor/build-module/hooks/style.mjs
-	const { getResponsiveMediaQueries: getResponsiveMediaQueries$3 } = unlock$1(privateApis$32);
+	const { getResponsiveMediaQueries: getResponsiveMediaQueries$3 } = unlock$1(privateApis$35);
 	const BORDER_SIDES = [
 		"Top",
 		"Right",
@@ -116680,7 +116666,7 @@ If there's a particular need for this, please submit a feature request at https:
 	(0, import__wp_global_wp$18.addFilter)("blocks.registerBlockType", "core/settings/addAttribute", addAttribute$1);
 
 // packages/block-editor/build-module/hooks/duotone.mjs
-	const { getDuotoneFilter: getDuotoneFilter$1, getDuotoneStylesheet, getDuotoneUnsetStylesheet } = unlock$1(privateApis$32);
+	const { getDuotoneFilter: getDuotoneFilter$1, getDuotoneStylesheet, getDuotoneUnsetStylesheet } = unlock$1(privateApis$35);
 	const EMPTY_ARRAY = [];
 	const isSafari = window?.navigator.userAgent && window.navigator.userAgent.includes("Safari") && !window.navigator.userAgent.includes("Chrome") && !window.navigator.userAgent.includes("Chromium");
 	D([e]);
@@ -116903,7 +116889,7 @@ If there's a particular need for this, please submit a feature request at https:
 	(0, import__wp_global_wp$18.addFilter)("blocks.registerBlockType", "core/textShadow/addAttribute", addAttributes);
 
 // packages/block-editor/build-module/hooks/custom-css.mjs
-	const { getResponsiveMediaQueries: getResponsiveMediaQueries$2 } = unlock$1(privateApis$32);
+	const { getResponsiveMediaQueries: getResponsiveMediaQueries$2 } = unlock$1(privateApis$35);
 	const CUSTOM_CSS_INSTANCE_REFERENCE = {};
 	const EMPTY_STYLE = {};
 	function hasCustomCSSString(node) {
@@ -117115,7 +117101,7 @@ If there's a particular need for this, please submit a feature request at https:
 		"rowStart",
 		"rowSpan"
 	];
-	const { getResponsiveMediaQueries: getResponsiveMediaQueries$1 } = unlock$1(privateApis$32);
+	const { getResponsiveMediaQueries: getResponsiveMediaQueries$1 } = unlock$1(privateApis$35);
 	function getDefaultLayout(layoutBlockSupport = {}, blockVariation) {
 		const defaultBlockLayout = layoutBlockSupport?.default;
 		return blockVariation?.attributes?.layout ?? defaultBlockLayout;
@@ -118885,7 +118871,7 @@ If there's a particular need for this, please submit a feature request at https:
 	}
 
 // packages/block-editor/build-module/hooks/layout-child.mjs
-	const { getResponsiveMediaQueries } = unlock$1(privateApis$32);
+	const { getResponsiveMediaQueries } = unlock$1(privateApis$35);
 	const LAYOUT_CHILD_BLOCK_PROPS_REFERENCE = {};
 	const FLEX_CHILD_LAYOUT_VALUES = {
 		fit: "fit",
@@ -120656,7 +120642,7 @@ If there's a particular need for this, please submit a feature request at https:
 	}
 
 // packages/block-editor/build-module/private-apis.mjs
-	const { getDuotoneFilter } = unlock$1(privateApis$32);
+	const { getDuotoneFilter } = unlock$1(privateApis$35);
 	/**
 	* Private `@wordpress/block-editor` APIs.
 	*/
