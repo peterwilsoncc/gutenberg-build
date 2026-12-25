@@ -31896,12 +31896,14 @@ Icon: ButtonIcon });
 			const { content } = attributes;
 			const element = (0, import__wp_global_wp$10.__unstableCreateElement)(document, content);
 			const text = element.innerText || "";
-			const url = element.querySelector("a")?.getAttribute("href");
+			const link = element.querySelector("a");
 			return (0, import__wp_global_wp$22.createBlock)("core/button", {
 				...attributes,
 				...getTransformedAttributes(attributes, "core/button", ({ content: contentBinding }) => ({ text: contentBinding })),
 				text,
-				url
+				url: link?.getAttribute("href"),
+				linkTarget: link?.getAttribute("target") ?? void 0,
+				rel: link?.getAttribute("rel") ?? void 0
 			});
 		})),
 		isMatch: (paragraphs) => {
