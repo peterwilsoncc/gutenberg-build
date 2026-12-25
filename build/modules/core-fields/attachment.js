@@ -1509,7 +1509,7 @@ var style_module_default$9 = {
 * own role. For an action, render an unstyled Button. If you render a custom
 * `span` as an image, set `role="img"` on Avatar.
 */
-const Avatar = (0, import__wp_global_wp$8.forwardRef)(function UnforwardedAvatar({ name, src, crossOrigin, locale, size = "md", shape = "circle", color, active = false, className, style, ...props }, ref) {
+const Avatar = (0, import__wp_global_wp$8.forwardRef)(function UnforwardedAvatar({ name, src, crossOrigin, loading, locale, size = "md", shape = "circle", color, active = false, className, style, ...props }, ref) {
 	const segmenter = (0, import__wp_global_wp$8.useMemo)(() => new Intl.Segmenter(locale, { granularity: "grapheme" }), [locale]);
 	const initials = getInitials(name, segmenter, locale);
 	const avatarColor = getAvatarColor(color);
@@ -1531,6 +1531,7 @@ const Avatar = (0, import__wp_global_wp$8.forwardRef)(function UnforwardedAvatar
 				children: initials.join("")
 			}), src && /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(AvatarImage, {
 				crossOrigin,
+				loading,
 				src,
 				alt: "",
 				"aria-hidden": "true",
