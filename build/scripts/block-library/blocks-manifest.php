@@ -5819,7 +5819,7 @@ return array(
 		'$schema' => 'https://schemas.wp.org/trunk/block.json',
 		'apiVersion' => 3,
 		'name' => 'core/playlist-track',
-		'title' => 'Playlist track',
+		'title' => 'Playlist Track',
 		'category' => 'media',
 		'parent' => array(
 			'core/playlist'
@@ -9853,7 +9853,7 @@ return array(
 		'$schema' => 'https://schemas.wp.org/trunk/block.json',
 		'apiVersion' => 3,
 		'name' => 'core/template-part',
-		'title' => 'Template part',
+		'title' => 'Template Part',
 		'category' => 'theme',
 		'description' => 'Edit the different global regions of your site, like the header, footer, sidebar, or create your own.',
 		'textdomain' => 'default',
