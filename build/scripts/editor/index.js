@@ -18607,7 +18607,7 @@
 			}
 		};
 	};
-	function isRTL$27(element) {
+	function isRTL$28(element) {
 		return getComputedStyle$1(element).direction === "rtl";
 	}
 	const platform = {
@@ -18620,7 +18620,7 @@
 		getDimensions,
 		getScale: getScale$1,
 		isElement: isElement$1,
-		isRTL: isRTL$27
+		isRTL: isRTL$28
 	};
 	function rectsAreEqual(a, b) {
 		return a.x === b.x && a.y === b.y && a.width === b.width && a.height === b.height;
@@ -104916,7 +104916,7 @@ If there's a particular need for this, please submit a feature request at https:
 			style: { flex: 1 },
 			children: [
 				/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$14.Button, {
-					icon: chevron_left_default,
+					icon: (0, import__wp_global_wp$30.isRTL)() ? chevron_right_default : chevron_left_default,
 					label: revisionPage < totalPages ? getPageRangeLabel(revisionPage + 1) : (0, import__wp_global_wp$30.__)("No older revisions"),
 					onClick: () => setRevisionPage(revisionPage + 1),
 					disabled: isLoading || revisionPage >= totalPages,
@@ -104933,7 +104933,7 @@ If there's a particular need for this, please submit a feature request at https:
 					children: sliderOrSpinner
 				}),
 				/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$14.Button, {
-					icon: chevron_right_default,
+					icon: (0, import__wp_global_wp$30.isRTL)() ? chevron_left_default : chevron_right_default,
 					label: revisionPage > 1 ? getPageRangeLabel(revisionPage - 1) : (0, import__wp_global_wp$30.__)("No newer revisions"),
 					onClick: () => setRevisionPage(revisionPage - 1),
 					disabled: isLoading || revisionPage <= 1,
