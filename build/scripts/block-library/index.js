@@ -72192,7 +72192,7 @@ Icon: ButtonIcon });
 			onChange
 		});
 	}
-	function PostFeaturedImageEdit({ clientId, attributes, setAttributes, context: { postId, postType: postTypeSlug, queryId } }) {
+	function PostFeaturedImageEdit({ clientId, attributes, setAttributes, isSelected, context: { postId, postType: postTypeSlug, queryId } }) {
 		const isDescendentOfQueryLoop = Number.isFinite(queryId);
 		const { isLink, aspectRatio, height, width, scale, sizeSlug, rel, linkTarget, useFirstImageFromPost } = attributes;
 		const canUseFirstImageFromPost = isDescendentOfQueryLoop || !!useFirstImageFromPost;
@@ -72234,6 +72234,7 @@ Icon: ButtonIcon });
 			postTypeSlug,
 			postId
 		]);
+		const setFeaturedImageLabel = postType?.labels?.set_featured_image || (0, import__wp_global_wp$20.__)("Set featured image");
 		const mediaUrl = (sizeSlug ? media?.media_details?.sizes?.[sizeSlug]?.source_url : void 0) || media?.source_url;
 		const blockProps = (0, import__wp_global_wp$27.useBlockProps)({ className: clsx({ "is-transient": temporaryURL }) });
 		const styleAttributes = attributes;
@@ -72279,6 +72280,45 @@ Icon: ButtonIcon });
 			setTemporaryURL(void 0);
 		};
 		const dropdownMenuProps = useToolsPanelDropdownMenuProps();
+		const canSetFeaturedImage = !isDescendentOfQueryLoop && !!postId;
+		const mediaToolbar = canSetFeaturedImage && /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$27.BlockControls, {
+			group: "other",
+			children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$27.MediaReplaceFlow, {
+				mediaId: featuredImage,
+				mediaURL: mediaUrl || fallbackImage?.src,
+				allowedTypes: ALLOWED_MEDIA_TYPES$2,
+				accept: "image/*",
+				onSelect: onSelectImage,
+				onError: onUploadError,
+				onReset: media ? onResetImage : void 0,
+				name: featuredImage || temporaryURL ? (0, import__wp_global_wp$20.__)("Replace") : setFeaturedImageLabel
+			})
+		}, "media-toolbar");
+		const mediaInspectorPanel = canSetFeaturedImage && isSelected && /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$27.InspectorControls, {
+			group: "content",
+			children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$21.__experimentalToolsPanel, {
+				label: (0, import__wp_global_wp$20.__)("Media"),
+				resetAll: onResetImage,
+				dropdownMenuProps,
+				children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$21.__experimentalToolsPanelItem, {
+					label: (0, import__wp_global_wp$20.__)("Featured image"),
+					hasValue: () => !!featuredImage,
+					onDeselect: onResetImage,
+					isShownByDefault: true,
+					children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(MediaControl, {
+						mediaId: featuredImage,
+						mediaUrl,
+						filename: media?.source_url ? (0, import__wp_global_wp$15.getFilename)(media.source_url) : void 0,
+						allowedTypes: ALLOWED_MEDIA_TYPES$2,
+						onSelect: onSelectImage,
+						onError: onUploadError,
+						onReset: onResetImage,
+						isUploading: !!temporaryURL,
+						emptyLabel: setFeaturedImageLabel
+					})
+				})
+			})
+		}, "media-inspector-panel");
 		const controls = blockEditingMode === "default" && /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(import__wp_global_ReactJSXRuntime.Fragment, { children: [
 			/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$27.InspectorControls, {
 				group: "color",
@@ -72411,7 +72451,6 @@ Icon: ButtonIcon });
 				clientId
 			})]
 		})] });
-		const label = (0, import__wp_global_wp$20.__)("Add a featured image");
 		const imageStyles = {
 			...borderProps.style,
 			...shadowProps.style,
@@ -72440,7 +72479,7 @@ Icon: ButtonIcon });
 					__next40pxDefaultSize: true,
 					icon: upload_default,
 					variant: "primary",
-					label,
+					label: setFeaturedImageLabel,
 					showTooltip: true,
 					tooltipPosition: "top center",
 					onClick: () => {
@@ -72466,19 +72505,9 @@ Icon: ButtonIcon });
 		* Then display the image and the image replacement option.
 		*/
 		return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(import__wp_global_ReactJSXRuntime.Fragment, { children: [
+			mediaToolbar,
+			mediaInspectorPanel,
 			!temporaryURL && controls,
-			(!!media || !!fallbackImage) && !isDescendentOfQueryLoop && /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$27.BlockControls, {
-				group: "other",
-				children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$27.MediaReplaceFlow, {
-					mediaId: featuredImage,
-					mediaURL: mediaUrl || fallbackImage?.src,
-					allowedTypes: ALLOWED_MEDIA_TYPES$2,
-					accept: "image/*",
-					onSelect: onSelectImage,
-					onError: onUploadError,
-					onReset: media ? onResetImage : void 0
-				})
-			}),
 			/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)("figure", {
 				...blockProps,
 				children: [!!isLink && (featuredImage || fallbackImage || temporaryURL) ? /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("a", {
