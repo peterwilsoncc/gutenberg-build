@@ -113,11 +113,11 @@
   height: 24px;
   margin-right: 4px;
   transform: translateY(-100%);
-  border-radius: var(--wpds-border-radius-sm, 2px);
-  background: #fff;
-  box-shadow: inset 0 0 0 1px #1e1e1e;
+  border-radius: var(--wpds-border-radius-md, 4px);
+  background: var(--wpds-color-background-surface-neutral-strong, #fff);
+  box-shadow: inset 0 0 0 var(--wpds-border-width-xs, 1px) var(--wpds-color-stroke-surface-neutral, #dbdbdb);
   outline: 1px solid transparent;
-  color: #1e1e1e;
+  color: var(--wpds-color-foreground-content-neutral, #1e1e1e);
   cursor: default;
 }
 .block-library-html__edit:hover > .block-library-html__no-output-marker, .block-library-html__edit.is-selected > .block-library-html__no-output-marker {
