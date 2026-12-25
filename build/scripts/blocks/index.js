@@ -6337,6 +6337,17 @@
 				}
 			};
 		}
+		if (name === "core/search" && attributes.width && typeof attributes.widthUnit === "string" && attributes.widthUnit) {
+			const searchStyle = newAttributes.style ?? {};
+			const dimensions = searchStyle.dimensions ?? {};
+			if (typeof dimensions.width !== "string" || !dimensions.width) newAttributes.style = {
+				...searchStyle,
+				dimensions: {
+					...dimensions,
+					width: `${attributes.width}${attributes.widthUnit}`
+				}
+			};
+		}
 		const layout = attributes.layout;
 		if (layout?.type === "grid" && typeof layout?.columnCount === "string") newAttributes.layout = {
 			...newAttributes.layout,

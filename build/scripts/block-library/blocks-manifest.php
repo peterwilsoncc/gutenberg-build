@@ -8385,12 +8385,6 @@ return array(
 				'default' => '',
 				'role' => 'content'
 			),
-			'width' => array(
-				'type' => 'number'
-			),
-			'widthUnit' => array(
-				'type' => 'string'
-			),
 			'buttonText' => array(
 				'type' => 'string',
 				'role' => 'content'

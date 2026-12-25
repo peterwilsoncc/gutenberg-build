@@ -79943,8 +79943,6 @@ Icon: ButtonIcon });
 				"default": "",
 				"role": "content"
 			},
-			"width": { "type": "number" },
-			"widthUnit": { "type": "string" },
 			"buttonText": {
 				"type": "string",
 				"role": "content"
