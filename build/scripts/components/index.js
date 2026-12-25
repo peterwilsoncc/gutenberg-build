@@ -7896,7 +7896,7 @@
 			}
 		};
 	};
-	function isRTL$23(element) {
+	function isRTL$24(element) {
 		return getComputedStyle$2(element).direction === "rtl";
 	}
 	const platform = {
@@ -7909,7 +7909,7 @@
 		getDimensions,
 		getScale: getScale$1,
 		isElement: isElement$1,
-		isRTL: isRTL$23
+		isRTL: isRTL$24
 	};
 	function rectsAreEqual(a, b) {
 		return a.x === b.x && a.y === b.y && a.width === b.width && a.height === b.height;
@@ -50383,17 +50383,17 @@ VisualLabel });
 		runtime.styles.set(hash, css);
 		for (const targetDocument of runtime.documents.keys()) injectStyle$41(targetDocument, hash, css);
 	}
-	registerStyle$41("2eb6ce4890", "._76eb8783e8a990f4__linked-border-control._76eb8783e8a990f4__linked-border-control{flex:1;margin-inline-end:24px}._4f2d15a5ac9b741f__linked-border-control-full-width._4f2d15a5ac9b741f__linked-border-control-full-width{margin-inline-end:0}._239ebe4979996e59__header{margin-bottom:4px}._239ebe4979996e59__header>span{margin-bottom:0}._5e36d884fd3480da__wrapper{position:relative}._5e36d884fd3480da__wrapper ._1c934b5c1746935b__linked-button{inset-inline-end:0;position:absolute;top:8px}._1c934b5c1746935b__linked-button{line-height:0}.d960c1dbc8608cbe__visualizer{border-bottom:var(--wp-components-border-box-visualizer-bottom);border-inline-end:var(--wp-components-border-box-visualizer-end);border-inline-start:var(--wp-components-border-box-visualizer-start);border-top:var(--wp-components-border-box-visualizer-top);bottom:20px;position:absolute;top:20px;inset-inline:39px}._799cda23613d4f86__split-controls{flex:1;position:relative}._7a849ba657fd8bc8__centered-border-control{grid-column:span 2}._7a849ba657fd8bc8__centered-border-control._7a849ba657fd8bc8__centered-border-control{margin:0 auto}._81026dab4b26eb38__right-border-control._81026dab4b26eb38__right-border-control{margin-inline-start:auto}");
+	registerStyle$41("3e94e42b6f", ".e43efd0bbaffdf99__linked-border-control.e43efd0bbaffdf99__linked-border-control{flex:1;margin-inline-end:24px}._74873e589c7b37e5__linked-border-control-full-width._74873e589c7b37e5__linked-border-control-full-width{margin-inline-end:0}.fec734178a4fb97b__header{margin-bottom:4px}.fec734178a4fb97b__header>span{margin-bottom:0}._17ca31adf8f6ff66__wrapper{position:relative}._17ca31adf8f6ff66__wrapper ._1d3ff5bb142a1969__linked-button{inset-inline-end:0;position:absolute;top:8px}._1d3ff5bb142a1969__linked-button{line-height:0}._53d637398f79b06f__visualizer{border-bottom:var(--wp-components-border-box-visualizer-bottom);border-left:var(--wp-components-border-box-visualizer-left);border-right:var(--wp-components-border-box-visualizer-right);border-top:var(--wp-components-border-box-visualizer-top);bottom:20px;position:absolute;top:20px;inset-inline:39px}._05f5b018c25f312b__split-controls{flex:1;position:relative}.a784fc140d80f1c4__centered-border-control{grid-column:span 2}.a784fc140d80f1c4__centered-border-control.a784fc140d80f1c4__centered-border-control{margin:0 auto}._44286b2754f80a8f__right-border-control._44286b2754f80a8f__right-border-control{margin-inline-start:auto}");
 	var style_module_default$41 = {
-		"linked-border-control": "_76eb8783e8a990f4__linked-border-control",
-		"linked-border-control-full-width": "_4f2d15a5ac9b741f__linked-border-control-full-width",
-		"header": "_239ebe4979996e59__header",
-		"wrapper": "_5e36d884fd3480da__wrapper",
-		"linked-button": "_1c934b5c1746935b__linked-button",
-		"visualizer": "d960c1dbc8608cbe__visualizer",
-		"split-controls": "_799cda23613d4f86__split-controls",
-		"centered-border-control": "_7a849ba657fd8bc8__centered-border-control",
-		"right-border-control": "_81026dab4b26eb38__right-border-control"
+		"linked-border-control": "e43efd0bbaffdf99__linked-border-control",
+		"linked-border-control-full-width": "_74873e589c7b37e5__linked-border-control-full-width",
+		"header": "fec734178a4fb97b__header",
+		"wrapper": "_17ca31adf8f6ff66__wrapper",
+		"linked-button": "_1d3ff5bb142a1969__linked-button",
+		"visualizer": "_53d637398f79b06f__visualizer",
+		"split-controls": "_05f5b018c25f312b__split-controls",
+		"centered-border-control": "a784fc140d80f1c4__centered-border-control",
+		"right-border-control": "_44286b2754f80a8f__right-border-control"
 	};
 
 // packages/components/build-module/border-box-control/border-box-control-linked-button/hook.mjs
@@ -50436,8 +50436,8 @@ VisualLabel });
 				...style,
 				"--wp-components-border-box-visualizer-top": borderBoxStyleWithFallback(value?.top),
 				"--wp-components-border-box-visualizer-bottom": borderBoxStyleWithFallback(value?.bottom),
-				"--wp-components-border-box-visualizer-start": borderBoxStyleWithFallback(value?.left),
-				"--wp-components-border-box-visualizer-end": borderBoxStyleWithFallback(value?.right)
+				"--wp-components-border-box-visualizer-left": borderBoxStyleWithFallback(value?.left),
+				"--wp-components-border-box-visualizer-right": borderBoxStyleWithFallback(value?.right)
 			},
 			value
 		};
@@ -55354,6 +55354,25 @@ VisualLabel });
 			isCompact: true,
 			__experimentalIsRenderedInSidebar
 		};
+		const rtl = (0, import__wp_global_wp$14.isRTL)();
+		const leftControl = /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(BorderControl, {
+			className: rtl ? rightAlignedClassName : void 0,
+			hideLabelFromVision: true,
+			label: (0, import__wp_global_wp$14.__)("Left border"),
+			onChange: (newBorder) => onChange(newBorder, "left"),
+			__unstablePopoverProps: popoverProps,
+			value: value?.left,
+			...sharedBorderControlProps
+		});
+		const rightControl = /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(BorderControl, {
+			className: rtl ? void 0 : rightAlignedClassName,
+			hideLabelFromVision: true,
+			label: (0, import__wp_global_wp$14.__)("Right border"),
+			onChange: (newBorder) => onChange(newBorder, "right"),
+			__unstablePopoverProps: popoverProps,
+			value: value?.right,
+			...sharedBorderControlProps
+		});
 		const mergedRef = (0, import__wp_global_wp$11.useMergeRefs)([setPopoverAnchor, forwardedRef]);
 		return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(Grid, {
 			...otherProps,
@@ -55370,23 +55389,8 @@ VisualLabel });
 					value: value?.top,
 					...sharedBorderControlProps
 				}),
-				/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(BorderControl, {
-					hideLabelFromVision: true,
-					label: (0, import__wp_global_wp$14.__)("Left border"),
-					onChange: (newBorder) => onChange(newBorder, "left"),
-					__unstablePopoverProps: popoverProps,
-					value: value?.left,
-					...sharedBorderControlProps
-				}),
-				/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(BorderControl, {
-					className: rightAlignedClassName,
-					hideLabelFromVision: true,
-					label: (0, import__wp_global_wp$14.__)("Right border"),
-					onChange: (newBorder) => onChange(newBorder, "right"),
-					__unstablePopoverProps: popoverProps,
-					value: value?.right,
-					...sharedBorderControlProps
-				}),
+				rtl ? rightControl : leftControl,
+				rtl ? leftControl : rightControl,
 				/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(BorderControl, {
 					className: centeredClassName,
 					hideLabelFromVision: true,
