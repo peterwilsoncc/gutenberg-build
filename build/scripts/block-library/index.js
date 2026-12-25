@@ -28913,7 +28913,7 @@ Icon: ButtonIcon });
 				onReset: onResetAudio,
 				name: src ? (0, import__wp_global_wp$20.__)("Replace") : (0, import__wp_global_wp$20.__)("Add audio")
 			})
-		});
+		}, "media-toolbar");
 		const mediaInspectorPanel = isSingleSelected && /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$27.InspectorControls, {
 			group: "content",
 			children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$21.__experimentalToolsPanel, {
@@ -28940,7 +28940,7 @@ Icon: ButtonIcon });
 					})
 				})
 			})
-		});
+		}, "media-inspector-panel");
 		if (!src && !temporaryURL) return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(import__wp_global_ReactJSXRuntime.Fragment, { children: [
 			mediaToolbar,
 			mediaInspectorPanel,
@@ -43642,7 +43642,7 @@ Icon: ButtonIcon });
 				onReset: () => onSelectFile(void 0),
 				name: href ? (0, import__wp_global_wp$20.__)("Replace") : (0, import__wp_global_wp$20.__)("Add file")
 			})
-		});
+		}, "media-toolbar");
 		const mediaInspectorPanel = isSelected && /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$27.InspectorControls, {
 			group: "content",
 			children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$21.__experimentalToolsPanel, {
@@ -43667,7 +43667,7 @@ Icon: ButtonIcon });
 					})
 				})
 			})
-		});
+		}, "media-inspector-panel");
 		if (!href && !temporaryURL) return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(import__wp_global_ReactJSXRuntime.Fragment, { children: [
 			mediaToolbar,
 			mediaInspectorPanel,
@@ -58063,21 +58063,6 @@ Icon: ButtonIcon });
 			...props
 		});
 	});
-	function ToolbarEditButton({ mediaId, mediaUrl, onSelectMedia, toggleUseFeaturedImage, useFeaturedImage }) {
-		return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$27.BlockControls, {
-			group: "other",
-			children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$27.MediaReplaceFlow, {
-				mediaId,
-				mediaURL: mediaUrl,
-				allowedTypes: ALLOWED_MEDIA_TYPES$5,
-				onSelect: onSelectMedia,
-				onToggleFeaturedImage: toggleUseFeaturedImage,
-				useFeaturedImage,
-				name: mediaUrl ? (0, import__wp_global_wp$20.__)("Replace") : (0, import__wp_global_wp$20.__)("Add media"),
-				onReset: () => onSelectMedia(void 0)
-			})
-		});
-	}
 	function PlaceholderContainer({ className, mediaUrl, onSelectMedia, toggleUseFeaturedImage }) {
 		const { createErrorNotice } = (0, import__wp_global_wp$24.useDispatch)(import__wp_global_wp$14.store);
 		const onUploadError = (message) => {
@@ -58099,16 +58084,9 @@ Icon: ButtonIcon });
 		});
 	}
 	function MediaContainer(props, ref) {
-		const { className, commitWidthChange, focalPoint, imageFill, isSelected, isStackedOnMobile, mediaAlt, mediaId, mediaPosition, mediaType, mediaUrl, mediaWidth, onSelectMedia, onWidthChange, enableResize, toggleUseFeaturedImage, useFeaturedImage, featuredImageURL, featuredImageAlt, refMedia } = props;
+		const { className, commitWidthChange, focalPoint, imageFill, isSelected, isStackedOnMobile, mediaAlt, mediaId, mediaPosition, mediaType, mediaUrl, mediaWidth, onWidthChange, enableResize, useFeaturedImage, featuredImageURL, featuredImageAlt, refMedia } = props;
 		const isTemporaryMedia = !mediaId && (0, import__wp_global_wp$26.isBlobURL)(mediaUrl);
 		const { toggleSelection } = (0, import__wp_global_wp$24.useDispatch)(import__wp_global_wp$27.store);
-		const toolbarEditButton = /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(ToolbarEditButton, {
-			onSelectMedia,
-			mediaUrl: useFeaturedImage && featuredImageURL ? featuredImageURL : mediaUrl,
-			mediaId,
-			toggleUseFeaturedImage,
-			useFeaturedImage
-		});
 		if (mediaUrl || featuredImageURL || useFeaturedImage) {
 			const onResizeStart = () => {
 				toggleSelection(false);
@@ -58140,7 +58118,6 @@ Icon: ButtonIcon });
 				isStackedOnMobile,
 				ref,
 				children: [
-					toolbarEditButton,
 					({
 						image: () => useFeaturedImage && featuredImageURL ? /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("img", {
 							ref: refMedia,
@@ -58169,7 +58146,7 @@ Icon: ButtonIcon });
 				]
 			});
 		}
-		return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(import__wp_global_ReactJSXRuntime.Fragment, { children: [toolbarEditButton, /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(PlaceholderContainer, { ...props })] });
+		return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(PlaceholderContainer, { ...props });
 	}
 	var media_container_default = (0, import__wp_global_wp$25.forwardRef)(MediaContainer);
 
@@ -58326,6 +58303,20 @@ Icon: ButtonIcon });
 		const onUploadError = (message) => {
 			createErrorNotice(message, { type: "snackbar" });
 		};
+		const toolbarMediaUrl = useFeaturedImage && featuredImageURL ? featuredImageURL : mediaUrl;
+		const mediaToolbar = /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$27.BlockControls, {
+			group: "other",
+			children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$27.MediaReplaceFlow, {
+				mediaId,
+				mediaURL: toolbarMediaUrl,
+				allowedTypes: ALLOWED_MEDIA_TYPES$5,
+				onSelect: onSelectMedia,
+				onToggleFeaturedImage: toggleUseFeaturedImage,
+				useFeaturedImage,
+				name: toolbarMediaUrl ? (0, import__wp_global_wp$20.__)("Replace") : (0, import__wp_global_wp$20.__)("Add media"),
+				onReset: () => onSelectMedia(void 0)
+			})
+		});
 		const mediaInspectorPanel = isSelected ? /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$27.InspectorControls, {
 			group: "content",
 			children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$21.__experimentalToolsPanel, {
@@ -58451,6 +58442,7 @@ Icon: ButtonIcon });
 		const innerBlocksProps = (0, import__wp_global_wp$27.useInnerBlocksProps)({ className: "wp-block-media-text__content" }, { allowedBlocks });
 		const blockEditingMode = (0, import__wp_global_wp$27.useBlockEditingMode)();
 		return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(import__wp_global_ReactJSXRuntime.Fragment, { children: [
+			mediaToolbar,
 			mediaInspectorPanel,
 			/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$27.InspectorControls, { children: mediaTextGeneralSettings }),
 			/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(import__wp_global_wp$27.BlockControls, {
@@ -69199,7 +69191,7 @@ Icon: ButtonIcon });
 				onError: onUploadError,
 				onReset: onResetTrack
 			})
-		});
+		}, "media-toolbar");
 		const mediaInspectorPanel = isSelected && /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$27.InspectorControls, {
 			group: "content",
 			children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$21.__experimentalToolsPanel, {
@@ -69225,7 +69217,7 @@ Icon: ButtonIcon });
 					})
 				})
 			})
-		});
+		}, "media-inspector-panel");
 		if (!hasTrackSource) return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(import__wp_global_ReactJSXRuntime.Fragment, { children: [
 			mediaToolbar,
 			mediaInspectorPanel,
@@ -91172,7 +91164,7 @@ Icon: ButtonIcon });
 				onReset: onResetVideo,
 				name: src ? (0, import__wp_global_wp$20.__)("Replace") : (0, import__wp_global_wp$20.__)("Add video")
 			})
-		});
+		}, "media-toolbar");
 		const mediaInspectorPanel = isSingleSelected && /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$27.InspectorControls, {
 			group: "content",
 			children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$21.__experimentalToolsPanel, {
@@ -91199,7 +91191,7 @@ Icon: ButtonIcon });
 					})
 				})
 			})
-		});
+		}, "media-inspector-panel");
 		if (!src && !temporaryURL) return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(import__wp_global_ReactJSXRuntime.Fragment, { children: [
 			mediaToolbar,
 			mediaInspectorPanel,
