@@ -1988,8 +1988,11 @@ h6.has-text-align-left[style*=writing-mode]:where([style*=vertical-lr]) {
 .wp-lightbox-container img {
   cursor: zoom-in;
 }
-.wp-lightbox-container:has(img:hover) button {
-  opacity: 1;
+@media (hover: hover) {
+  .wp-lightbox-container:has(img:hover) button,
+  .wp-lightbox-container button:hover {
+    opacity: 1;
+  }
 }
 .wp-lightbox-container button {
   opacity: 0;
@@ -2022,7 +2025,6 @@ h6.has-text-align-left[style*=writing-mode]:where([style*=vertical-lr]) {
 }
 .wp-lightbox-container button:hover {
   cursor: pointer;
-  opacity: 1;
 }
 .wp-lightbox-container button:focus {
   opacity: 1;
