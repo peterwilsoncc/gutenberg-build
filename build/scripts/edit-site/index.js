@@ -71859,7 +71859,7 @@ If there's a particular need for this, please submit a feature request at https:
 		let title, description, patternCategory;
 		if (type === "wp_template_part") {
 			const templatePartArea = templatePartAreas.find((area) => area.area === categoryId);
-			title = templatePartArea?.label || (0, import__wp_global_wp$28.__)("All Template Parts");
+			title = templatePartArea?.label || (0, import__wp_global_wp$28.__)("All template parts");
 			description = templatePartArea?.description || (0, import__wp_global_wp$28.__)("Includes every template part defined for any area.");
 		} else if (type === PATTERN_TYPES.user && !!categoryId) {
 			patternCategory = patternCategories.find((category) => category.name === categoryId);

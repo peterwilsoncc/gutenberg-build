@@ -25344,7 +25344,7 @@
 		const count = list.length;
 		const firstRecord = list[0];
 		let entityLabel = (0, import__wp_global_wp$15.useSelect)((select) => select(store).getEntityConfig(firstRecord.kind, firstRecord.name), [firstRecord.kind, firstRecord.name]).label;
-		if (firstRecord?.name === "wp_template_part") entityLabel = 1 === count ? (0, import__wp_global_wp$9.__)("Template Part") : (0, import__wp_global_wp$9.__)("Template Parts");
+		if (firstRecord?.name === "wp_template_part") entityLabel = 1 === count ? (0, import__wp_global_wp$9.__)("Template part") : (0, import__wp_global_wp$9.__)("Template parts");
 		return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(import__wp_global_wp.PanelBody, {
 			title: entityLabel,
 			initialOpen: true,

@@ -256,7 +256,7 @@ const route = {
 		const supports = (await (0, import__wp_global_wp$4.resolveSelect)(import__wp_global_wp$1.store).getCurrentTheme())?.theme_supports;
 		if (!supports?.["block-templates"] && !supports?.["block-template-parts"]) throw notFound();
 	},
-	title: () => (0, import__wp_global_wp.__)("Template Parts"),
+	title: () => (0, import__wp_global_wp.__)("Template parts"),
 	async canvas(context) {
 		const { params, search } = context;
 		const view = await ensureView(params.area, {

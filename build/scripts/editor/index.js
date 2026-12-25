@@ -82856,7 +82856,7 @@ If there's a particular need for this, please submit a feature request at https:
 											children: "·"
 										}),
 										" ",
-										unlockedPatternInfo.type === "template-part" ? (0, import__wp_global_wp$30.__)("Template Part") : (0, import__wp_global_wp$30.__)("Pattern")
+										unlockedPatternInfo.type === "template-part" ? (0, import__wp_global_wp$30.__)("Template part") : (0, import__wp_global_wp$30.__)("Pattern")
 									]
 								}),
 								!unlockedPatternInfo && pageTypeBadge && /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)("span", {

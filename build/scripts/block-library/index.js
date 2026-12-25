@@ -87766,7 +87766,7 @@ Icon: ButtonIcon });
 		$schema: "https://schemas.wp.org/trunk/block.json",
 		apiVersion: 3,
 		name: "core/template-part",
-		title: "Template Part",
+		title: "Template part",
 		category: "theme",
 		description: "Edit the different global regions of your site, like the header, footer, sidebar, or create your own.",
 		textdomain: "default",
@@ -87837,7 +87837,7 @@ Icon: ButtonIcon });
 	}
 	function useCreateTemplatePartFromBlocks(area, setAttributes) {
 		const { saveEntityRecord } = (0, import__wp_global_wp$24.useDispatch)(import__wp_global_wp$28.store);
-		return async (blocks = [], title = (0, import__wp_global_wp$20.__)("Untitled Template Part")) => {
+		return async (blocks = [], title = (0, import__wp_global_wp$20.__)("Untitled template part")) => {
 			const record = {
 				title,
 				slug: (0, import__wp_global_wp$15.cleanForSlug)(title).replace(/[^\w-]+/g, "") || "wp-custom-part",
@@ -87866,7 +87866,7 @@ Icon: ButtonIcon });
 			const defaultArea = definedAreas.find((definedArea) => definedArea.area === "uncategorized");
 			return {
 				icon: selectedArea?.icon || defaultArea?.icon,
-				label: selectedArea?.label || (0, import__wp_global_wp$20.__)("Template Part"),
+				label: selectedArea?.label || (0, import__wp_global_wp$20.__)("Template part"),
 				tagName: selectedArea?.area_tag ?? "div"
 			};
 		}, [area]);
@@ -87896,7 +87896,7 @@ Icon: ButtonIcon });
 						label: (0, import__wp_global_wp$20.__)("Name"),
 						value: title,
 						onChange: setTitle,
-						placeholder: (0, import__wp_global_wp$20.__)("Custom Template Part")
+						placeholder: (0, import__wp_global_wp$20.__)("Custom template part")
 					}), /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(import__wp_global_wp$21.__experimentalHStack, {
 						justify: "right",
 						children: [/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$21.Button, {
@@ -88014,7 +88014,7 @@ Icon: ButtonIcon });
 			});
 			createSuccessNotice((0, import__wp_global_wp$20.sprintf)(
 				/** translators: %s: template part title. */
-				(0, import__wp_global_wp$20.__)("Template Part \"%s\" inserted."),
+				(0, import__wp_global_wp$20.__)("Template part \"%s\" inserted."),
 				templatePart.title?.rendered || templatePart.slug
 			), { type: "snackbar" });
 			onClose();
@@ -88429,7 +88429,7 @@ Icon: ButtonIcon });
 			});
 			createSuccessNotice((0, import__wp_global_wp$20.sprintf)(
 				/** translators: %s: template part title. */
-				(0, import__wp_global_wp$20.__)("Template Part \"%s\" updated."),
+				(0, import__wp_global_wp$20.__)("Template part \"%s\" updated."),
 				title || slug
 			), { type: "snackbar" });
 		};
