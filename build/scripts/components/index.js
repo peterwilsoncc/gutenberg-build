@@ -35,17 +35,17 @@
 
 // node_modules/.store/clsx@2.1.1-XOLP1vUL9vEGfpiXm37fAw/node_modules/clsx/dist/clsx.mjs
 	var import__wp_global_wp$12 = require__wp_global_wp$15();
-	function r$3(e) {
+	function r$2(e) {
 		var t, f, n = "";
 		if ("string" == typeof e || "number" == typeof e) n += e;
 		else if ("object" == typeof e) if (Array.isArray(e)) {
 			var o = e.length;
-			for (t = 0; t < o; t++) e[t] && (f = r$3(e[t])) && (n && (n += " "), n += f);
+			for (t = 0; t < o; t++) e[t] && (f = r$2(e[t])) && (n && (n += " "), n += f);
 		} else for (f in e) e[f] && (n && (n += " "), n += f);
 		return n;
 	}
 	function clsx() {
-		for (var e, t, f = 0, n = "", o = arguments.length; f < o; f++) (e = arguments[f]) && (t = r$3(e)) && (n && (n += " "), n += t);
+		for (var e, t, f = 0, n = "", o = arguments.length; f < o; f++) (e = arguments[f]) && (t = r$2(e)) && (n && (n += " "), n += t);
 		return n;
 	}
 
@@ -44242,11 +44242,11 @@ get: (_target, key) => {
 	const Truncate = contextConnect(UnconnectedTruncate, "Truncate");
 
 // node_modules/.store/colord@2.14.0-l37iZ_K9lPRna74pjFTSEA/node_modules/colord/index.mjs
-	for (var r$2 = {
+	for (var r$1 = {
 		grad: .9,
 		turn: 360,
 		rad: 360 / (2 * Math.PI)
-	}, t$2 = function(r) {
+	}, t$1 = function(r) {
 		return "string" == typeof r ? r.length > 0 : "number" == typeof r;
 	}, n$1 = function(r, t, n) {
 		return void 0 === t && (t = 0), void 0 === n && (n = Math.pow(10, t)), Math.round(n * r) / n + 0;
@@ -44255,7 +44255,7 @@ get: (_target, key) => {
 		return Math.round(255 * t) === 255 * r ? t : Math.round(1e3 * r) / 1e3;
 	}, u$1 = function(r, t, n) {
 		return void 0 === t && (t = 0), void 0 === n && (n = 1), r > n ? n : r > t ? r : t;
-	}, o$2 = function(r) {
+	}, o$1 = function(r) {
 		return (r = isFinite(r) ? r % 360 : 0) < 0 ? r + 360 : r;
 	}, a$1 = function(r, t) {
 		return void 0 === t && (t = 0), n$1(r, t) % 360;
@@ -44327,7 +44327,7 @@ get: (_target, key) => {
 	};
 	var p$1 = function(r) {
 		return {
-			h: o$2(r.h),
+			h: o$1(r.h),
 			s: u$1(r.s, 0, 100),
 			l: u$1(r.l, 0, 100),
 			a: u$1(r.a)
@@ -44396,7 +44396,7 @@ get: (_target, key) => {
 				if (!n) return null;
 				var e, u;
 				return y$1(p$1({
-					h: (e = n[1], u = n[2], void 0 === u && (u = "deg"), Number(e) * (r$2[u.toLowerCase()] || 1)),
+					h: (e = n[1], u = n[2], void 0 === u && (u = "deg"), Number(e) * (r$1[u.toLowerCase()] || 1)),
 					s: Number(n[3]),
 					l: Number(n[4]),
 					a: void 0 === n[5] ? 1 : Number(n[5]) / (n[6] ? 100 : 1)
@@ -44406,7 +44406,7 @@ get: (_target, key) => {
 		object: [
 			[function(r) {
 				var n = r.r, e = r.g, u = r.b, o = r.a, a = void 0 === o ? 1 : o;
-				return t$2(n) && t$2(e) && t$2(u) ? i$1({
+				return t$1(n) && t$1(e) && t$1(u) ? i$1({
 					r: Number(n),
 					g: Number(e),
 					b: Number(u),
@@ -44415,7 +44415,7 @@ get: (_target, key) => {
 			}, "rgb"],
 			[function(r) {
 				var n = r.h, e = r.s, u = r.l, o = r.a, a = void 0 === o ? 1 : o;
-				if (!t$2(n) || !t$2(e) || !t$2(u)) return null;
+				if (!t$1(n) || !t$1(e) || !t$1(u)) return null;
 				return y$1(p$1({
 					h: Number(n),
 					s: Number(e),
@@ -44425,10 +44425,10 @@ get: (_target, key) => {
 			}, "hsl"],
 			[function(r) {
 				var n = r.h, e = r.s, a = r.v, i = r.a, s = void 0 === i ? 1 : i;
-				if (!t$2(n) || !t$2(e) || !t$2(a)) return null;
+				if (!t$1(n) || !t$1(e) || !t$1(a)) return null;
 				return g$1(function(r) {
 					return {
-						h: o$2(r.h),
+						h: o$1(r.h),
 						s: u$1(r.s, 0, 100),
 						v: u$1(r.v, 0, 100),
 						a: u$1(r.a)
@@ -51277,28 +51277,6 @@ VisualLabel });
 	const ColorIndicator = (0, import__wp_global_wp$15.forwardRef)(UnforwardedColorIndicator);
 	ColorIndicator.displayName = "ColorIndicator";
 
-// node_modules/.store/colord@2.14.0-l37iZ_K9lPRna74pjFTSEA/node_modules/colord/plugins/a11y.mjs
-	var o$1 = function(o) {
-		var t = o / 255;
-		return t < .04045 ? t / 12.92 : Math.pow((t + .055) / 1.055, 2.4);
-	};
-	var t$1 = function(t) {
-		return .2126 * o$1(t.r) + .7152 * o$1(t.g) + .0722 * o$1(t.b);
-	};
-	var r$1 = function(o) {
-		o.prototype.luminance = function() {
-			return o = t$1(this.rgba), void 0 === (r = 2) && (r = 0), void 0 === n && (n = Math.pow(10, r)), Math.round(n * o) / n + 0;
-			var o, r, n;
-		}, o.prototype.contrast = function(r) {
-			void 0 === r && (r = "#FFF");
-			var n, a, i, e, v, u, d, c = r instanceof o ? r : new o(r);
-			return e = this.rgba, v = c.toRgb(), u = t$1(e), d = t$1(v), n = u > d ? (u + .05) / (d + .05) : (d + .05) / (u + .05), void 0 === (a = 2) && (a = 0), void 0 === i && (i = Math.pow(10, a)), Math.floor(i * n) / i + 0;
-		}, o.prototype.isReadable = function(o, t) {
-			return void 0 === o && (o = "#FFF"), void 0 === t && (t = {}), this.contrast(o) >= (e = void 0 === (i = (r = t).size) ? "normal" : i, "AAA" === (a = void 0 === (n = r.level) ? "AA" : n) && "normal" === e ? 7 : "AA" === a && "large" === e ? 3 : 4.5);
-			var r, n, a, i, e;
-		};
-	};
-
 // packages/components/build-module/dropdown/index.mjs
 	const UnconnectedDropdown = (props, forwardedRef) => {
 		const { renderContent, renderToggle, className, contentClassName, expandOnMobile, headerTitle, focusOnMount, popoverProps, onClose, onToggle, style, open, defaultOpen, position, variant } = useContextSystem(props, "Dropdown");
@@ -53107,7 +53085,7 @@ VisualLabel });
 		});
 	}
 	const OptionAsOption = (0, import__wp_global_wp$15.forwardRef)(UnforwardedOptionAsOption);
-	function Option$1({ className, isSelected, selectedIconProps = {}, tooltipText, ...additionalProps }) {
+	function Option$1({ className, isSelected, tooltipText, ...additionalProps }) {
 		const { baseId, presentation = "toggle-buttons" } = (0, import__wp_global_wp$15.useContext)(CircularOptionPickerContext);
 		const id = (0, import__wp_global_wp$11.useInstanceId)(Option$1, baseId || "components-circular-option-picker__option");
 		const { style } = additionalProps;
@@ -53130,12 +53108,9 @@ VisualLabel });
 			label: tooltipText,
 			isPressed: presentation === "toggle-buttons" ? !!isSelected : void 0
 		});
-		return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)("div", {
+		return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("div", {
 			className: clsx(className, "components-circular-option-picker__option-wrapper"),
-			children: [optionControl, presentation !== "command-buttons" && isSelected && /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(icon_default, {
-				icon: check_default,
-				...selectedIconProps
-			})]
+			children: optionControl
 		});
 	}
 
@@ -53692,7 +53667,7 @@ VisualLabel });
 	var style_module_default$35 = { "color-heading": "d557a658e7010f86__color-heading" };
 
 // packages/components/build-module/color-palette/utils.mjs
-	D([e$1, r$1]);
+	D([e$1]);
 	/**
 	* Checks if a color value is a simple CSS color.
 	*
@@ -53739,15 +53714,12 @@ VisualLabel });
 	};
 
 // packages/components/build-module/color-palette/index.mjs
-	D([e$1, r$1]);
 	function SinglePalette({ className, clearColor, colors, onChange, value, selectedSlug, presentation, ...additionalProps }) {
 		const colorOptions = (0, import__wp_global_wp$15.useMemo)(() => {
 			return colors.map(({ color, name, slug }, index) => {
-				const colordColor = q$1(color);
 				const isSelected = presentation !== "command-buttons" && (selectedSlug ? slug === selectedSlug : value === color);
 				return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(circular_option_picker_default.Option, {
 					isSelected,
-					selectedIconProps: isSelected ? { color: colordColor.contrast() > colordColor.contrast("#000") ? "#fff" : "#000" } : {},
 					tooltipText: name || (0, import__wp_global_wp$14.sprintf)((0, import__wp_global_wp$14.__)(
 						/** translators: %s: color hex code e.g: "#f00". */
 						"Color code: %s"
