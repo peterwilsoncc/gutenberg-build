@@ -58252,6 +58252,17 @@ VisualLabel });
 			keyboardMoveRef.current = void 0;
 			if (move && controlPoints[move.index]?.position === move.position && move.button.matches(":focus")) buttonsRef.current[move.index]?.focus();
 		}, [controlPoints]);
+		const removedLastPointRef = (0, import__wp_global_wp$15.useRef)(false);
+		(0, import__wp_global_wp$11.useIsomorphicLayoutEffect)(() => {
+			if (removedLastPointRef.current) {
+				removedLastPointRef.current = false;
+				buttonsRef.current[controlPoints.length - 1]?.focus();
+			}
+		}, [controlPoints]);
+		const removePoint = (index) => {
+			removedLastPointRef.current = index === controlPoints.length - 1;
+			onChange(removeControlPoint(controlPoints, index));
+		};
 		return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_ReactJSXRuntime.Fragment, { children: controlPoints.map((point, index) => {
 			const initialPosition = point?.position;
 			return ignoreMarkerPosition !== initialPosition && /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(GradientColorPickerDropdown, {
@@ -58314,7 +58325,7 @@ VisualLabel });
 						alignment: "center",
 						children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Button, {
 							onClick: () => {
-								onChange(removeControlPoint(controlPoints, index));
+								removePoint(index);
 								onClose();
 							},
 							variant: "link",
