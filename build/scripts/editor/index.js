@@ -103185,31 +103185,6 @@ If there's a particular need for this, please submit a feature request at https:
 	function getAvatarBorderColor(userId) {
 		return AVATAR_BORDER_COLORS[userId % AVATAR_BORDER_COLORS.length];
 	}
-	/**
-	* Generates a note excerpt from text based on word count type and length.
-	*
-	* @param text          The note text to generate excerpt from.
-	* @param excerptLength The maximum length for the note excerpt.
-	* @return The generated note excerpt.
-	*/
-	function getNoteExcerpt(text, excerptLength = 10) {
-		if (!text) return "";
-		/**
-		* translators: If your word count is based on single characters (e.g. East Asian characters),
-		* enter 'characters_excluding_spaces' or 'characters_including_spaces'. Otherwise, enter 'words'.
-		* Do not translate into your own language.
-		*/
-		const wordCountType = (0, import__wp_global_wp$30._x)("words", "Word count type. Do not translate!");
-		const rawText = text.trim();
-		let trimmedExcerpt = "";
-		if (wordCountType === "words") trimmedExcerpt = rawText.split(" ", excerptLength).join(" ");
-		else if (wordCountType === "characters_excluding_spaces") {
-			const textWithSpaces = rawText.split("", excerptLength).join("");
-			const numberOfSpaces = textWithSpaces.length - textWithSpaces.replaceAll(" ", "").length;
-			trimmedExcerpt = rawText.split("", excerptLength + numberOfSpaces).join("");
-		} else if (wordCountType === "characters_including_spaces") trimmedExcerpt = rawText.split("", excerptLength).join("");
-		return trimmedExcerpt !== rawText ? trimmedExcerpt + "…" : trimmedExcerpt;
-	}
 
 // packages/editor/build-module/utils/get-collaborator-display-name.mjs
 /**
@@ -107998,7 +107973,20 @@ If there's a particular need for this, please submit a feature request at https:
 	}
 
 // packages/editor/build-module/components/collab-sidebar/note-byline.mjs
-	function NoteByline({ avatar, name, date, userId }) {
+/**
+	* Formats a note's date in full, with its time.
+	*
+	* @param date Note date, in the site time zone.
+	* @return The formatted date.
+	*/
+	function getFullDateText(date) {
+		return (0, import__wp_global_wp$23.dateI18n)(
+			/** translators: Use a non-breaking space between 'g:i' and 'a' if appropriate. */
+			(0, import__wp_global_wp$30._x)("F j, Y g:i\xA0a", "Note date full date format"),
+			(0, import__wp_global_wp$23.getDate)(date)
+		);
+	}
+	function NoteByline({ avatar, name, date, userId, hasDateTooltip = true }) {
 		const hasAuthor = !!userId;
 		const fullDateId = (0, import__wp_global_wp$16.useInstanceId)(NoteByline, "note-full-date");
 		const dateSettings = (0, import__wp_global_wp$23.getSettings)();
@@ -108021,11 +108009,12 @@ If there's a particular need for this, please submit a feature request at https:
 		const commentDate = (0, import__wp_global_wp$23.getDate)(date);
 		const commentDateTime = (0, import__wp_global_wp$23.dateI18n)("c", commentDate);
 		const commentDateText = Math.floor(((/* @__PURE__ */ new Date()).getTime() - commentDate.getTime()) / 864e5) < 30 ? (0, import__wp_global_wp$23.humanTimeDiff)(commentDate) : (0, import__wp_global_wp$23.dateI18n)(dateFormat, commentDate);
-		const tooltipText = (0, import__wp_global_wp$23.dateI18n)(
-			/** translators: Use a non-breaking space between 'g:i' and 'a' if appropriate. */
-			(0, import__wp_global_wp$30._x)("F j, Y g:i\xA0a", "Note date full date format"),
-			commentDate
-		);
+		const fullDateText = getFullDateText(date);
+		const time = /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("time", {
+			dateTime: commentDateTime,
+			className: "editor-collab-sidebar-panel__user-time",
+			children: commentDateText
+		});
 		return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(import__wp_global_ReactJSXRuntime.Fragment, { children: [/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Avatar$2, {
 			name: displayName,
 			src: avatar || currentUserAvatar,
@@ -108035,25 +108024,37 @@ If there's a particular need for this, please submit a feature request at https:
 		}), /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(Stack, {
 			direction: "column",
 			className: "editor-collab-sidebar-panel__user-info",
-			children: [/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("span", {
-				className: "editor-collab-sidebar-panel__user-name",
-				children: displayName
-			}), date && /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(import__wp_global_ReactJSXRuntime.Fragment, { children: [/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(Root$12, { children: [/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Trigger$5, { render: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("time", {
-				dateTime: commentDateTime,
-				className: "editor-collab-sidebar-panel__user-time",
-				tabIndex: 0,
-				"aria-describedby": fullDateId,
-				children: commentDateText
-			}) }), /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Popup$2, { children: tooltipText })] }), /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("span", {
-				id: fullDateId,
-				hidden: true,
-				children: tooltipText
-			})] })]
+			render: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("span", {}),
+			children: [
+				/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("span", {
+					className: "editor-collab-sidebar-panel__user-name",
+					children: displayName
+				}),
+				date && !hasDateTooltip && time,
+				date && hasDateTooltip && /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(import__wp_global_ReactJSXRuntime.Fragment, { children: [/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(Root$12, { children: [/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Trigger$5, {
+					tabIndex: 0,
+					"aria-describedby": fullDateId,
+					render: time
+				}), /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Popup$2, { children: fullDateText })] }), /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("span", {
+					id: fullDateId,
+					hidden: true,
+					children: fullDateText
+				})] })
+			]
 		})] });
 	}
 
 // packages/editor/build-module/components/collab-sidebar/note-card.mjs
-	function NoteCard({ note, actions, className, children, ...props }) {
+	function NoteCard({ note, actions, toggleProps, afterToggle, className, children, ...props }) {
+		const fullDateId = (0, import__wp_global_wp$16.useInstanceId)(NoteCard, "note-toggle-full-date");
+		const fullDateText = note?.date ? getFullDateText(note.date) : void 0;
+		const byline = /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(NoteByline, {
+			avatar: note?.author_avatar_urls?.[48],
+			name: note?.author_name,
+			date: note?.date,
+			userId: note?.author,
+			hasDateTooltip: !toggleProps
+		});
 		return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(Stack, {
 			direction: "column",
 			gap: "sm",
@@ -108064,18 +108065,27 @@ If there's a particular need for this, please submit a feature request at https:
 				align: "center",
 				justify: "flex-start",
 				gap: "md",
-				children: [/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(NoteByline, {
-					avatar: note?.author_avatar_urls?.[48],
-					name: note?.author_name,
-					date: note?.date,
-					userId: note?.author
-				}), actions && /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Stack, {
-					direction: "row",
-					align: "center",
-					className: "editor-collab-sidebar-panel__note-actions",
-					onClick: (event) => event.stopPropagation(),
-					children: actions
-				})]
+				children: [
+					toggleProps ? /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(import__wp_global_ReactJSXRuntime.Fragment, { children: [/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(Root$12, { children: [/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Trigger$5, {
+						type: "button",
+						className: "editor-collab-sidebar-panel__thread-toggle",
+						...toggleProps,
+						"aria-describedby": clsx(toggleProps["aria-describedby"], fullDateText && fullDateId) || void 0,
+						children: byline
+					}), fullDateText && /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Popup$2, { children: fullDateText })] }), fullDateText && /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("span", {
+						id: fullDateId,
+						hidden: true,
+						children: fullDateText
+					})] }) : byline,
+					afterToggle,
+					actions && /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Stack, {
+						direction: "row",
+						align: "center",
+						className: "editor-collab-sidebar-panel__note-actions",
+						onClick: (event) => event.stopPropagation(),
+						children: actions
+					})
+				]
 			}), children]
 		});
 	}
@@ -108490,7 +108500,7 @@ If there's a particular need for this, please submit a feature request at https:
 	*/
 	function findNoteThread(noteId, container, additionalSelector) {
 		if (!container) return Promise.resolve(null);
-		const threadSelector = noteId && noteId !== "new" ? `[role=treeitem][id="note-thread-${noteId}"]` : "[role=treeitem]:not([id])";
+		const threadSelector = noteId && noteId !== "new" ? `[role=listitem][id="note-thread-${noteId}"]` : "[role=listitem]:not([id])";
 		const selector = additionalSelector ? `${threadSelector} ${additionalSelector}` : threadSelector;
 		return new Promise((resolve) => {
 			if (container.querySelector(selector)) return resolve(container.querySelector(selector));
@@ -108519,7 +108529,7 @@ If there's a particular need for this, please submit a feature request at https:
 	* @param additionalSelector Optional descendant selector.
 	*/
 	function focusNoteThread(noteId, container, additionalSelector) {
-		return findNoteThread(noteId, container, additionalSelector).then((element) => {
+		return findNoteThread(noteId, container, additionalSelector ?? (noteId && noteId !== "new" ? ".editor-collab-sidebar-panel__thread-toggle" : "[role=\"textbox\"]")).then((element) => {
 			if (!element) return;
 			element.focus();
 			element.scrollIntoView({ block: "nearest" });
@@ -109656,7 +109666,7 @@ If there's a particular need for this, please submit a feature request at https:
 		}, []);
 		(0, import__wp_global_wp$29.useEffect)(() => {
 			if (!noteFocused || !selectedNote || !isPlaced) return;
-			focusNoteThread(selectedNote, sidebarRef.current, selectedNote === "new" ? "[role=\"textbox\"]" : void 0);
+			focusNoteThread(selectedNote, sidebarRef.current);
 			selectNote(selectedNote);
 		}, [
 			noteFocused,
@@ -109874,9 +109884,8 @@ If there's a particular need for this, please submit a feature request at https:
 			floating,
 			className: "editor-collab-sidebar-panel__add-note is-selected",
 			gap: "md",
-			tabIndex: 0,
-			"aria-label": (0, import__wp_global_wp$30.__)("New note"),
-			role: "treeitem",
+			tabIndex: -1,
+			role: "listitem",
 			...focusOutside,
 			children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(NoteCard, { children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(NoteForm, {
 				onSubmit: async (inputComment) => {
@@ -110110,7 +110119,7 @@ If there's a particular need for this, please submit a feature request at https:
 				"aria-label": label,
 				onClick: (event) => {
 					event.stopPropagation();
-					if (isActive && count === 1) event.target.closest(".editor-collab-sidebar-panel__thread")?.focus();
+					if (isActive && count === 1) event.target.closest(".editor-collab-sidebar-panel__thread")?.querySelector(".editor-collab-sidebar-panel__thread-toggle")?.focus();
 					onToggle(hexKey);
 				},
 				onMouseEnter: () => setIsShowingNames(true),
@@ -110240,7 +110249,7 @@ If there's a particular need for this, please submit a feature request at https:
 			})]
 		});
 	}
-	function Note({ note, parentNote, isSelected, onEditNote, onDeleteNote, onResolve, isThreadResolved = false }) {
+	function Note({ contentId, toggleProps, afterToggle, note, parentNote, isSelected, onEditNote, onDeleteNote, onResolve, isThreadResolved = false }) {
 		const [actionState, setActionState] = (0, import__wp_global_wp$29.useState)(null);
 		const actionButtonRef = (0, import__wp_global_wp$29.useRef)(null);
 		const commentRef = (0, import__wp_global_wp$29.useRef)(null);
@@ -110287,7 +110296,11 @@ If there's a particular need for this, please submit a feature request at https:
 			actionButtonRef.current?.focus();
 		};
 		let body;
-		if (actionState === "edit") body = /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(NoteForm, {
+		if (actionState === "edit") body = /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(import__wp_global_ReactJSXRuntime.Fragment, { children: [contentId && /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("div", {
+			id: contentId,
+			hidden: true,
+			dangerouslySetInnerHTML: { __html: note?.content?.rendered ?? "" }
+		}), /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(NoteForm, {
 			onSubmit: async (value) => {
 				const saved = await onEditNote(note, { content: value });
 				if (saved) handleCancel();
@@ -110307,7 +110320,7 @@ If there's a particular need for this, please submit a feature request at https:
 					note.author_name
 				)
 			}
-		});
+		})] });
 		else {
 			let content;
 			if (isResolutionNote) {
@@ -110322,6 +110335,7 @@ If there's a particular need for this, please submit a feature request at https:
 			} else content = note?.content?.rendered;
 			body = /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("div", {
 				ref: commentRef,
+				id: contentId,
 				className: clsx("editor-collab-sidebar-panel__note-content", {
 					"editor-collab-sidebar-panel__resolution-text": isResolutionNote,
 					"is-collapsed": !isExpanded
@@ -110343,8 +110357,9 @@ If there's a particular need for this, please submit a feature request at https:
 		return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(NoteCard, {
 			note,
 			actions,
+			toggleProps,
+			afterToggle,
 			className: "editor-collab-sidebar-panel__note",
-			role: note.parent !== 0 ? "treeitem" : void 0,
 			children: [
 				/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)("div", {
 					className: "editor-collab-sidebar-panel__note-body",
@@ -110379,34 +110394,31 @@ If there's a particular need for this, please submit a feature request at https:
 	const { useBlockElement: useBlockElement$1 } = unlock$4(import__wp_global_wp$35.privateApis);
 	function NoteReply({ note, onEditNote, onAddReply, onCancel }) {
 		const { initialValue, setDraft } = useNoteDraft(note.id);
-		return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(NoteCard, {
-			role: "treeitem",
-			children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(NoteForm, {
-				onSubmit: (inputComment) => {
-					if ("approved" === note.status) return onEditNote(note, {
-						status: "hold",
-						content: inputComment
-					});
-					return onAddReply({
-						content: inputComment,
-						parent: note.id
-					});
-				},
-				onCancel: (event) => {
-					setDraft("");
-					onCancel(event);
-				},
-				initialValue,
-				onChange: setDraft,
-				labels: {
-					submit: "approved" === note.status ? (0, import__wp_global_wp$30.__)("Reopen & Reply") : (0, import__wp_global_wp$30.__)("Reply"),
-					input: (0, import__wp_global_wp$30.__)("Reply or @ mention"),
-					placeholder: (0, import__wp_global_wp$30.__)("Reply or @ mention")
-				}
-			})
-		});
+		return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(NoteCard, { children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(NoteForm, {
+			onSubmit: (inputComment) => {
+				if ("approved" === note.status) return onEditNote(note, {
+					status: "hold",
+					content: inputComment
+				});
+				return onAddReply({
+					content: inputComment,
+					parent: note.id
+				});
+			},
+			onCancel: (event) => {
+				setDraft("");
+				onCancel(event);
+			},
+			initialValue,
+			onChange: setDraft,
+			labels: {
+				submit: "approved" === note.status ? (0, import__wp_global_wp$30.__)("Reopen & Reply") : (0, import__wp_global_wp$30.__)("Reply"),
+				input: (0, import__wp_global_wp$30.__)("Reply or @ mention"),
+				placeholder: (0, import__wp_global_wp$30.__)("Reply or @ mention")
+			}
+		}) });
 	}
-	function NoteThread({ note, focusThreadOrAdjacent, isSelected, expandReplies = false, sidebarRef, floating, onKeyDown }) {
+	function NoteThread({ note, label, focusThreadOrAdjacent, isSelected, expandReplies = false, sidebarRef, floating, onKeyDown }) {
 		const isFloating = !!floating;
 		const { onCreate, onEdit, onDiscard, onDelete } = useNoteActions();
 		const { selectBlock, toggleBlockHighlight } = (0, import__wp_global_wp$34.useDispatch)(import__wp_global_wp$35.store);
@@ -110421,8 +110433,13 @@ If there's a particular need for this, please submit a feature request at https:
 		const setBlockHighlight = (0, import__wp_global_wp$16.useEvent)((isHighlighted) => toggleBlockHighlight(note.blockClientId, isHighlighted));
 		const debouncedSetBlockHighlight = (0, import__wp_global_wp$16.useDebounce)(setBlockHighlight, 50);
 		const floatingRef = (0, import__wp_global_wp$29.useRef)(null);
+		const contentId = `note-thread-${note.id}-content`;
+		const noteContentId = `note-${note.id}-text`;
 		const isKeyboardTabbingRef = (0, import__wp_global_wp$29.useRef)(false);
+		const wasExpandedOnPressRef = (0, import__wp_global_wp$29.useRef)(false);
 		const [hasFocus, setHasFocus] = (0, import__wp_global_wp$29.useState)(false);
+		const isMinimized = !!floating?.isMinimized && !(isSelected && hasFocus);
+		const isExpanded = isSelected && !isMinimized;
 		const registerThread = floating?.registerThread;
 		const unregisterThread = floating?.unregisterThread;
 		(0, import__wp_global_wp$29.useEffect)(() => {
@@ -110479,6 +110496,19 @@ If there's a particular need for this, please submit a feature request at https:
 			selectNote(void 0);
 			setBlockHighlight(false);
 		}
+		function onToggleNote(event) {
+			event.stopPropagation();
+			if (!isSelected) {
+				onSelectNote();
+				return;
+			}
+			if (!(floating?.isMinimized && event.detail > 0 ? wasExpandedOnPressRef.current : isExpanded)) {
+				focusNoteThread(note.id, sidebarRef.current);
+				return;
+			}
+			onDeselectNote();
+			focusThreadOrAdjacent(note, note);
+		}
 		function handleResolve() {
 			onEdit(note, { status: "approved" });
 			onDeselectNote();
@@ -110502,16 +110532,6 @@ If there's a particular need for this, please submit a feature request at https:
 		const lastReply = allReplies.length > 0 ? allReplies[allReplies.length - 1] : void 0;
 		const restReplies = allReplies.length > 0 ? allReplies.slice(0, -1) : [];
 		const showAllReplies = isSelected || expandReplies;
-		const noteExcerpt = getNoteExcerpt((0, import__wp_global_wp$9.__unstableStripHTML)(note.content?.rendered), 10);
-		const ariaLabel = !!note.blockClientId ? (0, import__wp_global_wp$30.sprintf)(
-			/** translators: %s: note excerpt */
-			(0, import__wp_global_wp$30.__)("Note: %s"),
-			noteExcerpt
-		) : (0, import__wp_global_wp$30.sprintf)(
-			/** translators: %s: note excerpt */
-			(0, import__wp_global_wp$30.__)("Original block deleted. Note: %s"),
-			noteExcerpt
-		);
 		if (isFloating && note.id === "new") return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(AddNote, {
 			clientIds: note.blockClientIds,
 			floating: {
@@ -110542,77 +110562,92 @@ If there's a particular need for this, please submit a feature request at https:
 				if (event.key === "Tab") isKeyboardTabbingRef.current = true;
 				else onKeyDown(event);
 			}),
-			tabIndex: 0,
-			role: "treeitem",
-			"aria-label": ariaLabel,
-			"aria-expanded": isSelected,
+			role: "listitem",
+			tabIndex: -1,
 			children: [
-				/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$14.Button, {
-					className: "editor-collab-sidebar-panel__skip-to-note",
-					variant: "secondary",
-					size: "compact",
-					onClick: () => {
-						focusNoteThread(note.id, sidebarRef.current, "[role=\"textbox\"]");
-					},
-					children: (0, import__wp_global_wp$30.__)("Add new reply")
-				}),
+				label && /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(VisuallyHidden, { children: label }),
 				!note.blockClientId && /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("p", {
 					className: "editor-collab-sidebar-panel__deleted-block-notice",
 					children: (0, import__wp_global_wp$30.__)("Original block deleted.")
 				}),
 				/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Note, {
 					note,
+					contentId: noteContentId,
+					toggleProps: {
+						"aria-expanded": isExpanded,
+						"aria-controls": contentId,
+						"aria-describedby": !isExpanded ? noteContentId : void 0,
+						onPointerDown: () => {
+							wasExpandedOnPressRef.current = isExpanded;
+						},
+						onClick: onToggleNote
+					},
+					afterToggle: isSelected && /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$14.Button, {
+						className: "editor-collab-sidebar-panel__skip-to-note",
+						variant: "secondary",
+						size: "compact",
+						onClick: () => {
+							focusNoteThread(note.id, sidebarRef.current, "[role=\"textbox\"]");
+						},
+						children: (0, import__wp_global_wp$30.__)("Add new reply")
+					}),
 					isSelected,
 					onEditNote: onEdit,
 					onDeleteNote: handleDelete,
 					onResolve: handleResolve,
 					isThreadResolved
 				}),
-				showAllReplies && allReplies.map((reply) => /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Note, {
-					note: reply,
-					parentNote: note,
-					isSelected,
-					onEditNote: onEdit,
-					onDeleteNote: handleDelete,
-					isThreadResolved
-				}, reply.id)),
-				!showAllReplies && restReplies.length > 0 && /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Stack, {
-					direction: "row",
-					align: "center",
-					justify: "space-between",
-					className: "editor-collab-sidebar-panel__more-reply-separator",
-					children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$14.Button, {
-						size: "compact",
-						variant: "tertiary",
-						className: "editor-collab-sidebar-panel__more-reply-button",
-						onClick: (event) => {
-							event.stopPropagation();
-							onSelectNote();
-						},
-						children: (0, import__wp_global_wp$30.sprintf)(
-							/** translators: %s: number of replies. */
-							(0, import__wp_global_wp$30._n)("%s more reply", "%s more replies", restReplies.length),
-							restReplies.length
-						)
-					})
-				}),
-				!showAllReplies && lastReply && /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Note, {
-					note: lastReply,
-					parentNote: note,
-					isSelected: false,
-					onEditNote: onEdit,
-					onDeleteNote: handleDelete,
-					isThreadResolved
-				}),
-				isSelected && /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(NoteReply, {
-					note,
-					onEditNote: onEdit,
-					onAddReply: onCreate,
-					onCancel: (event) => {
-						event.stopPropagation();
-						onDeselectNote();
-						focusThreadOrAdjacent(note, note);
-					}
+				/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)("div", {
+					id: contentId,
+					className: "editor-collab-sidebar-panel__thread-content",
+					children: [
+						showAllReplies && allReplies.map((reply) => /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Note, {
+							note: reply,
+							parentNote: note,
+							isSelected,
+							onEditNote: onEdit,
+							onDeleteNote: handleDelete,
+							isThreadResolved
+						}, reply.id)),
+						!showAllReplies && restReplies.length > 0 && /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Stack, {
+							direction: "row",
+							align: "center",
+							justify: "space-between",
+							className: "editor-collab-sidebar-panel__more-reply-separator",
+							children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$14.Button, {
+								size: "compact",
+								variant: "tertiary",
+								className: "editor-collab-sidebar-panel__more-reply-button",
+								onClick: (event) => {
+									event.stopPropagation();
+									onSelectNote();
+								},
+								children: (0, import__wp_global_wp$30.sprintf)(
+									/** translators: %s: number of replies. */
+									(0, import__wp_global_wp$30._n)("%s more reply", "%s more replies", restReplies.length),
+									restReplies.length
+								)
+							})
+						}),
+						!showAllReplies && lastReply && /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Note, {
+							note: lastReply,
+							parentNote: note,
+							isSelected: false,
+							onEditNote: onEdit,
+							onDeleteNote: handleDelete,
+							isThreadResolved
+						}),
+						isSelected && /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(NoteReply, {
+							note,
+							onEditNote: onEdit,
+							onAddReply: onCreate,
+							onCancel: (event) => {
+								event.stopPropagation();
+								onDeselectNote();
+								focusThreadOrAdjacent(note, note);
+							}
+						})
+					]
 				}),
 				!!note.blockClientId && /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$14.Button, {
 					className: "editor-collab-sidebar-panel__skip-to-block",
@@ -110699,7 +110734,7 @@ If there's a particular need for this, please submit a feature request at https:
 
 // packages/editor/build-module/components/collab-sidebar/notes.mjs
 	const { useBlockElement } = unlock$4(import__wp_global_wp$35.privateApis);
-	function Notes({ notes, sidebarRef, isFloating = false, filters = DEFAULT_NOTES_FILTERS }) {
+	function Notes({ notes, sidebarRef, isFloating = false, isMinimized = false, filters = DEFAULT_NOTES_FILTERS }) {
 		const { onDiscard } = useNoteActions();
 		const { selectNote } = unlock$4((0, import__wp_global_wp$34.useDispatch)(store));
 		const { getSelectedNote } = unlock$4((0, import__wp_global_wp$34.useSelect)(store));
@@ -110790,9 +110825,9 @@ If there's a particular need for this, please submit a feature request at https:
 		const navigate = (event, thread, isSelected) => {
 			if (event.defaultPrevented) return;
 			const currentIndex = threads.findIndex((t) => t.id === thread.id);
-			const isSelfTarget = event.currentTarget === event.target;
-			if ((event.key === "Enter" || event.key === "ArrowRight") && isSelfTarget && !isSelected) pickNote(thread.id, thread.blockClientId);
-			else if ((event.key === "Enter" || event.key === "ArrowLeft") && isSelfTarget && isSelected || event.key === "Escape") {
+			const isSelfTarget = event.target === event.currentTarget || event.target.classList.contains("editor-collab-sidebar-panel__thread-toggle");
+			if (event.key === "ArrowRight" && isSelfTarget && !isSelected) pickNote(thread.id, thread.blockClientId);
+			else if (event.key === "ArrowLeft" && isSelfTarget && isSelected || event.key === "Escape") {
 				selectNote(void 0);
 				if (thread.blockClientId) toggleBlockHighlight(thread.blockClientId, false);
 				focusThreadOrAdjacent(thread, thread);
@@ -110819,7 +110854,7 @@ If there's a particular need for this, please submit a feature request at https:
 			children: (0, import__wp_global_wp$30.__)("No notes found.")
 		}), /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(Stack, {
 			className: "editor-collab-sidebar-panel",
-			role: "tree",
+			role: "list",
 			direction: "column",
 			gap: "md",
 			justify: "flex-start",
@@ -110833,6 +110868,7 @@ If there's a particular need for this, please submit a feature request at https:
 				justify: "center",
 				gap: "sm",
 				className: "editor-collab-sidebar-panel__status-separator",
+				"aria-hidden": "true",
 				children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Text$1, {
 					variant: "heading-sm",
 					render: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("p", {}),
@@ -110841,12 +110877,14 @@ If there's a particular need for this, please submit a feature request at https:
 			}), /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(NoteThread, {
 				note: thread,
 				focusThreadOrAdjacent,
+				label: index === firstResolvedIndex ? (0, import__wp_global_wp$30.__)("Resolved") : void 0,
 				isSelected: selectedNote === thread.id,
 				expandReplies,
 				sidebarRef,
 				floating: isFloating ? {
 					y: notePositions[thread.id],
 					height: heights[thread.id],
+					isMinimized,
 					registerThread,
 					unregisterThread
 				} : void 0,
@@ -111147,11 +111185,14 @@ If there's a particular need for this, please submit a feature request at https:
 				isClassicBlock: _clientIds.some((id) => getBlockName(id) === "core/freeform")
 			};
 		}, []);
-		const { notesDisplayMode, selectedNoteId, isAllNotesSidebarOpen } = (0, import__wp_global_wp$34.useSelect)((select) => {
+		const { notesDisplayMode, selectedNoteId, isAllNotesSidebarOpen, isCanvasMarginCompact } = (0, import__wp_global_wp$34.useSelect)((select) => {
 			const { get } = select(import__wp_global_wp$27.store);
+			const { getSelectedNote, getPhysicalCanvasWidth } = unlock$4(select(store));
+			const canvasWidth = getPhysicalCanvasWidth();
 			return {
 				notesDisplayMode: get("core", "notesDisplayMode"),
-				selectedNoteId: unlock$4(select(store)).getSelectedNote(),
+				selectedNoteId: getSelectedNote(),
+				isCanvasMarginCompact: canvasWidth !== void 0 && canvasWidth < FULL_TIER.minCanvasWidth,
 				isAllNotesSidebarOpen: select(store$181).getActiveComplementaryArea("core") === ALL_NOTES_SIDEBAR
 			};
 		}, []);
@@ -111176,6 +111217,7 @@ If there's a particular need for this, please submit a feature request at https:
 		const canSelectedNoteFloat = selectedNoteId !== void 0 && selectedThread?.status !== "approved";
 		const hasFloatingNotes = isLargeViewport && (unresolvedNotes.length > 0 || canSelectedNoteFloat);
 		const showFloatingNotes = hasFloatingNotes && !areNotesHidden && !isAllNotesSidebarOpen;
+		const areNotesMinimized = notesDisplayMode === "minimized" || isCanvasMarginCompact;
 		function focusNote({ targetClientIds, noteId: targetNoteId, isApproved }) {
 			const [targetClientId] = targetClientIds;
 			if (!targetClientId) return;
@@ -111235,13 +111277,14 @@ If there's a particular need for this, please submit a feature request at https:
 			showFloatingNotes && /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(CanvasMargin.Fill, { children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("div", {
 				role: "region",
 				"aria-label": (0, import__wp_global_wp$30.__)("Notes"),
-				className: clsx("editor-collab-sidebar-overlay", { "is-minimized": notesDisplayMode === "minimized" }),
+				className: clsx("editor-collab-sidebar-overlay", { "is-minimized": areNotesMinimized }),
 				children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(NoteDraftsContext.Provider, {
 					value: drafts,
 					children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Notes, {
 						notes: unresolvedNotes,
 						sidebarRef,
-						isFloating: true
+						isFloating: true,
+						isMinimized: areNotesMinimized
 					})
 				})
 			}) })
