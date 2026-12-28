@@ -107453,7 +107453,8 @@ If there's a particular need for this, please submit a feature request at https:
 	*/
 	const focusToggleButton = (containerRef) => {
 		window.requestAnimationFrame(() => {
-			const [toggleButton] = import__wp_global_wp$10.focus.tabbable.find(containerRef?.current);
+			if (!containerRef.current) return;
+			const [toggleButton] = import__wp_global_wp$10.focus.tabbable.find(containerRef.current);
 			if (!toggleButton) return;
 			toggleButton.focus();
 		});
