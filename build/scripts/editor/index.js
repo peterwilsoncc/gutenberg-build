@@ -106340,6 +106340,38 @@ If there's a particular need for this, please submit a feature request at https:
 		});
 	}
 
+// packages/editor/build-module/components/editor-interface/use-exclusive-sidebars-on-mobile.mjs
+/**
+	* On small viewports, the secondary sidebar and the complementary area occupy
+	* the same space and the latter covers the former. Keep them mutually
+	* exclusive there: whichever opens last closes the other one.
+	*/
+	function useExclusiveSidebarsOnMobile() {
+		const isMobileViewport = (0, import__wp_global_wp$16.useViewportMatch)("medium", "<");
+		const { isSecondarySidebarOpened, activeComplementaryArea } = (0, import__wp_global_wp$34.useSelect)((select) => ({
+			isSecondarySidebarOpened: !!select(store).isInserterOpened() || select(store).isListViewOpened(),
+			activeComplementaryArea: select(store$181).getActiveComplementaryArea("core")
+		}), []);
+		const previousActiveComplementaryArea = (0, import__wp_global_wp$16.usePrevious)(activeComplementaryArea);
+		const { setIsInserterOpened, setIsListViewOpened } = (0, import__wp_global_wp$34.useDispatch)(store);
+		const { disableComplementaryArea } = (0, import__wp_global_wp$34.useDispatch)(store$181);
+		(0, import__wp_global_wp$29.useEffect)(() => {
+			if (!isMobileViewport || !isSecondarySidebarOpened || !activeComplementaryArea) return;
+			if (activeComplementaryArea !== previousActiveComplementaryArea) {
+				setIsInserterOpened(false);
+				setIsListViewOpened(false);
+			} else disableComplementaryArea("core");
+		}, [
+			isMobileViewport,
+			isSecondarySidebarOpened,
+			activeComplementaryArea,
+			previousActiveComplementaryArea,
+			setIsInserterOpened,
+			setIsListViewOpened,
+			disableComplementaryArea
+		]);
+	}
+
 // packages/editor/build-module/components/editor-interface/index.mjs
 	const { blockToolbarShowPlaceholderKey } = unlock$4(import__wp_global_wp$35.privateApis);
 	const interfaceLabels = {
@@ -106417,6 +106449,7 @@ If there's a particular need for this, please submit a feature request at https:
 			setIsListViewOpened
 		]);
 		useCollaboratorNotifications(postId, postType);
+		useExclusiveSidebarsOnMobile();
 		const isLargeViewport = (0, import__wp_global_wp$16.useViewportMatch)("medium");
 		const secondarySidebarLabel = isListViewOpened ? (0, import__wp_global_wp$30.__)("Document Overview") : (0, import__wp_global_wp$30.__)("Block Library");
 		const shouldShowStylesCanvas = showStylebook || stylesPath?.startsWith("/revisions");
