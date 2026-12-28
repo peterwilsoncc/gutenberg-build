@@ -60483,6 +60483,24 @@ Icon: ButtonIcon });
 			getBlockType
 		]);
 	}
+	function useNotifyCutBlocked() {
+		const { getBlockName } = (0, import__wp_global_wp$21.useSelect)(store);
+		const { getBlockType } = (0, import__wp_global_wp$21.useSelect)(import__wp_global_wp$24.store);
+		const { createWarningNotice } = (0, import__wp_global_wp$21.useDispatch)(import__wp_global_wp$13.store);
+		return (0, import__wp_global_wp$29.useCallback)((selectedBlockClientIds) => {
+			const [clientId] = selectedBlockClientIds;
+			const notice = selectedBlockClientIds.length === 1 ? (0, import__wp_global_wp$26.sprintf)(
+				/** Translators: %s: Name of the block that can't be cut, e.g. "Paragraph". */
+				(0, import__wp_global_wp$26.__)("Block \"%s\" wasn’t cut because it can’t be removed."),
+				getBlockType(getBlockName(clientId))?.title
+			) : (0, import__wp_global_wp$26.__)("The selected blocks weren’t cut because some can’t be removed.");
+			createWarningNotice(notice, { type: "snackbar" });
+		}, [
+			createWarningNotice,
+			getBlockName,
+			getBlockType
+		]);
+	}
 
 // packages/block-editor/build-module/utils/pasting.mjs
 /**
@@ -60718,6 +60736,7 @@ Icon: ButtonIcon });
 		const { getBlocksByClientId, getSelectedBlockClientIds, hasMultiSelection, getSettings, getBlockName, __unstableIsFullySelected, __unstableIsSelectionCollapsed, __unstableIsSelectionMergeable, __unstableGetSelectedBlocksWithPartialSelection, canInsertBlockType, canRemoveBlocks, getBlockRootClientId, getBlockAttributes, getSelectionStart } = (0, import__wp_global_wp$21.useSelect)(store);
 		const { flashBlock, removeBlocks, replaceBlocks, __unstableDeleteSelection, __unstableExpandSelection, __unstableSplitSelection, selectionChange } = (0, import__wp_global_wp$21.useDispatch)(store);
 		const notifyCopy = useNotifyCopy();
+		const notifyCutBlocked = useNotifyCutBlocked();
 		return (0, import__wp_global_wp$20.useRefEffect)((node) => {
 			const { ownerDocument } = node;
 			function moveSelectionToDropPoint(event) {
@@ -60750,7 +60769,10 @@ Icon: ButtonIcon });
 				const shouldHandleWholeBlocks = __unstableIsSelectionCollapsed() || __unstableIsFullySelected() || isWholeSingleBlockCopy;
 				const expandSelectionIsNeeded = !shouldHandleWholeBlocks && !isSelectionMergeable;
 				event.preventDefault();
-				if (event.type === "cut" && !canRemoveBlocks(selectedBlockClientIds)) return;
+				if (event.type === "cut" && !canRemoveBlocks(selectedBlockClientIds)) {
+					notifyCutBlocked(selectedBlockClientIds);
+					return;
+				}
 				if (selectedBlockClientIds.length === 1) flashBlock(selectedBlockClientIds[0]);
 				if (expandSelectionIsNeeded) __unstableExpandSelection();
 				else {
@@ -96087,6 +96109,7 @@ If there's a particular need for this, please submit a feature request at https:
 		const { getBlockOrder, getBlockRootClientId, getBlocksByClientId, getPreviousBlockClientId, getSelectedBlockClientIds, canInsertBlockType, canRemoveBlocks, getSettings } = (0, import__wp_global_wp$21.useSelect)(store);
 		const { flashBlock, removeBlocks, replaceBlocks, insertBlocks } = (0, import__wp_global_wp$21.useDispatch)(store);
 		const notifyCopy = useNotifyCopy();
+		const notifyCutBlocked = useNotifyCutBlocked();
 		return (0, import__wp_global_wp$20.useRefEffect)((node) => {
 			const { ownerDocument } = node;
 			function updateFocusAndSelection(focusClientId, shouldSelectBlock) {
@@ -96098,7 +96121,10 @@ If there's a particular need for this, please submit a feature request at https:
 				return selectedBlockClientIds.includes(clientId) ? selectedBlockClientIds : [clientId];
 			}
 			function handleCopyCut(event, selectedBlockClientIds) {
-				if (event.type === "cut" && !canRemoveBlocks(selectedBlockClientIds)) return;
+				if (event.type === "cut" && !canRemoveBlocks(selectedBlockClientIds)) {
+					notifyCutBlocked(selectedBlockClientIds);
+					return;
+				}
 				if (selectedBlockClientIds.length === 1) flashBlock(selectedBlockClientIds[0]);
 				notifyCopy(event.type, selectedBlockClientIds);
 				const blocks = getBlocksByClientId(selectedBlockClientIds);
