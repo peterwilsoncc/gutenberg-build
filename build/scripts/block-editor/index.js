@@ -52815,7 +52815,7 @@ Icon: ButtonIcon });
 			};
 		}, [clientId]);
 		const { canInsertBlockType, getBlockName, getBlockRootClientId } = (0, import__wp_global_wp$21.useSelect)(store);
-		const { replaceBlock } = (0, import__wp_global_wp$21.useDispatch)(store);
+		const { replaceBlock, updateBlock } = (0, import__wp_global_wp$21.useDispatch)(store);
 		const [compare, setCompare] = (0, import__wp_global_wp$29.useState)(false);
 		const onCompareClose = (0, import__wp_global_wp$29.useCallback)(() => setCompare(false), []);
 		const convert = (0, import__wp_global_wp$29.useMemo)(() => ({
@@ -52829,15 +52829,18 @@ Icon: ButtonIcon });
 				if (newBlocks) replaceBlock(block.clientId, newBlocks);
 			},
 			toRecoveredBlock() {
-				const recoveredBlock = (0, import__wp_global_wp$24.createBlock)(block.name, block.attributes, block.innerBlocks);
-				return replaceBlock(block.clientId, recoveredBlock);
+				return updateBlock(block.clientId, {
+					isValid: true,
+					__unstableBlockSource: void 0
+				});
 			}
 		}), [
 			block,
 			replaceBlock,
 			canInsertBlockType,
 			getBlockName,
-			getBlockRootClientId
+			getBlockRootClientId,
+			updateBlock
 		]);
 		const secondaryActions = (0, import__wp_global_wp$29.useMemo)(() => [{
 			title: (0, import__wp_global_wp$26._x)(
@@ -52990,7 +52993,7 @@ Icon: ButtonIcon });
 		const [html, setHtml] = (0, import__wp_global_wp$29.useState)("");
 		const nativeUndoRef = useNativeUndo();
 		const block = (0, import__wp_global_wp$21.useSelect)((select) => select(store).getBlock(clientId), [clientId]);
-		const { updateBlock } = (0, import__wp_global_wp$21.useDispatch)(store);
+		const { toggleBlockMode, updateBlock } = (0, import__wp_global_wp$21.useDispatch)(store);
 		const blockContent = (0, import__wp_global_wp$29.useMemo)(() => block ? (0, import__wp_global_wp$24.getBlockContent)(block) : "", [block]);
 		const onChange = () => {
 			if (html === blockContent) return;
@@ -53007,11 +53010,13 @@ Icon: ButtonIcon });
 			const fixedBlock = isValid ? updatedBlock : applyBuiltInValidationFixes(updatedBlock, blockType);
 			const nextAttributes = { ...fixedBlock.attributes };
 			for (const key of Object.keys(attributes)) if (!(key in nextAttributes)) nextAttributes[key] = void 0;
+			const nextIsValid = isValid || (0, import__wp_global_wp$24.validateBlock)(fixedBlock)[0];
 			updateBlock(clientId, {
 				attributes: nextAttributes,
 				originalContent: content,
-				isValid: isValid || (0, import__wp_global_wp$24.validateBlock)(fixedBlock)[0]
+				isValid: nextIsValid
 			});
+			if (!nextIsValid) toggleBlockMode(clientId);
 			if (!html) setHtml(content);
 		};
 		(0, import__wp_global_wp$29.useEffect)(() => {
