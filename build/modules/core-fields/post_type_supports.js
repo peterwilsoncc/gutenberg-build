@@ -17461,9 +17461,10 @@ const fieldExtensions$2 = { isVisible: (item) => hasActionLink(item, "wp:action-
 
 // packages/core-fields/build-module/post_type_supports/template/is-template-switchable.mjs
 /**
-* Whether the template of a post can be switched: the front page and the
-* posts page are assigned a template by the reading settings rather than by
-* this field.
+* Whether the template of a post can be switched: the posts page, and the
+* front page when a `front-page` block template takes precedence over the
+* selected template, are assigned a template by the reading settings rather
+* than by this field.
 *
 * @param select   The `select` function of a registry.
 * @param postType The post type.
@@ -17473,9 +17474,9 @@ const fieldExtensions$2 = { isVisible: (item) => hasActionLink(item, "wp:action-
 function isTemplateSwitchable(select, postType, postId) {
 	const { getHomePage, getPostsPageId } = unlock(select(import__wp_global_wp$10.store));
 	const singlePostId = String(postId);
-	const isPostsPage = getPostsPageId() === singlePostId;
-	const isFrontPage = postType === "page" && getHomePage()?.postId === singlePostId;
-	return !isPostsPage && !isFrontPage;
+	if (getPostsPageId() === singlePostId) return false;
+	if (!(postType === "page" && getHomePage()?.postId === singlePostId)) return true;
+	return !select(import__wp_global_wp$10.store).getEntityRecords("postType", "wp_template", { per_page: -1 })?.some(({ slug }) => slug === "front-page");
 }
 
 // packages/core-fields/build-module/post_type_supports/template/hooks.mjs
