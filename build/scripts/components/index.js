@@ -7896,7 +7896,7 @@
 			}
 		};
 	};
-	function isRTL$24(element) {
+	function isRTL$25(element) {
 		return getComputedStyle$2(element).direction === "rtl";
 	}
 	const platform = {
@@ -7909,7 +7909,7 @@
 		getDimensions,
 		getScale: getScale$1,
 		isElement: isElement$1,
-		isRTL: isRTL$24
+		isRTL: isRTL$25
 	};
 	function rectsAreEqual(a, b) {
 		return a.x === b.x && a.y === b.y && a.width === b.width && a.height === b.height;
@@ -66330,10 +66330,11 @@ VisualLabel });
 			isDismissible: pages.length > 1,
 			onRequestClose: onFinish,
 			onKeyDown: (event) => {
-				if (event.code === "ArrowLeft") {
+				const [backKey, forwardKey] = (0, import__wp_global_wp$14.isRTL)() ? ["ArrowRight", "ArrowLeft"] : ["ArrowLeft", "ArrowRight"];
+				if (event.code === backKey) {
 					goBack();
 					event.preventDefault();
-				} else if (event.code === "ArrowRight") {
+				} else if (event.code === forwardKey) {
 					goForward();
 					event.preventDefault();
 				}
