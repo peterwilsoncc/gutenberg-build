@@ -371,6 +371,16 @@ body.admin-color-fresh {
   opacity: 1;
 }
 
+:where(.show-block-boundaries) .block-editor-block-list__block:where(:not(.is-editing-disabled)) {
+  outline: 1px dashed var(--wp-admin-theme-color, #007cba);
+  outline-offset: -1px;
+}
+@media (forced-colors: active) {
+  :where(.show-block-boundaries) .block-editor-block-list__block:where(:not(.is-editing-disabled)) {
+    outline-style: dotted;
+  }
+}
+
 .wp-block[data-align=left] > *,
 .wp-block[data-align=right] > *,
 .wp-block.alignleft,

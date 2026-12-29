@@ -2971,6 +2971,7 @@
 	* @property {boolean}       hasFixedToolbar                        Whether or not the editor toolbar is fixed
 	* @property {boolean}       distractionFree                        Whether or not the editor UI is distraction free
 	* @property {boolean}       focusMode                              Whether the focus mode is enabled or not
+	* @property {boolean}       showBlockBoundaries                    Whether block boundaries are shown
 	* @property {Array}         styles                                 Editor Styles
 	* @property {boolean}       keepCaretInsideBlock                   Whether caret should move between blocks in edit mode
 	* @property {string}        bodyPlaceholder                        Empty post placeholder
@@ -88378,15 +88379,16 @@ If there's a particular need for this, please submit a feature request at https:
 	const pendingBlockVisibilityUpdatesPerRegistry = /* @__PURE__ */ new WeakMap();
 	const delayedBlockVisibilityDebounceOptions = { trailing: true };
 	function Root({ className, ...settings }) {
-		const { isOutlineMode, isFocusMode, isPreviewMode, editedContentOnlySection, deviceType, viewportSettings } = (0, import__wp_global_wp$21.useSelect)((select) => {
-			const { getSettings, isTyping, getEditedContentOnlySection } = unlock$1(select(store));
+		const { isOutlineMode, isFocusMode, isPreviewMode, showBlockBoundaries, editedContentOnlySection, deviceType, viewportSettings } = (0, import__wp_global_wp$21.useSelect)((select) => {
+			const { getSettings, isTyping, isZoomOut, getEditedContentOnlySection } = unlock$1(select(store));
 			const editorSettings = getSettings();
-			const { outlineMode, focusMode, isPreviewMode: _isPreviewMode } = editorSettings;
+			const { outlineMode, focusMode, showBlockBoundaries: _showBlockBoundaries, isPreviewMode: _isPreviewMode } = editorSettings;
 			const _editedContentOnlySection = getEditedContentOnlySection();
 			return {
 				isOutlineMode: outlineMode && !isTyping(),
 				isFocusMode: !_isPreviewMode && (focusMode || !!_editedContentOnlySection),
 				isPreviewMode: _isPreviewMode,
+				showBlockBoundaries: !_isPreviewMode && !isZoomOut() && _showBlockBoundaries,
 				editedContentOnlySection: _editedContentOnlySection,
 				deviceType: editorSettings[deviceTypeKey]?.toLowerCase() || "desktop",
 				viewportSettings: editorSettings.__experimentalFeatures?.viewport
@@ -88426,7 +88428,8 @@ If there's a particular need for this, please submit a feature request at https:
 			className: clsx("is-root-container", className, {
 				"is-outline-mode": isOutlineMode,
 				"is-focus-mode": isFocusMode,
-				"is-preview-mode": isPreviewMode
+				"is-preview-mode": isPreviewMode,
+				"show-block-boundaries": showBlockBoundaries
 			})
 		}, settings);
 		return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(CurrentViewport.Provider, {

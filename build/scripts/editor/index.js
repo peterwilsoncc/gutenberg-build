@@ -98161,7 +98161,7 @@ If there's a particular need for this, please submit a feature request at https:
 	*/
 	function useBlockEditorSettings(settings, postType, postId, renderingMode) {
 		const isLargeViewport = (0, import__wp_global_wp$16.useViewportMatch)("medium");
-		const { allImageSizes, bigImageSizeThreshold, imageStripMeta, imageMaxBitDepth, generateAnimatedImageSubsizes, allowRightClickOverrides, blockTypes, focusMode, hasFixedToolbar, isDistractionFree, keepCaretInsideBlock, hasUploadPermissions, hiddenBlockTypes, canUseUnfilteredHTML, userCanCreatePages, pageOnFront, pageForPosts, restBlockPatternCategories, sectionRootClientId, deviceType, isNavigationOverlayContext, isRevisionsMode, viewablePostTypeLabel, currentPostId } = (0, import__wp_global_wp$34.useSelect)((select) => {
+		const { allImageSizes, bigImageSizeThreshold, imageStripMeta, imageMaxBitDepth, generateAnimatedImageSubsizes, allowRightClickOverrides, blockTypes, focusMode, hasFixedToolbar, isDistractionFree, keepCaretInsideBlock, hasUploadPermissions, hiddenBlockTypes, canUseUnfilteredHTML, userCanCreatePages, pageOnFront, pageForPosts, restBlockPatternCategories, sectionRootClientId, showBlockBoundaries, deviceType, isNavigationOverlayContext, isRevisionsMode, viewablePostTypeLabel, currentPostId } = (0, import__wp_global_wp$34.useSelect)((select) => {
 			const { canUser, getRawEntityRecord, getEntityRecord, getBlockPatternCategories, getPostType } = select(import__wp_global_wp$26.store);
 			const { get } = select(import__wp_global_wp$27.store);
 			const { getBlockTypes } = select(import__wp_global_wp$31.store);
@@ -98189,6 +98189,7 @@ If there's a particular need for this, please submit a feature request at https:
 				blockTypes: getBlockTypes(),
 				canUseUnfilteredHTML: getRawEntityRecord("postType", postType, postId)?._links?.hasOwnProperty("wp:action-unfiltered-html"),
 				focusMode: get("core", "focusMode"),
+				showBlockBoundaries: get("core", "showBlockBoundaries"),
 				hasFixedToolbar: get("core", "fixedToolbar") || !isLargeViewport,
 				hiddenBlockTypes: get("core", "hiddenBlockTypes"),
 				isDistractionFree: get("core", "distractionFree"),
@@ -98263,6 +98264,7 @@ If there's a particular need for this, please submit a feature request at https:
 				allowedBlockTypes,
 				allowRightClickOverrides,
 				focusMode,
+				showBlockBoundaries,
 				hasFixedToolbar,
 				isDistractionFree,
 				keepCaretInsideBlock,
@@ -98328,6 +98330,7 @@ If there's a particular need for this, please submit a feature request at https:
 			allowedBlockTypes,
 			allowRightClickOverrides,
 			focusMode,
+			showBlockBoundaries,
 			hasFixedToolbar,
 			isDistractionFree,
 			keepCaretInsideBlock,
@@ -98677,7 +98680,7 @@ If there's a particular need for this, please submit a feature request at https:
 		return !!attributes?.metadata?.patternName || blockName === "core/template-part";
 	}
 	const getEditorCommandLoader = () => function useEditorCommandLoader() {
-		const { editorMode, isListViewOpen, showBlockBreadcrumbs, isDistractionFree, isFocusMode, isPreviewMode, isViewable, isPublished, viewLink, currentPostId, viewItemLabel, isCodeEditingEnabled, isRichEditingEnabled, isPublishSidebarEnabled, disableContentOnlyForUnsyncedPatterns, disableContentOnlyForTemplateParts } = (0, import__wp_global_wp$34.useSelect)((select) => {
+		const { editorMode, isListViewOpen, showBlockBreadcrumbs, isDistractionFree, isFocusMode, showBlockBoundaries, isPreviewMode, isViewable, isPublished, viewLink, currentPostId, viewItemLabel, isCodeEditingEnabled, isRichEditingEnabled, isPublishSidebarEnabled, disableContentOnlyForUnsyncedPatterns, disableContentOnlyForTemplateParts } = (0, import__wp_global_wp$34.useSelect)((select) => {
 			const { get } = select(import__wp_global_wp$27.store);
 			const { isListViewOpened, getCurrentPostId, getCurrentPostType, getEditorSettings, getEditedPostAttribute, isCurrentPostPublished } = select(store);
 			const { getSettings } = select(import__wp_global_wp$35.store);
@@ -98689,6 +98692,7 @@ If there's a particular need for this, please submit a feature request at https:
 				showBlockBreadcrumbs: get("core", "showBlockBreadcrumbs"),
 				isDistractionFree: get("core", "distractionFree"),
 				isFocusMode: get("core", "focusMode"),
+				showBlockBoundaries: get("core", "showBlockBoundaries"),
 				isPreviewMode: getSettings().isPreviewMode,
 				isViewable: postType?.viewable ?? false,
 				isPublished: isCurrentPostPublished(),
@@ -98751,6 +98755,19 @@ If there's a particular need for this, please submit a feature request at https:
 			callback: ({ close }) => {
 				toggleSpotlightMode();
 				close();
+			}
+		});
+		commands.push({
+			name: "core/toggle-block-boundaries",
+			label: showBlockBoundaries ? (0, import__wp_global_wp$30.__)("Hide block boundaries") : (0, import__wp_global_wp$30.__)("Show block boundaries"),
+			category: "command",
+			callback: ({ close }) => {
+				toggle("core", "showBlockBoundaries");
+				close();
+				createInfoNotice(showBlockBoundaries ? (0, import__wp_global_wp$30.__)("Block boundaries hidden.") : (0, import__wp_global_wp$30.__)("Block boundaries visible."), {
+					id: "core/editor/toggle-block-boundaries/notice",
+					type: "snackbar"
+				});
 			}
 		});
 		commands.push({
@@ -111887,14 +111904,19 @@ If there's a particular need for this, please submit a feature request at https:
 						help: (0, import__wp_global_wp$30.__)("Keeps the text cursor within blocks while navigating with arrow keys, preventing it from moving to other blocks and enhancing accessibility for keyboard users."),
 						label: (0, import__wp_global_wp$30.__)("Contain text cursor inside block")
 					})
-				}), /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(PreferencesModalSection, {
+				}), /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(PreferencesModalSection, {
 					title: (0, import__wp_global_wp$30.__)("Interface"),
-					children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(PreferenceToggleControl, {
+					children: [/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(PreferenceToggleControl, {
 						scope: "core",
 						featureName: "showIconLabels",
 						label: (0, import__wp_global_wp$30.__)("Show button text labels"),
 						help: (0, import__wp_global_wp$30.__)("Show text instead of icons on buttons across the interface.")
-					})
+					}), /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(PreferenceToggleControl, {
+						scope: "core",
+						featureName: "showBlockBoundaries",
+						help: (0, import__wp_global_wp$30.__)("Shows block outlines to help identify content boundaries."),
+						label: (0, import__wp_global_wp$30.__)("Show block boundaries")
+					})]
 				})] })
 			},
 			{
