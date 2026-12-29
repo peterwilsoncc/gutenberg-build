@@ -3982,8 +3982,8 @@
 	const { lock: lock$3, unlock: unlock$3 } = (0, import__wp_global_wp$33.__dangerousOptInToUnstableAPIsOnlyForCoreModules)("I acknowledge private features are not for use in themes or plugins and doing so will break in the next version of WordPress.", "@wordpress/global-styles-engine");
 
 // packages/global-styles-engine/build-module/private-apis.mjs
-	const privateApis$79 = {};
-	lock$3(privateApis$79, {
+	const privateApis$80 = {};
+	lock$3(privateApis$80, {
 		getResponsiveMediaQueries,
 		getViewportBreakpoints: getViewportBreakpoints$4,
 		getViewportBreakpointValueInPixels: getViewportBreakpointValueInPixels$2,
@@ -5241,7 +5241,7 @@
 	});
 
 // packages/editor/build-module/utils/device-type.mjs
-	const { getViewportBreakpoints: getViewportBreakpoints$3, getViewportBreakpointValueInPixels: getViewportBreakpointValueInPixels$1 } = unlock$4(privateApis$79);
+	const { getViewportBreakpoints: getViewportBreakpoints$3, getViewportBreakpointValueInPixels: getViewportBreakpointValueInPixels$1 } = unlock$4(privateApis$80);
 	const VIEWPORT_KEY_BY_DEVICE_TYPE = {
 		Tablet: "tablet",
 		Mobile: "mobile"
@@ -47756,7 +47756,7 @@ Icon: ButtonIcon });
 	const { lock: lock$2, unlock: unlock$2 } = (0, import__wp_global_wp$33.__dangerousOptInToUnstableAPIsOnlyForCoreModules)("I acknowledge private features are not for use in themes or plugins and doing so will break in the next version of WordPress.", "@wordpress/global-styles-ui");
 
 // packages/global-styles-ui/build-module/utils.mjs
-	const { getViewportBreakpoints: getViewportBreakpoints$2, resolveStyle: resolveStyle$1 } = unlock$2(privateApis$79);
+	const { getViewportBreakpoints: getViewportBreakpoints$2, resolveStyle: resolveStyle$1 } = unlock$2(privateApis$80);
 	/**
 	* Valid states for elements with their labels.
 	* This mirrors the PHP constant in lib/class-wp-theme-json-gutenberg.php
@@ -48940,7 +48940,7 @@ Icon: ButtonIcon });
 	}
 
 // packages/global-styles-ui/build-module/block-preview-panel.mjs
-	const { getViewportBreakpoints: getViewportBreakpoints$1, getViewportBreakpointValueInPixels } = unlock$2(privateApis$79);
+	const { getViewportBreakpoints: getViewportBreakpoints$1, getViewportBreakpointValueInPixels } = unlock$2(privateApis$80);
 	const DEFAULT_PREVIEW_WIDTH_BY_VIEWPORT = {
 		default: 783,
 		"@tablet": 600,
@@ -97324,8 +97324,8 @@ If there's a particular need for this, please submit a feature request at https:
 	}
 
 // packages/media-editor/build-module/private-apis.mjs
-	const privateApis$48 = {};
-	lock$1(privateApis$48, {
+	const privateApis$49 = {};
+	lock$1(privateApis$49, {
 		store: store$101,
 		MediaEditor,
 		MediaEditorModal: MediaEditorModal$1
@@ -98059,7 +98059,7 @@ If there's a particular need for this, please submit a feature request at https:
 	}
 
 // packages/editor/build-module/components/provider/use-block-editor-settings.mjs
-	const { store: mediaEditorStore$1 } = unlock$4(privateApis$48);
+	const { store: mediaEditorStore$1 } = unlock$4(privateApis$49);
 	const EMPTY_OBJECT = {};
 	/**
 	* The synced patterns the inserter offers: every pattern the user can read.
@@ -99974,7 +99974,7 @@ If there's a particular need for this, please submit a feature request at https:
 	}
 
 // packages/editor/build-module/components/media/media-editor-modal.mjs
-	const { MediaEditorModal, store: mediaEditorStore } = unlock$4(privateApis$48);
+	const { MediaEditorModal, store: mediaEditorStore } = unlock$4(privateApis$49);
 	const VIEW_CONFIG = {
 		kind: "postType",
 		name: "attachment",
@@ -101200,7 +101200,7 @@ If there's a particular need for this, please submit a feature request at https:
 	}
 
 // packages/editor/build-module/hooks/push-changes-to-global-styles/use-review-rows.mjs
-	const { resolveStyle } = unlock$4(privateApis$79);
+	const { resolveStyle } = unlock$4(privateApis$80);
 	/**
 	* Turns a raw style value into readable text, using the row's `format` hint so
 	* borders and spacing show as a single CSS value instead of a raw object.
@@ -102861,7 +102861,7 @@ If there's a particular need for this, please submit a feature request at https:
 	};
 
 // packages/editor/build-module/components/preview-dropdown/index.mjs
-	const { getViewportBreakpoints } = unlock$4(privateApis$79);
+	const { getViewportBreakpoints } = unlock$4(privateApis$80);
 	function PreviewMenu({ forceIsAutosaveable, disabled }) {
 		const menuActionsRef = (0, import__wp_global_wp$29.useRef)(null);
 		(0, import__wp_global_wp$29.useEffect)(() => {
@@ -105770,8 +105770,8 @@ If there's a particular need for this, please submit a feature request at https:
 		}, "diff-markers")];
 	}
 
-// packages/editor/build-module/components/post-revisions-preview/revisions-canvas.mjs
-	const { usePrivateStyleOverride, PrivateBlockContext } = unlock$4(import__wp_global_wp$35.privateApis);
+// packages/editor/build-module/components/post-revisions-preview/block-diff-view.mjs
+	const { PrivateBlockContext } = unlock$4(import__wp_global_wp$35.privateApis);
 	const REVISION_REMOVED_FILTER_SVG = `
 <svg
 	xmlns="http://www.w3.org/2000/svg"
@@ -105796,7 +105796,8 @@ If there's a particular need for this, please submit a feature request at https:
 </svg>
 `;
 	/**
-	* CSS for revision diff indicators, injected into the iframe.
+	* CSS for revision diff indicators. Removed blocks use the SVG filter above
+	* by id, so render both in the same document.
 	* Uses color-mix() to blend diff colors with currentColor for better integration.
 	*/
 	const REVISION_DIFF_STYLES = `
@@ -105930,26 +105931,11 @@ If there's a particular need for this, please submit a feature request at https:
 	}
 	(0, import__wp_global_wp$22.addFilter)("editor.BlockListBlock", "editor/revisions-canvas/withRevisionDiffClasses", withRevisionDiffClasses);
 	/**
-	* Component to inject diff styles via style overrides.
-	* Must be rendered inside ExperimentalBlockEditorProvider.
-	*
-	* @param props          Component props.
-	* @param props.showDiff Whether to show diff highlighting.
-	*/
-	function DiffStyleOverrides({ showDiff }) {
-		usePrivateStyleOverride({ css: showDiff ? REVISION_DIFF_STYLES : "" });
-		usePrivateStyleOverride({
-			assets: showDiff ? REVISION_REMOVED_FILTER_SVG : "",
-			__unstableType: "svgs"
-		});
-		return null;
-	}
-	/**
 	* Visually hidden descriptions that diff marks (<del>, <ins>, <mark>)
-	* reference via `aria-describedby`. They must be rendered inside the
-	* canvas iframe because `aria-describedby` cannot reference an element
-	* across a document/iframe boundary. This is more reliable than `title`,
-	* which some screen readers ignore in low-verbosity modes.
+	* reference via `aria-describedby`. They must be rendered in the same
+	* document as the marks because `aria-describedby` cannot reference an
+	* element across a document/iframe boundary. This is more reliable than
+	* `title`, which some screen readers ignore in low-verbosity modes.
 	*/
 	function DiffDescriptions() {
 		return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(VisuallyHidden, { children: [
@@ -105975,6 +105961,78 @@ If there's a particular need for this, please submit a feature request at https:
 			})
 		] });
 	}
+	let diffFormatTypeUsers = 0;
+	/**
+	* Registers the diff formats while the calling component is mounted.
+	*
+	* @return Whether the formats are registered yet.
+	*/
+	function useDiffFormatTypes() {
+		const [isReady, setIsReady] = (0, import__wp_global_wp$29.useState)(false);
+		(0, import__wp_global_wp$29.useEffect)(() => {
+			if (diffFormatTypeUsers === 0) registerDiffFormatTypes();
+			diffFormatTypeUsers++;
+			setIsReady(true);
+			return () => {
+				diffFormatTypeUsers--;
+				if (diffFormatTypeUsers === 0) unregisterDiffFormatTypes();
+			};
+		}, []);
+		return isReady;
+	}
+	/**
+	* Diffs two serialized block lists into blocks marked for rendering.
+	*
+	* @param content     Serialized blocks of the version to show.
+	* @param baseContent Serialized blocks to compare it with.
+	* @return The diffed blocks, empty until the diff formats are registered.
+	*/
+	function useRevisionDiffBlocks(content, baseContent) {
+		const isReady = useDiffFormatTypes();
+		const previousBlocksRef = (0, import__wp_global_wp$29.useRef)([]);
+		return (0, import__wp_global_wp$29.useMemo)(() => {
+			if (!isReady) return [];
+			const blocks = preserveClientIds(diffRevisionContent(content, baseContent), previousBlocksRef.current);
+			previousBlocksRef.current = blocks;
+			return blocks;
+		}, [
+			isReady,
+			content,
+			baseContent
+		]);
+	}
+	/**
+	* The styles, removed-block filter and descriptions that diffed blocks need,
+	* rendered once in the same document as the blocks.
+	*/
+	function RevisionDiffResources() {
+		return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(import__wp_global_ReactJSXRuntime.Fragment, { children: [
+			/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("style", { children: REVISION_DIFF_STYLES }),
+			/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("div", {
+				"aria-hidden": "true",
+				dangerouslySetInnerHTML: { __html: REVISION_REMOVED_FILTER_SVG }
+			}),
+			/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(DiffDescriptions, {})
+		] });
+	}
+
+// packages/editor/build-module/components/post-revisions-preview/revisions-canvas.mjs
+	const { usePrivateStyleOverride } = unlock$4(import__wp_global_wp$35.privateApis);
+	/**
+	* Component to inject diff styles via style overrides.
+	* Must be rendered inside ExperimentalBlockEditorProvider.
+	*
+	* @param props          Component props.
+	* @param props.showDiff Whether to show diff highlighting.
+	*/
+	function DiffStyleOverrides({ showDiff }) {
+		usePrivateStyleOverride({ css: showDiff ? REVISION_DIFF_STYLES : "" });
+		usePrivateStyleOverride({
+			assets: showDiff ? REVISION_REMOVED_FILTER_SVG : "",
+			__unstableType: "svgs"
+		});
+		return null;
+	}
 	function CanvasContent({ showDiff }) {
 		const [contentRef, diffMarkers] = useDiffMarkers();
 		return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(import__wp_global_ReactJSXRuntime.Fragment, { children: [
@@ -105990,12 +106048,7 @@ If there's a particular need for this, please submit a feature request at https:
 	* @return The revisions canvas component.
 	*/
 	function RevisionsCanvas() {
-		(0, import__wp_global_wp$29.useEffect)(() => {
-			registerDiffFormatTypes();
-			return () => {
-				unregisterDiffFormatTypes();
-			};
-		}, []);
+		useDiffFormatTypes();
 		const { revision, showDiff } = (0, import__wp_global_wp$34.useSelect)((select) => {
 			const { getShownVersion, isShowingRevisionDiff } = unlock$4(select(store));
 			return {
@@ -112249,6 +112302,9 @@ If there's a particular need for this, please submit a feature request at https:
 		StyleBookPreview,
 		useGlobalStyles,
 		useStyle,
+		useRevisionDiffBlocks,
+		RevisionDiffResources,
+		RevisionsCodeDiff,
 		interfaceStore,
 		...remainingInterfaceApis
 	});
