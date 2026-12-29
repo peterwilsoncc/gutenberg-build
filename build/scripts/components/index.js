@@ -70725,7 +70725,7 @@ The screen with id ${screen.id} will not be added.`);
 			children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Button, {
 				size: "small",
 				icon: close_small_default,
-				label: onClose ? (0, import__wp_global_wp$14.__)("Close search") : (0, import__wp_global_wp$14.__)("Reset search"),
+				label: onClose ? (0, import__wp_global_wp$14.__)("Close search") : (0, import__wp_global_wp$14.__)("Clear search"),
 				onClick: onClose ?? onReset,
 				tabIndex: onClose ? void 0 : -1
 			})
