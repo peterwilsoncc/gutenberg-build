@@ -5389,7 +5389,7 @@
 	};
 
 // packages/block-library/build-module/accordion-heading/deprecated.mjs
-	var deprecated_default$38 = [
+	var deprecated_default$39 = [
 		{
 			attributes: {
 				openByDefault: {
@@ -5708,7 +5708,7 @@
 		icon: accordion_heading_default,
 		edit: Edit$19,
 		save: save$52,
-		deprecated: deprecated_default$38
+		deprecated: deprecated_default$39
 	};
 	const init$116 = () => initBlock({
 		name: name$233,
@@ -34084,7 +34084,7 @@ Icon: ButtonIcon });
 	};
 
 // packages/block-library/build-module/comments/deprecated.mjs
-	var deprecated_default$37 = [{
+	var deprecated_default$38 = [{
 		attributes: { tagName: {
 			type: "string",
 			default: "div"
@@ -34462,7 +34462,7 @@ Icon: ButtonIcon });
 		template: TEMPLATE$4,
 		edit: CommentsEdit,
 		save: save$43,
-		deprecated: deprecated_default$37
+		deprecated: deprecated_default$38
 	};
 	const init$102 = () => initBlock({
 		name: name$204,
@@ -34740,7 +34740,7 @@ Icon: ButtonIcon });
 	*
 	* See block-deprecation.md
 	*/
-	var deprecated_default$36 = [{
+	var deprecated_default$37 = [{
 		attributes: {
 			isLink: {
 				type: "boolean",
@@ -34836,7 +34836,7 @@ Icon: ButtonIcon });
 	const settings$100 = {
 		icon: comment_author_name_default,
 		edit: Edit$15,
-		deprecated: deprecated_default$36,
+		deprecated: deprecated_default$37,
 		example: {}
 	};
 	const init$100 = () => initBlock({
@@ -34919,7 +34919,7 @@ Icon: ButtonIcon });
 	}
 
 // packages/block-library/build-module/comment-content/deprecated.mjs
-	var deprecated_default$35 = [{
+	var deprecated_default$36 = [{
 		attributes: { textAlign: { type: "string" } },
 		usesContext: ["commentId"],
 		supports: {
@@ -34968,7 +34968,7 @@ Icon: ButtonIcon });
 	const settings$99 = {
 		icon: comment_content_default,
 		edit: Edit$14,
-		deprecated: deprecated_default$35,
+		deprecated: deprecated_default$36,
 		example: {}
 	};
 	const init$99 = () => initBlock({
@@ -35111,7 +35111,7 @@ Icon: ButtonIcon });
 	*
 	* See block-deprecation.md
 	*/
-	var deprecated_default$34 = [{
+	var deprecated_default$35 = [{
 		attributes: {
 			format: { type: "string" },
 			isLink: {
@@ -35156,7 +35156,7 @@ Icon: ButtonIcon });
 	const settings$98 = {
 		icon: post_date_default,
 		edit: Edit$13,
-		deprecated: deprecated_default$34,
+		deprecated: deprecated_default$35,
 		example: {}
 	};
 	const init$98 = () => initBlock({
@@ -35260,7 +35260,7 @@ Icon: ButtonIcon });
 	}
 
 // packages/block-library/build-module/comment-edit-link/deprecated.mjs
-	var deprecated_default$33 = [{
+	var deprecated_default$34 = [{
 		attributes: {
 			linkTarget: {
 				type: "string",
@@ -35320,7 +35320,7 @@ Icon: ButtonIcon });
 	const settings$97 = {
 		icon: comment_edit_link_default,
 		edit: Edit$12,
-		deprecated: deprecated_default$33,
+		deprecated: deprecated_default$34,
 		example: {}
 	};
 	const init$97 = () => initBlock({
@@ -35402,7 +35402,7 @@ Icon: ButtonIcon });
 	}
 
 // packages/block-library/build-module/comment-reply-link/deprecated.mjs
-	var deprecated_default$32 = [{
+	var deprecated_default$33 = [{
 		attributes: { textAlign: { type: "string" } },
 		usesContext: ["commentId"],
 		supports: {
@@ -35455,7 +35455,7 @@ Icon: ButtonIcon });
 	const settings$96 = {
 		edit: Edit$11,
 		icon: comment_reply_link_default,
-		deprecated: deprecated_default$32,
+		deprecated: deprecated_default$33,
 		example: {}
 	};
 	const init$96 = () => initBlock({
@@ -36427,7 +36427,7 @@ Icon: ButtonIcon });
 	}
 
 // packages/block-library/build-module/comments-title/deprecated.mjs
-	var deprecated_default$31 = [{
+	var deprecated_default$32 = [{
 		attributes: {
 			textAlign: { type: "string" },
 			showPostTitle: {
@@ -36569,7 +36569,7 @@ Icon: ButtonIcon });
 	const settings$90 = {
 		icon: title_default,
 		edit: Edit$10,
-		deprecated: deprecated_default$31,
+		deprecated: deprecated_default$32,
 		example: {}
 	};
 	const init$90 = () => initBlock({
@@ -36861,7 +36861,7 @@ Icon: ButtonIcon });
 		dimensions: { aspectRatio: true },
 		interactivity: { clientNavigation: true }
 	};
-	var deprecated_default$30 = [
+	var deprecated_default$31 = [
 		{
 			attributes: {
 				url: { type: "string" },
@@ -40970,7 +40970,7 @@ Icon: ButtonIcon });
 		transforms: transforms$37,
 		save: save$41,
 		edit: edit_default$2,
-		deprecated: deprecated_default$30,
+		deprecated: deprecated_default$31,
 		variations: variations$15
 	};
 	const init$89 = () => initBlock({
@@ -44145,7 +44145,7 @@ Icon: ButtonIcon });
 			...getHrefAndDestination$1(image, linkTo)
 		});
 	}
-	var deprecated_default$29 = [
+	var deprecated_default$30 = [
 		{
 			attributes: {
 				images: {
@@ -49273,7 +49273,7 @@ Icon: ButtonIcon });
 		variations: variations$12,
 		edit: GalleryEdit,
 		save: saveWithInnerBlocks$1,
-		deprecated: deprecated_default$29
+		deprecated: deprecated_default$30
 	};
 	const init$82 = () => initBlock({
 		name: name$165,
@@ -51950,7 +51950,7 @@ Icon: ButtonIcon });
 	});
 
 // packages/block-library/build-module/image/deprecated.mjs
-	var deprecated_default$28 = [
+	var deprecated_default$29 = [
 		{
 			attributes: {
 				blob: {
@@ -54792,7 +54792,7 @@ Icon: ButtonIcon });
 		transforms: transforms$26,
 		edit: ImageEdit,
 		save: save$30,
-		deprecated: deprecated_default$28
+		deprecated: deprecated_default$29
 	};
 	const init$76 = () => initBlock({
 		name: name$153,
@@ -55005,7 +55005,7 @@ Icon: ButtonIcon });
 	}
 
 // packages/block-library/build-module/latest-comments/deprecated.mjs
-	var deprecated_default$27 = [{
+	var deprecated_default$28 = [{
 		attributes: {
 			commentsToShow: {
 				type: "number",
@@ -55079,7 +55079,7 @@ Icon: ButtonIcon });
 		icon: comment_default,
 		example: {},
 		edit: LatestComments,
-		deprecated: deprecated_default$27
+		deprecated: deprecated_default$28
 	};
 	const init$75 = () => initBlock({
 		name: name$151,
@@ -55850,7 +55850,7 @@ Icon: ButtonIcon });
 	*
 	* See block-deprecation.md
 	*/
-	var deprecated_default$26 = [
+	var deprecated_default$27 = [
 		{
 			attributes: {
 				ordered: {
@@ -56530,7 +56530,7 @@ Icon: ButtonIcon });
 		templateInsertUpdatesSelection: true,
 		edit: Edit$5,
 		save: save$29,
-		deprecated: deprecated_default$26
+		deprecated: deprecated_default$27
 	};
 	const init$73 = () => initBlock({
 		name: name$147,
@@ -56741,7 +56741,7 @@ Icon: ButtonIcon });
 	*
 	* See block-deprecation.md
 	*/
-	var deprecated_default$25 = [{
+	var deprecated_default$26 = [{
 		attributes: legacyAttributes,
 		save({ attributes }) {
 			const { latex, mathML } = attributes;
@@ -56787,7 +56787,7 @@ Icon: ButtonIcon });
 		},
 		edit: MathEdit,
 		save: save$28,
-		deprecated: deprecated_default$25
+		deprecated: deprecated_default$26
 	};
 	const init$72 = () => initBlock({
 		name: name$145,
@@ -57576,7 +57576,7 @@ Icon: ButtonIcon });
 			__experimentalDefaultControls: { fontSize: true }
 		}
 	};
-	var deprecated_default$24 = [
+	var deprecated_default$25 = [
 		{
 			attributes: v7Attributes,
 			supports: {
@@ -58866,7 +58866,7 @@ Icon: ButtonIcon });
 		template: TEMPLATE$2,
 		edit: MediaTextEdit,
 		save: save$26,
-		deprecated: deprecated_default$24
+		deprecated: deprecated_default$25
 	};
 	const init$69 = () => initBlock({
 		name: name$139,
@@ -69963,7 +69963,7 @@ Icon: ButtonIcon });
 	}
 
 // packages/block-library/build-module/post-author-name/deprecated.mjs
-	var deprecated_default$23 = [{
+	var deprecated_default$24 = [{
 		attributes: {
 			isLink: {
 				type: "boolean",
@@ -70047,7 +70047,7 @@ Icon: ButtonIcon });
 		icon: post_author_default,
 		transforms: transforms$16,
 		edit: PostAuthorNameEdit,
-		deprecated: deprecated_default$23
+		deprecated: deprecated_default$24
 	};
 	const init$54 = () => initBlock({
 		name: name$108,
@@ -70130,7 +70130,7 @@ Icon: ButtonIcon });
 	}
 
 // packages/block-library/build-module/post-author-biography/deprecated.mjs
-	var deprecated_default$22 = [{
+	var deprecated_default$23 = [{
 		attributes: { textAlign: { type: "string" } },
 		supports: {
 			anchor: true,
@@ -70190,7 +70190,7 @@ Icon: ButtonIcon });
 	const settings$53 = {
 		icon: post_author_default,
 		edit: PostAuthorBiographyEdit,
-		deprecated: deprecated_default$22
+		deprecated: deprecated_default$23
 	};
 	const init$53 = () => initBlock({
 		name: name$106,
@@ -70366,7 +70366,7 @@ Icon: ButtonIcon });
 	}] };
 
 // packages/block-library/build-module/post-comments-count/deprecated.mjs
-	var deprecated_default$21 = [{
+	var deprecated_default$22 = [{
 		attributes: { textAlign: { type: "string" } },
 		supports: {
 			anchor: true,
@@ -70421,7 +70421,7 @@ Icon: ButtonIcon });
 		icon: post_comments_count_default,
 		edit: PostCommentsCountEdit,
 		transforms: transforms$15,
-		deprecated: deprecated_default$21
+		deprecated: deprecated_default$22
 	};
 	const init$51 = () => initBlock({
 		name: name$102,
@@ -70521,7 +70521,7 @@ Icon: ButtonIcon });
 	}
 
 // packages/block-library/build-module/post-comments-form/deprecated.mjs
-	var deprecated_default$20 = [{
+	var deprecated_default$21 = [{
 		attributes: { textAlign: { type: "string" } },
 		supports: {
 			anchor: true,
@@ -70583,7 +70583,7 @@ Icon: ButtonIcon });
 	const settings$50 = {
 		icon: post_comments_form_default,
 		edit: PostCommentsFormEdit,
-		deprecated: deprecated_default$20
+		deprecated: deprecated_default$21
 	};
 	const init$50 = () => initBlock({
 		name: name$100,
@@ -70688,7 +70688,7 @@ Icon: ButtonIcon });
 	}] };
 
 // packages/block-library/build-module/post-comments-link/deprecated.mjs
-	var deprecated_default$19 = [{
+	var deprecated_default$20 = [{
 		attributes: { textAlign: { type: "string" } },
 		supports: {
 			anchor: true,
@@ -70750,7 +70750,7 @@ Icon: ButtonIcon });
 		edit: PostCommentsLinkEdit,
 		icon: post_comments_count_default,
 		transforms: transforms$14,
-		deprecated: deprecated_default$19
+		deprecated: deprecated_default$20
 	};
 	const init$49 = () => initBlock({
 		name: name$98,
@@ -71211,7 +71211,7 @@ Icon: ButtonIcon });
 	*
 	* See block-deprecation.md
 	*/
-	var deprecated_default$18 = [
+	var deprecated_default$19 = [
 		{
 			attributes: {
 				datetime: {
@@ -71512,7 +71512,7 @@ Icon: ButtonIcon });
 	const settings$47 = {
 		icon: post_date_default,
 		edit: PostDateEdit,
-		deprecated: deprecated_default$18,
+		deprecated: deprecated_default$19,
 		variations: variations$7
 	};
 	const init$47 = () => initBlock({
@@ -71819,7 +71819,7 @@ Icon: ButtonIcon });
 	};
 
 // packages/block-library/build-module/post-excerpt/deprecated.mjs
-	var deprecated_default$17 = [{
+	var deprecated_default$18 = [{
 		attributes: {
 			textAlign: { type: "string" },
 			moreText: {
@@ -71899,7 +71899,7 @@ Icon: ButtonIcon });
 		icon: post_excerpt_default,
 		transforms: transforms$13,
 		edit: PostExcerptEditor,
-		deprecated: deprecated_default$17
+		deprecated: deprecated_default$18
 	};
 	const init$46 = () => initBlock({
 		name: name$92,
@@ -72847,7 +72847,7 @@ Icon: ButtonIcon });
 	});
 
 // packages/block-library/build-module/post-navigation-link/deprecated.mjs
-	var deprecated_default$16 = [{
+	var deprecated_default$17 = [{
 		attributes: {
 			textAlign: { type: "string" },
 			type: {
@@ -72913,7 +72913,7 @@ Icon: ButtonIcon });
 		icon: next_default,
 		edit: PostNavigationLinkEdit,
 		variations: variations$6,
-		deprecated: deprecated_default$16,
+		deprecated: deprecated_default$17,
 		example: { attributes: {
 			label: (0, import__wp_global_wp$20.__)("Next post"),
 			arrow: "arrow"
@@ -73423,7 +73423,7 @@ Icon: ButtonIcon });
 	}
 
 // packages/block-library/build-module/post-terms/deprecated.mjs
-	var deprecated_default$15 = [{
+	var deprecated_default$16 = [{
 		attributes: {
 			textAlign: { type: "string" },
 			term: { type: "string" },
@@ -73502,7 +73502,7 @@ Icon: ButtonIcon });
 	const settings$42 = {
 		icon: post_categories_default,
 		edit: PostTermsEdit,
-		deprecated: deprecated_default$15
+		deprecated: deprecated_default$16
 	};
 	const init$42 = () => {
 		(0, import__wp_global_wp$8.addFilter)("blocks.registerBlockType", "core/template-part", enhanceVariations);
@@ -73692,7 +73692,7 @@ Icon: ButtonIcon });
 	}];
 
 // packages/block-library/build-module/post-time-to-read/deprecated.mjs
-	var deprecated_default$14 = [{
+	var deprecated_default$15 = [{
 		attributes: {
 			textAlign: { type: "string" },
 			displayAsRange: {
@@ -73758,7 +73758,7 @@ Icon: ButtonIcon });
 		edit: PostTimeToReadEdit,
 		variations: variations$5,
 		example: {},
-		deprecated: deprecated_default$14
+		deprecated: deprecated_default$15
 	};
 	const init$41 = () => initBlock({
 		name: name$82,
@@ -74007,7 +74007,7 @@ Icon: ButtonIcon });
 	*
 	* See block-deprecation.md
 	*/
-	var deprecated_default$13 = [{
+	var deprecated_default$14 = [{
 		attributes: {
 			textAlign: { type: "string" },
 			level: {
@@ -74135,7 +74135,7 @@ Icon: ButtonIcon });
 	const settings$40 = {
 		icon: title_default,
 		edit: PostTitleEdit,
-		deprecated: deprecated_default$13
+		deprecated: deprecated_default$14
 	};
 	const init$40 = () => initBlock({
 		name: name$80,
@@ -74349,7 +74349,7 @@ Icon: ButtonIcon });
 	*
 	* See block-deprecation.md
 	*/
-	var deprecated_default$12 = [
+	var deprecated_default$13 = [
 		{
 			attributes: {
 				value: {
@@ -75001,7 +75001,7 @@ Icon: ButtonIcon });
 		transforms: transforms$11,
 		edit: PullQuoteEdit,
 		save: save$16,
-		deprecated: deprecated_default$12
+		deprecated: deprecated_default$13
 	};
 	const init$38 = () => initBlock({
 		name: name$76,
@@ -78258,7 +78258,7 @@ Icon: ButtonIcon });
 	*
 	* See block-deprecation.md
 	*/
-	var deprecated_default$11 = [{
+	var deprecated_default$12 = [{
 		attributes: {
 			type: { type: "string" },
 			textAlign: { type: "string" },
@@ -78355,7 +78355,7 @@ Icon: ButtonIcon });
 		icon: title_default,
 		edit: QueryTitleEdit,
 		variations: variations$3,
-		deprecated: deprecated_default$11
+		deprecated: deprecated_default$12
 	};
 	const init$31 = () => initBlock({
 		name: name$62,
@@ -78562,7 +78562,7 @@ Icon: ButtonIcon });
 	*
 	* See block-deprecation.md
 	*/
-	var deprecated_default$10 = [
+	var deprecated_default$11 = [
 		{
 			attributes: {
 				value: {
@@ -79133,7 +79133,7 @@ Icon: ButtonIcon });
 		templateInsertUpdatesSelection: true,
 		edit: QuoteEdit,
 		save: save$12,
-		deprecated: deprecated_default$10
+		deprecated: deprecated_default$11
 	};
 	const init$29 = () => initBlock({
 		name: name$58,
@@ -79377,7 +79377,7 @@ Icon: ButtonIcon });
 
 // packages/block-library/build-module/block/deprecated.mjs
 	const isObject = (obj) => typeof obj === "object" && !Array.isArray(obj) && obj !== null;
-	var deprecated_default$9 = [{
+	var deprecated_default$10 = [{
 		attributes: {
 			ref: { type: "number" },
 			content: { type: "object" }
@@ -79440,7 +79440,7 @@ Icon: ButtonIcon });
 	const metadata$28 = block_default$28;
 	const { name: name$56 } = block_default$28;
 	const settings$28 = {
-		deprecated: deprecated_default$9,
+		deprecated: deprecated_default$10,
 		edit: ReusableBlockEditRecursionWrapper,
 		icon: symbol_default,
 		label: ({ ref }) => {
@@ -80064,7 +80064,7 @@ Icon: ButtonIcon });
 			}
 		};
 	};
-	var deprecated_default$8 = [{
+	var deprecated_default$9 = [{
 		attributes: {
 			label: {
 				type: "string",
@@ -80565,7 +80565,7 @@ Icon: ButtonIcon });
 		},
 		variations: variations$2,
 		edit: SearchEdit,
-		deprecated: deprecated_default$8
+		deprecated: deprecated_default$9
 	};
 	const init$25 = () => initBlock({
 		name: name$50,
@@ -80750,7 +80750,7 @@ Icon: ButtonIcon });
 	};
 
 // packages/block-library/build-module/separator/deprecated.mjs
-	var deprecated_default$7 = [{
+	var deprecated_default$8 = [{
 		attributes: {
 			color: { type: "string" },
 			customColor: { type: "string" }
@@ -80803,7 +80803,7 @@ Icon: ButtonIcon });
 		transforms: transforms$9,
 		edit: SeparatorEdit,
 		save: separatorSave,
-		deprecated: deprecated_default$7
+		deprecated: deprecated_default$8
 	};
 	const init$24 = () => initBlock({
 		name: name$48,
@@ -81592,7 +81592,7 @@ Icon: ButtonIcon });
 	*
 	* See block-deprecation.md
 	*/
-	var deprecated_default$6 = [{
+	var deprecated_default$7 = [{
 		attributes: {
 			textAlign: { type: "string" },
 			level: {
@@ -81697,7 +81697,7 @@ Icon: ButtonIcon });
 	const settings$21 = {
 		icon: icon_default,
 		edit: SiteTaglineEdit,
-		deprecated: deprecated_default$6
+		deprecated: deprecated_default$7
 	};
 	const init$21 = () => initBlock({
 		name: name$42,
@@ -81888,7 +81888,7 @@ Icon: ButtonIcon });
 	*
 	* See block-deprecation.md
 	*/
-	var deprecated_default$5 = [{
+	var deprecated_default$6 = [{
 		attributes: {
 			textAlign: { type: "string" },
 			level: {
@@ -82040,7 +82040,7 @@ Icon: ButtonIcon });
 		},
 		edit: SiteTitleEdit,
 		transforms: transforms$6,
-		deprecated: deprecated_default$5
+		deprecated: deprecated_default$6
 	};
 	const init$20 = () => initBlock({
 		name: name$40,
@@ -84054,6 +84054,22 @@ Icon: ButtonIcon });
 		settings: settings$17
 	});
 
+// packages/block-library/build-module/tabs/get-default-tab-index.mjs
+/**
+	* Returns the index of the default tab: the first Tab Panel marked as the
+	* default tab, or the first tab when none is.
+	*
+	* More than one Tab Panel can be marked, for example after the default one was
+	* duplicated, so the first one wins.
+	*
+	* @param tabPanels The core/tab-panel blocks, in order.
+	* @return The index of the default tab.
+	*/
+	function getDefaultTabIndex(tabPanels) {
+		const index = tabPanels.findIndex((tabPanel) => tabPanel.attributes?.isDefault === true);
+		return index === -1 ? 0 : index;
+	}
+
 // packages/block-library/build-module/tabs/use-tab-actions.mjs
 /**
 	* Provides callbacks to insert, remove and move tabs for a tabs block.
@@ -84072,66 +84088,49 @@ Icon: ButtonIcon });
 			const { getBlocks, getBlockAttributes } = registry.select(import__wp_global_wp$27.store);
 			const tabsAttributes = tabsClientId ? getBlockAttributes(tabsClientId) : void 0;
 			const tabPanels = tabsClientId ? getBlocks(tabsClientId).find((block) => block.name === "core/tab-panels") : void 0;
+			const tabPanelBlocks = tabPanels?.innerBlocks ?? [];
 			return {
 				tabPanelsClientId: tabPanels?.clientId ?? null,
-				tabPanelBlocks: tabPanels?.innerBlocks ?? [],
-				activeIndex: tabsAttributes?.editorActiveTabIndex ?? tabsAttributes?.activeTabIndex ?? 0,
-				defaultIndex: tabsAttributes?.activeTabIndex ?? 0
+				tabPanelBlocks,
+				activeIndex: tabsAttributes?.editorActiveTabIndex ?? getDefaultTabIndex(tabPanelBlocks)
 			};
 		};
 		const insertTab = (atIndex) => {
-			const { tabPanelsClientId, tabPanelBlocks, defaultIndex } = getTabsState();
+			const { tabPanelsClientId, tabPanelBlocks } = getTabsState();
 			if (!tabPanelsClientId) return;
 			const { canInsertBlockType } = registry.select(import__wp_global_wp$27.store);
 			if (!canInsertBlockType("core/tab-panel", tabPanelsClientId)) return;
 			const newIndex = atIndex ?? tabPanelBlocks.length;
-			let newDefaultIndex = 0;
-			if (tabPanelBlocks[defaultIndex]) newDefaultIndex = newIndex <= defaultIndex ? defaultIndex + 1 : defaultIndex;
 			registry.batch(() => {
-				updateBlockAttributes(tabsClientId, {
-					editorActiveTabIndex: newIndex,
-					activeTabIndex: newDefaultIndex
-				});
+				updateBlockAttributes(tabsClientId, { editorActiveTabIndex: newIndex });
 				insertBlock((0, import__wp_global_wp$22.createBlock)("core/tab-panel"), newIndex, tabPanelsClientId, false);
 			});
 		};
 		const removeTab = (atIndex) => {
-			const { tabPanelBlocks, activeIndex, defaultIndex } = getTabsState();
+			const { tabPanelBlocks, activeIndex } = getTabsState();
 			const tabCount = tabPanelBlocks.length;
 			if (tabCount <= 1) return;
 			const removeIndex = atIndex ?? activeIndex;
 			const target = tabPanelBlocks[removeIndex];
 			if (!target) return;
 			const newActiveIndex = removeIndex >= tabCount - 1 ? tabCount - 2 : removeIndex;
-			let newDefaultIndex = defaultIndex;
-			if (removeIndex === defaultIndex) newDefaultIndex = 0;
-			else if (removeIndex < defaultIndex) newDefaultIndex = defaultIndex - 1;
 			registry.batch(() => {
 				removeBlock(target.clientId, false);
 				const { getBlock } = registry.select(import__wp_global_wp$27.store);
 				if (getBlock(target.clientId)) return;
-				updateBlockAttributes(tabsClientId, {
-					editorActiveTabIndex: newActiveIndex,
-					activeTabIndex: newDefaultIndex
-				});
+				updateBlockAttributes(tabsClientId, { editorActiveTabIndex: newActiveIndex });
 			});
 		};
 		const moveTab = (direction) => {
-			const { tabPanelsClientId, tabPanelBlocks, activeIndex, defaultIndex } = getTabsState();
+			const { tabPanelsClientId, tabPanelBlocks, activeIndex } = getTabsState();
 			if (!tabPanelsClientId) return;
 			const toIndex = activeIndex + direction;
 			const target = tabPanelBlocks[activeIndex];
 			if (!target || toIndex < 0 || toIndex >= tabPanelBlocks.length) return;
 			const { canMoveBlock } = registry.select(import__wp_global_wp$27.store);
 			if (!canMoveBlock(target.clientId)) return;
-			let newDefaultIndex = defaultIndex;
-			if (defaultIndex === activeIndex) newDefaultIndex = toIndex;
-			else if (defaultIndex === toIndex) newDefaultIndex = activeIndex;
 			registry.batch(() => {
-				updateBlockAttributes(tabsClientId, {
-					editorActiveTabIndex: toIndex,
-					activeTabIndex: newDefaultIndex
-				});
+				updateBlockAttributes(tabsClientId, { editorActiveTabIndex: toIndex });
 				moveBlocksToPosition([target.clientId], tabPanelsClientId, tabPanelsClientId, toIndex);
 			});
 		};
@@ -84174,28 +84173,28 @@ Icon: ButtonIcon });
 	}
 
 // packages/block-library/build-module/tab-panel/controls.mjs
-	function Controls({ tabsClientId, blockIndex, isDefaultTab }) {
+	function Controls({ clientId, tabsClientId, blockIndex, isDefaultTab }) {
+		const registry = (0, import__wp_global_wp$24.useRegistry)();
 		const { updateBlockAttributes } = (0, import__wp_global_wp$24.useDispatch)(import__wp_global_wp$27.store);
 		const dropdownMenuProps = useToolsPanelDropdownMenuProps();
+		const setDefaultTab = (isDefault) => {
+			const { getBlockOrder, getBlockRootClientId } = registry.select(import__wp_global_wp$27.store);
+			const clientIds = getBlockOrder(getBlockRootClientId(clientId));
+			updateBlockAttributes(clientIds, Object.fromEntries(clientIds.map((id) => [id, { isDefault: isDefault && id === clientId }])), { uniqueByBlock: true });
+		};
 		return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(import__wp_global_ReactJSXRuntime.Fragment, { children: [/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(TabToolbarControls, { tabsClientId }), /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$27.InspectorControls, { children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$21.__experimentalToolsPanel, {
 			label: (0, import__wp_global_wp$20.__)("Settings"),
-			resetAll: () => {
-				updateBlockAttributes(tabsClientId, { activeTabIndex: 0 });
-			},
+			resetAll: () => setDefaultTab(false),
 			dropdownMenuProps,
 			children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$21.__experimentalToolsPanelItem, {
 				label: (0, import__wp_global_wp$20.__)("Default tab"),
 				hasValue: () => isDefaultTab && blockIndex !== 0,
-				onDeselect: () => {
-					updateBlockAttributes(tabsClientId, { activeTabIndex: 0 });
-				},
+				onDeselect: () => setDefaultTab(false),
 				isShownByDefault: true,
 				children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$21.CheckboxControl, {
 					label: (0, import__wp_global_wp$20.__)("Default tab"),
 					checked: isDefaultTab,
-					onChange: (value) => {
-						updateBlockAttributes(tabsClientId, { activeTabIndex: value ? blockIndex : 0 });
-					}
+					onChange: setDefaultTab
 				})
 			})
 		}) })] });
@@ -84203,23 +84202,24 @@ Icon: ButtonIcon });
 
 // packages/block-library/build-module/tab-panel/edit.mjs
 	function Edit$3({ clientId, isSelected }) {
-		const { activeTabIndex, editorActiveTabIndex, blockIndex, hasInnerBlocksSelected, tabsClientId, tabCount } = (0, import__wp_global_wp$24.useSelect)((select) => {
-			const { getBlockRootClientId, getBlockIndex, hasSelectedInnerBlock, getBlockAttributes, getBlockCount } = select(import__wp_global_wp$27.store);
+		const { defaultTabIndex, editorActiveTabIndex, blockIndex, hasInnerBlocksSelected, tabsClientId, tabCount } = (0, import__wp_global_wp$24.useSelect)((select) => {
+			const { getBlockRootClientId, getBlockIndex, hasSelectedInnerBlock, getBlockAttributes, getBlocks } = select(import__wp_global_wp$27.store);
 			const tabPanelsClientId = getBlockRootClientId(clientId);
 			const _tabsClientId = getBlockRootClientId(tabPanelsClientId);
 			const tabsAttributes = getBlockAttributes(_tabsClientId) ?? {};
 			const _blockIndex = getBlockIndex(clientId);
 			const _hasInnerBlocksSelected = hasSelectedInnerBlock(clientId, true);
+			const tabPanels = getBlocks(tabPanelsClientId);
 			return {
-				activeTabIndex: tabsAttributes.activeTabIndex,
+				defaultTabIndex: getDefaultTabIndex(tabPanels),
 				editorActiveTabIndex: tabsAttributes.editorActiveTabIndex,
 				blockIndex: _blockIndex,
 				hasInnerBlocksSelected: _hasInnerBlocksSelected,
 				tabsClientId: _tabsClientId,
-				tabCount: getBlockCount(tabPanelsClientId)
+				tabCount: tabPanels.length
 			};
 		}, [clientId]);
-		const activeIndex = editorActiveTabIndex ?? activeTabIndex;
+		const activeIndex = editorActiveTabIndex ?? defaultTabIndex;
 		const effectiveActiveIndex = activeIndex < tabCount ? activeIndex : 0;
 		const { updateBlockAttributes, __unstableMarkNextChangeAsNotPersistent } = (0, import__wp_global_wp$24.useDispatch)(import__wp_global_wp$27.store);
 		(0, import__wp_global_wp$25.useEffect)(() => {
@@ -84237,7 +84237,7 @@ Icon: ButtonIcon });
 			__unstableMarkNextChangeAsNotPersistent
 		]);
 		const isActiveTab = effectiveActiveIndex === blockIndex;
-		const isDefaultTab = activeTabIndex === blockIndex;
+		const isDefaultTab = defaultTabIndex === blockIndex;
 		const isSelectedTab = isSelected || hasInnerBlocksSelected || isActiveTab;
 		const blockProps = (0, import__wp_global_wp$27.useBlockProps)({
 			hidden: !isSelectedTab,
@@ -84247,6 +84247,7 @@ Icon: ButtonIcon });
 		return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)("section", {
 			...innerBlocksProps,
 			children: [/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(Controls, {
+				clientId,
 				tabsClientId,
 				blockIndex,
 				isDefaultTab
@@ -84273,10 +84274,16 @@ Icon: ButtonIcon });
 		description: "Content for a tab in a tabbed interface.",
 		category: "design",
 		textdomain: "default",
-		attributes: { "label": {
-			"type": "string",
-			"default": ""
-		} },
+		attributes: {
+			"label": {
+				"type": "string",
+				"default": ""
+			},
+			"isDefault": {
+				"type": "boolean",
+				"default": false
+			}
+		},
 		parent: ["core/tab-panels"],
 		usesContext: ["core/tabs-id"],
 		supports: {
@@ -84974,7 +84981,7 @@ Icon: ButtonIcon });
 	*
 	* See block-deprecation.md
 	*/
-	var deprecated_default$4 = [
+	var deprecated_default$5 = [
 		v4$1,
 		v3,
 		v2,
@@ -86437,7 +86444,7 @@ Icon: ButtonIcon });
 		transforms: transforms$4,
 		edit: TableEdit,
 		save: save$6,
-		deprecated: deprecated_default$4
+		deprecated: deprecated_default$5
 	};
 	const init$14 = () => initBlock({
 		name: name$28,
@@ -86544,7 +86551,7 @@ Icon: ButtonIcon });
 		}) });
 	}
 	const hasOwn = (object, key) => Object.prototype.hasOwnProperty.call(object, key);
-	var deprecated_default$3 = [{
+	var deprecated_default$4 = [{
 		attributes: attributes$11,
 		supports: supports$14,
 		isEligible: (blockAttributes, _innerBlocks, { blockNode } = {}) => {
@@ -86953,7 +86960,7 @@ Icon: ButtonIcon });
 	const { name: name$26 } = block_default$13;
 	const settings$13 = {
 		icon: table_of_contents_default,
-		deprecated: deprecated_default$3,
+		deprecated: deprecated_default$4,
 		edit: TableOfContentsEdit,
 		example: {}
 	};
@@ -86983,9 +86990,10 @@ Icon: ButtonIcon });
 			};
 			const { getBlocks, getBlockAttributes } = select(import__wp_global_wp$27.store);
 			const tabsAttributes = getBlockAttributes(tabsClientId);
+			const tabPanelBlocks = getBlocks(tabsClientId).find((block) => block.name === "core/tab-panels")?.innerBlocks ?? [];
 			return {
-				tabCount: getBlocks(tabsClientId).find((block) => block.name === "core/tab-panels")?.innerBlocks.length ?? 0,
-				activeIndex: tabsAttributes?.editorActiveTabIndex ?? tabsAttributes?.activeTabIndex ?? 0
+				tabCount: tabPanelBlocks.length,
+				activeIndex: tabsAttributes?.editorActiveTabIndex ?? getDefaultTabIndex(tabPanelBlocks)
 			};
 		}, [tabsClientId]);
 		return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(import__wp_global_wp$27.BlockControls, {
@@ -87018,22 +87026,21 @@ Icon: ButtonIcon });
 		const spacingProps = (0, import__wp_global_wp$27.__experimentalGetSpacingClassesAndStyles)(attributes);
 		const shadowProps = (0, import__wp_global_wp$27.__experimentalGetShadowClassesAndStyles)(attributes);
 		const dropdownMenuProps = useToolsPanelDropdownMenuProps();
-		const { tabsClientId, tabPanels, editorActiveTabIndex, activeTabIndex } = (0, import__wp_global_wp$24.useSelect)((select) => {
+		const { tabsClientId, tabPanels, editorActiveTabIndex } = (0, import__wp_global_wp$24.useSelect)((select) => {
 			const { getBlockRootClientId, getBlockAttributes, getBlocks } = select(import__wp_global_wp$27.store);
 			const rootClientId = getBlockRootClientId(clientId);
 			const tabsAttributes = getBlockAttributes(rootClientId);
 			return {
 				tabsClientId: rootClientId,
 				tabPanels: (getBlocks(rootClientId)?.find((block) => block.name === "core/tab-panels"))?.innerBlocks ?? EMPTY_ARRAY$2,
-				editorActiveTabIndex: tabsAttributes?.editorActiveTabIndex,
-				activeTabIndex: tabsAttributes?.activeTabIndex ?? 0
+				editorActiveTabIndex: tabsAttributes?.editorActiveTabIndex
 			};
 		}, [clientId]);
 		const registry = (0, import__wp_global_wp$24.useRegistry)();
 		const { isBlockSelected, hasSelectedInnerBlock } = (0, import__wp_global_wp$24.useSelect)(import__wp_global_wp$27.store);
 		const { updateBlockAttributes, selectBlock, __unstableMarkNextChangeAsNotPersistent } = (0, import__wp_global_wp$24.useDispatch)(import__wp_global_wp$27.store);
 		const { insertTab, removeTab } = useTabActions(tabsClientId);
-		const activeIndex = editorActiveTabIndex ?? activeTabIndex;
+		const activeIndex = editorActiveTabIndex ?? getDefaultTabIndex(tabPanels);
 		const effectiveActiveIndex = activeIndex < tabPanels.length ? activeIndex : 0;
 		const tabsList = (0, import__wp_global_wp$25.useMemo)(() => tabPanels.map((tab) => ({
 			label: tab.attributes.label || "",
@@ -87277,6 +87284,100 @@ Icon: ButtonIcon });
 		settings: settings$12
 	});
 
+// packages/block-library/build-module/tabs/deprecated.mjs
+/**
+	* Marks the tab panel at the given index as the default tab.
+	*
+	* @param innerBlocks The inner blocks of the tabs block.
+	* @param index       The index of the default tab.
+	* @return The inner blocks, with the default tab panel marked.
+	*/
+	function markDefaultTabPanel(innerBlocks, index) {
+		return innerBlocks.map((block) => {
+			if (block.name !== "core/tab-panels") return block;
+			return {
+				...block,
+				innerBlocks: block.innerBlocks.map((tabPanel, tabIndex) => tabIndex === index ? {
+					...tabPanel,
+					attributes: {
+						...tabPanel.attributes,
+						isDefault: true
+					}
+				} : tabPanel)
+			};
+		});
+	}
+	var deprecated_default$3 = [{
+		apiVersion: 3,
+		attributes: {
+			activeTabIndex: {
+				type: "number",
+				default: 0
+			},
+			editorActiveTabIndex: {
+				type: "number",
+				role: "local"
+			}
+		},
+		supports: {
+			align: true,
+			anchor: true,
+			background: {
+				backgroundImage: true,
+				backgroundSize: true,
+				gradient: true,
+				__experimentalDefaultControls: { backgroundImage: true }
+			},
+			color: {
+				text: true,
+				background: true,
+				heading: true,
+				button: true,
+				link: true,
+				__experimentalDefaultControls: {
+					text: true,
+					background: true
+				}
+			},
+			__experimentalBorder: {
+				color: true,
+				radius: true,
+				style: true,
+				width: true
+			},
+			layout: { allowEditing: false },
+			html: false,
+			interactivity: true,
+			spacing: {
+				blockGap: true,
+				margin: true,
+				padding: true
+			},
+			dimensions: { minWidth: true },
+			shadow: true,
+			typography: {
+				fontSize: true,
+				lineHeight: true,
+				__experimentalFontFamily: true,
+				__experimentalFontWeight: true,
+				__experimentalFontStyle: true,
+				__experimentalTextTransform: true,
+				__experimentalLetterSpacing: true
+			}
+		},
+		isEligible({ activeTabIndex }) {
+			return activeTabIndex !== void 0;
+		},
+		migrate({ activeTabIndex, ...attributes }, innerBlocks) {
+			return [attributes, Number.isInteger(activeTabIndex) ? markDefaultTabPanel(innerBlocks, activeTabIndex) : innerBlocks];
+		},
+		save() {
+			const blockProps = import__wp_global_wp$27.useBlockProps.save();
+			const innerBlocksProps = import__wp_global_wp$27.useInnerBlocksProps.save(blockProps);
+			return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("div", { ...innerBlocksProps });
+		}
+	}];
+
 // packages/block-library/build-module/tabs/use-tab-list-items-sync.mjs
 	const EMPTY_ARRAY$1 = [];
 	/**
@@ -87349,16 +87450,10 @@ Icon: ButtonIcon });
 		category: "design",
 		textdomain: "default",
 		allowedBlocks: ["core/tab-list", "core/tab-panels"],
-		attributes: {
-			"activeTabIndex": {
-				"type": "number",
-				"default": 0
-			},
-			"editorActiveTabIndex": {
-				"type": "number",
-				"role": "local"
-			}
-		},
+		attributes: { "editorActiveTabIndex": {
+			"type": "number",
+			"role": "local"
+		} },
 		supports: {
 			"align": true,
 			"anchor": true,
@@ -87444,7 +87539,8 @@ Icon: ButtonIcon });
 		}] },
 		template: [["core/tab-list"], ["core/tab-panels"]],
 		edit: Edit,
-		save: save$4
+		save: save$4,
+		deprecated: deprecated_default$3
 	};
 	const init$11 = () => initBlock({
 		name: name$22,

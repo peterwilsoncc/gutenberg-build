@@ -9212,6 +9212,10 @@ return array(
 			'label' => array(
 				'type' => 'string',
 				'default' => ''
+			),
+			'isDefault' => array(
+				'type' => 'boolean',
+				'default' => false
 			)
 		),
 		'parent' => array(
@@ -9686,10 +9690,6 @@ return array(
 			'core/tab-panels'
 		),
 		'attributes' => array(
-			'activeTabIndex' => array(
-				'type' => 'number',
-				'default' => 0
-			),
 			'editorActiveTabIndex' => array(
 				'type' => 'number',
 				'role' => 'local'
