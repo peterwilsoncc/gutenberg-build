@@ -70726,7 +70726,8 @@ The screen with id ${screen.id} will not be added.`);
 				size: "small",
 				icon: close_small_default,
 				label: onClose ? (0, import__wp_global_wp$14.__)("Close search") : (0, import__wp_global_wp$14.__)("Reset search"),
-				onClick: onClose ?? onReset
+				onClick: onClose ?? onReset,
+				tabIndex: onClose ? void 0 : -1
 			})
 		});
 	}
@@ -70734,7 +70735,7 @@ The screen with id ${screen.id} will not be added.`);
 		const { disabled, ...filteredRestProps } = restProps;
 		const searchRef = (0, import__wp_global_wp$15.useRef)(null);
 		const instanceId = (0, import__wp_global_wp$11.useInstanceId)(SearchControl, "components-search-control");
-		const hasSuffix = !!onClose || !!value;
+		const hasSuffix = !!onClose || !!value && !filteredRestProps.readOnly;
 		return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(InputControl, {
 			id: instanceId,
 			hideLabelFromVision,
