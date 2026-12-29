@@ -23078,7 +23078,7 @@ function FontCollection({ slug }) {
 						tooltipPosition: "top"
 					}), /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$10.Button, {
 						onClick: () => setPage(page + 1),
-						disabled: page === totalPages,
+						disabled: page >= totalPages,
 						accessibleWhenDisabled: true,
 						label: (0, import__wp_global_wp$13.__)("Next page"),
 						icon: (0, import__wp_global_wp$13.isRTL)() ? previous_default : next_default,
