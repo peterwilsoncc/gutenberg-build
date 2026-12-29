@@ -1071,6 +1071,13 @@ input.components-combobox-control__input[type=text]:focus {
   height: 48px;
   position: relative;
   z-index: 1;
+  outline: var(--wpds-border-width-xs, 1px) solid var(--wpds-color-stroke-surface-neutral, #dbdbdb);
+  outline-offset: calc(-1 * var(--wpds-border-width-xs, 1px));
+}
+@media (forced-colors: active) {
+  .components-custom-gradient-picker__gradient-bar {
+    outline-color: CanvasText;
+  }
 }
 .components-custom-gradient-picker__gradient-bar.has-gradient {
   /*rtl:begin:ignore*/
@@ -1081,7 +1088,8 @@ input.components-combobox-control__input[type=text]:focus {
 }
 .components-custom-gradient-picker__gradient-bar .components-custom-gradient-picker__gradient-bar-background {
   position: absolute;
-  inset: 0;
+  inset: var(--wpds-border-width-xs, 1px);
+  border-radius: max(0px, var(--wpds-border-radius-sm, 2px) - var(--wpds-border-width-xs, 1px));
 }
 .components-custom-gradient-picker__gradient-bar .components-custom-gradient-picker__markers-container {
   position: relative;
