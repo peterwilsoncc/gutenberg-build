@@ -10008,6 +10008,24 @@
 		for (const metaBox of metaBoxes) if (metaBox.__rtc_compatible) compatibleIds.add(metaBox.id);
 		return metaBoxes.some((metaBox) => !compatibleIds.has(metaBox.id));
 	}
+	const META_BOX_SORTABLES = ".edit-post-meta-boxes-area .meta-box-sortables";
+	/**
+	* Scrolls the other meta box areas into view when a meta box drag starts. A drop
+	* zone that is scrolled out of view, e.g. at the bottom of the sidebar, can't
+	* be reached while dragging.
+	*
+	* `postboxes` adds the `is-dragging-metaboxes` class, which gives empty areas a
+	* height, and refreshes the cached drop zone positions only after this handler
+	* runs. The class is added here so that the enlarged drop zones are scrolled to.
+	*
+	* @param event The jQuery UI `sortstart` event.
+	*/
+	function revealMetaBoxDropZones(event) {
+		document.body.classList.add("is-dragging-metaboxes");
+		document.querySelectorAll(META_BOX_SORTABLES).forEach((sortables) => {
+			if (sortables !== event.currentTarget) sortables.scrollIntoView({ block: "nearest" });
+		});
+	}
 	/**
 	* Initializes WordPress `postboxes` script and the logic for saving meta boxes.
 	*
@@ -10041,6 +10059,22 @@
 			hasActiveMetaBoxes,
 			updateEditorSettings
 		]);
+		(0, import__wp_global_wp$24.useEffect)(() => {
+			const { jQuery } = window;
+			if (!isEnabledAndEditorReady || !jQuery?.fn?.sortable) return;
+			const dragHelperWrapper = document.createElement("div");
+			dragHelperWrapper.className = "edit-post-meta-boxes-area is-drag-helper";
+			const dragHelperContainer = document.createElement("div");
+			dragHelperContainer.id = "poststuff";
+			dragHelperWrapper.append(dragHelperContainer);
+			document.body.append(dragHelperWrapper);
+			jQuery(".meta-box-sortables").sortable("option", "appendTo", dragHelperContainer);
+			jQuery(document).on("sortstart", META_BOX_SORTABLES, revealMetaBoxDropZones);
+			return () => {
+				jQuery(document).off("sortstart", META_BOX_SORTABLES, revealMetaBoxDropZones);
+				dragHelperWrapper.remove();
+			};
+		}, [isEnabledAndEditorReady]);
 	};
 
 // packages/edit-post/build-module/components/layout/index.mjs

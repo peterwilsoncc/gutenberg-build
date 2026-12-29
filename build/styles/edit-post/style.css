@@ -317,8 +317,39 @@ body.admin-color-fresh {
   right: 20px;
   z-index: 2;
 }
+.is-dragging-metaboxes .edit-post-meta-boxes-area .meta-box-sortables {
+  min-height: 60px;
+  background: rgba(var(--wp-admin-theme-color--rgb), 0.04);
+  display: flex;
+  flex-direction: column;
+}
+.is-dragging-metaboxes .edit-post-meta-boxes-area .meta-box-sortables .sortable-placeholder {
+  border-radius: 0;
+  margin: 4px;
+}
 .edit-post-meta-boxes-area .is-hidden {
   display: none;
+}
+
+body.is-dragging-metaboxes {
+  overflow: hidden;
+}
+
+.edit-post-meta-boxes-area.is-drag-helper .postbox .order-higher-indicator::before,
+.edit-post-meta-boxes-area.is-drag-helper .postbox .order-lower-indicator::before,
+.edit-post-meta-boxes-area.is-drag-helper .postbox .toggle-indicator::before {
+  display: inline-block;
+  /* stylelint-disable-next-line font-family-no-missing-generic-family-keyword -- dashicons don't need a generic family keyword. */
+  font: 400 20px/1 dashicons;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-decoration: none;
+}
+.edit-post-meta-boxes-area.is-drag-helper .postbox .toggle-indicator::before {
+  content: "\f142";
+}
+.edit-post-meta-boxes-area.is-drag-helper .postbox.closed .handlediv .toggle-indicator::before {
+  content: "\f140";
 }
 
 .edit-post-meta-boxes-area__clear {
