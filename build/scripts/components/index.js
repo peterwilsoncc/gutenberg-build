@@ -7896,7 +7896,7 @@
 			}
 		};
 	};
-	function isRTL$25(element) {
+	function isRTL$26(element) {
 		return getComputedStyle$2(element).direction === "rtl";
 	}
 	const platform = {
@@ -7909,7 +7909,7 @@
 		getDimensions,
 		getScale: getScale$1,
 		isElement: isElement$1,
-		isRTL: isRTL$25
+		isRTL: isRTL$26
 	};
 	function rectsAreEqual(a, b) {
 		return a.x === b.x && a.y === b.y && a.width === b.width && a.height === b.height;
@@ -65906,7 +65906,8 @@ VisualLabel });
 		function handleLeftArrowKey() {
 			let preventDefault = false;
 			if (isInputEmpty()) {
-				moveInputBeforePreviousToken();
+				if ((0, import__wp_global_wp$14.isRTL)()) moveInputAfterNextToken();
+				else moveInputBeforePreviousToken();
 				preventDefault = true;
 			}
 			return preventDefault;
@@ -65914,7 +65915,8 @@ VisualLabel });
 		function handleRightArrowKey() {
 			let preventDefault = false;
 			if (isInputEmpty()) {
-				moveInputAfterNextToken();
+				if ((0, import__wp_global_wp$14.isRTL)()) moveInputBeforePreviousToken();
+				else moveInputAfterNextToken();
 				preventDefault = true;
 			}
 			return preventDefault;
