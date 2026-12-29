@@ -4601,14 +4601,18 @@ div.dataviews-view-list {
   border: 1px solid var(--wp-image-editor-foreground-color, var(--wpds-color-foreground-content-neutral, #1e1e1e));
   box-sizing: border-box;
   pointer-events: none;
-  transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
 
 .wp-image-editor__canvas--focus-visible:focus .wp-image-editor__stencil-rect {
-  border-color: var(--wp-image-editor-accent-color, var(--wpds-color-stroke-focus, var(--wp-admin-theme-color, #3858e9)));
-  box-shadow: 0 0 0 1px var(--wp-image-editor-accent-color, var(--wpds-color-stroke-focus, var(--wp-admin-theme-color, #3858e9)));
+  outline: var(--wpds-border-width-focus, var(--wp-admin-border-width-focus, 2px)) solid var(--wp-image-editor-accent-color, var(--wpds-color-stroke-focus, var(--wp-admin-theme-color, #3858e9)));
+  outline-offset: 0;
 }
 
+@media (forced-colors: active) {
+  .wp-image-editor__canvas--focus-visible:focus .wp-image-editor__stencil-rect {
+    outline-color: Highlight;
+  }
+}
 .wp-image-editor__handle {
   appearance: none;
   margin: 0;
@@ -4623,7 +4627,7 @@ div.dataviews-view-list {
   border-radius: 50%;
   box-sizing: border-box;
   pointer-events: auto;
-  transition: background-color 0.15s ease, box-shadow 0.15s ease;
+  transition: background-color 0.15s ease;
 }
 
 .wp-image-editor__handle:focus {
@@ -4633,7 +4637,9 @@ div.dataviews-view-list {
 .wp-image-editor__canvas--focus-visible .wp-image-editor__handle:focus {
   background: var(--wp-image-editor-accent-color, var(--wpds-color-stroke-focus, var(--wp-admin-theme-color, #3858e9)));
   border-color: transparent;
-  box-shadow: 0 0 0 2px var(--wp-image-editor-surface-color, var(--wpds-color-background-surface-neutral-strong, #fff)), 0 0 0 4px var(--wp-image-editor-accent-color, var(--wpds-color-stroke-focus, var(--wp-admin-theme-color, #3858e9)));
+  outline: var(--wpds-border-width-focus, var(--wp-admin-border-width-focus, 2px)) solid var(--wp-image-editor-accent-color, var(--wpds-color-stroke-focus, var(--wp-admin-theme-color, #3858e9)));
+  outline-offset: var(--wpds-border-width-focus, var(--wp-admin-border-width-focus, 2px));
+  box-shadow: 0 0 0 var(--wpds-border-width-focus, var(--wp-admin-border-width-focus, 2px)) var(--wp-image-editor-surface-color, var(--wpds-color-background-surface-neutral-strong, #fff));
 }
 
 .wp-image-editor__handle::before {
