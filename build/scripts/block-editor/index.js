@@ -108348,7 +108348,7 @@ If there's a particular need for this, please submit a feature request at https:
 			};
 			const hasNewGradient = !!newGradientSlug || !!newGradientValue;
 			const isTextGradient = "text" === newStyle?.background?.backgroundClip;
-			if (isMigrating && hasNewGradient && !isTextGradient) newAttributes.className = clsx(className, "has-background");
+			if (isMigrating && hasNewGradient && !isTextGradient && !shouldSkipSerialization(name, "background", "gradient")) newAttributes.className = clsx(className, "has-background");
 			else if (!hasNewGradient && className?.includes("has-background")) newAttributes.className = className.split(" ").filter((c) => c !== "has-background").join(" ") || void 0;
 			setAttributes(newAttributes);
 		};
