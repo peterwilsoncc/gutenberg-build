@@ -6977,6 +6977,10 @@ return array(
 				'type' => 'string',
 				'default' => '',
 				'role' => 'content'
+			),
+			'isLink' => array(
+				'type' => 'boolean',
+				'default' => true
 			)
 		),
 		'usesContext' => array(
