@@ -38870,6 +38870,10 @@ const DEFAULT_RENDER$3 = ({ "aria-label": ariaLabel = (0, import__wp_global_wp$1
 });
 /**
 * A button that clears the input value.
+*
+* Avoid it in most cases. It is not a Tab stop, and deleting the text does the
+* same thing. See the [Usage Guidelines](https://wordpress.github.io/gutenberg/?path=/docs/design-system-components-form-primitives-autocomplete--usage-guidelines)
+* for the reasons and exceptions.
 */
 const Clear = (0, import__wp_global_wp$16.forwardRef)(function UnforwardedClear({ render = DEFAULT_RENDER$3, ...restProps }, ref) {
 	return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(ComboboxClear, {
