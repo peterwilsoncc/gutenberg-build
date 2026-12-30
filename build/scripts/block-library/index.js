@@ -5865,6 +5865,10 @@
 				"type": "boolean",
 				"default": true
 			},
+			"label": {
+				"type": "string",
+				"role": "content"
+			},
 			"showPostCounts": {
 				"type": "boolean",
 				"default": false
@@ -28138,15 +28142,22 @@ Icon: ButtonIcon });
 		}
 	];
 	function ArchivesEdit({ attributes, setAttributes, name }) {
+		const { label, ...previewAttributes } = attributes;
 		const { showLabel, showPostCounts, displayAsDropdown, type } = attributes;
+		const hasEditableLabel = displayAsDropdown && showLabel;
 		const dropdownMenuProps = useToolsPanelDropdownMenuProps();
 		const { content, status, error } = (0, import__wp_global_wp$17.useServerSideRender)({
-			attributes,
+			attributes: previewAttributes,
 			skipBlockSupportAttributes: true,
 			block: name
 		});
 		const disabledRef = (0, import__wp_global_wp$29.useDisabled)();
-		const blockProps = (0, import__wp_global_wp$27.useBlockProps)({ ref: disabledRef });
+		const blockProps = (0, import__wp_global_wp$27.useBlockProps)();
+		const disabledBlockRef = (0, import__wp_global_wp$29.useMergeRefs)([blockProps.ref, disabledRef]);
+		const dropdownHtml = (0, import__wp_global_wp$25.useMemo)(() => {
+			if (!hasEditableLabel || !content) return "";
+			return new window.DOMParser().parseFromString(content, "text/html").querySelector("select")?.outerHTML ?? "";
+		}, [hasEditableLabel, content]);
 		return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(import__wp_global_ReactJSXRuntime.Fragment, { children: [
 			/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$27.InspectorControls, { children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(import__wp_global_wp$21.__experimentalToolsPanel, {
 				label: (0, import__wp_global_wp$20.__)("Settings"),
@@ -28219,8 +28230,28 @@ Icon: ButtonIcon });
 					error
 				) })
 			}),
-			status === "success" && /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(HtmlRenderer, {
-				wrapperProps: blockProps,
+			status === "success" && hasEditableLabel && /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)("div", {
+				...blockProps,
+				className: clsx(blockProps.className, "wp-block-archives-dropdown"),
+				children: [/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$27.RichText, {
+					identifier: "label",
+					tagName: "label",
+					className: "wp-block-archives__label",
+					"aria-label": (0, import__wp_global_wp$20.__)("Label text"),
+					placeholder: (0, import__wp_global_wp$20.__)("Archives"),
+					withoutInteractiveFormatting: true,
+					value: label,
+					onChange: (value) => setAttributes({ label: value || void 0 })
+				}), /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("div", {
+					ref: disabledRef,
+					children: /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(HtmlRenderer, { html: dropdownHtml })
+				})]
+			}),
+			status === "success" && !hasEditableLabel && /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(HtmlRenderer, {
+				wrapperProps: {
+					...blockProps,
+					ref: disabledBlockRef
+				},
 				html: content
 			})
 		] });

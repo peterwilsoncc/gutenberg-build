@@ -393,6 +393,10 @@ return array(
 				'type' => 'boolean',
 				'default' => true
 			),
+			'label' => array(
+				'type' => 'string',
+				'role' => 'content'
+			),
 			'showPostCounts' => array(
 				'type' => 'boolean',
 				'default' => false
