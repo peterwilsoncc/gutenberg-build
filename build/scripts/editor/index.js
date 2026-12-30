@@ -2690,6 +2690,7 @@
 				"custom"
 			].forEach((origin) => {
 				if (presetByOrigin[origin]) presetByOrigin[origin].forEach(({ slug }) => {
+					if (typeof slug !== "string" || !slug) return;
 					classes.forEach(({ classSuffix, propertyName }) => {
 						const classSelectorToUse = `.has-${kebabCase$1(slug)}-${classSuffix}`;
 						const selectorToUse = blockSelector ? `:where(${blockSelector})${classSelectorToUse}` : classSelectorToUse;
@@ -3290,6 +3291,7 @@
 		]) {
 			if (!presetByOrigin[origin]) continue;
 			for (const value of presetByOrigin[origin]) {
+				if (typeof value?.slug !== "string" || !value.slug) continue;
 				const slug = kebabCase$1(value.slug);
 				if (valueKey && !valueFunc) declarations.push(`--wp--preset--${cssVarInfix}--${slug}: ${value[valueKey]}`);
 				else if (valueFunc && typeof valueFunc === "function") declarations.push(`--wp--preset--${cssVarInfix}--${slug}: ${valueFunc(value, mergedSettings)}`);
@@ -48345,6 +48347,7 @@ Icon: ButtonIcon });
 		return String(Math.min(Math.max(400, start), end));
 	}
 	function formatFontFamily(input) {
+		if (!input) return "";
 		const regex = /^(?!generic\([ a-zA-Z\-]+\)$)(?!var\(\s*--[\w-]+\s*\)$)(?!^[a-zA-Z\-]+$).+/;
 		const output = input.trim();
 		const formatItem = (item) => {
@@ -50043,6 +50046,21 @@ Icon: ButtonIcon });
 		italic: (0, import__wp_global_wp$30._x)("Italic", "font style")
 	};
 
+// packages/global-styles-ui/build-module/font-library/utils/compare-fonts-by-name.mjs
+/**
+	* Compares two font families by name, for sorting.
+	*
+	* `setUIValuesNeeded` backfills `name` from `fontFamily` or `slug`, so a
+	* theme.json preset that defines none of the three still has no name.
+	*
+	* @param a The first font family.
+	* @param b The second font family.
+	* @return A negative number, zero or a positive number, as `localeCompare` returns.
+	*/
+	function compareFontsByName(a, b) {
+		return (a.name ?? "").localeCompare(b.name ?? "");
+	}
+
 // packages/global-styles-ui/build-module/font-library/utils/index.mjs
 /**
 	* Browser dependencies
@@ -50289,9 +50307,9 @@ Icon: ButtonIcon });
 		};
 		const [modalTabOpen, setModalTabOpen] = (0, import__wp_global_wp$29.useState)("");
 		const [libraryFontSelected, setLibraryFontSelected] = (0, import__wp_global_wp$29.useState)(void 0);
-		const themeFonts = fontFamilies?.theme ? fontFamilies.theme.map((f) => setUIValuesNeeded(f, { source: "theme" })).sort((a, b) => a.name.localeCompare(b.name)) : [];
-		const customFonts = fontFamilies?.custom ? fontFamilies.custom.map((f) => setUIValuesNeeded(f, { source: "custom" })).sort((a, b) => a.name.localeCompare(b.name)) : [];
-		const baseCustomFonts = libraryFonts ? libraryFonts.map((f) => setUIValuesNeeded(f, { source: "custom" })).sort((a, b) => a.name.localeCompare(b.name)) : [];
+		const themeFonts = fontFamilies?.theme ? fontFamilies.theme.map((f) => setUIValuesNeeded(f, { source: "theme" })).sort(compareFontsByName) : [];
+		const customFonts = fontFamilies?.custom ? fontFamilies.custom.map((f) => setUIValuesNeeded(f, { source: "custom" })).sort(compareFontsByName) : [];
+		const baseCustomFonts = libraryFonts ? libraryFonts.map((f) => setUIValuesNeeded(f, { source: "custom" })).sort(compareFontsByName) : [];
 		(0, import__wp_global_wp$29.useEffect)(() => {
 			if (!modalTabOpen) setLibraryFontSelected(void 0);
 		}, [modalTabOpen]);
@@ -50601,7 +50619,7 @@ Icon: ButtonIcon });
 			}
 			toggleActivateFont(font);
 		};
-		const displayName = font.name + " " + getFontFaceVariantName(face);
+		const displayName = (font.name ?? "") + " " + getFontFaceVariantName(face);
 		const checkboxId = (0, import__wp_global_wp$29.useId)();
 		return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)("div", {
 			className: "font-library__font-card",
@@ -50658,7 +50676,7 @@ Icon: ButtonIcon });
 		for (const source of Object.keys(fontFamilies).sort()) normalized[source] = (fontFamilies[source] ?? []).map((family) => ({
 			slug: family.slug,
 			fontFace: (family.fontFace ?? []).map((face) => `${face.fontStyle}-${face.fontWeight}`).sort()
-		})).sort((a, b) => a.slug.localeCompare(b.slug));
+		})).sort((a, b) => (a.slug ?? "").localeCompare(b.slug ?? ""));
 		return JSON.stringify(normalized);
 	}
 	function InstalledFonts() {
@@ -50679,9 +50697,9 @@ Icon: ButtonIcon });
 			if (editedFontFamilies === void 0) return false;
 			return getFontFamiliesKey(editedFontFamilies) !== getFontFamiliesKey(savedFontFamilies);
 		}, [editedFontFamilies, savedFontFamilies]);
-		const themeFonts = fontFamilies?.theme ? fontFamilies.theme.map((f) => setUIValuesNeeded(f, { source: "theme" })).sort((a, b) => a.name.localeCompare(b.name)) : [];
+		const themeFonts = fontFamilies?.theme ? fontFamilies.theme.map((f) => setUIValuesNeeded(f, { source: "theme" })).sort(compareFontsByName) : [];
 		const themeFontsSlugs = new Set(themeFonts.map((f) => f.slug));
-		const baseThemeFonts = baseFontFamilies?.theme ? themeFonts.concat(baseFontFamilies.theme.filter((f) => !themeFontsSlugs.has(f.slug)).map((f) => setUIValuesNeeded(f, { source: "theme" })).sort((a, b) => a.name.localeCompare(b.name))) : [];
+		const baseThemeFonts = baseFontFamilies?.theme ? themeFonts.concat(baseFontFamilies.theme.filter((f) => !themeFontsSlugs.has(f.slug)).map((f) => setUIValuesNeeded(f, { source: "theme" })).sort(compareFontsByName)) : [];
 		const customFontFamilyId = libraryFontSelected?.source === "custom" && libraryFontSelected?.id;
 		const canUserDelete = (0, import__wp_global_wp$34.useSelect)((select) => {
 			const { canUser } = select(import__wp_global_wp$26.store);
@@ -60716,7 +60734,7 @@ Icon: ButtonIcon });
 		const [baseFontFamilies] = useSetting("typography.fontFamilies", void 0, "base");
 		const themeFonts = mapFontsWithSource(fontFamilies?.theme, "theme");
 		const customFonts = mapFontsWithSource(fontFamilies?.custom, "custom");
-		const activeFonts = [...themeFonts, ...customFonts].sort((a, b) => a.name.localeCompare(b.name));
+		const activeFonts = [...themeFonts, ...customFonts].sort(compareFontsByName);
 		const hasFonts = 0 < activeFonts.length;
 		const hasInstalledFonts = hasFonts || baseFontFamilies?.theme?.length > 0 || (baseCustomFonts?.length ?? 0) > 0;
 		return /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsxs)(import__wp_global_ReactJSXRuntime.Fragment, { children: [!!modalTabOpen && /* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(FontLibraryModal, {

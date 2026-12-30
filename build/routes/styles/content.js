@@ -10814,6 +10814,7 @@ function getPresetsClasses(blockSelector = "*", blockPresets = {}) {
 			"custom"
 		].forEach((origin) => {
 			if (presetByOrigin[origin]) presetByOrigin[origin].forEach(({ slug }) => {
+				if (typeof slug !== "string" || !slug) return;
 				classes.forEach(({ classSuffix, propertyName }) => {
 					const classSelectorToUse = `.has-${kebabCase(slug)}-${classSuffix}`;
 					const selectorToUse = blockSelector ? `:where(${blockSelector})${classSelectorToUse}` : classSelectorToUse;
@@ -12393,6 +12394,7 @@ function resolveFontWeight(fontWeight) {
 	return String(Math.min(Math.max(400, start), end));
 }
 function formatFontFamily(input) {
+	if (!input) return "";
 	const regex = /^(?!generic\([ a-zA-Z\-]+\)$)(?!var\(\s*--[\w-]+\s*\)$)(?!^[a-zA-Z\-]+$).+/;
 	const output = input.trim();
 	const formatItem = (item) => {

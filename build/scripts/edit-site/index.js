@@ -40641,6 +40641,7 @@ Icon: ButtonIcon });
 				"custom"
 			].forEach((origin) => {
 				if (presetByOrigin[origin]) presetByOrigin[origin].forEach(({ slug }) => {
+					if (typeof slug !== "string" || !slug) return;
 					classes.forEach(({ classSuffix, propertyName }) => {
 						const classSelectorToUse = `.has-${kebabCase$1(slug)}-${classSuffix}`;
 						const selectorToUse = blockSelector ? `:where(${blockSelector})${classSelectorToUse}` : classSelectorToUse;
@@ -41241,6 +41242,7 @@ Icon: ButtonIcon });
 		]) {
 			if (!presetByOrigin[origin]) continue;
 			for (const value of presetByOrigin[origin]) {
+				if (typeof value?.slug !== "string" || !value.slug) continue;
 				const slug = kebabCase$1(value.slug);
 				if (valueKey && !valueFunc) declarations.push(`--wp--preset--${cssVarInfix}--${slug}: ${value[valueKey]}`);
 				else if (valueFunc && typeof valueFunc === "function") declarations.push(`--wp--preset--${cssVarInfix}--${slug}: ${valueFunc(value, mergedSettings)}`);
@@ -60383,6 +60385,7 @@ If there's a particular need for this, please submit a feature request at https:
 		return String(Math.min(Math.max(400, start), end));
 	}
 	function formatFontFamily(input) {
+		if (!input) return "";
 		const regex = /^(?!generic\([ a-zA-Z\-]+\)$)(?!var\(\s*--[\w-]+\s*\)$)(?!^[a-zA-Z\-]+$).+/;
 		const output = input.trim();
 		const formatItem = (item) => {

@@ -7082,6 +7082,7 @@
 				"custom"
 			].forEach((origin) => {
 				if (presetByOrigin[origin]) presetByOrigin[origin].forEach(({ slug }) => {
+					if (typeof slug !== "string" || !slug) return;
 					classes.forEach(({ classSuffix, propertyName }) => {
 						const classSelectorToUse = `.has-${kebabCase$1(slug)}-${classSuffix}`;
 						const selectorToUse = blockSelector ? `:where(${blockSelector})${classSelectorToUse}` : classSelectorToUse;

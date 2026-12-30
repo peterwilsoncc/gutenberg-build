@@ -1510,6 +1510,7 @@ function getPresetsClasses(blockSelector = "*", blockPresets = {}) {
 			"custom"
 		].forEach((origin) => {
 			if (presetByOrigin[origin]) presetByOrigin[origin].forEach(({ slug }) => {
+				if (typeof slug !== "string" || !slug) return;
 				classes.forEach(({ classSuffix, propertyName }) => {
 					const classSelectorToUse = `.has-${kebabCase(slug)}-${classSuffix}`;
 					const selectorToUse = blockSelector ? `:where(${blockSelector})${classSelectorToUse}` : classSelectorToUse;
@@ -2110,6 +2111,7 @@ function getPresetVarDeclarations(presets, mergedSettings, { path, valueKey, val
 	]) {
 		if (!presetByOrigin[origin]) continue;
 		for (const value of presetByOrigin[origin]) {
+			if (typeof value?.slug !== "string" || !value.slug) continue;
 			const slug = kebabCase(value.slug);
 			if (valueKey && !valueFunc) declarations.push(`--wp--preset--${cssVarInfix}--${slug}: ${value[valueKey]}`);
 			else if (valueFunc && typeof valueFunc === "function") declarations.push(`--wp--preset--${cssVarInfix}--${slug}: ${valueFunc(value, mergedSettings)}`);
