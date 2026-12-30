@@ -86670,8 +86670,8 @@ Icon: ButtonIcon });
 
 // packages/block-library/build-module/table-of-contents/utils.mjs
 /**
-	* Takes a flat list of heading parameters and nests them based on each header's
-	* immediate parent's level.
+	* Takes a flat list of heading parameters and nests each heading under the
+	* closest heading before it that has a shallower level.
 	*
 	* @param headingList The flat list of headings to nest.
 	*
@@ -86679,25 +86679,19 @@ Icon: ButtonIcon });
 	*/
 	function linearToNestedHeadingList(headingList) {
 		const nestedHeadingList = [];
-		headingList.forEach((heading, key) => {
-			if (heading.content === "") return;
-			if (heading.level === headingList[0].level) {
-				if (headingList[key + 1]?.level > heading.level) {
-					let endOfSlice = headingList.length;
-					for (let i = key + 1; i < headingList.length; i++) if (headingList[i].level === heading.level) {
-						endOfSlice = i;
-						break;
-					}
-					nestedHeadingList.push({
-						heading,
-						children: linearToNestedHeadingList(headingList.slice(key + 1, endOfSlice))
-					});
-				} else nestedHeadingList.push({
-					heading,
-					children: null
-				});
-			}
-		});
+		const headings = headingList.filter(({ content }) => content !== "");
+		let index = 0;
+		while (index < headings.length) {
+			const heading = headings[index];
+			let endOfSlice = index + 1;
+			while (endOfSlice < headings.length && headings[endOfSlice].level > heading.level) endOfSlice++;
+			const children = linearToNestedHeadingList(headings.slice(index + 1, endOfSlice));
+			nestedHeadingList.push({
+				heading,
+				children: children.length ? children : null
+			});
+			index = endOfSlice;
+		}
 		return nestedHeadingList;
 	}
 	/**
