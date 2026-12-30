@@ -105527,7 +105527,8 @@ If there's a particular need for this, please submit a feature request at https:
 			const parseableContent = typeof editedPostTemplate?.content === "string" ? editedPostTemplate?.content : "";
 			return checkForPostContentAtRootLevel((0, import__wp_global_wp$31.parse)(parseableContent)) || false;
 		}, [editedPostTemplate?.content, editedPostTemplate?.blocks]);
-		const { layout = {}, align = "" } = newestPostContentAttributes || {};
+		const { layout = {}, align = "", className: postContentClassName } = newestPostContentAttributes || {};
+		const postContentCustomClassName = clsx(postContentClassName?.split(/\s+/).filter((name) => Boolean(name) && !name.startsWith("is-style-")));
 		const postContentLayoutClasses = useLayoutClasses(newestPostContentAttributes, "core/post-content");
 		const blockListLayoutClass = clsx({ "is-layout-flow": !themeSupportsLayout }, themeSupportsLayout && postContentLayoutClasses, align && `align${align}`);
 		const postContentLayoutStyles = useLayoutStyles(newestPostContentAttributes, "core/post-content", ".block-editor-block-list__layout.is-root-container");
@@ -105649,7 +105650,7 @@ If there's a particular need for this, please submit a feature request at https:
 							blockName: wrapperBlockName,
 							uniqueId: wrapperUniqueId,
 							children: [/* @__PURE__ */ (0, import__wp_global_ReactJSXRuntime.jsx)(import__wp_global_wp$35.BlockList, {
-								className: clsx("is-" + deviceType.toLowerCase() + "-preview", renderingMode !== "post-only" || isDesignPostType ? "wp-site-blocks" : `${blockListLayoutClass} wp-block-post-content`, { "has-global-padding": renderingMode === "post-only" && !isDesignPostType && hasRootPaddingAwareAlignments }),
+								className: clsx("is-" + deviceType.toLowerCase() + "-preview", renderingMode !== "post-only" || isDesignPostType ? "wp-site-blocks" : clsx(blockListLayoutClass, "wp-block-post-content", postContentCustomClassName), { "has-global-padding": renderingMode === "post-only" && !isDesignPostType && hasRootPaddingAwareAlignments }),
 								layout: blockListLayout,
 								dropZoneElement: localRef.current?.parentNode,
 								__unstableDisableDropZone: renderingMode === "template-locked" ? true : false
