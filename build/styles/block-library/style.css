@@ -2122,8 +2122,10 @@ h6.has-text-align-left[style*=writing-mode]:where([style*=vertical-lr]) {
 }
 .wp-lightbox-overlay .wp-lightbox-navigation-icon svg {
   vertical-align: middle;
+  transform: scaleX(1) /*rtl:scaleX(-1);*/;
 }
 .wp-lightbox-overlay .lightbox-image-container {
+  /*rtl:begin:ignore*/
   position: absolute;
   overflow: hidden;
   top: 50%;
@@ -2134,6 +2136,7 @@ h6.has-text-align-left[style*=writing-mode]:where([style*=vertical-lr]) {
   height: var(--wp--lightbox-container-height);
   z-index: 2000001;
   cursor: default;
+  /*rtl:end:ignore*/
 }
 .wp-lightbox-overlay .wp-block-image {
   position: relative;
@@ -2303,6 +2306,7 @@ h6.has-text-align-left[style*=writing-mode]:where([style*=vertical-lr]) {
     visibility: hidden;
   }
 }
+/*rtl:begin:ignore*/
 @keyframes lightbox-zoom-in {
   0% {
     clip-path: var(--wp--lightbox-initial-clip);
@@ -2313,6 +2317,8 @@ h6.has-text-align-left[style*=writing-mode]:where([style*=vertical-lr]) {
     transform: translate(-50%, -50%) scale(1, 1);
   }
 }
+/*rtl:end:ignore*/
+/*rtl:begin:ignore*/
 @keyframes lightbox-zoom-out {
   0% {
     visibility: visible;
@@ -2328,6 +2334,7 @@ h6.has-text-align-left[style*=writing-mode]:where([style*=vertical-lr]) {
     transform: translate(calc((-100vw + var(--wp--lightbox-scrollbar-width)) / 2 + var(--wp--lightbox-initial-left-position)), calc(-50dvh + var(--wp--lightbox-initial-top-position))) scale(var(--wp--lightbox-scale));
   }
 }
+/*rtl:end:ignore*/
 :where(.wp-block-latest-comments) {
   padding-left: 0;
 }

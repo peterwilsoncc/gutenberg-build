@@ -309,9 +309,11 @@ const { state, actions, callbacks } = store("core/image", {
 		handleKeydown: withSyncEvent((event) => {
 			if (state.overlayEnabled) {
 				if (event.key === "Escape") actions.hideLightbox();
-				else if (event.key === "ArrowLeft") actions.showPreviousImage(event);
-				else if (event.key === "ArrowRight") actions.showNextImage(event);
-				else if (event.key === "Tab") {
+				else if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+					const nextKey = getConfig().isRTL ? "ArrowLeft" : "ArrowRight";
+					if (event.key === nextKey) actions.showNextImage(event);
+					else actions.showPreviousImage(event);
+				} else if (event.key === "Tab") {
 					const { ref } = getElement();
 					if (!ref || event.defaultPrevented) return;
 					const tabbableElements = getTabbableElements(ref);
@@ -387,11 +389,11 @@ const { state, actions, callbacks } = store("core/image", {
 				const isHorizontalDominant = absDeltaX > absDeltaY * HORIZONTAL_DOMINANCE_RATIO;
 				const pastDistanceThreshold = absDeltaX > slidePitch * COMMIT_DISTANCE_RATIO;
 				const shouldCommit = isHorizontalDominant && (pastDistanceThreshold || absDeltaX > FLICK_DISTANCE_PX && elapsedMs < FLICK_MAX_DURATION_MS);
-				const showsNextImage = deltaX < 0;
+				const showsNextImage = getConfig().isRTL ? deltaX > 0 : deltaX < 0;
 				const slideEls = touchDrag.slideEls;
 				const indicator = event.currentTarget.querySelector(".wp-lightbox-loading-indicator");
 				const reducedMotion = prefersReducedMotion();
-				const committedOffset = showsNextImage ? -slidePitch : slidePitch;
+				const committedOffset = deltaX < 0 ? -slidePitch : slidePitch;
 				const endOffset = shouldCommit ? committedOffset : 0;
 				const settle = () => {
 					if (touchDrag.settle !== settle) return;

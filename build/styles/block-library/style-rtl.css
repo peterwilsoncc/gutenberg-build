@@ -2108,14 +2108,15 @@ h6.has-text-align-left[style*=writing-mode]:where([style*=vertical-lr]) {
 }
 .wp-lightbox-overlay .wp-lightbox-navigation-icon svg {
   vertical-align: middle;
+  transform: scaleX(-1);;
 }
 .wp-lightbox-overlay .lightbox-image-container {
   position: absolute;
   overflow: hidden;
   top: 50%;
-  right: 50%;
-  transform-origin: top right;
-  transform: translate(calc(-1*(-50% + var(--wp--lightbox-drag-offset, 0px))), -50%);
+  left: 50%;
+  transform-origin: top left;
+  transform: translate(calc(-50% + var(--wp--lightbox-drag-offset, 0px)), -50%);
   width: var(--wp--lightbox-container-width);
   height: var(--wp--lightbox-container-height);
   z-index: 2000001;
@@ -2292,18 +2293,18 @@ h6.has-text-align-left[style*=writing-mode]:where([style*=vertical-lr]) {
 @keyframes lightbox-zoom-in {
   0% {
     clip-path: var(--wp--lightbox-initial-clip);
-    transform: translate(calc(-1*((-100vw + var(--wp--lightbox-scrollbar-width)) / 2 + var(--wp--lightbox-initial-left-position))), calc(-50dvh + var(--wp--lightbox-initial-top-position))) scale(var(--wp--lightbox-scale));
+    transform: translate(calc((-100vw + var(--wp--lightbox-scrollbar-width)) / 2 + var(--wp--lightbox-initial-left-position)), calc(-50dvh + var(--wp--lightbox-initial-top-position))) scale(var(--wp--lightbox-scale));
   }
   100% {
     clip-path: inset(0);
-    transform: translate(50%, -50%) scale(1, 1);
+    transform: translate(-50%, -50%) scale(1, 1);
   }
 }
 @keyframes lightbox-zoom-out {
   0% {
     visibility: visible;
     clip-path: inset(0);
-    transform: translate(50%, -50%) scale(1, 1);
+    transform: translate(-50%, -50%) scale(1, 1);
   }
   99% {
     visibility: visible;
@@ -2311,7 +2312,7 @@ h6.has-text-align-left[style*=writing-mode]:where([style*=vertical-lr]) {
   100% {
     visibility: hidden;
     clip-path: var(--wp--lightbox-initial-clip);
-    transform: translate(calc(-1*((-100vw + var(--wp--lightbox-scrollbar-width)) / 2 + var(--wp--lightbox-initial-left-position))), calc(-50dvh + var(--wp--lightbox-initial-top-position))) scale(var(--wp--lightbox-scale));
+    transform: translate(calc((-100vw + var(--wp--lightbox-scrollbar-width)) / 2 + var(--wp--lightbox-initial-left-position)), calc(-50dvh + var(--wp--lightbox-initial-top-position))) scale(var(--wp--lightbox-scale));
   }
 }
 :where(.wp-block-latest-comments) {
