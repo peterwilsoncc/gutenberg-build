@@ -8225,6 +8225,7 @@
 		getDuotoneUnsetStylesheet: getDuotoneUnsetStylesheet$1,
 		resolveStyle: resolveStyle$2,
 		getVariationStyle: getVariationStyle$2,
+		PRESET_METADATA,
 		transformToStylesWithTextClipBase: transformToStylesWithTextClipBase$1,
 		isZeroRotation: isZeroRotation$1
 	});

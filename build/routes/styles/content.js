@@ -9480,7 +9480,7 @@ function splitSelectorList(selector) {
 	selectors.push(currentSelector);
 	return selectors;
 }
-const PRESET_METADATA = [
+const PRESET_METADATA$1 = [
 	{
 		path: ["dimensions", "aspectRatios"],
 		valueKey: "ratio",
@@ -9771,7 +9771,7 @@ function findInPresetsBy(settings, blockName, presetPath = [], presetProperty = 
 	}
 }
 function getValueFromPresetVariable(features, blockName, variable, [presetType, slug] = []) {
-	const metadata = PRESET_METADATA.find((data) => data.cssVarInfix === presetType);
+	const metadata = PRESET_METADATA$1.find((data) => data.cssVarInfix === presetType);
 	if (!metadata || !features.settings) return variable;
 	const presetObject = findInPresetsBy(features.settings, blockName, metadata.path, "slug", slug);
 	if (presetObject) {
@@ -10805,7 +10805,7 @@ const VALID_ELEMENT_PSEUDO_SELECTORS = {
 * @return CSS declarations for the preset classes
 */
 function getPresetsClasses(blockSelector = "*", blockPresets = {}) {
-	return PRESET_METADATA.reduce((declarations, { path, cssVarInfix, classes }) => {
+	return PRESET_METADATA$1.reduce((declarations, { path, cssVarInfix, classes }) => {
 		if (!classes) return declarations;
 		const presetByOrigin = getValueFromObjectPath(blockPresets, path, []);
 		[
@@ -11329,7 +11329,7 @@ const getNodesWithSettings = (tree, blockSelectors) => {
 	if (!tree?.settings) return nodes;
 	const pickPresets = (treeToPickFrom) => {
 		let presets = {};
-		PRESET_METADATA.forEach(({ path }) => {
+		PRESET_METADATA$1.forEach(({ path }) => {
 			const value = getValueFromObjectPath(treeToPickFrom, path, false);
 			if (value !== false) presets = setImmutably(presets, path, value);
 		});
@@ -11911,6 +11911,7 @@ lock$1(privateApis$11, {
 	getDuotoneUnsetStylesheet,
 	resolveStyle: resolveStyle$1,
 	getVariationStyle,
+	PRESET_METADATA: PRESET_METADATA$1,
 	transformToStylesWithTextClipBase,
 	isZeroRotation
 });
@@ -11989,7 +11990,7 @@ function NavigationButtonAsItem(props) {
 const { lock, unlock } = (0, import__wp_global_wp$12.__dangerousOptInToUnstableAPIsOnlyForCoreModules)("I acknowledge private features are not for use in themes or plugins and doing so will break in the next version of WordPress.", "@wordpress/global-styles-ui");
 
 // packages/global-styles-ui/build-module/utils.mjs
-const { getViewportBreakpoints: getViewportBreakpoints$1, resolveStyle } = unlock(privateApis$11);
+const { getViewportBreakpoints: getViewportBreakpoints$1, resolveStyle, PRESET_METADATA } = unlock(privateApis$11);
 /**
 * Valid states for elements with their labels.
 * This mirrors the PHP constant in lib/class-wp-theme-json-gutenberg.php
@@ -12157,6 +12158,52 @@ function isVariationWithProperties(variation, properties) {
 	const variationWithProperties = filterObjectByProperties(structuredClone(variation), properties);
 	return areGlobalStylesEqual(variationWithProperties, variation);
 }
+/**
+* Adds the user's custom presets to a settings object, keeping the presets it
+* defines itself.
+*
+* @param settings     The settings to add to.
+* @param userSettings The user's settings.
+* @return The settings with the user's custom presets.
+*/
+function mergeCustomPresets(settings, userSettings) {
+	if (!userSettings) return settings;
+	for (const { path } of PRESET_METADATA) {
+		const [group, key] = path;
+		const userPresets = userSettings[group]?.[key];
+		const variationPresets = settings?.[group]?.[key];
+		const custom = Array.isArray(userPresets) ? void 0 : userPresets?.custom;
+		if (!custom || Array.isArray(variationPresets) || variationPresets?.custom) continue;
+		settings = {
+			...settings,
+			[group]: {
+				...settings?.[group],
+				[key]: {
+					...variationPresets,
+					custom
+				}
+			}
+		};
+	}
+	return settings;
+}
+/**
+* Copies the user's custom presets (such as colors, font families, font sizes
+* and shadows) into a variation, so they are not lost when the variation is
+* applied. Presets the variation defines itself are left as they are.
+*
+* @param variation The variation to apply.
+* @param user      The current user config.
+* @return The variation with the user's custom presets.
+*/
+function withUserCustomPresets(variation, user) {
+	const settings = mergeCustomPresets(variation.settings, user?.settings);
+	if (settings === variation.settings) return variation;
+	return {
+		...variation,
+		settings
+	};
+}
 function getFontFamilyFromSetting(fontFamilies, setting) {
 	if (!Array.isArray(fontFamilies) || !setting) return null;
 	const fontFamilySlug = setting.replace("var(", "").replace(")", "")?.split("--").slice(-1)[0];
@@ -12317,7 +12364,7 @@ function useCurrentMergeThemeStyleVariationsWithUserConfig(properties = []) {
 		}).map((variation) => {
 			return mergeGlobalStyles(userVariationWithoutProperties, variation);
 		})];
-		return variationsByProperties?.length ? variationsByProperties.filter(hasThemeVariation) : [];
+		return variationsByProperties?.length ? variationsByProperties.filter(hasThemeVariation).map((variation) => withUserCustomPresets(variation, userVariation)) : [];
 	}, [
 		properties,
 		userVariation,
@@ -22185,14 +22232,15 @@ function StyleVariationsContainer({ gap = 2 }) {
 				...css,
 				...blocks
 			};
-			return {
+			return withUserCustomPresets({
 				...variation,
 				settings: variation.settings ?? {},
 				styles
-			};
+			}, user);
 		})];
 	}, [
 		fullStyleVariations,
+		user,
 		userStyles?.blocks,
 		userStyles?.css
 	]);

@@ -47642,6 +47642,7 @@ Icon: ButtonIcon });
 		getDuotoneUnsetStylesheet,
 		resolveStyle,
 		getVariationStyle,
+		PRESET_METADATA,
 		transformToStylesWithTextClipBase,
 		isZeroRotation
 	});
