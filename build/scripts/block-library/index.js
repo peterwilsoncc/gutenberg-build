@@ -49767,11 +49767,11 @@ Icon: ButtonIcon });
 					let { align, sizeSlug } = attributes[0];
 					align = attributes.every((attribute) => attribute.align === align) ? align : void 0;
 					sizeSlug = attributes.every((attribute) => attribute.sizeSlug === sizeSlug) ? sizeSlug : void 0;
-					const innerBlocks = attributes.filter(({ url }) => url).map((image) => {
-						image.width = void 0;
-						image.height = void 0;
-						return (0, import__wp_global_wp$22.createBlock)("core/image", image);
-					});
+					const innerBlocks = attributes.filter(({ url }) => url).map((image) => (0, import__wp_global_wp$22.createBlock)("core/image", {
+						...image,
+						width: void 0,
+						height: void 0
+					}));
 					return (0, import__wp_global_wp$22.createBlock)("core/gallery", {
 						align,
 						sizeSlug
