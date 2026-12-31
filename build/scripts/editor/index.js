@@ -105259,7 +105259,8 @@ If there's a particular need for this, please submit a feature request at https:
 		const hasRetriedRef = (0, import__wp_global_wp$29.useRef)(false);
 		(0, import__wp_global_wp$29.useEffect)(() => {
 			if (!connectionStatus) return;
-			if ("connected" === connectionStatus.status) {
+			const isTerminalError = "disconnected" === connectionStatus.status && Boolean(connectionStatus.error) && !connectionStatus.willAutoRetryInMs;
+			if ("connected" === connectionStatus.status || isTerminalError) {
 				setSecondsRemaining(void 0);
 				hasRetriedRef.current = false;
 				return;
